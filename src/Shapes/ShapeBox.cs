@@ -78,6 +78,23 @@ public readonly record struct ShapePart(PartBoxes Boxes, Matrix4x4 Place)
         return hit;
     }
 
+    /// <summary>The point of the piece nearest to <paramref name="from"/> (itself when it is inside).</summary>
+    public Vector3 Nearest(Vector3 from)
+    {
+        if (!Matrix4x4.Invert(Place, out Matrix4x4 back))
+            return Place.Translation;
+        Vector3 start = Vector3.Transform(from, back), nearest = Place.Translation;
+        float best = float.MaxValue;
+        foreach (ShapeBox box in Boxes.Boxes)
+        {
+            Vector3 point = Vector3.Transform(Vector3.Clamp(start, box.Min, box.Max), Place);
+            float away = Vector3.DistanceSquared(from, point);
+            if (away < best)
+                (best, nearest) = (away, point);
+        }
+        return nearest;
+    }
+
     /// <summary>The slab test: where a line enters a box, and the outward normal of the face it enters by (none for a line that starts inside).</summary>
     internal static bool Enters(Vector3 min, Vector3 max, Vector3 start, Vector3 along, float most, out float at, out Vector3 normal)
     {

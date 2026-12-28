@@ -222,7 +222,7 @@ public static class TargetVerbs
 
     private static bool Admits(string src, mob user, atom target)
     {
-        bool near = target.loc is turf && Dm.num(Builtins.get_dist(user, target)) <= 1;
+        bool near = target.loc is turf && Reach.IsNear(user, target);
         return src switch
         {
             "usr" => target.loc == user,

@@ -1,0 +1,197 @@
+using Anomaly.Core.DmShim;
+using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
+using Anomaly.Core.Tests.M4bAudio;
+using Anomaly.Core.Tests.Tg.Boot;
+using Anomaly.Core.Tests.Tg.M3Maps.T2;
+using Anomaly.Core.Tg;
+using static Anomaly.Core.DmShim.Dm;
+using static Anomaly.Core.Tg.Builtins;
+using static Anomaly.Core.Tg.Defines;
+using static Anomaly.Core.Tg.GlobalProcs;
+
+namespace Anomaly.Core.Tests.Tg.MultiZ;
+
+/// <summary>
+/// How far a hand reaches (Reach, docs/ai/specs/real-3d.md, section 5.2): 3 metres from the eye to the nearest point of a thing, whatever the tiles and the floors,
+/// past what tg's hand does not pass. Metres east and north are counted from the corner of the map's first tile: tile x spans 2x - 2 to 2x.
+/// </summary>
+public class ReachInMetresTests
+{
+    private static AudioRoom Room(ulong seed, out mob_living_carbon_human bob)
+    {
+        var r = new AudioRoom(14, 7, seed: seed);
+        r.Step(20);
+        r.In(() => LocomotionSeam.Install(r.World));
+        bob = Body(r.World, r.Join(5, 4, "Bob"));
+        return r;
+    }
+
+    private static mob_living_carbon_human Body(World world, mob_living_carbon_human who)
+    {
+        using (world.Enter())
+            LocomotionSeam.Register(who);
+        world.Step(4);
+        return who;
+    }
+
+    /// <summary>Puts a body at a point of the tile it is on.</summary>
+    private static void Put(World world, mob_living who, double east, double north)
+    {
+        LocomotionSeam.Capsule body = LocomotionSeam.Seam.Of(world).Capsules[who.dm_id];
+        (body.State.X, body.State.Y) = ((int)((east + 1) * 128), (int)((north + 1) * 128));
+        Assert.Equal(((int)who.x, (int)who.y), (body.State.TileX, body.State.TileY));
+    }
+
+    private static bool Reaches(World world, mob_living who, atom thing, double east, double north, float? tiles = null)
+    {
+        using World.Scope _ = world.Enter();
+        Put(world, who, east, north);
+        return Dm.truthy(Waiting.NoSleep(thing.IsReachableBy(who, tiles)));
+    }
+
+    [Fact]
+    public void AHandReachesThreeMetresFromTheEyeWhateverTheTiles()
+    {
+        AudioRoom r = Room(9201, out mob_living_carbon_human bob);
+        obj_item_wrench two = r.In(() => Dm.@new<obj_item_wrench>(locate(7, 4, 1))), corner = r.In(() => Dm.@new<obj_item_wrench>(locate(6, 5, 1)));
+        r.In(() => (corner.pixel_x, corner.pixel_y) = (12, 12));
+        Assert.False(Reaches(r.World, bob, two, 9, 7));
+        Assert.True(Reaches(r.World, bob, two, 9.9, 7)); // two tiles away, its side 2.85 m off
+        Assert.True(Reaches(r.World, bob, corner, 9.5, 7.5));
+        Assert.False(Reaches(r.World, bob, corner, 8.1, 6.1)); // on the next tile, 4.8 m off
+        // a long weapon's two tiles are 5 metres
+        obj_item_wrench far = r.In(() => Dm.@new<obj_item_wrench>(locate(8, 4, 1)));
+        Assert.False(Reaches(r.World, bob, far, 9.9, 7));
+        Assert.True(Reaches(r.World, bob, far, 9.9, 7, 2));
+        Assert.False(Reaches(r.World, bob, far, 9, 7, 2));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void NothingIsReachedThroughGlassAndAMachineOrATableIsReachedOver()
+    {
+        AudioRoom r = Room(9202, out mob_living_carbon_human bob);
+        obj_item_wrench wrench = r.In(() => Dm.@new<obj_item_wrench>(locate(7, 4, 1)));
+        r.In(() => wrench.pixel_x = -12);
+        foreach (Type over in new[] { typeof(obj_structure_table), typeof(obj_machinery_vending_cola), typeof(obj_structure_closet) })
+        {
+            var between = (obj)r.In(() => Dm.@new(over, locate(6, 4, 1)));
+            r.Step(2);
+            Assert.True(Reaches(r.World, bob, wrench, 9.8, 7), over.Name);
+            r.In(() => qdel(between));
+        }
+        foreach (Type through in new[] { typeof(obj_structure_window_reinforced_fulltile), typeof(obj_structure_grille), typeof(obj_machinery_door_airlock_glass) })
+        {
+            var between = (obj)r.In(() => Dm.@new(through, locate(6, 4, 1)));
+            r.Step(2);
+            Assert.False(Reaches(r.World, bob, wrench, 9.8, 7), through.Name);
+            Assert.False(Reaches(r.World, bob, wrench, 9.8, 7, 2), through.Name);
+            Assert.True(Reaches(r.World, bob, between, 9.8, 7), through.Name); // itself it is
+            r.In(() => qdel(between));
+        }
+        // a pane on the west edge of the thing's own tile: in the way from the west, not from the north
+        obj_item_wrench near = r.In(() => Dm.@new<obj_item_wrench>(locate(6, 4, 1)));
+        r.In(() => Waiting.NoSleep(Dm.@new<obj_structure_window_reinforced>(locate(6, 4, 1)).setDir(WEST)));
+        r.Step(2);
+        Assert.False(Reaches(r.World, bob, near, 9, 7));
+        r.In(() => Waiting.NoSleep(bob.forceMove(locate(6, 5, 1))));
+        r.Step(2);
+        Assert.True(Reaches(r.World, bob, near, 11, 9));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void AnAlarmIsReachedThroughAnOpeningUpAndDownAndNotThroughAFloor()
+    {
+        World world = T2Maps.Boot("multiz", out TgTestWorld.Log log);
+        mob_living_carbon_human bob;
+        obj_machinery_firealarm above, below, overFloor, underFloor;
+        using (world.Enter())
+        {
+            LocomotionSeam.Install(world);
+            Waiting.NoSleep(((turf)locate(2, 2, 2)).ChangeTurf(typeof(turf_open_openspace)));
+            above = Dm.@new<obj_machinery_firealarm_directional_west>(locate(2, 2, 2));
+            below = Dm.@new<obj_machinery_firealarm_directional_west>(locate(2, 2, 1));
+            overFloor = Dm.@new<obj_machinery_firealarm_directional_west>(locate(2, 4, 2));
+            underFloor = Dm.@new<obj_machinery_firealarm_directional_west>(locate(2, 4, 1));
+            bob = Dm.@new<mob_living_carbon_human>(locate(2, 2, 1));
+        }
+        Body(world, bob);
+        void Go(int x, int y, int z)
+        {
+            using (world.Enter())
+                Waiting.NoSleep(bob.forceMove(locate(x, y, z)));
+            world.Step(2);
+        }
+        Assert.True(Reaches(world, bob, above, 3.5, 3));
+        Assert.True(Reaches(world, bob, below, 3.5, 3));
+        Go(3, 2, 1);
+        Assert.True(Reaches(world, bob, above, 4.3, 3)); // from beside the opening, under the floor
+        Assert.False(Reaches(world, bob, above, 5, 3));
+        Go(2, 4, 1);
+        Assert.True(Reaches(world, bob, underFloor, 3, 7));
+        Assert.False(Reaches(world, bob, overFloor, 3, 7)); // 2 m away, the floor in between
+        Go(3, 2, 2);
+        Assert.True(Reaches(world, bob, below, 4.1, 3)); // from the opening's edge down to the wall across it
+        Assert.False(Reaches(world, bob, below, 5, 3));
+        Go(2, 4, 2);
+        Assert.True(Reaches(world, bob, overFloor, 3, 7));
+        Assert.False(Reaches(world, bob, underFloor, 3, 7));
+        Assert.True(log.Runtimes.Count == 0, string.Join("\n", log.Runtimes));
+    }
+
+    [Fact]
+    public void AnOpenWindowWorksUpTo3ShowsUpTo5AndClosesPast11Metres()
+    {
+        AudioRoom r = Room(9203, out mob_living_carbon_human bob);
+        obj_machinery_vending_cola machine = r.In(() => Dm.@new<obj_machinery_vending_cola>(locate(12, 4, 1)));
+        r.Step(2);
+        float From(int x) => r.In(() =>
+        {
+            Waiting.NoSleep(bob.forceMove(locate(x, 4, 1)));
+            return Dm.num(bob.shared_living_ui_distance(machine, FALSE));
+        });
+        // its near side is about 1.4 m from the middle of its tile's neighbour
+        Assert.Equal((UI_INTERACTIVE, UI_UPDATE, UI_DISABLED, UI_DISABLED, UI_CLOSE), (From(11), From(10), From(9), From(7), From(5)));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void ALongActionGoesOnOverATilesEdgeAndEndsHalfAMetreFromWhereItBegan()
+    {
+        AudioRoom r = Room(9204, out mob_living_carbon_human bob);
+        obj_structure_closet closet = r.In(() => Dm.@new<obj_structure_closet>(locate(6, 5, 1)));
+        object done = null;
+        async DmTask Act() => done = await do_after(bob, 40, target: closet);
+        uint seq = 0;
+        void Walk()
+        {
+            r.In(() => LocomotionSeam.SetFrame(bob, new MotionInput(++seq, 127, 0, 0, MotionInputFlags.None)));
+            r.Step();
+        }
+        r.In(() => LocomotionSeam.SetOwnSpeed(bob, 0.25f));
+        double East() => r.In(() => LocomotionSeam.TryGetState(r.World, bob.dm_id, out MotionState s, out _) ? s.X / 128.0 - 1 : 0);
+
+        r.In(() => Put(r.World, bob, 9.98, 7));
+        r.In(() => Waiting.Detach(Act()));
+        for (int i = 0; i < 20 && bob.x < 6; i++)
+            Walk();
+        Assert.InRange(East(), 10, 10.4);
+        r.In(() => LocomotionSeam.SetFrame(bob, new MotionInput(++seq, 0, 0, 0, MotionInputFlags.None)));
+        r.Step(5);
+        Assert.Null(done); // on another tile, a little way on
+        r.Step(90);
+        Assert.True(Dm.truthy(done));
+
+        done = null;
+        double from = East();
+        r.In(() => Waiting.Detach(Act()));
+        for (int i = 0; i < 40 && done == null; i++)
+            Walk();
+        Assert.Equal(6, bob.x); // on the same tile
+        Assert.False(Dm.truthy(done));
+        Assert.InRange(East() - from, 0.5, 1.2);
+        r.AssertNoRuntimes();
+    }
+}

@@ -663,7 +663,7 @@ public partial class obj_item_clothing_under : obj_item_clothing
     {
         if (!Dm.truthy(await can_use(toggler)) || Dm.eq(toggler.stat, DEAD)) //make sure they didn't hold the window open.
             return FALSE;
-        if (Dm.num(get_dist(toggler, this)) > 1)
+        if (!Reach.IsNear(toggler, this))
         {
             balloon_alert(toggler, I18n.T(Tx.too_far));
             return FALSE;

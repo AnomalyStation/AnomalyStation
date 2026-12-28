@@ -320,7 +320,7 @@ public partial class mob_living : mob
             to_chat(this, span_warning(I18n.T(Tx.youre_unable_to_take_anything_in_your)));
             return;
         }
-        if (get_dist(this, offerer) > 1)
+        if (!Reach.IsNear(this, offerer))
         {
             to_chat(this, span_warning(I18n.T(Tx.is_out_of_range, offerer)));
             return;

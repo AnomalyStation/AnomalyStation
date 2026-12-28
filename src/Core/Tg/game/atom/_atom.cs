@@ -1,5 +1,6 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/game/atom/_atom.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
+using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -296,6 +297,13 @@ public partial class atom : datum
         turf p_turf = get_turf(ricocheting_projectile);
         float face_direction = (get_dir(this, p_turf) is var or__1 && Dm.truthy(or__1) ? or__1 : get_dir(this, ricocheting_projectile));
         object face_angle = dir2angle(face_direction);
+        // DEVIATION(DV2003): the shot turns off the face its line met, whichever way that looks; off a top or an underside its pitch turns
+        if (ricocheting_projectile.dm_met is { } met)
+        {
+            if (Math.Abs(met.Normal.Y) > 0.7f)
+                return ShotGeometry.TurnOver(ricocheting_projectile) ? TRUE : FALSE;
+            face_angle = ShotLine.FaceAngle(met.Normal);
+        }
         float incidence_s = GET_ANGLE_OF_INCIDENCE(Dm.num(face_angle), (Dm.num(ricocheting_projectile.angle) + 180));
         float a_incidence_s = abs(incidence_s);
         if (a_incidence_s > 90 && a_incidence_s < 270)
@@ -891,6 +899,9 @@ public partial class atom : datum
         // Don't call `..()` here, otherwise `Uncross()` gets called.
         // See the doc comment on `Uncross()` to learn why this is bad.
 
+        // DEVIATION(DV2003, DV2005): its line meets a pane at the turf's edge; the stairs do not carry a shot up, but a thrown item as in tg
+        if (leaving is obj_projectile || ThrowLine.Decides(leaving) && !Dm.each<obj_structure_stairs>(this).Any())
+            return TRUE;
         if (Dm.truthy(Dm.bitand((!Dm.truthy(this._listen_lookup?[COMSIG_ATOM_EXIT]) ? NONE : this._SendSignal(COMSIG_ATOM_EXIT, Dm.list(this, leaving, direction))), COMPONENT_ATOM_BLOCK_EXIT)))
             return FALSE;
 

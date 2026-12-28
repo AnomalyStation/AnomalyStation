@@ -708,7 +708,7 @@ public partial class obj_item_gun : obj_item
             firing_burst = FALSE;
             return FALSE;
         }
-        await shoot_live_shot(user, get_dist(user, target) <= 1 ? TRUE : FALSE, target, message);
+        await shoot_live_shot(user, Reach.IsNear(user, target) ? TRUE : FALSE, target, message);
         if (iteration >= burst_size)
             firing_burst = FALSE;
 
@@ -830,7 +830,7 @@ public partial class obj_item_gun : obj_item
                 return Dm.truthy(user.combat_mode) ? ITEM_INTERACT_SKIP_TO_ATTACK : NONE;
             }
 
-            await shoot_live_shot(user, get_dist(user, target) <= 1 ? TRUE : FALSE, target, message);
+            await shoot_live_shot(user, Reach.IsNear(user, target) ? TRUE : FALSE, target, message);
             // If gun gets destroyed as a result of firing
             if (!QDELETED(this))
             {

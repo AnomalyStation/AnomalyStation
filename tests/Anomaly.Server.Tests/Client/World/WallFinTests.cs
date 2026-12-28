@@ -38,6 +38,9 @@ public class WallFinTests(ITestOutputHelper output)
         Assert.Equal(ByondDirConst.South, face);
         Assert.False(WallMounts.TryPlace(camera, 10, 10, 1, ByondDirConst.South, 0, 0, noWalls, out _, out _, out _,
             (x, y, z, side) => (x, y, side) == (10, 9, ByondDirConst.South))); // a pane on the far edge of that tile is no support here
+        // nor is a pane behind one of its own tile (a pen's button on its table): it would hang between the two
+        Assert.False(WallMounts.TryPlace("/obj/machinery/button/door", 10, 10, 1, ByondDirConst.South, 0, 4, noWalls, out _, out _, out _,
+            (x, y, z, side) => (x, y, side) == (10, 9, ByondDirConst.North) || (x, y, side) == (10, 10, ByondDirConst.South)));
         var index = new PlanIndex();
         index.Add(new PlanEntity(2, "/obj/structure/falsewall", 10, 9, 1, ByondDirConst.South, TableRef.Public(1), 0, 0, LightState.None, "wall"));
         Assert.True(WallMounts.TryPlace(camera, 10, 10, 1, ByondDirConst.South, 0, 0, noWalls, out face, out _, out _, index.MountsOn));

@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // PARTIAL (M4b slice 2: the fire alarms): /obj/machinery/firealarm's init (the area, the wall mount), Destroy, the area
 // relationship (setup_area_power_relationship, on_enter_area, on_exit_area, handle_fire), update_name, set_status, the
 // pictures and the light, alarm and reset (pulling the alarm closes the area's firelocks, the right click cracks them
-// open), the hand clicks (also on the wall it is drawn on: redirect_attack_hand_from_turf), and the thermal sensor toggles, the EMP (M7); the siren (/datum/looping_sound/firealarm, M4b audio slice 5). Deferred
+// open), the hand clicks, and the thermal sensor toggles, the EMP (M7); the siren (/datum/looping_sound/firealarm, M4b audio slice 5). Deferred
 // leaves: the wires (/datum/wires/firealarm: hacking, M7), and the game log lines (M10). M5 slice 7 (D148): add_context,
 // the construction states and tool acts (the wires window a not-translated leaf, M7), the repair, the damage, the break
 // and the deconstruction; the wall frame (/obj/item/wallframe/firealarm) and its electronics are live. Generated
@@ -51,11 +51,7 @@ public partial class obj_machinery_firealarm : obj_machinery
 
         Waiting.NoSleep(AddComponent(typeof(datum_component_usb_port), typecacheof(Dm.list(typeof(obj_item_circuit_component_firealarm)), only_root_path: TRUE)));
 
-        Waiting.NoSleep(AddComponent(
-            typeof(datum_component_redirect_attack_hand_from_turf),
-            Dm.named("screentip_texts", Dm.list(
-                Dm.kv("lmb_text", I18n.T(Tx.turn_on_alarm)),
-                Dm.kv("rmb_text", I18n.T(Tx.turn_off_alarm))))));
+        // DEVIATION(DV2001): no redirect_attack_hand_from_turf: only a click on the alarm itself is the alarm's, not one on its wall.
         // tg: code/game/machinery/firealarm.dm:85
         register_context();
         if (Dm.truthy(mapload))

@@ -699,6 +699,8 @@ public partial class turf : atom
             {
                 if (thing == mover || thing == mover_loc) // Multi tile objects and moving out of other objects
                     continue;
+                if ((mover is obj_projectile || ThrowLine.Decides(mover)) && (thing is mob || Dm.truthy(thing.density))) // DEVIATION(DV2003, DV2005): its line meets them
+                    continue;
                 if (!Dm.truthy(await thing.Cross(mover)))
                 {
                     if (QDELETED(mover)) //deleted from Cross() (CanPass is pure so it can't delete, Cross shouldn't be doing this either though, but it can happen)

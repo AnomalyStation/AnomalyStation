@@ -307,6 +307,12 @@ public partial class atom : datum
         if (Dm.truthy(self_interaction))
             return self_interaction;
 
+        // DEVIATION(DV2004): what tg lets act on anything its screen shows acts as far as that screen reaches: here a click names a thing at any distance
+        if (tool is obj_item_hand_tele or obj_item_door_remote or obj_item_storage_part_replacer_bluespace or obj_item_abductor or obj_item_heretic_labyrinth_handbook
+                or obj_item_machine_remote or obj_item_flashlight_pen or obj_item_pen_red_security or obj_item_chisel or obj_item_minebot_remote_control
+            && !Reach.IsNear(user, this, Reach.ScreenTiles))
+            return NONE;
+
         object interact_return = Dm.truthy(is_left_clicking)
             ? await tool.ranged_interact_with_atom(this, user, modifiers)
             : await tool.ranged_interact_with_atom_secondary(this, user, modifiers);

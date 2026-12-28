@@ -27,7 +27,7 @@ public sealed partial class CeilingSystem
         try
         {
             // tg: code/_onclick/click.dm:120  ClickOn's cooldown (a ceiling click comes here instead of ClickOn)
-            if (Dm.gt(user.next_move, world.time) || !await Reachable(user, target)) return;
+            if (Dm.gt(user.next_move, world.time) || !Reachable(user, target)) return;
             int x = (int)target.x, y = (int)target.y, z = (int)target.z;
             // D325: under a level above the ceiling is that level's turf, built and broken on that level. From below only the tile under its
             // plating is worked on (DV507): a floor tile is laid there, as on plating, and pried off again
@@ -40,7 +40,7 @@ public sealed partial class CeilingSystem
             if (step.Start != null) to_chat(user, span_notice(step.Start));
             if (step.Tool && !Dm.truthy(await item.use_tool(target, user, step.Delay, volume: 80))) return;
             if (!step.Tool && step.Delay > 0 && !Dm.truthy(await do_after(user, step.Delay, target: target))) return;
-            if (QDELETED(item) || user.get_active_held_item() != item || !await Reachable(user, target)
+            if (QDELETED(item) || user.get_active_held_item() != item || !Reachable(user, target)
                 || _revisions.GetValueOrDefault(key) != revision || (step.Extend && !CanExtend(x, y, z))) return;
             if (step.Cost > 0 && !Dm.truthy(await ((obj_item_stack)item).use(step.Cost))) return;
             if (under) SetLaidUnder(x, y, z, step.Next.Turf == CeilingState.Plating ? default : step.Next);
@@ -177,10 +177,10 @@ public sealed partial class CeilingSystem
     // tg: code/game/turfs/open/_open.dm:671  has_valid_support: a floor on a cardinal neighbour (here: a ceiling with a floor block)
     private bool HasValidSupport(int x, int y, int z) => Neighbors(x, y, z).Any(p => At(p.X, p.Y, p.Z).Sealed);
 
-    private static async DmTask<bool> Reachable(mob_living user, turf target)
-        => !QDELETED(user) && !QDELETED(target) && !Dm.truthy(user.incapacitated) && await InReach(user, target);
+    private static bool Reachable(mob_living user, turf target)
+        => !QDELETED(user) && !QDELETED(target) && !Dm.truthy(user.incapacitated) && InReach(user, target);
 
-    /// <summary>The range a ceiling click enforces (the hover's prompt follows it, DV691): the cell over the user's tile or the next one, on its level.</summary>
-    public static async DmTask<bool> InReach(mob_living user, turf target)
-        => Dm.eq(user.z, target.z) && Dm.num(get_dist(user, target)) <= 1 && Dm.truthy(await user.Adjacent(target));
+    /// <summary>The range a ceiling click enforces (the hover's prompt follows it, DV691): a hand's (<see cref="Reach"/>), to the nearest point of the cell's underside.</summary>
+    public static bool InReach(mob_living user, turf target)
+        => Reach.Touches(user, target, Reach.PointOn(target, user, 1, LevelHeight.Pixels(World.Current) - 1));
 }

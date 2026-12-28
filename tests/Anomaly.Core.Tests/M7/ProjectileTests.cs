@@ -84,7 +84,7 @@ public class ProjectileTests
         // (17 pixels out, MUZZLE_EFFECT_PIXEL_INCREMENT) to the impact on the wall's face
         matrix m = r.In(() => tracers[0].transform as matrix);
         Assert.InRange(m.e, -0.01f, 0.01f);
-        Assert.InRange(m.b * ICON_SIZE_ALL, (Width - From - 1) * ICON_SIZE_ALL - 17 - 1, (Width - From) * ICON_SIZE_ALL);
+        Assert.Equal((Width - From) * ICON_SIZE_ALL - 16f - 17f, m.b * ICON_SIZE_ALL, 0.1f);
         Assert.Equal("emitter", r.In(() => tracers[0].icon_state));
         Assert.Equal(GAME_PLANE, r.In(() => tracers[0].plane));
         obj_effect_projectile_muzzle_laser_emitter muzzle = Assert.Single(All<obj_effect_projectile_muzzle_laser_emitter>(r));

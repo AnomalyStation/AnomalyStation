@@ -17,7 +17,7 @@ public sealed class PictureMask(int width, int height, int dirs, byte[] bits)
 
     internal byte[] Bits { get; } = bits;
 
-    private readonly (int First, int Last)?[] _rows = new (int, int)?[dirs];
+    private readonly (int First, int Last)?[] _rows = new (int, int)?[dirs], _columns = new (int, int)?[dirs];
 
     /// <summary>The lowest and the highest row with a drawn pixel, counted from the bottom; -1 and -1 for a picture with none.</summary>
     public (int First, int Last) Rows(int dir)
@@ -34,6 +34,24 @@ public sealed class PictureMask(int width, int height, int dirs, byte[] bits)
                     break;
                 }
         _rows[dir] = (first, last);
+        return (first, last);
+    }
+
+    /// <summary>The leftmost and the rightmost column with a drawn pixel; -1 and -1 for a picture with none.</summary>
+    public (int First, int Last) Columns(int dir)
+    {
+        if (_columns[dir] is { } known)
+            return known;
+        int first = -1, last = -1;
+        for (int x = 0; x < Width; x++)
+            for (int y = 0; y < Height; y++)
+                if (Seen(dir, x, y))
+                {
+                    first = first < 0 ? x : first;
+                    last = x;
+                    break;
+                }
+        _columns[dir] = (first, last);
         return (first, last);
     }
 

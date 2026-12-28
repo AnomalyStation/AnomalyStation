@@ -58,6 +58,26 @@ public partial class datum_timed_action : datum
     /// DEVIATION(DV348): the player whose held button keeps a DO_AFTER_HOLD action going; null for any other action and for a mob with no player
     public client holder;
 
+    /// <summary>DEVIATION(DV2004): moving half a metre from where it began cancels it (tile pixels): tg's cancels on leaving the tile, so by a step of a centimetre at its edge.</summary>
+    private const double StillPixels = 8;
+
+    // Where the user and the targets were when it began (those that stood on a turf).
+    private readonly Dictionary<atom_movable, (double X, double Y, int Z)> dm_places = new();
+
+    private void NotePlace(atom thing)
+    {
+        if (thing is atom_movable { loc: turf } body && Bodies.PlaceOf(World.Current, body) is var (x, y, z, _))
+            dm_places[body] = (x, y, z);
+    }
+
+    private bool Stayed(atom_movable thing)
+    {
+        if (thing.loc is not turf || !dm_places.TryGetValue(thing, out (double X, double Y, int Z) began))
+            return false;
+        (double x, double y, int z, _) = Bodies.PlaceOf(World.Current, thing);
+        return z == began.Z && (x - began.X) * (x - began.X) + (y - began.Y) * (y - began.Y) <= StillPixels * StillPixels;
+    }
+
     // tg: code/datums/timed_actions.dm:24
     [DmParams("user", "targets", "delay", "show_progress", "timed_action_flags", "extra_checks", "cog_icon", "cog_iconstate", "bar_override")]
     public override async DmTask New(params object[] __extra)
@@ -122,6 +142,7 @@ public partial class datum_timed_action : datum
         }
         progressbar = null;
         cogbar = null;
+        dm_places.Clear();
         extra_checks = null;
         holder = null;
         STOP_PROCESSING(SStimed_actions, this);
@@ -135,7 +156,10 @@ public partial class datum_timed_action : datum
         RegisterSignal(user, COMSIG_QDELETING, nameof(on_user_deleted));
 
         if (!Dm.truthy(Dm.bitand(timed_action_flags, IGNORE_USER_LOC_CHANGE)))
+        {
             RegisterSignal(user, COMSIG_MOVABLE_MOVED, nameof(on_user_moved));
+            NotePlace(user);
+        }
 
         if (!Dm.truthy(Dm.bitand(timed_action_flags, IGNORE_INCAPACITATED)))
             RegisterSignal(user, SIGNAL_ADDTRAIT(TRAIT_INCAPACITATED), nameof(on_user_incapacitated));
@@ -156,7 +180,10 @@ public partial class datum_timed_action : datum
                 continue;
             RegisterSignal(target, COMSIG_QDELETING, nameof(on_target_deleted));
             if (!Dm.truthy(Dm.bitand(timed_action_flags, IGNORE_TARGET_LOC_CHANGE)))
+            {
                 RegisterSignal(target, COMSIG_MOVABLE_MOVED, nameof(on_target_moved));
+                NotePlace(target);
+            }
         }
     }
 
@@ -204,6 +231,18 @@ public partial class datum_timed_action : datum
         {
             cancel();
             return null;
+        }
+
+        foreach (atom_movable moved in dm_places.Keys)
+        {
+            if (QDELETED(moved) || moved.loc is not turf || Stayed(moved)) // (what is no more on the floor has told of its move)
+                continue;
+            if (moved == user)
+                on_user_moved(moved);
+            else
+                on_target_moved(moved);
+            if (status != ACTION_WORKING)
+                return null;
         }
 
         if (Dm.truthy(extra_checks) && !Dm.truthy(extra_checks.InvokeAsync()))
@@ -283,7 +322,7 @@ public partial class datum_timed_action : datum
     [SignalHandler]
     public virtual void on_user_moved(datum source = null, atom old_loc = null, object dir = null, object forced = null, DmList old_locs = null)
     {
-        if (user.loc == old_loc)
+        if (user.loc == old_loc || Stayed(user))
             return;
 
         // DEVIATION(DV348): a held action, like tg's drifter, goes on while its user stays beside the target
@@ -307,7 +346,7 @@ public partial class datum_timed_action : datum
     [SignalHandler]
     public virtual void on_target_moved(atom_movable source = null, atom old_loc = null, object dir = null, object forced = null, DmList old_locs = null)
     {
-        if (source.loc == old_loc)
+        if (source.loc == old_loc || Stayed(source))
             return;
 
         if (source.drift_handler == null || !Dm.truthy(Waiting.NoSleep(source.Adjacent(user))))

@@ -81,13 +81,18 @@ public sealed class FlightSeam
         public datum_thrownthing Throw;
         public bool Bridging; // the seam is moving it through tg now: its own Moved does not end it
         public bool Centring; // a big thing's last slide onto its tile's middle (no tg moves)
+        public Aim? Aimed; // DV2005: the crosshair a player threw it by
+        public double Raise, LetGoAt, ArrivesAt; // DV2005: how far under the crosshair's line it was let go, and when that is made up
         public float ImpactLevels; // DV435: tg's fall it is in: the levels fallen, tg's zImpact due at the floor it falls to (0: none)
         public turf ImpactFrom; // DV435: the turf it fell from (zImpact's prev_turf)
     }
 
+    // DV94's camera aim of a click (absolute tile pixels, degrees), and how many ticks ago the player saw what it is on (DV527).
+    private readonly record struct Aim(long Tick, double East, double North, double Up, double Yaw, double Pitch, float Rewind);
+
     private readonly SortedDictionary<long, Body> _bodies = new();
     private readonly Dictionary<long, atom_movable> _announced = new();
-    private readonly Dictionary<long, (long Tick, double East, double North, double Up, double Yaw, double Pitch)> _aims = new();
+    private readonly Dictionary<long, Aim> _aims = new();
 
     /// <summary>The world's seam; the first use adds the flight phase and the hash contributor.</summary>
     public static FlightSeam Of(World world) => world.GetExtension(static w =>
@@ -123,7 +128,7 @@ public sealed class FlightSeam
         if (clicker == null || !ClientSeam.TryReadAim(modifiers, out double east, out double north, out double up, out double yaw, out double pitch))
             return;
         World world = World.Current;
-        Of(world)._aims[clicker.dm_id] = (world.Tick, east, north, up, yaw, pitch);
+        Of(world)._aims[clicker.dm_id] = new Aim(world.Tick, east, north, up, yaw, pitch, ClientSeam.ReadRewind(modifiers));
     }
 
     /// <summary>tg moved <paramref name="thing"/> itself (a pick-up, a push, a teleport): the seam lets it go and its rest point is gone.</summary>
@@ -165,8 +170,8 @@ public sealed class FlightSeam
             body = seam.Launch(tt, world);
         tt.last_move = world.Time;
 
-        // tg: to catch sneaky things moving on our tile while we slept (throwing.dm:150-158)
-        if (Dm.truthy(tt.dist_travelled) && await seam.HitOnTile(tt))
+        // tg: to catch sneaky things moving on our tile while we slept (throwing.dm:150-158); a thrown item's own way meets them (ThrowLine)
+        if (Dm.truthy(tt.dist_travelled) && !ThrowLine.Decides(am) && await seam.HitOnTile(tt))
             return;
         await seam.Advance(body, world.Tick);
     }
@@ -177,8 +182,7 @@ public sealed class FlightSeam
         double now = world.Tick - 1; // as if let go at the tick's start, so the first tick (quickstart) already moves it
         (double sx, double sy, double sl) = PointNow(am, world.Tick);
         atom thrower = tt.get_thrower() as atom;
-        (long Tick, double East, double North, double Up, double Yaw, double Pitch) aim = default;
-        bool aimed = thrower is mob tm && _aims.TryGetValue(tm.dm_id, out aim) && world.Tick - aim.Tick <= 1;
+        Aim? aimed = thrower is mob tm && _aims.TryGetValue(tm.dm_id, out Aim aim) && world.Tick - aim.Tick <= 1 ? aim : null;
         bool fromHand = false;
         if (thrower is mob_living m && ReferenceEquals(get_turf(m), get_turf(am)) && !_bodies.ContainsKey(am.dm_id))
         {
@@ -188,11 +192,11 @@ public sealed class FlightSeam
             else
                 (sx, sy) = (Dm.num(m.x), Dm.num(m.y));
             bool lying = m.body_position == LYING_DOWN;
-            sl = aimed ? Math.Clamp(aim.Up - 4, 2, CeilingPixels) : lying ? LyingHandPixels : HandPixels;
+            sl = aimed is { } eye ? Math.Clamp(eye.Up - 4, 2, CeilingPixels) : lying ? LyingHandPixels : HandPixels;
         }
 
         atom target = tt.initial_target?.resolve() as atom ?? tt.target_turf;
-        (double px, double py, double pl) = TargetPoint(target, aimed, aim);
+        (double px, double py, double pl) = TargetPoint(world, target, (int)Dm.num(am.z), aimed);
         if (ismob(am))
             pl = Math.Min(pl, CeilingOf(am)); // a body's point is its feet: at most its headroom under the ceiling
         double dx = px - sx, dy = py - sy;
@@ -224,6 +228,10 @@ public sealed class FlightSeam
             Kind = Kind.Throw,
             Throw = tt,
             Clock = now,
+            Aimed = aimed,
+            Raise = fromHand && aimed is { } sight ? Math.Max(0, sight.Up - sl) : 0,
+            LetGoAt = now,
+            ArrivesAt = now + ticks,
             Arc = new FlightArc(now, (float)sx, (float)sy, (int)Dm.num(am.z), (float)sl, (float)(dx / ticks), (float)(dy / ticks), (float)vl, (float)g),
         };
         _bodies[am.dm_id] = body;
@@ -231,30 +239,42 @@ public sealed class FlightSeam
         return body;
     }
 
-    // Where the throw goes: the crosshair's point on the target (DV94's aim of the click), else the target's middle (a mob's at its height)
-    private static (double X, double Y, double Lift) TargetPoint(atom target, bool aimed, (long Tick, double East, double North, double Up, double Yaw, double Pitch) aim)
+    // Where the throw goes: the crosshair's point on the target (DV94's aim of the click), else the target's middle (a mob's at its height). The height is over the
+    // floor of level z, on whichever level the target is.
+    private static (double X, double Y, double Lift) TargetPoint(World world, atom target, int z, Aim? aimed)
     {
         double tx = Dm.num(target?.x), ty = Dm.num(target?.y);
-        if (target is atom_movable tm && !tm.dm_flight.IsNone && !tm.dm_flight.IsMoving)
+        turf on = get_turf(target);
+        double over = on == null ? 0 : (Dm.num(on.z) - z) * LevelPixels;
+        if (target is mob_living or obj_vehicle && target.loc is turf)
+        {
+            (double bx, double by, _, _) = Bodies.PlaceOf(world, (atom_movable)target);
+            (tx, ty) = (bx / FlightArc.PixelsPerTile, by / FlightArc.PixelsPerTile);
+        }
+        else if (target is atom_movable tm && !tm.dm_flight.IsNone && !tm.dm_flight.IsMoving)
             (tx, ty) = (tm.dm_flight.X0, tm.dm_flight.Y0);
         double lift = target is mob_living ml ? (ml.body_position == LYING_DOWN ? LyingTargetPixels : MobTargetPixels) : 0;
-        if (!aimed)
-            return (tx, ty, lift);
-        double yaw = aim.Yaw * Math.PI / 180, pitch = aim.Pitch * Math.PI / 180;
+        if (aimed is not { } aim)
+            return (tx, ty, over + lift);
+        double yaw = aim.Yaw * Math.PI / 180, pitch = aim.Pitch * Math.PI / 180, eye = aim.Up - over;
         double ex = aim.East / FlightArc.PixelsPerTile, ey = aim.North / FlightArc.PixelsPerTile; // the eye, tiles
         double ux = Math.Sin(yaw), uy = Math.Cos(yaw);
         double along;
         if (target is turf t && !Dm.truthy(t.density) && aim.Pitch < -1)
         {
             // the floor the crosshair is on: where its ray meets the floor, kept on that tile
-            along = aim.Up / Math.Tan(-pitch) / FlightArc.PixelsPerTile;
+            along = Math.Max(0, eye) / Math.Tan(-pitch) / FlightArc.PixelsPerTile;
             double fx = Math.Clamp(ex + ux * along, tx - 0.49, tx + 0.49), fy = Math.Clamp(ey + uy * along, ty - 0.49, ty + 0.49);
-            return (fx, fy, 0);
+            return (fx, fy, over);
         }
-        // a thing or a wall: the crosshair's point as far off as its middle
+        // a thing or a wall: the crosshair's point on its shape where the player saw it, or as far off as its middle when the line passes beside that
+        (double, double, int)? seen = aim.Rewind > 0 && on != null && target is atom_movable
+            && ShotRewind.TryPointAt(world, target.dm_id, world.Tick - aim.Rewind, out double sx, out double sy, out int sz) && sz == (int)Dm.num(on.z) ? (sx, sy, sz) : null;
+        if (on != null && Reach.PointOf(world, target, seen, ShotGeometry.ToMetres(aim.East, aim.North, eye), aim.Yaw, aim.Pitch) is { } point)
+            return ((point.X + 1) / 2, (1 - point.Z) / 2, over + Math.Clamp(point.Y * PixelsPerMetre, 0, CeilingPixels));
         along = Math.Sqrt((tx - ex) * (tx - ex) + (ty - ey) * (ty - ey));
-        double up = Math.Clamp(aim.Up + along * FlightArc.PixelsPerTile * Math.Tan(pitch), 0, CeilingPixels);
-        return (ex + ux * along, ey + uy * along, target is mob_living ? up : Math.Max(lift, up));
+        double up = Math.Clamp(eye + along * FlightArc.PixelsPerTile * Math.Tan(pitch), 0, CeilingPixels);
+        return (ex + ux * along, ey + uy * along, over + (target is mob_living ? up : Math.Max(lift, up)));
     }
 
     // tg: throwing.dm:150-158, the obstacle check at a tick's start
@@ -321,11 +341,27 @@ public sealed class FlightSeam
             double tf = LiftTime(arc, body.Clock, lift, floor, down: true);
             bool roofed = Roofed(here);
             double tc = roofed ? LiftTime(arc, body.Clock, lift, CeilingOf(am), down: false)
-                : GET_TURF_ABOVE(here) is turf ? LiftTime(arc, body.Clock, lift, FlightArc.PixelsPerTile, down: false)
+                : GET_TURF_ABOVE(here) is turf ? LiftTime(arc, body.Clock, lift, LevelPixels, down: false)
                 : double.PositiveInfinity; // nothing above (outside the station): nothing stops it
             double next = Math.Min(Math.Min(tx, ty), Math.Min(tf, tc));
             if (body.Centring)
                 next = double.PositiveInfinity; // within its own tile, no events
+
+            // DEVIATION(DV2005): the first thing its way meets, not what shares its tile
+            if (body.Throw is { } thrown && ThrowLine.Decides(am))
+            {
+                if (await ThrowLine.First(thrown, here, WayAt(body, body.Clock), WayAt(body, Math.Min(next, until)), body.Aimed != null, body.Aimed?.Rewind ?? 0, ahead: false) is { } met)
+                {
+                    await Hit(body, met.Thing, body.Clock + met.At / (Math.Sqrt(vx * vx + vy * vy) * FlightArc.PixelsPerTile), WallMargin);
+                    continue;
+                }
+                // what it was thrown at and has not met (an item, a sign: they have no shape) is hit where the flight over its tile ends
+                if (next <= until && next != tc && thrown.initial_target?.resolve() is obj aim && aim.loc == here && !Dm.truthy(Dm.bitand(aim.pass_flags_self, LETPASSTHROW)))
+                {
+                    await Hit(body, aim, Math.Max(body.Clock, next), next == tf ? 0 : WallMargin);
+                    continue;
+                }
+            }
 
             if (next > until)
             {
@@ -453,6 +489,20 @@ public sealed class FlightSeam
                 StopAt(body, x, y, lift, Math.Min(vl, 0), dirX, dirY);
             return;
         }
+        // DEVIATION(DV2005): it falls down before the tile of a dense thing its way leads into, or to the floor beside
+        if (tt != null && ThrowLine.Decides(am))
+        {
+            double leaves = Math.Min(EdgeTime(body.Arc, body.Clock, x, vx, (int)Dm.num(to.x), true), EdgeTime(body.Arc, body.Clock, y, vy, (int)Dm.num(to.y), false));
+            double lands = LiftTime(body.Arc, body.Clock, lift, FloorLift(to), down: true);
+            atom before = (await ThrowLine.First(tt, to, WayAt(body, body.Clock), WayAt(body, Math.Min(leaves, lands)), body.Aimed != null, 0, ahead: true))?.Thing;
+            if (before != null || lands < leaves && Dm.each<atom_movable>(to).Any(a => KeepsOff(a, (obj_item)am)))
+            {
+                await (before != null ? Finalize(tt, TRUE, before, bump: true) : Finalize(tt));
+                if (_bodies.ContainsKey(am.dm_id) && ReferenceEquals(am.loc, from))
+                    StopAt(body, x, y, lift, Math.Min(vl, 0), dirX, dirY);
+                return;
+            }
+        }
         body.Bridging = true;
         try
         {
@@ -475,7 +525,7 @@ public sealed class FlightSeam
             if (fell > 0)
             {
                 // tg's own fall as it entered (open space under a thing no throw holds): it falls on from where it was
-                Fall(body, x, y, lift + fell * FlightArc.PixelsPerTile, vx, vy, vl, now);
+                Fall(body, x, y, lift + fell * LevelPixels, vx, vy, vl, now);
                 return;
             }
             fell = LevelsBelow(now, from);
@@ -491,7 +541,7 @@ public sealed class FlightSeam
             {
                 if (tt == null && ReferenceEquals(still, from))
                     am.dm_slide_stop = StopKey(from, dir);
-                StopAt(body, x, y, lift + LevelsBelow(still, from) * FlightArc.PixelsPerTile, Math.Min(vl, 0), dirX, dirY);
+                StopAt(body, x, y, lift + LevelsBelow(still, from) * LevelPixels, Math.Min(vl, 0), dirX, dirY);
             }
             return;
         }
@@ -499,7 +549,7 @@ public sealed class FlightSeam
         {
             tt.dist_travelled++;
             atom_movable actual_target = tt.initial_target?.resolve() as atom_movable;
-            if (Dm.truthy(actual_target) && !Dm.truthy(Dm.bitand(actual_target.pass_flags_self, LETPASSTHROW)) && actual_target.loc == am.loc)
+            if (Dm.truthy(actual_target) && !ThrowLine.Decides(am) && !Dm.truthy(Dm.bitand(actual_target.pass_flags_self, LETPASSTHROW)) && actual_target.loc == am.loc)
             {
                 await Finalize(tt, TRUE, actual_target);
                 return;
@@ -520,6 +570,29 @@ public sealed class FlightSeam
         }
         if (gravity != (body.Arc.Gravity > 0))
             Restart(body, x, y, body.Arc.Z, lift, vx, vy, gravity ? vl : 0, gravity ? Gravity(World.Current) : 0);
+    }
+
+    // What an item does not come to rest under or inside of (OutputSeam would have to move it off).
+    private static bool KeepsOff(atom_movable thing, obj_item item) => OutputSeam.MayBlock(thing, item) && thing is not (obj_structure_rack or obj_structure_closet { opened: not 0f });
+
+    // DV2005: a thrown item met something on the tile it is over: tg's hit, and it falls a little before it.
+    private async DmTask Hit(Body body, atom thing, double when, double margin)
+    {
+        body.Clock = when;
+        (double x, double y, double lift) = body.Arc.At(when);
+        (double vx, double vy, double vl) = body.Arc.VelocityAt(when);
+        double pace = Math.Sqrt(vx * vx + vy * vy), back = pace > 0 ? margin / pace : 0;
+        double tileX = Dm.num(body.Thing.x), tileY = Dm.num(body.Thing.y);
+        Restart(body, Math.Clamp(x - vx * back, tileX - 0.49, tileX + 0.49), Math.Clamp(y - vy * back, tileY - 0.49, tileY + 0.49), body.Arc.Z, lift, 0, 0, Math.Min(vl, 0), body.Arc.Gravity);
+        await Finalize(body.Throw, TRUE, thing, bump: Dm.truthy(thing.density));
+    }
+
+    // DV2005: a point of a throw's way, on the crosshair's own line: a player's hand lets a thing go a little under the eye, or it would fly through the view.
+    private static ThrowLine.Point WayAt(Body body, double clock)
+    {
+        (double x, double y, double lift) = body.Arc.At(clock);
+        double left = Math.Max(0, (body.ArrivesAt - clock) / Math.Max(1e-6, body.ArrivesAt - body.LetGoAt));
+        return new ThrowLine.Point(x * FlightArc.PixelsPerTile, y * FlightArc.PixelsPerTile, lift + body.Raise * left);
     }
 
     // A tile and a way out of it, as one number (atom_movable.dm_slide_stop)
@@ -604,7 +677,7 @@ public sealed class FlightSeam
                 Drop(body);
                 return;
             }
-            Restart(body, x, y, (int)Dm.num(below.z), lift + FlightArc.PixelsPerTile, vx, vy, vl, body.Arc.Gravity, body.Arc.Friction);
+            Restart(body, x, y, (int)Dm.num(below.z), lift + LevelPixels, vx, vy, vl, body.Arc.Gravity, body.Arc.Friction);
             return;
         }
         if (body.Throw is datum_thrownthing tt)
@@ -639,16 +712,19 @@ public sealed class FlightSeam
                 Drop(body);
                 return;
             }
-            Restart(body, x, y, (int)Dm.num(above.z), lift - FlightArc.PixelsPerTile, vx, vy, vl, body.Arc.Gravity, body.Arc.Friction);
+            Restart(body, x, y, (int)Dm.num(above.z), lift - LevelPixels, vx, vy, vl, body.Arc.Gravity, body.Arc.Friction);
             return;
         }
         Restart(body, x, y, body.Arc.Z, Math.Min(lift, CeilingOf(am)), vx, vy, -Math.Abs(vl) * CeilingBounce, body.Arc.Gravity, body.Arc.Friction);
     }
 
+    // The height of a level (tile pixels)
+    private static float LevelPixels => ShotGeometry.CeilingPixels;
+
     private static double CeilingOf(atom_movable am) => ismob(am) ? CeilingPixels - MobHeadroomPixels : CeilingPixels;
 
     // tg's finalize (waitfor = FALSE), with the seam holding the body: what it does to the thing decides where it rests
-    private async DmTask Finalize(datum_thrownthing tt, float? hit = null, object target = null)
+    private async DmTask Finalize(datum_thrownthing tt, float? hit = null, object target = null, bool bump = false)
     {
         atom_movable am = tt.thrownthing;
         if (am == null)
@@ -659,7 +735,12 @@ public sealed class FlightSeam
             body.Bridging = true;
         try
         {
-            tt.finalize(hit, target);
+            if (bump)
+                await am.Bump(target as atom); // tg's own end of a throw at what stands in its way (atoms_movable.dm:991), which something may take over
+            if (!bump)
+                tt.finalize(hit, target);
+            else if (ReferenceEquals(am.throwing, tt))
+                tt.finalize();
         }
         finally
         {
@@ -685,7 +766,7 @@ public sealed class FlightSeam
         {
             // zFall took it down (an end over open space): it falls the rest of the way from where it was
             if (before != null && Dm.num(now.x) == Dm.num(before.x) && Dm.num(now.y) == Dm.num(before.y) && Dm.num(now.z) < Dm.num(before.z))
-                lift += (Dm.num(before.z) - Dm.num(now.z)) * FlightArc.PixelsPerTile;
+                lift += (Dm.num(before.z) - Dm.num(now.z)) * LevelPixels;
             else
             {
                 Drop(body);
@@ -797,7 +878,7 @@ public sealed class FlightSeam
         for (turf t = here; levels < 64 && OpenBelow(thing, t) && GET_TURF_BELOW(t) is turf below; t = below)
             levels++;
         (_, _, double lift) = body.Arc.At(body.Clock);
-        double at = LiftTime(body.Arc, body.Clock, lift, -levels * FlightArc.PixelsPerTile, down: true);
+        double at = LiftTime(body.Arc, body.Clock, lift, -levels * LevelPixels, down: true);
         if (double.IsInfinity(at))
             return 0;
         return (short)Math.Clamp(Math.Ceiling(at - World.Current.Tick) + 1, 1, short.MaxValue);
@@ -853,7 +934,7 @@ public sealed class FlightSeam
         }
         body.Kind = body.Throw != null ? Kind.Throw : Kind.Fall;
         body.Centring = false;
-        seam.Restart(body, x, y, below, lift + (z - below) * FlightArc.PixelsPerTile, vx, vy, vl, Gravity(world));
+        seam.Restart(body, x, y, below, lift + (z - below) * LevelPixels, vx, vy, vl, Gravity(world));
         (body.ImpactLevels, body.ImpactFrom) = (levels, from);
     }
 

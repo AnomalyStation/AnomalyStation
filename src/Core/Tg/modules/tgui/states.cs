@@ -136,18 +136,11 @@ public partial class mob_living : mob
                 return UI_INTERACTIVE;
         }
 
-        float dist = get_dist(src_object, this);
         // If the object is obscured or too far away, close it.
-        if (dist > 5 || (Dm.truthy(viewcheck) && !Dm.@in(src_object, view(5, this))))
-            return UI_CLOSE;
         // Disable if further than 2 tiles
-        if (dist > 2)
-            return UI_DISABLED;
         // Update but block interactions if further than a tile away
-        if (dist > 1)
-            return UI_UPDATE;
         // Open and interact if 1-0 tiles away.
-        return UI_INTERACTIVE;
+        return Reach.WindowAt(this, src_object, Dm.truthy(viewcheck)); // DEVIATION(DV2004): its tiles in metres, on another floor through an opening too
     }
 }
 

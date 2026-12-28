@@ -95,7 +95,7 @@ public partial class obj_machinery_field_generator : obj_machinery_field
             to_chat(user, span_warning(I18n.T(Tx.needs_to_be_firmly_secured_to_the, this)));
             return null;
         }
-        if (get_dist(this, user) > 1)//Need to actually touch the thing to turn it on
+        if (!Reach.IsNear(user, this))//Need to actually touch the thing to turn it on
             return null;
         if (Dm.num(active) >= FG_CHARGING)
         {

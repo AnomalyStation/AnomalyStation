@@ -599,8 +599,9 @@ public partial class EntityLayer : Node3D
                 e.LiesOnTop = true;
             }
             // DEVIATION(DV154): a standing mob on a table, a crate or another structure he climbed stands on its top (tg's elevation); a rider
-            // (DV890), lying or not, is raised with his carrier's tile
-            else if (StandOn != null && e.Entity.IsMob() && (e.Mount != null || !PostureBits.IsLying(pose.Posture)) && !PostureBits.IsIncorporeal(pose.Posture)
+            // (DV890), lying or not, is raised with his carrier's tile; one buckled to a machine gun or a spike stands beside it, not on it
+            else if (StandOn != null && e.Entity.IsMob() && !PostureBits.IsIncorporeal(pose.Posture)
+                && (e.Mount != null || !PostureBits.IsLying(pose.Posture) && !PostureBits.IsBuckled(e.Entity.State.Posture))
                 && StandOn((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), out float standHeight)
                 && (e.Entity.Id == ownId ? OwnCanStandOn?.Invoke() != false : PlayerSpritePose.StandsOnTop(_replica, e.Entity.State, stood)))
             {
@@ -1200,7 +1201,7 @@ public partial class EntityLayer : Node3D
             bool faceUp = turnedFaceUp ?? (e.LiesOnTop || PostureBits.IsLimp(pose.Posture));
             dir = !playerBody
                 ? BillboardMath.ChooseLyingDir(yaw, pose.X, pose.Y, viewerX, viewerY, Textures.Directions(tables, appearance), PostureBits.IsLimp(pose.Posture), lyingBuckled, turnedFaceUp)
-                : Textures.Directions(tables, appearance) > 1 ? PlayerSpritePose.CardDir(card, lyingAngle, faceUp) : ByondDir.South;
+                : Textures.Directions(tables, appearance) > 1 ? LyingPose.DirOf(card, lyingAngle, faceUp) : ByondDir.South;
         }
         else if (liesFlat || (!e.Entity.HasPos && !e.Entity.IsMob()) || !hasViewer) // a mob with an AI has no capsule, only its dir, and is seen from each side too (its yaw is the dir's)
             dir = pose.Dir == 0 ? ByondDir.South : pose.Dir;

@@ -94,9 +94,6 @@ public static class ThingsGrid
     /// <summary>The number drawn in the corner of visible place <paramref name="visible"/>: 1 to 9 on the first nine, 0 (none) after.</summary>
     public static int NumberOf(int visible) => visible >= 0 && visible < Numbered ? visible + 1 : 0;
 
-    /// <summary>Whether the player standing at (<paramref name="x"/>, <paramref name="y"/>, <paramref name="z"/>) is on the pile's tile or next to it.</summary>
-    public static bool InReach(int x, int y, int z, int pileX, int pileY, int pileZ) => z == pileZ && Math.Abs(x - pileX) <= 1 && Math.Abs(y - pileY) <= 1;
-
     /// <summary>
     /// The Nearby panel's rows shown: the rows its <paramref name="count"/> items fill at <paramref name="perRow"/> to a row (one with none), as many
     /// as <paramref name="room"/> pixels hold (cells of <paramref name="side"/>, <paramref name="gap"/> apart), and always at least one.

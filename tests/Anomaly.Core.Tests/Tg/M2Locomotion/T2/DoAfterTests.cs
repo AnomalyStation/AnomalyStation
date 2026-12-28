@@ -14,8 +14,8 @@ namespace Anomaly.Core.Tests.Tg.M2Locomotion.T2;
 /// <summary>
 /// do_after and the bridge (move-chain.md section 8; scope 2l "do_after cancelled by a crossing"): a timed action listens to
 /// COMSIG_MOVABLE_MOVED on its user and cancels when the user's loc changed (timed_actions.dm:169, on_user_moved: "if the
-/// loc is still the old one, return"), unless the action ignores the user's loc. A capsule crossing is tg's real Move, so
-/// it cancels; moving inside a tile does not; a slide that tg made (the Move happened before) raises no second Moved.
+/// loc is still the old one, return"), unless the action ignores the user's loc. Here half a metre from where it began counts
+/// instead of the tile; a slide that tg made (the Move happened before) raises no second Moved.
 /// One second is 10 ds, 20 ticks. The progress bar of a player's do_after is a deferred leaf (DV13), so no action shows one.
 /// </summary>
 public class DoAfterTests
@@ -53,15 +53,22 @@ public class DoAfterTests
     }
 
     [Fact]
-    public void WalkingWithinATileDoesNotCancelIt()
+    public void HalfAMetreOfWalkingWithinATileCancelsItAndLessDoesNot()
     {
         var (r, user, target) = Setup(1002);
         DoAfterCall call = Begin(r, user, target);
-        r.Go(user, 127, 0, East, 1); // 85 subunits: inside the tile
-        r.Go(user, -127, 0, East, 1);
+        r.Go(user, 70, 0, East, 1); // 47 subunits: 0.37 m
         r.Go(user, 0, 0, East, 25);
         Assert.True(call.Done);
         AssertNumber(TRUE, call.Result);
+        r.Go(user, -127, 0, East, 1); // back past the middle, to rest
+        r.Go(user, 0, 0, East, 5);
+
+        call = Begin(r, user, target);
+        r.Go(user, 127, 0, East, 1); // 85 subunits: 0.66 m, inside the tile
+        r.Go(user, 0, 0, East, 2);
+        Assert.True(call.Done);
+        AssertNumber(FALSE, call.Result);
         Assert.Equal((5, 5, 1), r.LocOf(user));
         r.AssertNoRuntimes();
     }
@@ -131,9 +138,10 @@ public class DoAfterTests
     public void ARefusedCrossingDoesNotCancelItBecauseTheUserDidNotMove()
     {
         var (r, user, target) = Setup(1007);
-        DoAfterCall call = Begin(r, user, target);
         r.In(() => On(user, COMSIG_MOVABLE_PRE_MOVE, "veto", 1, result: COMPONENT_MOVABLE_BLOCK_PRE_MOVE));
-        r.Go(user, 127, 0, East, 8); // pressing into a vetoed border, tick after tick
+        r.Go(user, 127, 0, East, 4); // up to the vetoed border
+        DoAfterCall call = Begin(r, user, target);
+        r.Go(user, 127, 0, East, 8); // pressing into it, tick after tick
         Assert.False(call.Done);
         r.Go(user, 0, 0, East, 20);
         Assert.True(call.Done);
@@ -146,8 +154,9 @@ public class DoAfterTests
     public void APressAgainstAWallDoesNotCancelIt()
     {
         var (r, user, target) = Setup(1008, x: 15, y: 8);
+        r.Go(user, 127, 0, East, 4); // up to the wall
         DoAfterCall call = Begin(r, user, target);
-        r.Go(user, 127, 0, East, 12); // bumping the wall at the move delay for 0.6 s
+        r.Go(user, 127, 0, East, 12); // bumping it at the move delay for 0.6 s
         Assert.False(call.Done);
         r.Go(user, 0, 0, East, 20);
         AssertNumber(TRUE, call.Result);

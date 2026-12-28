@@ -1,12 +1,16 @@
 using System.Linq;
 using System.IO;
+using System.Numerics;
 using System.Text;
+using Anomaly.Client.Shared;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
 using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using ShapePart = Anomaly.Shapes.ShapePart;
 
 namespace Anomaly.Core.Tg;
 
@@ -448,12 +452,29 @@ public static class ShotGeometry
         // tg: impact()'s ricochet block (projectile.dm:487)
         p.on_ricochet(here);
         p.impacted = Dm.list();
+        p.dm_passed = null;
         p.ignore_source_check = TRUE;
         p.maximum_range = max(0, Dm.sub(p.maximum_range, p.reflect_range_decrease));
         p.ricochet_chance *= p.ricochet_decay_chance;
         p.damage = Dm.num(p.damage) * p.ricochet_decay_damage;
         p.stamina *= p.ricochet_decay_damage;
         p.range = Dm.num_or_null(p.maximum_range);
+        return true;
+    }
+
+    /// <summary>
+    /// DEVIATION(DV2003): a bullet turns up or down off the top or the underside of what its line met, by the limits of a ricochet (tg's shots are level). False
+    /// when it is too steep for one.
+    /// </summary>
+    internal static bool TurnOver(obj_projectile p)
+    {
+        if (Dm.truthy(p.ricochet_incidence_leeway) && Math.Atan(Math.Abs(p.dm_slope)) * 180.0 / Math.PI > p.ricochet_incidence_leeway)
+            return false;
+        Rebase(p);
+        p.dm_slope = -p.dm_slope;
+        p.dm_passed = null;
+        if (Dm.truthy(p.hitscan) && p.beam_points != null)
+            p.create_hitscan_point();
         return true;
     }
 
@@ -472,8 +493,8 @@ public static class ShotGeometry
 
     /// <summary>
     /// DEVIATION(DV96): a homing shot (tg's <c>process_homing</c>, which has just turned its heading) homes in 3D: its line starts again at its
-    /// point and height now, so the line the hits are found on (<see cref="Cross"/>) runs along its new heading, and its pitch turns toward
-    /// <paramref name="target"/>'s middle (a mob's, <see cref="UnaimedHeightPixels"/> over its floor) by at most <paramref name="turnDegrees"/>,
+    /// point and height now, so the line the hits are found on (<see cref="ShotLine"/>) runs along its new heading, and its pitch turns toward
+    /// <paramref name="target"/>'s middle (<see cref="MiddleOf"/>) by at most <paramref name="turnDegrees"/>,
     /// the turn tg allows its heading. Without the pitch a shot the cone threw up or down flew over or under the man it homed on.
     /// </summary>
     public static void Home(obj_projectile p, atom target, double turnDegrees)
@@ -482,25 +503,97 @@ public static class ShotGeometry
             return;
         Rebase(p);
         (double x, double y) = PointOf(p);
-        (double tx, double ty) = target is mob_living living ? (CentreOf(living, p).X, CentreOf(living, p).Y) : (Dm.num(at.x) * PixelsPerTile, Dm.num(at.y) * PixelsPerTile);
+        (double tx, double ty, double th) = MiddleOf(target);
         double distance = Math.Sqrt((tx - x) * (tx - x) + (ty - y) * (ty - y));
         if (distance < 1)
             return;
-        double rise = UnaimedHeightPixels + (Dm.num(at.z) - Dm.num(p.z)) * CeilingPixels - p.dm_origin_h;
+        double rise = th + (Dm.num(at.z) - Dm.num(p.z)) * CeilingPixels - p.dm_origin_h;
         double pitch = Math.Atan(p.dm_slope) * 180 / Math.PI, wanted = Math.Atan2(rise, distance) * 180 / Math.PI;
         p.dm_slope = SlopeOf(pitch + Math.Clamp(wanted - pitch, -turnDegrees, turnDegrees));
     }
 
-    /// <summary>An unaimed shot's line: level at <see cref="UnaimedHeightPixels"/> from its point now (tg's 2D shot, drawn at a mob's middle).</summary>
+    /// <summary>
+    /// The line of a shot no camera aimed (a creature's, a turret's, a spell's): from the middle of what fired it, <see cref="UnaimedHeightPixels"/> over what that
+    /// stands on, to the middle of its target. DEVIATION(DV2003): tg aims from tile to tile; both may stand anywhere on theirs, so the heading is turned by as much
+    /// as they stand beside their tiles' middles. A shot fired another way than at its target (a burst's side shots, an emitter) flies level.
+    /// </summary>
     public static void SetUnaimed(obj_projectile p)
     {
+        World world = World.Current;
+        var from = p.loc as turf;
+        var target = p.original as atom_movable;
+        bool aims = target != null && from != null && target.loc is turf on && on != from && on.z == from.z;
+        double tiles = aims ? Dm.num(get_angle(p, target.loc)) : 0; // as aim_projectile found it
+        double height = UnaimedHeightPixels;
+        var firer = p.firer as atom_movable;
+        if (firer?.loc is obj_vehicle_sealed cockpit) // a pilot's shot leaves the exosuit
+            firer = cockpit;
+        if (from != null && firer?.loc == from)
+        {
+            (double fx, double fy, _, _) = Bodies.PlaceOf(world, firer);
+            p.pixel_x = (float)Math.Clamp(p.pixel_x + fx - from.x * PixelsPerTile, -PixelsPerTile / 2, PixelsPerTile / 2);
+            p.pixel_y = (float)Math.Clamp(p.pixel_y + fy - from.y * PixelsPerTile, -PixelsPerTile / 2, PixelsPerTile / 2);
+            if (firer is mob or obj_vehicle)
+                height = Math.Min(height + Bodies.Under(world, firer, fx, fy, (int)from.z), CeilingPixels - 1);
+        }
         (double x, double y) = PointOf(p);
         p.dm_shot = true;
         p.dm_origin_x = (float)x;
         p.dm_origin_y = (float)y;
-        p.dm_origin_h = UnaimedHeightPixels;
+        p.dm_origin_h = (float)height;
         p.dm_slope = 0f;
+        if (!aims)
+            return;
+        double aside = Math.IEEERemainder(Dm.num(p.angle) - tiles, 360);
+        if (Math.Abs(aside) <= 45)
+            AimAt(p, target, aside);
     }
+
+    /// <summary>Turns a shot's line to the middle of a thing on its level, <paramref name="aside"/> degrees beside it.</summary>
+    public static void AimAt(obj_projectile p, atom_movable target, double aside = 0)
+    {
+        (double x, double y) = PointOf(p);
+        (double tx, double ty, double th) = MiddleOf(target);
+        double distance = Math.Sqrt((tx - x) * (tx - x) + (ty - y) * (ty - y));
+        if (distance < 1)
+            return;
+        Rebase(p);
+        p.set_angle((float)(Bearing(tx - x, ty - y) + aside));
+        p.dm_slope = (float)((th - p.dm_origin_h) / distance);
+    }
+
+    /// <summary>A point in absolute tile pixels and its height as the shapes count it: metres east, up from the level's floor and south (<see cref="ShapePart"/>).</summary>
+    internal static Vector3 ToMetres(double x, double y, double up) => new((float)(x / 16 - 1), (float)(up / 16), (float)(1 - y / 16));
+
+    /// <summary>The middle of what a shot is aimed at: absolute tile pixels, and the height over its level's floor.</summary>
+    internal static (double X, double Y, double H) MiddleOf(atom target)
+    {
+        World world = World.Current;
+        (double x, double y) = (Dm.num(target.x) * PixelsPerTile, Dm.num(target.y) * PixelsPerTile);
+        if (target is mob_living or obj_vehicle)
+        {
+            var body = (atom_movable)target;
+            (x, y, _, _) = Bodies.PlaceOf(world, body);
+            bool lying = body is mob_living living && DeadBasicLying.Lies(living);
+            // (a man's middle is known; the picture of anything else says how high its own is)
+            Anomaly.Shapes.BodyPicture picture = lying || body is mob_living_carbon_human ? null : Bodies.PictureOf(body, 2);
+            double middle = lying ? LyingMiddlePixels : picture != null ? (picture.Foot + picture.Height / 2) * 16 : UnaimedHeightPixels;
+            double under = lying ? Bodies.Under(world, body.loc as turf, x, y, lying: true, out _) : Bodies.Under(world, body, x, y, (int)body.z);
+            return (x + (picture?.East ?? 0f) * 16, y + (picture?.North ?? 0f) * 16, middle + under);
+        }
+        if (target is atom_movable thing && ShapeIndex.Of(world).Find(thing) is { Hit.Count: > 0 } solid)
+        {
+            (Vector3 low, Vector3 high) = solid.Hit[0].Bounds();
+            foreach (ShapePart part in solid.Hit)
+                (low, high) = (Vector3.Min(low, part.Bounds().Min), Vector3.Max(high, part.Bounds().Max));
+            Vector3 centre = (low + high) / 2;
+            return ((centre.X + 1) * 16, (1 - centre.Z) * 16, centre.Y * 16);
+        }
+        return (x + target.pixel_x, y + target.pixel_y, target is obj_item ? LyingMiddlePixels : UnaimedHeightPixels);
+    }
+
+    /// <summary>How high the middle of a body or an item on the floor is, tile pixels (0.25 m).</summary>
+    private const float LyingMiddlePixels = 4f;
 
     /// <summary>
     /// DEVIATION(DV96): tg's deviation <paramref name="deviation"/> (degrees, the sum of the gun's spread rolls) as a 3D cone: for an aimed
@@ -709,34 +802,140 @@ public static class ShotGeometry
     /// DEVIATION(DV95): where the shot's 3D line crosses <paramref name="target"/>'s picture: a carbon's body part (the zone, tg's
     /// <c>BODY_ZONE_*</c>, the hands counting as their arms), or a miss beside it. The picture stands at the mob's centre (its continuous
     /// position, else its tile's centre, plus its pixel offsets at the mob scale) facing back along the shot's heading, so the shooter
-    /// sees it so; a crossing behind the line's start misses.
+    /// sees it so; a crossing behind the line's start misses. A body on the floor or a bed is the card its shooter sees (<see cref="CrossCard"/>); for a shot
+    /// no camera aimed, a low box along its length.
     /// </summary>
-    public static Crossing Cross(obj_projectile p, mob_living target, out string zone)
+    public static Crossing Cross(obj_projectile p, mob_living target, out string zone) => Cross(p, target, out zone, out _, out _);
+
+    /// <summary>The same, with how far from the line's start it is (horizontal tile pixels) and the way the body faces there.</summary>
+    internal static Crossing Cross(obj_projectile p, mob_living target, out string zone, out double along, out Vector3 normal)
     {
-        zone = null;
+        (zone, along, normal) = (null, 0, default);
         if (target is not mob_living_carbon carbon || !HasBodyFrame(carbon))
             return Crossing.NotApplicable;
-        (double cx, double cy, byte mobYaw) = CentreOf(target, p);
+        World world = World.Current;
+        (double cx, double cy, int cz, byte mobYaw) = SeenAt(p, target);
         (double ux, double uy) = Heading(Dm.num(p.angle));
-        double along = (cx - p.dm_origin_x) * ux + (cy - p.dm_origin_y) * uy;
-        double px = p.dm_origin_x + ux * along, py = p.dm_origin_y + uy * along;
-        double lateral = (px - cx) * uy - (py - cy) * ux; // along the viewer's right, (uy, -ux)
-        double height = p.dm_origin_h + p.dm_slope * along;
-        // DV526: a mob on the stairs' flight is drawn lifted along it
-        turf standing = ShotRewind.TryPointFor(p, target, out _, out _, out int seenZ) ? locate((float)Math.Floor(cx / PixelsPerTile + 0.5), (float)Math.Floor(cy / PixelsPerTile + 0.5), seenZ) : target.loc as turf;
-        if (TryFlight(standing, cx, cy, out double lift, out _))
-            height -= lift;
+        var line = new ShotLine.Line(p.dm_origin_x, p.dm_origin_y, p.dm_origin_h, ux, uy, p.dm_slope, 0);
         bool lying = target.body_position == LYING_DOWN;
+        var mount = target.buckled as mob_living;
+        if (lying && mount == null && p.dm_aimed)
+            return CrossCard(world, carbon, Bodies.RestOf(world, carbon, cx, cy, cz, mobYaw), mobYaw, line, out zone, out along, out normal);
+        if (lying && mount == null && carbon.overlays_standing?[BODYPARTS_LAYER] is DmList { Count: > 0 })
+            return CrossLying(world, carbon, Bodies.LyingBox(world, carbon, cx, cy, cz, mobYaw), line, out zone, out along, out normal);
+        float scale = XenoSizes.ScaleOf(target, MobScale); // DV1713: a xenomorph is drawn at its own height
+        // the picture's own offset is one on the ground; a rider's place on its mount is the client's (RiderPose)
+        (float offsetX, float offsetY) = mount is mob_living_carbon_human ? RiderPose.Back((byte)Dm.num(target.dir), lying) : (target.pixel_x, mount == null ? target.pixel_y : 0f);
+        (cx, cy) = (cx + offsetX * scale, cy + offsetY * scale);
+        (along, double lateral, double height) = line.Across(cx, cy);
+        normal = line.Round(lateral);
+        height -= Bodies.Under(world, target, cx, cy, cz);
         int directions = DirectionsOf(carbon);
-        byte dir = lying ? LyingFrame(target, mobYaw, cx, cy, cx - ux, cy - uy, directions) : ChooseDir(mobYaw, cx, cy, cx - ux, cy - uy, directions);
-        ZoneGrid? grid = GridOf(carbon, dir, PlacementOf(target));
+        byte dir = lying && mount == null ? LyingFrame(target, mobYaw, cx, cy, cx - ux, cy - uy, directions) : ChooseDir(mobYaw, cx, cy, cx - ux, cy - uy, directions);
+        Affine? placement = PlacementOf(target);
+        ZoneGrid? grid = GridOf(carbon, dir, placement);
         if (grid == null)
             return Crossing.NotApplicable;
         if (along < 0)
             return Crossing.Miss;
-        float scale = XenoSizes.ScaleOf(target, MobScale); // DV1713: a xenomorph is drawn at its own height
-        zone = ZoneAtPoint(grid.Value, PlacementOf(target), lateral / scale, height / scale);
+        // what tg lifts it by (a stool's sitter, a rider) was taken off again with the clear rows under its picture
+        if (mount != null)
+            height -= RiderPose.LiftPixels(grid.Value.Trim, mount is mob_living_carbon under ? GridOf(under, dir, PlacementOf(under))?.Trim ?? 0 : 0, (int)target.pixel_y, (int)target.pixel_z) * scale;
+        else if (!lying && target.pixel_z > 0)
+            height -= RiderPose.SeatLiftPixels((int)target.pixel_z, grid.Value.Trim) * scale;
+        zone = ZoneAtPoint(grid.Value, placement, lateral / scale, height / scale);
         return zone == null ? Crossing.Miss : Crossing.Hit;
+    }
+
+    /// <summary>
+    /// DEVIATION(DV1721): a body on the floor or a bed, shot at through a camera, is the card that player sees: laid along the body and rolled toward the eye
+    /// (<see cref="LyingPose"/>, as the client's <c>EntityLayer.SolveCard</c> draws it), so the shot hits the part under the crosshair.
+    /// </summary>
+    private static Crossing CrossCard(World world, mob_living_carbon carbon, in Bodies.Rest rest, byte yaw, in ShotLine.Line line, out string zone, out double along, out Vector3 normal)
+    {
+        (zone, along, normal) = (null, 0, Vector3.UnitY);
+        var eye = new LyingVec(line.From.X, -line.From.Z, line.From.Y);
+        var way = new LyingVec(line.Way.X, -line.Way.Z, line.Way.Y);
+        double pixel = XenoSizes.ScaleOf(carbon, MobScale) / 16;
+        int angle = (int)Dm.num(carbon.lying_angle);
+        bool? turned = carbon.dm_turned_face_up ?? (LocomotionSeam.LiesOnBack(world, carbon.dm_id) ? true : null);
+        Affine placed = PlacementOf(carbon) ?? new Affine(1, 0, 0, 0, 1, 0);
+        double det = placed.A * placed.E - placed.B * placed.D;
+        if (Math.Abs(det) < 1e-9)
+            return Crossing.NotApplicable;
+        foreach (bool wasSide in new[] { false, true }) // the frame drawn a moment ago holds a little longer (LyingInput.WasSide): the shooter may see either
+        {
+            var input = new LyingInput
+            {
+                Ground = new LyingVec(rest.X / 16 - 1, rest.Y / 16 - 1, rest.Up / 16),
+                HeadEast = rest.HeadEast,
+                HeadNorth = rest.HeadNorth,
+                Eye = eye,
+                Kind = carbon is mob_living_carbon_human ? LyingKind.Humanoid : carbon is mob_living_carbon_alien ? LyingKind.Xeno : LyingKind.Other,
+                OnBed = rest.OnTop,
+                BedModel = rest.Bed,
+                WasSide = wasSide,
+            };
+            byte dir = input.Kind == LyingKind.Humanoid ? LyingPose.DirOf(LyingPose.Solve(input), angle, turned ?? (rest.OnTop || IsLimp(carbon)))
+                : ChooseLyingDir(yaw, rest.X, rest.Y, line.X, line.Y, IsLimp(carbon), carbon.dm_lies_buckled, turned, DirectionsOf(carbon));
+            if (GridOf(carbon, dir, null) is not { } grid || Extent(grid) is not { } body)
+                return Crossing.NotApplicable;
+            // the card goes through the middle of the drawn body, as large as that
+            double midX = (body.Left + body.Right + 1) / 2.0, midY = (body.Bottom + body.Top + 1) / 2.0;
+            double halfX = midX - body.Left, halfY = midY - body.Bottom;
+            input.HalfLength = (Math.Abs(placed.A) * halfX + Math.Abs(placed.B) * halfY) * pixel;
+            input.HalfWidth = (Math.Abs(placed.D) * halfX + Math.Abs(placed.E) * halfY) * pixel;
+            LyingFrame card = LyingPose.Solve(input);
+            double facing = way.Dot(card.Normal);
+            double at = Math.Abs(facing) < 1e-9 ? -1 : (card.Centre - eye).Dot(card.Normal) / facing;
+            if (at < 0)
+                continue;
+            LyingVec there = eye + way * at - card.Centre;
+            // the picture's right and up on the card (the client's PlayerSpritePose.CardBasis), then the standing picture's
+            double right = there.Dot(card.Axis) * (angle == 270 ? -1 : 1) / pixel, up = there.Dot(card.Across) * (angle == 270 ? -1 : 1) / pixel;
+            int column = (int)Math.Floor(midX + (placed.E * right - placed.B * up) / det), row = (int)Math.Floor(midY + (placed.A * up - placed.D * right) / det);
+            zone = column >= 0 && column < grid.Width && row >= 0 && row < grid.Height ? grid.ZoneAt(column, row) : null;
+            if (zone == null)
+                continue;
+            along = at;
+            normal = new Vector3((float)card.Normal.East, (float)card.Normal.Up, -(float)card.Normal.North) * (facing > 0 ? -1f : 1f);
+            return Crossing.Hit;
+        }
+        return Crossing.Miss;
+    }
+
+    // The columns and rows a frame's body is drawn in.
+    private static (int Left, int Bottom, int Right, int Top)? Extent(ZoneGrid grid)
+    {
+        (int left, int bottom, int right, int top) = (grid.Width, grid.Height, -1, -1);
+        for (int y = 0; y < grid.Height; y++)
+            for (int x = 0; x < grid.Width; x++)
+                if (grid.ZoneAt(x, y) != null)
+                    (left, bottom, right, top) = (Math.Min(left, x), Math.Min(bottom, y), Math.Max(right, x), y);
+        return right < 0 ? null : (left, bottom, right, top);
+    }
+
+    // A body on the floor or a bed is the box it fills along its length: the zone is the part of the standing picture that lies where the line enters the box.
+    private static Crossing CrossLying(World world, mob_living_carbon carbon, ShapePart box, in ShotLine.Line line, out string zone, out double along, out Vector3 normal)
+    {
+        (zone, along) = (null, 0);
+        if (!box.Hit(line.From, line.Way, 1e6f, out float at, out normal) || !Matrix4x4.Invert(box.Place, out Matrix4x4 back))
+            return Crossing.Miss;
+        along = at;
+        Vector3 there = Vector3.Transform(line.From + line.Way * at, back); // x from the feet to the head, z to the head's right
+        bool faceUp = carbon.dm_turned_face_up ?? (carbon.dm_lies_buckled || IsLimp(carbon) || box.Place.M42 > 0f || LocomotionSeam.LiesOnBack(world, carbon.dm_id));
+        zone = BODY_ZONE_CHEST;
+        if (GridOf(carbon, faceUp ? (byte)2 : (byte)1, null) is not { } grid || Extent(grid) is not { } body)
+            return Crossing.Hit;
+        float share = (there.X - box.Boxes.Min.X) / (box.Boxes.Max.X - box.Boxes.Min.X);
+        int row = Math.Clamp(body.Bottom + (int)(share * (body.Top - body.Bottom + 1)), body.Bottom, body.Top), column = (int)Math.Floor(there.Z * 16 / MobScale + grid.Width / 2.0);
+        for (int beside = 0; beside < grid.Width; beside++) // the part nearest to it in that row
+            if ((grid.ZoneAt(column - beside, row) ?? grid.ZoneAt(column + beside, row)) is { } part)
+            {
+                zone = part;
+                break;
+            }
+        return Crossing.Hit;
     }
 
     /// <summary>
@@ -757,43 +956,15 @@ public static class ShotGeometry
         return grid.ZoneAt(sx, sy);
     }
 
-    /// <summary>
-    /// DEVIATION(DV95): of the mobs an aimed shot's line crosses on one turf (select_target's list), the nearest along the shot's heading;
-    /// the shot's <c>def_zone</c> becomes the zone it crosses on that one (tg picks one at random).
-    /// </summary>
-    public static mob_living Nearest(obj_projectile p, DmList crossed)
-    {
-        (double ux, double uy) = Heading(Dm.num(p.angle));
-        mob_living nearest = null;
-        double best = double.PositiveInfinity;
-        foreach (mob_living living in Dm.each<mob_living>(crossed))
-        {
-            (double cx, double cy, _) = CentreOf(living, p);
-            double along = (cx - p.dm_origin_x) * ux + (cy - p.dm_origin_y) * uy;
-            if (along < best)
-                (best, nearest) = (along, living);
-        }
-        if (nearest != null && Cross(p, nearest, out string zone) == Crossing.Hit)
-            p.def_zone = zone;
-        return nearest;
-    }
-
     /// <summary>The zone under tg's picture pixel (<paramref name="iconX"/>, <paramref name="iconY"/>, 1 to 32) of the carbon's untransformed frame <paramref name="dir"/>, null for none (the server's grid of R1).</summary>
     public static string ZoneAt(mob_living_carbon carbon, byte dir, int iconX, int iconY)
         => GridOf(carbon, dir, null) is ZoneGrid grid ? grid.ZoneAt(iconX - 1, iconY - 1) : null;
 
-    // The mob's centre in absolute tile pixels and its facing (the client's billboard frame reads the high byte of the capsule's yaw).
-    private static (double X, double Y, byte Yaw) CentreOf(mob_living target, obj_projectile p)
+    /// <summary>Where a shot meets a body: its middle (absolute tile pixels) and level now, or where a rewound shot's shooter saw it (DV527), and the way it faces.</summary>
+    internal static (double X, double Y, int Z, byte Yaw) SeenAt(obj_projectile p, atom_movable target)
     {
-        double ox = target.pixel_x * MobScale, oy = target.pixel_y * MobScale; // the root's pixel offsets: a ground offset at the mob scale
-        if (World.Current is World world && LocomotionSeam.TryGetState(world, target.dm_id, out Anomaly.Core.Motion.MotionState state, out _) && target.loc is turf)
-        {
-            // DV527: a rewound shot's point of the mob then
-            if (ShotRewind.TryPointFor(p, target, out double seenX, out double seenY, out _))
-                return (seenX + ox, seenY + oy, (byte)(state.Yaw >> 8));
-            return (state.X / 8.0 + ox, state.Y / 8.0 + oy, (byte)(state.Yaw >> 8));
-        }
-        return (Dm.num(target.x) * PixelsPerTile + ox, Dm.num(target.y) * PixelsPerTile + oy, YawOfDir((byte)Dm.num(target.dir)));
+        (double x, double y, int z, byte yaw) = Bodies.PlaceOf(World.Current, target);
+        return ShotRewind.TryPointFor(p, target, out double seenX, out double seenY, out int seenZ) ? (seenX, seenY, seenZ, yaw) : (x, y, z, yaw);
     }
 
     private static bool IsLimp(mob_living target) => Dm.num(target.stat) != 0; // the replicator's limp posture bit: stat 0 is conscious
@@ -969,7 +1140,7 @@ public static class ShotGeometry
         return (byte)(int)Math.Round(Bearing(dx, dy) * 256.0 / 360.0);
     }
 
-    private static double Bearing(double dx, double dy)
+    internal static double Bearing(double dx, double dy)
     {
         double bearing = Math.Atan2(dx, dy) * 180.0 / Math.PI;
         return bearing < 0 ? bearing + 360.0 : bearing;

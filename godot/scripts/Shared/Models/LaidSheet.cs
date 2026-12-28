@@ -10,7 +10,7 @@ public static class LaidSheet
     public static (float X0, float X1, float Z0, float Z1, float Turn)? OnBed(string model, (float Min, float Max) width, float depth,
         (float MinX, float MinZ, float MaxX, float MaxZ)? mattress, float from, float to)
     {
-        if (PlayerSpritePose.HeadTurn(model) != 0f)
+        if (HeadEnds.Turn(model) != 0f)
             // shortcut: the depth is taken as symmetric about the origin and the head as at +X; measure the mattress when such a bed is not centred
             return (width.Min + from * (width.Max - width.Min), width.Min + to * (width.Max - width.Min), -depth, depth, 0f);
         if (mattress is not { } m)

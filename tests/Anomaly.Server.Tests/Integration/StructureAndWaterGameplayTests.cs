@@ -16,8 +16,8 @@ namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
 /// Through the real server with headless clients, on the fixture tests/fixtures/maps/t2/multiz (two linked levels, a 3 x 3 room each
-/// at x and y 2 to 4, walls round them, open space at (3, 3, 2)): a click on the wall a light switch hangs on flips the room's
-/// lights (redirect_attack_hand_from_turf); a wrench put down over the open space falls on the head of the player below
+/// at x and y 2 to 4, walls round them, open space at (3, 3, 2)): a click on the wall a light switch and a fire alarm hang on
+/// presses neither, a click on each of them does (DV2001); a wrench put down over the open space falls on the head of the player below
 /// (falling_hazard); a player who walks into treacherous deep water swims, is drawn sunk in it to the other player and tires (swimming_tile,
 /// immerse).
 /// </summary>
@@ -51,24 +51,43 @@ public class StructureAndWaterGameplayTests
     }
 
     [Fact]
-    public void A_click_on_the_wall_a_light_switch_hangs_on_flips_the_lights()
+    public void A_light_switch_and_a_fire_alarm_take_the_clicks_on_themselves_but_not_on_their_wall()
     {
         using RealHeadlessWorld w = World(15671);
         RealHeadlessWorld.Player p = w.Join("Alice");
         var me = (mob_living_carbon_human)w.MobOf(p);
         obj_machinery_light_switch sw = null;
+        obj_machinery_firealarm alarm = null;
         Do(w, () =>
         {
             (get_area(locate(2, 3, 1)) as area).requires_power = FALSE;
             Waiting.NoSleep(me.forceMove(locate(2, 3, 1)));
-            sw = Dm.@new<obj_machinery_light_switch_directional_west>(locate(2, 3, 1)); // 26 pixels west: drawn on the wall at (1, 3)
+            // both 26 pixels west: drawn on the wall at (1, 3)
+            sw = Dm.@new<obj_machinery_light_switch_directional_west>(locate(2, 3, 1));
+            // as a map places it: one built in play is an empty frame with its panel open
+            SSatoms.set_tracked_initalized(INITIALIZATION_INNEW_MAPLOAD, "test map");
+            alarm = Dm.@new<obj_machinery_firealarm_directional_west>(locate(2, 3, 1));
+            SSatoms.clear_tracked_initalize("test map");
         });
         w.Run(Second);
         area room = In(w, () => get_area(sw) as area);
         float before = room.lightswitch;
-        Assert.True(p.Session.Click(new ClickTarget(TargetKind.Turf, 0, 1, 3, 1), ClickButton.Left, ClickModifiers.None));
-        w.Run(Second);
+        void Click(ClickTarget target)
+        {
+            Assert.True(p.Session.Click(target, ClickButton.Left, ClickModifiers.None));
+            w.Run(Second);
+        }
+
+        Click(new ClickTarget(TargetKind.Turf, 0, 1, 3, 1));
+        Assert.Equal(before, room.lightswitch);
+        Assert.NotEqual(AREA_FAULT_MANUAL, room.fault_status);
+
+        Click(new ClickTarget(TargetKind.Entity, sw.dm_id, 0, 0, 0, 16, 16));
         Assert.NotEqual(before, room.lightswitch);
+        Assert.NotEqual(AREA_FAULT_MANUAL, room.fault_status);
+
+        Click(new ClickTarget(TargetKind.Entity, alarm.dm_id, 0, 0, 0, 16, 16));
+        Assert.Equal(AREA_FAULT_MANUAL, room.fault_status);
         Assert.Equal(0, w.World.RuntimeErrorCount);
     }
 

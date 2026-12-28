@@ -117,7 +117,7 @@ public partial class obj_item_wallframe : obj_item
     // tg: code/game/objects/items/wall_mounted.dm:86
     public virtual async DmTask<object> try_build(atom support = null, mob user = null)
     {
-        if (Dm.num(get_dist(support, user)) > 1)
+        if (!Reach.IsNear(user, support))
         {
             balloon_alert(user, I18n.T(Tx.you_are_too_far));
             return FALSE;

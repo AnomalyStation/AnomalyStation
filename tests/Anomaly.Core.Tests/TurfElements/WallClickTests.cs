@@ -12,10 +12,10 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tests.TurfElements;
 
 /// <summary>
-/// Clicks on the turf a wall-mounted thing is drawn over (redirect_attack_hand_from_turf.dm): a light switch hung on the floor
-/// beside a wall, 26 pixels toward it, takes the empty-handed clicks on that wall; a fire alarm names its clicks in the wall's
-/// screentip; an airlock and a morgue door take the clicks on their own floor unless the clicker is pulling something; the
-/// redirect follows its thing when it moves, and a false wall under it takes no redirect.
+/// Clicks on the wall a light switch or a fire alarm hangs on are the wall's: they do not press the device and the wall's
+/// screentip does not name its clicks (DV2001). Clicks on the turf under a thing (redirect_attack_hand_from_turf.dm): an airlock
+/// and a morgue door take the clicks on their own floor unless the clicker is pulling something; the redirect follows its thing
+/// when it moves, and a false wall under it takes no redirect.
 /// </summary>
 public class WallClickTests
 {
@@ -35,48 +35,41 @@ public class WallClickTests
     }
 
     [Fact]
-    public void AClickOnTheWallALightSwitchHangsOnFlipsTheRoomsLights()
+    public void ALightSwitchIsFlippedByAClickOnItselfNotOnItsWall()
     {
         var r = Room(15601);
         var bob = r.Dummy(5, 2);
         obj_machinery_light_switch sw = r.In(() => Dm.@new<obj_machinery_light_switch_directional_south>(locate(5, 2, 1)));
         turf wall = r.In(() => locate(5, 1, 1));
-        r.In(() =>
-        {
-            var redirect = (datum_component_redirect_attack_hand_from_turf)sw.GetComponent(typeof(datum_component_redirect_attack_hand_from_turf));
-            Assert.NotNull(redirect);
-            Assert.Same(wall, redirect.current_turf); // get_turf_pixel: 26 pixels down is the wall's tile
-        });
         area room = r.In(() => get_area(sw) as area);
         float before = room.lightswitch;
         Click(r, bob, wall);
-        Assert.NotEqual(before, room.lightswitch);
-        Click(r, bob, wall);
         Assert.Equal(before, room.lightswitch);
+        Click(r, bob, sw);
+        Assert.NotEqual(before, room.lightswitch);
         r.AssertNoRuntimes();
     }
 
     [Fact]
-    public void TheFireAlarmsWallNamesItsClicksForAnEmptyHand()
+    public void AFireAlarmIsPulledByAClickOnItselfNotOnItsWall()
     {
         var r = Room(15602);
         var bob = r.Dummy(6, 2);
-        obj_machinery_firealarm alarm = r.In(() => Dm.@new<obj_machinery_firealarm_directional_south>(locate(6, 2, 1)));
-        r.In(() =>
+        obj_machinery_firealarm alarm = r.In(() =>
         {
-            turf wall = locate(6, 1, 1);
-            Assert.True(Dm.truthy(Dm.bitand(wall.flags_1, HAS_CONTEXTUAL_SCREENTIPS_1)));
-            DmList context = Dm.list();
-            object result = wall._SendSignal(COMSIG_ATOM_REQUESTING_CONTEXT_FROM_ITEM, Dm.list(wall, context, null, bob));
-            Assert.True(Dm.truthy(Dm.bitand(result, CONTEXTUAL_SCREENTIP_SET)));
-            Assert.Equal("Turn on alarm", context[SCREENTIP_CONTEXT_LMB]);
-            Assert.Equal("Turn off alarm", context[SCREENTIP_CONTEXT_RMB]);
-            // with a held item the wall names nothing of the alarm's
-            DmList held = Dm.list();
-            object withItem = wall._SendSignal(COMSIG_ATOM_REQUESTING_CONTEXT_FROM_ITEM, Dm.list(wall, held, Dm.@new<obj_item_wrench>(locate(6, 2, 1)), bob));
-            Assert.Null(held[SCREENTIP_CONTEXT_LMB]);
-            Assert.False(Dm.truthy(Dm.bitand(withItem, CONTEXTUAL_SCREENTIP_SET)));
+            // as a map places it: one built in play is an empty frame with its panel open
+            SSatoms.set_tracked_initalized(INITIALIZATION_INNEW_MAPLOAD, "test map");
+            var made = Dm.@new<obj_machinery_firealarm_directional_south>(locate(6, 2, 1));
+            SSatoms.clear_tracked_initalize("test map");
+            return made;
         });
+        turf wall = r.In(() => locate(6, 1, 1));
+        area room = r.In(() => get_area(alarm) as area);
+        Click(r, bob, wall);
+        Assert.NotEqual(AREA_FAULT_MANUAL, room.fault_status);
+        Assert.False(r.In(() => Dm.truthy(Dm.bitand(wall.flags_1, HAS_CONTEXTUAL_SCREENTIPS_1))), "the wall names no clicks of the alarm's");
+        Click(r, bob, alarm);
+        Assert.Equal(AREA_FAULT_MANUAL, room.fault_status);
         r.AssertNoRuntimes();
     }
 
@@ -112,6 +105,7 @@ public class WallClickTests
         obj_machinery_light_switch sw = r.In(() => Dm.@new<obj_machinery_light_switch_directional_south>(locate(5, 2, 1)));
         r.In(() =>
         {
+            Waiting.NoSleep(sw.AddComponent(typeof(datum_component_redirect_attack_hand_from_turf)));
             var redirect = (datum_component_redirect_attack_hand_from_turf)sw.GetComponent(typeof(datum_component_redirect_attack_hand_from_turf));
             turf old_wall = locate(5, 1, 1);
             Waiting.NoSleep(sw.forceMove(locate(5, 4, 1)));

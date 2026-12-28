@@ -145,17 +145,6 @@ public class ThingsGridTests
     }
 
     [Fact]
-    public void ItStaysOpenOnThePilesTileAndNextToItOnly()
-    {
-        Assert.True(ThingsGrid.InReach(5, 5, 1, 5, 5, 1)); // on it
-        Assert.True(ThingsGrid.InReach(4, 6, 1, 5, 5, 1)); // a diagonal neighbour
-        Assert.True(ThingsGrid.InReach(6, 5, 1, 5, 5, 1));
-        Assert.False(ThingsGrid.InReach(7, 5, 1, 5, 5, 1)); // two away
-        Assert.False(ThingsGrid.InReach(5, 3, 1, 5, 5, 1));
-        Assert.False(ThingsGrid.InReach(5, 5, 2, 5, 5, 1)); // another level
-    }
-
-    [Fact]
     public void TheNearbyPanelShowsTheRowsItsItemsFillThatTheRoomHoldsAtLeastOne()
     {
         Assert.Equal(1, ThingsGrid.NearbyRows(0, 11, 1000f, 48f, 0f)); // nothing nearby: the one empty cell's row

@@ -371,14 +371,9 @@ public partial class obj_item_pneumatic_cannon : obj_item
     // tg: code/game/objects/items/weaponry/ranged/pneumatic_cannon.dm:290
     public virtual atom get_target(atom target = null, turf starting = null)
     {
-        if (range_multiplier == 1)
-            return target;
-        float x_o = (target.x - starting.x);
-        float y_o = (target.y - starting.y);
-        float new_x = clamp((starting.x + (x_o * range_multiplier)), 0, Dm.num(world.maxx));
-        float new_y = clamp((starting.y + (y_o * range_multiplier)), 0, Dm.num(world.maxy));
-        turf newtarget = locate(new_x, new_y, starting.z);
-        return newtarget;
+        // DEVIATION(DV2005): tg aims at a tile range_multiplier times as far off, as its things stop at the tile they are thrown at; an arc made for that tile
+        // passes over the target's head, and one made for the target flies on past it anyway
+        return target;
     }
 
     // tg: code/game/objects/items/weaponry/ranged/pneumatic_cannon.dm:300

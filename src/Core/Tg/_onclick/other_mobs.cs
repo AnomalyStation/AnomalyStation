@@ -289,7 +289,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
         if (Dm.truthy(dot))
             return dot;
 
-        if (isturf(A) && get_dist(this, A) <= 1)
+        if (isturf(A) && Reach.IsNear(this, A))
         {
             await Move_Pulled(A);
             return TRUE;

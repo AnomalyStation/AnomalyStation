@@ -1,7 +1,6 @@
 # Real 3D: collision shapes, real distances, free bodies
 
-Status: agreed with the owner on 2026-12-27 with the answers in section 10 (D483). Stage 1 and the wall buttons of stage 0 are
-built. The work is done in the branch `3d-enhancements`, apart from `main` and from the roadmap. The movement part builds on the
+Status: agreed with the owner on 2026-12-27 with the answers in section 10 (D483). Stages 0, 1 and 2 are built and measured. The work is done in the branch `3d-enhancements`, apart from `main` and from the roadmap. The movement part builds on the
 study [12-full-3d.md](../research/12-full-3d.md). New here: a shape for every object, creatures without a player, and their
 navigation.
 
@@ -369,13 +368,33 @@ level and across an opening.
 
 | What | Now | Limit |
 |---|---|---|
-| Server time per tick, the worst 1 % of ticks, 100 players | 24.5 to 27.1 ms (2026-10-27) | 30 ms (`PLAN.md`) |
-| Traffic per player, on average | 20.5 to 20.9 KB/s (2026-10-27) | 20 KB/s (`PLAN.md`) |
+| Server time per tick, the worst 1 % of ticks, 100 players | 26 to 30 ms in each ordinary stretch of ten seconds, 39 ms with a stretch where much breaks at once (2026-12-28; 42 ms the day before, 24.5 to 27.1 on 2026-10-27) | 30 ms (`PLAN.md`) |
+| Server time per tick, the mean and the worst 5 % | 18.6 and 25.7 ms (2026-12-28) | none |
+| Traffic per player, on average | 19.7 KB/s (2026-12-28) | 20 KB/s (`PLAN.md`) |
 | New corrections of the client's own movement during a tested move (a climb, stairs, a ride) | 0 | 0 |
 
-All stages together therefore have about 3 ms to spend, and no extra traffic. First shares, to be corrected after stage 0:
-bodies of creatures 1.5 ms, navigation 0.8 ms, shots and reach 0.4 ms, loose things 0.3 ms. What does not fit is made cheaper
-or goes to the owner; it is not cut silently.
+All stages together have about 3 ms to spend, and no extra traffic: bodies of creatures 1.5 ms, navigation 0.8 ms, shots and
+reach 0.4 ms, loose things 0.3 ms. What does not fit is made cheaper or goes to the owner; it is not cut silently.
+
+**Measured in stage 0** (2026-12-28, 100 bots on MetaStation, one server that gave the creatures no capsules, capsules at rest
+and capsules that all walk, in turn): a capsule for every living creature costs **0.2 ms a tick at rest and 0.9 ms when all
+awake ones walk**, and 0.2 to 2.2 KB/s per player. It fits its share. The traffic of many walking creatures does not fit
+beside the players' own, so what a player far away gets of a creature is sent less often (stage 3).
+
+**How many creatures there are** (the same runs): on the station 50 to 56 living ones, 46 to 52 of them awake; on the mining
+level 212 to 214, all asleep until a player comes (one player there wakes 4 on average, 10 at most); 112 on the other levels,
+14 to 24 awake. Together they make 6 to 10 of tg's one-tile steps a second, and 70 when all awake ones walk.
+
+**Shots, blows, throws and reach by shape** (stage 2, the same run with 100 bots): the lists of what reaches into which tile cost
+0.03 ms a tick, the players' clicks 0.1 ms more than before; the worst 1 % of ticks took 31 ms, the traffic stayed at 19.5 KB/s.
+Every device on the walls of MetaStation (1,267) and MetaStation Tall (1,269) that tg's hand reaches is in reach at 3 m; at
+2.3 m 41 and 37 of them were not, at 2 m 301 and 212.
+
+**What was slow and is not any more** (2026-12-28): the server had become 1.5 times slower since October, creatures or not. It
+rebuilt every player's list of commands each tick, copied and sorted every change once for every player, and collected its
+garbage in the middle of ticks, which cost those ticks 15 ms. The first two are done once now, and the garbage is collected in
+the wait between two ticks. Still known: footstep sounds search their way for every hearer (1.5 ms), texts for examining are
+made again (3 ms), and the allocation is twice October's.
 
 ## 8. Earlier decisions this replaces
 
@@ -438,11 +457,12 @@ of stage 2 looks at them with the real shapes.
 - **Reach** (2026-12-27): a throwaway script read both station maps, let every solid thing fill its tile as it does today, and
   looked for the nearest place to stand with a free line to each wall device a hand uses, lamps left out. Real shapes will free
   some of them (a locker is narrower than its tile), but not those behind tables.
-- **Creatures and navigation**: read in the code on 2026-12-27, not run. The number of living creatures in a round is not
-  known; the MetaStation map places 38.
+- **Creatures and navigation**: read in the code on 2026-12-27; the numbers of creatures and what their capsules cost were
+  measured on 2026-12-28 (section 7) with a trial build that is not in the repository.
 - **Space Station 14**: read in its source (commit 51f066a06f): `SharedPathfindingSystem.cs` (4 x 4 cells, chunks of 8 x 8
   tiles), `SharedInteractionSystem.cs:93` (reach 1.5 tiles), `PullingSystem.cs`. Its code is under the MIT licence; anything
   taken over keeps its notice.
 - **Libraries**: [DotRecast](https://github.com/ikpil/DotRecast) (zlib), [BepuPhysics](https://github.com/bepu/bepuphysics2)
   (Apache-2.0).
-- **Load**: `multiplayer.md` section 14. **Limits**: `PLAN.md`.
+- **Load**: `tools/soak` with 100 bots for three to five minutes on the owner's desktop; the October numbers are in
+  `multiplayer.md` section 14. **Limits**: `PLAN.md`.

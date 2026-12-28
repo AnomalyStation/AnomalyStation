@@ -375,26 +375,9 @@ public class CarriedStoragesOtherTests
     [Fact]
     public void TheExamineOfAnItemInTheOtherContainerAsksNoReach()
     {
-        // tg's Shift+click returns at ShiftClickOn, before any reach (click.dm); a prison gate under the box answers a reach test by speaking and
-        // starting its cooldown (its CanAllowThrough, asked by Adjacent's ClickCross), and a reach of two tiles walks a probe object (a new id)
+        // tg's Shift+click returns at ShiftClickOn, before any reach (click.dm); a reach of two tiles (elastic arms) may walk a probe object (a new id)
         var g = Build(9814);
-        obj_machinery_prisongate gate = null;
-        obj_item pen = Make<obj_item_pen>(g), far = null, farPen = Make<obj_item_pen>(g);
-        g.R.In(() =>
-        {
-            gate = Dm.@new<obj_machinery_prisongate>(locate(5, 3, 1));
-            gate.gate_active = TRUE;
-        });
-        Store(g, g.Box, pen);
-        Open(g, g.Alice, g.Box);
-        g.R.Step(4 * Second); // past the gate's 3 s cooldown from tg's opening
-        float cooldown = g.R.In(() => gate.spam_cooldown_time);
-        for (int i = 0; i < 20; i++)
-            Assert.True(g.R.In(() => CarriedStorages.ShowsItem(g.Alice, pen)));
-        Assert.Equal(cooldown, g.R.In(() => gate.spam_cooldown_time));
-        Assert.NotNull(g.R.In(() => CarriedStorages.OtherInReachForMove(g.Alice))); // a move's reach test, by contrast, sets the gate off
-        Assert.NotEqual(cooldown, g.R.In(() => gate.spam_cooldown_time));
-        // reach 2 (elastic arms), a box two tiles away: twenty examines make no probe object
+        obj_item far = null, farPen = Make<obj_item_pen>(g);
         g.R.In(() =>
         {
             Waiting.Detach(g.Alice.dna.add_mutation(typeof(datum_mutation_elastic_arms), MUTATION_SOURCE_ACTIVATED));
@@ -409,6 +392,11 @@ public class CarriedStoragesOtherTests
         for (int i = 0; i < 20; i++)
             Assert.True(g.R.In(() => CarriedStorages.ShowsItem(g.Alice, farPen)));
         Assert.Equal(ids, g.R.World.Objects.HighestId);
+        // a move's reach test, by contrast, finds glass that came between
+        Assert.NotNull(g.R.In(() => CarriedStorages.OtherInReachForMove(g.Alice)));
+        g.R.In(() => Dm.@new<obj_structure_window_reinforced_fulltile>(locate(4, 4, 1)));
+        Assert.Null(g.R.In(() => CarriedStorages.OtherInReachForMove(g.Alice)));
+        Assert.True(g.R.In(() => CarriedStorages.ShowsItem(g.Alice, farPen)));
         g.R.AssertNoRuntimes();
     }
 

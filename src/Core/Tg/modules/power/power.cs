@@ -470,7 +470,7 @@ public partial class obj_machinery_power : obj_machinery
         turf userturf = user.loc as turf;
         if (userturf.underfloor_accessibility < UNDERFLOOR_INTERACTABLE || !isfloorturf(userturf))
             return ITEM_INTERACT_BLOCKING;
-        if (get_dist(this, user) > 1)
+        if (!Reach.IsNear(user, this))
             return ITEM_INTERACT_BLOCKING;
         await coil.place_turf(userturf, user);
         return ITEM_INTERACT_SUCCESS;

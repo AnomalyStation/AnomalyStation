@@ -811,7 +811,8 @@ public partial class atom_movable : atom
     {
         if (!Dm.truthy(pulling))
             return FALSE;
-        if (Dm.truthy(pulling.anchored) || Dm.num(pulling.move_resist) > Dm.num(move_force) || !Dm.truthy(await pulling.Adjacent(this, this, pulling)))
+        if (Dm.truthy(pulling.anchored) || Dm.num(pulling.move_resist) > Dm.num(move_force)
+            || !Dm.truthy(await pulling.Adjacent(this, this, pulling)) && !(pulling.loc is turf held && Dm.truthy(await held.Adjacent(this, this, pulling)))) // DEVIATION(DV2004): a hold taken in reach lasts over tg's tile, as in check_pulling
         {
             await stop_pulling();
             return FALSE;

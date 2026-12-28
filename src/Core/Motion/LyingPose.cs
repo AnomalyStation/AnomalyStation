@@ -108,7 +108,7 @@ public static class LyingPose
             double at = (LyingTuning.FloorSideBearingDegrees + hold * LyingTuning.SideHysteresisDegrees) * Degree;
             double highest = (LyingTuning.FloorSideMaxElevationDegrees - hold * LyingTuning.SideHysteresisDegrees) * Degree;
             standing = bearing >= at && distance >= sideFrom && elevation <= highest;
-            upright = standing; // (only a humanoid's picture shows its side frame then, PlayerSpritePose.CardDir; it alone stands fully upright)
+            upright = standing; // (only a humanoid's picture shows its side frame then, DirOf; it alone stands fully upright)
             roll = standing ? (input.Kind == LyingKind.Humanoid ? Math.PI / 2 : max) : 0;
         }
         roll = Math.Clamp(roll + LyingTuning.CrawlRollDegrees * Degree * wave, 0, Math.Max(max, roll));
@@ -159,6 +159,21 @@ public static class LyingPose
             + LyingTuning.CrawlLiftMetres * Math.Abs(Math.Sin(input.CrawlPhase)) * crawl;
         LyingVec centre = input.Ground + head * shift + LyingVec.Upward * rise;
         return new LyingFrame(centre, axis, normal, roll, upright);
+    }
+
+    /// <summary>
+    /// The frame a humanoid's card shows (BYOND's dir): its front (south) seen from above when it lies face up, its back (north) when face down, and past the
+    /// side switch the side frame whose face (turned by tg's <paramref name="lyingAngle"/>: east's face is the picture's down at 90, its up at 270, west's the other
+    /// way) points up for a body face up and down for one face down.
+    /// </summary>
+    public static byte DirOf(in LyingFrame frame, int lyingAngle, bool faceUp)
+    {
+        const byte north = 1, south = 2, east = 4, west = 8;
+        if (!frame.Side)
+            return faceUp ? south : north;
+        double upward = frame.Normal.Cross(frame.Axis * (lyingAngle == 270 ? -1 : 1)).Up;
+        int faceY = (upward >= 0 ? 1 : -1) * (faceUp ? 1 : -1);
+        return (lyingAngle == 270 ? faceY > 0 : faceY < 0) ? east : west;
     }
 
     private static double Smooth(double from, double to, double x)

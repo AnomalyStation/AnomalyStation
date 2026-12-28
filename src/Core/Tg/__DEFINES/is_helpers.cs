@@ -51,13 +51,13 @@ public static partial class GlobalProcs
     // check_mask_range). DM's `?:` is the null-safe runtime member access: the two turfs' z.
     public static bool in_range(object source, object user)
     {
-        return get_dist(source, user) <= 1 && Dm.eq(get_step(source, 0)?.z, get_step(user, 0)?.z);
+        return Reach.IsNear(source as atom, user as atom); // DEVIATION(DV2004): the tiles in metres, on another floor too
     }
 
     // tg: code/__DEFINES/is_helpers.dm:6  #define IN_GIVEN_RANGE(source, other, given_range) (M7x slice B: the gun's gunpoint range check)
     public static bool IN_GIVEN_RANGE(object source, object other, float given_range)
     {
-        return get_dist(source, other) <= given_range && Dm.eq(get_step(source, 0)?.z, get_step(other, 0)?.z);
+        return Reach.IsNear(source as atom, other as atom, given_range); // DEVIATION(DV2004)
     }
 
     // tg: code/__DEFINES/is_helpers.dm:261  #define isgrenade(A) (istype(A, /obj/item/grenade))  (syndicate N2a: the pneumatic grenade launcher)

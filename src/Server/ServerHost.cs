@@ -430,6 +430,13 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             _locomotion.Install(world);
             _locomotion.SetSpeedScale(world, _config.MoveSpeedScale);
             _locomotion.SetFeel(world, _config.MoveFeel);
+            // What shots and hands meet is taken when joins open and kept fresh every tick: the first shot would wait for every thing of the map.
+            if (!_config.MapEditor)
+                world.AddPhase("shapes", w =>
+                {
+                    if (JoinsOpen)
+                        ShapeIndex.Of(w).Refresh();
+                });
         }
         return world;
     }

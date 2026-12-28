@@ -1024,24 +1024,11 @@ public partial class obj_projectile_fishing_cast : obj_projectile
             await owner.create_fishing_line(this, firer as mob_living);
     }
 
-    ///If the fishing line is phasing, we don't care about anything entering our turf
-    // tg: code/modules/fishing/fishing_rod.dm:856
-    public override void on_entered(datum source = null, atom_movable entered_atom = null)
-    {
-        if (Dm.truthy(Dm.bitand(owner.line_value?.fishing_line_traits, FISHING_LINE_PHASE)))
-            return;
-        base.on_entered(source, entered_atom);
-    }
-
-    ///Override of the generic scan_moved_turf so we don't scan for mobs when we move. Also cannot phase through r-walls for balance reasons (stealing from the armory *wink wink*)
-    // tg: code/modules/fishing/fishing_rod.dm:862
+    ///Cannot phase through r-walls for balance reasons (stealing from the armory *wink wink*)
+    // tg: code/modules/fishing/fishing_rod.dm:862  (its on_entered, :856, is the line's: a phasing line has every pass flag)
     public override async DmTask scan_moved_turf()
     {
-        if (Dm.truthy(await can_hit_target(original, TRUE, FALSE)))
-        {
-            await impact(original);
-            return;
-        }
+        await base.scan_moved_turf();
         if (isindestructiblewall(loc) || istype(loc, typeof(turf_closed_wall_r_wall)))
             qdel(this);
     }

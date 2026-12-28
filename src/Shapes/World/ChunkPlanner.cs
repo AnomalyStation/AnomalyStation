@@ -835,7 +835,8 @@ public static class WallMounts
             if (c == 0)
                 continue;
             (int dx, int dy) = Step(c);
-            if (isWall(x + dx, y + dy, z) || mountsOn != null && mountsOn(x + dx, y + dy, z, Opposite(c)))
+            // (a pane next door behind a pane of its own cell holds nothing: it would hang between the two)
+            if (isWall(x + dx, y + dy, z) || mountsOn != null && mountsOn(x + dx, y + dy, z, Opposite(c)) && !mountsOn(x, y, z, c))
             {
                 candidate = c;
                 break;

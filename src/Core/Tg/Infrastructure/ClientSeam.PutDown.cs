@@ -45,21 +45,32 @@ public static partial class ClientSeam
     private static async DmTask PutDownAt(client player, mob_living user, atom target, DmList modifiers)
     {
         if (user.get_active_held_item() is obj_item item && user.loc is turf && get_turf(target) is turf spot && !HAS_TRAIT(user, TRAIT_HANDS_BLOCKED)
-            && TryReadAim(modifiers, out double east, out double north, out double up, out double yaw, out double pitch) && Dm.truthy(await spot.Adjacent(user)))
+            && TryReadAim(modifiers, out double east, out double north, out double up, out double yaw, out double pitch))
         {
+            up += (user.z - spot.z) * LevelHeight.Pixels(World.Current); // the eye over the floor it looks at
+            // the crosshair's point, and whether a hand gets there; on the floor above, which no ray from below comes down to, the edge nearest to the hand
+            bool Reaches(double lift, out int x, out int y)
+            {
+                System.Numerics.Vector3 point = Reach.PointOn(spot, user, 4, lift + 1);
+                (x, y) = ((int)((point.X + 1) * 16 - spot.x * FlightArc.PixelsPerTile), (int)((1 - point.Z) * 16 - spot.y * FlightArc.PixelsPerTile));
+                if (spot.z <= user.z)
+                {
+                    (x, y) = PixelOffsetOn(spot, east, north, up, yaw, pitch, lift);
+                    point = ShotGeometry.ToMetres(spot.x * FlightArc.PixelsPerTile + x, spot.y * FlightArc.PixelsPerTile + y, lift + 1);
+                }
+                return Reach.Touches(user, spot, point);
+            }
             obj_structure_table table = Dm.locate<obj_structure_table>(spot);
-            if (table != null && !Dm.truthy(table.is_flipped))
+            if (table != null && !Dm.truthy(table.is_flipped) && Reaches(FlightSeam.TableTopPixels, out int ox, out int oy))
             {
                 // tg's placing on a table, its click's pixel the crosshair's point on the top
-                (int ox, int oy) = PixelOffsetOn(spot, east, north, up, yaw, pitch, FlightSeam.TableTopPixels);
                 modifiers[ICON_X] = (ox + 16).ToString(System.Globalization.CultureInfo.InvariantCulture);
                 modifiers[ICON_Y] = (oy + 16).ToString(System.Globalization.CultureInfo.InvariantCulture);
                 await table.table_place_act(user, item, modifiers);
                 return;
             }
-            if (table == null && !Dm.truthy(spot.density) && !Dm.truthy(await spot.is_blocked_turf(exclude_mobs: TRUE, source_atom: item)))
+            if (table == null && !Dm.truthy(spot.density) && Reaches(0, out ox, out oy) && !Dm.truthy(await spot.is_blocked_turf(exclude_mobs: TRUE, source_atom: item)))
             {
-                (int ox, int oy) = PixelOffsetOn(spot, east, north, up, yaw, pitch, 0);
                 await user.transfer_item_to_turf(item, spot, ox, oy);
                 return;
             }

@@ -1196,8 +1196,11 @@ public static class DevCommands
 
     private static async DmTask FireAimed(obj_projectile bullet, turf curloc, turf targloc, atom target, mob firer, string @params)
     {
-        atom direct_target = Dm.truthy(await curloc.Adjacent(targloc, targloc, bullet)) ? target : null;
-        await bullet.aim_projectile(target, firer, Dm.params2list(@params), 0);
+        DmList modifiers = Dm.params2list(@params);
+        // (an aimed shot flies its line to what is in reach too, as a gun's)
+        bool flies = target != firer && ClientSeam.HasAim(modifiers);
+        atom direct_target = !flies && Dm.truthy(await curloc.Adjacent(targloc, targloc, bullet)) ? target : null;
+        await bullet.aim_projectile(target, firer, modifiers, 0);
         if (QDELETED(bullet))
             return;
         await bullet.fire(null, direct_target);

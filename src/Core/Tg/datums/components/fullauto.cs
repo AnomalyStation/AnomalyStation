@@ -177,7 +177,7 @@ public partial class datum_component_automatic_fire : datum_component
             return;
         if (!isturf(source.mob.loc)) //No firing inside lockers and stuff.
             return;
-        if (Dm.num(get_dist(source.mob, _target)) < 2) //Adjacent clicking.
+        if (Reach.IsNear(source.mob, _target)) //Adjacent clicking.
             return;
 
         if (location == null || istype(_target, typeof(atom_movable_screen))) //Clicking on a screen object.

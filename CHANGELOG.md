@@ -12,7 +12,9 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
+- A fire alarm or a light switch reacts only to a click on itself, no longer to one anywhere on the wall it hangs on.
 - The crosshair reaches as far as you see, on every level: anything in view can be examined, pointed at and aimed at.
+- Shots and thrown items hit what they visibly touch: they pass between a chair's legs, over a table or beside a locker, and hit its door.
 - Space helmets and sealed MODsuit helmets show their rim around the first-person view; it slides down when put on and up when taken off.
 - A lowered welding mask shows its window frame around the view, in pixel art like the space helmet's rim.
 - A welding mask and other things that darken the view darken what you hold only half as much.
@@ -20,6 +22,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Buttons and signs no longer hang in the gap between two windows that stand back to back.
 - Wall lamps no longer shine through their wall as bright circles on the floor and ceiling behind it on low graphics.
 - The exosuit fabricator prints mech parts and equipment: a Ripley can be built from the start of the round, the other mechs once researched.
 - A player who pulls a crate or a locker no longer hops up and down in other players' view.

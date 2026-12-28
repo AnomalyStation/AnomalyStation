@@ -180,7 +180,13 @@ public partial class obj_projectile : obj
             return BULLET_ACT_BLOCK;
 
         turf target_turf = get_turf(target);
-        if (target == original)
+        if (dm_met != null && target_turf != null) // DEVIATION(DV2003): where its line met it (a rock it mined out is no longer there)
+        {
+            (double met_x, double met_y) = ShotGeometry.PointOf(this);
+            impact_x = (float)met_x - target_turf.x * ICON_SIZE_X;
+            impact_y = (float)met_y - target_turf.y * ICON_SIZE_Y;
+        }
+        else if (target == original)
         {
             impact_x = target.pixel_x + Dm.num(p_x) - (float)ICON_SIZE_X / 2;
             impact_y = target.pixel_y + Dm.num(p_y) - (float)ICON_SIZE_Y / 2;
@@ -200,18 +206,18 @@ public partial class obj_projectile : obj
             if (Dm.truthy(impact_effect_type) && !Dm.truthy(hitscan))
                 ShotGeometry.MarkImpact(this, Dm.@new(impact_effect_type, target_wall, impact_x, impact_y) as atom);
 
-            // DEVIATION(DV95): an aimed shot's dent sits on the wall's face at the height its 3D line meets the wall
+            // DEVIATION(DV95): the dent sits on the wall's face at the height the shot's 3D line meets the wall
             // DEVIATION(DV214): on the one face the shot hit (the dent's dir), its x along that face
             (byte face, float along) = ShotGeometry.DentFace(this, target_wall, Dm.num(impact_x), Dm.num(impact_y));
-            target_wall.add_dent(WALL_DENT_SHOT, along, dm_aimed ? ShotGeometry.DentHeight(this) : impact_y, face);
+            target_wall.add_dent(WALL_DENT_SHOT, along, dm_shot ? ShotGeometry.DentHeight(this) : impact_y, face);
             return BULLET_ACT_HIT;
         }
 
         if (Dm.truthy(hitsound))
             playsound(this, hitsound, vol_by_damage(), TRUE, -1);
 
-        // DEVIATION(DV577): an aimed shot dents the floor or the ceiling it hit with tg's odds of a wall's dent (above)
-        if (dm_aimed && Dm.num(damage) > 0 && (damage_type == BRUTE || damage_type == BURN) && target is turf_open floor && prob(75))
+        // DEVIATION(DV577): a shot dents the floor or the ceiling it hit with tg's odds of a wall's dent (above)
+        if (dm_shot && Dm.num(damage) > 0 && (damage_type == BRUTE || damage_type == BURN) && target is turf_open floor && prob(75))
             ShotGeometry.DentSurface(this, floor);
 
         if (!isliving(target))
@@ -319,7 +325,7 @@ public partial class obj_projectile : obj
 
         if (unlucky_sob != null)
         {
-            set_angle(get_angle(this, (atom)unlucky_sob.loc));
+            ShotGeometry.AimAt(this, unlucky_sob); // DEVIATION(DV2003): in 3D, at the body
             original = unlucky_sob;
         }
     }
@@ -375,7 +381,7 @@ public partial class obj_projectile : obj
         float effective_accuracy = HAS_TRAIT(target, TRAIT_DESIGNATED_TARGET) ? 0 : accuracy_falloff;
 
         // Lower accurancy/longer range tradeoff. 7 is a balanced number to use.
-        // DEVIATION(DV95): an aimed shot's zone is the body part its line crosses (can_hit_target), so tg's distance roll is not made
+        // DEVIATION(DV95): an aimed shot's zone is the body part its line crosses (ShotLine), so tg's distance roll is not made
         if (!dm_aimed)
             def_zone = (string)ran_zone(def_zone, clamp(accurate_range - (effective_accuracy * get_dist(last_impact_turf, starting)), 5, 100));
         object impact_result = process_hit_loop(await select_target(last_impact_turf, target) as atom);
@@ -485,6 +491,9 @@ public partial class obj_projectile : obj
     // tg: code/modules/projectiles/projectile.dm:595
     public virtual async DmTask<object> select_target(turf our_turf = null, atom bumped = null)
     {
+        // DEVIATION(DV2003): a shot in flight hits what its line has met, not another thing of the same tile
+        if (dm_shot)
+            return Dm.truthy(await can_hit_target(bumped, Dm.num(original == bumped), TRUE, TRUE)) ? bumped : null;
         // 1. special bumped border object check
         if (Dm.truthy(Dm.bitand(bumped?.flags_1, ON_BORDER_1)) && Dm.truthy(await can_hit_target(bumped, Dm.num(original == bumped), TRUE, TRUE)))
             return bumped;
@@ -498,9 +507,6 @@ public partial class obj_projectile : obj
             if (Dm.truthy(await can_hit_target(iter_possible_target, Dm.num(iter_possible_target == original), TRUE, Dm.num(iter_possible_target == bumped))))
                 Dm.combine(ref considering, iter_possible_target);
         }
-        // DEVIATION(DV95): an aimed shot hits the nearest of the mobs its line crosses, not a random one
-        if (dm_aimed && Dm.num(length(considering)) > 1)
-            return ShotGeometry.Nearest(this, considering);
         if (Dm.truthy(length(considering)))
             return pick(considering);
         // 4. objs and other dense things
@@ -532,7 +538,8 @@ public partial class obj_projectile : obj
         if (!Dm.truthy(ignore_loc) && (loc != target.loc) && !(Dm.truthy(can_hit_turfs) && Dm.truthy(direct_target) && loc == target))
             return FALSE;
         // if pass_flags match, pass through entirely - unless direct target is set.
-        if (Dm.truthy(Dm.bitand(target.pass_flags_self, pass_flags)) && !Dm.truthy(direct_target))
+        // DEVIATION(DV2003): tg's PASSTABLE lets every shot over a table; here its height says whether it flies over one
+        if (Dm.truthy(Dm.bitand(target.pass_flags_self, dm_shot ? Dm.bitand(pass_flags, Dm.bitnot(PASSTABLE)) : pass_flags)) && !Dm.truthy(direct_target))
             return FALSE;
         if (Dm.truthy(direct_target) && ShotGeometry.SeesThrough(this, target)) // DEVIATION(DV595): the clicked glass of a 3D aim is passed
             return FALSE;
@@ -564,30 +571,10 @@ public partial class obj_projectile : obj
             if (Dm.truthy(FAST_FACTION_CHECK(faction, target_mob.get_faction(), allies, target_mob.allies, FALSE)))
                 return FALSE;
         }
-        // DEVIATION(DV95): an aimed shot hits a carbon only where its 3D line crosses a drawn body part, whatever the density, the direct
-        // target, tg's prone auto-aim or the lying skip say; a miss marks the mob impacted (tg's never-double-hit list), so CanPassThrough
-        // lets the shot past it and it flies on. A dead body is skipped unless it was clicked, as tg's.
-        if (dm_aimed && target is mob_living aimed_target)
-        {
-            if (aimed_target.stat == DEAD && !Dm.truthy(direct_target))
-                return FALSE;
-            // DEVIATION(DV527): a rewound shot meets the mob only on the turf of its point then; not marked, it may meet it there later
-            if (!ShotRewind.SeenOn(this, aimed_target, loc as turf))
-                return FALSE;
-            switch (ShotGeometry.Cross(this, aimed_target, out string crossed_zone))
-            {
-                case ShotGeometry.Crossing.Hit:
-                    def_zone = crossed_zone;
-                    return TRUE;
-                case ShotGeometry.Crossing.Miss when target == homing_target:
-                    // DEVIATION(DV96): a homing shot hits the mob it homes on in its turf, as tg's does (its homing offsets put the line beside
-                    // the drawn body as often as on it); the zone stays the one it was fired at
-                    return TRUE;
-                case ShotGeometry.Crossing.Miss:
-                    impacted[WEAKREF(target)] = TRUE;
-                    return FALSE;
-            }
-        }
+        // DEVIATION(DV95): a shot whose line meets a body hits it, whatever tg's prone auto-aim or the lying skip say; a dead one it passes
+        // unless that was aimed at, as tg's
+        if (dm_shot && target is mob_living { stat: DEAD } && !Dm.truthy(direct_target))
+            return FALSE;
         if (Dm.truthy(target.density) || Dm.truthy(cross_failed)) //This thing blocks projectiles, hit it regardless of layer/mob stuns/etc.
             return TRUE;
         if (!isliving(target))
@@ -633,47 +620,10 @@ public partial class obj_projectile : obj
     // tg: code/modules/projectiles/projectile.dm:684
     public virtual async DmTask scan_moved_turf()
     {
-        // Optimally, we scan: mobs --> objs --> turf for impact
-        // but, overhead is a thing and 2 for loops every time it moves is a no-go.
-        // realistically, since we already do select_target in impact, we can not do that
-        // and hope projectiles get refactored again in the future to have a less stupid impact detection system
-        // that hopefully won't also involve a ton of overhead
-        if (Dm.truthy(await can_hit_target(original, TRUE, FALSE)))
-        {
-            await impact(original); // try to hit thing clicked on
-            return;
-        }
-        // else, try to hit mobs
-        // because if we impacted original and pierced we'll already have select target'd and hit everything else we should be hitting
-        foreach (mob potential_target in Dm.each<mob>(loc)) // so I guess we're STILL doing a for loop of mobs because living movement would otherwise have snowflake code for projectile CanPass
-        {
-            // so the snowflake vs performance is pretty arguable here
-            if (Dm.truthy(await can_hit_target(potential_target, Dm.num(potential_target == original), TRUE)))
-            {
-                await impact(potential_target);
-                return;
-            }
-        }
-        // DEVIATION(DV527): and the mobs a rewound shot meets here, where they stood when the shooter saw them
-        foreach (mob_living seen in ShotRewind.ElsewhereSeenOn(this, loc as turf))
-        {
-            if (Dm.truthy(await can_hit_target(seen, Dm.num(seen == original), TRUE)))
-            {
-                await impact(seen);
-                return;
-            }
-        }
-    }
-
-    /**
-     * Projectile crossed: When something enters a projectile's tile, make sure the projectile hits it if it should be hitting it.
-     */
-    // tg: code/modules/projectiles/projectile.dm:704
-    [SignalHandler]
-    public virtual void on_entered(datum source = null, atom_movable entered_atom = null)
-    {
-        if (Dm.truthy(Waiting.NoSleep(can_hit_target(entered_atom, direct_target: Dm.num(entered_atom == original)))))
-            Waiting.NoSleep(impact(entered_atom));
+        // DEVIATION(DV2003): what stands on the turf is met by the shot's line, one that walks into the shot too (tg's on_entered, projectile.dm:704).
+        // Left here is the turf that a shot without a camera's aim was fired at (an aimed one's line ends on it)
+        if (!dm_aimed && original is turf && Dm.truthy(await can_hit_target(original, TRUE, FALSE)))
+            await impact(original);
     }
 
     /**
@@ -683,8 +633,6 @@ public partial class obj_projectile : obj
     // tg: code/modules/projectiles/projectile.dm:713
     public override object CanPassThrough(atom blocker = null, object movement_dir = null, object blocker_opinion = null)
     {
-        if (ShotRewind.PassesNow(this, blocker)) // DEVIATION(DV527): a rewound shot is not stopped by a body where it stands now
-            return TRUE;
         return (impacted[blocker.weak_reference] is var or__1 && Dm.truthy(or__1) ? or__1 : base.CanPassThrough(blocker, movement_dir, blocker_opinion));
     }
 
@@ -815,6 +763,8 @@ public partial class obj_projectile : obj
         // protocol version 34: a shot fired without an aim (fire_projectile, the emitter, turrets) is drawn level at a mob's middle
         if (!dm_shot)
             ShotGeometry.SetUnaimed(this);
+        if (fired_from is atom source) // DEVIATION(DV2003): the gun, the turret or the exosuit it leaves is not in its way, until something turns it back
+            ShotLine.Pass(this, Reach.Outermost(source));
         movement_vector = Dm.@new<datum_vector>(speed, angle);
         if (Dm.truthy(hitscan))
             beam_points = Dm.list();
@@ -868,6 +818,8 @@ public partial class obj_projectile : obj
         // DEVIATION(DV95): a turn in flight (a ricochet, a reflection, homing) starts the 3D line again where the shot is, at its height
         if (Dm.truthy(fired) && dm_shot)
             ShotGeometry.Rebase(this);
+        if (dm_met != null) // what it flew through before it was turned back is in its way again
+            dm_passed = null;
         angle = new_angle;
         if (Dm.truthy(movement_vector))
             movement_vector.set_angle(new_angle);
@@ -888,7 +840,11 @@ public partial class obj_projectile : obj
         entry_x = 0;
         entry_y = 0;
         if (Dm.truthy(fired) && dm_shot)
+        {
+            (pixel_x, pixel_y) = (0, 0);
             ShotGeometry.Rebase(this); // DEVIATION(DV95): from the reflector's centre, as set_angle
+        }
+        dm_passed = null;
         angle = new_angle;
         if (Dm.truthy(movement_vector))
             movement_vector.set_angle(new_angle);
@@ -964,17 +920,7 @@ public partial class obj_projectile : obj
         if (Dm.truthy(this._listen_lookup?[COMSIG_PROJECTILE_BEFORE_MOVE]))
             this._SendSignal(COMSIG_PROJECTILE_BEFORE_MOVE, Dm.list(this));
 
-        // Registering turf entries is done here instead of a connect_loc because else it could be called multiple times per tick and waste performance
-        if (Dm.truthy(last_tick_turf))
-            UnregisterSignal(last_tick_turf, COMSIG_ATOM_ENTERED);
-
         await process_movement(pixels_to_move);
-
-        if (!QDELETED(this) && !Dm.truthy(deletion_queued) && isturf(loc))
-        {
-            RegisterSignal(loc, COMSIG_ATOM_ENTERED, nameof(on_entered));
-            last_tick_turf = loc as turf;
-        }
         return null;
     }
 
@@ -1046,17 +992,16 @@ public partial class obj_projectile : obj
             if (Dm.truthy(homing) && distance_to_move > SSprojectiles.pixels_per_decisecond)
                 distance_to_move = SSprojectiles.pixels_per_decisecond;
 
-            // DEVIATION(DV97): an aimed shot whose 3D line reaches the floor or the ceiling within this step stops there and hits the
-            // turf it is over
+            // DEVIATION(DV97): a shot whose 3D line reaches the floor or the ceiling within this step stops there and hits the turf it is over
             bool floor_hit = false;
-            if (dm_aimed && ShotGeometry.DistanceToFloorOrCeiling(this) is double to_floor && to_floor <= distance_to_move)
+            if (ShotGeometry.DistanceToFloorOrCeiling(this) is double to_floor && to_floor <= distance_to_move)
             {
                 distance_to_move = (float)to_floor;
                 floor_hit = true;
             }
             // DEVIATION(DV526): the stairs' flight the 3D client draws over their tile stops the line where it meets it
             bool flight_hit = false;
-            if (dm_aimed && ShotGeometry.DistanceToFlight(this) is double to_flight && to_flight <= distance_to_move)
+            if (ShotGeometry.DistanceToFlight(this) is double to_flight && to_flight <= distance_to_move)
             {
                 distance_to_move = (float)to_flight;
                 floor_hit = true;
@@ -1064,17 +1009,35 @@ public partial class obj_projectile : obj
             }
 
             // Figure out if we move to the next turf and if so, what its positioning relatively to us is
-            float x_shift = !floor_hit && distance_to_move >= x_to_border ? sign(Dm.num(movement_vector.pixel_x)) : 0;
-            float y_shift = !floor_hit && distance_to_move >= y_to_border ? sign(Dm.num(movement_vector.pixel_y)) : 0;
+            bool leaves = !floor_hit && distance_to_move >= distance_to_border;
+            bool corner = leaves && abs(x_to_border - y_to_border) < ShotLine.CornerPixels;
+            float x_shift = leaves && (corner || distance_to_move >= x_to_border) ? sign(Dm.num(movement_vector.pixel_x)) : 0;
+            float y_shift = leaves && (corner || distance_to_move >= y_to_border) ? sign(Dm.num(movement_vector.pixel_y)) : 0;
+            // DEVIATION(DV2003): the first thing the shot's line meets on the way there stops it (tg asks the turf it enters)
+            (ShotLine.Met? met, x_shift, y_shift) = await ShotLine.First(this, distance_to_move, x_shift, y_shift, floor_hit);
+            if (met != null)
+            {
+                distance_to_move = (float)met.Value.At;
+                floor_hit = flight_hit = false;
+            }
             float moving_turfs = (x_shift is var or__1 && Dm.truthy(or__1) ? or__1 : y_shift);
             // Calculate where in the turf we will be when we cross the edge.
             // This is a projectile variable because its also used in hit VFX
-            entry_x = pixel_x + Dm.num(movement_vector.pixel_x) * distance_to_move - x_shift * ICON_SIZE_X;
-            entry_y = pixel_y + Dm.num(movement_vector.pixel_y) * distance_to_move - y_shift * ICON_SIZE_Y;
+            entry_x = clamp(pixel_x + Dm.num(movement_vector.pixel_x) * distance_to_move - x_shift * ICON_SIZE_X, -(float)ICON_SIZE_X / 2, (float)ICON_SIZE_X / 2);
+            entry_y = clamp(pixel_y + Dm.num(movement_vector.pixel_y) * distance_to_move - y_shift * ICON_SIZE_Y, -(float)ICON_SIZE_Y / 2, (float)ICON_SIZE_Y / 2);
             float delete_distance = 0;
 
-            if (Dm.truthy(moving_turfs))
+            if (met != null)
             {
+                await ShotLine.Strike(this, met.Value);
+                if (QDELETED(this))
+                    return movements_done;
+                if (Dm.truthy(deletion_queued))
+                    delete_distance = distance_to_move;
+            }
+            else if (Dm.truthy(moving_turfs))
+            {
+                atom old_turf = loc;
                 turf new_turf = locate(x + x_shift, y + y_shift, z);
                 // We've hit an invalid turf, end of a z level or smth went wrong
                 if (!istype(new_turf, typeof(turf)))
@@ -1092,6 +1055,18 @@ public partial class obj_projectile : obj
                     return movements_done;
                 if (loc != new_turf)
                     moving_turfs = FALSE;
+                // what tg's rule for the turf stops without a shape of its own (a web): the shot stays at the border, and ends if it is stopped there again
+                if (loc == old_turf && !Dm.truthy(deletion_queued))
+                {
+                    if (distance_to_move <= 0)
+                    {
+                        qdel(this);
+                        return movements_done;
+                    }
+                    entry_x = Dm.add(entry_x, x_shift * ICON_SIZE_X);
+                    entry_y = Dm.add(entry_y, y_shift * ICON_SIZE_Y);
+                    x_shift = y_shift = 0;
+                }
                 // If we've impacted something, we need to animate our movement until the actual hit
                 // Otherwise the projectile visually disappears slightly before the actual impact
                 // Not if we're hitscan, however, microop time!
@@ -1167,7 +1142,8 @@ public partial class obj_projectile : obj
             movements_done += 1;
             // We cannot move more than one turf worth of distance per loop, so this is a safe solution
             pixels_moved_last_tile += distance_to_move;
-            if (!Dm.truthy(deletion_queued) && pixels_moved_last_tile >= ICON_SIZE_ALL)
+            // (a thing it went on through at the border is passed first: the range is counted in the tile behind it, as tg's is)
+            if (!Dm.truthy(deletion_queued) && met == null && pixels_moved_last_tile >= ICON_SIZE_ALL)
             {
                 await reduce_range();
                 if (QDELETED(this))

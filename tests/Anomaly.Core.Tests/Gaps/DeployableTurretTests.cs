@@ -60,7 +60,7 @@ public class DeployableTurretTests
         Assert.True(r.In(() => Dm.truthy(gun.anchored)));
         Assert.Equal(1, Heard(r, bob, "sound/vehicles/mecha/mechmove01.ogg"));
 
-        // a click at the man: the gun and its gunner turn east, three shots of the HMG's sound, 20 brute each where they land
+        // a click at the man: the gun and its gunner turn east, three shots of the HMG's sound, 20 brute each where they land (a wound adds a tenth to the next)
         obj_item_gun_control control = Controls(r, bob)[0];
         r.In(() => Waiting.Detach(control.ranged_interact_with_atom(man, bob)));
         Assert.Equal(EAST, r.In(() => Dm.num(gun.dir)));
@@ -69,7 +69,7 @@ public class DeployableTurretTests
         r.Step(Second);
         Assert.Equal(3, Heard(r, bob, "sound/items/weapons/gun/hmg/hmg.ogg"));
         float hurt = r.In(() => Dm.num(man.get_brute_loss()));
-        Assert.True(hurt > 0 && hurt <= 60.01f, "the burst hurt him by " + hurt);
+        Assert.True(hurt > 0 && hurt <= 66.01f, "the burst hurt him by " + hurt);
 
         // a click before the two seconds' cooldown is over: no shot, the overheat's rack sound once
         r.In(() => Waiting.Detach(control.ranged_interact_with_atom(man, bob)));

@@ -65,7 +65,8 @@ public static class AtomShapes
     internal static Stops Walk(atom_movable thing, turf on, PlanProbe probe, DrawnAs drawn, IReadOnlyList<ShapePart> hit, List<ShapeBox> into)
     {
         bool dense = Dm.truthy(thing.density);
-        return WalkShapes.Of(PathOf(thing), drawn, dense, CoversOf(thing, on), dense && drawn == DrawnAs.Model ? LineAt((int)on.x, (int)on.y, (int)on.z, probe) : WallLine.None, hit, into);
+        ShapeBox covers = hit.Count == 0 && Dm.truthy(Dm.bitand(thing.flags_1, Defines.ON_BORDER_1)) ? WalkShapes.Edge((int)on.x, (int)on.y, Dir(thing.dir)) : CoversOf(thing, on);
+        return WalkShapes.Of(PathOf(thing), drawn, dense, covers, dense && drawn == DrawnAs.Model ? LineAt((int)on.x, (int)on.y, (int)on.z, probe) : WallLine.None, hit, into);
     }
 
     private static WallLine LineAt(int x, int y, int z, PlanProbe probe)
@@ -79,6 +80,33 @@ public static class AtomShapes
         int west = (int)MathF.Floor(thing.bound_x / 32f), south = (int)MathF.Floor(thing.bound_y / 32f);
         return WalkShapes.Block((int)on.x + west, (int)on.y + south,
             (int)MathF.Ceiling((thing.bound_x + thing.bound_width) / 32f) - west, (int)MathF.Ceiling((thing.bound_y + thing.bound_height) / 32f) - south);
+    }
+
+    /// <summary>
+    /// The drawn pixels of an atom drawn as a flat picture: its icon's and its overlays' in the frame that shows <paramref name="dir"/>, at a size of the tile
+    /// scale. <paramref name="fitted"/>: a picture higher than the room is made as low as it, as the client draws a machine or a palm. Null when the table has no
+    /// pixels of it.
+    /// </summary>
+    internal static BodyPicture PictureOf(atom_movable thing, byte dir, float scale = 1f, float hover = 0f, bool fitted = false)
+    {
+        ThingLook look = LookOf(thing);
+        var layers = new List<PictureLayer>();
+        void Add(string icon, string state, byte shown, int right, int up)
+        {
+            if (PictureTable.Default.Find(icon, state) is { } mask)
+                layers.Add(new PictureLayer(mask, BodyPicture.FrameOf(mask.Dirs, shown), right, up));
+        }
+        Add(look.Icon, look.State, dir, 0, 0);
+        foreach (OverlayLook over in look.Overlays)
+            if (over.Transform == null)
+                Add(over.Icon ?? look.Icon, over.State, dir, over.PixelX + over.PixelW, over.PixelY);
+        if (layers.Count == 0)
+            return null;
+        if (look.Transform is { } m) // a grown or a shrunk one
+            scale *= MathF.Sqrt(MathF.Abs(m[0] * m[4] - m[1] * m[3]));
+        var picture = new BodyPicture(layers.ToArray(), look.PixelX, look.PixelY, scale, hover);
+        return fitted && picture.Height > WorldScale.WallHeight
+            ? new BodyPicture(layers.ToArray(), look.PixelX, look.PixelY, scale * WorldScale.FitUnderCeiling(picture.Height, WorldScale.WallHeight), hover) : picture;
     }
 
     /// <summary>What the placement asks about a thing.</summary>

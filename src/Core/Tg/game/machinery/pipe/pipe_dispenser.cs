@@ -244,7 +244,7 @@ public partial class obj_machinery_pipedispenser_disposal : obj_machinery_pipedi
         if (!istype(pipe, typeof(obj_structure_disposalconstruct)) && !istype(pipe, typeof(obj_structure_c_transit_tube)) && !istype(pipe, typeof(obj_structure_c_transit_tube_pod)))
             return null;
 
-        if (get_dist(user, this) > 1 || get_dist(this, pipe) > 1)
+        if (!Reach.IsNear(user, this) || get_dist(this, pipe) > 1)
             return null;
 
         if (Dm.truthy(pipe.anchored))

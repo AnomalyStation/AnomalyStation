@@ -64,8 +64,8 @@ public sealed class CobwebMopGameplayTests
         PickHit hit = new WorldPicker(world) { PickEmptyCeilings = true, EmptyCeilingsYield = true }.Pick(ray, exclude: player.Client.OwnEntity);
         Assert.Equal((TargetKind.Entity, web.dm_id, 2), (hit.Kind, hit.Id, hit.Z));
         PickHit reachHit = LiftedPick.ForReach(hit, replica);
-        Assert.True(WorldPicker.InReach(2, 3, 1, reachHit));
-        Assert.False(WorldPicker.InReach(1, 3, 1, reachHit));
+        Assert.True(WorldPicker.InReach(3, 5, WorldScale.DefaultEyeHeight, 1, reachHit, shape));
+        Assert.False(WorldPicker.InReach(1, 5, WorldScale.DefaultEyeHeight, 1, reachHit, shape));
 
         Assert.True(player.Session.Click(ClickTarget.Of(hit), ClickButton.Left, ClickModifiers.None));
         w.Run(5 * Second);

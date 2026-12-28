@@ -166,6 +166,12 @@ public static partial class LocomotionSeam
         }
     }
 
+    /// <summary>The yaw a capsule's body lies along while it is down (the way it fell, or crawls); null for a mob without a capsule.</summary>
+    internal static byte? LiesTo(World world, long mobId) => Seam.Of(world).Capsules.TryGetValue(mobId, out Capsule c) ? c.LiesTo : null;
+
+    /// <summary>Whether a capsule's body lies on its back, having crawled backward.</summary>
+    internal static bool LiesOnBack(World world, long mobId) => Seam.Of(world).Capsules.TryGetValue(mobId, out Capsule c) && c.OnBack;
+
     /// <summary>
     /// The capsule state of the mob <paramref name="mobId"/> after the last step, and the parameters for the next tick (for
     /// the session's private block). Read-only, outside the world after <c>World.Step</c> (like the replicator), no ambient

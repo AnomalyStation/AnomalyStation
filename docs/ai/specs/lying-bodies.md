@@ -79,7 +79,8 @@ picture's head at picture +X, 270 at -X). With `hp` the head's picture direction
   15 degrees, flattening from 6 m, low pillows). Tried and dropped: no side frame at all, the far side always lifted toward the eye.
 - Left: a pulled conscious body still sways as crawling (no wire flag says it is pulled); stage 4's other consumers (`WorldPickAdapter.BoxOf`,
   `AnatomicalFocus.PictureOffset`, `TargetFocus`, `CameraFeed`, `PlayerSpritePose.ReflectionPlane`, `FlashlightBeam.ProneSurface`,
-  still on the flat yaw); stage 5 (the server's shots and the `lyingtune` dev command); stage 8's bed shots and the hit gameplay test.
+  still on the flat yaw); stage 5's `lyingtune` dev command (the server's shots and blows test the card: `ShotGeometry.Cross`,
+  `Reach.PointOf`); stage 8's bed shots and the hit gameplay test.
 
 ## The stages
 

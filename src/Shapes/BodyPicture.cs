@@ -8,8 +8,8 @@ public readonly record struct PictureLayer(PictureMask Mask, int Dir, int Right,
 
 /// <summary>
 /// The hit shape of a body drawn as a flat picture (a creature, an exosuit): the drawn pixels as a viewer sees them, for the picture turns about the vertical to face
-/// him. It is placed as the client draws it (docs/ai/specs/real-3d.md, section 5.1): the lowest drawn row on the floor, a wide picture that tg centres by its
-/// <c>pixel_x</c> centred across the view, any other offset on the ground.
+/// him. It is placed as the client draws it (docs/ai/specs/real-3d.md, section 5.1): the lowest drawn row on the floor (the icon's bottom edge for a picture at the
+/// tile scale), a wide picture that tg centres by its <c>pixel_x</c> centred across the view, any other offset on the ground.
 /// </summary>
 public sealed class BodyPicture
 {
@@ -29,18 +29,20 @@ public sealed class BodyPicture
     {
         _layers = layers;
         _pixel = Pixel * scale;
-        int left = int.MaxValue, right = int.MinValue, low = int.MaxValue, high = int.MinValue, bottom = int.MaxValue, top = int.MinValue;
+        int left = int.MaxValue, right = int.MinValue, low = int.MaxValue, high = int.MinValue, west = int.MaxValue, east = int.MinValue;
         foreach (PictureLayer layer in layers)
         {
             (left, right) = (Math.Min(left, layer.Right), Math.Max(right, layer.Right + layer.Mask.Width));
-            (bottom, top) = (Math.Min(bottom, layer.Up), Math.Max(top, layer.Up + layer.Mask.Height));
             (int first, int last) = layer.Mask.Rows(layer.Dir);
             if (first < 0)
                 continue;
             (low, high) = (Math.Min(low, layer.Up + first), Math.Max(high, layer.Up + last + 1));
+            (int from, int to) = layer.Mask.Columns(layer.Dir);
+            (west, east) = (Math.Min(west, layer.Right + from), Math.Max(east, layer.Right + to + 1));
         }
-        _lowest = low == int.MaxValue ? 0 : low;
+        _lowest = low == int.MaxValue || scale == 1f ? 0 : low;
         Height = high > _lowest ? (high - _lowest) * _pixel : 0f;
+        Width = east > west ? (east - west) * _pixel : 0f;
         Reach = Math.Max(Math.Abs(left - 16), Math.Abs(right - 16)) * _pixel;
         if (right - left > 32 && pixelX == -(right - left - 32) / 2)
         {
@@ -62,7 +64,10 @@ public sealed class BodyPicture
     /// <summary>How far it reaches to either side of where it stands, metres.</summary>
     public float Reach { get; }
 
-    /// <summary>From its lowest drawn pixel to its highest, metres.</summary>
+    /// <summary>From its leftmost drawn pixel to its rightmost, metres.</summary>
+    public float Width { get; }
+
+    /// <summary>From its foot to its highest drawn pixel, metres.</summary>
     public float Height { get; }
 
     /// <summary>The height of its lowest drawn pixel over the floor, metres.</summary>

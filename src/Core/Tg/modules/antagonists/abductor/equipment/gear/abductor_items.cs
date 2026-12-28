@@ -191,7 +191,7 @@ public partial class obj_item_abductor_gizmo : obj_item_abductor
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:89
     public virtual async DmTask prepare(atom target = null, mob_living user = null)
     {
-        if (Dm.num(get_dist(target, user)) > 1)
+        if (!Reach.IsNear(user, target))
         {
             to_chat(user, span_warning(I18n.T(Tx.you_need_to_be_next_to_the)));
             return;

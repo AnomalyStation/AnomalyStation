@@ -57,7 +57,7 @@ public partial class datum_ui_state_book : datum_ui_state
             atom booklike = src_object as atom;
             if (Dm.truthy(await booklike.IsReachableBy(user)))
                 return UI_INTERACTIVE;
-            if (get_dist(user, booklike) <= 2)
+            if (Reach.IsNear(user, booklike, 2f))
             {
                 if (iscarbon(user))
                 {

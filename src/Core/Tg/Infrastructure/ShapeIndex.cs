@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using Anomaly.Client.Shared;
+using Anomaly.Client.Shared.Models;
 using Anomaly.Client.Shared.World;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -32,6 +33,14 @@ public sealed class ShapeIndex
 
         public Stops Stops { get; internal set; }
 
+        /// <summary>The model it is drawn as, else null.</summary>
+        internal ModelEntry Model => Drawn != DrawnAs.Model ? null : _model ??= ThingShapes.ModelOf(AtomShapes.LookOf(Thing));
+
+        /// <summary>The drawn pixels of a furniture or a machine drawn as a flat picture, as large as the client draws it; null for any other thing.</summary>
+        internal BodyPicture Picture => _picture ??= Drawn == DrawnAs.Picture && Thing is obj_structure or obj_machinery ? AtomShapes.PictureOf(Thing, (byte)Dm.num(Thing.dir), fitted: true) : null;
+
+        private ModelEntry _model;
+        private BodyPicture _picture;
         internal RenderKind Kind;
         internal turf On;
         internal float Density;
@@ -46,6 +55,7 @@ public sealed class ShapeIndex
     private readonly Dictionary<long, Solid> _things = new();
     private readonly Dictionary<(int X, int Y, int Z), List<Solid>> _tiles = new();
     private readonly HashSet<long> _changed = new();
+    private readonly HashSet<long> _rides = new();
     private readonly HashSet<(int X, int Y, int Z)> _rebuilt = new(); // tiles whose floor or wall is a new one
     private Hints _hints;
     private long _newest;
@@ -56,8 +66,18 @@ public sealed class ShapeIndex
         _around = AtomShapes.Around(world);
     }
 
-    /// <summary>The world's index, filled at the first question.</summary>
+    /// <summary>The world's index, filled at the first question (a server asks when joins open).</summary>
     public static ShapeIndex Of(World world) => world.GetExtension(static w => new ShapeIndex(w));
+
+    /// <summary>The vehicles one rides, wherever they are: bodies, which are in no tile here (<see cref="Bodies"/>).</summary>
+    internal IReadOnlyCollection<long> Rides
+    {
+        get
+        {
+            Refresh();
+            return _rides;
+        }
+    }
 
     /// <summary>Everything whose shape reaches into the tile, in no order that means anything.</summary>
     public IReadOnlyList<Solid> At(int x, int y, int z)
@@ -91,7 +111,8 @@ public sealed class ShapeIndex
             _changed.Add(solid.Thing.dm_id);
     }
 
-    private void Refresh()
+    /// <summary>Takes the shapes of what changed since the last question. The first time it looks at every thing of the map.</summary>
+    public void Refresh()
     {
         PresentationSinks sinks = PresentationSinks.Of(_world);
         if (_hints == null || !ReferenceEquals(sinks.Replication, _hints)) // the first time, or a replicator was attached since: what it missed is unknown
@@ -157,6 +178,10 @@ public sealed class ShapeIndex
                 if (_tiles.TryGetValue(tile, out List<Solid> there) && there.Remove(before) && there.Count == 0)
                     _tiles.Remove(tile);
         Solid now = _world.Objects.TryGet(id, out object known) && known is atom_movable thing ? Shape(thing, probe) : null;
+        if (LocomotionSeam.RidesFree(known))
+            _rides.Add(id);
+        else
+            _rides.Remove(id);
         if (now != null)
         {
             _things[id] = now;

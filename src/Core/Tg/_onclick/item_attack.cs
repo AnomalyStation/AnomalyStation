@@ -574,7 +574,7 @@ public partial class mob_living : mob
 
         await attacking_item.add_mob_blood(this);
         await add_splatter_floor(get_turf(this));
-        if (get_dist(attacker, this) > 1)
+        if (!Reach.IsNear(attacker, this))
             return TRUE;
 
         if (!ishuman(attacker))

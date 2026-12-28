@@ -91,14 +91,14 @@ public sealed class ThingsHereState
 
     /// <summary>
     /// Once a frame while open, after the scene's own reasons to close (cursor mode, a window, another wheel, no session): why the grid closes now
-    /// (no own mob, the player out of reach of the tile, the pile empty), or null while it stays, the list, the scroll and the layout following the
-    /// world and the aim following <paramref name="pointer"/> (none while the item's wheel is over the grid). It does not close the grid itself.
+    /// (no own mob, the tile's floor out of the reach of <paramref name="eye"/>, the pile empty), or null while it stays, the list, the scroll and the layout
+    /// following the world and the aim following <paramref name="pointer"/> (none while the item's wheel is over the grid). It does not close the grid itself.
     /// </summary>
-    public string Follow(ReplicaWorld replica, long own, float screenWidth, float screenHeight, float size, (float X, float Y)? pointer)
+    public string Follow(ReplicaWorld replica, long own, (double East, double North, double Up, int Z) eye, float screenWidth, float screenHeight, float size, (float X, float Y)? pointer)
     {
-        if (!replica.TryGet(own, out ReplicaEntity me))
+        if (!replica.TryGet(own, out _))
             return "no own mob";
-        if (!ThingsGrid.InReach(me.State.X, me.State.Y, me.State.Z, Tile.X, Tile.Y, Tile.Z))
+        if (!WorldPicker.InReach(eye.East, eye.North, eye.Up, eye.Z, new PickHit(PickSurface.Floor, TargetKind.Turf, 0, Tile.X, Tile.Y, Tile.Z, 0, 0, 0, 0, 0, 0)))
             return "out of reach";
         PileOn(replica, own, Tile, Items);
         if (Items.Count == 0)

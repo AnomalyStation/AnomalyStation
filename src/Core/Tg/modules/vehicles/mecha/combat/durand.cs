@@ -59,7 +59,8 @@ public partial class obj_vehicle_sealed_mecha_durand : obj_vehicle_sealed_mecha
     // tg: code/modules/vehicles/mecha/combat/durand.dm:59
     public override async DmTask<object> projectile_hit(obj_projectile hitting_projectile = null, object def_zone = null, float? piercing_hit = null, object blocked = null)
     {
-        if (defense_check(hitting_projectile.loc as atom) && shield != null)
+        // DEVIATION(DV2003): the shot meets the exosuit on its own tile; the shield covers the side it came from
+        if (defense_check(hitting_projectile.loc == loc ? ShotLine.Before(hitting_projectile) : hitting_projectile.loc as atom) && shield != null)
             return await shield.projectile_hit(hitting_projectile, def_zone, piercing_hit, blocked);
         return await base.projectile_hit(hitting_projectile, def_zone, piercing_hit, blocked);
     }

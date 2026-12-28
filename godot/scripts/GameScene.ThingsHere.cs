@@ -95,7 +95,9 @@ public partial class GameScene
         if (!_things.IsOpen)
             return;
         Vector2 pointer = GetViewport().GetMousePosition();
-        string why = ThingsHereEnds() ?? _things.Follow(_feed.Replica, _feed.OwnEntity, ScreenSize.X, ScreenSize.Y, _options.RadialScale,
+        (float ox, float oy, int z) = ViewerPosition();
+        string why = ThingsHereEnds() ?? _things.Follow(_feed.Replica, _feed.OwnEntity, (TileSpace.WorldX(ox), -TileSpace.WorldZ(oy), _session.Camera.EyeHeight, z),
+            ScreenSize.X, ScreenSize.Y, _options.RadialScale,
             _inventoryMenu ? null : (pointer.X, pointer.Y));
         if (why != null)
         {

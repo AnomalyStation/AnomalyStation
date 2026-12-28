@@ -221,6 +221,21 @@ public class ShotGeometryAuthoredZoneTests(ITestOutputHelper output)
             return (result, zone);
         });
 
+    // A shot at a lying target from two metres away along angle: from a standing player's eye down at the middle of the body, where its card lies.
+    private static (ShotGeometry.Crossing Result, string Zone) CrossLying(RealHeadlessWorld w, mob_living target, double angle)
+        => In(w, () =>
+        {
+            (double cx, double cy) = CentreOf(target);
+            (double ux, double uy) = ShotGeometry.Heading(angle);
+            var p = Dm.@new<obj_projectile_beam_emitter_hitscan>(target.loc as turf);
+            (p.angle, p.dm_aimed, p.dm_shot) = ((float)angle, true, true);
+            (p.dm_origin_x, p.dm_origin_y, p.dm_origin_h) = ((float)(cx - ux * 32), (float)(cy - uy * 32), ShotGeometry.StandingEyePixels);
+            p.dm_slope = (1.6f - ShotGeometry.StandingEyePixels) / 32;
+            ShotGeometry.Crossing result = ShotGeometry.Cross(p, target, out string zone);
+            qdel(p);
+            return (result, zone);
+        });
+
     [Fact]
     public void Cross_through_a_painted_pixel_hits_its_zone_and_through_a_tail_passes_through()
     {
@@ -289,7 +304,7 @@ public class ShotGeometryAuthoredZoneTests(ITestOutputHelper output)
         using (AuthoredZoneMaps.Scope(maps))
             foreach (double angle in new double[] { 90, 270, 0, 180 }) // both sides, then the front and the back
             {
-                (ShotGeometry.Crossing result, string zone) = CrossAt(w, hunter, angle, 16, 16);
+                (ShotGeometry.Crossing result, string zone) = CrossLying(w, hunter, angle);
                 Assert.True(result == ShotGeometry.Crossing.Hit, $"a shot from {angle} degrees: {result}, the south frame is the only one with a map");
                 Assert.Equal(BODY_ZONE_HEAD, zone);
             }
@@ -383,7 +398,7 @@ public class ShotGeometryAuthoredZoneTests(ITestOutputHelper output)
                     : BillboardMath.ChooseDir(yaw, cx, cy, viewerX, viewerY, clientDirs);
                 AimZone client = BodyZoneAim.ZoneAt(tables, compositor, picture, clientDir, 16, 16);
 
-                (ShotGeometry.Crossing result, string server) = CrossAt(w, hunter, angle, 16, 16);
+                (ShotGeometry.Crossing result, string server) = lying ? CrossLying(w, hunter, angle) : CrossAt(w, hunter, angle, 16, 16);
                 Assert.Equal(ShotGeometry.Crossing.Hit, result);
                 Assert.NotNull(server);
                 Assert.True(TgLimb(client) == server, $"a shot from {angle} degrees: the client draws the frame of {clientDir} and finds {client}, the server shoots {server}");

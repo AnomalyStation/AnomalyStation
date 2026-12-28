@@ -1,0 +1,360 @@
+using System.Numerics;
+using Anomaly.Client.Shared;
+using Anomaly.Core.DmShim;
+using Anomaly.Core.Kernel;
+using Anomaly.Shapes;
+using static Anomaly.Core.DmShim.Dm;
+using static Anomaly.Core.Tg.Builtins;
+using static Anomaly.Core.Tg.Defines;
+using static Anomaly.Core.Tg.GlobalProcs;
+
+namespace Anomaly.Core.Tg;
+
+/// <summary>
+/// DEVIATION(DV2004): how far a hand, a weapon and an open window reach, in metres from the eye to the nearest point of a thing, whichever floor it is on
+/// (docs/ai/specs/real-3d.md, section 5.2): tg's n tiles around one's own are 2n + 1 metres. A hand needs a free line to the thing, past what tg's does not pass: a
+/// wall, glass, a shut door, a floor. Built things among themselves keep tg's tiles.
+/// </summary>
+public static class Reach
+{
+    /// <summary>The way of a hand that is held over a thing on the floor, metres.</summary>
+    private const float OverFloor = 0.05f;
+
+    // A player's own client puts the bodies a few centimetres beside where the server has them.
+    private const float Slack = 0.1f;
+
+    /// <summary>How far tg's screen reaches to each side.</summary>
+    internal const float ScreenTiles = 7f;
+
+    /// <summary>How much longer than the straight line an arm's way round the edge of a floor may be for one who does not stand under the hole, metres.</summary>
+    private const float Bend = 0.3f;
+
+    /// <summary>tg's reach over so many tiles, metres.</summary>
+    public static float Metres(float tiles) => tiles * TileSpace.TileSize + 1f;
+
+    /// <summary>
+    /// Whether one of the two reaches the other over so many tiles; null when tg's tiles decide: neither is a body, or one is a creature that goes from tile to tile
+    /// and stops on the one beside its target, which may be out of an arm's reach there.
+    /// </summary>
+    internal static bool? Between(atom a, atom b, float tiles = 1f)
+    {
+        atom_movable first = BodyOf(a), second = BodyOf(b);
+        if (first == null && second == null)
+            return null;
+        if (first != null && Touches(first, b, tiles) || second != null && Touches(second, a, tiles))
+            return true;
+        return GoesByTiles(first) || GoesByTiles(second) ? null : false;
+    }
+
+    /// <summary>
+    /// How far two things are from each other, metres, whatever stands between: from the eye of the one that is a body to the nearest point of the other. For a creature
+    /// that goes from tile to tile, and for built things among themselves, no more than tg's tiles are.
+    /// </summary>
+    internal static float Distance(atom a, atom b)
+    {
+        atom_movable first = BodyOf(a), second = BodyOf(b);
+        float away = float.PositiveInfinity;
+        if ((first == null && second == null || GoesByTiles(first) || GoesByTiles(second)) && get_turf(a)?.z == get_turf(b)?.z)
+            away = Metres(Math.Max(0f, get_dist(a, b)));
+        if (first != null)
+            away = Math.Min(away, FromEye(first, b));
+        return second != null ? Math.Min(away, FromEye(second, a)) : away;
+    }
+
+    /// <summary>Whether two things are as near to each other as so many tiles are, whatever stands between (tg's <c>get_dist(thing, user) &lt;= n</c>).</summary>
+    internal static bool IsNear(atom a, atom b, float tiles = 1f) => Distance(a, b) <= Metres(tiles) + Slack;
+
+    /// <summary>How well an open window works for one so far from its thing (tg's 1, 2 and 5 tiles).</summary>
+    internal static float WindowAt(mob who, atom_movable thing, bool sight)
+    {
+        float away = Distance(who, thing);
+        if (away > Metres(5) + Slack || sight && !(get_turf(thing)?.z == get_turf(who)?.z ? Dm.@in(thing, view(6, who)) : Between(who, thing, 5f) == true))
+            return UI_CLOSE;
+        return away <= Metres(1) + Slack ? UI_INTERACTIVE : away <= Metres(2) + Slack ? UI_UPDATE : UI_DISABLED;
+    }
+
+    private static float FromEye(atom_movable body, atom target)
+    {
+        target = Outermost(target);
+        if (get_turf(target) is not turf on)
+            return float.PositiveInfinity;
+        World world = World.Current;
+        Vector3 eye = EyeOf(world, body, out int z);
+        eye.Y += (z - on.z) * LevelHeight.Of(world).Metres;
+        float nearest = float.PositiveInfinity;
+        foreach (ShapePart part in Volume(world, target, null))
+            nearest = Math.Min(nearest, Vector3.Distance(eye, part.Nearest(eye)));
+        return nearest;
+    }
+
+    /// <summary>Whether a hand gets to a point of a level: <paramref name="point"/> in metres east, up from its floor and south.</summary>
+    internal static bool Touches(mob_living who, turf on, Vector3 point, float tiles = 1f)
+    {
+        World world = World.Current;
+        if (BodyOf(who) is not { } body)
+            return false;
+        Vector3 eye = EyeOf(world, body, out int z);
+        point.Y += (on.z - z) * LevelHeight.Of(world).Metres;
+        return Vector3.Distance(eye, point) <= Metres(tiles) + Slack && Clear(world, body, on, z, eye, point, Metres(tiles) + Slack);
+    }
+
+    /// <summary>The point of a tile nearest to a body, <paramref name="inside"/> tile pixels from its edge at least and <paramref name="up"/> pixels over its floor: metres.</summary>
+    internal static Vector3 PointOn(turf cell, mob_living who, double inside, double up)
+    {
+        (double x, double y, _, _) = Bodies.PlaceOf(World.Current, BodyOf(who) ?? who);
+        double half = ShotGeometry.PixelsPerTile / 2 - inside, east = cell.x * ShotGeometry.PixelsPerTile, north = cell.y * ShotGeometry.PixelsPerTile;
+        return ShotGeometry.ToMetres(Math.Clamp(x, east - half, east + half), Math.Clamp(y, north - half, north + half), up);
+    }
+
+    private static bool GoesByTiles(atom_movable body) => body is mob && !LocomotionSeam.TryGetState(World.Current, body.dm_id, out _, out _);
+
+    // What a mob reaches with: itself, or the exosuit or the locker it is in.
+    private static atom_movable BodyOf(atom who)
+        => who is (mob or obj_vehicle_sealed_mecha) && Outermost(who) is atom_movable { dm_loc_raw: turf } body ? body : null;
+
+    /// <summary>The thing on a turf that a thing is in, or itself.</summary>
+    internal static atom Outermost(atom thing)
+    {
+        while (thing is atom_movable { dm_loc_raw: atom_movable holder })
+            thing = holder;
+        return thing;
+    }
+
+    private static Vector3 EyeOf(World world, atom_movable body, out int z)
+    {
+        (double x, double y, z, _) = Bodies.PlaceOf(world, body);
+        bool lying = body is mob_living living && DeadBasicLying.Lies(living);
+        // (one in a locker stands in it, not on it)
+        double up = body is not (mob or obj_vehicle) ? 0
+            : lying ? Bodies.Under(world, MapView.TurfAt(world, Bodies.TileOf(x), Bodies.TileOf(y), z), x, y, lying: true, out _) : Bodies.Under(world, body, x, y, z);
+        return ShotGeometry.ToMetres(x, y, up + (lying ? ShotGeometry.LyingEyePixels : ShotGeometry.StandingEyePixels));
+    }
+
+    /// <summary>Whether somebody who stands so many metres east and north of a tile's middle reaches a thing from there.</summary>
+    public static bool From(turf stand, mob_living who, atom target, float east = 0f, float north = 0f)
+        => Touches(who, ShotGeometry.ToMetres(stand.x * ShotGeometry.PixelsPerTile + east * 16, stand.y * ShotGeometry.PixelsPerTile + north * 16, ShotGeometry.StandingEyePixels),
+            (int)stand.z, target, 1f);
+
+    private static bool Touches(atom_movable body, atom target, float tiles)
+    {
+        Vector3 eye = EyeOf(World.Current, body, out int z);
+        return Touches(body, eye, z, target, tiles);
+    }
+
+    private static bool Touches(atom_movable body, Vector3 eye, int z, atom target, float tiles)
+    {
+        target = Outermost(target);
+        if (get_turf(target) is not turf on)
+            return false;
+        World world = World.Current;
+        float reach = Metres(tiles) + Slack, up = (on.z - z) * LevelHeight.Of(world).Metres;
+        Vector3 local = eye - new Vector3(0f, up, 0f);
+        // where it is, and where a player saw it who clicked on it
+        mob clicker = body as mob;
+        bool aimed = clicker?.dm_attack_target == target && clicker.dm_attack_tick == world.Tick;
+        for (int seen = 0; seen < (aimed && target is mob or obj_vehicle ? 2 : 1); seen++)
+        {
+            (double, double, int)? place = null;
+            if (seen == 1)
+            {
+                if (ClientSeam.ReadRewind(clicker.dm_attack_modifiers) is not (> 0 and var ticks)
+                    || !ShotRewind.TryPointAt(world, target.dm_id, world.Tick - ticks, out double x, out double y, out int level) || level != (int)on.z)
+                    return false;
+                place = (x, y, level);
+            }
+            List<ShapePart> parts = Volume(world, target, place);
+            (Vector3 nearest, float away) = (default, float.PositiveInfinity);
+            var (low, high) = (new Vector3(float.MaxValue), new Vector3(float.MinValue));
+            foreach (ShapePart part in parts)
+            {
+                Vector3 near = part.Nearest(local);
+                if (Vector3.Distance(local, near) < away)
+                    (nearest, away) = (near, Vector3.Distance(local, near));
+                (Vector3 from, Vector3 to) = part.Bounds();
+                (low, high) = (Vector3.Min(low, from), Vector3.Max(high, to));
+            }
+            if (away > reach)
+                continue;
+            bool Free(Vector3 point) => Clear(world, body, target, z, eye, point with { Y = Math.Max(point.Y, OverFloor) + up }, reach);
+            // the nearest point may be hidden where another is not: the one the crosshair is on, the middle, the top over the nearest
+            if (Free(nearest) || aimed && Aimed(clicker, parts, up) is { } clicked && Free(clicked) || Free((low + high) / 2) || Free(nearest with { Y = high.Y }))
+                return true;
+        }
+        return false;
+    }
+
+    // Where the crosshair of a player's click is on a thing whose floor is `over` metres over the player's; null when its line passes the thing (it moved since).
+    private static Vector3? Aimed(mob clicker, List<ShapePart> parts, float over)
+        => ClientSeam.TryReadAim(clicker.dm_attack_modifiers, out double east, out double north, out double up, out double yaw, out double pitch)
+            ? OnLine(parts, ShotGeometry.ToMetres(east, north, up) - new Vector3(0f, over, 0f), yaw, pitch) : null;
+
+    /// <summary>Where a line of sight (degrees) from an eye in the frame of a thing's level first meets the thing; null when it passes it.</summary>
+    internal static Vector3? PointOf(World world, atom target, (double, double, int)? place, Vector3 eye, double yaw, double pitch)
+        => OnLine(Volume(world, Outermost(target), place), eye, yaw, pitch);
+
+    private static Vector3? OnLine(List<ShapePart> parts, Vector3 from, double yaw, double pitch)
+    {
+        (double ux, double uy) = ShotGeometry.Heading(yaw);
+        double level = Math.Cos(pitch * Math.PI / 180);
+        Vector3 way = new((float)(ux * level), (float)Math.Sin(pitch * Math.PI / 180), (float)(-uy * level));
+        float at = 40f;
+        bool hit = false;
+        foreach (ShapePart part in parts)
+            if (part.Hit(from, way, at, out float t, out _))
+                (hit, at) = (true, t);
+        return hit ? from + way * at : null;
+    }
+
+    /// <summary>What a thing fills, in its level's metres: its hit shape; a body's box; a flat picture's place (a sign on the wall, a tool or dirt on the floor).</summary>
+    internal static List<ShapePart> Volume(World world, atom target, (double X, double Y, int Z)? place)
+    {
+        var parts = new List<ShapePart>();
+        if (target is turf cell)
+        {
+            parts.Add(Box(cell.x * TileSpace.TileSize - 1, 1 - cell.y * TileSpace.TileSize, 1f, Dm.truthy(cell.density) ? 0f : OverFloor, Dm.truthy(cell.density) ? LevelHeight.Of(world).Metres : OverFloor));
+            return parts;
+        }
+        var thing = (atom_movable)target;
+        if (thing is mob or obj_vehicle_sealed_mecha || LocomotionSeam.RidesFree(thing))
+        {
+            (double x, double y, int z, byte yaw) = Bodies.PlaceOf(world, thing);
+            if (place is { } seen)
+                (x, y, z) = seen;
+            if (thing is mob_living living && DeadBasicLying.Lies(living))
+            {
+                parts.Add(Bodies.LyingBox(world, living, x, y, z, yaw));
+                return parts;
+            }
+            if (thing is not mob && AtomShapes.Hit(world, thing, parts) != DrawnAs.Picture && parts.Count > 0) // its model stands where the vehicle does, not in its tile's middle
+            {
+                var beside = Matrix4x4.CreateTranslation((float)(x / 16 - thing.x * 2), 0f, (float)(thing.y * 2 - y / 16));
+                for (int i = 0; i < parts.Count; i++)
+                    parts[i] = parts[i] with { Place = parts[i].Place * beside };
+                return parts;
+            }
+            parts.Clear();
+            BodyPicture picture = thing is mob_living_carbon_human ? null : Bodies.PictureOf(thing, 2);
+            Vector3 foot = ShotGeometry.ToMetres(x, y, Bodies.Under(world, thing, x, y, z));
+            parts.Add(picture == null ? Box(foot.X, foot.Z, 0.35f, foot.Y, foot.Y + 1.8f)
+                : Box(foot.X + picture.East, foot.Z - picture.North, Math.Max(picture.Width / 2, 0.1f), foot.Y + picture.Foot, foot.Y + picture.Foot + picture.Height));
+            return parts;
+        }
+        if (ShapeIndex.Of(world).Find(thing) is { } solid)
+        {
+            parts.AddRange(solid.Hit);
+            if (parts.Count == 0)
+                parts.Add(new ShapePart(new PartBoxes([.. solid.Walk]), Matrix4x4.Identity));
+            return parts;
+        }
+        if (thing.loc is turf { density: not 0f } wall) // a poster in its wall
+            return Volume(world, wall, null);
+        // A picture is at most drawn at its tile's edge: on the wall beside the tile, not in it.
+        double Near(double pixels) => Math.Clamp(pixels, -12, 12);
+        (double east, double north) = (thing.x * ShotGeometry.PixelsPerTile + Near(thing.pixel_x), thing.y * ShotGeometry.PixelsPerTile + Near(thing.pixel_y));
+        Vector3 spot = ShotGeometry.ToMetres(east, north, Bodies.Under(world, get_turf(thing), east, north, lying: false, out _));
+        parts.Add(Box(spot.X, spot.Z, 0.25f, spot.Y, spot.Y + (thing is obj_item ? 0.25f : 1.8f)));
+        return parts;
+    }
+
+    private static ShapePart Box(float east, float south, float half, float low, float high)
+    {
+        static int Units(float metres) => (int)MathF.Round(metres * ShapeBox.UnitsPerMetre);
+        return new ShapePart(new PartBoxes([new ShapeBox(-Units(half), Units(low), -Units(half), Units(half), Units(high), Units(half))]), Matrix4x4.CreateTranslation(east, 0f, south));
+    }
+
+    // Whether nothing a hand does not pass is between the eye and a point, or round the edge of the floor between them: held up through a hole and over its edge.
+    private static bool Clear(World world, atom_movable reacher, atom target, int z, Vector3 eye, Vector3 to, float reach)
+    {
+        if (Straight(world, reacher, target, z, eye, to))
+            return true;
+        float high = LevelHeight.Of(world).Metres;
+        int upper = Math.Max((int)MathF.Floor(eye.Y / high), (int)MathF.Floor(to.Y / high));
+        if ((int)MathF.Floor(eye.Y / high) == (int)MathF.Floor(to.Y / high))
+            return false;
+        Vector3 cross = eye + (to - eye) * ((upper * high - eye.Y) / (to.Y - eye.Y));
+        float most = to.Y > eye.Y && OpensAt(world, eye, z) ? reach : Vector3.Distance(eye, to) + Bend;
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dy = -1; dy <= 1; dy++)
+            {
+                (int x, int y) = (TileSpace.TileAt(cross.X) + dx, TileSpace.TileAt(-cross.Z) + dy);
+                if (MapView.TurfAt(world, x, y, z + upper - 1) is not turf lower || !FlightSeam.OpensUp(lower))
+                    continue;
+                const float half = 0.95f;
+                var edge = new Vector3(Math.Clamp(cross.X, x * TileSpace.TileSize - 1 - half, x * TileSpace.TileSize - 1 + half), cross.Y,
+                    Math.Clamp(cross.Z, 1 - y * TileSpace.TileSize - half, 1 - y * TileSpace.TileSize + half));
+                if (Vector3.Distance(eye, edge) + Vector3.Distance(edge, to) <= most
+                    && Straight(world, reacher, target, z, eye, edge) && Straight(world, reacher, target, z, edge, to))
+                    return true;
+            }
+        return false;
+    }
+
+    // One through the corner of a tile may pass on either side of it, as tg's diagonal step may.
+    private static bool Straight(World world, atom_movable reacher, atom target, int z, Vector3 eye, Vector3 to)
+    {
+        var aside = new Vector3(eye.Z - to.Z, 0f, to.X - eye.X);
+        if (aside.Length() < 0.01f)
+            return Free(world, reacher, target, z, eye, to);
+        aside *= 0.01f / aside.Length();
+        return Free(world, reacher, target, z, eye + aside, to + aside) || Free(world, reacher, target, z, eye - aside, to - aside);
+    }
+
+    private static bool Free(World world, atom_movable reacher, atom target, int z, Vector3 from, Vector3 to)
+    {
+        float high = LevelHeight.Of(world).Metres;
+        Vector3 way = to - from;
+        var cuts = new List<float>(8) { 1f }; // where the line goes from a tile to the next, or through a floor
+        void Cut(float start, float along, float every)
+        {
+            if (MathF.Abs(along) < 1e-6f)
+                return;
+            (float low, float top) = along > 0f ? (start, start + along) : (start + along, start);
+            for (float border = (MathF.Floor(low / every) + 1f) * every; border < top; border += every)
+                cuts.Add((border - start) / along);
+        }
+        Cut(from.X, way.X, TileSpace.TileSize);
+        Cut(from.Z, way.Z, TileSpace.TileSize);
+        Cut(from.Y, way.Y, high);
+        cuts.Sort();
+        turf home = null, goal = get_turf(target);
+        int level = 0;
+        float past = 0f;
+        foreach (float cut in cuts)
+        {
+            Vector3 at = from + way * ((past + cut) / 2), entered = from + way * past;
+            past = cut;
+            int over = z + (int)MathF.Floor(at.Y / high);
+            if (MapView.TurfAt(world, TileSpace.TileAt(at.X), TileSpace.TileAt(-at.Z), over) is not turf cell)
+                return false;
+            if (home == null)
+                home = cell;
+            else if (over != level && !OpensAt(world, entered, Math.Min(over, level)))
+                return false;
+            level = over;
+            if (cell != home && cell != goal && Dm.truthy(cell.density))
+                return false;
+            foreach (ShapeIndex.Solid solid in ShapeIndex.Of(world).At((int)cell.x, (int)cell.y, over))
+                if (solid.Thing != target && solid.Thing != reacher && Stops(reacher, solid, home, goal, new Vector3(from.X, from.Y - (over - z) * high, from.Z), way))
+                    return false;
+        }
+        return true;
+    }
+
+    // Whether the floor over a level is open where a line goes through it.
+    private static bool OpensAt(World world, Vector3 at, int level)
+        => MapView.TurfAt(world, TileSpace.TileAt(at.X), TileSpace.TileAt(-at.Z), level) is turf lower && FlightSeam.OpensUp(lower);
+
+    // tg's ClickCross: a dense thing one cannot throw or click over is in the way, one of the two tiles' own only when it stands on the tile's border.
+    private static bool Stops(atom_movable reacher, ShapeIndex.Solid solid, turf home, turf goal, Vector3 from, Vector3 way)
+    {
+        atom_movable thing = solid.Thing;
+        bool border = Dm.truthy(Dm.bitand(thing.flags_1, ON_BORDER_1));
+        if (!Dm.truthy(thing.density) || Dm.truthy(Dm.bitand(thing.pass_flags_self, Dm.bitor(LETPASSTHROW, LETPASSCLICKS))) || !border && (solid.On == home || solid.On == goal))
+            return false;
+        IReadOnlyList<ShapePart> parts = solid.Hit.Count > 0 ? solid.Hit : [new ShapePart(new PartBoxes([.. solid.Walk]), Matrix4x4.Identity)];
+        foreach (ShapePart part in parts)
+            if (part.Hit(from, way, 1f, out _, out Vector3 normal))
+                return !Dm.truthy(Waiting.NoSleep(thing.CanPass(reacher, border ? thing.dir : ShotLine.SideOf(normal, way))));
+        return false;
+    }
+}

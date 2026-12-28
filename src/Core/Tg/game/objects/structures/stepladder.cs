@@ -130,15 +130,6 @@ public partial class obj_structure_stepladder : obj_structure
         return side == dir || side == REVERSE_DIR(dir);
     }
 
-    // the one reach down to the level below: the mob standing on the ladder's top reaches the ladder under its feet. Here, not in Adjacent:
-    // a click's and a hover's reach (IsReachableBy) asks the mob's Adjacent, never the target's, and this is the target's hook in it
-    public override async DmTask<object> CheckReachableAdjacency(atom_movable reacher = null, object reacher_range = null)
-    {
-        if (reacher is mob m && is_above(m))
-            return TRUE;
-        return await base.CheckReachableAdjacency(reacher, reacher_range);
-    }
-
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         object dot = base.add_context(source, context, held_item, user);

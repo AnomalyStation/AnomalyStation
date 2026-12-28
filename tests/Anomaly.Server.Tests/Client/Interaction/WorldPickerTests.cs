@@ -582,17 +582,22 @@ public class WorldPickerTests
     }
 
     [Fact]
-    public void TheReachMirrorIsTheOwnTileAndItsNeighbours()
+    public void TheReachMirrorIsThreeMetresFromTheEyeToTheNearestPoint()
     {
-        var near = new PickHit(PickSurface.Floor, TargetKind.Turf, 0, 4, 4, 1, 1, 0, 0, 0, 1, 1);
-        var far = near with { X = 6 };
-        var up = near with { Z = 2 };
-        Assert.True(WorldPicker.InReach(3, 3, 1, near));
-        Assert.False(WorldPicker.InReach(3, 3, 1, far));
-        Assert.False(WorldPicker.InReach(3, 3, 1, up));
-        Assert.True(WorldPicker.InReach(3, 3, 1, up, reachesUp: true)); // DV425: under a hole the level above is in reach
-        Assert.False(WorldPicker.InReach(3, 3, 1, far with { Z = 2 }, reachesUp: true));
-        Assert.False(WorldPicker.InReach(3, 3, 1, PickHit.None));
+        // the eye in the middle of tile (3, 3), at 5 m east and north
+        static bool Reaches(in PickHit hit, PickShape shape = null, double east = 5) => WorldPicker.InReach(east, 5, Eye, 1, hit, shape);
+        var floor = new PickHit(PickSurface.Floor, TargetKind.Turf, 0, 4, 4, 1, 1, 0, 0, 0, 1, 1);
+        Assert.True(Reaches(floor));
+        Assert.False(Reaches(floor with { X = 5 })); // 3 m to its edge, and the eye is over the floor
+        Assert.True(Reaches(floor with { X = 5 }, east: 5.6)); // no tile is counted: half a step nearer it is in reach
+        Assert.True(Reaches(floor with { X = 5, Y = 3, Surface = PickSurface.Wall }, east: 5.1)); // a wall's nearest point is as high as the eye
+        Assert.False(Reaches(PickHit.None));
+        // an alarm on the wall one floor up: seen from under a hole, in reach
+        PickShape alarm = PickShape.PartsOf(7, PickSurface.StaticProp, 4, 3, 2,
+            [new ShapePart(new PartBoxes([new ShapeBox(-13, 0, -13, 13, 26, 13)]), System.Numerics.Matrix4x4.CreateTranslation(6.9f, 1f, -5f))], 2);
+        var above = new PickHit(PickSurface.StaticProp, TargetKind.Entity, 7, 4, 3, 2, 2.5, 6.8, 5, 1.1, 1, 1);
+        Assert.True(Reaches(above, alarm));
+        Assert.False(Reaches(above, alarm, east: 3.5));
     }
 
     [Fact]
@@ -612,7 +617,7 @@ public class WorldPickerTests
         PickHit lamp = picker.Pick(ray, 0);
         Assert.Equal(40L, lamp.Id);
         Assert.Equal((4, 3, 2), (lamp.X, lamp.Y, lamp.Z));
-        Assert.False(WorldPicker.InReach(2, 3, 1, lamp, picker.ReachesUp(2, 3, 1, lamp))); // a bare arm does not get a lamp over open space (DV425)
+        Assert.False(WorldPicker.InReach(3, 5, Eye, 1, lamp, picker.LastShape)); // over the wall-high lamp's 3 metres
 
         picker.EmptyCeilingsYield = false; // Alt asks for the ceiling itself
         Assert.Equal(PickSurface.Ceiling, picker.Pick(ray, 0).Surface);
@@ -622,22 +627,6 @@ public class WorldPickerTests
         PickHit ceiling = picker.Pick(ray, 0);
         Assert.Equal(PickSurface.Ceiling, ceiling.Surface);
         Assert.Equal(1, ceiling.Z);
-    }
-
-    [Fact]
-    public void TheReachGoesUpOnlyToAFloorNotIntoOpenSpace()
-    {
-        // A tall room: (3, 3, 1) has open space over it, so has (4, 4, 2) where a lamp hangs; (4, 3, 2) is the upper floor at the hole's edge.
-        var world = new PickFixture { Levels = 2 };
-        world.NoCeiling.Add((3, 3, 1));
-        world.Open.Add((3, 3, 2));
-        world.Open.Add((4, 4, 2));
-        var picker = new WorldPicker(world);
-        var edge = new PickHit(PickSurface.Floor, TargetKind.Entity, 9, 4, 3, 2, 1, 0, 0, 0, 1, 1);
-        var lamp = edge with { Y = 4 };
-        Assert.True(picker.ReachesUp(3, 3, 1, edge));
-        Assert.False(picker.ReachesUp(3, 3, 1, lamp));
-        Assert.False(picker.ReachesUp(2, 2, 1, edge)); // under a ceiling: no reach up at all
     }
 
     [Fact]

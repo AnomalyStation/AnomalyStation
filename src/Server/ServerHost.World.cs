@@ -1056,7 +1056,7 @@ public sealed partial class ServerHost
                     + (state.Broken != 0 ? " (broken)" : "") + (state.Damage != 0 ? $" ({CeilingState.LatticeIntegrity - state.Damage / 10f:0.#}/{CeilingState.LatticeIntegrity})" : "") + (state.Exists && !state.Supported ? " (NO SUPPORT)" : "") };
             // DEVIATION(DV691): out of the ceiling click's range the ceiling is not named
             // (the ceiling's range, CeilingSystem's, for every living mob whatever it holds: a gun's shot from afar shows nothing either)
-            if (s.Client.mob is mob_living reacher && !Waiting.NoSleep(CeilingSystem.InReach(reacher, ceilingCell)))
+            if (s.Client.mob is mob_living reacher && !CeilingSystem.InReach(reacher, ceilingCell))
                 hint.Name = "";
             if (s.Client.mob is mob_living holder)
                 ScreentipRouter.Tail(this, s, hint, holder, null); // DV697: the held item's lines for the hint strip

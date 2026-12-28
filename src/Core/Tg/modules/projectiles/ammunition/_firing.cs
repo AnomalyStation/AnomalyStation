@@ -135,9 +135,9 @@ public partial class obj_item_ammo_casing : obj_item
             Dm.@new(firing_effect_type, Dm.truthy(user) ? user : get_turf(this), firing_dir);
 
         atom direct_target = null;
-        // DEVIATION(DV413): an aimed shot at a thing or a turf in reach flies its line (tg's point-blank shot hits the clicked atom at once,
-        // which for the ceiling over the shooter is the floor it stands on); a mob in reach is still hit point blank
-        bool flies = !ismob(target) && ClientSeam.HasAim(params2list(@params) as DmList);
+        // DEVIATION(DV413): an aimed shot flies its line to what is in reach too (tg's point-blank shot hits the clicked atom at once, whatever
+        // is between); only one at oneself hits at once
+        bool flies = target != user && ClientSeam.HasAim(params2list(@params) as DmList);
         if (target != null && !flies && Dm.truthy(await curloc.Adjacent(targloc, target: targloc, mover: this))) //if the target is right on our location or adjacent (including diagonally if reachable) we'll skip the travelling code in the proj's fire()
             direct_target = target;
         await loaded_projectile.aim_projectile(target, Dm.truthy(tk_firing(user, fired_from)) ? fired_from : user, params2list(@params), Dm.num(spread));

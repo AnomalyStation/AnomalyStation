@@ -66,7 +66,8 @@ public class ThingsHereGameplayTests
 
     private static string Follow(ThingsHereState grid, RealHeadlessWorld.Player p, (float X, float Y)? pointer = null)
     {
-        string why = grid.Follow(p.Session.Replica, p.Session.Replica.OwnEntity, W, H, Size, pointer);
+        (float x, float y, int z) = p.Session.Prediction.RenderPosition();
+        string why = grid.Follow(p.Session.Replica, p.Session.Replica.OwnEntity, (TileSpace.WorldX(x), -TileSpace.WorldZ(y), WorldScale.DefaultEyeHeight, z), W, H, Size, pointer);
         if (why != null)
             grid.Close(); // UpdateThingsHere closes on any reason
         return why;

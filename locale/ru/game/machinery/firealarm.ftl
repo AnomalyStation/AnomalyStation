@@ -97,11 +97,9 @@ repair = Починить
 # machine draft
 turn-off = Выключить
 # machine draft
-turn-off-alarm = Выключить тревогу
 # machine draft
 turn-on = Включить
 # machine draft
-turn-on-alarm = Включить тревогу
 # machine draft
 wires-2 = { $a1 ->
     [Unexpose] Закрыть провода

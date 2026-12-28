@@ -50,25 +50,14 @@ public static class PlayerSpritePose
 
     /// <summary>The yaw the head points at (the flat shader's convention: its up, (-sin, 0, -cos), points to the head).</summary>
     public static float HeadYaw(byte facing, string model, float modelYaw)
-        => HeadTurn(model) is float turn ? modelYaw + turn : -facing * (MathF.Tau / 256f);
-
-    /// <summary>The yaw from a support model's -Z to its head end (the model unturned); null for a model with no head end of its own.</summary>
-    public static float? HeadTurn(string model) => model switch
-    {
-        "operating_table" or "station_bed" => -MathF.PI / 2,
-        "emergency_stretcher" => MathF.PI / 2,
-        "morgue_tray" or "crematorium_tray" => 0f,
-        // the capsule's raised headrest (stasis_v3_*.glb, Stasis_Head_Backplate) is at its -Z end
-        "stasis" => 0f,
-        _ => null
-    };
+        => HeadEnds.Turn(model) is float turn ? modelYaw + turn : -facing * (MathF.Tau / 256f);
 
     /// <summary>
     /// The yaw of a body bag's picture (drawn from west to east): along the bed or tray it lies on, unturned elsewhere. A lying body's picture is
     /// turned already, clockwise by <paramref name="turn"/> radians (0: a bag's), and points its head the way <see cref="HeadYaw"/> does.
     /// </summary>
     public static float BagYaw(string model, float modelYaw, float turn = 0f)
-        => HeadTurn(model) is float head ? modelYaw + head + (turn != 0f ? turn : MathF.PI / 2) : 0f;
+        => HeadEnds.Turn(model) is float head ? modelYaw + head + (turn != 0f ? turn : MathF.PI / 2) : 0f;
 
     /// <summary>The way <see cref="HeadYaw"/> points, east and north.</summary>
     public static (double East, double North) HeadWay(float headYaw) => (-Math.Sin(headYaw), Math.Cos(headYaw));
@@ -86,21 +75,6 @@ public static class PlayerSpritePose
 
     /// <summary>A point or a direction (east, north, up) in the shaders' frame (x east, y up, z south).</summary>
     public static Vec3 Shader(LyingVec v) => new(v.East, v.Up, -v.North);
-
-    /// <summary>
-    /// DEVIATION(DV1721): the frame a humanoid's card shows: its front (tg's south) seen from above when it lies face up, its back (north) when face
-    /// down, and past the side switch the side frame whose face (turned by tg's lying angle: east's face is the picture's down at 90, its up at
-    /// 270, west's the other way) points up for a body face up and down for one face down.
-    /// </summary>
-    public static byte CardDir(in LyingFrame frame, int lyingAngle, bool faceUp)
-    {
-        if (!frame.Side)
-            return faceUp ? ByondDir.South : ByondDir.North;
-        double upward = frame.Normal.Cross(frame.Axis * (lyingAngle == 270 ? -1 : 1)).Up;
-        int faceY = (upward >= 0 ? 1 : -1) * (faceUp ? 1 : -1);
-        bool east = lyingAngle == 270 ? faceY > 0 : faceY < 0;
-        return east ? ByondDir.East : ByondDir.West;
-    }
 
     // self_reflection.gdshaderinc reads the mode from anomaly_self_at.w. Zero clears the hidden body.
     public static (float Height, float Yaw, float Mode) ReflectionPlane(float originY, float facing, bool flat, float flatYaw, float depth)

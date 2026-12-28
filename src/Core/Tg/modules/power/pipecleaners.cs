@@ -335,7 +335,7 @@ public partial class obj_item_stack_pipe_cleaner_coil : obj_item_stack
             return null;
         }
 
-        if (get_dist(T, user) > 1) // Too far
+        if (!Reach.IsNear(user, T)) // Too far
         {
             to_chat(user, span_warning(I18n.T(Tx.you_cant_lay_pipe_cleaner_at_a)));
             return null;
@@ -389,7 +389,7 @@ public partial class obj_item_stack_pipe_cleaner_coil : obj_item_stack
         if (!isturf(T)) // sanity check
             return null;
 
-        if (get_dist(C, user) > 1) // make sure it's close enough
+        if (!Reach.IsNear(user, C)) // make sure it's close enough
         {
             to_chat(user, span_warning(I18n.T(Tx.you_cant_lay_pipe_cleaner_at_a)));
             return null;

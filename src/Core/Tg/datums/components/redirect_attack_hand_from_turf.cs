@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file: a light switch or a fire alarm takes the empty-handed clicks on the wall it is drawn on (the turf its pixel
-// offset puts it over), and an airlock or a morgue door the clicks on its own floor. The var block is generated.
+// The whole file: an airlock or a morgue door takes the empty-handed clicks on its own floor. tg's light switches and fire
+// alarms take those on the wall they are drawn on as well; the port's do not (DV2001). The var block is generated.
 
 /// Will redirect touching the turf it is on with your hand to the attack_hand of the parent object.
 // tg: code/datums/components/redirect_attack_hand_from_turf.dm:2

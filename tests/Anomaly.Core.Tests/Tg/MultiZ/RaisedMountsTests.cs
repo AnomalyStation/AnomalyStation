@@ -130,7 +130,7 @@ public class RaisedMountsTests
         }
     }
 
-    // DV425: what hangs over open space is out of reach from the floor below; from a stepladder's top (DV1700) the bulb is changed and
+    // What hangs on a tall room's upper wall is out of a hand's 3 metres from the floor two tiles off; from a stepladder's top (DV1700) the bulb is changed and
     // the camera is cut by plain clicks
     [Fact]
     public void ABulbIsChangedAndACameraCutFromAStepladderNotFromTheFloor()
@@ -143,7 +143,7 @@ public class RaisedMountsTests
             var camera = Dm.@new<obj_machinery_camera>(locate(2, 3, 2));
             camera.set_panel_open(TRUE);
             Waiting.NoSleep(lamp.break_light_tube(TRUE));
-            var bob = Dm.@new<mob_living_carbon_human>(locate(3, 3, 1));
+            var bob = Dm.@new<mob_living_carbon_human>(locate(4, 3, 1));
             var tube = Dm.@new<obj_item_light_tube>(locate(3, 3, 1));
             var cutters = Dm.@new<obj_item_wirecutters>(locate(3, 3, 1));
             world.Step(2);

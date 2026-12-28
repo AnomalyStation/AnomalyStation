@@ -112,12 +112,12 @@ public class StoragesOtherNoPollTests
         Assert.Equal(cooldown, In(rig, () => gate.spam_cooldown_time));
         Assert.DoesNotContain(officer.Texts.Skip(texts), t => t.Contains("clearance", StringComparison.Ordinal) || t.Contains("hardlight", StringComparison.Ordinal));
         Assert.Equal(box.dm_id, ListedOther(officer));
-        // a move is a request: tg's reach is asked as tg's click asks it, and the gate answers (its cooldown starts)
+        // a move is a request, whose reach is asked; the hand comes over the gate, which has nothing to say to it
         int active = In(rig, () => (int)Dm.num(body.active_hand_index));
         officer.Transport.Send(Channel.Control, Codec.Encode(Move(pen.dm_id, InventoryTarget.Hand, index: active)));
         rig.Tick(4);
         Assert.True(In(rig, () => body.get_item_for_held_index(active) == pen), "the pen moved out of the box");
-        Assert.NotEqual(cooldown, In(rig, () => gate.spam_cooldown_time));
+        Assert.Equal(cooldown, In(rig, () => gate.spam_cooldown_time));
         Assert.Equal(runtimes, rig.World.RuntimeErrorCount);
         Assert.True(string.IsNullOrEmpty(rig.Runtimes), rig.Runtimes);
     }

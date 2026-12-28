@@ -75,7 +75,7 @@ public partial class obj_structure_transit_tube_station : obj_structure_transit_
     public override async DmTask<object> mouse_drop_receive(atom dropped = null, mob user = null, object @params = null)
     {
         obj_structure_c_transit_tube_pod R = dropped as obj_structure_c_transit_tube_pod;
-        if (R == null || Dm.num(get_dist(user, this)) > 1 || Dm.num(get_dist(this, R)) > 1)
+        if (R == null || !Reach.IsNear(user, this) || Dm.num(get_dist(this, R)) > 1)
             return null;
         foreach (obj_structure_transit_tube_pod pod in Dm.each<obj_structure_transit_tube_pod>(loc))
             return null; //no fun allowed

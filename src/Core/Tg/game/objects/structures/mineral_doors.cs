@@ -70,7 +70,7 @@ public partial class obj_structure_mineral_door : obj_structure
             return null;
         else if (iscyborg(user)) //but cyborgs can
         {
-            if (get_dist(user, this) <= 1) //not remotely though
+            if (Reach.IsNear(user, this)) //not remotely though
                 return await TryToSwitchState(user);
         }
         return null;

@@ -44,7 +44,7 @@ public partial class datum_element_projectile_drop : datum_element
     [SignalHandler]
     public virtual void spawn_drop(obj_projectile source = null)
     {
-        turf turf = get_turf(source);
+        turf turf = source.drop_location() as turf ?? get_turf(source); // DEVIATION(DV2003): not inside what it hit
         atom new_drop = Dm.@new(drop_type, turf) as atom;
         if (Dm.truthy(source._listen_lookup?[COMSIG_PROJECTILE_ON_SPAWN_DROP]))
             source._SendSignal(COMSIG_PROJECTILE_ON_SPAWN_DROP, Dm.list(source, new_drop));

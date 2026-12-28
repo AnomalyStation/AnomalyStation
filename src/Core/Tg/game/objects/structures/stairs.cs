@@ -201,10 +201,6 @@ public partial class obj_structure_stairs : obj_structure
     {
         if (leaving == this)
             return null; //Let's not block ourselves.
-        // DEVIATION(DV415): a shot aimed by a camera flies its own 3D line (it reaches the level above through open space, DV394); tg's
-        // stairs carry any movable leaving them their way up a level, a bullet too
-        if (leaving is obj_projectile { dm_aimed: true })
-            return null;
 
         if (!isobserver(leaving) && Dm.truthy(isTerminator()) && Dm.eq(direction, dir))
         {

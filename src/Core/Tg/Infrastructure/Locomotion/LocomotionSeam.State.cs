@@ -1,3 +1,5 @@
+using Anomaly.Client.Shared;
+using Anomaly.Client.Shared.Icons;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Motion;
@@ -119,6 +121,27 @@ public static partial class LocomotionSeam
 
         // A step that slept is still running: the next phase skips this capsule until it returns.
         internal bool Busy;
+
+        // The way its body lies while it is down, as every client draws it (LyingFacing), and whether on its back.
+        private readonly LyingFacing _lying = new();
+        internal byte LiesTo;
+        internal bool OnBack => _lying.OnBack;
+
+        /// <summary>It moved so far this tick (subunits): one that crawls turns its head the way it goes, one that is pulled or thrown does not.</summary>
+        internal void Lie((int East, int North) moved)
+        {
+            bool down = DeadBasicLying.Lies(Mob), held = Dm.num(Mob.stat) != 0 || Mob.buckled != null;
+            byte look = (byte)(State.Yaw >> 8);
+            if (down)
+            {
+                const double metres = TileSpace.TileSize / MotionMath.SubunitsPerTile, fastest = 3.0 / MotionMath.TicksPerSecond; // (EntityLayer's CrawlFastestMetresPerSecond)
+                (double east, double north) = (moved.East * metres, moved.North * metres);
+                if (!held && Mob.throwing == null && Math.Sqrt(east * east + north * north) <= fastest)
+                    _lying.Moved(east, north, look);
+                _lying.Ease(1.0 / MotionMath.TicksPerSecond);
+            }
+            LiesTo = _lying.Update(down, look, held);
+        }
 
         // DV69: scoped to the bridge's Move call, not retained as momentum after that call.
         internal float? CrossingInertiaAngle;

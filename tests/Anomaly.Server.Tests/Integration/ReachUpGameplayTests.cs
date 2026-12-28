@@ -11,10 +11,9 @@ using static Anomaly.Core.Tg.Builtins;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV425 through the real server with a headless client, on the fixture tests/fixtures/maps/t2/multiz (two linked levels, a 3 x 3 room each,
+/// DV2004 through the real server with a headless client, on the fixture tests/fixtures/maps/t2/multiz (two linked levels, a 3 x 3 room each,
 /// open space at (3, 3, 2)): a wrench lies on the upper floor at the hole's edge; standing under the hole Alice reaches up and picks it up
-/// with a click, standing under the solid ceiling beside it she cannot (tg's other level is never in reach); from the upper floor she does
-/// not reach down into the hole.
+/// with a click, standing under the solid ceiling beside it she cannot.
 /// </summary>
 public class ReachUpGameplayTests
 {
@@ -53,7 +52,7 @@ public class ReachUpGameplayTests
         }
     }
 
-    // The owner (2026-11-14): only up. Standing on the upper floor at the hole's edge Alice does not reach down to a wrench lying under the hole.
+    // Down it is too far: from the eye on the upper floor, a tile from the hole, to the floor under it are 3.5 m.
     [Fact]
     public void AnItemUnderTheHoleIsNotPickedUpFromTheUpperFloor()
     {

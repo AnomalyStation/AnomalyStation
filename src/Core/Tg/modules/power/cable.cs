@@ -1088,7 +1088,7 @@ public partial class obj_item_stack_cable_coil : obj_item_stack
             return null;
         }
 
-        if (get_dist(target_turf, user) > 1) // Too far
+        if (!Reach.IsNear(user, target_turf)) // Too far
         {
             to_chat(user, span_warning(I18n.T(Tx.you_cant_lay_cable_at_a_place)));
             return null;

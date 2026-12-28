@@ -64,7 +64,7 @@ public partial class obj_structure_trap : obj_structure
             return dot;
         if (user.mind != null && Dm.@in(user.mind, immune_minds))
             return dot;
-        if (Dm.num(get_dist(user, this)) <= 1)
+        if (Reach.IsNear(user, this))
         {
             Dm.append(ref dot, span_notice(I18n.T(Tx.you_reveal, this)));
             await flare();

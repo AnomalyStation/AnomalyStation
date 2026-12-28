@@ -114,7 +114,7 @@ public sealed class OutputSeam
 
     // A thing that may keep an item off its tile: a dense object that is no item, no door (tg closes a door over what lies in it) and no thin border
     // object, whose own pass flags the item does not have (a table's PASSTABLE). tg's CanPass decides in the end.
-    private static bool MayBlock(atom_movable a, obj_item item)
+    internal static bool MayBlock(atom_movable a, obj_item item)
         => a is obj o && a is not obj_item && a is not obj_machinery_door && Dm.truthy(o.density)
            && !Dm.truthy(Dm.bitand(o.flags_1, ON_BORDER_1)) && !Dm.truthy(Dm.bitand(item.pass_flags, o.pass_flags_self));
 

@@ -133,7 +133,7 @@ public static partial class GlobalProcs
     // tg: code/modules/tgui/status_composers.dm:110
     public static object ui_status_user_strictly_adjacent(mob user = null, atom target = null)
     {
-        if (get_dist(target, user) > 1)
+        if (!Reach.IsNear(user, target))
             return UI_CLOSE;
 
         return UI_INTERACTIVE;

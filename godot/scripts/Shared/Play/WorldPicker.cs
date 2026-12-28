@@ -1,4 +1,6 @@
+using System.Numerics;
 using Anomaly.Protocol;
+using Anomaly.Shapes;
 
 namespace Anomaly.Client.Shared;
 
@@ -486,18 +488,33 @@ public sealed class WorldPicker : IWorldPicker
     }
 
     /// <summary>
-    /// The reach mirror of the crosshair (interaction.md 4.3): tg's <c>Adjacent</c> on tiles, without the border details: the target's tile is the
-    /// own tile or a neighbour on the same level, or (DV425, <paramref name="reachesUp"/>: <see cref="ReachesUp"/>) on the level above. It never
-    /// stops a click; the server decides.
+    /// The reach mirror of the crosshair (DV2004): whether the nearest point of what was hit (<paramref name="shape"/>; null for a floor, a wall or a ceiling) is
+    /// within a hand's reach of the eye (metres east, north and up from the floor of level <paramref name="z"/>), on whatever level it is. It never stops a click;
+    /// the server decides, and looks for what is in the way too.
     /// </summary>
-    public static bool InReach(int ownTileX, int ownTileY, int ownZ, in PickHit hit, bool reachesUp = false)
-        => hit.IsHit && hit.Kind != TargetKind.Screen && (hit.Z == ownZ || reachesUp && hit.Z == ownZ + 1) && Math.Abs(hit.X - ownTileX) <= 1 && Math.Abs(hit.Y - ownTileY) <= 1;
-
-    /// <summary>DV425: whether the reach goes up from the own cell to <paramref name="hit"/>: the cell opens into the level above and the hit's cell
-    /// up there is not open space (a lamp hanging in a tall room's upper half needs the stepladder). A stepladder's top is not told apart here.</summary>
-    public bool ReachesUp(int x, int y, int z, in PickHit hit) => hit.Z == z + 1 && OpensUp(x, y, z) && !_world.OpenBelow(hit.X, hit.Y, hit.Z);
-
-    /// <summary>DV425: whether the cell opens into the level above (no ceiling, a level there whose turf over it is open space): the reach goes up through it.</summary>
-    public bool OpensUp(int x, int y, int z)
-        => z >= 1 && z < _world.Levels && x >= 1 && y >= 1 && x <= _world.Width && y <= _world.Height && !_world.HasCeiling(x, y, z) && _world.LevelAbove(x, y, z) && _world.OpenBelow(x, y, z + 1);
+    public static bool InReach(double east, double north, double up, int z, in PickHit hit, PickShape shape = null)
+    {
+        if (!hit.IsHit || hit.Kind == TargetKind.Screen)
+            return false;
+        up += (z - hit.Z) * TileSpace.LevelHeight;
+        double reach = Anomaly.Core.Tg.Reach.Metres(1);
+        if (shape?.Parts is { } parts)
+        {
+            var eye = new Vector3((float)east, (float)up, (float)-north);
+            foreach (ShapePart part in parts)
+                if (Vector3.Distance(eye, part.Nearest(eye)) <= reach)
+                    return true;
+            return false;
+        }
+        static double Past(double at, double low, double high) => at - Math.Clamp(at, low, high);
+        (double e, double n, double u) = shape switch
+        {
+            null => (Past(east, (hit.X - 1) * PickGrid.Tile, hit.X * PickGrid.Tile), Past(north, (hit.Y - 1) * PickGrid.Tile, hit.Y * PickGrid.Tile),
+                Past(up, hit.Surface == PickSurface.Ceiling ? TileSpace.LevelHeight : 0, hit.Surface == PickSurface.Floor ? 0 : TileSpace.LevelHeight)),
+            { Kind: PickShapeKind.Box } => (Past(east, shape.MinEast, shape.MaxEast), Past(north, shape.MinNorth, shape.MaxNorth), Past(up, shape.MinUp, shape.MaxUp)),
+            // a picture: what is seen of it up to the crosshair's height
+            _ => (Past(east, shape.East - 0.25, shape.East + 0.25), Past(north, shape.North - 0.25, shape.North + 0.25), Past(up, Math.Min(shape.Up, hit.HitUp), Math.Max(shape.Up, hit.HitUp))),
+        };
+        return e * e + n * n + u * u <= reach * reach;
+    }
 }

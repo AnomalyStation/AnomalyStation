@@ -688,7 +688,7 @@ public partial class obj_item_stack : obj_item
         if (aimed.z != here.z)
             return own;
         // A turf farther than one step is built on the open neighbour toward it: the crosshair reaches far, the builder's hands do not.
-        if (get_dist(here, aimed) > 1 && get_step(here, get_dir(here, aimed)) is turf stepped)
+        if (!Reach.IsNear(builder, aimed) && get_step(here, get_dir(here, aimed)) is turf stepped)
             aimed = stepped;
         if (isclosedturf(aimed) || !Dm.truthy(Waiting.NoSleep(aimed.Adjacent(builder))))
             return own;

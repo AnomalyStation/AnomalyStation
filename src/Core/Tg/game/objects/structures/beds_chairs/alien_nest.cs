@@ -126,7 +126,7 @@ public partial class obj_structure_bed_nest : obj_structure_bed
     public override async DmTask<object> user_buckle_mob(mob_living M = null, mob user = null, float? check_loc = null)
     {
         check_loc ??= TRUE;
-        if (!ismob(M) || (Dm.num(get_dist(this, user)) > 1) || (M.loc != this.loc) || Dm.truthy(user.incapacitated) || M.buckled != null)
+        if (!ismob(M) || !Reach.IsNear(user, this) || (M.loc != this.loc) || Dm.truthy(user.incapacitated) || M.buckled != null)
             return null;
 
         if (M.get_organ_by_type(typeof(obj_item_organ_alien_plasmavessel)) != null)

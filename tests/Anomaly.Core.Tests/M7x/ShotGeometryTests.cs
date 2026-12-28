@@ -30,7 +30,7 @@ public class ShotGeometryTests
 
     // A level or sloped line from five tiles off along `angle`, which meets the picture's plane at tg's (iconX, iconY) of the
     // standing picture (mob scale 0.8, its feet on the floor: the human's lowest row is icon-y 1).
-    private static string ZoneOfShot(AudioRoom r, mob_living target, double angle, double iconX, double iconY, double slope = 0, double offX = 0, double offY = 0)
+    private static string ZoneOfShot(AudioRoom r, mob_living target, double angle, double iconX, double iconY, double slope = 0, double offX = 0, double offY = 0, bool aimed = true)
         => r.In(() =>
         {
             (double ux, double uy) = ShotGeometry.Heading(angle);
@@ -39,7 +39,7 @@ public class ShotGeometryTests
             double px = cx + uy * lateral, py = cy - ux * lateral; // the point of the plane at that lateral, along the viewer's right (uy, -ux)
             var p = Dm.@new<obj_projectile_beam_emitter_hitscan>(locate(3, Ty, 1));
             p.angle = (float)angle;
-            p.dm_aimed = true;
+            p.dm_aimed = aimed;
             p.dm_shot = true;
             p.dm_origin_x = (float)(px - ux * 160);
             p.dm_origin_y = (float)(py - uy * 160);
@@ -87,24 +87,66 @@ public class ShotGeometryTests
     }
 
     [Fact]
-    public void ALyingBodyIsHitOnlyWhereTheLineCrossesItsTurnedPicture()
+    public void ALyingBodyIsALowBoxAlongItsLengthForAShotNoCameraAimed()
     {
         (AudioRoom r, mob_living_carbon_human bob) = Room(7803);
         r.In(() => Waiting.NoSleep(bob.set_resting(Dm.TRUE, Dm.TRUE)));
         r.Step(5);
         Assert.Equal(LYING_DOWN, r.In(() => bob.body_position));
         // the standing head's line passes over the body on the floor
-        Assert.Null(ZoneOfShot(r, bob, 90, 16, 27));
-        Assert.Null(ZoneOfShot(r, bob, 90, 16, 20.8 / 0.8 + 0.5));
-        // a line pitched down onto the body (its lowest rows) crosses a body part; the turned picture holds the head at one end
+        Assert.Null(ZoneOfShot(r, bob, 90, 16, 27, aimed: false));
+        Assert.Null(ZoneOfShot(r, bob, 90, 16, 20.8 / 0.8 + 0.5, aimed: false));
+        // a line pitched down onto the body meets the part that lies there: the head at one end, the legs at the other
         var zones = new HashSet<string>();
         for (int x = 1; x <= 32; x++)
             for (int y = 1; y <= 8; y++)
-                if (ZoneOfShot(r, bob, 90, x, y, slope: -0.12) is string zone)
+                if (ZoneOfShot(r, bob, 90, x, y, slope: -0.12, aimed: false) is string zone)
                     zones.Add(zone);
         Assert.Contains(BODY_ZONE_HEAD, zones);
         Assert.Contains(BODY_ZONE_CHEST, zones);
         Assert.True(zones.Count >= 4, string.Join(",", zones));
+        r.AssertNoRuntimes();
+    }
+
+    // The part a player's shot meets who stands `east`, `north` metres from a lying mob's middle and aims at the point `atEast`, `atNorth`, `atUp` metres from it.
+    private static string SeenFrom(AudioRoom r, mob_living target, double east, double north, double atEast, double atNorth, double atUp)
+        => r.In(() =>
+        {
+            var p = Dm.@new<obj_projectile_beam_emitter_hitscan>(locate(3, Ty, 1));
+            double away = Math.Sqrt((atEast - east) * (atEast - east) + (atNorth - north) * (atNorth - north));
+            (p.angle, p.dm_aimed, p.dm_shot) = ((float)ShotGeometry.Bearing(atEast - east, atNorth - north), true, true);
+            (p.dm_origin_x, p.dm_origin_y, p.dm_origin_h) = ((float)(Cx + east * 16), (float)(Cy + north * 16), ShotGeometry.StandingEyePixels);
+            p.dm_slope = (float)((atUp - ShotGeometry.StandingEyePixels / 16) / away);
+            ShotGeometry.Crossing result = ShotGeometry.Cross(p, target, out string zone);
+            qdel(p);
+            return result == ShotGeometry.Crossing.Hit ? zone : null;
+        });
+
+    [Fact]
+    public void ALyingBodyIsHitWhereItsShooterSeesItsParts()
+    {
+        (AudioRoom r, mob_living_carbon_human bob) = Room(7809);
+        r.In(() => bob.dir = NORTH);
+        r.In(() => Waiting.NoSleep(bob.set_resting(Dm.TRUE, Dm.TRUE)));
+        r.Step(5);
+        // from two metres it lies flat before the shooter, its head to the north: its own left arm in the west, for it lies on its belly
+        Assert.Equal(BODY_ZONE_HEAD, SeenFrom(r, bob, 0, -2, 0, 0.55, 0.1));
+        Assert.Equal(BODY_ZONE_CHEST, SeenFrom(r, bob, 0, -2, 0, 0.1, 0.08));
+        Assert.Equal(BODY_ZONE_L_ARM, SeenFrom(r, bob, 0, -2, -0.35, 0, 0.08));
+        Assert.Equal(BODY_ZONE_R_ARM, SeenFrom(r, bob, 0, -2, 0.35, 0, 0.08));
+        Assert.Equal(BODY_ZONE_L_LEG, SeenFrom(r, bob, 0, -2, -0.15, -0.6, 0.06));
+        Assert.Null(SeenFrom(r, bob, 0, -2, -0.8, 0, 0.05));
+        Assert.Null(SeenFrom(r, bob, 0, -2, 0, 1.2, 0.05));
+        // turned face up it shows its front: the arms change sides
+        r.In(() => bob.dm_turned_side = SOUTH);
+        Assert.Equal(BODY_ZONE_R_ARM, SeenFrom(r, bob, 0, -2, -0.35, 0, 0.08));
+        Assert.Equal(BODY_ZONE_L_ARM, SeenFrom(r, bob, 0, -2, 0.35, 0, 0.08));
+        // from afar and beside it, it stands on its side: hit over the floor along its length, and passed over it
+        Assert.Equal(BODY_ZONE_HEAD, SeenFrom(r, bob, 6, 0, 0, 0.55, 0.25));
+        Assert.Equal(BODY_ZONE_CHEST, SeenFrom(r, bob, 6, 0, 0, 0.1, 0.3));
+        Assert.NotNull(SeenFrom(r, bob, 6, 0, 0, -0.6, 0.2));
+        Assert.Null(SeenFrom(r, bob, 6, 0, 0, 0, 0.9));
+        Assert.Null(SeenFrom(r, bob, 6, 0, 0, 1.2, 0.2));
         r.AssertNoRuntimes();
     }
 
@@ -140,15 +182,16 @@ public class ShotGeometryTests
             (bob.pixel_x, ann.pixel_x) = (10, -10); // Ann stands 8 px west of Bob on the same turf (the mob scale)
             (bob.dir, ann.dir) = (WEST, WEST);
         });
-        (mob_living hit, string zone) = r.In(() =>
+        r.In(() =>
         {
-            var p = Dm.@new<obj_projectile_beam_emitter_hitscan>(locate(3, Ty, 1));
+            var p = Dm.@new<obj_projectile_beam_laser>(locate(3, Ty, 1));
             (p.angle, p.dm_aimed, p.dm_shot, p.dm_origin_x, p.dm_origin_y, p.dm_origin_h) = (90f, true, true, 96f, (float)Cy, 21.2f);
-            mob_living nearest = ShotGeometry.Nearest(p, Dm.list(bob, ann));
-            return (nearest, p.def_zone);
+            Waiting.NoSleep(p.fire(90f));
         });
-        Assert.Same(ann, hit);
-        Assert.Equal(BODY_ZONE_HEAD, zone);
+        r.Step(20);
+        Assert.True(r.In(() => Dm.num(ann.get_fire_loss())) > 0);
+        Assert.Equal(0f, r.In(() => Dm.num(bob.get_fire_loss())));
+        Assert.True(r.In(() => (ann.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart).burn_dam) > 0);
         r.AssertNoRuntimes();
     }
 

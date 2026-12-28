@@ -3,6 +3,7 @@ using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
 using Anomaly.Core.Tg;
 using Anomaly.Net;
 using Anomaly.Protocol;
@@ -595,7 +596,7 @@ public class TurnOverGameplayTests
     }
 
     /// <summary>
-    /// A real shot (the dev hook's hitscan laser along Alice's camera aim, as AimedShotGameplayTests) at Bob lying four tiles east, before and after
+    /// A real shot (the dev hook's hitscan laser along Alice's camera aim, as AimedShotGameplayTests) at Bob lying a tile east, before and after
     /// the turn, at the same pixel of the picture her client draws: a pixel that is one arm on the back-up frame and the other arm on the face-up
     /// frame (the arms swap sides). Each time the arm that burns is the one her client's zone map names there for the side it draws, so a server that
     /// read the other side would burn the other arm.
@@ -611,7 +612,7 @@ public class TurnOverGameplayTests
         {
             RealHeadlessWorld w = p.W;
             p.Alice.Session.DevCommand("shoot me /obj/projectile/beam/emitter/hitscan");
-            MoveBob(w, p, 4);
+            MoveBob(w, p, 1); // (from farther off she would see him on his side)
             var compositor = new AppearanceCompositor(new IconLibrary(new DirectoryIconFiles(root)));
             var tables = new ReplicaTables(p.Alice.Session.Replica);
             ReplicaEntity seen = p.Alice.Session.Replica.Entities.Single(e => e.Id == p.BobMob.dm_id);
@@ -629,11 +630,9 @@ public class TurnOverGameplayTests
 
             Assert.Equal(back, ShootAt(w, p, tables, zone, px, py, expectedDir: ByondDir.North));
 
-            MoveBob(w, p, 1);
             Pick(p);
             w.Run(2 * Second);
             Assert.Equal(SOUTH, p.Side);
-            MoveBob(w, p, 4);
             Assert.Equal(front, ShootAt(w, p, tables, zone, px, py, expectedDir: ByondDir.South));
         }
     }
@@ -650,24 +649,32 @@ public class TurnOverGameplayTests
     }
 
     // Alice fires at the picture pixel (px, py) of the frame her client draws for Bob now (checked to be expectedDir), aiming her camera at that pixel
-    // where her client draws it: the billboard at Bob's drawn position plus his root appearance's pixel_x and pixel_y as a ground offset at the mob
-    // scale (EntityLayer; tg's lying pixel_y shifts him), facing back along the shot, its lowest drawn body row on the floor, 0.05 m an icon pixel.
+    // where her client draws it: on the card laid along Bob through the middle of his drawn body, rolled toward her eye (EntityLayer.SolveCard),
+    // 0.05 m an icon pixel.
     // Returns the one part that burned, after checking it is the arm the client's zone map names at the pixel.
     private static AimZone ShootAt(RealHeadlessWorld w, Pair p, ReplicaTables tables, Func<byte, int, int, AimZone> zone, int px, int py, byte expectedDir)
     {
         ReplicaEntity seen = p.Alice.Session.Replica.Entities.Single(e => e.Id == p.BobMob.dm_id);
         Assert.True(p.Alice.Session.Poses.TryGetPose(seen, out RenderPose drawn));
-        Assert.True(tables.TryGetAppearance(seen.State.Appearance, out AppearanceEntry look));
-        double bx = drawn.X + look.PixelX * ShotGeometry.MobScale / 32.0, by = drawn.Y + look.PixelY * ShotGeometry.MobScale / 32.0;
         (float ax, float ay, int az) = p.Alice.Session.Prediction.RenderPosition();
         byte posture = seen.State.Posture;
-        byte dir = BillboardMath.ChooseLyingDir(seen.State.Yaw, bx, by, ax, ay, 4, PostureBits.IsLimp(posture), PostureBits.IsBuckled(posture), PostureBits.TurnedFaceUp(posture));
+        double eastE = (ax - 0.5) * 2, northE = (ay - 0.5) * 2, upE = WorldScale.DefaultEyeHeight;
+        (double headEast, double headNorth) = PlayerSpritePose.HeadWay(PlayerSpritePose.HeadYaw(seen.State.Yaw, null, 0f));
+        var lying = new LyingInput
+        {
+            Ground = new LyingVec((drawn.X - 0.5) * 2, (drawn.Y - 0.5) * 2, 0), Eye = new LyingVec(eastE, northE, upE),
+            HeadEast = headEast, HeadNorth = headNorth, Kind = LyingKind.Humanoid,
+        };
+        byte dir = LyingPose.DirOf(LyingPose.Solve(lying), PostureBits.LyingAngle(posture), PostureBits.TurnedFaceUp(posture) ?? PostureBits.IsLimp(posture));
         Assert.Equal(expectedDir, dir);
         AimZone named = zone(dir, px, py);
-        int lowest = (from y in Enumerable.Range(-8, 48) from x in Enumerable.Range(-8, 48) where zone(dir, x, y) != AimZone.None select y).Min();
-        double right = (px - 16.5) * 0.05, up = (py - lowest + 0.5) * 0.05; // metres; shooting east, the picture's right is south
-        double eastE = (ax - 0.5) * 2, northE = (ay - 0.5) * 2, upE = WorldScale.DefaultEyeHeight;
-        double dx = (bx - 0.5) * 2 - eastE, dy = (by - 0.5) * 2 - right - northE, dz = up - upE, length = Math.Sqrt(dx * dx + dy * dy + dz * dz);
+        (int X, int Y)[] body = (from y in Enumerable.Range(-8, 48) from x in Enumerable.Range(-8, 48) where zone(dir, x, y) != AimZone.None select (x, y)).ToArray();
+        (int left, int last, int bottom, int top) = (body.Min(b => b.X), body.Max(b => b.X), body.Min(b => b.Y), body.Max(b => b.Y));
+        (lying.HalfLength, lying.HalfWidth) = ((last - left + 1) * 0.025, (top - bottom + 1) * 0.025);
+        LyingFrame card = LyingPose.Solve(lying);
+        (Vec3 right, Vec3 up) = PlayerSpritePose.CardBasis(card, PostureBits.LyingAngle(posture));
+        Vec3 at = PlayerSpritePose.Shader(card.Centre) + right * ((px - (left + last) / 2.0) * 0.05) + up * ((py - (bottom + top) / 2.0) * 0.05);
+        double dx = at.X - eastE, dy = -at.Z - northE, dz = at.Y - upE, length = Math.Sqrt(dx * dx + dy * dy + dz * dz);
         ShotAim aim = PlaySession.AimOf(new PickRay(eastE, northE, upE, az, dx / length, dy / length, dz / length, 10));
         string[] all = { BODY_ZONE_HEAD, BODY_ZONE_CHEST, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG };
         Dictionary<string, float> before = all.ToDictionary(z => z, z => In(w, () => Dm.num(((obj_item_bodypart)p.BobMob.get_bodypart(z)).burn_dam)));

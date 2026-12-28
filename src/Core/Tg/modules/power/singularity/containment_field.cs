@@ -57,7 +57,7 @@ public partial class obj_machinery_field_containment : obj_machinery_field
     // tg: code/modules/power/singularity/containment_field.dm:46
     public override async DmTask<object> attack_hand(mob user = null, DmList modifiers = null, params object[] __extra)
     {
-        if (get_dist(this, user) > 1)
+        if (!Reach.IsNear(user, this))
             return FALSE;
         else
         {

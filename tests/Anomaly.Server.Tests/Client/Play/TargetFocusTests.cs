@@ -58,17 +58,17 @@ public class TargetFocusTests
     }
 
     [Theory]
-    [InlineData(5, 6, 2, false, true)]
-    [InlineData(6, 7, 2, false, true)]
-    [InlineData(7, 6, 2, false, false)]
-    [InlineData(5, 6, 3, false, false)]
-    [InlineData(5, 6, 3, true, true)]
-    public void OnlyOutlineFollowsTheCrosshairReach(int x, int y, int z, bool openAbove, bool expected)
+    [InlineData(5, 6, 2, true)]
+    [InlineData(6, 7, 2, true)]
+    [InlineData(7, 6, 2, false)]
+    [InlineData(5, 6, 3, true)]
+    [InlineData(6, 8, 3, false)]
+    public void OnlyOutlineFollowsTheCrosshairReach(int x, int y, int z, bool expected)
     {
-        var hit = new PickHit(PickSurface.Billboard, TargetKind.Entity, 17, x, y, z, 1, 0, 0, 0, 16, 26);
-        bool reach = WorldPicker.InReach(5, 6, 2, hit, openAbove);
+        var hit = new PickHit(PickSurface.Billboard, TargetKind.Entity, 17, x, y, z, 1, 0, 0, 1.2, 16, 26);
+        var body = new PickShape { Surface = hit.Surface, East = x * 2 - 1, North = y * 2 - 1, HitMask = Raster.Solid(32, 32, 0xFFFFFFFF) };
+        bool reach = WorldPicker.InReach(9, 11, 1.3, 2, hit, body);
         Assert.Equal(expected, reach);
-        var body = new PickShape { Surface = hit.Surface, HitMask = Raster.Solid(32, 32, 0xFFFFFFFF) };
         var options = new PlayOptions { TargetOutline = TargetScope.All, TargetHologram = TargetScope.Bodies };
         var ink = TargetInk.For(options, body, AimZone.Eyes, reach);
         Assert.Equal(expected, ink.Outline);
