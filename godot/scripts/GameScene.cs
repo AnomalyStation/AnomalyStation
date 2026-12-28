@@ -393,6 +393,7 @@ public partial class GameScene : Node3D
         // On a network that is not localhost the server is asked to keep two frames of this player's input queued (scope 2d).
         bool remote = args.SimulatesNetwork || (args.HasConnect && !IsLoopback(args.Host));
         _session = new PlaySession(_feed, _options, remote ? 2 : 1);
+        _session.LogLine += line => GD.Print("[anomaly] " + line);
         // The layer asks the pose source once per entity per frame: the predicted own capsule, the others from their samples (IPoseSource).
         _entities.Poses = _session.Poses;
         _map.Poses = _session.Poses; // a model carried along (a pulled closet) glides as the things do (DV67)
@@ -421,6 +422,7 @@ public partial class GameScene : Node3D
         _light = new LightLayer { Name = "Light", Strength = EnvFloat("ANOMALY_LIGHT_STRENGTH", MetaLightStrength), Ambient = Vector3.One * EnvFloat("ANOMALY_LIGHT_AMBIENT", MetaLightAmbient) };
         _light.Poses = _session.Poses;
         _light.ProneLightOrigin = _entities.ProneLightOrigin;
+        _light.PictureLift = _entities.PictureLiftOf;
         _light.LightLayerBox = id => _map != null && _map.TryLightLayerBox(id, out Aabb tube) ? tube : null;
         _light.BlinkingGlows = glows => { if (_map != null) _map.BlinkingGlows(glows); else glows.Clear(); };
         _light.Dynamic = System.Environment.GetEnvironmentVariable("ANOMALY_LIGHT_GRID") != "1"; // ANOMALY_LIGHT_GRID=1: start on the old grid, for side-by-side shots

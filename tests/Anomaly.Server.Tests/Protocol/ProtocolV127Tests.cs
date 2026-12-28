@@ -54,16 +54,61 @@ public class ProtocolV127Tests
         d.NewShapes.Add(new WalkTile([Crate, Pane]));
         d.CellShapeChanged.Add(new CellShapeChange(2, 1, 1, 3));
         d.CellShapeChanged.Add(new CellShapeChange(4, 1, 1, 0));
+        d.CellShapeChanged.Add(new CellShapeChange(5, 1, 1, 2, 14));
         Assert.True(Codec.TryDecode(Codec.Encode(d), out Delta back, out ProtocolError error), error.ToString());
         Assert.Equal(3u, back.FirstNewShape);
         Assert.Equal(d.NewShapes, back.NewShapes);
         Assert.Equal(d.CellShapeChanged, back.CellShapeChanged);
     }
 
+    /// <summary>Version 131: boxes that are in nobody's way travel with the others, behind them, and mean the same on the other side.</summary>
     [Fact]
-    public void ABoxOutsideItsTileOrOfAnUnknownKindIsRefused()
+    public void ABedAChairAndTheFrameOfAnOpenDoorCome()
     {
-        foreach (WalkBox bad in new[] { Crate with { East = -60 }, Crate with { Bottom = 101 }, Crate with { Kind = (BoxKind)64 }, Crate with { North = 129 } })
+        var bed = new WalkBox(-40, -110, 40, 110, 0, 72, 0, BoxKind.Low | BoxKind.Things, 1);
+        var frame = new WalkBox(-128, -128, -102, -95, 0, 256, 2, BoxKind.GateNorthSouth, 2);
+        var tile = new WalkTile([bed, frame, bed with { Kind = BoxKind.Things, Top = 120, Thing = 3 }]);
+        var d = new Delta { Tick = 4, FirstNewShape = 1 };
+        d.NewShapes.Add(tile);
+        Assert.True(Codec.TryDecode(Codec.Encode(d), out Delta back, out ProtocolError error), error.ToString());
+        WalkTile read = Assert.Single(back.NewShapes);
+        Assert.Equal(tile, read);
+        Assert.Equal([frame], read.Boxes.ToArray());
+        Assert.True(read.StopsThings);
+        Assert.Equal(72, read.LiftAt(0, 0, passes: 0));
+    }
+
+    /// <summary>Version 131: a door says ahead how its cell will be: so it is for the frames from that tick on, until the tick's own Delta has what it is.</summary>
+    [Fact]
+    public void ACellIsAsItsDoorSaidFromTheTickOnThatItNamed()
+    {
+        ReplicaWorld replica = Replica((3, 2));
+        replica.Apply(Msg.Snapshot(10, 5, 0, new[] { "/mob/living/carbon/human" }, Msg.State(5, 0, 1, 1)));
+        WalkTile shut = new([DoorBox]), crate = new([Crate]);
+        WalkTile At(long tick)
+        {
+            replica.GuessFrame = (uint)(tick - replica.Tick);
+            Assert.Equal(tick, replica.TickOfFrame(replica.GuessFrame));
+            return replica.ShapeAt(4, 1, 1);
+        }
+        replica.GuessDoorOpening(7, 4, 1, 1, 9); // the client thought it would open in tick 19
+        Delta said = Msg.Delta(11);
+        said.CellShapeChanged.Add(new CellShapeChange(4, 1, 1, 1, 4));
+        replica.Apply(said);
+        Assert.Equal(shut, At(14));
+        Assert.Equal(crate, At(15)); // the server knows better
+        Assert.Equal(crate, At(20));
+        for (int tick = 12; tick <= 14; tick++)
+            replica.Apply(Msg.Delta(tick));
+        Assert.Equal(crate, At(15));
+        replica.Apply(Msg.Delta(15)); // nothing came of it
+        Assert.Equal(shut, At(16));
+    }
+
+    [Fact]
+    public void ABoxOutsideItsTileOrOfAKindThereIsNotIsRefused()
+    {
+        foreach (WalkBox bad in new[] { Crate with { East = -60 }, Crate with { Bottom = 101 }, Crate with { Kind = BoxKind.GateNorthSouth | BoxKind.GateEastWest }, Crate with { North = 129 } })
         {
             var d = new Delta { Tick = 4, FirstNewShape = 1 };
             d.NewShapes.Add(new WalkTile([bad]));

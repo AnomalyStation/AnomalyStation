@@ -203,6 +203,9 @@ public partial class LightLayer : Node3D
 
     internal Func<ReplicaEntity, int, FlashlightBeam.Source?> ProneLightOrigin { get; set; }
 
+    /// <summary>How far the picture of who carries a light is raised over their feet (metres).</summary>
+    internal Func<ReplicaEntity, float> PictureLift { get; set; }
+
     /// <summary>The world box of a fixture's glowing light layer as the map draws it (MapRenderer.TryLightLayerBox); null: not drawn.</summary>
     internal Func<long, Aabb?> LightLayerBox { get; set; }
 
@@ -771,7 +774,7 @@ public partial class LightLayer : Node3D
 
     // An entity's light as the grid has it: a flashlight's as FlashlightBeam presents it; DV67: none for the singularity, whose shadowed light is its own (SingularityGlow).
     private static LightState Presented(ReplicaEntity e) =>
-        SingularityDrift.Applies(e.TypePath) ? LightState.None : FlashlightBeam.Presented(e.Light);
+        EntityLayer.IsSingularity(e.TypePath) ? LightState.None : FlashlightBeam.Presented(e.Light);
 
     private void OnDespawned(ReplicaEntity e)
     {
@@ -1592,6 +1595,7 @@ public partial class LightLayer : Node3D
             lying = (pose.Posture & PostureBits.Lying) != 0;
             rise = pose.Rise; // DV371
         }
+        rise += PictureLift?.Invoke(e) ?? 0f;
         var source = FlashlightBeam.DrawnOrigin(x, y, z, rise, null, true, lying, lying ? ProneLightOrigin?.Invoke(e, z) : null);
         lamp.Light.Position = new Vector3(TileSpace.WorldX(source.TileX), source.WorldHeight, TileSpace.WorldZ(source.TileY));
     }
@@ -1895,6 +1899,7 @@ public partial class LightLayer : Node3D
             lying = (pose.Posture & PostureBits.Lying) != 0;
             rise = pose.Rise; // DV371
         }
+        rise += PictureLift?.Invoke(e) ?? 0f;
 
         FlashlightBeam.Source source;
         float rotation, pitch, hx, hy;

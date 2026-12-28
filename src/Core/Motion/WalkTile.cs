@@ -3,13 +3,13 @@ using System.Linq;
 
 namespace Anomaly.Core.Motion;
 
-/// <summary>What else a body has to know of a box that is in its way.</summary>
+/// <summary>What a box is besides something in the way of bodies.</summary>
 [Flags]
 public enum BoxKind : byte
 {
     None = 0,
 
-    /// <summary>Something one climbs on (tg's <c>climb_walkable</c>: tables, closed crates): who is put onto its tile stands on top.</summary>
+    /// <summary>Something one climbs onto (what tg elevates one on: a table, a crate, a canister): who is put onto its tile, or gets it under them, stands on top.</summary>
     Climbed = 1,
 
     /// <summary>An airlock or a windoor: a press opens it, so it draws the body to the middle of its doorway (DV915).</summary>
@@ -20,16 +20,28 @@ public enum BoxKind : byte
 
     /// <summary>It stands around its tile (the two leaves of a firelock): it keeps others out, but nobody in.</summary>
     Shell = 8,
+
+    /// <summary>In no body's way, but it carries (a bed, the small steps): who comes over it stands on it.</summary>
+    Low = 16,
+
+    /// <summary>In no body's way: what is pushed or pulled stops at it (a chair, a bed).</summary>
+    Things = 32,
+
+    /// <summary>The frame of an open door, or the end of its leaf, that one goes past to the north or the south: nothing answers a press on it, it draws the body into the doorway.</summary>
+    GateNorthSouth = 64,
+
+    /// <summary>The same of a door one goes through to the east or the west.</summary>
+    GateEastWest = 128,
 }
 
-/// <summary>A box in the way of bodies, in subunits from the middle of its tile (east and north) and from the floor.</summary>
+/// <summary>A box of what stands on a tile, in subunits from the middle of the tile (east and north) and from the floor.</summary>
 /// <param name="Passes">tg's pass flags that go through it (<c>pass_flags_self</c>).</param>
 /// <param name="Thing">Whose it is: 0 the ground itself (a wall), else the number of the thing among those of the tile.</param>
 public readonly record struct WalkBox(short West, short South, short East, short North, short Bottom, short Top, ushort Passes = 0, BoxKind Kind = BoxKind.None, byte Thing = 0);
 
 /// <summary>
-/// What is in the way of bodies on one tile (docs/ai/specs/real-3d-bodies.md, part A). Tiles that look alike share one: the server names a tile's boxes to the clients
-/// by a number, so that both collide with the same ones.
+/// What bodies meet on one tile (docs/ai/specs/real-3d-bodies.md). Tiles that look alike share one: the server names a tile's boxes to the clients by a number, so that
+/// both collide with the same ones.
 /// </summary>
 public sealed class WalkTile : IEquatable<WalkTile>
 {
@@ -47,21 +59,37 @@ public sealed class WalkTile : IEquatable<WalkTile>
     private static readonly ImmutableArray<WalkTile> Faced = [.. Enumerable.Range(0, 16).Select(faces => new WalkTile(Lines((TileEdges)faces)))];
 
     private readonly WalkBox[] _boxes;
-    private readonly int _hash;
+    private readonly int _blocking, _hash;
 
     public WalkTile(WalkBox[] boxes, bool open = false, byte rise = MotionDir.None)
     {
-        _boxes = boxes ?? throw new ArgumentNullException(nameof(boxes));
+        ArgumentNullException.ThrowIfNull(boxes);
+        _blocking = boxes.Count(Blocks);
+        _boxes = _blocking is 0 || _blocking == boxes.Length ? boxes : [.. boxes.Where(Blocks), .. boxes.Where(b => !Blocks(b))];
+        Carries = Array.Exists(boxes, b => (b.Kind & (BoxKind.Climbed | BoxKind.Low)) != 0);
+        StopsThings = Array.Exists(boxes, b => (b.Kind & BoxKind.Things) != 0);
         (Open, Rise) = (open, rise);
         var hash = new HashCode();
         hash.Add(open);
         hash.Add(rise);
-        foreach (WalkBox box in boxes)
+        foreach (WalkBox box in _boxes)
             hash.Add(box);
         _hash = hash.ToHashCode();
     }
 
-    public ReadOnlySpan<WalkBox> Boxes => _boxes;
+    private static bool Blocks(WalkBox box) => (box.Kind & (BoxKind.Low | BoxKind.Things)) == 0;
+
+    /// <summary>What is in the way of bodies.</summary>
+    public ReadOnlySpan<WalkBox> Boxes => _boxes.AsSpan(0, _blocking);
+
+    /// <summary>All of them: after those in the way, the ones that only carry bodies (<see cref="BoxKind.Low"/>) or stop things (<see cref="BoxKind.Things"/>).</summary>
+    public ReadOnlySpan<WalkBox> All => _boxes;
+
+    /// <summary>Whether something here lifts who comes over it (<see cref="LiftAt"/>).</summary>
+    public bool Carries { get; }
+
+    /// <summary>Whether something stands here that bodies go through and pushed things do not.</summary>
+    public bool StopsThings { get; }
 
     /// <summary>Whether it has no floor: who comes onto it falls to the level below.</summary>
     public bool Open { get; }
@@ -69,10 +97,25 @@ public sealed class WalkTile : IEquatable<WalkTile>
     /// <summary>The direction (a cardinal <see cref="MotionDir"/>) in which a flight of stairs goes up over the whole tile, to the level above; none without one.</summary>
     public byte Rise { get; }
 
-    /// <summary>Whether a box is over the point, in tiles from the middle.</summary>
+    /// <summary>Whether something in the way of bodies is over the point, in tiles from the middle.</summary>
     public bool IsOver(float east, float north)
-        => Array.Exists(_boxes, box => east * MotionMath.SubunitsPerTile > box.West && east * MotionMath.SubunitsPerTile < box.East && north * MotionMath.SubunitsPerTile > box.South
-                                       && north * MotionMath.SubunitsPerTile < box.North);
+        => Array.Exists(_boxes, box => Blocks(box) && east * MotionMath.SubunitsPerTile > box.West && east * MotionMath.SubunitsPerTile < box.East
+                                       && north * MotionMath.SubunitsPerTile > box.South && north * MotionMath.SubunitsPerTile < box.North);
+
+    /// <summary>
+    /// How high whatever is under a point (subunits from the middle) carries a body with these pass flags, however low its feet are: a bed, the small steps, a crate that
+    /// shut or came under it. 0 without one.
+    /// </summary>
+    public int LiftAt(int east, int north, ushort passes)
+    {
+        int top = 0;
+        if (Carries)
+            foreach (ref readonly WalkBox box in _boxes.AsSpan())
+                if ((box.Kind & (BoxKind.Climbed | BoxKind.Low)) != 0 && box.Top > top && box.Top < Full && (box.Passes & passes) == 0
+                    && east > box.West - Foot && east < box.East + Foot && north > box.South - Foot && north < box.North + Foot)
+                    top = box.Top;
+        return top;
+    }
 
     /// <summary>The tile once a thing of it is gone.</summary>
     public WalkTile Without(byte thing) => new(Array.FindAll(_boxes, box => box.Thing != thing), Open, Rise);
@@ -87,9 +130,10 @@ public sealed class WalkTile : IEquatable<WalkTile>
     /// <summary>Whether a thing of the tile is only a strip along its border: a window, a railing.</summary>
     public bool IsPane(byte thing) => Array.TrueForAll(_boxes, box => box.Thing != thing || Math.Min(box.East - box.West, box.North - box.South) <= Pane);
 
-    // The number of a thing a client puts on a tile itself, past those the server counts from 1; and how thick a strip at the border is at the most.
+    // The number of a thing a client puts on a tile itself, past those the server counts from 1; how thick a strip at the border is at the most; how far from the middle of a
+    // body a foot is.
     private const byte Newcomer = byte.MaxValue;
-    private const int Pane = MotionMath.SubunitsPerTile / 16;
+    private const int Pane = MotionMath.SubunitsPerTile / 16, Foot = 16;
 
     /// <summary>A tile of which only is known whether it is solid and which of its faces are closed.</summary>
     public static WalkTile Of(bool solid, TileEdges faces) => solid ? Wall : Faced[(int)faces & 15];

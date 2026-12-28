@@ -7,13 +7,19 @@ public static partial class MotionStep
     /// <summary>What a tick of falling adds to the speed down: 9.8 m/s2, in velocity units (<see cref="MotionMath.VelocityPerTile"/>).</summary>
     public const int Gravity = 803;
 
-    /// <summary>How high a body steps up without a climb, and how deep down without leaving the ground: 0.36 m, in subunits.</summary>
+    /// <summary>How high a body steps up without a climb: 0.36 m, in subunits.</summary>
     public const int StepUp = 46;
+
+    /// <summary>How deep it goes down without leaving the ground: 0.56 m, off a bed.</summary>
+    public const int StepDown = 72;
+
+    // How far a tick takes the feet up or down to what carries them: onto a bed in 0.2 s (tg's ELEVATE_TIME). On a flight of stairs they are at once.
+    private const int Pace = 18;
 
     /// <summary>The height of a body, standing or lying: 1.8 m, in subunits.</summary>
     public const int BodyHeight = 230;
 
-    // How much farther out a tick moves a body that came beside a box from above.
+    // How much farther out a tick moves a body that came beside a box from above, or that stands in another body.
     private const int SlideOff = 16;
 
     // A flight of stairs: it fills its tile, from the floor to the level above. Rise: the direction it goes up in, none when there is no flight.
@@ -44,25 +50,30 @@ public static partial class MotionStep
             if (Air)
                 return;
             int tx = MotionMath.TileOf(X), ty = MotionMath.TileOf(Y);
-            var flight = new Flight(tx, ty, _view.ShapeAt(tx, ty, _z).Rise);
+            WalkTile tile = _view.ShapeAt(tx, ty, _z);
+            var flight = new Flight(tx, ty, tile.Rise);
             bool along = flight.Is ? flight == _on : _on.Is && _on.Holds(X, Y); // it goes on along its flight, or off the end of it
             if (along)
                 flight = _on;
             int slope = flight.Is ? flight.HeightAt(X, Y, _level) : 0;
-            int carried = _weightless ? Math.Max(slope, Height) : Math.Max(slope, TopAt(_view, X, Y, _z, _radius, Height + Step, in _parameters, _lying));
-            if (carried < Height - StepUp && !along)
+            int carried = _weightless ? Math.Max(slope, Height)
+                : Math.Max(slope, Math.Max(LiftAt(tile, X, Y, in _parameters), TopAt(_view, X, Y, _z, _radius, Stood + Step, in _parameters, _lying)));
+            if (carried < Height - StepDown && !along)
             {
-                (Air, _on) = (true, default);
+                (Air, _on, _carried) = (true, default, 0);
                 return;
             }
-            Height = carried;
             _on = flight.Is && carried == slope ? flight : default;
+            _carried = carried;
+            Height = _on.Is ? _from = carried : Math.Clamp(carried, _from - Pace, _from + Pace);
         }
 
         // A tick of falling, down to what is under the feet. Where the floor is missing it goes on below it: the body falls to the level below (ChangeLevel).
         public readonly void Fall(ref MotionState state)
         {
             int carried = Math.Max(SlopeAt(_view, X, Y, _z), TopAt(_view, X, Y, _z, _radius, Height, in _parameters, _lying));
+            // (over a bed, but lower than its top: it stands there, and the next tick takes it up)
+            carried = Math.Max(carried, Math.Min(Height, LiftAt(_view.ShapeAt(MotionMath.TileOf(X), MotionMath.TileOf(Y), _z), X, Y, in _parameters)));
             state.VelH -= Gravity;
             state.Height = Height + (state.VelH >> 8);
             if (state.Height <= carried && (carried > 0 || _parameters.Floats || !_view.ShapeAt(MotionMath.TileOf(X), MotionMath.TileOf(Y), _z).Open))
@@ -85,16 +96,26 @@ public static partial class MotionStep
         return top;
     }
 
+    // How high what is under the middle of a body lifts it (WalkTile.LiftAt).
+    private static int LiftAt(WalkTile tile, int x, int y, in MotionParams parameters)
+        => tile.LiftAt(x - MotionMath.TileOf(x) * MotionMath.SubunitsPerTile, y - MotionMath.TileOf(y) * MotionMath.SubunitsPerTile, parameters.Passes);
+
     /// <summary>
-    /// How high a body stands at a point it is put to and did not walk to: on the flight of stairs there, on top of what one climbs (<see cref="BoxKind.Climbed"/>), else on
-    /// the floor.
+    /// How high a body stands at a point it is put to and did not walk to: on the flight of stairs there, on top of what one climbs (<see cref="BoxKind.Climbed"/>) or of a
+    /// bed (<see cref="BoxKind.Low"/>), else on the floor.
     /// </summary>
     public static int RestHeight(ICollisionView view, int x, int y, int z, in MotionParams parameters, bool lying = false)
     {
         if (parameters.NoClip)
             return 0;
-        return Math.Max(SlopeAt(view, x, y, z), TopAt(view, x, y, z, Math.Max(1, RadiusSubunits(parameters.Radius)), int.MaxValue, in parameters, lying, BoxKind.Climbed));
+        int top = TopAt(view, x, y, z, Math.Max(1, RadiusSubunits(parameters.Radius)), int.MaxValue, in parameters, lying, BoxKind.Climbed);
+        return Math.Max(SlopeAt(view, x, y, z), Math.Max(top, LiftAt(view.ShapeAt(MotionMath.TileOf(x), MotionMath.TileOf(y), z), x, y, in parameters)));
     }
+
+    /// <summary>How high a body off the floor gets by walking on: a step over what carries it. In the air no higher than its feet are.</summary>
+    public static int OverTop(ICollisionView view, in MotionState state, in MotionParams parameters)
+        => state.VelH != 0 ? state.Height : StepUp + Math.Max(state.Height, Math.Max(LiftAt(view.ShapeAt(state.TileX, state.TileY, state.Z), state.X, state.Y, in parameters),
+            TopAt(view, state.X, state.Y, state.Z, Math.Max(1, RadiusSubunits(parameters.Radius)), state.Height + StepUp, in parameters, state.Posture == Posture.Lying)));
 
     /// <summary>
     /// The change of level a step brings: up over the top of a flight of stairs, down through a hole. On the server tg makes it (its stairs' <c>stair_ascend</c>, its

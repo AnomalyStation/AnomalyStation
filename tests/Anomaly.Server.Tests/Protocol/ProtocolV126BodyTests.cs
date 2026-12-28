@@ -38,8 +38,38 @@ public class ProtocolV126BodyTests
         world.CollisionView.GatherCapsules(4 * 256, 8 * 256, 1, 1024, 2, near); // the mouse's
         Assert.Empty(near);
 
-        world.Apply(Msg.Delta(11, changed: new[] { new EntityChange { Id = 3, Mask = NetField.Radius, Radius = 0 } })); // it lets the others through now
-        world.CollisionView.GatherCapsules(3 * 256, 8 * 256, 1, 1024, 1, near);
-        Assert.Empty(near);
+        world.Apply(Msg.Delta(11, changed: new[] { new EntityChange { Id = 3, Mask = NetField.Radius, Radius = 0 } })); // it lets the others through soon
+        for (long tick = 11; tick <= 18; tick++)
+        {
+            near.Clear();
+            world.CollisionView.SteppingFrame = (uint)(tick - world.Tick);
+            Assert.Equal(tick, world.TickOfFrame((uint)(tick - world.Tick)));
+            world.CollisionView.GatherCapsules(3 * 256, 8 * 256, 1, 1024, 1, near);
+            Assert.Equal(tick < 11 + Flow.Period ? 1 : 0, near.Count);
+        }
+    }
+
+    [Fact]
+    public void AnotherBodyIsTakenOnAsItWalksUpToTheOwnOne()
+    {
+        var world = new ReplicaWorld();
+        world.Apply(Msg.FlatMap(16, 16));
+        world.Apply(Msg.Snapshot(10, 5, 0, Types, Body(1, 0, 3, 8, 45), Body(5, 0, 6, 8, 45), Body(9, 0, 3, 5, 45)));
+        for (int tick = 11; tick <= 12; tick++)
+        {
+            int x = 3 * 256 + (tick - 10) * 40;
+            world.Apply(new MotionMessage { Tick = tick, Entries = { new MotionEntry(1, x, 8 * 256, 0), new MotionEntry(9, x, 5 * 256, 0) } });
+        }
+        Dictionary<long, int> At(uint frame, int x, int y)
+        {
+            var near = new List<CapsuleObstacle>();
+            world.CollisionView.SteppingFrame = frame;
+            world.CollisionView.GatherCapsules(x, y, 1, 4096, 5, near);
+            return near.ToDictionary(o => o.Id, o => o.X);
+        }
+        // in the frame of tick 15 they are three ticks on; the one with the higher number steps after the own body, so it is a tick behind
+        Assert.Equal(new Dictionary<long, int> { [1] = 3 * 256 + 80 + 3 * 40, [9] = 3 * 256 + 80 + 2 * 40 }, At(5, 6 * 256, 6 * 256));
+        // it comes up to the own body and no farther
+        Assert.Equal(4 * 256 - 90, At(10, 4 * 256, 8 * 256)[1]);
     }
 }

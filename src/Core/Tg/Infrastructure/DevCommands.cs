@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
@@ -2321,6 +2322,24 @@ public static class DevCommands
         return string.Join("\n", things.Select(t => Inv($"#{t.Thing.dm_id} {DmTypes.PathOf(t.Thing.GetType())} {t.Thing.x} {t.Thing.y} {t.Thing.z}")
             + Inv($" | {t.Drawn}, {t.Hit.Sum(p => p.Boxes.Boxes.Length)} hit boxes | {t.Stops}")
             + (t.Walk.Count == 0 ? "" : ": " + string.Join("; ", t.Walk.Select(b => Inv($"{b.Min.X:0.###} {b.Min.Y:0.###} {b.Min.Z:0.###} {b.Max.X:0.###} {b.Max.Y:0.###} {b.Max.Z:0.###}"))))));
+    }
+
+    /// <summary>
+    /// <c>waylist</c>: the creatures within twenty tiles of the target that walk somewhere, the nearest first, a line each: its id, type and tile, how it goes there, and the
+    /// points it has before it, itself first and what it is after last (metres east, the level, metres south).
+    /// </summary>
+    public static string Ways(mob target)
+    {
+        if (get_turf(target) is not turf centre)
+            return "ways: nowhere";
+        const int Reach = 20; // tiles
+        var lines = new List<string>();
+        foreach ((mob_living mob, string how, List<WayPoint> points) in LocomotionSeam.Ways(World.Current)
+            .Where(w => Math.Abs(w.Mob.x - centre.x) <= Reach && Math.Abs(w.Mob.y - centre.y) <= Reach && LocomotionSeam.AreJoined(World.Current, (int)w.Mob.z, (int)centre.z))
+            .OrderBy(w => Math.Max(Math.Abs(w.Mob.x - centre.x), Math.Abs(w.Mob.y - centre.y))))
+            lines.Add(Inv($"#{mob.dm_id} {DmTypes.PathOf(mob.GetType())} {mob.x} {mob.y} {mob.z} | {how} | ")
+                + string.Join("; ", points.Select(p => Inv($"{p.X / 128f - 1:0.##} {p.Z} {-p.Y / 128f + 1:0.##}"))));
+        return string.Join("\n", lines.Prepend(Inv($"ways: {lines.Count}")));
     }
 
     /// <summary>One row of <see cref="MobInfo"/>: a section, a name and a value.</summary>

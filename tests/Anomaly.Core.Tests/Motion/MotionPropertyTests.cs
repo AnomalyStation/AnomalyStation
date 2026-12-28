@@ -80,7 +80,7 @@ public class MotionPropertyTests
         Assert.Equal(PinnedRunHash, RecordedRunHash());
     }
 
-    internal const ulong PinnedRunHash = 0x5294d65913565720UL; // moved by the height in the state (docs/ai/specs/real-3d-bodies.md, part B)
+    internal const ulong PinnedRunHash = 0xd2d32e41aedd47b7UL; // moved by bodies that slide out of each other (docs/ai/specs/real-3d-bodies.md, part B)
 
     internal static ulong RecordedRunHash()
     {

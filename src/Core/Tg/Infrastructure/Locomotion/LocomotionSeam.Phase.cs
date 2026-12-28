@@ -25,6 +25,7 @@ public static partial class LocomotionSeam
         EmbodyAll(seam);
         seam.SortIntoSquares();
         RunMechs(world, seam);
+        SeekOn(world, seam);
         var ids = new List<long>(seam.Capsules.Keys); // a step may register or unregister mobs
         foreach (long id in ids)
         {
@@ -108,6 +109,13 @@ public static partial class LocomotionSeam
             if (!creature)
                 (c.Walk, c.Look, c.DirSeen) = (null, c.Frame.Yaw, (byte)Dm.num(mob.dir));
             MotionInput frame = creature ? Steer(world, seam, c) : c.Frame;
+            if (creature && LiftOf(c) is > 0f and float lift) // DEVIATION(DV2015)
+            {
+                await mob.zMove(lift);
+                if (QDELETED(mob))
+                    return;
+                Follow(seam, c);
+            }
             byte wishDir = WishDir(frame.MoveX, frame.MoveY);
             // tg's client/calculate_move_dir (bindings_atom.dm:40): the held movement keys as the client's
             // intended_direction, which keyLoop moves by and the jetpack, the mob swap and the scope read
@@ -137,12 +145,8 @@ public static partial class LocomotionSeam
 
             if (c.Lean.Leans)
             {
-                atom stood = mob.loc;
-                bool over = StandsOver(world, c, c.State.TileX, c.State.TileY);
                 if (MayStandUnder(world, mob, in c.State, c.Lean, out turf under, out byte side) && await BridgeMove(c, under, side, c.Scaled(seam.SpeedScale), null))
                     c.Lean = default;
-                if (over)
-                    StandsNot(c, stood);
                 if (QDELETED(mob) || !c.OnGrid)
                     return;
             }
@@ -365,11 +369,11 @@ public static partial class LocomotionSeam
                     turf to = locate(e.ToX, e.ToY, z);
                     byte dir = e.Dir;
                     Footing then = default;
-                    atom stood = mob.loc;
-                    bool over = ride == null && StandsOver(world, c, e.ToX, e.ToY);
                     Passage passage = parameters.NoClip ? Passage.Moves : Cross(world, body, new Footing(x, y), e.ToX, e.ToY, z, e.Dir, out to, out dir, out then);
                     if (passage == Passage.Stays)
                         c.Lean = then;
+                    else if (passage == Passage.Squeezes && !WalksIntoHarm(c, to, events, parameters) && await Squeeze(c, to, inertiaAngle))
+                        c.Lean = default;
                     else if (passage == Passage.Moves && !WalksIntoHarm(c, to, events, parameters) && (ride != null ? await RideMove(ride, mob, to, dir, seam.SpeedScale) && ReferenceEquals(mob.loc, to)
                         : parameters.NoClip ? await IncorporealMove(mob, to, dir) : events.Drifting ? await DriftMove(mob, to, dir, events.Flows) : await BridgeMove(c, to, dir, c.Scaled(seam.SpeedScale), inertiaAngle)))
                         c.Lean = then;
@@ -379,8 +383,6 @@ public static partial class LocomotionSeam
                         if (StandsOn(mob, x, y, z))
                             MotionStep.ClampToTile(ref c.State, e.FromX, e.FromY, c.Lean.Leans ? 0f : parameters.Radius); // (one that leans is held at the border)
                     }
-                    if (over)
-                        StandsNot(c, stood);
                     break;
                 }
                 case MotionEventKind.Pressing:
@@ -487,6 +489,25 @@ public static partial class LocomotionSeam
         if (arrived && player != null)
             await player.capsule_move_tail((float)dir, old_dir, old_loc);
         return arrived;
+    }
+
+    // DEVIATION(DV2008): puts the mob under its body, which got between two rows of machines, onto a tile that tg's Move refuses. True when it is there after it.
+    private static async DmTask<bool> Squeeze(Capsule c, turf to, float? inertiaAngle)
+    {
+        mob_living mob = c.Mob;
+        float? previousAngle = c.CrossingInertiaAngle;
+        c.CrossingInertiaAngle = inertiaAngle;
+        c.Bridging = true;
+        try
+        {
+            await mob.forceMove(to);
+        }
+        finally
+        {
+            c.Bridging = false;
+            c.CrossingInertiaAngle = previousAngle;
+        }
+        return ReferenceEquals(mob.loc, to);
     }
 
     // tg's Bump of what a capsule presses, as its refused Move into it would: at the capsule's glide, which a push gives the pushed thing; for a drift also the end of

@@ -4,70 +4,18 @@ using Xunit.Abstractions;
 namespace Anomaly.Server.Tests.Client.Play;
 
 /// <summary>
-/// DV67: tg's singularity steps a tile every second and a half, and the client draws it drifting smoothly, as the own body in zero gravity glides
-/// (<see cref="SingularityDrift"/>): measured per rendered frame without an engine over a roam with a turn, it never stands still between steps, moves
-/// at about the pace of its steps, never jumps, and stays near the server's tile.
+/// DV67: what tg moves tile by tile is drawn along its tiles at an even speed (<see cref="TileDrift"/>): measured per rendered frame without an engine.
 /// </summary>
-public class SingularityDriftTests
+public class TileDriftTests
 {
     private readonly ITestOutputHelper _output;
 
-    public SingularityDriftTests(ITestOutputHelper output) => _output = output;
-
-    [Fact]
-    public void A_singularity_drifts_from_its_second_step_on_without_stopping()
-    {
-        var glide = SingularityDrift.NewGlide();
-        const int fps = 60;
-        const double frame = 1.0 / fps;
-        // Twelve steps (a little off their time, as the subsystem's ticks fall): east, then north-east, then north.
-        var tiles = new List<(double At, int X, int Y)>();
-        int x = 50, y = 50;
-        double at = 0.5;
-        for (int i = 0; i < 12; i++)
-        {
-            if (i < 5) x++;
-            else if (i < 8) { x++; y++; }
-            else y++;
-            at += SingularityDrift.StepSeconds + (i % 3 == 0 ? 0.05 : 0);
-            tiles.Add((at, x, y));
-        }
-        (int X, int Y) server = (50, 50);
-        int next = 0;
-        var drawn = new List<(double T, float X, float Y)>();
-        for (double t = 0; t < at + 2.5; t += frame)
-        {
-            while (next < tiles.Count && tiles[next].At <= t)
-            {
-                server = (tiles[next].X, tiles[next].Y);
-                next++;
-            }
-            (float dx, float dy, _) = SingularityDrift.Step(glide, server.X, server.Y, 1, frame);
-            drawn.Add((t, dx, dy));
-            Assert.True(Math.Max(Math.Abs(dx - server.X), Math.Abs(dy - server.Y)) < 2.6f, $"drawn {dx},{dy} far from the server's {server} at {t:F2}");
-        }
-
-        // From the second step to the last: every frame moves, at about its steps' pace (a diagonal tile is longer), never rushing a tile.
-        int from = drawn.FindIndex(d => d.T >= tiles[1].At), to = drawn.FindIndex(d => d.T >= tiles[^1].At);
-        double slowest = double.MaxValue, fastest = 0;
-        for (int i = from + 1; i <= to; i++)
-        {
-            double speed = Math.Sqrt(Math.Pow(drawn[i].X - drawn[i - 1].X, 2) + Math.Pow(drawn[i].Y - drawn[i - 1].Y, 2)) / frame;
-            slowest = Math.Min(slowest, speed);
-            fastest = Math.Max(fastest, speed);
-        }
-        _output.WriteLine($"speed {slowest:F2} to {fastest:F2} tiles a second");
-        Assert.True(slowest > 0.55, $"it stood still between steps (slowest {slowest:F2} tiles a second)");
-        Assert.True(fastest < 1.1, $"it rushed a tile (fastest {fastest:F2} tiles a second)");
-        // It ends on the last tile once the steps stop.
-        Assert.Equal(server.X, drawn[^1].X, 2);
-        Assert.Equal(server.Y, drawn[^1].Y, 2);
-    }
+    public TileDriftTests(ITestOutputHelper output) => _output = output;
 
     // The frames' drawn points of a thing whose server tile is `tileAt(t)` (frames at 60 a second, tg's glide size `glideSize`).
     private static List<(double T, float X, float Y)> Draw(Func<double, (int X, int Y)> tileAt, double seconds, float glideSize)
     {
-        var glide = TileDrift.NewGlide("/obj/item/crowbar");
+        var glide = TileDrift.NewGlide();
         const double frame = 1.0 / 60;
         var drawn = new List<(double, float, float)>();
         for (double t = 0; t < seconds; t += frame)

@@ -2138,7 +2138,9 @@ public partial class atom_movable : atom
         dot = await base.CanAllowThrough(mover, border_dir);
         if (Dm.@in(mover, buckled_mobs))
             return TRUE;
-        return dot;
+        if (Dm.truthy(dot))
+            return LocomotionSeam.Obstructs(this, mover) ? FALSE : dot; // DEVIATION(DV2017): a crate does not go into a chair
+        return LocomotionSeam.IsOver(mover, this) ? TRUE : dot; // DEVIATION(DV2012): one steps over what is no higher than what one stands on
     }
 
     /// Returns true or false to allow src to move through the blocker, mover has final say

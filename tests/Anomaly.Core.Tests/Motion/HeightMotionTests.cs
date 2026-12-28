@@ -97,6 +97,117 @@ public class HeightMotionTests
         Assert.Equal((5 * Tile + 128 - Radius, 0), (s.X, s.Height));
     }
 
+    [Theory]
+    [InlineData(20)]
+    [InlineData(43)]
+    [InlineData(85)]
+    public void OverABedItGoesUpAndDownAndNothingHoldsItUp(int speed)
+    {
+        var view = new LevelsView().Box(6, 5, 1, 72, west: -48, east: 48, kind: BoxKind.Low | BoxKind.Things);
+        MotionParams player = Player with { TilesPerTick = (float)speed / Tile };
+        MotionState s = At(5 * Tile, 5 * Tile);
+        int highest = 0;
+        for (int i = 0; i < 40; i++)
+        {
+            MotionState before = s;
+            Tick(ref s, 127, 0, view, player);
+            Assert.Equal(0, s.VelH); // it does not leave the ground
+            Assert.InRange(s.Height - before.Height, -18, 18);
+            if (i > 5)
+                Assert.InRange(s.X - before.X, speed - 1, speed + 1);
+            highest = Math.Max(highest, s.Height);
+        }
+        Assert.InRange(highest, speed == 20 ? 72 : 18, 72);
+        Assert.Equal(0, s.Height);
+    }
+
+    [Fact]
+    public void WhoIsPutOnABedStandsOnItAndWhoStandsBesideItDoesNot()
+    {
+        var view = new LevelsView().Box(6, 5, 1, 72, west: -48, east: 48, kind: BoxKind.Low);
+        Assert.Equal(72, MotionStep.RestHeight(view, 6 * Tile, 5 * Tile, 1, in Player));
+        Assert.Equal(0, MotionStep.RestHeight(view, 6 * Tile - 48 - Radius + 5, 5 * Tile, 1, in Player));
+        MotionState falls = At(6 * Tile, 5 * Tile, height: 200);
+        for (int i = 0; i < 12; i++)
+            Tick(ref falls, 0, 0, view);
+        Assert.Equal((72, 0), (falls.Height, falls.VelH));
+    }
+
+    [Fact]
+    public void UpSmallStepsItRunsOntoAPlatformWithoutAStop()
+    {
+        var view = new LevelsView().Box(6, 5, 1, 48, west: -2, east: 63, kind: BoxKind.Low).Box(6, 5, 1, 96, west: 63, east: 128, kind: BoxKind.Low).Table(7, 5, top: 96).Table(8, 5, top: 96)
+            .Table(9, 5, top: 96);
+        foreach (int speed in new[] { 15, 43, 85 })
+            for (int from = 0; from < speed; from += 3)
+            {
+                MotionParams player = Player with { TilesPerTick = (float)speed / Tile };
+                MotionState s = At(5 * Tile + from, 5 * Tile);
+                while (s.X < 8 * Tile)
+                {
+                    int before = s.X;
+                    Tick(ref s, 127, 0, view, player);
+                    Assert.True(s.X - before >= speed - 1 || before < 5 * Tile + 4 * speed, $"at {speed} from {from} it is held up at {before - 7 * Tile}");
+                }
+                Assert.Equal((96, 0), (s.Height, s.VelH));
+            }
+    }
+
+    [Fact]
+    public void FromABedItStepsOntoATableBesideIt()
+    {
+        var view = new LevelsView().Box(6, 5, 1, 72, kind: BoxKind.Low).Table(7, 5, top: 96);
+        MotionState s = At(5 * Tile, 5 * Tile);
+        for (int i = 0; i < 20; i++)
+            Tick(ref s, s.X < 7 * Tile ? (sbyte)127 : (sbyte)0, 0, view);
+        Assert.True(s.X >= 7 * Tile);
+        Assert.Equal(96, s.Height);
+    }
+
+    [Fact]
+    public void ACrateThatShutsOrOpensUnderItTakesItUpAndDown()
+    {
+        var view = new LevelsView();
+        MotionState s = At(5 * Tile, 5 * Tile);
+        foreach (int top in new[] { 16, 80, 16 })
+        {
+            view[5, 5, 1] = new WalkTile([new WalkBox(-64, -50, 64, 50, 0, (short)top, Kind: BoxKind.Climbed, Thing: 1)]);
+            for (int i = 0; i < 4; i++)
+            {
+                Tick(ref s, 0, 0, view);
+                Assert.Equal(0, s.VelH);
+            }
+            Assert.Equal(top, s.Height);
+        }
+    }
+
+    [Fact]
+    public void WhoRunsUnderATableIsNotLiftedOntoIt()
+    {
+        var view = new LevelsView();
+        view[5, 5, 1] = new WalkTile([new WalkBox(-128, -128, 128, 128, 0, 96, Passes: 1, BoxKind.Climbed, 1)]);
+        MotionParams mouse = Player with { Radius = 0.1f, Passes = 1 };
+        MotionState s = At(5 * Tile, 5 * Tile);
+        for (int i = 0; i < 5; i++)
+            Tick(ref s, 60, 0, view, mouse);
+        Assert.Equal(0, s.Height);
+        Assert.Equal(0, MotionStep.RestHeight(view, 5 * Tile, 5 * Tile, 1, in mouse));
+    }
+
+    [Fact]
+    public void ThroughWhatStopsOnlyThingsItWalksOnTheFloor()
+    {
+        var view = new LevelsView().Box(6, 5, 1, 120, west: -48, east: 48, south: -48, north: 48, kind: BoxKind.Things);
+        Assert.True(view[6, 5, 1].StopsThings && view[6, 5, 1].Boxes.Length == 0 && view[6, 5, 1].All.Length == 1);
+        MotionState s = At(5 * Tile, 5 * Tile);
+        for (int i = 0; i < 12; i++)
+        {
+            Tick(ref s, 127, 0, view);
+            Assert.Equal(0, s.Height);
+        }
+        Assert.True(s.X > 6 * Tile + 100);
+    }
+
     [Fact]
     public void WhatIsOverTheHeadIsNotInTheWay()
     {

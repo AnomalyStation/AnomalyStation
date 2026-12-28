@@ -953,12 +953,15 @@ public partial class datum_move_loop_has_target_jps : datum_move_loop_has_target
         if (!(repath_cooldown <= world.time)) // COOLDOWN_FINISHED, inline (rules 11.1)
             return;
         repath_cooldown = world.time + Dm.num(repath_delay);
-        if (Dm.truthy(SSpathfinder.pathfind(moving, target, max_path_length == null ? null : Dm.num(max_path_length), minimum_distance, access, simulated_only == null ? null : Dm.num(simulated_only), avoid, skip_first == null ? null : Dm.num(skip_first), diagonal_handling == null ? null : Dm.num(diagonal_handling), on_finish_callbacks)))
+        bool walks = LocomotionSeam.IsCreature(moving); // DEVIATION(DV2015): its body searches for a way itself
+        if (walks || Dm.truthy(SSpathfinder.pathfind(moving, target, max_path_length == null ? null : Dm.num(max_path_length), minimum_distance, access, simulated_only == null ? null : Dm.num(simulated_only), avoid, skip_first == null ? null : Dm.num(skip_first), diagonal_handling == null ? null : Dm.num(diagonal_handling), on_finish_callbacks)))
         {
             is_pathing = TRUE;
             if (Dm.truthy(_listen_lookup?[COMSIG_MOVELOOP_JPS_REPATH]))
                 _SendSignal(COMSIG_MOVELOOP_JPS_REPATH, Dm.list(this));
         }
+        if (walks)
+            LocomotionSeam.Seek(this);
     }
 
     ///Called when a path has finished being created
@@ -976,7 +979,7 @@ public partial class datum_move_loop_has_target_jps : datum_move_loop_has_target
     // tg: code/controllers/subsystem/movement/movement_types.dm:446
     public override object move()
     {
-        // DEVIATION(DV2006): a creature's body walks along the path, which loses the points it has passed; without one it goes straight where it can
+        // DEVIATION(DV2006): a creature's body walks along its way; without one it goes straight where it can
         bool walks = LocomotionSeam.TryWalk(this, LocomotionSeam.WalkKind.Way, target, Dm.num(minimum_distance), out object walked);
         if (walks && (!Dm.eq(walked, MOVELOOP_FAILURE) || LocomotionSeam.IsThere(moving)))
             return walked;

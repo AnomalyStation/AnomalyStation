@@ -284,7 +284,8 @@ public partial class datum_component_singularity : datum_component
         if (!QDELETED(target) && prob(chance_to_move_to_target))
             drifting_dir = get_dir(parent, target);
 
-        await step(parent as atom_movable, Dm.num(drifting_dir));
+        if (!LocomotionSeam.Roam(parent as atom_movable, Dm.num(drifting_dir))) // DEVIATION(DV2018): it drifts there
+            await step(parent as atom_movable, Dm.num(drifting_dir));
     }
 
     // tg: code/datums/components/singularity.dm:243

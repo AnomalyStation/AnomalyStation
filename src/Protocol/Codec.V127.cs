@@ -11,21 +11,21 @@ public static partial class Codec
 {
     private const int V3NewShapes = 64, V3ShapeChanges = 128;
     private const int MinShapeBoxBytes = 9, MaxShapeBoxBytes = 15;
-    private const BoxKind AllBoxKinds = BoxKind.Climbed | BoxKind.Door | BoxKind.Flaps | BoxKind.Shell;
+    private const BoxKind BothGates = BoxKind.GateNorthSouth | BoxKind.GateEastWest;
 
     private static long MaxShapeBytes(List<WalkTile> shapes)
     {
         long size = 10;
         foreach (WalkTile shape in shapes)
-            size += 11 + (long)shape.Boxes.Length * MaxShapeBoxBytes;
+            size += 11 + (long)shape.All.Length * MaxShapeBoxBytes;
         return size;
     }
 
     private static void WriteShape(ref WireWriter w, WalkTile shape)
     {
         w.WriteByte((byte)((shape.Open ? 1 : 0) | shape.Rise << 1));
-        w.WriteCount(shape.Boxes.Length, Limits.MaxShapeBoxes);
-        foreach (WalkBox box in shape.Boxes)
+        w.WriteCount(shape.All.Length, Limits.MaxShapeBoxes);
+        foreach (WalkBox box in shape.All)
         {
             CheckBox(in box);
             w.WriteByte((byte)(box.West + 128));
@@ -61,8 +61,8 @@ public static partial class Codec
     {
         if (box.West < -128 || box.South < -128 || box.East > 128 || box.North > 128 || box.West >= box.East || box.South >= box.North || box.Bottom < 0 || box.Bottom > box.Top)
             throw Bad("a box outside its tile, or without a size");
-        if ((box.Kind & ~AllBoxKinds) != 0)
-            throw Bad("a box of a kind that is not defined");
+        if ((box.Kind & BothGates) == BothGates)
+            throw Bad("the end of a door that one goes through both ways");
     }
 
     private static long MaxMapGridV127Size(MapGrid m) => MaxShapeBytes(m.Shapes) + 10 + (long)m.ShapeRuns.Count * MaxTurfRunBytes;
@@ -84,7 +84,7 @@ public static partial class Codec
         ReadValueRuns(ref r, m.ShapeRuns, cells, shapes, "shape");
     }
 
-    private static long MaxDeltaV127Size(Delta d) => 10 + MaxShapeBytes(d.NewShapes) + 10 + (long)d.CellShapeChanged.Count * (5 + 5 + 5 + 3);
+    private static long MaxDeltaV127Size(Delta d) => 10 + MaxShapeBytes(d.NewShapes) + 10 + (long)d.CellShapeChanged.Count * (5 + 5 + 5 + 3 + 1);
 
     private static void WriteDeltaV127(ref WireWriter w, Delta d, int parts)
     {
@@ -107,6 +107,7 @@ public static partial class Codec
                     throw Bad("a shape change names an entry outside its table");
                 WriteCell(ref w, c.X, c.Y, c.Z);
                 w.WriteVarUInt(c.Shape);
+                w.WriteByte(c.In);
             }
         }
     }
@@ -131,7 +132,7 @@ public static partial class Codec
             for (int i = 0; i < n; i++)
             {
                 ReadCell(ref r, out int x, out int y, out int z);
-                d.CellShapeChanged.Add(new CellShapeChange(x, y, z, (ushort)ReadRanged(ref r, 0, Limits.MaxShapeEntries, "a cell's shape")));
+                d.CellShapeChanged.Add(new CellShapeChange(x, y, z, (ushort)ReadRanged(ref r, 0, Limits.MaxShapeEntries, "a cell's shape"), r.ReadByte()));
             }
         }
     }

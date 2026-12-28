@@ -23,6 +23,10 @@ client's top-right corner, in its window title and in the first line of the serv
 - A shove sends someone sliding two metres straight away from you: into a wall, a person or an open locker, or over an edge.
 - Peels, glass, traps and mines react when a foot comes down on them, not when somebody walks past; a mine blows when the foot leaves it.
 - Wind, gravity pulls and black holes carry people, items, crates and torn-out walls in one smooth motion, without jerks and pauses.
+- A black hole drifts smoothly and swallows what flies into it at once: nothing shoots out on the other side any more.
+- Creatures and bots find their way past furniture, through gaps they fit into, up and down stairs, and jump down holes after you.
+- You stand on racks, safes, tanks and beds at their real height too; an open crate lets you down into it.
+- Crates, lockers and other furniture can no longer be pushed or pulled onto a chair or a bed.
 - Space helmets and sealed MODsuit helmets show their rim around the first-person view; it slides down when put on and up when taken off.
 - A lowered welding mask shows its window frame around the view, in pixel art like the space helmet's rim.
 - A welding mask and other things that darken the view darken what you hold only half as much.
@@ -32,6 +36,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Buttons and signs no longer hang in the gap between two windows that stand back to back.
 - Plastic flaps hang across the passage they are in instead of along it.
+- Walking right behind or into other people and creatures no longer jerks you back and forth, and two who stand in each other slide apart instead of jumping.
+- Open fire doors and airlocks no longer catch or jerk someone who walks straight through them.
+- Every door lets you through the moment it opens, whoever opened it, without a jerk forward.
+- A flashlight on someone who stands on a crate or rides shines from the belt, no longer from the feet.
+- The small steps beside a raised platform face it and lead up to it.
+- Creatures and bots notice what is right under them: a cleanbot cleans the spot it stands on.
 - An aimed shot by someone who stands on a table starts at their eyes, not lower.
 - The deployed blade of a tram's spoiler is no longer drawn a hundred thousand times too large.
 - Wall lamps no longer shine through their wall as bright circles on the floor and ceiling behind it on low graphics.

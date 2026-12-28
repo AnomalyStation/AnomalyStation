@@ -10,7 +10,8 @@ namespace Anomaly.Core.Tg;
 // Where tg has a body (docs/ai/specs/real-3d-bodies.md, part A). A body collides with boxes and tg's mob with whole tiles, so the middle of a body can come over a tile
 // that tg does not let its mob onto: beside a machine that does not fill its tile, in the niche before a shut door.
 // DEVIATION(DV2008): it leans over that tile then. Its mob stays on the tile it came from, always one beside the middle of the body, until the body comes to one that tg
-// lets it onto, or this one opens to it. So tg never has a mob on a tile it refuses, and its doors close, crush and stay airtight as they do.
+// lets it onto, or this one opens to it. So tg's doors close, crush and stay airtight as they do. Between two rows of machines it may find no such tile: its mob is put under it
+// then, onto the tile of a machine, as tg puts there who climbs one.
 public static partial class LocomotionSeam
 {
     /// <summary>The tile the mob of a leaning body stands on; none for a body whose mob is under it.</summary>
@@ -40,7 +41,10 @@ public static partial class LocomotionSeam
         /// <summary>tg's Move takes its mob to another tile.</summary>
         Moves,
 
-        /// <summary>The body gets no farther: no tile beside it is one its mob may stand on.</summary>
+        /// <summary>The body fits between two rows of machines, with no tile beside it that its mob may stand on: its mob comes under it.</summary>
+        Squeezes,
+
+        /// <summary>The body gets no farther.</summary>
         Stops,
     }
 
@@ -72,7 +76,18 @@ public static partial class LocomotionSeam
         if (IsOpen(world, body, x, y, z, to, way))
             return Passage.Moves;
         then = on;
-        return Math.Max(Math.Abs(toX - x), Math.Abs(toY - y)) <= 1 ? Passage.Stays : Passage.Stops;
+        if (Math.Max(Math.Abs(toX - x), Math.Abs(toY - y)) <= 1)
+            return Passage.Stays;
+        (to, then) = (locate(toX, toY, z), default);
+        return body is mob && !Dm.truthy(to.density) && !HoldsDoor(to) ? Passage.Squeezes : Passage.Stops;
+    }
+
+    private static bool HoldsDoor(turf at)
+    {
+        foreach (atom thing in at.dm_held)
+            if (thing is obj_machinery_door)
+                return true;
+        return false;
     }
 
     // Whether the stairs on a tile lead up over its side `way`, to the level above.
@@ -122,7 +137,8 @@ public static partial class LocomotionSeam
 
     /// <summary>
     /// What a press is for tg: the thing whose box stopped the body, to bump into; null for nothing (the map's edge, the end of a window in line with its wall).
-    /// <paramref name="through"/>: where tg lets the body go though the box was in its way (a barrier, for those it is meant for).
+    /// <paramref name="through"/>: where tg lets the body go though the box was in its way (a barrier, for those it is meant for). What is no longer dense lets it go by itself,
+    /// and onto what one stands on it gets only from as high as that.
     /// </summary>
     private static atom Pressed(World world, atom_movable body, in MotionEvent e, atom_movable thing, int z, out turf through)
     {
@@ -140,8 +156,11 @@ public static partial class LocomotionSeam
                 return null;
         }
         atom pressed = (atom)thing ?? at;
-        if (at != null && Lets(pressed, body, from))
-            through = at;
+        if (at == null || thing != null && IsStoodOn(thing) || !Lets(pressed, body, from))
+            return pressed;
+        if (thing != null && !Dm.truthy(thing.density))
+            return null;
+        through = at;
         return pressed;
     }
 

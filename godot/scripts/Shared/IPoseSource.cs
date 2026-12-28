@@ -31,6 +31,9 @@ public interface IPoseSource
     /// <summary>The pose of <paramref name="entity"/> at the frame being drawn; false when it has none yet (not drawn).</summary>
     bool TryGetPose(ReplicaEntity entity, out RenderPose pose);
 
+    /// <summary>The entity is not drawn any more.</summary>
+    void Forget(long id) { }
+
     /// <summary>The cell whose thing the own body presses on this frame and is taken to push (before the server's step shows it); null for none.</summary>
     (int X, int Y, int Z)? PushedCell => null;
 }

@@ -749,6 +749,7 @@ public partial class obj_machinery_door : obj_machinery
         // SLEEP_NOT_DEL(passable_delay) (__DEFINES/_helpers.dm:35), inline (rules 11.1 (c))
         if (QDELETED(this))
             return null;
+        ShapeIndex.Foretell(this, shut: false, Dm.num(passable_delay));
         await sleep(Dm.num(passable_delay));
         set_density(FALSE);
         Dm.mask(ref flags_1, Dm.bitnot(PREVENT_CLICK_UNDER_1));
@@ -808,6 +809,7 @@ public partial class obj_machinery_door : obj_machinery
         // SLEEP_NOT_DEL(unpassable_delay) (__DEFINES/_helpers.dm:35), inline (rules 11.1 (c))
         if (QDELETED(this))
             return null;
+        ShapeIndex.Foretell(this, shut: true, Dm.num(unpassable_delay));
         await sleep(Dm.num(unpassable_delay));
         set_density(TRUE);
         Dm.combine(ref flags_1, PREVENT_CLICK_UNDER_1);

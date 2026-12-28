@@ -9,10 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M8y slice B (D217): the whole file. The mob's lifted position is the offsets of living_update_icons.cs (add_offsets, z), which
-// the client draws as it draws a lying body's; on a solid tile (a table, a rack, a closed crate, a canister, a safe) the client
-// stands the mob on the structure's top instead (DV154), so the offset is kept at zero there (DV818). Buckling (slice A) sends
-// COMSIG_LIVING_SET_BUCKLED. The var blocks are generated.
+// M8y slice B (D217): the whole file. A mob's body stands on what elevates it at its real height (MotionStep.RestHeight), so tg's
+// pixel shift is not drawn on top of that (DV818). Buckling (slice A) sends COMSIG_LIVING_SET_BUCKLED. The var blocks are generated.
 
 /**
  * Manages the elevation of the turf the source is on
@@ -31,6 +29,7 @@ public partial class datum_element_elevation : datum_element
             return ELEMENT_INCOMPATIBLE;
 
         ADD_TRAIT(target, TRAIT_ELEVATING_OBJECT, REF(this));
+        ShapeIndex.Of(World.Current).Changed((atom_movable)target);
 
         this.pixel_shift = pixel_shift;
 
@@ -50,6 +49,7 @@ public partial class datum_element_elevation : datum_element
         UnregisterSignal(movable, Dm.list(COMSIG_ATOM_ENTERING, COMSIG_MOVABLE_TURF_INITIALIZING, COMSIG_ATOM_EXITING));
         Waiting.NoSleep(unregister_turf(movable, movable.loc));
         REMOVE_TRAIT(movable, TRAIT_ELEVATING_OBJECT, REF(this));
+        ShapeIndex.Of(World.Current).Changed(movable);
         return base.Detach(source, __extra);
     }
 
@@ -152,11 +152,10 @@ public partial class datum_element_elevation_core : datum_element
     // tg: code/datums/elements/elevation.dm:84  #define ELEVATION_SOURCE(datum) "elevation_[REF(datum)]"
     private static string ELEVATION_SOURCE(datum d) => Dm.text("elevation_[]", REF(d));
 
-    /// DEVIATION(DV818): the pixel shift drawn for a mob at <paramref name="location"/>: none on a solid tile, where the client stands
-    /// him on the top of the structure's model (DV154); tg's shift elsewhere. The offset keeps its source either way, so tg's
-    /// has_offset check and the removal by source work as in tg.
-    private object drawn_shift(atom location)
-        => location is turf t && LocomotionSeam.IsSolid(World.Current, (int)t.x, (int)t.y, (int)t.z) ? 0 : pixel_shift;
+    /// DEVIATION(DV818): what tg's pixel shift adds to a mob's picture: nothing, its body is as high as what it stands on. The offset is
+    /// given all the same, under its source, for tg's has_offset check. A ridden vehicle's body stands there itself too: tg's animate() of
+    /// its pixel_z is left out.
+    private const int DRAWN_SHIFT = 0;
 
     // tg: code/datums/elements/elevation.dm:102
     [DmParams("target", "pixel_shift")]
@@ -274,11 +273,8 @@ public partial class datum_element_elevation_core : datum_element
         // We are buckled to something
         if (target.buckled != null)
         {
-            // We are buckled to a vehicle, so it also must be elevated
-            if (isvehicle(target.buckled))
-                animate(target.buckled, Dm.named("pixel_z", pixel_shift), Dm.named("time", elevate_time), Dm.named("flags", Dm.bitor(ANIMATION_RELATIVE, ANIMATION_PARALLEL)));
-            // We are buckled to a mob - they're elevated so we're elevated
-            else if (isliving(target.buckled))
+            // We are buckled to a vehicle or a mob - they're elevated so we're elevated
+            if (isvehicle(target.buckled) || isliving(target.buckled))
             {
                 // pass()
             }
@@ -290,7 +286,7 @@ public partial class datum_element_elevation_core : datum_element
             }
         }
 
-        target.add_offsets(ELEVATION_SOURCE(this), z_add: drawn_shift(target.loc), animate: elevate_time > 0 ? TRUE : FALSE);
+        target.add_offsets(ELEVATION_SOURCE(this), z_add: DRAWN_SHIFT, animate: elevate_time > 0 ? TRUE : FALSE);
         ADD_TRAIT(target, TRAIT_MOB_ELEVATED, ELEVATION_SOURCE(this));
     }
 
@@ -300,8 +296,6 @@ public partial class datum_element_elevation_core : datum_element
     {
         elevate_time ??= ELEVATE_TIME;
         target.remove_offsets(ELEVATION_SOURCE(this), animate: elevate_time > 0 ? TRUE : FALSE);
-        if (isvehicle(target.buckled))
-            animate(target.buckled, Dm.named("pixel_z", -Dm.num(pixel_shift)), Dm.named("time", elevate_time), Dm.named("flags", Dm.bitor(ANIMATION_RELATIVE, ANIMATION_PARALLEL)));
         REMOVE_TRAIT(target, TRAIT_MOB_ELEVATED, ELEVATION_SOURCE(this));
     }
 
@@ -322,27 +316,21 @@ public partial class datum_element_elevation_core : datum_element
         // We were buckled to something
         if (source.buckled != null)
         {
-            // It was a vehicle, so reset its pixel_z
-            if (isvehicle(source.buckled))
-                animate(source.buckled, Dm.named("pixel_z", -Dm.num(pixel_shift)), Dm.named("time", ELEVATE_TIME), Dm.named("flags", Dm.bitor(ANIMATION_RELATIVE, ANIMATION_PARALLEL)));
             // It was a mob, so revert our pixel_z
-            else if (isliving(source.buckled))
+            if (isliving(source.buckled))
                 deelevate_mob(source);
             // It was some object, maybe the object itself, elevate us
-            else
-                source.add_offsets(ELEVATION_SOURCE(this), z_add: drawn_shift(source.loc));
+            else if (!isvehicle(source.buckled))
+                source.add_offsets(ELEVATION_SOURCE(this), z_add: DRAWN_SHIFT);
         }
         // We are now buckled to something
         if (new_buckled != null)
         {
-            // It's a vehicle, so elevate it
-            if (isvehicle(new_buckled))
-                animate(new_buckled, Dm.named("pixel_z", pixel_shift), Dm.named("time", ELEVATE_TIME), Dm.named("flags", Dm.bitor(ANIMATION_RELATIVE, ANIMATION_PARALLEL)));
             // It's a mob, so elevate us
-            else if (isliving(new_buckled))
+            if (isliving(new_buckled))
                 elevate_mob(source);
             // It's some object, maybe the object itself, so clear elevation
-            else
+            else if (!isvehicle(new_buckled))
                 source.remove_offsets(ELEVATION_SOURCE(this));
         }
     }

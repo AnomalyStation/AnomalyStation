@@ -124,7 +124,12 @@ public class BotsGameplayTests(ITestOutputHelper output)
 
         // D142: the scrubbing picture of a decal cleaned beside him reaches the client
         obj_effect_decal_cleanable_dirt dirt = null;
-        Do(w, () => dirt = Dm.@new<obj_effect_decal_cleanable_dirt>(ClearNeighbour(scrubs)));
+        Do(w, () =>
+        {
+            foreach (obj_effect_decal_cleanable other in Dm.each<obj_effect_decal_cleanable>(oview(14, scrubs)).ToList())
+                qdel(other); // (of the map's own dirt he takes the nearest first, and so gets farther and farther away)
+            dirt = Dm.@new<obj_effect_decal_cleanable_dirt>(ClearNeighbour(scrubs));
+        });
         bool scrubbing = false;
         for (int i = 0; i < 40 * Second && !In(w, () => QDELETED(dirt)); i++)
         {

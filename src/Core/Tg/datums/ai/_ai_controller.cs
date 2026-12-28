@@ -883,6 +883,8 @@ public partial class datum_ai_controller : datum
             return TRUE;
         if (get_turf(pawn) == get_turf(target))
             return TRUE;
+        if (LocomotionSeam.IsCreature(pawn))
+            return Dm.num(await LocomotionSeam.CanGetTo((mob_living)pawn, target, distance.Value, minimum_distance.Value)); // DEVIATION(DV2015)
         DmList path = await get_path_to(pawn as atom_movable, target, simulated_only: Dm.num(!HAS_TRAIT(pawn, TRAIT_SPACEWALK)), mintargetdist: minimum_distance, max_distance: distance, access: get_access()) as DmList;
         return Dm.num(Dm.truthy(length(path)));
     }

@@ -64,25 +64,11 @@ public sealed class OwnGlide
     private double _s, _u, _now, _rate, _schedule;
     private float _serverRate;
     private readonly double _restSeconds;
-    private readonly double _defaultTilesPerTick;
-    private readonly double _marginSeconds;
 
-    /// <summary>How fast the point closes on its aim (seconds: the time constant; <see cref="CloseSeconds"/> for the own body): a slow thing takes its time.</summary>
-    public double Closing { get; init; } = CloseSeconds;
+    /// <summary>A glide; <paramref name="restSeconds"/> is the pause after which a step starts a new flight.</summary>
+    public OwnGlide(double restSeconds = 1.0) => _restSeconds = restSeconds;
 
-    /// <summary>
-    /// A glide; <paramref name="restSeconds"/> is the pause after which a step starts a new flight, <paramref name="defaultTilesPerTick"/> the speed
-    /// before the steps' own rate is measured (BYOND's default glide for the own body; a slower thing, tg's singularity, passes its own pace),
-    /// <paramref name="marginSeconds"/> how far behind the server's steps the point aims (<see cref="MarginSeconds"/>).
-    /// </summary>
-    public OwnGlide(double restSeconds = 1.0, double defaultTilesPerTick = DefaultTilesPerTick, double marginSeconds = MarginSeconds)
-    {
-        _restSeconds = restSeconds;
-        _defaultTilesPerTick = defaultTilesPerTick;
-        _marginSeconds = marginSeconds;
-    }
-
-    /// <summary>The steps' measured pace comes before the glide size once three steps are known (a thing tg moves by steps of its own pace: a pull, a throw, the singularity).</summary>
+    /// <summary>The steps' measured pace comes before the glide size once three steps are known (a thing tg moves by steps of its own pace: a pull, a throw).</summary>
     public bool MeasuredFirst { get; init; }
 
     /// <summary>How fast the point may speed up (tiles a second, a second; <see cref="Accel"/> for the own body: a thrown thing takes its speed at once).</summary>
@@ -199,8 +185,8 @@ public sealed class OwnGlide
         if (stopped)
             _schedule = end;
         else
-            aim = Math.Min(end, _schedule - _rate * (_marginSeconds + MarginShare * stepSeconds));
-        double wanted = Math.Max(0, (stopped ? 0 : _rate) + (aim - _s) / Closing);
+            aim = Math.Min(end, _schedule - _rate * (MarginSeconds + MarginShare * stepSeconds));
+        double wanted = Math.Max(0, (stopped ? 0 : _rate) + (aim - _s) / CloseSeconds);
         double brakeCap = Math.Sqrt(2 * Brake * Math.Max(0, end - _s));
         wanted = Math.Min(wanted, brakeCap);
         double change = Math.Clamp(wanted - _u, -Acceleration * seconds, Acceleration * seconds);
@@ -237,7 +223,7 @@ public sealed class OwnGlide
         else if (measured)
             rate = (_steps[^1].Cheb - _steps[0].Cheb) / (_steps[^1].At - _steps[0].At) * ratio; // in tiles of the longer axis, as tg steps: a mix of straight and diagonal steps keeps its pace
         else
-            rate = (_serverRate > 0 ? _serverRate : _defaultTilesPerTick) * MotionMath.TicksPerSecond * ratio;
+            rate = (_serverRate > 0 ? _serverRate : DefaultTilesPerTick) * MotionMath.TicksPerSecond * ratio;
         Grown last = _steps[^1];
         double expected = (last.To - last.From) / Math.Max(rate, 0.5);
         stepSeconds = expected;

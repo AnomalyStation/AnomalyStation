@@ -4266,12 +4266,25 @@ No new messages. What the wind and gravity pulls do is told as a speed that chan
 
 Tests: `Protocol/ProtocolV130Tests`, `Protocol/ProtocolV81Tests`, `Integration/SmoothForcesGameplayTests`.
 
+## 135. Version 131 (what carries a body, what stops things, open doors)
+
+No new messages. A box of a tile's shape (version 127) may be of four more kinds (`BoxKind`); its byte of kinds is full now:
+
+- 16 `Low`: in no body's way, but it carries: who comes over it goes up onto it (a bed, tg's small steps; DV2016).
+- 32 `Things`: in no body's way, but what is pushed or pulled stops at it (a chair, a bed, an open sleeper; DV2017). The client's guess of a push asks for it.
+- 64 `GateNorthSouth`, 128 `GateEastWest`: the frame of an open door, or the end of its leaf, that one goes past in that direction. A press on it has no answer and
+  draws the body into the doorway. A box with both is malformed.
+
+A change of a cell's shape (`CellShapeChange`, version 127) has one more byte, `In`: 0 for a shape the cell has as of this tick, else the ticks after which it will have it. A
+door says so when it begins to open or to shut (tg's delay until it is passable or not, 4 to 28 ticks): the frames that will be stepped from that tick on meet the new shape at
+once, whoever opened the door, and a guess of the client's own for the cell is dropped. The change itself comes with that tick's Delta all the same; until then nothing else of the
+cell changes (its solid bit, its picture), and when nothing comes, the announcement is void.
 
 
+1 `Climbed` is now everything tg elevates one on, not only what has its climb-walkable element, and the box is as high as one stands on it: the inside of an open crate, the
+shelf of a rack.
 
-
-
-
+Tests: `Protocol/ProtocolV127Tests`, `Protocol/ProtocolV126BodyTests`, `StandingGameplayTests`, `DoorFrameGameplayTests`, `MeetingGameplayTests`.
 
 
 

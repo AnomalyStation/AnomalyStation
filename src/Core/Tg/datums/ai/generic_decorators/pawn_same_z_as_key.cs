@@ -23,6 +23,6 @@ public partial class datum_bt_node_decorator_pawn_same_z_as_key : datum_bt_node_
         atom target = controller.blackboard[key] as atom;
         if (QDELETED(target))
             return FALSE;
-        return Dm.num(controller.pawn.z == target.z);
+        return Dm.num(LocomotionSeam.SharesLevels(controller.pawn, target)); // DEVIATION(DV2015): or on a level its way leads to
     }
 }

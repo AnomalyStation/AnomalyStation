@@ -229,6 +229,12 @@ public sealed partial class FlightSeam
             double top = CeilingOf(am);
             ticks = Math.Min(ticks, Math.Max(least, Math.Sqrt(2 * Math.Max(0, top - sl) / g) + Math.Sqrt(2 * Math.Max(0, top - pl) / g)));
         }
+        if (thrower == null && target is atom_movable && _bodies.TryGetValue(target.dm_id, out Body goal) && goal.Arc.Z == (int)Dm.num(am.z))
+        {
+            // DEVIATION(DV2018): a pull throws it to where the singularity will be: ours fly slower than tg's, and it is not where it was when they come
+            (px, py, _) = goal.Arc.At(now + ticks);
+            (dx, dy) = (px - sx, py - sy);
+        }
         double vl = gravity ? (pl - sl) / ticks + 0.5 * g * ticks : 0; // weightless: it flies on level, as tg's throw in space flies on
         var body = new Body
         {
@@ -808,7 +814,7 @@ public sealed partial class FlightSeam
         }
         if (am is obj_item || body.Kind == Kind.Slide)
         {
-            SetArc(am, am is obj_item ? FlightArc.Rest(body.Clock, (float)x, (float)y, z, (float)lift) : FlightArc.None); // (a big thing's slide ends in a middle)
+            SetArc(am, !Fills(am) ? FlightArc.Rest(body.Clock, (float)x, (float)y, z, (float)lift) : FlightArc.None); // (a big thing's slide ends in a middle)
             OutputSeam.NoteArrived(am); // DV1030: an item that comes to rest on a solid thing's tile is moved off it
             return;
         }
@@ -986,6 +992,12 @@ public sealed partial class FlightSeam
     private static void RunPhase(World world)
     {
         FlightSeam seam = Of(world);
+        RunBodies(world, seam);
+        seam.RunHoles(world);
+    }
+
+    private static void RunBodies(World world, FlightSeam seam)
+    {
         if (seam._announced.Count > 0)
         {
             // a thing deleted before the replicator read it is not polled for ever

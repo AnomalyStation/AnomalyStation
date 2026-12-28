@@ -68,7 +68,7 @@ public static partial class LocomotionSeam
                             (room, met) = (over, thing);
         // Bodies: those that stand in the way, and every person as in tg, lying ones too (one falls over them). It gets up to them, not past.
         foreach (Capsule other in seam.Near(from.X, from.Y, from.Z, 2 * MotionMath.SubunitsPerTile))
-            if (other.Id != c.Id && other.Mob.buckled is not mob && (other.Mob is mob_living_carbon_human || BodyRadius(other) > 0f))
+            if (other.Id != c.Id && other.Mob.buckled is not mob && (other.Mob is mob_living_carbon_human || BodyRadius(world, other) > 0f))
                 Reaches(other.Mob, other.State, RadiusOf(other), ref push);
         foreach (MechCapsule mech in seam.Mechs.Values)
             Reaches(mech.Mech, mech.State, MotionMath.MechRadius, ref push);

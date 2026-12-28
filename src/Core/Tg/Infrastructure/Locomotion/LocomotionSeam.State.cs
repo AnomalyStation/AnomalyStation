@@ -52,6 +52,11 @@ public static partial class LocomotionSeam
         }
 
         // The collision view of a creature (one object: used at once).
+        // DV2015: the creatures' searches for a way under way, and what is left of the visits of a tick.
+        internal readonly Queue<Quest> Quests = new();
+        internal int VisitsLeft;
+        internal long VisitsAt = -1;
+
         internal CreatureView Sees(Capsule c)
         {
             _sees.Mob = c.Mob;
@@ -245,15 +250,16 @@ public static partial class LocomotionSeam
 
         // DV2006, a creature's: its walk, the way it turns to, the dir tg last gave it, and until when it is stepped though nothing moves it.
         internal Walk Walk;
+        internal Wayfarer Wayfarer;
         internal ushort Look;
         internal byte DirSeen;
         internal long WakeUntil;
 
         // DV2006: its Bump of a body it touches runs; the way it steps aside for a friend and until when; since when one wants to pass, when last,
-        // and until when it lets everybody through.
+        // until when that keeps it from standing in the way again, and the ticks (from, to) in which it lets everybody through, the last one open while it does.
         internal bool Touching;
         internal double AsideEast, AsideNorth;
-        internal long AsideUntil, MetSince, MetAt, YieldUntil;
+        internal long AsideUntil, MetSince, MetAt, YieldUntil, LetsFrom, LetsTo;
 
         internal static Capsule Create(mob_living mob, float speedScale)
         {
@@ -280,7 +286,7 @@ public static partial class LocomotionSeam
                 (State, Lean, Stood) = (MotionState.AtTile((int)here.x, (int)here.y, (int)here.z, State.Yaw), default, false);
             SyncPosture(this);
             Walk = null;
-            (AsideUntil, YieldUntil) = (0, 0);
+            (AsideUntil, LetsTo) = (0, 0);
             NextParams = NextParamsOf(this, speedScale);
         }
 
@@ -384,12 +390,14 @@ public static partial class LocomotionSeam
             }
             HashFlow(ref h, State.Flow);
             Force.Hash(ref h);
-            if (Walk != null || AsideUntil != 0 || YieldUntil != 0)
+            if (Walk != null || AsideUntil != 0 || LetsTo != 0)
             {
                 h.Add(0x574B); // hashed only when set, as NoClip
                 Walk?.Hash(ref h);
                 h.Add(AsideUntil);
                 h.Add(YieldUntil);
+                h.Add(LetsFrom);
+                h.Add(LetsTo);
             }
             h.Add(ContactReady.Count);
             foreach (KeyValuePair<long, long> pair in ContactReady)
@@ -472,7 +480,7 @@ public static partial class LocomotionSeam
                     continue;
                 if (Math.Abs(c.State.X - x) > range || Math.Abs(c.State.Y - y) > range)
                     continue;
-                if (BodyRadius(c) is > 0f and float radius)
+                if (BodyRadius(_world, c) is > 0f and float radius)
                     into.Add(new CapsuleObstacle(c.Id, c.State.X, c.State.Y, radius, c.State.Height));
             }
             foreach (MechCapsule m in _seam.Mechs.Values) // DV358: the exosuits, in dm_id order after the mobs

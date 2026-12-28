@@ -21,6 +21,9 @@ public sealed partial class FlightSeam
     /// <summary>In how many ticks a slide takes on another speed.</summary>
     public const float TakeTicks = 10f;
 
+    // In how many ticks a singularity slows down before what stops it.
+    private const float EaseTicks = 5f;
+
     /// <summary>How often (ticks) what carries a thing is looked at again; a push, a pull and a new tile have it looked at at once.</summary>
     public const int LookTicks = 10;
 
@@ -95,8 +98,11 @@ public sealed partial class FlightSeam
         return true;
     }
 
-    // Whether it stands in its tile's middle only: neither an item nor a body.
-    private static bool Fills(atom_movable am) => am is not obj_item && !(am is mob_living mob && LocomotionSeam.HasCapsule(World.Current, mob));
+    // Whether it stands in its tile's middle only: neither an item nor a body, nor a singularity, which goes through everything.
+    private static bool Fills(atom_movable am) => am is not obj_item && !IsHole(am) && !(am is mob_living mob && LocomotionSeam.HasCapsule(World.Current, mob));
+
+    // Whether it slows down before what stops it (a containment field) instead of running into it.
+    private static bool IsHole(atom_movable am) => am is obj_singularity or obj_narsie;
 
     // From here on it slides, at the speed it has.
     private static void Slides(Body body, double x, double y, int z, double lift, double vx, double vy)
@@ -140,7 +146,8 @@ public sealed partial class FlightSeam
         World world = World.Current;
         LocomotionSeam.Seam seam = LocomotionSeam.Seam.Of(world);
         atom_movable am = body.Thing;
-        bool fills = Fills(am), waits;
+        bool fills = Fills(am), hole = IsHole(am), waits;
+        double Brakes(double v, double to) => hole ? Math.Max(Math.Abs(v), Math.Abs(to)) * EaseTicks / 2 : 0;
         double x, y, lift, toX, toY;
         (double vx, double vy, _) = body.Arc.VelocityAt(body.Clock);
         if (body.Again)
@@ -149,9 +156,9 @@ public sealed partial class FlightSeam
         {
             var here = (turf)am.loc;
             (x, y, lift) = body.Arc.At(body.Clock);
-            if (!fills && body.HeldX != 0 && body.HeldX == Math.Sign(vx))
+            if (!fills && !hole && body.HeldX != 0 && body.HeldX == Math.Sign(vx))
                 (vx, body.Turn) = (0, body.Clock);
-            if (!fills && body.HeldY != 0 && body.HeldY == Math.Sign(vy))
+            if (!fills && !hole && body.HeldY != 0 && body.HeldY == Math.Sign(vy))
                 (vy, body.Turn) = (0, body.Clock);
 
             bool weightless = !Dm.truthy(am.has_gravity(here));
@@ -179,8 +186,9 @@ public sealed partial class FlightSeam
 
             (double offX, double offY) = (x - here.x, y - here.y);
             bool ends = fills && toX == 0 && toY == 0;
-            int askX = ends ? Ends(am, here, offX, vx, body.HeldX, 1, 0) : Asks(offX, vx, toX, fills, body.FarX);
-            int askY = ends ? Ends(am, here, offY, vy, body.HeldY, 0, 1) : Asks(offY, vy, toY, fills, body.FarY);
+            int askX = ends ? Ends(am, here, offX, vx, body.HeldX, 1, 0) : Asks(offX, vx, toX, fills, body.FarX, Brakes(vx, toX));
+            int askY = ends ? Ends(am, here, offY, vy, body.HeldY, 0, 1) : Asks(offY, vy, toY, fills, body.FarY, Brakes(vy, toY));
+            (askX, askY) = (hole && askX == body.HeldX ? 0 : askX, hole && askY == body.HeldY ? 0 : askY);
             waits = fills && (askX != 0 && askY == 0 && Math.Abs(offY) > TurnWay || askY != 0 && askX == 0 && Math.Abs(offX) > TurnWay);
             if (waits)
                 (toX, toY) = (askX != 0 ? 0 : toX, askY != 0 ? 0 : toY); // it does not cut the corner
@@ -195,7 +203,9 @@ public sealed partial class FlightSeam
         if (body.Clock >= body.Turn - Epsilon || Math.Sqrt(turnX * turnX + turnY * turnY) > SameShare * Math.Sqrt(toX * toX + toY * toY))
         {
             (body.AimX, body.AimY) = (toX, toY);
-            body.Arc = fills ? ToMiddle(body, on, x, y, lift, vx, vy, toX, toY) : Loosely(body, on, x, y, lift, vx, vy, toX, toY, Friction(world));
+            float take = hole && (body.HeldX != 0 || body.HeldY != 0) ? EaseTicks : TakeTicks;
+            body.Arc = fills ? ToMiddle(body, on, x, y, lift, vx, vy, toX, toY)
+                : Loosely(body, on, x, y, lift, vx, vy, toX, toY, hole ? Math.Max(NoSpeed, Math.Sqrt(vx * vx + vy * vy)) / take : Friction(world), take);
             body.Unmoved &= !body.Arc.IsMoving;
             if (!body.Unmoved && (body.Arc.IsMoving || body.Again))
                 SetArc(am, body.Arc);
@@ -209,10 +219,10 @@ public sealed partial class FlightSeam
             body.Next = Math.Min(body.Next, body.Clock + body.Tries);
         foreach (int way in (ReadOnlySpan<int>)[1, -1])
         {
-            if (!fills || Math.Sign(toX) == way)
-                body.Next = Math.Min(body.Next, arc.StartTick + WhenAt(body.Clock - arc.StartTick, way * (arc.X0 - on.x), way * arc.VX, way * arc.ToX, arc.RampTicks, AskAt(fills, body.FarX == way)));
-            if (!fills || Math.Sign(toY) == way)
-                body.Next = Math.Min(body.Next, arc.StartTick + WhenAt(body.Clock - arc.StartTick, way * (arc.Y0 - on.y), way * arc.VY, way * arc.ToY, arc.RampTicks, AskAt(fills, body.FarY == way)));
+            if (hole ? body.HeldX != way : !fills || Math.Sign(toX) == way)
+                body.Next = Math.Min(body.Next, arc.StartTick + WhenAt(body.Clock - arc.StartTick, way * (arc.X0 - on.x), way * arc.VX, way * arc.ToX, arc.RampTicks, AskAt(fills, body.FarX == way, Brakes(vx, toX))));
+            if (hole ? body.HeldY != way : !fills || Math.Sign(toY) == way)
+                body.Next = Math.Min(body.Next, arc.StartTick + WhenAt(body.Clock - arc.StartTick, way * (arc.Y0 - on.y), way * arc.VY, way * arc.ToY, arc.RampTicks, AskAt(fills, body.FarY == way, Brakes(vy, toY))));
         }
         return true;
     }
@@ -224,14 +234,14 @@ public sealed partial class FlightSeam
     private static double Carried(double to, double v, int held, bool fills)
         => Math.Abs(to) < NoSpeed || held != 0 && held == Math.Sign(to) || fills && Math.Abs(v) > NoSpeed && v * to < 0 ? 0 : to;
 
-    // How far past the middle of its tile a slide asks for the next tile: at the edge itself for a hole.
-    private static double AskAt(bool fills, bool far) => far ? 0.5 : fills ? -BrakeWay : 0.5 - WallMargin;
+    // How far past the middle of its tile a slide asks for the next tile: at the edge itself where there is open space below. `brake`: how much sooner, to come to a stop there.
+    private static double AskAt(bool fills, bool far, double brake = 0) => far ? 0.5 : fills ? -BrakeWay : 0.5 - WallMargin - brake;
 
     // Which way a slide asks for its next tile on one axis, `off` from its tile's middle; 0 for not yet. A big thing goes only where it is carried, an item wherever it slides.
-    private static int Asks(double off, double v, double to, bool fills, int far)
+    private static int Asks(double off, double v, double to, bool fills, int far, double brake)
     {
         int way = Math.Sign(fills || Math.Abs(v) < NoSpeed ? to : v);
-        return way != 0 && way * off >= AskAt(fills, far == way) - There ? way : 0;
+        return way != 0 && way * off >= AskAt(fills, far == way, brake) - There ? way : 0;
     }
 
     // Which way a big thing that nothing carries any more goes on to the next tile on one axis (`east`, `north`): where the middle of its own is too near to brake evenly onto it.
@@ -269,10 +279,10 @@ public sealed partial class FlightSeam
     }
 
     // The next segment of an item or a body: friction stops it where nothing carries it, but not before it is on its own tile.
-    private static FlightArc Loosely(Body body, turf on, double x, double y, double lift, double vx, double vy, double toX, double toY, double friction)
+    private static FlightArc Loosely(Body body, turf on, double x, double y, double lift, double vx, double vy, double toX, double toY, double friction, double take)
     {
         bool stops = toX == 0 && toY == 0;
-        double ticks = stops ? Math.Sqrt(vx * vx + vy * vy) / friction : TakeTicks;
+        double ticks = stops ? Math.Sqrt(vx * vx + vy * vy) / friction : take;
         (double wayX, double wayY) = (toX == 0 ? Back(x - on.x) : 0, toY == 0 ? Back(y - on.y) : 0);
         if (stops && wayX == 0 && wayY == 0 && ticks * friction < NoSpeed)
         {
@@ -373,12 +383,13 @@ public sealed partial class FlightSeam
             return true;
         }
         (body.HeldX, body.HeldY) = (heldX != 0 ? heldX : body.HeldX, heldY != 0 ? heldY : body.HeldY);
-        if (body.Tries < MostTries && (heldX != 0 && MayClear(now, heldX, 0) || heldY != 0 && MayClear(now, 0, heldY)))
+        if (body.Tries < MostTries && (heldX != 0 && MayClear(am, now, heldX, 0) || heldY != 0 && MayClear(am, now, 0, heldY)))
             (body.Again, body.Tries) = (true, body.Tries + 1);
         return true;
     }
 
-    // Whether something that can move stands on the next tile.
-    private bool MayClear(turf from, int dirX, int dirY)
-        => get_step(from, DirOf(dirX, dirY)) is turf next && Dm.each<atom_movable>(next).Any(a => Dm.truthy(a.density) && (!Dm.truthy(a.anchored) || _bodies.ContainsKey(a.dm_id)));
+    // Whether something that can move stands on the next tile, in the way of a thing.
+    private bool MayClear(atom_movable am, turf from, int dirX, int dirY)
+        => get_step(from, DirOf(dirX, dirY)) is turf next && Dm.each<atom_movable>(next).Any(a => (Dm.truthy(a.density) || LocomotionSeam.Obstructs(a, am))
+            && (!Dm.truthy(a.anchored) || _bodies.ContainsKey(a.dm_id)));
 }

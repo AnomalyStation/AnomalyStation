@@ -7,8 +7,11 @@ namespace Anomaly.Protocol;
 // changes cells. The own parameters carry tg's pass flags of the mob (MotionParams.Passes, Codec.V2.cs) in place of version 124's bit, and the cell flags for flaps
 // (version 73) and blobs (version 124) are gone: the boxes say it.
 
-/// <summary>What is in the way of bodies on a cell changed (a door, a crate): its number in the table of shapes, 0 for a cell that is as its solid bit and its faces say.</summary>
-public readonly record struct CellShapeChange(int X, int Y, int Z, ushort Shape);
+/// <summary>
+/// What is in the way of bodies on a cell changed (a door, a crate): its number in the table of shapes, 0 for a cell that is as its solid bit and its faces say. Version 131: or it
+/// will change <paramref name="In"/> ticks after the Delta's, as far as the server knows (a door that begins to open): the change itself comes with that tick's Delta all the same.
+/// </summary>
+public readonly record struct CellShapeChange(int X, int Y, int Z, ushort Shape, byte In = 0);
 
 /// <summary>Version 127 of <see cref="MapGrid"/>: the cells' shapes.</summary>
 public sealed partial class MapGrid

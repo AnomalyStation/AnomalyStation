@@ -1,6 +1,6 @@
 # Real 3D: collision shapes, real distances, free bodies
 
-Status: agreed with the owner on 2026-12-27 with the answers in section 10 (D483). Stages 0 to 3 are built and measured; of stage 4 the first three parts, bodies against boxes, bodies with a height, and pushes ([real-3d-bodies.md](real-3d-bodies.md)). The work is done in the branch `3d-enhancements`, apart from `main` and from the roadmap. The movement part builds on the
+Status: agreed with the owner on 2026-12-27 with the answers in section 10 (D483). Stages 0 to 4 are built and measured (stage 4: [real-3d-bodies.md](real-3d-bodies.md)) and are being play tested; stage 5 is under way ([real-3d-ways.md](real-3d-ways.md)). The work is done in the branch `3d-enhancements`, apart from `main` and from the roadmap. The movement part builds on the
 study [12-full-3d.md](../research/12-full-3d.md). New here: a shape for every object, creatures without a player, and their
 navigation.
 
@@ -239,11 +239,19 @@ limit in stage 5.
 
 ### 5.7 Free flight
 
-- A weightless or flying body has a speed in three directions. The keys push where one looks, Space up and Ctrl down. They
-  stop being "change the level" keys (DV422).
+Whoever is not on their feet moves like a free camera: to where they look, in any direction, from level to level as through a
+room. This holds for the admins' flight, jetpacks, weightless drift, ghosts, the AI's eye and flying creatures.
+
+- A weightless or flying body has a speed in three directions. The keys push where one looks: forward with the eyes on the
+  ceiling goes up. Space pushes straight up, Ctrl straight down. No key changes the level any more (DV422): Page Up and Page
+  Down go too, and a floor or a ceiling stops only those who cannot pass it.
 - The head stays up; the body does not roll over (section 10).
-- tg's numbers stay: thrust, gas use, drift. Pushing off needs a surface within reach, in any direction.
+- tg's numbers stay: thrust, gas use, drift. Pushing off needs a surface within reach, in any direction, the floor and the
+  ceiling included, and sends one to where one looks.
 - Ghosts and eyes fly the same way through everything.
+- A singularity pulls straight toward itself, by the real distance, whatever level one is on: from the third floor to one on
+  the first. A floor in between holds one until it is eaten.
+- Wind also blows up and down through the openings between levels and carries what it finds there.
 - MetaStation has one level, so flight over it is 2 m high; MetaStation Tall has two. More room needs empty levels above and
   below. They are not free: a space level with its ruins takes about 190 MB on the server (`13-memory.md`). Not part of
   this plan unless the owner asks for it.
@@ -252,8 +260,10 @@ limit in stage 5.
 
 - A dragged crate, locker or person follows on a short invisible rope: it keeps its distance, slides round corners and stops
   at walls. Space Station 14 does it the same way.
-- Chairs and beds are in the way of other things: a crate stops at a bolted chair and pushes a loose one along, a thrown item
-  hits it and drops, a dropped one lies on top. A dragged person passes through, like any creature.
+- Chairs, beds and other furniture that people walk through are in the way of other things: a crate stops at a bolted chair and
+  pushes a loose one along, a thrown item hits it and drops, a dropped one lies on top. A dragged person passes through, like
+  any creature. That a crate, a locker or another chair stops there is built already (DV2017), a whole tile before the chair,
+  because until this stage things still go tile by tile.
 - Walking into a loose crate pushes it at the speed its weight allows, not a tile at a time. Over an edge it falls.
 - Items lie where they land (that part exists, DV416), fall when their table is flipped, and slide off slopes.
 - Things slide, fall and stop, but do not tumble (section 10). What tg bolts down does not move.
@@ -342,9 +352,13 @@ and a round in which every creature chases someone stays within its limit.
 ### Stage 6. Free flight
 
 - Section 5.7 for players, ghosts, eyes and flying creatures; the zero-gravity drift in three directions.
+- The pull of a singularity and the wind between levels.
+- The keys that change the level go, with their entries in the settings, the console and the help.
 
-Done when a jetpack crosses two levels on thrust alone, a weightless person shoots, grabs and pushes off at any height, a carp
-chases in 3D, and none of it needs a correction.
+Done when a jetpack crosses two levels on thrust alone; a weightless person shoots, grabs and pushes off at any height, and flies
+to where they looked when they pushed off, through a hole in the ceiling too; an admin in flight, a ghost and the AI's eye go from
+the lowest level to the highest with the forward key alone; a singularity on the lowest level draws a person on the third straight
+to itself once the floors between are gone; a carp chases in 3D; and none of it needs a correction.
 
 ### Stage 7. Loose things
 
@@ -408,6 +422,12 @@ predictions needed no correction. With the faster search for who hears a sound (
 ticks 26.2 and 27.6 ms. The traffic was 19.9 KB/s in one run and 21.8 in the other: where the bots crowd together makes more of a difference than the heights, which cost
 a byte or two for a body that is off the floor. Where the bodies are is 8.4 KB/s of it. The average is at its limit, so a later stage that sends more has to save as much first.
 
+**Pushes, and things that react to the feet** (stage 4, its last two parts, the same run): 0.25 ms a tick; the mean tick is 19.2 and 19.5 ms, the worst 1 % of ticks
+29.5 ms, the traffic 20.0 KB/s.
+
+**Wind and gravity pulls** (after the first play test, 2026-12-28): the own client was corrected at every push, and pulled things went by tiles. With the push known 0.3 s
+before it acts there is no correction up to a round trip of 200 ms, and from frame to frame the speed of a body or thing that is carried changes by no more than 0.006 tiles.
+
 **What was slow and is not any more** (2026-12-28): the server had become 1.5 times slower since October, creatures or not. It
 rebuilt every player's list of commands each tick, copied and sorted every change once for every player, and collected its
 garbage in the middle of ticks, which cost those ticks 15 ms. The first two are done once now, and the garbage is collected in
@@ -451,8 +471,8 @@ Not in this plan: ships that move and turn as bodies, walking on walls and ceili
 
 ## 10. The owner's answers
 
-Given on 2026-12-27. Lines 1, 2, 3 and 5 are this plan's proposals that the owner did not change. All of them can still be
-changed.
+Given on 2026-12-27, lines 8 and 9 on 2026-12-28 after the first play tests. Lines 1, 2, 3 and 5 are this plan's proposals that
+the owner did not change. All of them can still be changed.
 
 | # | Question | Answer |
 |---|---|---|
@@ -463,6 +483,8 @@ changed.
 | 5 | What does a stray shot hit? | Furniture, machines and fixtures it touches; loose items, the things one can pick up, only when aimed at |
 | 6 | Do chairs and beds, which tg lets one walk through, block the way? | Not for creatures, for now. For shots and other things they are solid |
 | 7 | Where does this go on the roadmap? | Nowhere for now: separate work in its own branch |
+| 8 | Do levels still count for one who flies? | No: admins' flight, jetpacks, weightless people, wind, ghosts and the AI's eye go in any direction like a free camera, a singularity pulls through the levels, a push off a wall sends one where the camera looks, and Page Up and Page Down go (stage 6) |
+| 9 | May a crate be pushed onto a chair's tile? | No: things stop at furniture, also at what people walk through (built with stage 5) |
 
 **Why not 2 m.** A table is 2 m deep, so the wall behind it is about 2.3 m from the eye of a person who stands at the table.
 With 2 m of reach about 300 of MetaStation's 1,267 wall devices (alarms, buttons, power controllers, intercoms) could no

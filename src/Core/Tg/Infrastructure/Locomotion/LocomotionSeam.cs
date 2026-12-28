@@ -1,6 +1,7 @@
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Motion;
+using Anomaly.Shapes;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
 
@@ -321,16 +322,33 @@ public static partial class LocomotionSeam
     internal static bool StopsTheStanding(atom_movable thing) => thing is obj_structure_plasticflaps flaps && Dm.truthy(flaps.require_resting);
 
     /// <summary>What a body has to know of a thing in its way besides its box (<see cref="WalkBox.Kind"/>).</summary>
-    internal static BoxKind KindOf(atom_movable thing)
+    internal static BoxKind KindOf(atom_movable thing) => thing switch
     {
-        BoxKind kind = thing switch
-        {
-            obj_machinery_door_airlock or obj_machinery_door_window => BoxKind.Door,
-            obj_machinery_door_firedoor when !BlocksFace(thing) => BoxKind.Shell,
-            _ => StopsTheStanding(thing) ? BoxKind.Flaps : BoxKind.None,
-        };
-        // (tg's can_allow_through lets a mover with TRAIT_ON_CLIMBABLE pass them)
-        return ListenerOf<datum_element_climb_walkable>(thing, COMSIG_ATOM_TRIED_PASS) != null ? kind | BoxKind.Climbed : kind;
+        obj_machinery_door_airlock or obj_machinery_door_window => BoxKind.Door,
+        obj_machinery_door_firedoor when !BlocksFace(thing) => BoxKind.Shell,
+        _ => StopsTheStanding(thing) ? BoxKind.Flaps : BoxKind.None,
+    };
+
+    /// <summary>
+    /// DEVIATION(DV2016): whether one stands on a thing: tg elevates whoever is on its tile (a table, a crate, a canister, a bed), or lets one walk on from it
+    /// (its small steps).
+    /// </summary>
+    internal static bool IsStoodOn(atom_movable thing)
+        => !BlocksFace(thing) && (HAS_TRAIT(thing, TRAIT_ELEVATING_OBJECT) || ListenerOf<datum_element_climb_walkable>(thing, COMSIG_ATOM_TRIED_PASS) != null);
+
+    /// <summary>
+    /// DEVIATION(DV2017): whether furniture that people walk through (a chair, a bed) is in the way of a thing that is pushed, pulled or blown onto its tile: a crate, a locker,
+    /// a machine, another chair, a vehicle nobody rides.
+    /// </summary>
+    internal static bool Obstructs(atom_movable furniture, atom_movable mover)
+    {
+        bool parked = RidesFree(mover) && !Dm.truthy(mover.buckled_mobs);
+        if (mover is not (obj_structure or obj_machinery or obj_item) && !parked || Dm.truthy(mover.throwing)
+            || Dm.truthy(Dm.bitand(mover.movement_type, Dm.bitor(PHASING, MOVETYPES_NOT_TOUCHING_GROUND))) || Dm.truthy(Dm.bitand(mover.pass_flags, furniture.pass_flags_self))
+            || World.CurrentOrNull is not World world || !IsInstalled(world))
+            return false;
+        ShapeIndex shapes = ShapeIndex.Of(world);
+        return shapes.Find(furniture) is { Stops: Stops.Things } && (parked || Dm.truthy(mover.density) || shapes.Find(mover) is { Stops: Stops.Things });
     }
 
     /// <summary>tg's <c>pass_flags</c> of a mob, for its motion parameters: the things that have one of them in their <c>pass_flags_self</c> are not in its way.</summary>

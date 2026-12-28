@@ -256,6 +256,25 @@ public class MotionStepTests
         Assert.Empty(Step(ref s, Frame(-127, 0), Run, view));
     }
 
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(20, 0)]
+    [InlineData(20, 127)]
+    [InlineData(20, -127)]
+    public void OneWhoStandsInAnotherSlidesOutOfItWithoutAJump(int apart, sbyte wish)
+    {
+        var view = new GridView();
+        view.Capsules.Add(new CapsuleObstacle(7, C5 + apart, C5, 0.175f));
+        MotionState s = MotionState.AtTile(5, 5, 1);
+        for (int tick = 0; tick < 6; tick++)
+        {
+            (int x, int y) = (s.X, s.Y);
+            Step(ref s, Frame(wish, 0), Run, view);
+            Assert.InRange(Math.Abs(s.X - x) + Math.Abs(s.Y - y), 0, wish < 0 ? 85 : 16);
+        }
+        Assert.False(view.InCapsule(s.X, s.Y, 45));
+    }
+
     [Fact]
     public void AProneCapsuleCrawlsThroughStandingOnes()
     {

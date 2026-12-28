@@ -546,8 +546,9 @@ public sealed partial class ReplicaWorld
 
     /// <summary>
     /// The collision view of this replica for the own capsule's predictor (D103, scope 2d): solidity from the map, and the
-    /// other standing capsule mobs at their NEWEST received <see cref="NetField.Pos"/> (not the render-delayed position),
-    /// lying ones left out (D51), the own entity excluded by the caller's id. One instance per replica, valid for its life.
+    /// other standing capsule mobs where they will be when the frame is stepped: at their newest received <see cref="NetField.Pos"/>
+    /// (not the render-delayed position) and on from there as they walk (<see cref="ReplicaEntity.WayTo"/>), as far as the stepping body
+    /// lets them. Lying ones are left out (D51), the own entity is excluded by the caller's id. One instance per replica, valid for its life.
     /// Each is as wide as the server says (<see cref="NetField.Radius"/>).
     /// </summary>
     public ICollisionView CollisionView => _collisionView ??= new CollisionViewImpl(this);
@@ -602,7 +603,8 @@ public sealed partial class ReplicaWorld
             // DV1719: the stepping body's own ridden vehicle is no obstacle to it (the own prediction excludes itself afterwards: OwnExcludingView)
             long rider = exclude != 0 ? exclude : _world.OwnEntity;
             long ownRide = _world.TryGet(rider, out ReplicaEntity self) && _world.TryGet(self.State.Mount, out ReplicaEntity seat) && IsFreeRide(seat) ? seat.Id : 0;
-            bool passesMobs = self != null && self.HasPos && self.State.Radius == 0; // version 126: a mouse goes through the other bodies
+            int width = self != null && self.HasPos ? self.State.Radius : 0;
+            bool passesMobs = self != null && self.HasPos && width == 0; // version 126: a mouse goes through the other bodies
             foreach (ReplicaEntity e in _world.Entities)
             {
                 // few things are capsules: the rest are passed before their whole state is copied (the own prediction asks at every step of every frame)
@@ -610,10 +612,13 @@ public sealed partial class ReplicaWorld
                     continue;
                 EntityState s = e.State;
                 // DV892: a mob riding a mob (its mount, version 103) moves with its mount, whose capsule stands for both; DV1719: so does a ridden vehicle's rider
-                if (s.Radius == 0 || s.Id == exclude || s.Id == ownRide || s.Z != z || PostureBits.IsLying(s.Posture) || passesMobs && IsMob(e)
+                int radius = _frameTick == long.MinValue ? s.Radius : e.RadiusIn(_frameTick);
+                if (radius == 0 || s.Id == exclude || s.Id == ownRide || s.Z != z || PostureBits.IsLying(s.Posture) || passesMobs && IsMob(e)
                     || PostureBits.IsBuckled(s.Posture) && _world.TryGet(s.Mount, out ReplicaEntity mount) && (IsMob(mount) || IsFreeRide(mount)))
                     continue;
                 int px = s.PosX, py = s.PosY;
+                if (_frameTick != long.MinValue)
+                    (px, py) = GoneOn(px - x, py - y, e.WayTo(_frameTick - (IsMob(e) && s.Id > rider ? 1 : 0)), radius + width, px, py); // (the bodies step in the order of their ids)
                 if (_frameTick != long.MinValue && _world.TramTrips.Count > 0)
                 {
                     // DV403: a capsule on a tram is where the car will have carried it by the frame's tick
@@ -623,8 +628,23 @@ public sealed partial class ReplicaWorld
                 }
                 if (Math.Abs(px - x) > range || Math.Abs(py - y) > range)
                     continue;
-                into.Add(new CapsuleObstacle(s.Id, px, py, s.Radius / (float)MotionMath.SubunitsPerTile, s.Height));
+                into.Add(new CapsuleObstacle(s.Id, px, py, radius / (float)MotionMath.SubunitsPerTile, s.Height));
             }
+        }
+
+        // Where a body that stands (east, north) of the stepping one comes to on its way: no farther than to where the two touch.
+        private static (int X, int Y) GoneOn(float east, float north, (float X, float Y) way, int apart, int x, int y)
+        {
+            float along = east * way.X + north * way.Y, length2 = way.X * way.X + way.Y * way.Y;
+            if (length2 == 0)
+                return (x, y);
+            float share = 1f;
+            if (along < 0)
+            {
+                float gap = east * east + north * north - (float)apart * apart, root = along * along - length2 * gap;
+                share = gap <= 0 ? 0f : root > 0 ? Math.Min(1f, (-along - MathF.Sqrt(root)) / length2) : 1f;
+            }
+            return (x + (int)MathF.Round(way.X * share), y + (int)MathF.Round(way.Y * share));
         }
 
         private static bool IsMob(ReplicaEntity e) => e.TypePath?.StartsWith("/mob", StringComparison.Ordinal) == true;

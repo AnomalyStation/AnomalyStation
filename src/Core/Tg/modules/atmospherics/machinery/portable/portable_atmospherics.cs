@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // PARTIAL (M4b slice 2: the canisters and portable machines): the init (the air from initial_gas_mix or the room's
 // temperature, SSair's processing), Destroy, process_atmos (the reactions), take_atmos_damage, return_air and
 // return_analyzable_air, connect, Move, disconnect, unregister_holding and insert_nob_crystal; the standing height (the
-// elevation element: the client stands a climber on the model's top, DV154, DV818). Deferred leaves: the screentips (M9); M5 slice 1: the atmos damage itself (take_damage, which DV27's guard keeps from the type until its
+// elevation element: a body stands on the model's top, DV2016). Deferred leaves: the screentips (M9); M5 slice 1: the atmos damage itself (take_damage, which DV27's guard keeps from the type until its
 // atom_break and atom_fix rows are translated); M5x slice 3: ex_act (a devastated can releases its air). Generated live-partial stubs:
 // the map export (M10), the construction and deconstruction (M5), the context tips (M9), the tool, tank and item acts (welder; the wrench onto a connector port, the alt-click tank removal, replace_tank and item_interaction since the M5 leftovers),
 // the break and repair and a hit's log (M5). The var block is generated.

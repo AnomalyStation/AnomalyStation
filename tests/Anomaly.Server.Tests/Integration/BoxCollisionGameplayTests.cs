@@ -129,6 +129,37 @@ public class BoxCollisionGameplayTests(ITestOutputHelper output)
         }
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(4)]
+    public void A_body_goes_between_two_rows_of_machines(int latency)
+    {
+        (RealHeadlessWorld w, RealHeadlessWorld.Player p, mob_living me) = Scene(latency, 6, 11);
+        using (w)
+        {
+            In(w, () =>
+            {
+                for (int x = 8; x <= 12; x++)
+                    for (int y = 11; y <= 12; y++)
+                        Waiting.NoSleep(Dm.@new<obj_structure_closet>(locate(x, y, 1)).set_anchored(TRUE));
+                return 0;
+            });
+            p.Yaw = -Math.PI / 2;
+            p.Keys = MoveKeys.Left; // up to the line between the two rows
+            w.Run(3);
+            p.Keys = MoveKeys.None;
+            w.Run(2 * latency + 20);
+            var before = (p.Counters.Corrections, p.Counters.Mismatches, p.Counters.Snaps);
+            p.Keys = MoveKeys.Forward;
+            w.Run(60);
+            p.Keys = MoveKeys.None;
+            w.Run(2 * latency + 10);
+            output.WriteLine($"mob at {me.x}, {me.y}, body at {w.ServerState(p).X / 256.0}, {w.ServerState(p).Y / 256.0}");
+            Assert.True(me.x >= 13, $"it is past the rows: at {me.x}, {me.y}");
+            SameOnBothSides(w, p, before);
+        }
+    }
+
     [Fact]
     public void A_locker_takes_who_stands_in_it_and_not_who_stands_beside_it()
     {

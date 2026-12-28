@@ -232,6 +232,7 @@ public sealed partial class ReplicaWorld
     // A Snapshot (a resynchronisation) drops every guess: the hidden entities it still has come back, the guessed screen entries show the server's.
     private void ResetGuesses()
     {
+        _coming.Clear();
         if (!HasGuesses)
             return;
         long[] hidden = _hidden.ToArray();

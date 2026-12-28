@@ -215,6 +215,9 @@ public sealed class OwnPrediction
     /// <summary>Raised after a reconciliation that corrected something (the camera shakes at a shove).</summary>
     public event Action<Reconciliation> Corrected;
 
+    /// <summary>Raised when the server had the own body somewhere else than predicted (no carry of the server's): where it was predicted, where it is, by how many tiles.</summary>
+    public event Action<MotionState, MotionState, float> Mispredicted;
+
     /// <summary>M10 slice E: the newest frame's capsule pressed into a blocked face (the server's bridge bumps what is there in the same frame): the event and the frame's seq.</summary>
     public event Action<MotionEvent, uint> Pressed;
 
@@ -264,11 +267,14 @@ public sealed class OwnPrediction
             return;
         }
         // DV69: a weightless capsule is predicted as any other (its push-offs, its jetpack and its drift are the controller's).
+        (MotionState predicted, long corrections) = (_predictor.Predicted, _predictor.Counters.Corrections);
         _last = _predictor.Reconcile(own.Motion, own.AckedSeq, own.Params, _view);
         _params = _predictor.PredictedParams;
         _hasLast = true;
         if (_last.Kind != CorrectionKind.None)
             Corrected?.Invoke(_last);
+        if (_predictor.Counters.Corrections > corrections)
+            Mispredicted?.Invoke(predicted, _predictor.Predicted, _last.ErrorTiles);
     }
 
     /// <summary>

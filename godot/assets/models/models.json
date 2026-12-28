@@ -12209,10 +12209,13 @@
       "parts": {"model": "structures/construction_wave/display_chassis.glb"}
     },
     {
+      // tg's small steps face the platform they lead up to (its maps): the high half stands against that side of the tile.
       "id": "small_steps",
       "icons": ["icons/obj/small_stairs.dmi"],
       "states": ["iron"],
       "rule": "dir4",
+      "turn": 180,
+      "offset": [ 0, 0, -0.49 ],
       "texture": "model",
       "source": {"width": 1.996, "height": 0.75},
       "fit": {"width": "uniform", "height": 0.75},

@@ -7,25 +7,29 @@ using Anomaly.Shapes;
 namespace Anomaly.Client.Dev;
 
 /// <summary>
-/// The collision shapes around the player, drawn as wire boxes (docs/ai/specs/real-3d.md, stage 1; the console's <c>shapes hit|walk|both|off</c>): orange is what the
+/// The collision shapes around the player, drawn as wire boxes (docs/ai/specs/real-3d.md, stage 1; the console's <c>shapes hit|walk|both|ways|off</c>): orange is what the
 /// crosshair, a shot and a hand meet, as the picker has it; blue is what stops every body and violet what stops things only, as the server lists it (<c>shapelist</c>).
+/// With <c>ways</c> also the creatures' ways (<c>waylist</c>): green from point to point, yellow straight to what one is after, red where it does not get there.
 /// </summary>
 public partial class ShapesView : MeshInstance3D
 {
-    /// <summary>The ServerText type of a <c>shapelist</c> answer (the server's <c>ServerHost.ShapesTextType</c>).</summary>
+    /// <summary>The ServerText type of a <c>shapelist</c> or <c>waylist</c> answer (the server's <c>ServerHost.ShapesTextType</c>).</summary>
     public const string TextType = "dev_shapes";
 
     private const int Reach = 5; // tiles around the player whose hit shapes are drawn
-    private const double Every = 0.25, AskEvery = 1.0; // seconds
+    private const double Every = 0.25, AskEvery = 1.0, AskWaysEvery = 0.25; // seconds
+    private const float WayHeight = 0.15f; // metres over the floor
     private const float Clear = 0.004f; // metres a line stands off the surface it follows
     private static readonly Color HitColour = new(1f, 0.55f, 0.1f), WalkColour = new(0.2f, 0.7f, 1f), ThingsColour = new(0.85f, 0.4f, 1f);
+    private static readonly Color WayColour = new(0.2f, 1f, 0.3f), StraightColour = new(1f, 0.95f, 0.2f), NoWayColour = new(1f, 0.2f, 0.2f);
 
     private readonly List<PickShape> _shapes = new();
     private readonly List<(Vector3 Min, Vector3 Max, Color Colour)> _walk = new();
+    private readonly List<(Vector3 From, Vector3 To, Color Colour)> _ways = new();
     private readonly List<Vector3> _ends = new();
     private readonly List<Color> _colours = new();
-    private bool _hit, _walks;
-    private double _drawAt, _askAt;
+    private bool _hit, _walks, _wayLines;
+    private double _drawAt, _askAt, _askWaysAt;
 
     /// <summary>True while the server's answer belongs to the view and not to the console.</summary>
     public bool TakesAnswers => _walks;
@@ -41,16 +45,31 @@ public partial class ShapesView : MeshInstance3D
     {
         if (mode == "toggle")
             mode = _hit || _walks ? "off" : "both";
-        if (mode is not ("hit" or "walk" or "both" or "off"))
-            return "usage: shapes hit|walk|both|off";
-        (_hit, _walks, _drawAt, _askAt) = (mode is "hit" or "both", mode is "walk" or "both", 0, 0);
+        if (mode is not ("hit" or "walk" or "both" or "ways" or "off"))
+            return "usage: shapes hit|walk|both|ways|off";
+        (_hit, _walks, _wayLines, _drawAt, _askAt, _askWaysAt) = (mode is "hit" or "both", mode is "walk" or "both" or "ways", mode == "ways", 0, 0, 0);
         _walk.Clear();
-        return "shapes: " + mode + (mode == "off" ? "" : " (orange: aimed at and hit; blue: stops everybody; violet: stops things only)");
+        _ways.Clear();
+        return "shapes: " + mode + (mode == "off" ? "" : " (orange: aimed at and hit; blue: stops everybody; violet: stops things only)")
+            + (_wayLines ? " (creatures' ways: green; straight to what they are after: yellow; no way: red)" : "");
     }
 
-    /// <summary>The server's list (<c>DevCommands.Shapes</c>): a line per thing, its walk boxes last.</summary>
+    /// <summary>The server's list (<c>DevCommands.Shapes</c>, <c>DevCommands.Ways</c>): a line per thing, its walk boxes last; or a line per creature, its points last.</summary>
     public void Take(string list)
     {
+        _drawAt = 0;
+        if (list.StartsWith("ways", StringComparison.Ordinal))
+        {
+            _ways.Clear();
+            foreach (string line in list.Split('\n'))
+                if (line.Split(" | ") is { Length: 3 } way)
+                {
+                    Vector3[] points = Array.ConvertAll(way[2].Split("; "), PointOf);
+                    for (int i = 1; i < points.Length; i++)
+                        _ways.Add((points[i - 1], points[i], i < points.Length - 1 ? WayColour : way[1].StartsWith("no way", StringComparison.Ordinal) ? NoWayColour : StraightColour));
+                }
+            return;
+        }
         _walk.Clear();
         foreach (string line in list.Split('\n'))
         {
@@ -65,7 +84,12 @@ public partial class ShapesView : MeshInstance3D
                 _walk.Add((new Vector3(n[0], n[1] + floor, n[2]), new Vector3(n[3], n[4] + floor, n[5]), walk[0] == nameof(Stops.Things) ? ThingsColour : WalkColour));
             }
         }
-        _drawAt = 0;
+
+        static Vector3 PointOf(string text)
+        {
+            float[] n = Array.ConvertAll(text.Split(' '), v => float.Parse(v, CultureInfo.InvariantCulture));
+            return new Vector3(n[0], TileSpace.WorldY((int)n[1]) + WayHeight, n[2]);
+        }
     }
 
     /// <summary>Once a frame: draws anew a few times a second, and asks the server for the walk shapes once a second (<paramref name="ask"/> sends a dev command).</summary>
@@ -78,6 +102,11 @@ public partial class ShapesView : MeshInstance3D
         {
             _askAt = now + AskEvery;
             ask("shapelist me");
+        }
+        if (_wayLines && now >= _askWaysAt)
+        {
+            _askWaysAt = now + AskWaysEvery;
+            ask("waylist me");
         }
         if (now < _drawAt)
             return;
@@ -96,6 +125,13 @@ public partial class ShapesView : MeshInstance3D
                     }
         foreach ((Vector3 min, Vector3 max, Color colour) in _walk)
             Box(Transform3D.Identity, min, max, colour);
+        foreach ((Vector3 from, Vector3 to, Color colour) in _ways)
+        {
+            _ends.Add(from);
+            _ends.Add(to);
+            _colours.Add(colour);
+            _colours.Add(colour);
+        }
         var lines = new ArrayMesh();
         if (_ends.Count > 0)
         {

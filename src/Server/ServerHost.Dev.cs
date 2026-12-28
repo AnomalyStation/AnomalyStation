@@ -44,11 +44,11 @@ public sealed partial class ServerHost
             SendMobInfo(s, dev, requester);
             return;
         }
-        if (dev.Verb == DevVerb.Shapes)
+        if (dev.Verb is DevVerb.Shapes or DevVerb.Ways)
         {
-            // asked once a second by the client's view of the shapes: no admin log line, as mobinfo
+            // asked again and again by the client's view of the shapes: no admin log line, as mobinfo
             mob_living around = ResolveTarget(dev.Who, requester, out string nobody);
-            string list = System.Net.WebUtility.HtmlEncode(around == null ? nobody : DevCommands.Shapes(around)), cut = Truncate(list, Limits.MaxServerTextBytes);
+            string list = System.Net.WebUtility.HtmlEncode(around == null ? nobody : dev.Verb == DevVerb.Ways ? DevCommands.Ways(around) : DevCommands.Shapes(around)), cut = Truncate(list, Limits.MaxServerTextBytes);
             s.Outbox.Enqueue(new ServerText(ShapesTextType, cut.Length < list.Length ? cut[..cut.LastIndexOf('\n')] : cut)); // (whole lines only)
             return;
         }
@@ -68,7 +68,7 @@ public sealed partial class ServerHost
     /// <summary>The ServerText type of a <c>mobinfo</c> answer (the dev menu's player panel takes it, not the chat; D140).</summary>
     public const string MobInfoTextType = "dev_mob";
 
-    /// <summary>The ServerText type of a <c>shapelist</c> answer (the client's view of the shapes takes it, or its console).</summary>
+    /// <summary>The ServerText type of a <c>shapelist</c> or <c>waylist</c> answer (the client's view of the shapes takes it, or its console).</summary>
     public const string ShapesTextType = "dev_shapes";
 
     // D140: mobinfo, read only and asked twice a second by the dev menu: no admin log line. The answer is one ServerText of
@@ -532,6 +532,7 @@ public sealed partial class ServerHost
             case DevVerb.God: return DevCommands.God(target);
             case DevVerb.Up: return DevCommands.Level(target, up: true);
             case DevVerb.Shapes: return DevCommands.Shapes(target);
+            case DevVerb.Ways: return DevCommands.Ways(target);
             case DevVerb.Down: return DevCommands.Level(target, up: false);
             case DevVerb.Analyze: return DevCommands.Analyze(requester, target);
             case DevVerb.Give: return DevCommands.Give(target, dev.TypePath);

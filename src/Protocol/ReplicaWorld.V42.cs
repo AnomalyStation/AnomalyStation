@@ -37,13 +37,32 @@ public sealed partial class ReplicaWorld
 
 public sealed partial class ReplicaEntity
 {
+    private const int MostTicksAhead = 10; // how far a body's way is guessed on
+    private const int MostTicksApart = 4; // two places further apart in time say nothing about its pace
+
     private long _motionTick = -1;
+    private float _stepX, _stepY; // how far its body went in the last tick known, 1/256 tile
+    private byte _radiusWas;
+    private long _radiusTick = -Flow.Period;
+
+    /// <summary>Where its body will have gone by the end of tick <paramref name="tick"/>, from its newest place on, 1/256 tile: on the way it goes, as fast as it goes.</summary>
+    internal (float X, float Y) WayTo(long tick)
+    {
+        long ahead = Math.Clamp(tick - _motionTick, 0, MostTicksAhead);
+        return (_stepX * ahead, _stepY * ahead);
+    }
+
+    /// <summary>How wide its body is for others in tick <paramref name="tick"/>: a change acts <see cref="Flow.Period"/> ticks after the server says it, so that it is known when the frame is stepped.</summary>
+    internal byte RadiusIn(long tick) => tick < _radiusTick + Flow.Period ? _radiusWas : _state.Radius;
 
     /// <summary>A Motion entry at <paramref name="tick"/>: the newest position and yaw, as a sample in tick order.</summary>
     internal void Move(in MotionEntry e, long tick)
     {
         if (tick <= _motionTick || tick < _spawnTick)
             return;
+        long ticks = tick - _motionTick;
+        int east = e.PosX - _state.PosX, north = e.PosY - _state.PosY;
+        (_stepX, _stepY) = ticks <= MostTicksApart && Math.Max(Math.Abs(east), Math.Abs(north)) <= MotionMath.SubunitsPerTile ? (east / (float)ticks, north / (float)ticks) : (0, 0);
         _motionTick = tick;
         _state = _state with { HasPos = true, PosX = e.PosX, PosY = e.PosY, Height = e.Height, Yaw = e.Yaw };
         if (_count > 0 && tick < _ring[_head].Tick)

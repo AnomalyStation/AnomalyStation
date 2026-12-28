@@ -38,7 +38,11 @@ it on whole subunits, rounded outward, so both sides agree.
   leave, or go along, but not deeper. When its middle is inside, the box is not there for it until it left: tg lets one leave a dense tile freely.
 - **A press**: the body was stopped by a box within 45 degrees of its wish. The event names the box's tile, its thing and the side the body presses
   from. At tg's pace (the press timer), as before.
-- **Doors**: while one presses a door's box, the body is drawn to the middle of the doorway (DV915).
+- **Doors**: while one presses a door's box, the body is drawn to the middle of the doorway (DV915). An open door keeps the ends of its leaves, a firelock its frame, as
+  boxes; to who walks into the doorway they are gates (`BoxKind.GateNorthSouth`, `GateEastWest`): they draw the body in and are no press at all. Until protocol 131 they were a press: tg's
+  `CanPass` let the body through the open door, so the server put it onto the door's tile while the client's own stood at the frame.
+  A door's boxes go by whether it lets bodies through (tg's density), not by how far its picture has slid. When it begins to open or to shut it says in which tick that will change
+  (`ShapeIndex.Foretell`), and the server tells the clients ahead (`CellShapeChange.In`): who presses against a door goes through it in the same tick on both sides, whoever opened it.
 - Ladders stay three small circles (DV397).
 
 **tg's side** (the D105 bridge, `LocomotionSeam.Footing.cs`). Most things do not fill their tile, so the middle of a body gets over tiles tg does not let its mob
@@ -46,10 +50,11 @@ onto: the niche before a shut door, the edge of a tile with a machine on it.
 
 - *Leaning* (DV2008). The mob then stays on the tile it came from while its body leans over the next one. So tg never has a mob on a tile it
   refuses: its doors close, crush and stay airtight as they do, and a machine that is built finds its tile empty. The mob is always on a tile beside
-  the middle of its body. It goes on when the body comes to a tile it may be on, or when the one under it opens (the door, a crate pushed on). Along
-  a row of machines it walks beside them. When there is no such tile the body stops at the border.
+  the middle of its body, or under it. It goes on when the body comes to a tile it may be on, or when the one under it opens (the door, a crate pushed on). Along
+  a row of machines it walks beside them. Between two rows of them (canisters, computers) there is no such tile: the mob is put under its body then, onto the tile of a
+  machine, as tg puts there who climbs one. Only a door's tile takes nobody.
 - *Crossing.* tg's `Move` for every tile the mob comes to, as before; it answers for whatever does not stand still and is not in a list of boxes.
-- *Pressing a thing*: tg's `CanPass` is asked first (a barrier for those it is meant for). When it lets the body through, tg's `Move` into that tile. When not, what is left of
+- *Pressing a thing*: tg's `CanPass` is asked first (a barrier for those it is meant for). When it lets the body through and the thing is dense, tg's `Move` into that tile. When not, what is left of
   tg's failed `Move`: the mob tries to leave its tile (`Exit`: the top of the stairs takes that for a step up), and `Bump` with that thing, not with whatever is topmost on the tile.
 - *Pushing*: tg's `PushAM` goes by the side the body presses from: the mob may stand at a corner of the thing. The step goes on once the thing is out of the way (DV535),
   also when the body crossed a border in it.
@@ -73,6 +78,7 @@ level's height or more never carries anybody and is in the way at any height.
 **What carries a body** is the highest of: the floor of its level (always: that a floor is missing is a change of level, below); the slope of a flight of
 stairs under its middle; the tops of the boxes under any part of it. A box counts only when it would hold this body (a mouse is not carried by a
 table) and when its top is no higher than the feet and a step; from the floor nobody steps onto a box by walking. A body on the floor with neither a box nor a flight under it asks nothing.
+**Low things** (`BoxKind.Low`: beds, the small steps) are in nobody's way: they lift the feet at 1.8 m/s onto a mattress or a step, and a body that leaves them walks down up to 0.56 m without a fall.
 
 **A tick.** The way goes in pieces, as in part A; a box is in the way when it reaches higher than the feet and a step and lower than the head. After each piece the
 feet go to what carries them, unless that is lower than a step: then the body has left the ground. In the air it keeps the speed it had, takes
@@ -97,10 +103,21 @@ A flight with no level above it (a map's scenery) is a flat picture.
 and by what stands on it, so that nobody slips under a floor on the way up. In the lower half, and on a table, one ducks. Past the upper end of the flight that floor is where
 the body goes to, so there only what stands on it is in the way.
 
-**Tables, crates, railings.** tg's climb stays (its wait, its messages); its slide ends with the body on top. There it walks over whatever is as high, and steps
-off the edge. tg's `TRAIT_ON_CLIMBABLE` is given to a body before it comes to the next such tile when its feet are as high as that.
+**Tables, crates, railings.** tg's climb stays (its wait, its messages); its slide ends with the body on top. There it walks over whatever is no more than a step higher
+(`LocomotionSeam.IsOver`), a railing too, and off the edge.
 
-**Bodies among each other**: only those whose heights overlap are in each other's way.
+**What one stands on** (DV2016) is what tg elevates people on or lets them walk on from: tables, crates, racks, safes, canisters, tanks, beds, the small steps. The top of its box is where a ray
+down the middle of its model ends, so one stands on the lid of a shut crate and on the bottom of an open one. tg's own 12 to 14 pixels are not added to it: with both, a climber hung half a metre
+over the crate (found in the second play test; the tests had looked at the height of the body and not at the shift of its picture).
+
+**Furniture and things** (DV2017). Chairs, beds and other furniture that people walk through have boxes too (`BoxKind.Things`), which only things ask: tg's `Move` of a crate, a locker, a machine or a
+chair into such a tile is refused (`LocomotionSeam.Obstructs`), and the client does not guess that one can push it there. That is what is a model, reaches over 0.35 m and begins under 1.2 m, and has a
+box within 0.25 m of the middle of its tile; `WalkShapes.Under` lists what is left out.
+
+**Bodies among each other**: only those whose heights overlap are in each other's way. One that stands in another (somebody got up under it, a creature had let it pass) slides out of it, 0.13 m a
+tick, instead of being put beside it at once. The client steps its own body ahead of the server and knows only where the others were some ticks ago: it takes them on from
+there as they last walked (`ReplicaEntity.WayTo`, at most 10 ticks), up to where they touch the own body, so one who runs behind another does not run into where the other was.
+A creature that still stands in one's way after half a second lets one through; it says so 6 ticks before (`Flow.Period`), so both sides let one pass in the same tick.
 
 **Hits, reach, throws and beams** ask for the height of a body's feet (`Bodies.PlaceOf`), and look at the level below an open hole too: whoever is high on the stairs reaches into the level above
 and can be hit from there. Lag compensation keeps the heights with the points.

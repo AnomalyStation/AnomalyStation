@@ -266,7 +266,7 @@ mob, as BYOND runs `client/Move`; a step that slept is skipped until it returns)
 **Leaning (DV2008, `LocomotionSeam.Footing.cs`).** A body collides with boxes and tg's mob with whole tiles, so a body's centre can come over a tile tg refuses its mob: the
 niche before a shut door, the strip beside a machine. A crossing then asks (`Cross`): does something on that tile that is no full tile refuse the mob (`CanPass`)? If not, it is
 tg's `Move`, as ever. If so, the mob stays on the tile it came from and the body leans (`Capsule.Lean`), always over a tile beside its mob's; walking on along a row of machines, the mob goes
-along beside it, and where it cannot, the body gets no farther. `Tile` is the mob's tile, so `Follow`, the crossings and the presses start from there. Each tick a body that leans asks whether the tile under it
+along beside it, and between two rows it comes under its body (`Passage.Squeezes`). `Tile` is the mob's tile, so `Follow`, the crossings and the presses start from there. Each tick a body that leans asks whether the tile under it
 opened (`MayStandUnder`: the door opened, the crate was pushed off) and then its mob comes there by tg's `Move`. A locker or a machine that closes takes a standing mob only when its body is
 over it (DV2009, `StandsAside`).
 

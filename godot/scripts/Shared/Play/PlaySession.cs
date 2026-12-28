@@ -55,6 +55,12 @@ public sealed class PlaySession : IDisposable
         };
         feed.Despawned += OnDespawned;
         Prediction.Corrected += OnCorrected;
+        var log = new CorrectionLog(_replica);
+        Prediction.Mispredicted += (predicted, actual, tiles) =>
+        {
+            if (log.Note(_replica.Own.Tick, in predicted, in actual, tiles) is { } line)
+                LogLine?.Invoke(line);
+        };
         // The feed may already hold a private block (a join that finished before the session existed).
         if (_replica.Own.Tick >= 0)
         {
@@ -65,6 +71,9 @@ public sealed class PlaySession : IDisposable
 
     /// <summary>Leaves the feed: the between rounds screen keeps the feed for the next round, and its event would keep this session and the old world alive.</summary>
     public void Dispose() => _feed.Despawned -= OnDespawned;
+
+    /// <summary>A line for the client's log.</summary>
+    public event Action<string> LogLine;
 
     public PlayOptions Options { get; }
 

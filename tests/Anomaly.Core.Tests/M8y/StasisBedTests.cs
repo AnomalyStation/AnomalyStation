@@ -448,7 +448,7 @@ public class StasisBedTests
     }
 
     [Fact]
-    public void WhoStandsOnTheBedsTileIsLiftedBySixPixels()
+    public void WhoStandsOnTheBedsTileIsElevatedWithoutAPixelShift()
     {
         var g = Build(8914);
         mob_living_carbon_human pat = g.R.Dummy(BedX + 1, BedY);
@@ -460,7 +460,7 @@ public class StasisBedTests
             Waiting.NoSleep(pat.forceMove(tile));
             Assert.True(HAS_TRAIT(pat, TRAIT_MOB_ELEVATED));
             var z = (DmList)pat.offsets[PIXEL_Z_OFFSET];
-            Assert.Equal(6f, Dm.each(z).Sum(k => Dm.num(z[k])));
+            Assert.Equal(0f, Dm.each(z).Sum(k => Dm.num(z[k]))); // DEVIATION(DV818): his body stands on the bed
             Waiting.NoSleep(pat.forceMove(locate(BedX + 1, BedY, 1)));
             Assert.False(HAS_TRAIT(pat, TRAIT_MOB_ELEVATED));
             Assert.Null(pat.offsets);
@@ -543,30 +543,28 @@ public class StasisBedTests
     }
 
     [Fact]
-    public void APatientBuckledToABedInStasisIsNotLiftedByTheElevationButOneRidingAMobIsAndByTheRide()
+    public void OnlyTheRideLiftsThePictureOfOneOnAMobOnTheBedsTile()
     {
         var g = Build(8918);
         mob_living_carbon_human pat = g.R.Dummy(BedX + 1, BedY);
         g.R.In(() =>
         {
-            // stepped onto the bed's tile he stands 6 pixels up (the elevation element, stasis.dm:28)
+            // DEVIATION(DV818): whether he stepped onto the bed's tile (the elevation element, stasis.dm:28), is buckled to the bed or let go
             Waiting.NoSleep(pat.Move(locate(BedX, BedY, 1), WEST));
-            Assert.Equal(6f, Lift(pat));
-            // buckled to the bed (an object) his elevation is cleared (elevation.dm on_set_buckled)
+            Assert.Equal(0f, Lift(pat));
             Assert.True(Dm.truthy(Waiting.NoSleep(g.Bed.buckle_mob(pat))));
             Assert.Equal(0f, Lift(pat));
             Waiting.NoSleep(g.Bed.unbuckle_mob(pat));
-            Assert.Equal(6f, Lift(pat));
+            Assert.Equal(0f, Lift(pat));
         });
         mob_living_carbon_human rider = g.R.Dummy(BedX + 1, BedY);
         g.R.In(() =>
         {
-            // a mob buckled to a mob on the elevated tile is lifted with it (forced: a human cannot buckle)
+            // (forced: a human cannot buckle) the human's riding component raises a standing rider 8 pixels (riding_mob.dm)
             Waiting.NoSleep(rider.Move(locate(BedX, BedY, 1), WEST));
-            Assert.Equal(6f, Lift(rider));
+            Assert.Equal(0f, Lift(rider));
             Assert.True(Dm.truthy(Waiting.NoSleep(pat.buckle_mob(rider, force: TRUE, check_loc: FALSE))));
-            // the elevation stays, and the human's riding component raises a standing rider 8 more pixels (riding_mob.dm)
-            Assert.Equal(14f, Lift(rider));
+            Assert.Equal(8f, Lift(rider));
         });
         g.R.AssertNoRuntimes();
     }

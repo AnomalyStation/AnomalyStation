@@ -186,7 +186,7 @@ public sealed class DevConsoleModel
     /// <summary>The scene's interface switch for <c>ui hide|show|toggle</c>: the mode in, the answer for the log out.</summary>
     public Func<string, string> Interface { get; set; }
 
-    /// <summary>The scene's view of the collision shapes for <c>shapes hit|walk|both|off</c>: the mode in, the answer for the log out.</summary>
+    /// <summary>The scene's view of the collision shapes for <c>shapes hit|walk|both|ways|off</c>: the mode in, the answer for the log out.</summary>
     public Func<string, string> Shapes { get; set; }
 
     /// <summary>The label of the hide-interface key as the player has it bound, for the help's "its key" (the catalog's <see cref="UiKeyToken"/>); null: unbound.</summary>

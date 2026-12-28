@@ -327,6 +327,7 @@ public partial class obj_machinery_door_window : obj_machinery_door
         await run_animation(DOOR_OPENING_ANIMATION);
         playsound(this, Dm.resource("sound/machines/windowdoor.ogg"), 100, TRUE);
         object passable_delay = animation_segment_delay(DOOR_OPENING_PASSABLE);
+        ShapeIndex.Foretell(this, shut: false, Dm.num(passable_delay));
         await sleep(Dm.num(passable_delay));
         set_density(FALSE);
         object open_delay = Dm.sub(animation_segment_delay(DOOR_OPENING_FINISHED), passable_delay);
@@ -380,6 +381,7 @@ public partial class obj_machinery_door_window : obj_machinery_door
         await run_animation(DOOR_CLOSING_ANIMATION);
         playsound(this, Dm.resource("sound/machines/windowdoor.ogg"), 100, TRUE);
         object unpassable_delay = animation_segment_delay(DOOR_CLOSING_UNPASSABLE);
+        ShapeIndex.Foretell(this, shut: true, Dm.num(unpassable_delay));
         await sleep(Dm.num(unpassable_delay));
         set_density(TRUE);
         air_update_turf(TRUE, TRUE);

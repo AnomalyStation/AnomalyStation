@@ -1,3 +1,4 @@
+using System.Linq;
 using Anomaly.Core.Motion;
 
 namespace Anomaly.Protocol;
@@ -23,6 +24,8 @@ public sealed partial class ReplicaWorld
         int cell = CellIndex(x, y, z);
         if (GuessAt(cell) is { } guess)
             return guess.Shape;
+        if (_coming.Count > 0 && _coming.TryGetValue(cell, out (WalkTile Shape, long Tick) coming) && TickOfFrame(GuessFrame) >= coming.Tick)
+            return coming.Shape;
         return _shapeCells != null && _shapeCells[cell] > 0 ? _shapes[_shapeCells[cell] - 1] : WalkTile.Of(IsSolidServer(x, y, z), FacesOf(x, y, z));
     }
 
@@ -65,11 +68,23 @@ public sealed partial class ReplicaWorld
         foreach (CellShapeChange c in delta.CellShapeChanged)
         {
             CheckCell(c.X, c.Y, c.Z);
-            if (c.Shape > _shapes.Count)
+            if (c.Shape > _shapes.Count || c is { In: > 0, Shape: 0 })
                 throw Bad("a cell's shape is one the table does not have");
-            _shapeCells[CellIndex(c.X, c.Y, c.Z)] = c.Shape;
+            if (c.In == 0)
+            {
+                _shapeCells[CellIndex(c.X, c.Y, c.Z)] = c.Shape;
+                continue;
+            }
+            _coming[CellIndex(c.X, c.Y, c.Z)] = (_shapes[c.Shape - 1], delta.Tick + c.In);
+            ClearPassable(c.X, c.Y, c.Z); // the server knows better than a guess when a door opens
         }
+        if (_coming.Count > 0)
+            foreach (int cell in _coming.Where(c => c.Value.Tick <= delta.Tick).Select(c => c.Key).ToArray())
+                _coming.Remove(cell);
     }
+
+    // What the server says cells will be, and from which tick on: until the Delta of that tick, which has what they are.
+    private readonly Dictionary<int, (WalkTile Shape, long Tick)> _coming = new();
 
     // ---- guesses ----
 

@@ -485,9 +485,9 @@ public static partial class Builtins
     }
 
     /// <summary>
-    /// BYOND <c>oview(Dist, Center)</c> (BYOND ref <c>/proc/oview</c>): <see cref="view"/> without the centre's contents and without
-    /// the centre's own tile (OpenDream's DreamProcNativeRoot <c>oview</c>: the spiral without its centre, each visible turf followed by
-    /// its movables). The arguments may come in either order. The M7 zaps slice (tg's tesla_zap, energy_ball.dm:250).
+    /// BYOND <c>oview(Dist, Center)</c> (BYOND ref <c>/proc/oview</c>): <see cref="view"/> without the centre and its contents. The tile that
+    /// something stands on is in it, with whatever else is there (a cleanbot sees the dirt it drove onto); a turf's own is not. (OpenDream leaves
+    /// that tile out for both.) The arguments may come in either order. The M7 zaps slice (tg's tesla_zap, energy_ball.dm:250).
     /// </summary>
     public static DmList oview(object Dist = null, object Center = null)
     {
@@ -509,15 +509,19 @@ public static partial class Builtins
         if (width <= 0 || height <= 0) // a negative Dist: an empty box (DV524; OpenDream would throw on the negative array)
             return result;
         view_tile[,] tiles = view_box(grid, eye_x, eye_y, eye_z, width, height);
-        foreach ((int x, int y) in dantom_spiral(width / 2, height / 2, width, height))
+        void add(view_tile tile)
         {
-            view_tile tile = tiles[x, y];
             if (tile == null || tile.Vis == 0)
-                continue;
+                return;
             result.Add(tile.Turf);
             foreach (atom_movable movable in Dm.each<atom_movable>(tile.Turf))
-                result.Add(movable);
+                if (movable != center)
+                    result.Add(movable);
         }
+        if (center is atom_movable { dm_loc_raw: turf })
+            add(tiles[width / 2, height / 2]);
+        foreach ((int x, int y) in dantom_spiral(width / 2, height / 2, width, height))
+            add(tiles[x, y]);
         return result;
     }
 
@@ -596,17 +600,19 @@ public static partial class Builtins
     public static DmList ohearers(object Depth = null, object Center = null) => oviewers(Depth, Center);
 
     /// <summary>
-    /// BYOND <c>oviewers(Depth, Center)</c>: <see cref="viewers"/> without the mobs that stand on the centre's tile (OpenDream's
-    /// DreamProcNativeHelpers.HandleOviewersOhearers skips a mob at the centre's x and y). M5x slice 5 (the singularity's mezzer).
+    /// BYOND <c>oviewers(Depth, Center)</c> (BYOND ref <c>/proc/oviewers</c>): <see cref="viewers"/> without the centre and its contents: for a
+    /// turf the mobs on it, for something that stands on one itself and who is in it. (OpenDream leaves out everybody on the centre's tile.) M5x
+    /// slice 5 (the singularity's mezzer).
     /// </summary>
     public static DmList oviewers(object Depth = null, object Center = null)
     {
         DmList all = viewers(Depth, Center);
         turf centre = Center is atom c ? get_turf__builtin(c) : null;
+        bool stands = Center is atom_movable { dm_loc_raw: turf };
         var result = Dm.list();
         foreach (object m in Dm.each<object>(all))
         {
-            if (centre != null && m is atom a && get_turf__builtin(a) == centre)
+            if (stands ? m == Center || m is atom_movable inside && inside.dm_loc_raw == Center : centre != null && m is atom a && get_turf__builtin(a) == centre)
                 continue;
             result.Add(m);
         }

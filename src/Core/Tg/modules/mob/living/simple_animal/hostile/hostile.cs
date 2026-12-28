@@ -378,10 +378,10 @@ public partial class mob_living_simple_animal_hostile : mob_living_simple_animal
             return 0;
         }
         atom target_from = GET_TARGETS_FROM();
-        if (Dm.@in(target, possible_targets))
+        if (Dm.@in(target, possible_targets) || LocomotionSeam.Follows(this, target)) // DEVIATION(DV2015): or it knows a way to where they went
         {
             turf T = get_turf(this);
-            if (target.z != T.z)
+            if (target.z != T.z && !LocomotionSeam.SharesLevels(this, target)) // DEVIATION(DV2015): or on a level its way leads to
             {
                 LoseTarget();
                 return 0;

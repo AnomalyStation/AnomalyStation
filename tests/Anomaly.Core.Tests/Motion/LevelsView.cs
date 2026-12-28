@@ -22,8 +22,8 @@ internal sealed class LevelsView(int levels = 3, int size = 20) : ICollisionView
     public LevelsView Box(int x, int y, int z, int top, int west = -128, int south = -128, int east = 128, int north = 128, BoxKind kind = BoxKind.None, int bottom = 0)
     {
         WalkTile there = this[x, y, z];
-        var box = new WalkBox((short)west, (short)south, (short)east, (short)north, (short)bottom, (short)top, Kind: kind, Thing: (byte)(there.Boxes.Length + 1));
-        this[x, y, z] = new WalkTile([.. there.Boxes, box], there.Open, there.Rise);
+        var box = new WalkBox((short)west, (short)south, (short)east, (short)north, (short)bottom, (short)top, Kind: kind, Thing: (byte)(there.All.Length + 1));
+        this[x, y, z] = new WalkTile([.. there.All, box], there.Open, there.Rise);
         return this;
     }
 
@@ -38,14 +38,14 @@ internal sealed class LevelsView(int levels = 3, int size = 20) : ICollisionView
     /// <summary>A tile without a floor.</summary>
     public LevelsView Hole(int x, int y, int z)
     {
-        this[x, y, z] = new WalkTile(this[x, y, z].Boxes.ToArray(), open: true);
+        this[x, y, z] = new WalkTile(this[x, y, z].All.ToArray(), open: true);
         return this;
     }
 
     /// <summary>A flight of stairs, with the hole above it that it leads up through.</summary>
     public LevelsView Stairs(int x, int y, int z, byte up)
     {
-        this[x, y, z] = new WalkTile(this[x, y, z].Boxes.ToArray(), rise: up);
+        this[x, y, z] = new WalkTile(this[x, y, z].All.ToArray(), rise: up);
         return Hole(x, y, z + 1);
     }
 

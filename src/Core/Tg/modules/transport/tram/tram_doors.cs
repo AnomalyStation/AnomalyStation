@@ -59,6 +59,7 @@ public partial class obj_machinery_door_airlock_tram : obj_machinery_door_airloc
         if (forced >= BYPASS_DOOR_CHECKS)
             passable_delay = 0;
 
+        ShapeIndex.Foretell(this, shut: false, passable_delay);
         await sleep(passable_delay);
         set_density(FALSE);
         if (filler != null)
@@ -136,6 +137,7 @@ public partial class obj_machinery_door_airlock_tram : obj_machinery_door_airloc
         }
         SEND_SIGNAL(COMSIG_AIRLOCK_CLOSE, Dm.list(this));
         float opaque_delay = Dm.num(animation_segment_delay(AIRLOCK_CLOSING_OPAQUE)) - unpassable_delay;
+        ShapeIndex.Foretell(this, shut: true, opaque_delay);
         await sleep(opaque_delay);
         set_density(TRUE);
         if (filler != null)

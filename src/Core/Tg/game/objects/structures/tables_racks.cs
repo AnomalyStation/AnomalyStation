@@ -281,7 +281,7 @@ public partial class obj_structure_table : obj_structure
         if (leaving is obj_projectile)
             return null;
 
-        if (Dm.eq(direction, dir))
+        if (Dm.eq(direction, dir) && !LocomotionSeam.IsOver(leaving, this)) // DEVIATION(DV2012)
         {
             Waiting.NoSleep(leaving.Bump(this));
             return COMPONENT_ATOM_BLOCK_EXIT;
@@ -1091,7 +1091,7 @@ public partial class obj_structure_table_optable : obj_structure_table
     // tg: code/game/objects/structures/tables_racks.dm:1028
     public override async DmTask make_climbable()
     {
-        // the client draws a body on the table's top itself (DV154, DV127): the element's offset is zero on its solid tile (DV818)
+        // (a body stands on the table's top: DV2016)
         await AddElement(typeof(datum_element_elevation), Dm.named("pixel_shift", 12));
     }
 

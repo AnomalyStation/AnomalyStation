@@ -45,4 +45,55 @@ public class DoorPressTests
         Assert.True(s.TileX > 6);
         Assert.Equal(7, s.TileY);
     }
+
+    // Two open fire doors side by side in a wall along y 8, with their frames at both edges of the tiles: a post 0.4 m wide between them.
+    private static GridView OpenFireDoors()
+    {
+        var view = new GridView();
+        for (int x = 1; x <= 20; x++)
+            if (x is not (5 or 6))
+                view.Solid(x, 8);
+        foreach (int x in new[] { 5, 6 })
+            foreach ((int south, int north) in new[] { (-128, -95), (95, 128) })
+            {
+                view.Box(x, 8, -128, south, -102, north, BoxKind.GateNorthSouth, (byte)x);
+                view.Box(x, 8, 102, south, 128, north, BoxKind.GateNorthSouth, (byte)x);
+            }
+        return view;
+    }
+
+    [Theory]
+    [InlineData(5 * 256 + 128)] // straight at the post
+    [InlineData(5 * 256 + 100)]
+    [InlineData(5 * 256 + 170)]
+    [InlineData(5 * 256 - 90)] // at the outer jamb
+    [InlineData(6 * 256 + 90)]
+    public void TheFrameOfAnOpenDoorDrawsOneInAndAsksNobody(int x)
+    {
+        GridView view = OpenFireDoors();
+        MotionState s = MotionState.AtTile(5, 5, 1);
+        s.X = x;
+        int ticks = 0;
+        for (; ticks < 40 && s.TileY < 10; ticks++)
+        {
+            (int fromX, int fromY) = (s.X, s.Y);
+            List<MotionEvent> events = Step(ref s, Frame(0, 127), Run, view);
+            Assert.DoesNotContain(events, e => e.Kind == MotionEventKind.Pressing);
+            Assert.Equal(0, s.PressTimer);
+            Assert.True(Math.Abs(s.X - fromX) <= 86 && Math.Abs(s.Y - fromY) <= 86, $"a jump from {fromX}, {fromY} to {s.X}, {s.Y}");
+        }
+        Assert.Equal(10, s.TileY);
+        Assert.InRange(ticks, 13, 19); // (five tiles at a run are 15)
+    }
+
+    [Fact]
+    public void WhoWalksSidewaysInsideADoorwayStopsAtItsFrame()
+    {
+        GridView view = OpenFireDoors();
+        MotionState s = MotionState.AtTile(5, 8, 1);
+        s.Y = 8 * 256 - 100; // beside the frame at the tile's south edge
+        for (int i = 0; i < 20; i++)
+            Assert.DoesNotContain(Step(ref s, Frame(127, 0), Run, view), e => e.Kind == MotionEventKind.Pressing);
+        Assert.Equal((5, 8 * 256 - 100), (s.TileX, s.Y));
+    }
 }

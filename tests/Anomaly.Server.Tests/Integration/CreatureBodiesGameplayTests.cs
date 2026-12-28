@@ -99,6 +99,35 @@ public class CreatureBodiesGameplayTests(ITestOutputHelper output)
         output.WriteLine($"{path} came as near as {Metres(w, beast, alice):0.00} m");
     }
 
+    // DV2015: with its own mind, on tg's debug map: she runs up the stairs at (23, 16, 7), and it does not stop at their foot.
+    [Fact]
+    public void A_hostile_creature_comes_after_a_player_up_the_stairs()
+    {
+        var config = new ServerConfig { Seed = 7, Console = false, StatusEveryTicks = 100000, Map = "multiz_debug", MapsFolder = MultizDebugBreachTests.RepoMaps() };
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 5, TimeoutSteps = 400 }, config, strict: false);
+        RealHeadlessWorld.Player p = w.Join("Alice");
+        var alice = (mob_living_carbon_human)w.MobOf(p);
+        mob_living_basic_bear bear = null;
+        Do(w, () =>
+        {
+            foreach (mob_living animal in Dm.each<mob_living>().Where(m => m != alice).ToList())
+                qdel(animal); // (the map's own: it would go for the nearest it sees)
+            Waiting.NoSleep(alice.forceMove(locate(23, 14, 7)));
+            bear = Dm.@new<mob_living_basic_bear>(locate(20, 14, 7));
+        });
+        w.Run(4);
+        Watch(w, bear, 20 * Second, alice, () => In(w, () => ReferenceEquals(((datum_ai_controller)bear.ai_controller).blackboard[BB_CURRENT_TARGET], alice)));
+        p.Yaw = 0; // north, up the flight and on
+        p.Keys = MoveKeys.Forward;
+        for (int i = 0; i < 10 * Second && !(StateOf(w, alice).Z == 8 && StateOf(w, alice).TileY >= 18); i++)
+            w.Run(1);
+        p.Keys = MoveKeys.None;
+        Assert.Equal(8, StateOf(w, alice).Z);
+        float hurt = In(w, () => Dm.num(alice.get_brute_loss()));
+        Watch(w, bear, 30 * Second, alice, () => StateOf(w, bear).Z == 8 && In(w, () => Dm.num(alice.get_brute_loss())) > hurt);
+        output.WriteLine($"it bit her on level 8 at {StateOf(w, bear).X / 256.0:0.00}, {StateOf(w, bear).Y / 256.0:0.00}");
+    }
+
     [Fact]
     public void The_client_draws_a_creature_on_one_smooth_way()
     {

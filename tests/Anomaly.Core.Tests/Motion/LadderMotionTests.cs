@@ -45,7 +45,9 @@ public class LadderMotionTests
         GridView view = new GridView().Ladder(5, 5);
         MotionState s = MotionState.AtTile(5, 5, 1);
         s.Y += LadderBody.Line - 20;
-        List<MotionEvent> events = Step(ref s, Frame(0, 0), Run, view);
+        var events = new List<MotionEvent>();
+        for (int i = 0; i < 6; i++)
+            events.AddRange(Step(ref s, Frame(0, 0), Run, view));
         (int fx, int fy) = LadderBody.Front(5, 5, Radius);
         Assert.Equal(fx, s.X);
         Assert.True(s.Y <= fy, $"pushed to {s.Y}");

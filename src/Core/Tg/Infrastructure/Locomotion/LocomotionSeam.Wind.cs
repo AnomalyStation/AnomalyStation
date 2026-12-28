@@ -151,6 +151,21 @@ public static partial class LocomotionSeam
         return FlightSeam.Float(thing, Math.Sin(radians), Math.Cos(radians), newtons < 0.1f ? 0 : MotionMath.TickDeciseconds / InertiaDelayFromRest(thing, newtons));
     }
 
+    /// <summary>
+    /// DEVIATION(DV2018): tg's singularity steps a tile when more than a second has passed since the last step, and drifts on that way, weightless, a tile every half second. Here
+    /// that is one motion: it goes that way as fast as both together take it, at the pace of all that walks here. False in a room without the seam: tg steps it.
+    /// </summary>
+    internal static bool Roam(atom_movable hole, float dir)
+    {
+        const double stepTicks = 21;
+        if (hole == null || World.CurrentOrNull is not { } world || Seam.Of(world) is not { Installed: true } seam)
+            return false;
+        int to = (int)dir;
+        (int x, int y) = ((to >> 2 & 1) - (to >> 3 & 1), (to & 1) - (to >> 1 & 1));
+        double way = Math.Sqrt(x * x + y * y);
+        return way > 0 && FlightSeam.Float(hole, x / way, y / way, (way / stepTicks + MotionMath.TickDeciseconds / InertiaDelayFromRest(hole)) * seam.SpeedScale);
+    }
+
     // What the wind or a pull takes hold of: a mob's own body, an exosuit's, its driver's for a vehicle that is driven, with what its speeds are scaled by; a thing by itself
     // (FlightSeam.Slides), at tg's own pace. No force for a mob that sits on something: that is pushed itself. False for what tg goes on to step, and for a body nothing holds
     // back (the dev noclip).

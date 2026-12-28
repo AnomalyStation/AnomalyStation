@@ -128,6 +128,21 @@ public class ArcPoseTests
     }
 
     [Fact]
+    public void AThingDeletedInFlightIsStillFoundOnItsWayToWhereItWas()
+    {
+        (ReplicaWorld world, PoseSource poses, ReplicaEntity wrench) = Standing(Wrench, Msg.State(4, 0, 4, 3));
+        var thrown = new FlightArc(10, 4f, 3f, 1, 20f, 0.6f, 0f, 0f, 0f);
+        Tell(world, 11, Flies(thrown, 4));
+        for (double tick = 10; tick < 12; tick += TicksPerFrame)
+            Draw(poses, wrench, tick);
+        Tell(world, 13, new EntityChange { Id = 4, Mask = NetField.X, X = 6 });
+        world.Apply(Msg.Delta(14, despawned: new[] { 4L }));
+        poses.Forget(4); // (the session's word at once; the entity layer draws it on until this tick)
+        for (double tick = 12; tick <= 14; tick += TicksPerFrame)
+            Assert.Equal(thrown.At(tick).X, Draw(poses, wrench, tick).X, 3);
+    }
+
+    [Fact]
     public void ASegmentThatStartsBetweenTwoFramesTakesOverWithoutAnEase()
     {
         var first = new FlightArc(10, 4f, 3f, 1, 0f, 0.1f, 0f, 0f, 0f, 0.1f, 0f, 1f);

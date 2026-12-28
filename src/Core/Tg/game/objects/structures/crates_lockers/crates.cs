@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 
 // M4a P3: the crate base (docs/ai/specs/m4a-ownership.md, P3's list for crates.dm). tear_manifest is translated beside the
 // list (the crate's attack_hand and after_open call it on every use; no crate has a manifest until cargo, M10). M8z slice C:
-// the climbing elements (D239), the elevation element (the client stands a mob on the crate's top, DV154 and DV818) and the
+// the climbing elements (D239), the elevation element (a body stands on the lid, or in the open crate: DV2016) and the
 // soapbox component (who stands on a crate speaks loud). Later: the trash cart, freezers' air (M4b), glitter and gold crates; gaps P4d: the market crate.
 
 // tg: code/game/objects/structures/crates_lockers/crates.dm:141

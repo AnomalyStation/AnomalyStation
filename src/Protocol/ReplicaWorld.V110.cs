@@ -121,6 +121,7 @@ public sealed partial class ReplicaWorld
         growth.Rekey(_airflow);
         growth.Rekey(_airflowVents);
         growth.Rekey(_cellGuess);
+        growth.Rekey(_coming);
 
         // The map the replica holds now: the new size, the levels' traits as the message has them, the old look and wall height.
         _map = new MapGrid

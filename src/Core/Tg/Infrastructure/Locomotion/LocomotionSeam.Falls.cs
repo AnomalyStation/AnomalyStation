@@ -1,6 +1,7 @@
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Motion;
+using Anomaly.Shapes;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
 
@@ -72,32 +73,18 @@ public static partial class LocomotionSeam
         VehicleBody = new(0f, MotionMath.VehicleRadius, true, 1);
 
     /// <summary>
-    /// DEVIATION(DV2012): tg lets a mob that stands on a table on to the next one: the table gives it TRAIT_ON_CLIMBABLE when it comes onto it. A body may also come there from something else that is
-    /// as high, or out of the air: it gets the trait when its feet are over all that may be climbed on that tile. True when it got it now.
+    /// DEVIATION(DV2012): whether a body off the floor goes over a thing that stands in tg's way: its feet are over all of it, or no more than a step lower. tg lets one
+    /// walk on only from a table to the next one.
     /// </summary>
-    private static bool StandsOver(World world, Capsule c, int x, int y)
+    internal static bool IsOver(atom_movable mover, atom_movable thing)
     {
-        if (c.State.Height <= 0 || HAS_TRAIT(c.Mob, TRAIT_ON_CLIMBABLE))
+        if (mover is not (mob_living or obj_vehicle) || World.CurrentOrNull is not World world || !TryGetState(world, mover.dm_id, out MotionState state, out MotionParams body)
+            || state.Height <= 0 || ShapeIndex.Of(world).Find(thing) is not { Stops: Stops.Everybody } solid)
             return false;
-        int feet = c.State.Height + (c.State.VelH == 0 ? MotionStep.StepUp : 0);
-        bool any = false;
-        foreach (WalkBox box in ShapeIndex.Of(world).WalkAt(x, y, c.State.Z).Boxes.Boxes)
-        {
-            if ((box.Kind & BoxKind.Climbed) == 0)
-                continue;
-            if (box.Top > feet)
+        int over = MotionStep.OverTop(Seam.Of(world).View, in state, in body);
+        foreach (ShapeBox box in solid.Walk)
+            if (box.Y1 > over || box.Y1 >= WalkTile.Full)
                 return false;
-            any = true;
-        }
-        if (any)
-            ADD_TRAIT(c.Mob, TRAIT_ON_CLIMBABLE, ELEMENT_TRAIT(typeof(datum_element_climb_walkable)));
-        return any;
-    }
-
-    // It got the trait for a move that did not come about.
-    private static void StandsNot(Capsule c, atom stood)
-    {
-        if (!QDELETED(c.Mob) && ReferenceEquals(c.Mob.loc, stood))
-            REMOVE_TRAIT(c.Mob, TRAIT_ON_CLIMBABLE, ELEMENT_TRAIT(typeof(datum_element_climb_walkable)));
+        return true;
     }
 }

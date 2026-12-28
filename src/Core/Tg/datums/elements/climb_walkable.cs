@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M8z slice C (D239): the whole file. A body walks over the tops of this element's structures (BoxKind.Climbed) and gets TRAIT_ON_CLIMBABLE for it
-// (LocomotionSeam.StandsOver); tg's own CanPass below stays the truth for the crossing's Move.
+// M8z slice C (D239): the whole file. A body with feet goes by how high they are (LocomotionSeam.IsOver, DV2012); tg's trait decides for all that has none.
 
 /// Allows objects that entered parent's tile to move freely through other objects with this component regardless of density
 // tg: code/datums/elements/climb_walkable.dm:2

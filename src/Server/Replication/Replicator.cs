@@ -1719,7 +1719,11 @@ public sealed partial class Replicator : IReplicator
     private ushort ShapeNumberOf(int x, int y, int z, bool solid, ushort flags)
     {
         WalkTile shape = _locomotion.ShapeAt(_world, x, y, z);
-        if (shape.Equals(WalkTile.Of(solid, CellFlags.FacesOf(flags)))) return 0;
+        return shape.Equals(WalkTile.Of(solid, CellFlags.FacesOf(flags))) ? (ushort)0 : ShapeNumberOf(shape);
+    }
+
+    private ushort ShapeNumberOf(WalkTile shape)
+    {
         if (_shapeNumbers.TryGetValue(shape, out ushort number)) return number;
         if (_shapes.Count >= Limits.MaxShapeEntries) return 0;
         _shapes.Add(shape);
@@ -1824,6 +1828,14 @@ public sealed partial class Replicator : IReplicator
         }
         foreach ((int x, int y, int z) in ShapeIndex.Of(_world).TakeReshaped())
             MarkCell(x, y, z);
+        int changes = 0;
+        foreach ((int x, int y, int z, WalkTile shape, long tick) in ShapeIndex.Of(_world).TakeComing())
+            if (tick - _delta.Tick is > 0 and <= byte.MaxValue and var ahead && _shapes.Count - _shapesBefore < Limits.MaxNewShapesPerDelta && ShapeNumberOf(shape) is > 0 and var number)
+            {
+                _delta.CellShapeChanged.Add(new CellShapeChange(x, y, z, number, (byte)ahead));
+                _mapChanged = true; // (who joins gets the table that the Deltas go on from)
+                changes++;
+            }
         for (int n = 0; n < _cellSweep; n++)
         {
             if (_cellCursor >= CellCount) _cellCursor = 0;
@@ -1832,9 +1844,9 @@ public sealed partial class Replicator : IReplicator
             _cellMarked[i] = true;
             _dirtyCells.Add(i);
         }
-        if (_dirtyCells.Count == 0) return 0;
+        if (_dirtyCells.Count == 0) return changes;
         _dirtyCells.Sort();
-        int changes = 0, done = 0;
+        int done = 0;
         for (; done < _dirtyCells.Count && changes < Limits.MaxCellChangesPerDelta - 8 && _delta.NewTurfTypes.Count < Limits.MaxNewTurfTypesPerDelta
             && _shapes.Count - _shapesBefore < Limits.MaxNewShapesPerDelta; done++)
         {

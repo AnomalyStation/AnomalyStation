@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tests.Tg.M2Locomotion.Creatures;
 /// <summary>DV2006: a creature walks with a body of its own, as wide as it looks, along the way tg's move loops give it, and never a whole tile at once.</summary>
 public class CreatureBodyTests
 {
-    private static AudioRoom Room(int width = 24, int height = 16, Action extras = null)
+    internal static AudioRoom Room(int width = 24, int height = 16, Action extras = null)
     {
         var r = new AudioRoom(width, height);
         r.In(() =>
@@ -24,27 +24,27 @@ public class CreatureBodyTests
         return r;
     }
 
-    private static T Make<T>(AudioRoom r, int x, int y) where T : mob_living, new()
+    internal static T Make<T>(AudioRoom r, int x, int y, int z = 1) where T : mob_living, new()
         => r.In(() =>
         {
-            var made = Dm.@new<T>(locate(x, y, 1));
+            var made = Dm.@new<T>(locate(x, y, z));
             if (made.ai_controller is datum_ai_controller mind)
                 Waiting.Detach(mind.set_ai_status(AI_STATUS_OFF)); // the test tells it where to go
             return made;
         });
 
-    private static MotionState StateOf(AudioRoom r, mob_living mob)
+    internal static MotionState StateOf(AudioRoom r, mob_living mob)
     {
         Assert.True(LocomotionSeam.TryGetState(r.World, mob.dm_id, out MotionState s, out _), "it has no body");
         return s;
     }
 
-    private static double Apart(AudioRoom r, mob_living a, mob_living b) => Math.Sqrt(Sq(StateOf(r, a).X - StateOf(r, b).X) + Sq(StateOf(r, a).Y - StateOf(r, b).Y)) / 128.0;
+    internal static double Apart(AudioRoom r, mob_living a, mob_living b) => Math.Sqrt(Sq(StateOf(r, a).X - StateOf(r, b).X) + Sq(StateOf(r, a).Y - StateOf(r, b).Y)) / 128.0;
 
-    private static double Sq(double v) => v * v;
+    internal static double Sq(double v) => v * v;
 
     // Steps the world until the condition holds; the creature must go on without a jump: no more than its speed in a tick, never slid over by tg.
-    private static List<MotionState> Walk(AudioRoom r, mob_living mob, int ticks, Func<bool> until, double mostTilesATick)
+    internal static List<MotionState> Walk(AudioRoom r, mob_living mob, int ticks, Func<bool> until, double mostTilesATick)
     {
         var way = new List<MotionState> { StateOf(r, mob) };
         for (int i = 0; i < ticks && !until(); i++)
@@ -54,14 +54,16 @@ public class CreatureBodyTests
             Assert.False(now.Slide.Active, $"tg moved {mob.type} a whole tile, from {was.TileX},{was.TileY} to {now.TileX},{now.TileY}");
             double made = Math.Sqrt(Sq(now.X - was.X) + Sq(now.Y - was.Y)) / 256;
             Assert.True(made <= mostTilesATick + 0.02, $"{mob.type} made {made:0.00} tiles in a tick");
-            Assert.True(ReferenceEquals(mob.loc, r.In(() => locate(now.TileX, now.TileY, 1))), "tg's tile is not the one under its middle");
+            (int x, int y, int z) = LocomotionSeam.Seam.Of(r.World).Capsules[mob.dm_id].Tile; // (the one beside its middle while it leans over a thing's tile)
+            Assert.True(ReferenceEquals(mob.loc, r.In(() => locate(x, y, z))) && Math.Abs(x - now.TileX) <= 1 && Math.Abs(y - now.TileY) <= 1 && z == now.Z,
+                $"tg has it on {mob.x},{mob.y},{mob.z}, its middle is over {now.X / 256.0:0.00}, {now.Y / 256.0:0.00}, {now.Z}");
             way.Add(now);
         }
         Assert.True(until(), $"{mob.type} did not get there: it stands at {way[^1].X / 256.0:0.00}, {way[^1].Y / 256.0:0.00}");
         return way;
     }
 
-    private static bool There(AudioRoom r, mob_living mob) => r.In(() => LocomotionSeam.IsThere(mob));
+    internal static bool There(AudioRoom r, mob_living mob) => r.In(() => LocomotionSeam.IsThere(mob));
 
     [Fact]
     public void EveryLivingThingHasABodyAsWideAsItLooks()

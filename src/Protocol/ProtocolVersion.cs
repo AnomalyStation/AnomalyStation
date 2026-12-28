@@ -305,7 +305,9 @@ public static class ProtocolVersion
     /// Version 130 (docs/ai/specs/protocol.md section 134; no new messages): the own motion state carries what the wind and gravity pulls carry the body along with
     /// (<see cref="Anomaly.Core.Motion.Flow"/>), in place of version 72's wind field and pull among the parameters, and a flight says how its speed changes over the ground
     /// (<c>FlightArc.ToX</c>, <c>ToY</c>, <c>RampTicks</c>), in place of its friction.
-    public const ushort Current = 130;
+    /// Version 131 (docs/ai/specs/protocol.md section 135; no new messages): four more kinds of boxes on a tile (<see cref="Anomaly.Core.Motion.BoxKind"/>): what carries
+    /// bodies without being in their way (a bed), what only stops things (a chair), and the frame of an open door.
+    public const ushort Current = 131;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

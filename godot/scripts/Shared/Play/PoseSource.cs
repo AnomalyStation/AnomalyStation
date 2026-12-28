@@ -210,11 +210,15 @@ public sealed class PoseSource : IPoseSource
             track.Way?.Clear();
         }
         track.Frame = _frame;
+        (float lift, bool followed) = (track.Lift, track.Shown && track.FollowBlend > 0);
         track.Has = Evaluate(entity, track, out track.Pose);
         if (track.Has)
             track.Pose = Carry(entity, track, track.Pose);
-        if (track.OnFeet && track.FollowBlend > 0)
-            track.Lift = FeetAt(track.Pose); // drawn behind its puller, not where its body is
+        if (track.OnFeet && track.FollowBlend > 0) // drawn behind its puller, not where its body is
+        {
+            float feet = FeetAt(track.Pose), most = (float)(DraggedLiftSpeed * _dt);
+            track.Lift = followed ? Math.Clamp(feet, lift - most, lift + most) : feet;
+        }
         // DEVIATION(DV1719): the own ridden vehicle's place is its rider's capsule: it is drawn where the own prediction is, not at the server's place a
         // round trip behind
         if (track.Has && IsFreeRide(entity) && OwnRides(entity.Id))
@@ -271,6 +275,9 @@ public sealed class PoseSource : IPoseSource
         long id = RiderPose.MountId(rider.State);
         return id != 0 && _replica.TryGet(id, out ReplicaEntity mount) && !mount.IsVisual && !PostureBits.IsBuckled(mount.State.Posture) ? mount : null;
     }
+
+    // How fast a dragged body goes up onto a bed or down from it, metres a second: faster than one is dragged up a flight of stairs.
+    private const double DraggedLiftSpeed = 8;
 
     // How high a body stands at the place it is drawn at (metres): on the stairs, on a table, on the floor.
     private float FeetAt(in RenderPose p)
@@ -363,7 +370,7 @@ public sealed class PoseSource : IPoseSource
         }
         if (entity.SampleCount > 0)
         {
-            // DV67: a tile-driven thing (an item pulled or thrown, the singularity, a ghost) is drawn by the own body's glide along its tiles
+            // DV67: a tile-driven thing (one on a conveyor, a ghost) is drawn by the own body's glide along its tiles
             // (by the time since it was last drawn: a thing out of sight for a while is not evaluated every frame)
             double since = track.Drift == null ? 0 : _clock - track.DriftClock;
             track.DriftClock = _clock;
@@ -371,13 +378,13 @@ public sealed class PoseSource : IPoseSource
             if (track.Drift == null && track.HadFlight)
             {
                 // DV416: from where its free motion left it to its tile
-                track.Drift = TileDrift.NewGlide(entity.TypePath);
+                track.Drift = TileDrift.NewGlide();
                 track.Drift.Start(track.FlightEnd.X - ownX, track.FlightEnd.Y - ownY, track.FlightEnd.Z);
             }
             track.HadFlight = false;
             // (a free motion that is announced but starts only after the drawn time: it stays where that starts, not on the tile the server has it on by now)
             (double toX, double toY, int toZ) = next.IsNone ? (state.X, state.Y, state.Z) : (next.X0 - ownX, next.Y0 - ownY, next.Z);
-            (float gx, float gy, int gz) = TileDrift.Step(track.Drift ??= TileDrift.NewGlide(entity.TypePath), toX, toY, toZ, since, state.GlideSize);
+            (float gx, float gy, int gz) = TileDrift.Step(track.Drift ??= TileDrift.NewGlide(), toX, toY, toZ, since, state.GlideSize);
             pose = new RenderPose(gx, gy, gz, state.Dir, BillboardMath.YawOfDir(state.Dir), UnsampledPosture(entity)); // a mob with an AI turns by its dir
             return true;
         }

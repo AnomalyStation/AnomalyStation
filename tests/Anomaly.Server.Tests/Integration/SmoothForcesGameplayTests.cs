@@ -53,8 +53,8 @@ public class SmoothForcesGameplayTests(ITestOutputHelper output)
         }
     }
 
-    // The way from its first to its last move is one motion: it never all but stops on the way, and its speed never changes at a blow.
-    private void AssertSmooth(string what, List<(double X, double Y)> way, double tiles)
+    // The way from its first to its last move is one motion: it never all but stops on the way, unless it `turns` round, and its speed never changes at a blow.
+    private void AssertSmooth(string what, List<(double X, double Y)> way, double tiles, bool turns = false)
     {
         List<double> paces = way.Zip(way.Skip(1), (a, b) => Math.Sqrt((b.X - a.X) * (b.X - a.X) + (b.Y - a.Y) * (b.Y - a.Y))).ToList();
         int first = paces.FindIndex(p => p > 1e-4), last = paces.FindLastIndex(p => p > 1e-4);
@@ -65,7 +65,7 @@ public class SmoothForcesGameplayTests(ITestOutputHelper output)
         output.WriteLine($"{what}: {length:0.0} tiles in {(last - first + 1) / 60.0:0.0} s, {slowest * 60:0.00} to {top * 60:0.00} tiles a second, jolt {jolt:0.0000}");
         output.WriteLine("  tiles a second, tick by tick: " + string.Join(" ", paces.GetRange(first, last - first + 1).Chunk(3).Select(c => $"{c.Average() * 60:0.0}")));
         Assert.True(length > tiles, $"{what} went {length:0.0} tiles");
-        Assert.True(slowest > usual / 3, $"{what} all but stopped on the way: {slowest * 60:0.00} where it mostly goes {usual * 60:0.00} tiles a second");
+        Assert.True(turns || slowest > usual / 3, $"{what} all but stopped on the way: {slowest * 60:0.00} where it mostly goes {usual * 60:0.00} tiles a second");
         Assert.True(jolt < MostJolt, $"{what} jerked: its pace changed by {jolt:0.000} tiles from one frame to the next");
     }
 
@@ -103,6 +103,29 @@ public class SmoothForcesGameplayTests(ITestOutputHelper output)
             AssertSmooth("the wrench", film.Ways[wrench.dm_id], 4);
             AssertSmooth("the locker", film.Ways[locker.dm_id], 4);
             BoxCollisionGameplayTests.SameOnBothSides(w, p, before);
+        }
+    }
+
+    [Fact]
+    public void A_black_hole_drifts_in_one_motion()
+    {
+        (RealHeadlessWorld w, RealHeadlessWorld.Player p, mob_living me) = BoxCollisionGameplayTests.Scene(2, 6, 17);
+        using (w)
+        {
+            Floor(w);
+            obj_singularity hole = In(w, () => Dm.@new<obj_singularity>(locate(16, 12, 1), 300f));
+            w.Run(8);
+            var film = new Film(w, p, hole);
+            double behind = 0;
+            for (int tick = 0; tick < 160; tick++)
+            {
+                w.Run(1);
+                if (film.Ways[hole.dm_id] is { Count: > 0 } way)
+                    behind = Math.Max(behind, Math.Max(Math.Abs(way[^1].X - hole.x), Math.Abs(way[^1].Y - hole.y)));
+            }
+            output.WriteLine($"at most {behind:0.00} tiles from the server's tile");
+            AssertSmooth("the hole", film.Ways[hole.dm_id], 4, turns: true);
+            Assert.True(behind < 1.3);
         }
     }
 

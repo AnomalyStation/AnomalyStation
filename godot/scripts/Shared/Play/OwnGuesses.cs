@@ -177,7 +177,7 @@ public sealed class OwnGuesses
         if (!_replica.IsSolid(press.ToX, press.ToY, z) || _replica.FacesOf(press.ToX, press.ToY, z) != 0 && _replica.ShapeAt(press.ToX, press.ToY, z).IsPane(press.Thing))
             return 0;
         (int fx, int fy) = TileFaces.Neighbour(press.ToX, press.ToY, press.Dir);
-        if (TileFaces.IsFaceBlocked(_replica.CollisionView, press.ToX, press.ToY, z, press.Dir) || _replica.IsSolid(fx, fy, z))
+        if (TileFaces.IsFaceBlocked(_replica.CollisionView, press.ToX, press.ToY, z, press.Dir) || _replica.IsSolid(fx, fy, z) || _replica.ShapeAt(fx, fy, z).StopsThings)
             return 0;
         long thing = 0;
         foreach (ReplicaEntity e in _replica.Entities)

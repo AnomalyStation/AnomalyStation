@@ -162,6 +162,9 @@ public partial class obj_structure_railing : obj_structure
         if (Dm.ge(leaving.move_force, MOVE_FORCE_EXTREMELY_STRONG))
             return null;
 
+        if (LocomotionSeam.IsOver(leaving, this)) // DEVIATION(DV2012): (from a table beside it)
+            return null;
+
         Waiting.NoSleep(leaving.Bump(this));
         return COMPONENT_ATOM_BLOCK_EXIT;
     }

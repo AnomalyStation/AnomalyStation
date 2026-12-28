@@ -1,10 +1,12 @@
 using System.Collections.Concurrent;
 using System.Linq;
+using System.Numerics;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Models;
 using Anomaly.Client.Shared.World;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
 using Anomaly.Protocol;
 using Anomaly.Shapes;
 
@@ -45,8 +47,8 @@ public static class AtomShapes
             return Stops.Nobody;
         var hit = new List<ShapePart>();
         PlanProbe probe = ProbeOf(world);
-        DrawnAs drawn = Hit(world, thing, probe, Around(world), hit);
-        return Walk(thing, on, probe, drawn, hit, into);
+        ModelPose.Surroundings around = Around(world);
+        return Walk(new ShapeIndex.Solid(thing) { On = on, Drawn = Hit(world, thing, probe, around, hit), Hit = hit, Density = thing.density }, probe, around, into);
     }
 
     /// <summary>DEVIATION(DV2010): the dir of plastic flaps that hang across the passage they are in, as a door would stand there (<see cref="DoorAxis"/>): SOUTH or EAST. More of them beside go on the row.</summary>
@@ -62,23 +64,50 @@ public static class AtomShapes
     /// <summary>What stays in the way where a door stands once it is open: the ends of its leaves.</summary>
     public static void WalkOpened(World world, obj_machinery_door door, List<ShapeBox> into)
     {
-        if (door.dm_loc_raw is not turf on)
-            return;
-        PlanEntity plan = PlanOf(door) with { IconState = "open" };
-        ThingLook look = LookOf(door);
-        look.State = "open";
-        var hit = new List<ShapePart>();
-        DrawnAs drawn = ThingShapes.Hit(plan, look, solid: false, ProbeOf(world), Around(world), hit);
-        WalkShapes.Of(PathOf(door), drawn, dense: false, CoversOf(door, on), WallLine.None, hit, into);
+        if (door.dm_loc_raw is turf on)
+            Walk(new ShapeIndex.Solid(door) { On = on, Drawn = DrawnAs.Piece }, ProbeOf(world), Around(world), into);
     }
 
-    internal static Stops Walk(atom_movable thing, turf on, PlanProbe probe, DrawnAs drawn, IReadOnlyList<ShapePart> hit, List<ShapeBox> into)
+    // A door's leaves as they stand once it is open, or shut. Bodies go by whether it lets them through (its density), not by how far its picture has slid.
+    private static List<ShapePart> LeavesOf(obj_machinery_door door, bool shut, PlanProbe probe, ModelPose.Surroundings around)
     {
+        string state = shut ? "closed" : "open";
+        ThingLook look = LookOf(door);
+        look.State = state;
+        var leaves = new List<ShapePart>();
+        ThingShapes.Hit(PlanOf(door) with { IconState = state }, look, shut, probe, around, leaves);
+        return leaves;
+    }
+
+    internal static Stops Walk(ShapeIndex.Solid solid, PlanProbe probe, ModelPose.Surroundings around, List<ShapeBox> into)
+    {
+        (atom_movable thing, turf on, DrawnAs drawn, IReadOnlyList<ShapePart> hit) = (solid.Thing, solid.On, solid.Drawn, solid.Hit);
         if (thing is obj_structure_fluff_airlock_filler { filled_airlock: not null })
             return Stops.Nobody; // the leaves of its two tiles wide airlock reach over it
-        bool dense = Dm.truthy(thing.density) || LocomotionSeam.StopsTheStanding(thing);
+        bool dense = solid.Density != 0 || LocomotionSeam.StopsTheStanding(thing);
+        if (drawn == DrawnAs.Piece && thing is obj_machinery_door door)
+            hit = LeavesOf(door, dense, probe, around);
         ShapeBox covers = hit.Count == 0 && Dm.truthy(Dm.bitand(thing.flags_1, Defines.ON_BORDER_1)) ? WalkShapes.Edge((int)on.x, (int)on.y, Dir(thing.dir)) : CoversOf(thing, on);
-        return WalkShapes.Of(PathOf(thing), drawn, dense, covers, dense && drawn == DrawnAs.Model ? LineAt((int)on.x, (int)on.y, (int)on.z, probe) : WallLine.None, hit, into);
+        Stops stops = WalkShapes.Of(PathOf(thing), drawn, dense, covers, dense && drawn == DrawnAs.Model ? LineAt((int)on.x, (int)on.y, (int)on.z, probe) : WallLine.None, hit, into);
+        if (stops != Stops.Nobody && drawn != DrawnAs.Piece && LocomotionSeam.IsStoodOn(thing))
+            for (int i = 0; i < into.Count; i++)
+                into[i] = into[i] with { Y1 = HeightOn(solid, into[i].Y1) };
+        return stops;
+    }
+
+    // How high one stands on a thing: where the middle of its tile meets it from above, on the seat of a bed and not on its headboard, inside an open crate.
+    // shortcut: one point for the whole thing, a curved transit tube is higher at its ends; a box for each step of its top once one is to walk along such a thing
+    private static int HeightOn(ShapeIndex.Solid solid, int highest)
+    {
+        const float over = 100f;
+        if (solid.Hit.Count == 0)
+            return solid.Picture is { } picture ? Math.Min((int)MathF.Round(picture.Height * ShapeBox.UnitsPerMetre), WalkTile.Full - 1) : highest;
+        var from = new Vector3((solid.On.x - 0.5f) * TileSpace.TileSize, over, -(solid.On.y - 0.5f) * TileSpace.TileSize);
+        float nearest = float.MaxValue;
+        foreach (ShapePart part in solid.Hit)
+            if (part.Hit(from, -Vector3.UnitY, over, out float t, out _) && t < nearest)
+                nearest = t;
+        return nearest == float.MaxValue ? highest : Math.Max(0, (int)MathF.Round((over - nearest) * ShapeBox.UnitsPerMetre));
     }
 
     private static WallLine LineAt(int x, int y, int z, PlanProbe probe)

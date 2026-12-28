@@ -405,6 +405,34 @@ public class MultiZGameplayTests
             Assert.Equal(0f, Dm.num(((mob_living)own).get_brute_loss()));
     }
 
+    [Fact]
+    public void ACratePulledUpTheStairsComesAlong()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 5, TimeoutSteps = 400 }, MapJoinTests.MapConfig("multiz", Fixture()), strict: false);
+        RealHeadlessWorld.Player p = w.Join("Climber");
+        var own = (mob_living)w.MobOf(p);
+        obj_structure_closet_crate crate;
+        using (w.World.Enter())
+        {
+            Dm.@new<obj_structure_stairs_north>(locate(3, 3, 1));
+            Waiting.NoSleep(own.forceMove(locate(3, 2, 1)));
+            crate = Dm.@new<obj_structure_closet_crate>(locate(2, 2, 1));
+            Waiting.NoSleep(own.start_pulling(crate));
+        }
+        w.Run(40);
+        p.Yaw = 0; // north
+        p.Keys = MoveKeys.Forward;
+        for (int i = 0; i < 80 && w.ServerState(p).Z != 2; i++)
+            w.Run(1);
+        w.Run(4);
+        p.Yaw = -Math.PI / 2; // east
+        w.Run(40);
+        p.Keys = MoveKeys.None;
+        w.Run(20);
+        Assert.Same(crate, own.pulling);
+        Assert.Equal((2f, 2f), (own.z, crate.z));
+    }
+
     private static string RepoMaps()
     {
         for (string dir = AppContext.BaseDirectory; dir != null; dir = Path.GetDirectoryName(dir))

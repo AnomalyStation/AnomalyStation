@@ -15,7 +15,7 @@ namespace Anomaly.Core.Tg;
 // filled at Initialize, examine, the tap opened with a wrench and its leak, the hand and item paths. M5 slice 7: take_damage and atom_deconstruct
 // (both reach boom). Gaps F1: knock_down and boom's chem_splash. Gaps AS1: the rigged assembly (IsSpecialAssembly, rig_boom, the
 // assembly holder with an igniter attached in item_interaction and taken off in attack_hand); the elevation
-// element (the client stands a climber on the tank's top, DV154, DV818). The wall dispensers (the pepper spray refiller, the virus food dispenser) came with gaps SE1; the water cooler, the irish keg, the
+// element (a body stands on the tank's top, DV2016). The wall dispensers (the pepper spray refiller, the virus food dispenser) came with gaps SE1; the water cooler, the irish keg, the
 // serving dish and the misspelt keg type came with gaps ST3. E15: the plumbing tank conversion and the plumbed tanks (:694-737). The var blocks are generated
 // (D111).
 

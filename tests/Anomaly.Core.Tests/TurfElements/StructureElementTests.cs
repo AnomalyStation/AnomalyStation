@@ -14,8 +14,8 @@ namespace Anomaly.Core.Tests.TurfElements;
 
 /// <summary>
 /// The structures' elements: elevation (elevation.dm) on the tables, racks, crates, safes, canisters and tanks with the traits it
-/// gives (what lava, foam and swimming read), the offset kept at zero on a solid tile where the client stands a climber on the
-/// model (DV818) and drawn elsewhere; the tables' turf traits (give_turf_traits.dm) and their removal by a flip; the soapbox
+/// gives (what lava, foam and swimming read), without tg's pixel shift, for the body itself stands on them (DV818); the tables' turf
+/// traits (give_turf_traits.dm) and their removal by a flip; the soapbox
 /// crate's loud speech; the indestructible mainframe's blocked tools; the shove into a locker and the knock that unlocks closets
 /// and airlocks; the loot crate's maintenance loot; the spraycan's slapcrafting; the shuttle ceiling a plated shuttle tile asks for.
 /// </summary>
@@ -53,7 +53,7 @@ public class StructureElementTests
             Assert.True(HAS_TRAIT(tile, TRAIT_TURF_IGNORE_SLIPPERY));
             Assert.True(HAS_TRAIT(tile, TRAIT_IMMERSE_STOPPED));
             Assert.True(HAS_TRAIT(bob, TRAIT_MOB_ELEVATED));
-            // DEVIATION(DV818): on the table's solid tile the client stands him on its top; the offset stays at zero
+            // DEVIATION(DV818): his body stands on its top; the offset stays at zero
             Assert.Equal(0f, ElevationLift(bob));
             Waiting.NoSleep(bob.forceMove(locate(6, 5, 1)));
             Assert.False(HAS_TRAIT(bob, TRAIT_MOB_ELEVATED));
@@ -89,7 +89,7 @@ public class StructureElementTests
     }
 
     [Fact]
-    public void TheShiftIsDrawnOnlyOffASolidTile()
+    public void TheShiftIsNotDrawnForTheBodyStandsThere()
     {
         var r = Room(15613);
         var crate = r.In(() => Dm.@new<obj_structure_closet_crate>(locate(5, 5, 1)));
@@ -99,13 +99,12 @@ public class StructureElementTests
         var tom = r.Dummy(7, 5);
         r.In(() =>
         {
-            // an open crate stays dense (dense_when_open): the client stands him on its top, the offset is zero
+            // solid (an open crate stays dense, dense_when_open) or not (a boulder platform)
             Assert.True(Dm.truthy(crate.density));
             Assert.True(HAS_TRAIT(bob, TRAIT_MOB_ELEVATED));
             Assert.Equal(0f, ElevationLift(bob));
-            // a boulder platform is no solid tile: the client draws no structure top there, so tg's 8 pixels are drawn
             Assert.True(HAS_TRAIT(tom, TRAIT_MOB_ELEVATED));
-            Assert.Equal(8f, ElevationLift(tom));
+            Assert.Equal(0f, ElevationLift(tom));
         });
         r.AssertNoRuntimes();
     }

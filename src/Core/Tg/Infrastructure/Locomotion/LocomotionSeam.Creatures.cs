@@ -48,16 +48,22 @@ public static partial class LocomotionSeam
         internal int FiredX, FiredY;
         internal long FiredAt;
 
-        // what it heads for until it looks again: the target itself (Direct) or a point of its path
+        // what it heads for until it looks again: the target itself (Direct) or a point of its way
         internal bool Direct;
         internal int AimX, AimY;
         internal long LookAt;
-        internal (int X, int Y) LookedFrom, LookedTo;
+        internal (int X, int Y) LookedFrom;
+        internal (int X, int Y, int Z) LookedTo;
 
-        // its path, the one it asked for, and where they lead (a jps loop has its own)
-        internal DmList Path, Asked;
-        internal (int X, int Y) PathTo, AskedTo;
+        // its way, which point of it is the next (the one before that is where it set out or has been), the tile it leads to, and whether the way to the next is a flight
+        // of stairs, a fall or a flight; the search for one, when it may ask again, and how often in a row there was none
+        internal List<WayPoint> Way;
+        internal int At;
+        internal (int X, int Y, int Z) WayTo;
+        internal bool Climbs;
+        internal WaySearch Search;
         internal long AskAt;
+        internal int Failed;
 
         // the side on which it goes round what is in its way (1 right, -1 left), and whether it gets on at all
         internal sbyte Side;
@@ -82,14 +88,15 @@ public static partial class LocomotionSeam
 
     // Where a walk leads now: a point, the body that stands there with its radius (0 for one that is in nobody's way), or a whole tile (Floor), which the creature may
     // be unable to enter (Solid, also for a thing that fills its tile).
-    private readonly record struct Goal(int X, int Y, long Body, int Radius, bool Solid, bool Floor)
+    internal readonly record struct Goal(int X, int Y, int Z, long Body, int Radius, bool Solid, bool Floor)
     {
         internal (int X, int Y) Tile => (MotionMath.TileOf(X), MotionMath.TileOf(Y));
+
+        internal (int X, int Y, int Z) Place => (MotionMath.TileOf(X), MotionMath.TileOf(Y), Z);
     }
 
     private const int LookTicks = 5; // it looks for its way again after so many ticks, or on another tile
-    private const int AskTicks = 20; // and asks for a path at most so often
-    private const int PathAhead = 8; // how many points of its path it looks ahead
+    private const int AskTicks = 20; // and searches for one at most so often
     private const int CheckTicks = 10; // how often it notices that it does not get on
     private const int RestTicks = 10; // how often a body is looked at that nothing moves
     private const int WakeTicks = 20; // and how long after a belt, a drift, the wind or a pull had it
@@ -166,19 +173,22 @@ public static partial class LocomotionSeam
     public static float BodyRadius(World world, long mobId)
     {
         Seam seam = Seam.Of(world);
-        return seam.Capsules.TryGetValue(mobId, out Capsule c) ? BodyRadius(c) : 0f;
+        return seam.Capsules.TryGetValue(mobId, out Capsule c) && c.LetsTo != long.MaxValue ? OwnRadius(c) : 0f;
     }
 
     /// <summary>The half width of a mob's body, tiles, in the way of others or not; a person's for one without a body.</summary>
     internal static float WidthOf(World world, atom_movable mob)
         => Seam.Of(world).Capsules.TryGetValue(mob.dm_id, out Capsule c) ? RadiusOf(c) : MotionMath.DefaultRadius;
 
-    private static float BodyRadius(Capsule c) => !Blocks(c.Mob) || c.YieldUntil != 0 ? 0f : c.Radius > 0f ? c.Radius : RadiusOf(c);
+    // In this tick: one that lets the others through does so from a tick on that the clients know ahead.
+    private static float BodyRadius(World world, Capsule c) => world.Tick >= c.LetsFrom && world.Tick < c.LetsTo ? 0f : OwnRadius(c);
+
+    private static float OwnRadius(Capsule c) => !Blocks(c.Mob) ? 0f : c.Radius > 0f ? c.Radius : RadiusOf(c);
 
     // Whether a creature's own step would take it onto ground it should not tread on (lava, a chasm); a charge, the wind, a shove and a drift do not ask.
     private static bool WalksIntoHarm(Capsule c, turf to, MotionEvents events, in MotionParams parameters)
         => c.Mob.client == null && c.Framed && c.Walk?.Kind != WalkKind.Charge && to != null && !events.Drifting && !c.State.Flow.Active
-            && !parameters.Belt.Active && !c.State.Lurch.Active && !IsSafe(c.Mob, to);
+            && !parameters.Belt.Active && !c.State.Lurch.Active && c.Walk is not { Climbs: true } && !IsSafe(c.Mob, to);
 
     private static bool StandsOnBelt(mob_living mob)
     {
@@ -193,7 +203,7 @@ public static partial class LocomotionSeam
     internal static bool Rests(World world, Capsule c)
     {
         mob_living mob = c.Mob;
-        if (mob.client != null || c.Walk != null || world.Tick <= c.WakeUntil || world.Tick < c.AsideUntil || c.YieldUntil != 0 || (world.Tick + c.Id) % RestTicks == 0)
+        if (mob.client != null || c.Walk != null || world.Tick <= c.WakeUntil || world.Tick < c.AsideUntil || world.Tick < c.LetsTo || (world.Tick + c.Id) % RestTicks == 0)
             return false;
         if (!c.OnGrid)
             return true;
@@ -402,16 +412,18 @@ public static partial class LocomotionSeam
 
     private static bool TryGoal(World world, Seam seam, Capsule c, Walk w, out Goal goal)
     {
-        goal = new Goal(w.X, w.Y, 0, 0, false, false);
-        return w.Target == null ? w.Owner == null : TryGoal(world, seam, c, w.Target, out goal);
+        goal = new Goal(w.X, w.Y, c.State.Z, 0, 0, false, false);
+        return w.Target == null ? w.Owner == null : TryGoal(world, seam, c, w.Target, out goal, levels: w.Kind == WalkKind.Way);
     }
 
-    private static bool TryGoal(World world, Seam seam, Capsule c, atom target, out Goal goal)
+    // (levels: also one on another level that a way may lead to)
+    private static bool TryGoal(World world, Seam seam, Capsule c, atom target, out Goal goal, bool levels = false)
     {
         goal = default;
         atom outer = Reach.Outermost(target);
-        if (QDELETED(target) || get_turf(outer) is not turf on || (int)on.z != c.State.Z)
+        if (QDELETED(target) || get_turf(outer) is not turf on || (int)on.z != c.State.Z && !(levels && AreJoined(world, (int)on.z, c.State.Z)))
             return false;
+        bool stands = false; // on the floor, beside whatever else is on its tile
         int x = (int)on.x * MotionMath.SubunitsPerTile, y = (int)on.y * MotionMath.SubunitsPerTile, radius = 0;
         long body = 0;
         if (outer is not atom_movable thing)
@@ -424,12 +436,12 @@ public static partial class LocomotionSeam
             (double east, double north, _, _, _) = Bodies.PlaceOf(world, thing);
             (x, y) = ((int)(east * 8), (int)(north * 8));
             if (seam.Capsules.TryGetValue(thing.dm_id, out Capsule other))
-                (body, radius) = (other.Id, other.State.Posture == Posture.Standing && Blocks(other.Mob) && Blocks(c.Mob) ? Subunits(RadiusOf(other)) : 0);
+                (body, radius, stands) = (other.Id, other.State.Posture == Posture.Standing && Blocks(other.Mob) && Blocks(c.Mob) ? Subunits(RadiusOf(other)) : 0, other.OnGrid && other.State.Height <= MotionStep.StepUp);
             else if (thing is obj_vehicle_sealed_mecha)
                 (body, radius) = (thing.dm_id, Subunits(MotionMath.MechRadius));
         }
         (int tx, int ty) = (MotionMath.TileOf(x), MotionMath.TileOf(y));
-        goal = new Goal(x, y, body, radius, (tx, ty, c.State.Z) != c.Tile && seam.Sees(c).IsSolid(tx, ty, c.State.Z), outer is turf);
+        goal = new Goal(x, y, (int)on.z, body, radius, !stands && (tx, ty, (int)on.z) != c.Tile && seam.Sees(c).IsSolid(tx, ty, (int)on.z), outer is turf);
         return true;
     }
 
@@ -440,6 +452,8 @@ public static partial class LocomotionSeam
     private static double Left(Capsule c, float near, in Goal goal)
     {
         double east = goal.X - c.State.X, north = goal.Y - c.State.Y;
+        if (goal.Z != c.State.Z)
+            return Length(east, north) + Math.Abs(goal.Z - c.State.Z) * MotionMath.SubunitsPerTile; // (it is not there before it is on that level)
         if (near >= 2f)
             return Length(east, north) - near * MotionMath.SubunitsPerTile;
         if (goal.Solid || goal.Floor && near >= 1f)
@@ -465,15 +479,17 @@ public static partial class LocomotionSeam
     /// </summary>
     internal static float TilesTo(atom pawn, atom target)
     {
-        if (!TryCreature(pawn as atom_movable, out World world, out Seam seam, out Capsule c) || target == null || !TryGoal(world, seam, c, target, out Goal goal))
+        if (!TryCreature(pawn as atom_movable, out World world, out Seam seam, out Capsule c) || target == null || !TryGoal(world, seam, c, target, out Goal goal, levels: true))
             return get_dist(pawn, target);
+        if (goal.Z != c.State.Z)
+            return Math.Max(2f, get_dist(pawn, target));
         RadiusOf(c);
         if (goal.Floor && !goal.Solid ? ReferenceEquals(c.Mob.loc, target) : Left(c, 0f, goal) <= Farther)
             return 0f;
         return Left(c, 1f, goal) <= Farther ? 1f : Math.Max(1.01f, (float)(Length(goal.X - c.State.X, goal.Y - c.State.Y) - Farther) / MotionMath.SubunitsPerTile);
     }
 
-    // Twice a second: one that does not get on tries the other side, then another path.
+    // Twice a second: one that does not get on tries the other side, then another way.
     private static void Check(World world, Capsule c, Walk w)
     {
         if (world.Tick < w.CheckAt)
@@ -487,100 +503,11 @@ public static partial class LocomotionSeam
         }
         w.Side = (sbyte)-w.Side;
         w.LookAt = 0;
-        if (++w.Stuck % 2 == 0)
-            (w.Path, w.AskAt) = (null, 0);
-    }
-
-    // The point to head for on the way to the goal: the goal itself when the body can go straight there, else the farthest point of its path that it can.
-    private static (int X, int Y) Next(World world, Seam seam, Capsule c, Walk w, in Goal goal)
-    {
-        (int, int) from = (c.State.TileX, c.State.TileY);
-        if (world.Tick >= w.LookAt || from != w.LookedFrom || goal.Tile != w.LookedTo || !w.Direct && Length(w.AimX - c.State.X, w.AimY - c.State.Y) < OnPoint)
+        if (++w.Stuck % 2 == 0 && w.Way != null)
         {
-            (w.LookAt, w.LookedFrom, w.LookedTo) = (world.Tick + LookTicks, from, goal.Tile);
-            CreatureView view = seam.Sees(c);
-            w.Direct = IsFree(view, c, goal.X, goal.Y, goal.Solid || goal.Radius > 0 ? StopOf(c, w.Near, goal) : 0, goal.Solid ? goal.Tile : null);
-            if (!w.Direct && !Along(world, view, c, w, goal.Tile))
-            {
-                // no way there: straight on until something stops it, which its AI may break; while a path is searched for it waits
-                w.Direct = w.Owner is not datum_move_loop_has_target_jps && w.Asked == null;
-                (w.AimX, w.AimY) = (c.State.X, c.State.Y);
-                if (!w.Direct)
-                    w.LookAt = world.Tick + 1;
-            }
+            LoseWay(w);
+            w.AskAt = 0;
         }
-        return w.Direct ? (goal.X, goal.Y) : (w.AimX, w.AimY);
-    }
-
-    // Along its path: the points behind it are dropped, and it heads for the farthest of the next ones it can go straight to.
-    private static bool Along(World world, CreatureView view, Capsule c, Walk w, (int X, int Y) to)
-    {
-        var jps = w.Owner as datum_move_loop_has_target_jps;
-        if (jps == null)
-        {
-            if (w.Asked is { Count: > 0 } answer)
-                (w.Path, w.PathTo, w.Asked) = (answer[1] as DmList, w.AskedTo, null);
-            if (w.Asked == null && world.Tick >= w.AskAt && (w.Path is not { Count: > 0 } || w.PathTo != to))
-                Ask(world, c, w, to);
-        }
-        DmList path = jps != null ? jps.movement_path : w.Path;
-        if (path == null)
-            return false;
-        int most = Math.Min(path.Count, PathAhead);
-        for (int i = most; i >= 1; i--)
-        {
-            if (!ReferenceEquals(path[i], c.Mob.loc))
-                continue;
-            path.Cut(1, i + 1);
-            most = Math.Min(path.Count, PathAhead);
-            break;
-        }
-        if (most == 0 || path[1] is not turf first || (int)first.z != c.State.Z)
-            return false;
-        (int X, int Y) aim = MiddleOf(first);
-        if (IsFree(view, c, aim.X, aim.Y, 0, null))
-        {
-            for (int i = 2; i <= most && path[i] is turf later && (int)later.z == c.State.Z; i++)
-            {
-                (int X, int Y) next = MiddleOf(later);
-                if (!IsFree(view, c, next.X, next.Y, 0, null))
-                    break;
-                aim = next;
-            }
-        }
-        else if (Math.Abs((int)first.x - c.State.TileX) > 1 || Math.Abs((int)first.y - c.State.TileY) > 1)
-        {
-            // pushed off its path, out of sight of it
-            if (jps != null)
-                jps.movement_path = null;
-            w.Path = null;
-            return false;
-        }
-        else
-        {
-            // a gap as wide as a tile, or a door that its push opens: first onto the middle line, then in
-            int loose = Math.Max(8, MotionMath.SubunitsPerTile / 2 - Subunits(c.Radius) - 4);
-            if ((int)first.y == c.State.TileY && Math.Abs(aim.Y - c.State.Y) > loose)
-                aim.X = c.State.X;
-            else if ((int)first.x == c.State.TileX && Math.Abs(aim.X - c.State.X) > loose)
-                aim.Y = c.State.Y;
-        }
-        (w.AimX, w.AimY) = aim;
-        return true;
-    }
-
-    private static (int X, int Y) MiddleOf(turf cell) => ((int)cell.x * MotionMath.SubunitsPerTile, (int)cell.y * MotionMath.SubunitsPerTile);
-
-    // tg's path search; its answer comes into the list, in a tick or a few.
-    private static void Ask(World world, Capsule c, Walk w, (int X, int Y) to)
-    {
-        w.AskAt = world.Tick + AskTicks;
-        if (SSpathfinder == null)
-            return;
-        DmList answer = Dm.list();
-        DmList then = Dm.list(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(pathfinding_finished), answer));
-        if (Dm.truthy(SSpathfinder.pathfind(c.Mob, w.Target, null, w.Near, c.Mob.get_access(), Dm.num(!HAS_TRAIT(c.Mob, TRAIT_SPACEWALK)), null, TRUE, DIAGONAL_REMOVE_CLUNKY, then)))
-            (w.Asked, w.AskedTo) = (answer, to);
     }
 
     // Away from the target: straight, or as near to that as there is room to go.
@@ -594,12 +521,12 @@ public static partial class LocomotionSeam
             w.Side = 1;
         double east = c.State.X - goal.X, north = c.State.Y - goal.Y, far = Length(east, north);
         (east, north) = far < 1 ? (0, 1) : (east / far, north / far);
-        CreatureView view = seam.Sees(c);
+        Wayfarer who = WhoOf(world, seam, c);
         foreach (int eighth in (ReadOnlySpan<int>)[0, 1, -1, 2, -2, 3, -3])
         {
             (double e, double n) = Turned(east, north, eighth * w.Side * Math.PI / 4);
             (int x, int y) = (c.State.X + (int)(e * MotionMath.SubunitsPerTile), c.State.Y + (int)(n * MotionMath.SubunitsPerTile));
-            if (!IsFree(view, c, x, y, 0, null))
+            if (!IsStraight(who, c, new WayGoal(x, y, c.State.Z)))
                 continue;
             (w.AimX, w.AimY) = (x, y);
             return (x, y);
@@ -637,26 +564,6 @@ public static partial class LocomotionSeam
         return true;
     }
 
-    // Whether the body can go straight to a point, or to <paramref name="until"/> before it: past everything solid, over no ground it should not tread on.
-    private static bool IsFree(CreatureView view, Capsule c, int x, int y, double until, (int X, int Y)? but)
-    {
-        double east = x - c.State.X, north = y - c.State.Y, far = Length(east, north), share = far <= until ? 0 : (far - until) / far;
-        (int endX, int endY) = (c.State.X + (int)(east * share), c.State.Y + (int)(north * share));
-        MotionParams body = BodyOf(c);
-        if (!MotionStep.IsFree(view, c.State.X, c.State.Y, endX, endY, c.State.Z, in body, but, c.State.Height))
-            return false;
-        (int X, int Y) tile = (c.State.TileX, c.State.TileY);
-        int steps = (int)Math.Ceiling(Length(endX - c.State.X, endY - c.State.Y) / (MotionMath.SubunitsPerTile / 4));
-        for (int i = 1; i <= steps; i++)
-        {
-            (int X, int Y) now = (MotionMath.TileOf(c.State.X + (endX - c.State.X) * i / steps), MotionMath.TileOf(c.State.Y + (endY - c.State.Y) * i / steps));
-            if (now != tile && !IsSafe(c.Mob, MapView.TurfAt(World.Current, now.X, now.Y, c.State.Z)))
-                return false;
-            tile = now;
-        }
-        return true;
-    }
-
     private static bool IsSafe(mob_living mob, turf ground) => ground != null && Dm.truthy(ground.can_cross_safely(mob));
 
     private static double Length(double x, double y) => Math.Sqrt(x * x + y * y);
@@ -677,7 +584,7 @@ public static partial class LocomotionSeam
         => World.CurrentOrNull is World world && Seam.Of(world).Capsules.TryGetValue(mob.dm_id, out Capsule c) && c.Touching;
 
     private const int AsideTicks = 6; // a creature that steps aside does so for 0.3 s
-    private const int YieldTicks = 10; // one that still stands in the way after 0.5 s lets the other through
+    private const int YieldTicks = 10; // one that still stands in the way after 0.5 s lets the other through; it says so Flow.Period ticks ahead
 
     // Where tg swaps two that meet, the one that has a mind of its own steps out of the other's way; when it cannot, it lets the other pass. (A body a player has left
     // stands where it is, as any other player's.)
@@ -690,8 +597,12 @@ public static partial class LocomotionSeam
         if (tick > other.MetAt + YieldTicks * 2)
             other.MetSince = tick;
         other.MetAt = tick;
-        if (tick - other.MetSince >= YieldTicks)
-            other.YieldUntil = tick + YieldTicks;
+        if (tick - other.MetSince >= YieldTicks - Flow.Period)
+        {
+            if (tick >= other.LetsTo)
+                (other.LetsFrom, other.LetsTo) = (tick + Flow.Period, long.MaxValue);
+            other.YieldUntil = tick + Flow.Period + YieldTicks;
+        }
         if (tick < other.AsideUntil)
             return;
         double x = other.State.X - c.State.X, y = other.State.Y - c.State.Y, far = Length(x, y), across = x * c.Frame.MoveY - y * c.Frame.MoveX;
@@ -706,7 +617,7 @@ public static partial class LocomotionSeam
     // A body that let others through is in their way again once nobody stands in it.
     private static void StopYielding(World world, Seam seam, Capsule c)
     {
-        if (c.YieldUntil == 0 || world.Tick <= c.YieldUntil)
+        if (c.LetsTo != long.MaxValue || world.Tick <= c.YieldUntil)
             return;
         int r = Subunits(c.Radius);
         foreach (Capsule o in seam.Near(c.State.X, c.State.Y, c.State.Z, r + Subunits(Widest)))
@@ -714,7 +625,7 @@ public static partial class LocomotionSeam
             if (o != c && o.State.Posture == Posture.Standing && Blocks(o.Mob) && Length(o.State.X - c.State.X, o.State.Y - c.State.Y) < r + Subunits(o.Radius))
                 return;
         }
-        c.YieldUntil = 0;
+        c.LetsTo = world.Tick + Flow.Period;
     }
 
     // What stands in a creature's way: as the common view, but it asks what this creature may pass (a mouse runs under a table).

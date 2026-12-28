@@ -777,6 +777,8 @@ public sealed partial class ReplicaEntity
             next = next with { PosX = x * MotionMath.SubunitsPerTile, PosY = y * MotionMath.SubunitsPerTile };
         if (next.HasPos && z != _state.Z)
             next = OnLevel(next, tick);
+        if (next.Radius != _state.Radius)
+            (_radiusWas, _radiusTick) = (_state.Radius, tick);
         if (next.Flight != _state.Flight)
             KeepFlight(tick); // version 81: the segment it replaces is drawn until the new one starts
         _state = next;

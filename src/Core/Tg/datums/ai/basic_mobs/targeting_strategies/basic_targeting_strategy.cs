@@ -41,7 +41,7 @@ public partial class datum_targeting_strategy_basic : datum_targeting_strategy
 
         if (!isturf(living_mob.loc))
             return FALSE;
-        if (isturf(the_target.loc) && living_mob.z != the_target.z) // z check will always fail if target is in a mech or pawn is shapeshifted or jaunting
+        if (isturf(the_target.loc) && !LocomotionSeam.SharesLevels(living_mob, the_target)) // DEVIATION(DV2015): or on a level its way leads to; z check will always fail if target is in a mech or pawn is shapeshifted or jaunting
             return FALSE;
 
         if (isobj(the_target.loc))
@@ -107,7 +107,8 @@ public partial class datum_targeting_strategy_basic : datum_targeting_strategy
         else //Not a type of thing we can target
             return FALSE;
 
-        if (!Dm.truthy(ignore_sight) && !Dm.truthy(can_see(living_mob, the_target, vision_range))) //Sight check goes last, it's by far the most expensive
+        if (!Dm.truthy(ignore_sight) && !Dm.truthy(can_see(living_mob, the_target, vision_range)) //Sight check goes last, it's by far the most expensive
+            && !LocomotionSeam.Follows(living_mob, the_target)) // DEVIATION(DV2015)
             return FALSE;
         return TRUE;
     }

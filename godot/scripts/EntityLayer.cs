@@ -423,6 +423,9 @@ public partial class EntityLayer : Node3D
     /// <summary>How far the picture of the entity <paramref name="id"/> is raised by its own pixel_z (metres, as last drawn: a stool's sitter), so the own eye rises with it.</summary>
     public float SeatLiftOf(long id) => _entries.TryGetValue(id, out Entry e) ? e.SeatLift : 0f;
 
+    /// <summary>How far the picture of a body is raised over its feet (metres, as last drawn): on a stool, on the back of another mob, in the air. What it carries is as much higher.</summary>
+    internal float PictureLiftOf(ReplicaEntity body) => _entries.TryGetValue(body.Id, out Entry e) && e.Entity == body ? e.SeatLift + e.RiderLift + e.Hover : 0f;
+
     /// <summary>Places every entity at <paramref name="renderTick"/>.</summary>
     public void Update(double renderTick, double nowSeconds, long ownId, bool hideOwn, bool showNames)
     {
@@ -1013,7 +1016,7 @@ public partial class EntityLayer : Node3D
     }
 
     /// <summary>tg's gravitational singularity (singularity.dm): its picture with a lensing disc behind it (<see cref="SingularityLens"/>, DV50).</summary>
-    public const string SingularityType = SingularityDrift.Type;
+    internal static bool IsSingularity(string typePath) => typePath != null && PropKinds.Is(typePath, "/obj/singularity");
 
     // M8z (D237): tg's point arrow and its hologram (/obj/effect/temp_visual/point, point/holo), and the height its picture's bottom is drawn at
     private const string PointArrowType = StaticPropRule.PointArrowPrefix;
@@ -1463,7 +1466,7 @@ public partial class EntityLayer : Node3D
             e.Billboard.At = new Vector3(0, -(float)(e.Billboard.Rect.Bottom + e.Billboard.Rect.Top) / 2f, 0);
         if (e.Entity.IsMob() && now - e.HitStart < 0.3)
             e.Billboard.At += Vector3.Right * (float)(Math.Sin((now - e.HitStart) * 65) * 0.1 * Math.Exp(-(now - e.HitStart) * 12));
-        if (e.Entity.TypePath != null && e.Entity.TypePath.StartsWith(SingularityType, StringComparison.Ordinal))
+        if (IsSingularity(e.Entity.TypePath))
         {
             // DV50: the singularity's lensing disc, behind its picture's middle
             SpriteRect drawn = e.Billboard.Rect;
@@ -3052,9 +3055,9 @@ public partial class EntityLayer : Node3D
         _list.Add(entry);
     }
 
-    private readonly List<Entry> _landing = new(); // deleted shots still flying to their last place (Remove)
+    private readonly List<Entry> _landing = new(); // deleted things still flying to their last place (Remove)
 
-    // The deleted shots the render tick reached the last place of go now (one taken over by a new entity of its id is already gone).
+    // The deleted things the render tick reached the last place of go now (one taken over by a new entity of its id is already gone).
     private void DropLanded()
     {
         for (int i = _landing.Count - 1; i >= 0; i--)
@@ -3064,8 +3067,10 @@ public partial class EntityLayer : Node3D
             if (still && _renderTick < e.LandsAt)
                 continue;
             _landing.RemoveAt(i);
-            if (still)
-                Remove(e.Entity, false);
+            if (!still)
+                continue;
+            Remove(e.Entity, false);
+            Poses?.Forget(e.Entity.Id);
         }
     }
 
@@ -3081,14 +3086,16 @@ public partial class EntityLayer : Node3D
                 (_host as MapRenderer ?? _map)?.ReleaseVisual(visual.AbsorbedBy, entity.Id);
             return;
         }
-        // A flying shot is drawn at the render tick, behind its newest place: deleted now it vanished short of what it hit, in the air.
-        // It flies on to its last place and goes when the render tick reaches it (DropLanded).
-        if (letLand && _entries.TryGetValue(entity.Id, out Entry flying) && flying.ShotLine.HasValue && entity.SampleCount > 0
-            && _renderTick < entity.Sample(0).Tick)
+        // What flies is drawn at the render tick, behind its newest place: deleted now it vanished short of what it hit (a shot), or of the black hole
+        // that ate it. It flies on to its last place and goes when the render tick reaches it (DropLanded).
+        if (letLand && _entries.TryGetValue(entity.Id, out Entry flying) && !entity.IsOwn)
         {
-            flying.LandsAt = entity.Sample(0).Tick;
-            _landing.Add(flying);
-            return;
+            flying.LandsAt = flying.ShotLine.HasValue && entity.SampleCount > 0 ? entity.Sample(0).Tick : entity.State.Flight.IsMoving && _replica != null ? _replica.Tick : 0;
+            if (_renderTick < flying.LandsAt)
+            {
+                _landing.Add(flying);
+                return;
+            }
         }
         _throws.Forget(entity.Id);
         using (Dev.FrameProbe.Scope("map/OnDespawned"))
@@ -3426,7 +3433,7 @@ public partial class EntityLayer : Node3D
         public Color ShotColour;
         public long ShotLineTick; // the tick the shot's line last turned (a ricochet): its places before it are on the old line (FlyShot)
         public ShotState? ShotLine; // the line the shot was last drawn on: a new one is a turn in flight (a ricochet)
-        public double LandsAt; // a deleted shot's last tick: it is drawn flying until the render tick reaches it
+        public double LandsAt; // a deleted flying thing's last tick: it is drawn flying until the render tick reaches it
         public Vector3 ShotFromMuzzle; // D285: an own bolt's start, from its line's start to the first-person muzzle
         public bool ShotMuzzleKnown; // ShotFromMuzzle was found (once, when the shot is first drawn)
         public bool ShotTurned; // the shot's line turned in flight (ShotFlight)

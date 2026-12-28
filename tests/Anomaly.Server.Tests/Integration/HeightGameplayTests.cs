@@ -70,6 +70,8 @@ public class HeightGameplayTests(ITestOutputHelper output)
             Assert.InRange(lid, 70, 90); // 0.63 m
             Assert.Equal(floor + lid / 128.0, own.Look(), 3);
             Assert.Equal(floor + lid / 128.0, other.Look(), 3);
+            using (w.World.Enter())
+                Assert.Equal((0f, 0f), (me.pixel_y, me.pixel_z)); // (tg draws who is elevated higher than he stands; this body stands there)
             output.WriteLine($"onto the crate: at most {own.Most:F2} m a tick, for Bob {other.Most:F2}");
             Assert.InRange(own.Most, 0.01, 0.5);
             Assert.InRange(other.Most, 0.01, 0.2);

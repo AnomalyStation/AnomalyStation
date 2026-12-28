@@ -1835,11 +1835,12 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         }
         await set_airlock_state(AIRLOCK_OPENING, animated: TRUE, force_type: forced);
         object transparent_delay = animation_segment_delay(AIRLOCK_OPENING_TRANSPARENT);
+        object passable_delay = Dm.sub(animation_segment_delay(AIRLOCK_OPENING_PASSABLE), transparent_delay);
+        ShapeIndex.Foretell(this, shut: false, Dm.num(transparent_delay), Dm.num(passable_delay));
         await sleep(Dm.num(transparent_delay));
         await set_opacity(FALSE);
         if (Dm.truthy(multi_tile))
             await filler.set_opacity(FALSE);
-        object passable_delay = Dm.sub(animation_segment_delay(AIRLOCK_OPENING_PASSABLE), transparent_delay);
         await sleep(Dm.num(passable_delay));
         set_density(FALSE);
         if (Dm.truthy(multi_tile))
@@ -1944,6 +1945,8 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
             air_update_turf(TRUE, TRUE);
         }
         object unpassable_delay = animation_segment_delay(AIRLOCK_CLOSING_UNPASSABLE);
+        if (!Dm.truthy(air_tight))
+            ShapeIndex.Foretell(this, shut: true, Dm.num(unpassable_delay));
         await sleep(Dm.num(unpassable_delay));
         if (!Dm.truthy(air_tight))
         {

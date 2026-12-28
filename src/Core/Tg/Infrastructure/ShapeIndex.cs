@@ -41,10 +41,13 @@ public sealed class ShapeIndex
         /// <summary>The side a flight of stairs leads up to (<see cref="WalkTile.Rise"/>), 0 for anything else.</summary>
         internal byte Rise;
 
+        // Whether its boxes are among those of its tiles: it stops bodies or things, or it carries them.
+        internal bool Counts => Stops == Stops.Everybody || Boxes != BoxKind.None;
+
         // Whether bodies meet the same as they met of another.
         internal bool StandsLike(Solid other)
-            => Rise == (other?.Rise ?? 0) && (Stops != Stops.Everybody ? other == null || other.Stops != Stops.Everybody
-                : other != null && other.Stops == Stops.Everybody && Passes == other.Passes && Boxes == other.Boxes && Walk.SequenceEqual(other.Walk));
+            => Rise == (other?.Rise ?? 0) && Counts == (other?.Counts ?? false)
+                && (!Counts || Stops == other.Stops && Passes == other.Passes && Boxes == other.Boxes && Walk.SequenceEqual(other.Walk));
 
         /// <summary>The model it is drawn as, else null.</summary>
         internal ModelEntry Model => Drawn != DrawnAs.Model ? null : _model ??= ThingShapes.ModelOf(AtomShapes.LookOf(Thing));
@@ -79,8 +82,10 @@ public sealed class ShapeIndex
     private readonly HashSet<long> _rides = new();
     private readonly HashSet<(int X, int Y, int Z)> _rebuilt = new(); // tiles whose floor or wall is a new one
     private readonly Dictionary<long, (int X, int Y, int Z)> _holders = new(); // what keeps one over a hole (a lattice, a ladder, a lift), and on which tile
+    private readonly Dictionary<(int X, int Y, int Z), (WalkTile Shape, long Tick)> _coming = new(); // what tiles are about to be, and from which tick on
     private Hints _hints;
     private long _newest;
+    private WayGrid _ways;
 
     public ShapeIndex(World world)
     {
@@ -141,6 +146,15 @@ public sealed class ShapeIndex
         return false;
     }
 
+    /// <summary>Where creatures find room between the shapes: kept up from the first time one looks for a way.</summary>
+    internal WayGrid Ways => _ways ??= new WayGrid(LocomotionSeam.CollisionView(_world));
+
+    private void Reshape((int X, int Y, int Z) tile)
+    {
+        _reshaped.Add(tile);
+        _ways?.Forget(tile.X, tile.Y, tile.Z);
+    }
+
     /// <summary>The tiles on which bodies may meet something else than when this was last asked (the server sends those to the clients).</summary>
     public (int X, int Y, int Z)[] TakeReshaped()
     {
@@ -148,6 +162,45 @@ public sealed class ShapeIndex
         (int X, int Y, int Z)[] tiles = _reshaped.Count == 0 ? [] : _reshaped.ToArray();
         _reshaped.Clear();
         return tiles;
+    }
+
+    /// <summary>
+    /// A door begins to open or to shut, and after these waits of its own (tg's sleeps, in tenths of a second) it lets bodies through or stops them. How its tiles will be
+    /// then is worked out now: the server tells the clients ahead (<see cref="TakeComing"/>), so that one's own body goes through it in the same tick on both sides.
+    /// </summary>
+    internal static void Foretell(obj_machinery_door door, bool shut, params ReadOnlySpan<float> waits)
+    {
+        World world = World.Current;
+        long tick = world.Tick;
+        foreach (float wait in waits)
+            tick += Scheduler.TicksFromDeciseconds(wait);
+        ShapeIndex index = Of(world);
+        if (tick > world.Tick && index._hints != null) // (null: nobody has asked for shapes yet)
+            index.Foretell(door, shut, tick);
+    }
+
+    private void Foretell(obj_machinery_door door, bool shut, long tick)
+    {
+        Solid now = Find(door), then = Shape(door, AtomShapes.ProbeOf(_world), shut ? 1f : 0f);
+        foreach ((int x, int y, int z) in (now?.Tiles ?? []).Union(then?.Tiles ?? []))
+        {
+            if (MapView.TurfAt(_world, x, y, z) is not { } cell || Dm.truthy(cell.density))
+                continue;
+            List<Solid> there = At(x, y, z).Where(s => s.Thing != door).ToList();
+            if (then != null)
+                there.Add(then);
+            _coming[(x, y, z)] = (GroundOf(x, y, there, IsHole(cell, x, y, z)).Boxes, tick);
+        }
+    }
+
+    /// <summary>What doors said since this was last asked (<see cref="Foretell(obj_machinery_door, bool, ReadOnlySpan{float})"/>): how a tile will be, and from which tick on.</summary>
+    public (int X, int Y, int Z, WalkTile Shape, long Tick)[] TakeComing()
+    {
+        if (_coming.Count == 0)
+            return [];
+        var coming = _coming.Select(c => (c.Key.X, c.Key.Y, c.Key.Z, c.Value.Shape, c.Value.Tick)).ToArray();
+        _coming.Clear();
+        return coming;
     }
 
     private static Ground GroundOf(int x, int y, IReadOnlyList<Solid> there, bool hole)
@@ -161,7 +214,7 @@ public sealed class ShapeIndex
         {
             if (solid.Rise != 0 && ((int)solid.On.x, (int)solid.On.y) == (x, y))
                 rise = solid.Rise;
-            if (solid.Stops != Stops.Everybody)
+            if (!solid.Counts)
                 continue;
             foreach (ShapeBox box in solid.Walk)
             {
@@ -173,8 +226,8 @@ public sealed class ShapeIndex
         }
         if (boxes.Count == 0)
             return rise == 0 && !hole ? Ground.Empty : new Ground(new WalkTile([], hole, rise), []);
-        // tiles that look alike are to be alike, whatever came first
-        (WalkBox Box, atom_movable Thing)[] sorted = boxes.OrderBy(b => b.Box.West).ThenBy(b => b.Box.South).ThenBy(b => b.Box.East).ThenBy(b => b.Box.North)
+        // tiles that look alike are to be alike, whatever came first (what is in a body's way is not to be cut off)
+        (WalkBox Box, atom_movable Thing)[] sorted = boxes.OrderBy(b => (b.Box.Kind & (BoxKind.Low | BoxKind.Things)) != 0).ThenBy(b => b.Box.West).ThenBy(b => b.Box.South).ThenBy(b => b.Box.East).ThenBy(b => b.Box.North)
             .ThenBy(b => b.Box.Bottom).ThenBy(b => b.Box.Top).ThenBy(b => b.Box.Passes).ThenBy(b => b.Box.Kind).ToArray();
         var things = new List<atom_movable>();
         var all = new WalkBox[Math.Min(sorted.Length, MostBoxes)];
@@ -204,6 +257,9 @@ public sealed class ShapeIndex
             Refresh();
         return _things.GetValueOrDefault(thing.dm_id);
     }
+
+    /// <summary>Something of a thing changed that has no notice of its own (whether one stands on it).</summary>
+    internal void Changed(atom_movable thing) => _changed.Add(thing.dm_id);
 
     // Density has no change notice of its own.
     private void CheckDensity(Solid solid)
@@ -282,7 +338,7 @@ public sealed class ShapeIndex
             if (MapView.TurfAt(_world, tile.X, tile.Y, z) != null)
             {
                 _grounds.Remove((tile.X, tile.Y, z));
-                _reshaped.Add((tile.X, tile.Y, z));
+                Reshape((tile.X, tile.Y, z));
             }
     }
 
@@ -333,10 +389,10 @@ public sealed class ShapeIndex
                 _grounds.Remove(tile);
             }
         }
-        if (now == null ? before is { Stops: Stops.Everybody } or { Rise: not 0 } : !now.StandsLike(before))
+        if (now == null ? before is { Counts: true } or { Rise: not 0 } : !now.StandsLike(before))
         {
-            _reshaped.UnionWith(before?.Tiles ?? []);
-            _reshaped.UnionWith(now?.Tiles ?? []);
+            Array.ForEach(before?.Tiles ?? [], Reshape);
+            Array.ForEach(now?.Tiles ?? [], Reshape);
         }
         if (beside == null || before?.Kind == now?.Kind && ReferenceEquals(before?.On, now?.On))
             return;
@@ -345,11 +401,12 @@ public sealed class ShapeIndex
                 NoteAround((int)on.x, (int)on.y, (int)on.z, beside);
     }
 
-    private Solid Shape(atom_movable thing, PlanProbe probe)
+    // (density: as if it were that)
+    private Solid Shape(atom_movable thing, PlanProbe probe, float? density = null)
     {
         if (thing is not obj || thing is obj_vehicle_sealed_mecha || LocomotionSeam.RidesFree(thing) || thing.dm_loc_raw is not turf on)
             return null;
-        var solid = new Solid(thing) { On = on, Density = thing.density };
+        var solid = new Solid(thing) { On = on, Density = density ?? thing.density };
         var hit = new List<ShapePart>();
         if (AtomShapes.IsSeen(thing))
         {
@@ -359,17 +416,22 @@ public sealed class ShapeIndex
             if (solid.Drawn == DrawnAs.Piece && PropKinds.Is(AtomShapes.PathOf(thing), "/obj/machinery/door") && DoorAnimation.OwnSolid(state) == null)
                 solid.TileWasSolid = LocomotionSeam.IsSolid(_world, (int)on.x, (int)on.y, (int)on.z);
         }
+        solid.Hit = hit.ToArray();
         var walk = new List<ShapeBox>();
-        solid.Stops = AtomShapes.Walk(thing, on, probe, solid.Drawn, hit, walk);
+        solid.Stops = AtomShapes.Walk(solid, probe, _around, walk);
         solid.Rise = thing is obj_structure_stairs stairs ? RiseOf(stairs, on) : (byte)0;
         if (hit.Count == 0 && walk.Count == 0 && solid.Rise == 0)
             return null;
-        if (solid.Stops == Stops.Everybody)
+        bool carries = walk.Count > 0 && LocomotionSeam.IsStoodOn(thing);
+        solid.Boxes = solid.Stops switch
         {
-            solid.Boxes = LocomotionSeam.KindOf(thing);
+            Stops.Everybody => (thing is obj_machinery_door && solid.Density == 0 ? GateOf(thing, walk) : LocomotionSeam.KindOf(thing)) | (carries ? BoxKind.Climbed : 0),
+            Stops.Things => BoxKind.Things | (carries ? BoxKind.Low : 0),
+            _ => carries ? BoxKind.Low : BoxKind.None,
+        };
+        if (solid.Counts)
             solid.Passes = (ushort)((int)thing.pass_flags_self & ~((int)Defines.LETPASSTHROW | (int)Defines.LETPASSCLICKS));
-        }
-        (solid.Hit, solid.Walk) = (hit.ToArray(), walk.ToArray());
+        solid.Walk = walk.ToArray();
         var tiles = new HashSet<(int, int, int)>();
         if (solid.Rise != 0)
             tiles.Add(((int)on.x, (int)on.y, (int)on.z));
@@ -383,6 +445,10 @@ public sealed class ShapeIndex
         solid.Tiles = tiles.ToArray();
         return solid;
     }
+
+    // Which way one goes through an open door, by the ends of its leaves: the first two stand across it. An open windoor has one, on the side it faces.
+    private static BoxKind GateOf(atom_movable door, List<ShapeBox> ends)
+        => (ends.Count > 1 ? ends[0].X0 != ends[1].X0 : Dm.num(door.dir) is Dm.NORTH or Dm.SOUTH) ? BoxKind.GateNorthSouth : BoxKind.GateEastWest;
 
     // The side a flight leads up to: the last of its row does (tg's isTerminator). Without a level over it, it is a flat picture.
     private byte RiseOf(obj_structure_stairs stairs, turf on)

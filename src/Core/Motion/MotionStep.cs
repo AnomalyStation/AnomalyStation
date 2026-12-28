@@ -445,7 +445,7 @@ public static partial class MotionStep
             state.Flow = state.Flow.Stopped(flowX * wishX > 0 && body.X == x0, flowY * wishY > 0 && body.Y == y0); // (not when he runs into something against it)
 
         int presses = body.Air ? 0 : Pressed(body.X, body.Y, body.Near, stopped[..stops], pressX, pressY);
-        if (presses == 1)
+        if (presses == 1 || presses > 1 && IsGate(in body.Near[stopped[0]]) && IsGate(in body.Near[stopped[1]])) // (between two open doors: into the one it is deeper at)
             CentreOnDoor(x0, y0, ref body, stopped[0], pressX, pressY, Math.Max(Math.Abs(wishX), Math.Abs(wishY)), events);
         (state.X, state.Y, state.Height) = (body.X, body.Y, body.Height);
         if (body.Air)
@@ -759,9 +759,14 @@ public static partial class MotionStep
 
     // One timer serves every side: a press whose timer ran out raises an event per pressed thing (north/south first) and resets the timer to tg's move delay. Without
     // an event buffer (the predictor) the timer runs all the same.
-    private static void AddPresses(ref MotionState state, ReadOnlySpan<Obstacle> near, ReadOnlySpan<int> pressed, int wishX, int wishY, short moveDelayTicks, MotionEvents events)
+    private static void AddPresses(ref MotionState state, ReadOnlySpan<Obstacle> near, Span<int> pressed, int wishX, int wishY, short moveDelayTicks, MotionEvents events)
     {
-        if (pressed.Length == 0 || state.PressTimer > 0)
+        int answers = 0;
+        foreach (int i in pressed)
+            if (!IsGate(in near[i]))
+                pressed[answers++] = i;
+        pressed = pressed[..answers];
+        if (answers == 0 || state.PressTimer > 0)
             return;
         if (events != null)
             foreach (byte dir in PressOrder)
@@ -774,14 +779,17 @@ public static partial class MotionStep
         state.PressTimer = Math.Max((short)1, moveDelayTicks);
     }
 
+    private static bool IsGate(in Obstacle one) => (one.Kind & (BoxKind.GateNorthSouth | BoxKind.GateEastWest)) != 0;
+
     // DEVIATION(DV915): a capsule pressing a door does not slide along it while it opens: across the way through it moves from where it started toward the middle of the
-    // door's tile, at most `speed` a tick. tg's mob stands on the tile before the door, so it walks straight in once the door opens.
+    // door's tile, at most `speed` a tick. tg's mob stands on the tile before the door, so it walks straight in once the door opens. The frame of an open one draws it in
+    // the same way, so nobody is held up by the post between two doors of a corridor.
     private static void CentreOnDoor(int x0, int y0, ref Body body, int pressed, int wishX, int wishY, int speed, MotionEvents events)
     {
         Obstacle door = body.Near[pressed];
-        if ((door.Kind & BoxKind.Door) == 0)
-            return;
         bool northSouth = DirTo(in door, body.X, body.Y, wishX, wishY) is MotionDir.North or MotionDir.South;
+        if ((door.Kind & (BoxKind.Door | (northSouth ? BoxKind.GateNorthSouth : BoxKind.GateEastWest))) == 0)
+            return;
         int from = northSouth ? x0 : y0, now = northSouth ? body.X : body.Y, middle = (northSouth ? door.TileX : door.TileY) * MotionMath.SubunitsPerTile;
         int left = from + Math.Clamp(middle - from, -speed, speed) - now;
         Span<int> stopped = [];
