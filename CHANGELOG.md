@@ -9,6 +9,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- A table flipped for the first time no longer disappears for a moment while the pictures of other things load.
+- The map editor frames a raised cobweb where it hangs, not the floor under it.
 - Sunlit walls in rooms two or more decks high no longer have a dark strip where one deck meets the next.
 - Sunlight on a wall under a ceiling no longer comes and goes as you walk toward it.
 

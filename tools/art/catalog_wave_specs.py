@@ -677,13 +677,15 @@ SPECS += [
     cabinet('filing_cabinet_white', 'filing_cabinet_white.glb', 'tallcabinet'),
     cabinet('employment_cabinet', 'employment_cabinet.glb', 'employmentcabinet'),
     cabinet('drawer_cabinet', 'drawer_cabinet.glb', 'chestdrawer'),
-    # displaycase.dm: glassbox with its glassbox_closed overlay while the hood is on, glassbox_broken once smashed; the showpiece is an overlay of its own
+    # displaycase.dm: glassbox with its glassbox_closed overlay while the hood is on, glassbox_broken once smashed; the showpiece is an overlay of its own,
+    # drawn as the item inside: "at" is where it stands (metres, the file's Showpiece node), "scale" its size as a share of its size lying about; one wider than
+    # "width" or higher than "height" (metres, the room under the glass) is drawn smaller, until it fits
     furniture('display_case', 'display_case.glb', STRUCTURES, ['glassbox'], clips={'broken': 'o:glassbox_broken', 'intact': None, 'open': None, 'close': None},
-              parts={'Glass_Hood': {'overlays': ['glassbox_closed']}}),
-    # displaycase.dm (forsale): laserbox[_broken|_open|_empty]
+              parts={'Glass_Hood': {'overlays': ['glassbox_closed']}}, showpiece={'at': [0.0, 0.83, 0.0], 'scale': 0.8, 'width': 1.0, 'height': 0.78}),
+    # displaycase.dm (forsale): laserbox[_broken|_open|_empty]; its glass is lower
     furniture('food_display_case', 'food_display_case.glb', 'icons/obj/machines/display.dmi', ['laserbox', 'laserbox_open', 'laserbox_broken', 'laserbox_empty'],
               clips={'broken': 's:laserbox_broken', 'intact': None, 'open': 'open s:laserbox_open', 'close': None},
-              parts={'Glass_Hood': {'exceptStates': ['laserbox_broken']}}),
+              parts={'Glass_Hood': {'exceptStates': ['laserbox_broken']}}, showpiece={'at': [0.0, 0.31, 0.0], 'scale': 0.8, 'width': 1.0, 'height': 0.7}),
     # bedsheet_bin.dm: linenbin-full / -half / -empty
     furniture('linen_bin', 'linen_bin.glb', STRUCTURES, ['linenbin-full', 'linenbin-half', 'linenbin-empty'],
               clips={'full': ['s:linenbin-full', 's:linenbin-half'], 'half': None, 'empty': None}),
@@ -1054,8 +1056,8 @@ SPECS += [
     tram_controls('tram_alt_controls', 'tram_control_standalone.glb', 'tram_alt'),
     # tram_machinery.dm /obj/machinery/button/transport/tram (and the elevator's call button, the same sprite): [skin], -nopower, -open with its panel open;
     # its success and error lights overlays. The hinged cover swings open with the panel, which shows the well with the installed device or board (their
-    # overlays)
-    tram_wall('tram_call_button', 'tram_call_button.glb', 'icons/obj/machines/wallmounts.dmi', ['tram', 'tram-nopower', 'tram-open'], mount=1.1,
+    # overlays). Drawn smaller, with its middle at the mount height
+    tram_wall('tram_call_button', 'tram_call_button.glb', 'icons/obj/machines/wallmounts.dmi', ['tram', 'tram-nopower', 'tram-open'], mount=0.726, scale=0.553,
               clips={'tram': 's:tram', 'tram-nopower': 's:tram-nopower', 'tram-overlay-success': 'o:tram-overlay-success', 'tram-overlay-error': 'o:tram-overlay-error',
                      'panel_open': 'open s:tram-open', 'panel_open_board': None, 'panel_empty': None}, seconds=0.3,
               only={'Internal tram-overlay-device': {'states': ['tram-open'], 'overlays': ['tram-overlay-device']},
