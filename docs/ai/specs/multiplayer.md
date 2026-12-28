@@ -237,7 +237,8 @@ off, and the replicator's unit-test harness keeps it off so the shared body's te
   (`MapRenderer.BuildSteps`, 3.4-3.7 s over about 70 frames), decodes the round's sheets and `IconPrefetch`'s common folders ahead
   (about 930 sheets, 646 MB; none over 32 MB but the combat list's), warms every shader and effect up (`ShaderWarmUp`: surface pipelines
   35 to 133, draw 8 to 67, specialization 14 to 90), then sends `Loaded` (protocol 97): the server late-joins the body only then, and the
-  cover goes once the things it streams around the body have about stopped coming (about 1.1 s after the build). Under the cover a few
+  cover goes once the things it streams around the body have about stopped coming (about 1.1 s after the build), and a warm-up
+  still drawn goes with it. Under the cover a few
   frames still take 0.5-0.8 s (the scene's making, its first full frame). After the reveal the worst of the first 60 frames is 127 ms,
   and the miss log (`preload miss: ...`) names 5 first-time sheet loads under 1 ms each (564 with `ANOMALY_PRELOAD=0`), no model and no
   sound. The 130 s walk: p50 16.7 ms, p95 25.3 (33 before), p99 39.6 (42), worst 78 (108), 29 frames over 50 ms (37), none over 100.
