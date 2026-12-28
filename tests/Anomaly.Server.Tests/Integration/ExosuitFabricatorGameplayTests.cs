@@ -16,8 +16,8 @@ namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
 /// Silicons SI3 (D326) through the real server on MetaStation with a headless client: Meta's exosuit fabricator is linked to the station's
-/// science techweb and to the ore silo; Bob opens its window, finds the cyborg endoskeleton among the designs (and no mech part, DV384;
-/// the MOD shell since gaps MO1), presses Build Now and, once the silo has the iron, the fabricator prints the endoskeleton out of its outlet.
+/// science techweb and to the ore silo; Bob opens its window, finds the cyborg endoskeleton among the designs (and the Ripley's chassis
+/// and the MOD shell), presses Build Now and, once the silo has the iron, the fabricator prints the endoskeleton out of its outlet.
 /// </summary>
 public class ExosuitFabricatorGameplayTests(ITestOutputHelper output)
 {
@@ -81,7 +81,7 @@ public class ExosuitFabricatorGameplayTests(ITestOutputHelper output)
         string suitPath = "/datum/design/borg_suit";
         UiNode recipe = ui.Walk().Single(n => n.Key == "recipe:" + suitPath);
         Assert.Contains(recipe.Walk(), n => n.Key == "name" && n.Text == "Cyborg Endoskeleton");
-        Assert.DoesNotContain(ui.Walk(), n => n.Key == "recipe:/datum/design/ripley_chassis");
+        Assert.Contains(ui.Walk(), n => n.Key == "recipe:/datum/design/ripley_chassis");
         Assert.Contains(ui.Walk(), n => n.Key == "recipe:/datum/design/mod_shell"); // the MODsuits are live since gaps MO1
         // the silo is empty at roundstart: the endoskeleton cannot be printed yet
         Assert.True(recipe.Walk().Single(n => n.Key == "buildNow").Disabled);

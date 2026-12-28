@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tests.Silicons;
 /// <summary>
 /// Silicons SI3 (D326): research and the exosuit fabricator. SSresearch makes every design and node and the station's science techweb
 /// with its starter nodes researched; a node researched with its points unlocks its designs; the fabricator offers the techweb's
-/// fabricator designs but the inert items' and the mechs' (DV384), takes a new design from the techweb, and prints a cyborg
+/// fabricator designs, the mechs' parts too, but the inert items' (DV384), takes a new design from the techweb, and prints a cyborg
 /// endoskeleton from its materials; the cybernetic organs fail under an EMP and the best heart stabilises its owner.
 /// </summary>
 public class ResearchTests
@@ -104,7 +104,7 @@ public class ResearchTests
     }
 
     [Fact]
-    public void TheFabricatorOffersTheTechwebsDesignsButTheInertAndTheMechs()
+    public void TheFabricatorOffersTheTechwebsDesignsButTheInert()
     {
         var r = Room(9403);
         var fab = Fab(r);
@@ -115,9 +115,15 @@ public class ResearchTests
         Assert.Contains(typeof(datum_design_borg_chest), offered);
         Assert.Contains(typeof(datum_design_basic_cell), offered);
         Assert.Contains(typeof(datum_design_mod_shell), offered); // the starting Modular Suits node's shell, live since gaps MO1
-        Assert.DoesNotContain(typeof(datum_design_ripley_chassis), offered); // DV384: the mechs are inert
+        // the starting Exosuit Assembly node's Ripley, whole, with its clamp
+        foreach (Type part in new[] { typeof(datum_design_ripley_chassis), typeof(datum_design_ripley_torso), typeof(datum_design_ripley_left_arm),
+            typeof(datum_design_ripley_right_arm), typeof(datum_design_ripley_left_leg), typeof(datum_design_ripley_right_leg), typeof(datum_design_mech_hydraulic_clamp) })
+            Assert.Contains(part, offered);
+        // every mech's part and equipment is live, so all of them can be offered once researched
+        Assert.Empty(r.In(() => Dm.each<object>(SSresearch.techweb_designs).Select(d => SSresearch.techweb_designs[d] as datum_design)
+            .Where(d => ispath(d.build_path, typeof(obj_item_mecha_parts)) && d.builds_inert_item()).Select(d => d.name).ToList()));
         // a MOD department module (the magboots) is live since gaps MO2
-        r.In(() => Assert.True(obj_machinery_mecha_part_fabricator.offers_design(SSresearch.techweb_designs[typeof(datum_design_module_mod_magboot)] as datum_design)));
+        r.In(() => Assert.False((SSresearch.techweb_designs[typeof(datum_design_module_mod_magboot)] as datum_design).builds_inert_item()));
         Assert.DoesNotContain(typeof(datum_design_board_mechfab), offered); // a circuit imprinter's design
 
         // a design the techweb gains reaches the fabricator after its batching timer, and it says so

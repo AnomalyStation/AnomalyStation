@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- The exosuit fabricator prints mech parts and equipment: a Ripley can be built from the start of the round, the other mechs once researched.
 - A player who pulls a crate or a locker no longer hops up and down in other players' view.
 - The scrolling text of status displays runs off the left edge and comes in from the right one, instead of jumping back halfway.
 - The text of status displays fits their screens again: the letters are no longer cut off.
