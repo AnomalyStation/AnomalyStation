@@ -92,7 +92,8 @@ public class CreatureWayTests
         WalkBox box = r.In(() =>
         {
             Dm.@new<obj_structure_closet>(locate(14, 9, 1));
-            return ShapeIndex.Of(r.World).WalkAt(14, 9, 1).Boxes.Boxes[0];
+            ShapeIndex shapes = ShapeIndex.Of(r.World);
+            return shapes.Loose.On(shapes.WalkAt(14, 9, 1).Boxes, 14, 9, 1).Boxes[0];
         });
         Place(r, man, box.East + 47, 0);
         var goat = Make<mob_living_basic_goat>(r, 5, 9); // the locker stands between them

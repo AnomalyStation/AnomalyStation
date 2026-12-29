@@ -119,13 +119,16 @@ public static partial class LocomotionSeam
     private static bool IsOpen(World world, atom_movable body, int x, int y, int z, turf to, byte dir)
         => to != null && !Dm.truthy(to.density) && !IsFaceBlocked(world, x, y, z, dir) && !Refuses(world, body, to, dir);
 
-    // Whether something that does not fill the tile keeps a mob off it. (The middle of a body never gets over a full tile, and for the rest tg's Move answers.)
+    // Whether something that does not fill the tile keeps a mob off it, a loose thing too. (The middle of a body never gets over a full tile, and for the rest tg's Move answers.)
     private static bool Refuses(World world, atom_movable body, turf to, byte way)
     {
         if (to == null)
             return false;
         foreach (atom_movable thing in ShapeIndex.Of(world).WalkAt((int)to.x, (int)to.y, (int)to.z).Things)
             if (!BlocksFace(thing) && !Lets(thing, body, Opposite(way)))
+                return true;
+        foreach (atom held in to.dm_held)
+            if (held is obj loose && !ReferenceEquals(loose, body) && IsLoose(world, loose) && !Lets(loose, body, Opposite(way)))
                 return true;
         return false;
     }
@@ -194,18 +197,26 @@ public static partial class LocomotionSeam
     private const int OverReach = 77;
 
     /// <summary>
-    /// DEVIATION(DV2009): whether somebody on a thing's tile stands beside it: the middle of their body is more than 0.6 m from the middle of the tile. A locker or a machine that
+    /// DEVIATION(DV2009): whether somebody on a thing's tile stands beside it: the middle of their body is more than 0.6 m from the middle of the thing. A locker or a machine that
     /// closes does not take them, and they are not in the way of a crate's lid. One who lies, or cannot help it, is taken wherever they are on the tile, as in tg.
     /// </summary>
-    internal static bool StandsAside(atom_movable body)
+    internal static bool StandsAside(atom_movable body, atom_movable thing)
     {
         if (body is not mob_living mob || mob.stat != STABLE || !Seam.Of(World.Current).Capsules.TryGetValue(mob.dm_id, out Capsule c) || !ReferenceEquals(c.Mob, mob)
             || c.State.Posture != Posture.Standing || c.State.Slide.Active)
             return false;
-        if (c.Tile != ((int)mob.x, (int)mob.y, (int)mob.z))
-            return false; // tg just put the mob here (a climb into a locker): its body comes to the middle of the tile
-        long dx = c.State.X - (long)mob.x * MotionMath.SubunitsPerTile, dy = c.State.Y - (long)mob.y * MotionMath.SubunitsPerTile;
-        return dx * dx + dy * dy > OverReach * OverReach;
+        // (else tg just put the mob here, a climb into a locker: its body comes to the middle of the tile)
+        return c.Tile == ((int)mob.x, (int)mob.y, (int)mob.z) && !IsIn(World.Current, mob, thing);
+    }
+
+    // Whether the middle of somebody's body is over the middle of a thing on the same level.
+    private static bool IsIn(World world, mob_living mob, atom_movable thing)
+    {
+        if (thing.loc is not turf on || !Seam.Of(world).Capsules.TryGetValue(mob.dm_id, out Capsule c))
+            return false;
+        MotionState at = WhereIs(world, thing, on);
+        long dx = c.State.X - at.X, dy = c.State.Y - at.Y;
+        return c.State.Z == at.Z && dx * dx + dy * dy <= OverReach * OverReach;
     }
 
     /// <summary>The side on which a mob's body presses the thing it bumps into, 0 while it presses nothing: <c>get_dir</c> of tg's push, whose mob may stand at a corner of that thing.</summary>

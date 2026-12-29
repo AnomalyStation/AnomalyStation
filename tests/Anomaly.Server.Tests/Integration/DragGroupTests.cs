@@ -10,10 +10,9 @@ using Xunit.Abstractions;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// Through the real server, frame by frame as a client draws: what a player pulls follows him along the way he went (round a corner, not
-/// across it), settles on its own tile when he stands, and is drawn the same by a player who only watches; a click that moves the pulled
-/// thing a tile glides it there; a patient on a pulled bed, a wheelchair's rider and a pulled player are drawn with what carries them,
-/// in their own view too.
+/// Through the real server, frame by frame as a client draws: what a player pulls follows him on its rope, stays where it is when he stands, and is drawn the same by a player
+/// who only watches; a click that moves the pulled thing a tile glides it there; a patient on a pulled bed, a wheelchair's rider and a pulled player are drawn with what carries
+/// them, in their own view too.
 /// </summary>
 public class DragGroupTests
 {
@@ -88,7 +87,7 @@ public class DragGroupTests
     }
 
     [Fact]
-    public void A_pulled_crate_goes_where_its_puller_went_settles_on_its_tile_and_a_watcher_sees_the_same()
+    public void A_pulled_crate_follows_round_a_corner_stays_where_it_is_and_a_watcher_sees_the_same()
     {
         using RealHeadlessWorld w = Hall();
         RealHeadlessWorld.Player p = w.Join("Puller"), o = w.Join("Watcher");
@@ -120,6 +119,8 @@ public class DragGroupTests
             stopped = (Drawn(p, crate.dm_id).Value, Drawn(o, crate.dm_id).Value);
             w.Run(60);
         });
+        float rope = LooseThing.Rope(p, crate.dm_id);
+        MotionState left = LooseThing.At(w, crate);
         foreach ((string who, var frames) in new[] { ("the puller", own), ("the watcher", seen) })
         {
             var steady = Steady(frames);
@@ -127,17 +128,16 @@ public class DragGroupTests
             // how far the crate is drawn from the way the puller went (his drawn points, a twentieth of a tile apart)
             float off = steady.Max(f => frames.Min(g => Apart(f.Thing, g.Leader)));
             _output.WriteLine($"{who}: the crate {nearest:0.00} to {farthest:0.00} tiles from the puller, {off:0.00} off his way");
-            Assert.InRange(nearest, 0.65f, 1.05f); // a quarter turn brings the two to 0.7
-            Assert.InRange(farthest, 0.95f, 1.1f);
-            Assert.True(off < 0.12f, $"{who} saw the crate {off:0.00} tiles off the puller's way: it cut the corner");
-            // he stands: the crate stays where it stopped for a while, then settles onto its own tile
+            Assert.InRange(nearest, rope - 0.12f, rope + 0.02f);
+            Assert.InRange(farthest, rope - 0.02f, rope + 0.12f);
+            Assert.True(off < 0.5f * rope + 0.05f, $"{who} saw the crate {off:0.00} tiles off the puller's way"); // (what is towed cuts a corner by half its rope at most)
+            // he stands: so does the crate
             (float X, float Y) half = who == "the puller" ? stopped.Own : stopped.Seen;
             (float X, float Y) atStop = frames[^(Fps / 20 * 65)].Thing; // a quarter second after he stops
-            Assert.True(Apart(half, atStop) < 0.02f, $"{who} saw the crate move {Apart(half, atStop):0.00} tiles within half a second of the stop: centred at once");
+            Assert.True(Apart(half, atStop) < 0.02f, $"{who} saw the crate move {Apart(half, atStop):0.00} tiles within half a second of the stop");
             (float X, float Y) rest = frames[^1].Thing;
-            (int x, int y) = In(w, () => ((int)Dm.num(crate.x), (int)Dm.num(crate.y)));
-            Assert.Equal(x, rest.X, 2);
-            Assert.Equal(y, rest.Y, 2);
+            Assert.Equal(MotionMath.ToTiles(left.X), rest.X, 2);
+            Assert.Equal(MotionMath.ToTiles(left.Y), rest.Y, 2);
         }
 
         // a click on the floor beside him moves the crate a tile (tg's Move_Pulled): it glides there, neither staying behind nor jumping
@@ -176,8 +176,9 @@ public class DragGroupTests
         var pulled = Steady(Watch(w, o, watcher.dm_id, me.dm_id, () => Walk(w, p, (mx + 8, my))));
         float least = pulled.Min(f => Apart(f.Thing, f.Leader)), most = pulled.Max(f => Apart(f.Thing, f.Leader));
         _output.WriteLine($"the pulled player's own view: {least:0.00} to {most:0.00} tiles from the puller");
-        Assert.InRange(least, 0.8f, 1.1f);
-        Assert.InRange(most, 0.8f, 1.1f);
+        rope = LooseThing.Rope(p, watcher.dm_id);
+        Assert.InRange(least, rope - 0.12f, rope + 0.12f);
+        Assert.InRange(most, rope - 0.12f, rope + 0.12f);
     }
 
     // A watcher draws the puller a moment behind the server, so the crate is on the tile he is still drawn leaving: he hopped onto it at every tile.
@@ -215,9 +216,11 @@ public class DragGroupTests
         Assert.True(over > 0, "the puller was never drawn over the crate's tile: the test shows nothing");
         Assert.Equal(0, raised);
 
-        // on the crate he is raised, and stays so until he is drawn off it
+        // on a crate he is raised, and stays so until he is drawn off it
         p.Session.Keybinding(KeybindingCode.StopPulling);
-        (int cx, int cy) = In(w, () => ((int)Dm.num(crate.x), (int)Dm.num(crate.y)));
+        (int cx, int cy) = (22, 15);
+        In(w, () => Dm.@new<obj_structure_closet_crate>(Builtins.locate(cx, cy, z)));
+        w.Run(10);
         Place(w, me, cx, cy, z);
         w.Run(20);
         Assert.True(stood, "a climber was not raised onto the crate");
@@ -265,8 +268,9 @@ public class DragGroupTests
             float least = frames.Min(f => Apart(f.Thing, f.Leader)), most = frames.Max(f => Apart(f.Thing, f.Leader));
             _output.WriteLine($"pulling the {(grabbed == bed ? "bed" : "patient")}: the bed {least:0.00} to {most:0.00} tiles from the medic; the patient {apart:0.000} off the bed, {ownApart:0.000} in his own view");
             Assert.Same(bed, In(w, () => patient.buckled));
-            Assert.InRange(least, 0.8f, 1.1f);
-            Assert.InRange(most, 0.8f, 1.1f);
+            float rope = LooseThing.Rope(p, bed.dm_id);
+            Assert.InRange(least, rope - 0.08f, rope + 0.08f);
+            Assert.InRange(most, rope - 0.08f, rope + 0.08f);
             Assert.True(apart < 0.001f, $"the patient was drawn {apart:0.00} tiles off the bed");
             Assert.True(ownApart < 0.001f, $"the patient saw himself {ownApart:0.00} tiles off the bed");
             p.Session.Keybinding(KeybindingCode.StopPulling);
@@ -299,8 +303,9 @@ public class DragGroupTests
         var back = Steady(Watch(w, p, crate.dm_id, me.dm_id, () => Walk(w, p, (7, 15))));
         float least = back.Min(f => Apart(f.Thing, f.Leader)), most = back.Max(f => Apart(f.Thing, f.Leader));
         _output.WriteLine($"pulled back: {least:0.00} to {most:0.00} tiles from the puller");
-        Assert.InRange(least, 0.85f, 1.05f);
-        Assert.InRange(most, 0.85f, 1.05f);
+        float rope = LooseThing.Rope(p, crate.dm_id);
+        Assert.InRange(least, rope - 0.08f, rope + 0.08f);
+        Assert.InRange(most, rope - 0.08f, rope + 0.08f);
 
         // pushed east again, then pulled on east from its far side: it stays behind him, never ahead
         p.Session.Keybinding(KeybindingCode.StopPulling);
@@ -315,13 +320,13 @@ public class DragGroupTests
         Assert.True(p.Session.Click(crate.dm_id, ClickButton.Left, ClickModifiers.Ctrl));
         w.Run(5);
         Assert.Same(crate, In(w, () => me.pulling));
-        var on = Steady(Watch(w, p, crate.dm_id, me.dm_id, () => Walk(w, p, (cx + 9, 15))));
+        var on = Steady(Watch(w, p, crate.dm_id, me.dm_id, () => Walk(w, p, (cx + 9, 15)))).Skip(Fps / 2).ToList(); // (taken hold of from more than a rope's length away, it is reeled in first)
         least = on.Min(f => Apart(f.Thing, f.Leader));
         most = on.Max(f => Apart(f.Thing, f.Leader));
         float ahead = on.Max(f => f.Thing.X - f.Leader.X);
         _output.WriteLine($"pulled on: {least:0.00} to {most:0.00} tiles from the puller, {ahead:0.00} east of him at most");
-        Assert.True(ahead < -0.8f, $"the crate was drawn {ahead:0.00} tiles east of its puller: carried before him");
-        Assert.InRange(least, 0.85f, 1.05f);
-        Assert.InRange(most, 0.85f, 1.05f);
+        Assert.True(ahead < -0.7f * rope, $"the crate was drawn {ahead:0.00} tiles east of its puller: carried before him");
+        Assert.InRange(least, rope - 0.08f, rope + 0.08f);
+        Assert.InRange(most, rope - 0.08f, rope + 0.08f);
     }
 }

@@ -56,6 +56,9 @@ public partial class datum_component_convey : datum_component
         atom_movable moving_parent = (atom_movable)parent;
         if (Dm.truthy(moving_parent.anchored) || !Dm.truthy(moving_parent.has_gravity()))
             return MOVELOOP_SKIP_STEP;
+        // DEVIATION(DV2024): what lies in an open crate goes with that
+        if (moving_parent.dm_lies_in != null)
+            return MOVELOOP_SKIP_STEP;
         // DEVIATION(DV347): a capsule mob rides the belts continuously (LocomotionSeam.BeltsAround): its loop keeps its timing and the
         // belts' enter and exit checks but does not move it
         if (LocomotionSeam.RidesBeltsContinuously(moving_parent))

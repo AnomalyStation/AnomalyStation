@@ -443,6 +443,14 @@ public sealed partial class Replicator : IReplicator
             _candidates.Add(new Candidate(flyingId, FromPoll));
             _polled++;
         }
+        // DV2023: the loose things that somebody moved, bolted down or loosened
+        _stirred.Clear();
+        foreach (long looseId in ShapeIndex.Of(_world).TakeStirred())
+            if (_index.ContainsKey(looseId))
+            {
+                _stirred.Add(looseId);
+                _candidates.Add(new Candidate(looseId, FromPoll));
+            }
         _animationScratch.Clear();
         _animations.Due(tick, _animationScratch); // version 9: an animation that ended is sent as none
         foreach (long endedId in _animationScratch)
@@ -969,7 +977,7 @@ public sealed partial class Replicator : IReplicator
         }
         // version 103 (DV890), 111: what carries it (what it is buckled to, else its puller). What a mob is buckled to names that mob's
         // puller as its own, so it is read again when the mob's carrier changes.
-        long mount = ReplicatedFields.WireMount(movable);
+        long mount = ReplicatedFields.WireMount(_world, movable);
         if (mount != s.Mount)
         {
             if (movable is mob_living)
@@ -1032,6 +1040,8 @@ public sealed partial class Replicator : IReplicator
                 s.PosMode = true;
             }
         }
+        else if (s.PosMode || s.Flight.IsMoving || _stirred.Contains(id))
+            ReadLoose(ref s, movable, tick, ref mask, ref motion);
 
         // The light source (version 3).
         LightState light = ReplicatedFields.WireLight(movable, _lensLights);
@@ -1041,7 +1051,7 @@ public sealed partial class Replicator : IReplicator
             mask |= NetField.Light;
         }
 
-        // The entity flags (version 4): Thrown while tg's throwing is set; version 56: Pushable. An entity flagged but Pushable is polled every tick (_flagged).
+        // The entity flags (version 4): Thrown while tg's throwing is set. A flagged entity is polled every tick (_flagged).
         EntityFlags flags = ReplicatedFields.WireFlags(movable);
         if (_lunges.Remove(id, out byte lungeDir)) // one read carries it; the next tick's poll of the flagged entity clears it
             flags |= EntityFlags.Lunge | (EntityFlags)(lungeDir << 4);
@@ -1051,7 +1061,7 @@ public sealed partial class Replicator : IReplicator
         {
             s.Flags = flags;
             mask |= NetField.Flags;
-            if ((flags & ~EntityFlags.Pushable) != EntityFlags.None) _flagged.Add(id);
+            if (flags != EntityFlags.None) _flagged.Add(id);
             else _flagged.Remove(id);
         }
 
@@ -1163,8 +1173,8 @@ public sealed partial class Replicator : IReplicator
             Name = s.WireName,
             GlideSize = s.Glide,
             LastMoveTick = s.LastMoveTick,
-            PosX = s.PosX,
-            PosY = s.PosY,
+            PosX = s.PosMode ? s.PosX : 0, // (version 133: 0, 0 for a thing that is in the middle of its tile again)
+            PosY = s.PosMode ? s.PosY : 0,
             Height = s.Height,
             Yaw = s.Yaw,
             Posture = s.Posture,
@@ -1184,6 +1194,7 @@ public sealed partial class Replicator : IReplicator
             Mount = s.Mount,
             VisChildren = s.VisChildren,
             Radius = s.Radius,
+            Loose = s.Loose,
         };
         if (s.Layer == 0 && _interest == null)
             _delta.Changed.Add(record);
@@ -1332,7 +1343,7 @@ public sealed partial class Replicator : IReplicator
         s.PosY = s.Y * MotionMath.SubunitsPerTile;
         if (movable is mob_living living)
             s.Posture = ReplicatedFields.WirePosture(living);
-        s.Mount = ReplicatedFields.WireMount(movable); // version 103 (DV890), 111
+        s.Mount = ReplicatedFields.WireMount(_world, movable); // version 103 (DV890), 111
         s.VisChildren = WorldVisChildren(movable, null); // version 119
         if (s.IsMob)
         {
@@ -1348,9 +1359,14 @@ public sealed partial class Replicator : IReplicator
             s.MobListIndex = _mobSlots.Count;
             _mobSlots.Add(slot);
         }
+        else
+        {
+            NetField none = NetField.None;
+            ReadLoose(ref s, movable, tick, ref none, ref none);
+        }
         s.Light = ReplicatedFields.WireLight(movable, _lensLights);
         s.Flags = ReplicatedFields.WireFlags(movable);
-        if ((s.Flags & ~EntityFlags.Pushable) != EntityFlags.None) _flagged.Add(id);
+        if (s.Flags != EntityFlags.None) _flagged.Add(id);
         _animations.TryTake(id, tick, null, out s.OwnAnimation); // a chain that ran as it appeared (an item dropped from a hand glides down)
         s.Animation = WithTextChains(s.OwnAnimation, movable, tick);
         // A flick as it appeared (M4c slice 6: tg's trail particles flick ion_fade the tick they are made, effects_trail.dm:72).
@@ -1467,6 +1483,58 @@ public sealed partial class Replicator : IReplicator
         return made.Equals(previous) ? previous : made;
     }
 
+    // DV2023 (version 133): how a thing moves that nobody bolted down, and where it is while that is not the middle of its tile. The place goes the way of a body's: into the record when it
+    // gets one, then into the Motion messages. While the wind or a pull carries it over the floor its flight says where it is, and its place comes with the end of that (version 135).
+    private void ReadLoose(ref Shadow s, atom_movable movable, long tick, ref NetField mask, ref NetField motion)
+    {
+        LooseBody loose = LooseOf(s.Id, out MotionState rests);
+        if (loose != s.Loose)
+        {
+            s.Loose = loose;
+            mask |= NetField.Loose;
+        }
+        MotionState state = rests; // (a small machine that nobody moved, but that stands on a table)
+        bool placed = !loose.IsNone && _locomotion.TryGetCapsule(_world, s.Id, out state), ended = s.Flight.IsMoving;
+        if (placed && ReplicatedFields.WireFlight(movable).IsMoving)
+        {
+            _moved.Remove(s.Id);
+            return;
+        }
+        if (placed || !loose.IsNone && (state = rests).Height != 0)
+        {
+            (int, int, short, byte) at = (Math.Clamp(state.X, MinPos, MaxPos), Math.Clamp(state.Y, MinPos, MaxPos), WireHeight(state), (byte)(state.Yaw >> 8));
+            if (s.PosMode && !ended && at == (s.PosX, s.PosY, s.Height, s.Yaw))
+                return;
+            (s.PosX, s.PosY, s.Height, s.Yaw) = at;
+            motion |= NetField.Pos | NetField.Yaw;
+            if (s.PosMode && !ended)
+                _moved[s.Id] = tick;
+            else
+                mask |= motion;
+            (s.PosMode, s.Mindless) = (true, true);
+        }
+        else if (s.PosMode)
+        {
+            (s.PosMode, s.PosX, s.PosY, s.Height, s.Yaw) = (false, s.X * MotionMath.SubunitsPerTile, s.Y * MotionMath.SubunitsPerTile, 0, 0);
+            _moved.Remove(s.Id);
+            mask |= NetField.Pos;
+        }
+    }
+
+    private readonly Dictionary<WalkBox, ushort> _looseShapes = new(); // the numbers of their boxes in the table of shapes
+    private readonly HashSet<long> _stirred = new();
+
+    // None for what stays where it is, and once the table of shapes is full.
+    private LooseBody LooseOf(long id, out MotionState at)
+    {
+        if (!_locomotion.TryGetLoose(_world, id, out at, out MotionParams body))
+            return default;
+        Cargo cargo = body.Cargo;
+        if (!_looseShapes.TryGetValue(cargo.Box, out ushort shape))
+            _looseShapes[cargo.Box] = shape = ShapeNumberOf(new WalkTile([cargo.Box]));
+        return shape == 0 ? default : new LooseBody(shape, LooseBody.LoadOf(cargo.Weight, cargo.Gives), body.Passes);
+    }
+
     // Version 128: a body's feet over the floor of its level.
     private static short WireHeight(in MotionState state) => (short)Math.Clamp(state.Height, 0, short.MaxValue);
 
@@ -1495,6 +1563,7 @@ public sealed partial class Replicator : IReplicator
         Mount = s.Mount,
         VisChildren = s.VisChildren,
         Radius = s.Radius,
+        Loose = s.Loose,
     };
 
     private int SweepPerTick() => Math.Max(_minSweep, (_slotCount + _sweepDivisor - 1) / _sweepDivisor);
@@ -1550,6 +1619,7 @@ public sealed partial class Replicator : IReplicator
         _turfTypesBefore = _turfTypePaths.Count;
         _delta.FirstNewShape = (uint)_shapesBefore + 1;
         for (int i = _shapesBefore; i < _shapes.Count; i++) _delta.NewShapes.Add(_shapes[i]);
+        _mapChanged |= _shapes.Count > _shapesBefore; // (who joins gets the table that the Deltas go on from)
         _shapesBefore = _shapes.Count;
     }
 
@@ -1594,6 +1664,7 @@ public sealed partial class Replicator : IReplicator
         _cellLight = new LightState[cells];
         _cellShape = new ushort[cells];
         ShapeIndex.Of(_world).TakeReshaped(); // (every cell is read below)
+        ShapeIndex.Of(_world).TakeStirred(); // (and every entity has been read)
         if (_gasKindIndex.Count == 0)
         {
             IReadOnlyList<string> kinds = CellState.GasKinds();
@@ -1833,7 +1904,6 @@ public sealed partial class Replicator : IReplicator
             if (tick - _delta.Tick is > 0 and <= byte.MaxValue and var ahead && _shapes.Count - _shapesBefore < Limits.MaxNewShapesPerDelta && ShapeNumberOf(shape) is > 0 and var number)
             {
                 _delta.CellShapeChanged.Add(new CellShapeChange(x, y, z, number, (byte)ahead));
-                _mapChanged = true; // (who joins gets the table that the Deltas go on from)
                 changes++;
             }
         for (int n = 0; n < _cellSweep; n++)
@@ -1933,10 +2003,10 @@ public sealed partial class Replicator : IReplicator
         NetField.X, NetField.Y, NetField.Z, NetField.Dir, NetField.Name, NetField.GlideSize, NetField.LastMoveTick,
         NetField.Pos, NetField.Yaw, NetField.Posture, NetField.Appearance, NetField.Light, NetField.Flags, NetField.Flick, NetField.Animation,
         NetField.VisHost, NetField.Shot, NetField.Door, NetField.Ride, NetField.Tram, NetField.Flight, NetField.GasColour, NetField.Mount, NetField.VisChildren,
-        NetField.Radius,
+        NetField.Radius, NetField.Loose,
     };
 
-    private const int StampCount = 25;
+    private const int StampCount = 26;
 
     private static int StampIndex(NetField field)
     {
@@ -1965,8 +2035,8 @@ public sealed partial class Replicator : IReplicator
         public short Height; // the feet over the floor of its level, 1/256 tile; 0 until the entity is a capsule
         public byte Yaw;
         public byte Posture;
-        public bool PosMode; // the entity has been a capsule mob: its records carry Pos
-        public bool Mindless; // a capsule mob without a player
+        public bool PosMode; // the entity has been a capsule mob, or is a loose thing with a place: its records carry Pos
+        public bool Mindless; // a capsule mob without a player, or a thing
         public bool IsMob;
         public int CellKey; // what the entity contributes to its cell: bit 0 dense, 1 border face, 2 opaque, 4-7 the face bits
         public int CellPollIndex; // position in the cell-polled list (doors), -1 otherwise
@@ -1987,6 +2057,7 @@ public sealed partial class Replicator : IReplicator
         public long Mount; // the mob it is buckled to as last sent, 0 for none (version 103, DV890)
         public ScreenChildren VisChildren; // the clickable vis_contents children as last sent, null for none (version 119)
         public byte Radius; // the half width of its body as last sent, 1/256 tile, 0 for one in nobody's way (version 126)
+        public LooseBody Loose; // how a thing moves that nobody bolted down, as last sent (version 133)
         public int MobListIndex; // position in the polled list, -1 for a non-mob
         public byte Layer; // version 22: 0 the shared body, 1 the observer layer (Replicator.Layer.cs)
         public int Area; // M10 slice C: the interest's index of the entity's area, -1 for none (Replicator.Interest.cs)
@@ -2306,6 +2377,11 @@ public sealed partial class Replicator : IReplicator
             block.HandsBlocked = inputs.HandsBlocked; // version 89
             block.GuessLimits = inputs.GuessLimits; // version 122
             block.MeleeCooldownMs = inputs.MeleeCooldownMs; // version 95
+            block.Things.Clear(); // version 133
+            foreach ((long id, MotionState state, MotionParams body) in inputs.Things)
+                if (block.Things.Count < Limits.MaxTakenThings)
+                    block.Things.Add(body.Cargo.Id != 0 ? new TakenThing(id, state, 0, 0, body.Floats, false)
+                        : new TakenThing(id, state, (byte)MotionMath.Quantize(body.Radius), body.Passes, body.Floats, body.PassesFlaps));
             block.Access = null;
             if (full || !ReferenceEquals(inputs.Access, _accessSent))
             {

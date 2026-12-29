@@ -239,16 +239,4 @@ public class ReplicaWorldV4Tests
         Assert.False(mob.IsThrown);
         Assert.True(item.IsThrown);
     }
-
-    [Fact]
-    public void APushableEntityKeepsItsFlag()
-    {
-        // version 56: bit 3, the last undefined bit of the byte before it, is Pushable
-        var world = new ReplicaWorld();
-        world.Apply(Msg.FlatMap(8, 8));
-        world.Apply(Msg.Snapshot(5, 1, 0, Types, Msg.State(1, 0, 2, 2, flagsOf: EntityFlags.Pushable)));
-        Assert.True(world.TryGet(1, out ReplicaEntity crate));
-        Assert.Equal(EntityFlags.Pushable, crate.State.Flags);
-        Assert.False(crate.IsThrown);
-    }
 }

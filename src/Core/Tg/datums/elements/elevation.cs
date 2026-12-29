@@ -38,6 +38,7 @@ public partial class datum_element_elevation : datum_element
 
         atom atom_target = (atom)target;
         await register_turf(atom_target as atom_movable, atom_target.loc);
+        FlightSeam.GainTop(atom_target as atom_movable, atom_target.loc);
         return dot;
     }
 
@@ -48,6 +49,7 @@ public partial class datum_element_elevation : datum_element
         atom_movable movable = (atom_movable)source;
         UnregisterSignal(movable, Dm.list(COMSIG_ATOM_ENTERING, COMSIG_MOVABLE_TURF_INITIALIZING, COMSIG_ATOM_EXITING));
         Waiting.NoSleep(unregister_turf(movable, movable.loc));
+        FlightSeam.LoseTop(movable, movable.loc);
         REMOVE_TRAIT(movable, TRAIT_ELEVATING_OBJECT, REF(this));
         ShapeIndex.Of(World.Current).Changed(movable);
         return base.Detach(source, __extra);
@@ -88,6 +90,7 @@ public partial class datum_element_elevation : datum_element
     public virtual void on_source_exiting(atom_movable source = null, atom exiting = null, params object[] __extra)
     {
         Waiting.NoSleep(unregister_turf(source, exiting));
+        FlightSeam.LoseTop(source, exiting);
     }
 
     // tg: code/datums/elements/elevation.dm:56

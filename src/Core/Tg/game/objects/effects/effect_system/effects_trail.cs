@@ -90,6 +90,7 @@ public partial class datum_effect_system_trail_follow : datum_effect_system
         }
 
         obj_effect particle = Dm.@new(effect_type, oldposition) as obj_effect;
+        Bodies.LeaveAt(particle, holder); // DEVIATION(DV2020)
         set_dir(particle);
         if (Dm.truthy(fade))
         {

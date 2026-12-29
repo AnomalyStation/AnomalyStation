@@ -117,6 +117,9 @@ public partial class obj_structure_closet : obj_structure
 
             if (!Dm.truthy(opened))
                 Waiting.NoSleep(take_contents());
+            else
+                foreach (obj_item item in Dm.each<obj_item>(loc))
+                    LocomotionSeam.NoteInto(item, this, put: true); // DEVIATION(DV2024): the map put it into the open one
         }
 
         if (Dm.truthy(@sealed))
@@ -568,7 +571,7 @@ public partial class obj_structure_closet : obj_structure
         }
         foreach (mob_living L in Dm.each<mob_living>(T))
         {
-            if (Dm.truthy(L.anchored) || Dm.truthy(horizontal) && Dm.num(L.mob_size) > MOB_SIZE_TINY && Dm.truthy(L.density) && !LocomotionSeam.StandsAside(L)) // DEVIATION(DV2009)
+            if (Dm.truthy(L.anchored) || Dm.truthy(horizontal) && Dm.num(L.mob_size) > MOB_SIZE_TINY && Dm.truthy(L.density) && !LocomotionSeam.StandsAside(L, this)) // DEVIATION(DV2009)
             {
                 if (Dm.truthy(user))
                     to_chat(user, span_danger(I18n.T(Tx.theres_something_too_large_in_preventing, this)));
@@ -608,9 +611,9 @@ public partial class obj_structure_closet : obj_structure
         atom location = drop_location() as atom;
         if (!Dm.truthy(location))
             return;
-        foreach (atom_movable AM in Dm.each<atom_movable>(location))
+        foreach (atom_movable AM in LocomotionSeam.Within(this, location))
         {
-            if (AM != this && !LocomotionSeam.StandsAside(AM) && Dm.eq(await insert(AM, mapload), LOCKER_FULL)) // limit reached (DEVIATION(DV2009): only who stands in it)
+            if (AM != this && Dm.eq(await insert(AM, mapload), LOCKER_FULL)) // limit reached (DEVIATION(DV2009): only who stands in it)
             {
                 if (Dm.truthy(mapload)) // Yea, it's a mapping issue. Blame mappers.
                 {
@@ -992,6 +995,7 @@ public partial class obj_structure_closet : obj_structure
                 return ITEM_INTERACT_SKIP_TO_ATTACK;
             if (!Dm.truthy(await user.transfer_item_to_turf(tool, drop_location() as turf))) // so we put in unlit welder too
                 return ITEM_INTERACT_BLOCKING;
+            LocomotionSeam.NoteInto(tool, this, put: true); // DEVIATION(DV2024): it lies in it, not on its tile
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -1279,7 +1283,10 @@ public partial class obj_structure_closet : obj_structure
             }
         }
         else
+        {
             await O.forceMove(T);
+            LocomotionSeam.NoteInto(O as obj_item, this, put: true); // DEVIATION(DV2024): it lies in it, not on its tile
+        }
         return null;
     }
 

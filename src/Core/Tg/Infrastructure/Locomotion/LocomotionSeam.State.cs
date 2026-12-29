@@ -28,6 +28,17 @@ public static partial class LocomotionSeam
         internal readonly SortedDictionary<long, MechCapsule> Mechs = new(); // DV358: the exosuits' walk
         internal readonly SortedDictionary<long, RideCapsule> Rides = new(); // DV1719: the ridden vehicles' places
         internal readonly SortedDictionary<long, EyeCapsule> Eyes = new(); // DV423: the AI eyes' free flight
+        internal readonly SortedDictionary<long, LoosePlace> Things = new(); // DV2023: where loose things are that do not rest in the middle of their tiles
+        // DV2023: what the step that runs took along, and where that was before; who took each thing along last, when, and whether it hung in the air then (TakenBy)
+        internal readonly List<(Mover Thing, MotionState Was)> Shifted = new();
+        internal atom_movable Settling; // (the one of them that tg moves after its place now)
+        internal readonly SortedDictionary<long, (long By, long Tick, bool Floats)> Takers = new();
+        // DV2023: what the things were taken against in this step, until tg hears of it; and from which tick on it hears of the same two again
+        internal readonly List<(long Id, MotionEvent Press)> Met = new();
+        internal readonly SortedDictionary<(long Id, long Into), long> Bumps = new();
+        // DV2024: what lies in the open crates and lockers, by their ids, and what came to one in this tick
+        internal readonly SortedDictionary<long, Load> Loads = new();
+        internal readonly List<(obj_item Item, atom_movable Into, bool Put)> Arrived = new();
         // DV357: the wind of SSair's last finished pass over high_pressure_delta (WindKey: its direction and pressure difference),
         // the pass in progress, and the passes finished
         internal SortedDictionary<long, (byte Dir, float Difference)> Winds = new(), NextWinds = new();
@@ -147,15 +158,29 @@ public static partial class LocomotionSeam
                 r.Hash(ref h);
             foreach (EyeCapsule e in Eyes.Values)
                 e.Hash(ref h);
+            foreach (LoosePlace p in Things.Values)
+                p.Hash(ref h);
+            foreach (((long id, long into), long tick) in Bumps)
+            {
+                h.Add(id);
+                h.Add(into);
+                h.Add(tick);
+            }
+            foreach (Load load in Loads.Values)
+            {
+                h.Add(load.In.dm_id);
+                foreach (obj_item item in load.Items)
+                    h.Add(item.dm_id);
+            }
         }
     }
 
     // One capsule mob.
-    internal sealed class Capsule
+    internal sealed class Capsule : Walker
     {
         internal mob_living Mob;
-        internal long Id;
-        internal MotionState State;
+
+        internal override atom_movable What => Mob;
 
         // The frame of this tick, or the last one (repeated when none came); Framed: a frame was ever set.
         internal MotionInput Frame;
@@ -180,9 +205,6 @@ public static partial class LocomotionSeam
         internal turf GravityTile;
         internal bool GravityWeightless;
         internal long GravityTick;
-
-        // Per other capsule: the tick from which a contact runs MobBump's signals again (once per move delay per pair).
-        internal readonly SortedDictionary<long, long> ContactReady = new();
 
         // A step that slept is still running: the next phase skips this capsule until it returns.
         internal bool Busy;
@@ -211,20 +233,17 @@ public static partial class LocomotionSeam
         // DV69: scoped to the bridge's Move call, not retained as momentum after that call.
         internal Thrust? CrossingPush;
 
-        // DV233: the walked distance (subunits) since the last stride, and whether a bridge Move is running (its Moved plays no step).
+        // DV233: the walked distance (subunits) since the last stride.
         internal int StrideTravel;
-        internal bool Bridging;
         internal bool Striding; // DV233: it walked last tick (its stop sends the halt)
 
         // DV535: a press of this step pushed what it pressed (PushAM): the step is taken again through the freed tile
         internal bool Pushed;
 
-        internal readonly FallMark Fall = new();
         internal bool Stood; // whether its feet were ever put onto what it stands on
         internal FootPlace? Feet; // where they were when what is under them was last looked at; null: what is there now does not count as stepped on
 
-        // DV2008: the tile its mob stands on while it leans over another; the side on which it presses what it bumps into (0: it bumps into nothing).
-        internal Footing Lean;
+        // DV2008: the side on which it presses what it bumps into (0: it bumps into nothing).
         internal byte PressSide;
 
         // DV69: weightless, the gate's answer holds until this tick (tg's client/Move cadence: its push-off pushes once a step).
@@ -428,8 +447,6 @@ public static partial class LocomotionSeam
             h.Add((int)flow.Tick);
         }
 
-        internal (int X, int Y, int Z) Tile => TileOf(in State, Lean);
-
         // On a turf (in a locker or in nullspace the capsule takes no part in collisions).
         internal bool OnGrid => Mob.loc is turf;
     }
@@ -456,7 +473,17 @@ public static partial class LocomotionSeam
 
         public bool IsLinkedBelow(int z) => MapView.LinkedBelow(_world, z);
 
-        public WalkTile ShapeAt(int x, int y, int z) => ShapeIndex.Of(_world).WalkAt(x, y, z).Boxes;
+        public WalkTile ShapeAt(int x, int y, int z)
+        {
+            ShapeIndex shapes = ShapeIndex.Of(_world);
+            return shapes.Loose.On(shapes.WalkAt(x, y, z).Boxes, x, y, z);
+        }
+
+        public long LooseAt(int x, int y, int z, byte thing) => ShapeIndex.Of(_world).Loose.At(x, y, z, thing);
+
+        public bool TryGetThing(long id, out MotionState state, out MotionParams parameters) => LocomotionSeam.TryGetThing(_world, _seam, id, out state, out parameters);
+
+        public void PutThing(long id, in MotionState state) => LocomotionSeam.PutThing(_world, _seam, id, in state);
 
         public int LevelHeight => MotionMath.LevelHeight(Tg.LevelHeight.Of(_world).Millimetres);
 
@@ -482,6 +509,8 @@ public static partial class LocomotionSeam
                 // for both, so the rider blocks neither the mount nor anyone else
                 if (c.Mob.buckled is mob)
                     continue;
+                if (c.Mob.buckled is { } seat && seat.dm_id == exclude)
+                    continue; // (a bed that is dragged takes its patient along)
                 // DV1719: a ridden vehicle's capsule place stands for its riders too
                 if (c.Mob.buckled is obj_vehicle_ridden ridden && _seam.Rides.ContainsKey(ridden.dm_id))
                     continue;

@@ -197,6 +197,7 @@ public sealed partial class ReplicaWorld
         _types.AddRange(snapshot.Types);
         var next = new Dictionary<long, ReplicaEntity>(snapshot.Entities.Count);
         _ordered.Clear();
+        ForgetLoose(); // version 133
         foreach (EntityState e in snapshot.Entities)
         {
             string path = snapshot.Types[e.Type];
@@ -249,6 +250,7 @@ public sealed partial class ReplicaWorld
         _lastInputSeq = snapshot.LastInputSeq;
         _ownEntity = snapshot.OwnEntity;
         ReplaceTables(snapshot);
+        _bodiesKnown = false;
         ApplyOwn(snapshot.Own, snapshot.Tick, snapshot.LastInputSeq, true);
         SnapshotsApplied++;
         Raise();
@@ -270,6 +272,7 @@ public sealed partial class ReplicaWorld
             _desynced = true;
             _spawnedScratch.Clear();
             _despawnedScratch.Clear();
+            _looseTouched.Clear();
             throw;
         }
 
@@ -432,6 +435,7 @@ public sealed partial class ReplicaWorld
         _ownEntity = delta.OwnEntity;
         if (_despawnedScratch.Count > 0)
             _ordered.RemoveAll(e => !_byId.TryGetValue(e.Id, out ReplicaEntity live) || !ReferenceEquals(live, e));
+        _bodiesKnown = false;
         ApplyOwn(delta.Own, delta.Tick, delta.LastInputSeq, false);
     }
 
@@ -562,10 +566,7 @@ public sealed partial class ReplicaEntity
     public string TypePath => _typePath;
 
     /// <summary>The newest values of every field.</summary>
-    public EntityState State => _world.HasPlaceGuesses ? _world.Guessed(_state) : _state;
-
-    /// <summary>The state as the server sent it, without the client's guess of where the entity is (version 56, <see cref="ReplicaWorld.GuessPlace"/>).</summary>
-    public EntityState ServerState => _state;
+    public EntityState State => _state;
 
     /// <summary>True for the connection's own mob (<see cref="NetField.OwnMob"/>).</summary>
     public bool IsOwn => _world.OwnEntity == _state.Id;
@@ -720,6 +721,8 @@ public sealed partial class ReplicaEntity
     internal void Reset(in EntityState state, long tick)
     {
         _state = state;
+        if (IsLoose)
+            _world.NoteLoose(this); // version 133
         ForgetFlights(); // version 81: a resync is no motion
         _motionTick = tick; // version 42: a Motion must be newer than the state set here
         _count = 0;
@@ -736,7 +739,8 @@ public sealed partial class ReplicaEntity
         int z = (mask & NetField.Z) != 0 ? change.Z : _state.Z;
         if ((mask & (NetField.X | NetField.Y | NetField.Z)) != 0)
             ReplicaWorld.CheckPosition(x, y, z, map);
-        if ((mask & NetField.Pos) != 0)
+        bool placed = (mask & NetField.Pos) != 0 && (change.PosX | change.PosY) != 0; // (version 133: 0, 0 says that it has no place of its own any more)
+        if (placed)
             ReplicaWorld.CheckPosition(MotionMath.TileOf(change.PosX), MotionMath.TileOf(change.PosY), z, map);
         if ((mask & NetField.Appearance) != 0 && (change.Appearance.Private || change.Appearance.Index > appearanceCount))
             throw new ProtocolException(ProtocolError.BadValue, "entity " + _state.Id + " changes to appearance " + change.Appearance.Index + " in a table of " + appearanceCount);
@@ -770,21 +774,32 @@ public sealed partial class ReplicaEntity
             Mount = (mask & NetField.Mount) != 0 ? change.Mount : _state.Mount,
             VisChildren = (mask & NetField.VisChildren) != 0 ? change.VisChildren : _state.VisChildren,
             Radius = (mask & NetField.Radius) != 0 ? change.Radius : _state.Radius,
+            Loose = (mask & NetField.Loose) != 0 ? change.Loose : _state.Loose,
         };
-        if ((mask & NetField.Pos) != 0)
+        if (placed)
             next = next with { HasPos = true, PosX = change.PosX, PosY = change.PosY, Height = change.Height };
+        else if ((mask & NetField.Pos) != 0)
+            next = next with { HasPos = false, PosX = x * MotionMath.SubunitsPerTile, PosY = y * MotionMath.SubunitsPerTile, Height = 0, Yaw = 0 };
         else if (!next.HasPos && (mask & (NetField.X | NetField.Y)) != 0)
             next = next with { PosX = x * MotionMath.SubunitsPerTile, PosY = y * MotionMath.SubunitsPerTile };
-        if (next.HasPos && z != _state.Z)
+        if ((mask & NetField.Pos) != 0)
+            (_motionTick, _stepX, _stepY) = (Math.Max(_motionTick, tick), 0, 0); // what a Motion says that is still on its way was before
+        else if (next.HasPos && z != _state.Z)
             next = OnLevel(next, tick);
         if (next.Radius != _state.Radius)
             (_radiusWas, _radiusTick) = (_state.Radius, tick);
+        bool ended = _state.Flight.IsMoving && next.Flight.IsNone;
         if (next.Flight != _state.Flight)
-            KeepFlight(tick); // version 81: the segment it replaces is drawn until the new one starts
+            KeepFlight(in next, tick); // version 81: the segment it replaces is drawn until the new one starts
+        bool loose = IsLoose || !next.Loose.IsNone;
         _state = next;
+        if (loose && (mask & (NetField.X | NetField.Y | NetField.Z | NetField.Pos | NetField.Loose | NetField.Flight | NetField.Flags)) != 0)
+            _world.NoteLoose(this); // version 133
+        if (ended && placed)
+            Push(tick - 1); // version 135: it stands there from when its flight brought it there on
         // a body's place comes with its Motion: the step from tile to tile alone is no sample of it (the old place would be drawn once more)
         NetField byTile = next.HasPos ? NetField.X | NetField.Y | NetField.GlideSize | NetField.LastMoveTick : NetField.None;
-        if ((mask & ~(byTile | NetField.Name | NetField.Light | NetField.Flags | NetField.Flick | NetField.Animation | NetField.VisHost | NetField.Shot | NetField.Door | NetField.Ride | NetField.Tram | NetField.Flight | NetField.GasColour | NetField.Mount | NetField.VisChildren | NetField.Radius)) != 0)
+        if ((mask & ~(byTile | NetField.Name | NetField.Light | NetField.Flags | NetField.Flick | NetField.Animation | NetField.VisHost | NetField.Shot | NetField.Door | NetField.Ride | NetField.Tram | NetField.Flight | NetField.GasColour | NetField.Mount | NetField.VisChildren | NetField.Radius | NetField.Loose)) != 0)
             Push(tick);
     }
 

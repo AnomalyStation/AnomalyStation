@@ -50,6 +50,9 @@ public sealed class WalkTile : IEquatable<WalkTile>
     /// <summary>As high as a level.</summary>
     public const short Full = MotionMath.SubunitsPerTile;
 
+    /// <summary>From this number on, <see cref="WalkBox.Thing"/> is a loose thing that reaches into the tile (<see cref="LooseThings"/>).</summary>
+    public const byte Loose = 128;
+
     /// <summary>Nothing in the way.</summary>
     public static readonly WalkTile Empty = new([]);
 
@@ -108,36 +111,47 @@ public sealed class WalkTile : IEquatable<WalkTile>
 
     /// <summary>
     /// How high whatever is under a point (subunits from the middle) carries a body with these pass flags, however low its feet are: a bed, the small steps, a crate that
-    /// shut or came under it. 0 without one.
+    /// shut or came under it. 0 without one. A loose thing (<paramref name="cargo"/>) is only lifted by the small steps, as it may be one of the others itself, and by the table
+    /// that is not in its way: tg lets some be moved onto one.
     /// </summary>
-    public int LiftAt(int east, int north, ushort passes)
+    public int LiftAt(int east, int north, ushort passes, bool cargo = false)
     {
         int top = 0;
         if (Carries)
             foreach (ref readonly WalkBox box in _boxes.AsSpan())
-                if ((box.Kind & (BoxKind.Climbed | BoxKind.Low)) != 0 && box.Top > top && box.Top < Full && (box.Passes & passes) == 0
+                if (Lifts(in box, (box.Passes & passes) != 0, cargo) && box.Top > top && box.Top < Full
                     && east > box.West - Foot && east < box.East + Foot && north > box.South - Foot && north < box.North + Foot)
                     top = box.Top;
         return top;
     }
 
-    /// <summary>The tile once a thing of it is gone.</summary>
-    public WalkTile Without(byte thing) => new(Array.FindAll(_boxes, box => box.Thing != thing), Open, Rise, Through);
+    private static bool Lifts(in WalkBox box, bool passes, bool cargo)
+        => !cargo ? !passes && (box.Kind & (BoxKind.Climbed | BoxKind.Low)) != 0
+            : passes ? (box.Kind & BoxKind.Climbed) != 0 : (box.Kind & (BoxKind.Low | BoxKind.Things)) == BoxKind.Low;
+
+    /// <summary>The tile with the parts of loose things that reach into it (<see cref="TryCut"/>).</summary>
+    public WalkTile With(ReadOnlySpan<WalkBox> loose) => new([.. _boxes, .. loose], Open, Rise, Through);
+
+    /// <summary>The part of a loose thing's box that is over a tile; false when none is.</summary>
+    /// <param name="x">How far the middle of the thing is from the middle of the tile, east.</param>
+    /// <param name="height">How high its feet are.</param>
+    /// <param name="number">Its place among the loose things of the tile, from 0.</param>
+    public static bool TryCut(in WalkBox box, int x, int y, int height, int number, out WalkBox part)
+    {
+        int west = Math.Max(x + box.West, -Half), south = Math.Max(y + box.South, -Half), east = Math.Min(x + box.East, Half), north = Math.Min(y + box.North, Half);
+        int top = box.Top >= Full ? Full : Math.Min(height + box.Top, Full - 1); // (as high as a level is what carries nobody, not what stands so high)
+        part = box with
+        {
+            West = (short)west, South = (short)south, East = (short)east, North = (short)north, Bottom = (short)Math.Min(height + box.Bottom, top), Top = (short)top, Thing = (byte)(Loose + number),
+        };
+        return west < east && south < north;
+    }
 
     /// <summary>The tile once its doors are open.</summary>
     public WalkTile Opened() => new(Array.FindAll(_boxes, box => (box.Kind & BoxKind.Door) == 0), Open, Rise, Through);
 
-    /// <summary>The tile once a thing of another came onto it.</summary>
-    public WalkTile With(WalkTile other, byte thing)
-        => new([.. _boxes, .. Array.FindAll(other._boxes, box => box.Thing == thing).Select(box => box with { Thing = Newcomer })], Open, Rise, Through);
-
-    /// <summary>Whether a thing of the tile is only a strip along its border: a window, a railing.</summary>
-    public bool IsPane(byte thing) => Array.TrueForAll(_boxes, box => box.Thing != thing || Math.Min(box.East - box.West, box.North - box.South) <= Pane);
-
-    // The number of a thing a client puts on a tile itself, past those the server counts from 1; how thick a strip at the border is at the most; how far from the middle of a
-    // body a foot is.
-    private const byte Newcomer = byte.MaxValue;
-    private const int Pane = MotionMath.SubunitsPerTile / 16, Foot = 16;
+    // How far from the middle of a body a foot is.
+    private const int Foot = 16;
 
     /// <summary>A tile of which only is known whether it is solid and which of its faces are closed.</summary>
     public static WalkTile Of(bool solid, TileEdges faces) => solid ? Wall : Faced[(int)faces & 15];

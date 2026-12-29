@@ -108,8 +108,10 @@ internal sealed class StaticRecord
 
     /// <summary>A model's origin and yaw as built (a closet's slots and hinge are placed from them).</summary>
     public Vector3 ModelOrigin;
-    /// <summary>The owner's play test (2026-10-16): while a thing a model draws is moved (pulled, pushed, blown), how far it is drawn from where it was placed.</summary>
+    /// <summary>How far it is drawn from where it was planned: while a thing that a model draws is moved (pulled, pushed, blown), and where a loose one rests off the middle of its tile.</summary>
     public Vector3 CarryOffset;
+    /// <summary>The <see cref="CarryOffset"/> it had when the cells it reaches into were last listed.</summary>
+    public Vector3 ReachOffset;
     /// <summary>The transforms its model instances had where it was placed (CarryOffset moves them from these).</summary>
     public List<Transform3D> CarryBase;
     public float ModelYaw;

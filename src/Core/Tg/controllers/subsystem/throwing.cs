@@ -271,6 +271,8 @@ public partial class datum_thrownthing : datum
         if (!Dm.truthy(thrownthing))
             return;
         thrownthing.throwing = null;
+        // DEVIATION(DV2020): what a player threw without gravity drifts on the way it flew, up or down as well
+        LocomotionSeam.Thrust way = FlightSeam.WayOf(this) ?? new LocomotionSeam.Thrust(delta_to_angle__local(dist_x, dist_y), 0);
         OutputSeam.NoteArrived(thrownthing); // DEVIATION(DV1030): an item thrown onto a solid thing's tile (a tray's) is moved off it
         float drift_force = Dm.num(speed);
         if (isitem(thrownthing))
@@ -300,11 +302,11 @@ public partial class datum_thrownthing : datum
                     thrownthing.throw_impact(ground, this);
                 if (QDELETED(thrownthing)) //throw_impact can delete things, such as glasses smashing
                     return; //deletion should already be handled by on_thrownthing_qdel()
-                await thrownthing.newtonian_move(delta_to_angle__local(dist_x, dist_y), drift_force: drift_force);
+                await thrownthing.newtonian_move(way.Angle, drift_force: drift_force, dm_rise: way.Rise);
             }
         }
         else
-            await thrownthing.newtonian_move(delta_to_angle__local(dist_x, dist_y), drift_force: drift_force);
+            await thrownthing.newtonian_move(way.Angle, drift_force: drift_force, dm_rise: way.Rise);
 
         if (Dm.truthy(target))
         {

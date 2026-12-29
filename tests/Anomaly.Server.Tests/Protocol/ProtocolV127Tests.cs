@@ -3,7 +3,7 @@ using Anomaly.Protocol;
 
 namespace Anomaly.Server.Tests.Protocol;
 
-/// <summary>Protocol version 127: the shapes of the cells in MapGrid and Delta, the own mob's pass flags, and the client's guesses of a door and a push over the shapes.</summary>
+/// <summary>Protocol version 127: the shapes of the cells in MapGrid and Delta, the own mob's pass flags, and the client's guess of a door over the shapes.</summary>
 public class ProtocolV127Tests
 {
     private static readonly WalkBox Crate = new(-60, -50, 60, 50, 0, 100, 1, BoxKind.Climbed, 1);
@@ -129,29 +129,10 @@ public class ProtocolV127Tests
     }
 
     [Fact]
-    public void AGuessedPushMovesTheBoxesFromItsFrameOnAndAGuessedDoorLosesItsLeaves()
+    public void AGuessedDoorLosesItsLeavesFromItsFrameOn()
     {
         ReplicaWorld replica = Replica((1, 1), (3, 2));
         replica.GuessFrame = 9;
-        replica.GuessPushed(2, 1, 3, 1, 1, 1, 10);
-        Assert.Equal(new WalkTile([Crate]), replica.ShapeAt(2, 1, 1));
-        replica.GuessFrame = 10;
-        Assert.Equal(0, replica.ShapeAt(2, 1, 1).Boxes.Length);
-        WalkBox moved = Assert.Single(replica.ShapeAt(3, 1, 1).Boxes.ToArray());
-        Assert.Equal(Crate with { Thing = moved.Thing }, moved);
-        Assert.False(replica.IsSolid(2, 1, 1));
-        Assert.True(replica.IsSolid(3, 1, 1));
-
-        // pushed on once more: the frames between still find it where it was then
-        replica.GuessPushed(3, 1, 2, 1, 1, moved.Thing, 12);
-        Assert.True(replica.IsSolid(3, 1, 1));
-        replica.GuessFrame = 12;
-        Assert.Equal(0, replica.ShapeAt(3, 1, 1).Boxes.Length);
-        Assert.Single(replica.ShapeAt(2, 1, 1).Boxes.ToArray());
-        replica.ClearPushGuess(2, 1, 3, 1, 1, 10);
-        replica.ClearPushGuess(3, 1, 2, 1, 1, 12);
-        Assert.Equal(new WalkTile([Crate]), replica.ShapeAt(2, 1, 1));
-
         replica.GuessDoorOpening(7, 4, 1, 1, 20);
         Assert.Equal(1, replica.ShapeAt(4, 1, 1).Boxes.Length);
         replica.GuessFrame = 20;

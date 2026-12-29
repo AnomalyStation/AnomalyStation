@@ -92,6 +92,28 @@ public interface ICollisionView
     /// </summary>
     void GatherCapsules(int x, int y, int z, int range, long exclude, List<CapsuleObstacle> into);
 
+    /// <summary>The id of the loose thing whose box on the tile has that number (<see cref="WalkTile.Loose"/> and up); 0 for none.</summary>
+    long LooseAt(int x, int y, int z, byte thing) => 0;
+
+    /// <summary>Where a loose thing is and how it moves (<see cref="MotionParams.Cargo"/>). False for what is not loose.</summary>
+    bool TryGetThing(long id, out MotionState state, out MotionParams parameters)
+    {
+        (state, parameters) = (default, default);
+        return false;
+    }
+
+    /// <summary>Puts a loose thing where a step took it: from then on this view has it there.</summary>
+    void PutThing(long id, in MotionState state) { }
+
+    /// <summary>What the stepping body took along that falls or glides on by itself (<see cref="MotionStep.IsUnderWay"/>), in increasing id order. A client's view knows; the server sees to all things at once.</summary>
+    IReadOnlyList<long> UnderWay => [];
+
+    /// <summary>
+    /// Where the body of the one who foretells is while what moves by itself makes its step (<see cref="MotionStep.StepWithThings"/>): in the way of it, as on the server. Null: in nobody's
+    /// way, neither in its own nor in that of what it takes along.
+    /// </summary>
+    void StandsAt(MotionState? body) { }
+
     /// <summary>
     /// M10 slice E: the seq of the frame the predictor steps next (<see cref="MotionPredictor"/> sets it before each step and leaves the
     /// newest after a push or a replay). A client's view whose answers depend on it (an airlock guessed open, passable from a frame on)
@@ -189,16 +211,22 @@ public enum MotionEventKind : byte
     /// (FromX, FromY); the state is on that level already. The bridge calls tg's <c>zMove</c>; a refused one takes the body back.
     /// </summary>
     Level = 4,
+
+    /// <summary>
+    /// A loose thing (<see cref="MotionEvent.OtherId"/>) held the mover, which wants to go through it, on its side <see cref="MotionEvent.Dir"/>: it may give way
+    /// (<see cref="MotionStep.StepPushing"/>). It comes in every tick, not only with a press.
+    /// </summary>
+    Shoving = 5,
 }
 
 /// <summary>One event of a step (<see cref="MotionEventKind"/> says which fields mean something).</summary>
-/// <param name="Thing">Of a press: whose box it was (<see cref="WalkBox.Thing"/>).</param>
+/// <param name="Thing">Of a press: whose box it was (<see cref="WalkBox.Thing"/>); of a loose thing <paramref name="OtherId"/> has the id.</param>
 public readonly record struct MotionEvent(MotionEventKind Kind, int FromX, int FromY, int ToX, int ToY, byte Dir, long OtherId, byte Thing = 0);
 
 /// <summary>A reusable buffer of a step's events (allocation-free in a steady state). The caller clears it before a step.</summary>
 public sealed class MotionEvents
 {
-    private MotionEvent[] _items = new MotionEvent[8];
+    private MotionEvent[] _items = []; // (most steps have none)
 
     /// <summary>The events recorded.</summary>
     public int Count { get; private set; }
@@ -215,17 +243,21 @@ public sealed class MotionEvents
     /// <summary>The body flew in this step (<see cref="MotionStep.Flies"/>): it falls through no hole.</summary>
     public bool Flies { get; set; }
 
+    /// <summary>How far the mover wanted to go over the ground by itself, without what the wind and belts added (subunits).</summary>
+    public (int X, int Y) Wanted { get; set; }
+
     /// <summary>Drops every event.</summary>
     public void Clear()
     {
         Count = 0;
         Drifting = Flows = Flies = false;
+        Wanted = default;
     }
 
     /// <summary>Records an event (the controller; tests).</summary>
     public void Add(in MotionEvent e)
     {
-        if (Count == _items.Length) Array.Resize(ref _items, _items.Length * 2);
+        if (Count == _items.Length) Array.Resize(ref _items, Math.Max(8, _items.Length * 2));
         _items[Count++] = e;
     }
 }
@@ -385,10 +417,12 @@ public static partial class MotionStep
         bool flows = flowX != 0 || flowY != 0 || flowZ != 0;
         bool drifting = state.Driver == MotionDriver.ZeroG && wishX == 0 && wishY == 0 && wishZ == 0
             && (flow.Active ? flows : parameters.DriftX != 0 || parameters.DriftY != 0 || parameters.DriftZ != 0);
+        (int X, int Y) wanted = air ? default : (wishX, wishY);
         if (drifting)
         {
             if (!flow.Active)
                 (wishX, wishY, wishZ) = (parameters.DriftX, parameters.DriftY, parameters.DriftZ);
+            wanted = flow.Active ? default : (wishX, wishY);
             if (events != null)
                 (events.Drifting, events.Flows) = (true, flow.Active);
         }
@@ -402,6 +436,18 @@ public static partial class MotionStep
             wishZ += flowZ;
             belted = true;
         }
+        // What is dragged or pushed goes where it is taken, unless it falls.
+        bool cargo = parameters.Cargo.Id != 0, taken = !air && parameters.Haul != default;
+        short slip = taken ? parameters.Haul.Slip : cargo && flows && !air ? PushSlip : (short)0;
+        if (taken)
+        {
+            wishX += parameters.Haul.X;
+            wishY += parameters.Haul.Y;
+            wishZ += flies ? parameters.Haul.Z : 0;
+            belted = true;
+        }
+        if (cargo && belted && !air)
+            wanted = (wishX, wishY); // (it drives what it can push before it)
         // DV1710, DV2013: a stumble or a shove pushes it, keys or not; its own wish is added, so it can lean against it. A shove takes one who cannot move along too, and one it
         // brought over an edge.
         if (state.Lurch.Active)
@@ -412,12 +458,14 @@ public static partial class MotionStep
                 wishX += lx;
                 wishY += ly;
                 belted = true;
+                if (!air)
+                    wanted = (wanted.X + lx, wanted.Y + ly); // (it is driven into a loose thing as it would walk into one)
             }
             state.Lurch = state.Lurch.Next();
         }
 
         // Under a ceiling it came to from the side, off the middle of a flight of stairs, or that was laid over its head, one who flies sinks until it fits.
-        int over = flies && !parameters.NoClip && !body.OnFlight ? height0 + BodyHeight - view.LevelHeight : 0;
+        int over = flies && !parameters.NoClip && !body.OnFlight ? height0 + body.Tall - view.LevelHeight : 0;
         if (over > 0 && !view.ShapeAt(MotionMath.TileOf(x0), MotionMath.TileOf(y0), z + 1).Through)
             wishZ = Math.Min(wishZ, -Math.Min(over, SlideOff));
 
@@ -425,19 +473,25 @@ public static partial class MotionStep
         // the map's edge.
         List<CapsuleObstacle> others = null;
         int furthest = Math.Abs(wishX) + Math.Abs(wishY) + Math.Abs(wishZ), overlap = 0;
-        if ((parameters.CanMove || drifting || belted || air) && (state.Driver == MotionDriver.Grounded || state.Driver == MotionDriver.ZeroG) && !parameters.NoClip)
+        if ((parameters.CanMove || drifting || belted || air) && (state.Driver == MotionDriver.Grounded || state.Driver == MotionDriver.ZeroG) && !parameters.NoClip && !parameters.Cargo.Light)
         {
             others = new List<CapsuleObstacle>();
-            int range = furthest + 2 * radius + MaxOtherRadiusSubunits + 2;
+            int range = furthest + 2 * radius + MaxOtherRadiusSubunits + 2 + body.Wide;
             view.GatherCapsules(x0, y0, z, range, selfId, others);
             LadderBody.Gather(view, MotionMath.TileOf(x0), MotionMath.TileOf(y0), z, others); // DV397: a ladder's rails
-            if (flies && height0 + BodyHeight + Math.Max(wishZ, 0) + furthest > view.LevelHeight)
+            if (flies && height0 + body.Tall + Math.Max(wishZ, 0) + furthest > view.LevelHeight)
                 GatherBodies(view, x0, y0, z + 1, view.LevelHeight, range, selfId, others);
             if (flies && height0 + wishZ < 0)
                 GatherBodies(view, x0, y0, z - 1, -view.LevelHeight, range, selfId, others);
+            if (parameters.Haul.By != 0)
+            {
+                long by = parameters.Haul.By;
+                others.RemoveAll(other => other.Id == by);
+            }
             foreach (CapsuleObstacle other in others)
             {
                 Obstacle one = BodyOf(in other, radius, view.LevelHeight, flies);
+                body.Widen(ref one);
                 if (one.Distance2(x0, y0) < (long)one.Keep * one.Keep && body.Meets(in one))
                     overlap = Math.Max(overlap, one.Keep);
             }
@@ -452,7 +506,7 @@ public static partial class MotionStep
         int level = 0; // how many levels over the one it started on its feet are
         if (wishX != 0 || wishY != 0 || wishZ != 0 || overlap > 0 || air)
         {
-            int longest = body.Gather(furthest + overlap, wishZ);
+            int longest = body.Gather(furthest + overlap + slip, wishZ);
             if (others != null)
                 foreach (CapsuleObstacle other in others)
                     body.Add(BodyOf(in other, radius, view.LevelHeight, flies), ref longest);
@@ -461,6 +515,7 @@ public static partial class MotionStep
             {
                 int dx = wishX * piece / pieces - wishX * (piece - 1) / pieces;
                 int dy = wishY * piece / pieces - wishY * (piece - 1) / pieces;
+                body.Ease(piece, pieces);
                 if (flies)
                 {
                     body.Rise(wishZ * piece / pieces - wishZ * (piece - 1) / pieces, ref dx, ref dy);
@@ -485,6 +540,7 @@ public static partial class MotionStep
             }
         }
         contacts?.Sort(); // id order, whatever the piece that found it
+        bool slipped = cargo && slip > 0 && stops > 0 && SlipPast(x0, y0, ref body, wishX, wishY, slip, events);
 
         // DV263: a capsule that wanted to move and did not (a wall or a body ahead) has stopped; a slide along a wall keeps its speed.
         // DV347: not a rider a belt pins to a wall: stopped each tick, its own speed would never grow past the belt's and it could not walk off.
@@ -492,18 +548,27 @@ public static partial class MotionStep
         if ((ramped && !belted || air) && still && (wishX != 0 || wishY != 0 || wishZ != 0))
             state.Stop();
 
-        if (flows)
+        if (flows && !slipped)
             state.Flow = state.Flow.Stopped(flowX * wishX > 0 && body.X == x0, flowY * wishY > 0 && body.Y == y0, flowZ * wishZ > 0 && body.Height == height0); // (not when he runs into something against it)
 
         int presses = body.Air || level != 0 ? 0 : Pressed(body.X, body.Y, body.Near, stopped[..stops], pressX, pressY);
-        if (presses == 1 || presses > 1 && IsGate(in body.Near[stopped[0]]) && IsGate(in body.Near[stopped[1]])) // (between two open doors: into the one it is deeper at)
+        if (!cargo && presses == 1 || presses > 1 && IsGate(in body.Near[stopped[0]]) && IsGate(in body.Near[stopped[1]])) // (between two open doors: into the one it is deeper at)
             CentreOnDoor(x0, y0, ref body, stopped[0], pressX, pressY, Math.Max(Math.Abs(wishX), Math.Abs(wishY)), events);
         (state.X, state.Y, state.Z, state.Height) = (body.X, body.Y, z + level, body.Height - level * view.LevelHeight);
+        if (taken && body.Air)
+            (state.VelX, state.VelY) = (wishX * MotionMath.SubunitsPerTile, wishY * MotionMath.SubunitsPerTile); // (over an edge it goes on as fast as it was taken there)
         if (body.Air)
             body.Fall(ref state);
         else if (!flies || !ramped || still)
             state.VelH = lifted ? -1 : 0; // (what lifts it off its feet lets it fall)
-        AddPresses(ref state, body.Near, stopped[..presses], pressX, pressY, parameters.MoveDelayTicks, events);
+        if (events != null)
+        {
+            events.Wanted = wanted;
+            foreach (int i in stopped[..presses])
+                if (body.Near[i] is { Loose: not 0 } loose)
+                    events.Add(new MotionEvent(MotionEventKind.Shoving, state.TileX, state.TileY, loose.TileX, loose.TileY, DirTo(in loose, state.X, state.Y, pressX, pressY), loose.Loose, loose.Thing));
+        }
+        AddPresses(ref state, body.Near, stopped[..presses], pressX, pressY, cargo || taken ? null : parameters.MoveDelayTicks, events);
         if (contacts != null)
         {
             foreach (long id in contacts)
@@ -833,14 +898,14 @@ public static partial class MotionStep
 
     // One timer serves every side: a press whose timer ran out raises an event per pressed thing (north/south first) and resets the timer to tg's move delay. Without
     // an event buffer (the predictor) the timer runs all the same.
-    private static void AddPresses(ref MotionState state, ReadOnlySpan<Obstacle> near, Span<int> pressed, int wishX, int wishY, short moveDelayTicks, MotionEvents events)
+    private static void AddPresses(ref MotionState state, ReadOnlySpan<Obstacle> near, Span<int> pressed, int wishX, int wishY, short? moveDelayTicks, MotionEvents events)
     {
         int answers = 0;
         foreach (int i in pressed)
             if (!IsGate(in near[i]))
                 pressed[answers++] = i;
         pressed = pressed[..answers];
-        if (answers == 0 || state.PressTimer > 0)
+        if (answers == 0 || state.PressTimer > 0 && moveDelayTicks != null)
             return;
         if (events != null)
             foreach (byte dir in PressOrder)
@@ -848,9 +913,10 @@ public static partial class MotionStep
                 {
                     ref readonly Obstacle one = ref near[i];
                     if (DirTo(in one, state.X, state.Y, wishX, wishY) == dir)
-                        events.Add(new MotionEvent(MotionEventKind.Pressing, state.TileX, state.TileY, one.TileX, one.TileY, dir, 0, one.Thing));
+                        events.Add(new MotionEvent(MotionEventKind.Pressing, state.TileX, state.TileY, one.TileX, one.TileY, dir, one.Loose, one.Thing));
                 }
-        state.PressTimer = Math.Max((short)1, moveDelayTicks);
+        if (moveDelayTicks is { } delay)
+            state.PressTimer = Math.Max((short)1, delay);
     }
 
     private static bool IsGate(in Obstacle one) => (one.Kind & (BoxKind.GateNorthSouth | BoxKind.GateEastWest)) != 0;

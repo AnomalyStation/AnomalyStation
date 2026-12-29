@@ -22,7 +22,10 @@ public static partial class LocomotionSeam
         internal void Clear() => (Thing, Levels, From, New) = (null, 0f, null, false);
     }
 
-    /// <summary>The fall of the body that carries a thing: a mob's own, an exosuit's, that of a vehicle's driver. Null for what has none and falls on an arc (<see cref="FlightSeam"/>).</summary>
+    /// <summary>
+    /// The fall of the body that carries a thing: a mob's own, an exosuit's, that of a vehicle or its driver, a loose thing's. Null for what has none and falls on an arc
+    /// (<see cref="FlightSeam"/>): an item.
+    /// </summary>
     internal static FallMark FallOf(World world, atom_movable falling)
     {
         Seam seam = Seam.Of(world);
@@ -33,8 +36,9 @@ public static partial class LocomotionSeam
             case obj_vehicle_sealed_mecha mech:
                 return seam.Mechs.TryGetValue(mech.dm_id, out MechCapsule m) ? m.Fall : null;
             case obj_vehicle_ridden vehicle:
-                return seam.Rides.TryGetValue(vehicle.dm_id, out RideCapsule r) && r.DriverId != 0 && seam.Capsules.TryGetValue(r.DriverId, out Capsule driver)
-                    && ReferenceEquals(DrivenRide(seam, driver.Mob), r) ? driver.Fall : null;
+                return FindBody(seam, vehicle.dm_id)?.Fall;
+            case obj thing when thing is not obj_item && IsLoose(world, thing):
+                return PlaceFor(world, seam, thing).Fall;
             default:
                 return null;
         }
@@ -42,7 +46,8 @@ public static partial class LocomotionSeam
 
     /// <summary>Whether a thing's body is in the air: it comes over a hole without falling into it from the floor.</summary>
     internal static bool InTheAir(atom_movable thing)
-        => World.CurrentOrNull is World world && thing != null && TryGetState(world, thing is mob_living { buckled: obj_vehicle_ridden ridden } ? ridden.dm_id : thing.dm_id, out MotionState state, out _) && state.VelH != 0;
+        => World.CurrentOrNull is World world && thing != null && (HangsOn(thing)
+            || TryGetState(world, thing is mob_living { buckled: obj_vehicle_ridden ridden } ? ridden.dm_id : thing.dm_id, out MotionState state, out _) && state.VelH != 0);
 
     // tg's part of a fall, after a step of the body: the impact once it is down, or that it goes through a level that has no floor there.
     private static async DmTask Falls(World world, Seam seam, FallMark fall, atom_movable mover, MotionState state)
@@ -61,9 +66,9 @@ public static partial class LocomotionSeam
             await here.zFall(mover);
     }
 
-    // Whether nothing takes a mover down through a hole (tg's ZMOVE_FALL_CHECKS).
+    // Whether nothing takes a mover down through a hole (tg's ZMOVE_FALL_CHECKS), or somebody holds it up.
     private static bool Floats(atom_movable mover)
-        => Dm.truthy(Dm.bitand(mover.movement_type, Dm.bitor(FLYING, FLOATING)))
+        => Dm.truthy(Dm.bitand(mover.movement_type, Dm.bitor(FLYING, FLOATING))) || HangsOn(mover)
             || (mover is not mob || HAS_TRAIT(mover, TRAIT_SPACEWALK) || HAS_TRAIT(mover, TRAIT_FREE_FLOAT_MOVEMENT)) && !Dm.truthy(mover.has_gravity()); // (any other mob without gravity drifts)
 
     // The body, for what it stands on and what is in its way.

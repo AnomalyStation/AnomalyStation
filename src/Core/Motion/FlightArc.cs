@@ -47,6 +47,33 @@ public readonly record struct FlightArc(double StartTick, float X0, float Y0, in
         return (VX + (ToX - VX) * share, VY + (ToY - VY) * share, VLift - Gravity * dt);
     }
 
+    /// <summary>The flow that takes a loose thing on along this slide from the end of tick <paramref name="tick"/>.</summary>
+    public Flow FlowAt(long tick)
+    {
+        const double tile = MotionMath.SubunitsPerTile;
+        (double x, double y, _) = VelocityAt(tick);
+        (x, y) = (x * tile, y * tile);
+        (double goalX, double goalY) = (ToX * tile, ToY * tile);
+        double left = RampTicks > 0f ? StartTick + RampTicks - tick : 0;
+        if (left < 0.5)
+            return Flow.Turn((x, y, 0), RampTicks > 0f ? (goalX, goalY, 0) : (x, y, 0));
+        // it comes to the speed at the next knot in the same number of ticks; a longer ramp gets as far as it does within a period
+        (double toX, double toY) = After(Flow.Period);
+        int ticks = (int)Math.Round(Math.Min(left, Flow.Period));
+        double back = Flow.Period / (double)ticks;
+        Flow flow = Flow.Turn((toX - (toX - x) * back, toY - (toY - y) * back, 0), (toX, toY, 0));
+        if (!flow.Active)
+            return flow;
+        (toX, toY) = After(2 * Flow.Period);
+        return left > Flow.Period ? flow.Toward(toX, toY) : flow with { Tick = (byte)(Flow.Period - ticks) };
+
+        (double X, double Y) After(int ticks)
+        {
+            double share = Math.Min(1, ticks / left);
+            return (x + (goalX - x) * share, y + (goalY - y) * share);
+        }
+    }
+
     // The way along one axis after dt ticks.
     private double Way(double v, double to, double dt)
     {

@@ -1085,7 +1085,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             placement = VisualAnchor.OnWallDecal(p, _atlas.QuadHeightOf(record.PictureId));
             return true;
         }
-        Vector3 feet = TileCenter(p.X, p.Y, p.Z) + new Vector3(p.OffsetX, p.Kind == PlacedKind.Piece ? 0f : p.Height, -p.OffsetY);
+        Vector3 feet = TileCenter(p.X, p.Y, p.Z) + new Vector3(p.OffsetX, p.Kind == PlacedKind.Piece ? 0f : p.Height, -p.OffsetY) + record.CarryOffset;
         float scale = p.Kind == PlacedKind.Item ? WorldScale.ItemScale : 1f;
         placement = VisualAnchor.OnBillboard(new System.Numerics.Vector3(feet.X, feet.Y, feet.Z), scale, eye);
         return true;
@@ -1371,12 +1371,21 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             _leftCells.Add(cell); // M5 slice 5: a destroyed window or grille leaves its neighbours' arms toward it
         if (record.Placed.Kind == PlacedKind.Piece && record.Placed.Shape == RenderKind.DirectionalWindow)
             _leftBorders.Add(record.Placed);
-        if (record.Placed.Kind == PlacedKind.Piece && record.Placed.Shape == RenderKind.Table)
-        {
-            if (!_byCell.TryGetValue(cell, out List<StaticRecord> left) || !left.Any(o => o.Placed.Kind == PlacedKind.Piece && o.Placed.Shape == RenderKind.Table))
-                _plan.Index.Tables.Remove(cell);
-            ReplaceOnTable(cell, record.Entity.Id);
-        }
+        if (IsTable(record))
+            TurnTable(cell, record.Entity.Id);
+    }
+
+    private static bool IsTable(StaticRecord record)
+        => record.Placed.Kind == PlacedKind.Piece && record.Placed.Shape == RenderKind.Table;
+
+    // A table went, was flipped over or set upright again: what else is on its tile stands on the table that is left there, or on the floor.
+    private void TurnTable((int X, int Y, int Z) cell, long table)
+    {
+        if (_byCell.TryGetValue(cell, out List<StaticRecord> here) && here.Any(o => IsTable(o) && !ToPlan(o.Entity).Flipped))
+            _plan.Index.Tables.Add(cell);
+        else
+            _plan.Index.Tables.Remove(cell);
+        ReplaceOnTable(cell, table);
     }
 
     // A table that comes after the things on its tile (a chunk's things arrive in any order: the owner's report, 2026-10-20, a microwave under its table),
@@ -1601,6 +1610,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         if (!_byCell.TryGetValue(record.Cell, out List<StaticRecord> here))
             _byCell[record.Cell] = here = new List<StaticRecord>();
         here.Add(record);
+        record.CarryOffset = OffsetBy(entity.TypePath, in placed, entity.State);
         BuildInstances(record);
         RebuildDeckLinks(record, record.Model);
         record.SeenFlickTick = entity.State.FlickTick;
@@ -1711,8 +1721,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         BuildOwnInstances(record);
         if (record.Placed.Kind == PlacedKind.FloorDecal && record.Instances.Count > 0)
             AddGasOverlays(record, TileCenter(record.Placed.X, record.Placed.Y, record.Placed.Z)); // DV822: a pipe's gas over its picture
-        // a model rebuilt while it is carried (a transit pod turned by its tube on the way) glides from its new transforms (StepCarried)
-        if (_carried.Contains(record))
+        // built where it was planned, then moved to where it is: one that is carried (a transit pod turned by its tube on the way), and one that rests off the
+        // middle of its tile
+        if (_carried.Contains(record) || record.CarryOffset != Vector3.Zero)
         {
             record.CarryBase = record.Instances.Select(i => i.Transform).ToList();
             foreach (PropInstance instance in record.Instances)
@@ -3107,8 +3118,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     (moved ??= new List<StaticRecord>()).Add(record);
                 continue;
             }
-            // DV533: a pulled thing follows its puller from the pull's start, before its own first step: drawn by its pose from then on
-            if (s.Mount != 0 && record.Placed.Kind != PlacedKind.Piece && !StaticPropRule.HasMoved(record.Cell, s.X, s.Y, s.Z))
+            // DEVIATION(DV2023): a thing that is pulled, or stands elsewhere on its tile than it was planned, is drawn by its pose until it rests again
+            if ((s.Mount != 0 || HasShifted(record, in s)) && record.Placed.Kind != PlacedKind.Piece && !StaticPropRule.HasMoved(record.Cell, s.X, s.Y, s.Z))
             {
                 if (record.Model == null)
                 {
@@ -3225,6 +3236,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     _awaitingIcons.Add(record); // drawn as it was until the new look's icon is in (RetryAwaitingIcons builds it then)
                 else
                     BuildInstances(record);
+                if (IsTable(record) && ToPlan(record.Entity).Flipped == _plan.Index.Tables.Contains(record.Cell))
+                    TurnTable(record.Cell, record.Entity.Id);
             }
             // A door turned by its dir (the dev rotate) decides its axis again.
             else if (s.Dir != record.SeenDir && record.Placed.Kind == PlacedKind.Piece && IsDoorShape(record.Placed.Shape))
@@ -3285,7 +3298,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     {
         EntityState s = record.Entity.State;
         if (!s.Ride.IsNone || !s.Flight.IsNone || s.Mount != 0 || record.IsDoor || _rideCarried.Contains(record)
-            || StaticPropRule.HasMoved(record.Cell, s.X, s.Y, s.Z) || s.Appearance != record.SeenAppearance || s.Dir != record.SeenDir
+            || StaticPropRule.HasMoved(record.Cell, s.X, s.Y, s.Z) || HasShifted(record, in s) || s.Appearance != record.SeenAppearance || s.Dir != record.SeenDir
             || s.GasColour != record.SeenGasColour || s.FlickTick != record.SeenFlickTick || !ReferenceEquals(s.Animation, record.SeenAnimation)
             || _replica.TryTramAt(s.X, s.Y, s.Z, _replica.Tick, out _))
             return false;
@@ -3410,9 +3423,27 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         return new Aabb(a, Vector3.Zero).Expand(b);
     }
 
+    // How far from where it was planned a thing at this place is drawn. One with a place of its own (or in free motion) has an item's point on its tile and the table under it
+    // in it already.
+    private static Vector3 OffsetTo(string path, in Placed p, float x, float y, int z, float height, bool own)
+    {
+        if (own && PropKinds.IsItem(path))
+            (x, y) = (x - p.OffsetX / TileSpace.TileSize, y - p.OffsetY / TileSpace.TileSize);
+        if (own && p.Kind is PlacedKind.Item or PlacedKind.Resting)
+            height -= p.Height;
+        return new Vector3(TileSpace.WorldX(x) - TileSpace.WorldX(p.X), TileSpace.WorldY(z) - TileSpace.WorldY(p.Z) + height, TileSpace.WorldZ(y) - TileSpace.WorldZ(p.Y));
+    }
+
+    // The same by the server's word: a loose thing rests where it was left, not in the middle of its tile (DV2023)
+    private static Vector3 OffsetBy(string path, in Placed p, in EntityState s)
+        => s.HasPos ? OffsetTo(path, in p, MotionMath.ToTiles(s.PosX), MotionMath.ToTiles(s.PosY), s.Z, MotionMath.ToTiles(s.Height) * TileSpace.TileSize, own: true) : Vector3.Zero;
+
+    // Whether a thing at rest stands elsewhere than it is drawn.
+    private bool HasShifted(StaticRecord record, in EntityState s) => OffsetBy(record.Entity.TypePath, in record.Placed, in s) != record.CarryOffset && !_carried.Contains(record);
+
     private void Carry(StaticRecord record, EntityState s)
     {
-        if (_carried.Add(record))
+        if (_carried.Add(record) && record.CarryOffset == Vector3.Zero) // (one off the middle of its tile has them from its build)
             record.CarryBase = record.Instances.Select(i => i.Transform).ToList();
         if (_byCell.TryGetValue(record.Cell, out List<StaticRecord> old))
             old.Remove(record);
@@ -3434,21 +3465,16 @@ public partial class MapRenderer : Node3D, IStaticPropHost
 
     private void StepCarried(double renderTick)
     {
-        // DV535: what the own body presses on and will push is drawn by its pose from that first press, not from its first tile step: it stood
-        // still while the body walked into it, then jumped ahead of the body
-        (int, int, int)? pushed = Poses?.PushedCell;
-        if (pushed is { } pressed && _byCell.TryGetValue(pressed, out List<StaticRecord> there))
+        // DEVIATION(DV2023): what the own body drags or pushes is drawn by its pose from the first frame on, before the server's word of it arrives
+        if (_replica is { Taken.Count: > 0 })
         {
             List<StaticRecord> pictures = null;
-            foreach (StaticRecord record in there.ToArray())
+            foreach (long id in _replica.Taken)
             {
-                if (record.Placed.Kind == PlacedKind.Piece || (record.Entity.ServerState.Flags & EntityFlags.Pushable) == 0)
+                if (!_records.TryGetValue(id, out StaticRecord record) || record.Placed.Kind == PlacedKind.Piece || _carried.Contains(record))
                     continue;
                 if (record.Model != null)
-                {
-                    if (!_carried.Contains(record))
-                        Carry(record, record.Entity.State);
-                }
+                    Carry(record, record.Entity.State);
                 else if (!_awaitingIcons.Contains(record))
                     (pictures ??= new List<StaticRecord>()).Add(record);
             }
@@ -3457,7 +3483,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         if (_carried.Count == 0)
             return;
         List<StaticRecord> rested = null;
-        foreach (StaticRecord record in _carried)
+        // what lies in a crate or on a rolling table (DV2024) comes after that
+        foreach (StaticRecord record in _carried.Where(r => RiderPose.LiesIn(r.Entity, _replica) == 0).Concat(_carried.Where(r => RiderPose.LiesIn(r.Entity, _replica) != 0)))
         {
             EntityState s = record.Entity.State;
             float x = s.X, y = s.Y;
@@ -3476,12 +3503,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 y = glide.Y;
                 z = glide.Z;
             }
-            Placed p = record.Placed;
-            if (p.Kind == PlacedKind.Item && !double.IsNaN(renderTick) && !record.Entity.FlightAt(renderTick).IsNone)
-                (x, y) = (x - p.OffsetX / TileSpace.TileSize, y - p.OffsetY / TileSpace.TileSize); // its own point on its tile is in its free motion, and in its place in the batch
+            bool own = s.HasPos || !double.IsNaN(renderTick) && !record.Entity.FlightAt(renderTick).IsNone;
             Vector3 before = record.CarryOffset;
-            record.CarryOffset = new Vector3(TileSpace.WorldX(x) - TileSpace.WorldX(p.X), TileSpace.WorldY(z) - TileSpace.WorldY(p.Z) + rise, TileSpace.WorldZ(y) - TileSpace.WorldZ(p.Y));
-            MoveStanding(record, record.CarryOffset - before); // a tray's plant, a bed's sheet: nodes of their own, placed where the model was
+            record.CarryOffset = TryRestIn(record.Entity, out Vector3 shelf, out bool onShelf) && onShelf ? shelf - record.ModelOrigin : OffsetTo(record.Entity.TypePath, in record.Placed, x, y, z, rise, own);
+            MoveStanding(record, record.CarryOffset - before); // a tray's plant, a bed's sheet, a charge stuck to it: placed where the model was
             for (int i = 0; i < record.Instances.Count && i < record.CarryBase.Count; i++)
             {
                 if (record.Hinged.Any(h => ReferenceEquals(h.Instance, record.Instances[i])) || record.Spinning.Any(h => ReferenceEquals(h.Instance, record.Instances[i]))
@@ -3495,8 +3520,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 record.Batch.SetModelTransform(instance, SpinTransform(record, pivot, axis, speed));
             foreach ((PropInstance instance, string node, Vector3 pivot) in record.ClipParts)
                 record.Batch.SetModelTransform(instance, ClipTransform(record, record.Model, node, pivot));
-            if (x == s.X && y == s.Y && z == s.Z && rise == 0f && s.Ride.IsNone && s.Flight.IsNone && s.Mount == 0 // (a pulled one moves again with its puller's next step,
-                && !(pushed is { } now && now == record.Cell)) // a pressed one with the own body's)
+            // what somebody drags about is picked where it is drawn, in the cells it reaches into now
+            if (s.HasPos && record.CarryOffset.DistanceSquaredTo(record.ReachOffset) > ReachSlack * ReachSlack)
+                NoteReach(record);
+            bool home = s.HasPos ? record.CarryOffset.DistanceSquaredTo(OffsetBy(record.Entity.TypePath, in record.Placed, in s)) < 1e-6f : x == s.X && y == s.Y && z == s.Z && rise == 0f;
+            if (home && s.Ride.IsNone && s.Flight.IsNone && s.Mount == 0 && !_replica.TryGetTaken(s.Id, out _)) // (a pulled one moves again with its puller's next step, a pushed one with the own body's)
                 (rested ??= new List<StaticRecord>()).Add(record);
         }
         if (rested == null)
@@ -3913,9 +3941,13 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         => new(t.Basis.X.X, t.Basis.X.Y, t.Basis.X.Z, 0f, t.Basis.Y.X, t.Basis.Y.Y, t.Basis.Y.Z, 0f, t.Basis.Z.X, t.Basis.Z.Y, t.Basis.Z.Z, 0f,
             t.Origin.X, t.Origin.Y - floor, t.Origin.Z, 1f);
 
+    // How far (metres) a carried thing goes before the cells it reaches into are listed anew.
+    private const float ReachSlack = 0.2f;
+
     // Lists the thing in the cells beside its own that its model reaches into, so that a ray through them finds it.
     private void NoteReach(StaticRecord record)
     {
+        record.ReachOffset = record.CarryOffset;
         foreach (var cell in record.Reach)
             _reaching[cell].Remove(record);
         record.Reach.Clear();

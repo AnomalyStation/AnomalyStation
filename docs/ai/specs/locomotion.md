@@ -171,7 +171,15 @@ prediction alike, so a replay stays bit-exact:
   one way, against 17 ms walking; the view about one tick behind the server's capsule at 0 ms and two at 100 ms).
 - `InputClock` sends one frame per server tick of its own time, nudged by up to 5 % so that about `TargetDepth` frames wait
   in the server's jitter buffer: the rate follows a running average of the reported depth (each report moves it a tenth
-  of the way; one frame off is half the nudge, two the whole of it). One `Advance` returns at most four frames.
+  of the way; one frame off is half the nudge, two the whole of it). Three frames above the target, or with an empty buffer
+  at most ticks, it goes 25 % slower or faster (a clock with the target 0 never hurries).
+- **Hangs.** A client that hangs for n ticks has n frames due at once, but the server has taken its last frame again for the ticks
+  meanwhile, each time with the next seq (at most 10, `InputClock.MostStoodIn`). So the first of them (`InputClock.Late`:
+  all but as many as wait in the buffer) repeat that last frame too, those the server has already told of (`MotionPredictor.StoodIn`)
+  are left out, and only the rest carry what the player does now. A server that stalls goes on with one frame a tick and
+  makes up for no lost tick, so the frames sent meanwhile wait in its buffer (up to 20), and the client's clock goes
+  slower until they are used up. Neither sets the player back (`HitchGameplayTests`: 0 corrections for hangs of the client of
+  up to 10 ticks and of the server of up to 12, at 0 and 100 ms one way).
 
 ## 4. The bridge (`LocomotionSeam`)
 

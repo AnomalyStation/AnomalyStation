@@ -234,30 +234,36 @@ public class FlightTests
         r.AssertNoRuntimes();
     }
 
-    // Crates the air blew against each other were drawn inside one another: a thing that fills its tile leaves its middle only for a tile that is free
+    // Crates the air blew against each other were drawn inside one another: the box of one stops at the other's
     [Fact]
     public void ABigThingTheAirPushesNeverSlidesIntoAnother()
     {
         var r = new T2Room(4406);
         var blown = r.In(() => Dm.@new<obj_structure_closet_crate>(locate(4, 8, 1)));
         var other = r.In(() => Dm.@new<obj_structure_closet_crate>(locate(5, 8, 1)));
+        double Drawn(double ahead) => r.In(() => blown.dm_flight.IsNone ? FlightSeam.LiesAt(r.World, blown).X : blown.dm_flight.At(r.World.Tick + ahead).X);
         for (int pass = 0; pass < 6; pass++)
         {
             r.In(() => blown.experience_pressure_difference(200f, EAST));
             for (int i = 0; i < 4; i++)
             {
-                r.In(() => Assert.True(blown.dm_flight.IsNone, "it slides off its tile's middle"));
+                Assert.True(Drawn(0) <= 4.51, "it is in the other crate: " + Drawn(0));
                 r.Step();
             }
         }
-        r.In(() => Assert.Same(locate(4, 8, 1), blown.loc));
+        Assert.InRange(Drawn(2), 4.48, 4.51); // (it lies against it, and so do the clients draw it)
         r.In(() => qdel(other));
+        var way = new List<double>();
         for (int pass = 0; pass < 3; pass++)
         {
             r.In(() => blown.experience_pressure_difference(200f, EAST));
-            r.Step(4);
+            for (int i = 0; i < 4; i++)
+            {
+                r.Step();
+                way.Add(Drawn(0));
+            }
         }
-        r.In(() => Assert.True(Dm.num(blown.x) > 4, "the way is free and it was not blown on"));
+        r.In(() => Assert.True(Dm.num(blown.x) > 4, "the way is free and it was not blown on: " + string.Join(", ", way.Select(x => x.ToString("F3")))));
         r.AssertNoRuntimes();
     }
 }

@@ -243,7 +243,8 @@ public readonly record struct EntityState(long Id, int Type, int X, int Y, int Z
 
     // ---- protocol version 103 ----
 
-    /// <summary><see cref="NetField.Mount"/>: the world id of what carries it, 0 for none: what a buckled mob is buckled to (DV890, DV573), else its puller (DV533).</summary>
+    /// <summary><see cref="NetField.Mount"/>: the world id of what carries it, 0 for none: what a buckled mob is buckled to (DV890, DV573), else its puller (DV533), else what an
+    /// item lies in or on and goes along with (DV2024).</summary>
     public long Mount { get; init; }
 
     // ---- protocol version 119 ----
@@ -255,6 +256,9 @@ public readonly record struct EntityState(long Id, int Type, int X, int Y, int Z
 
     /// <summary><see cref="NetField.Radius"/>: the half width of its body, 1/256 tile, 0 for one in nobody's way. Only an entity with <see cref="HasPos"/> has one.</summary>
     public byte Radius { get; init; }
+
+    /// <summary><see cref="NetField.Loose"/>: how the thing moves when somebody drags it or walks against it; none for one that stays.</summary>
+    public LooseBody Loose { get; init; }
 }
 
 /// <summary>
@@ -279,7 +283,7 @@ public struct EntityChange
 
     // ---- protocol version 2 (M2 contracts): see EntityState ----
 
-    /// <summary><see cref="NetField.Pos"/>, x in 1/256 tile.</summary>
+    /// <summary><see cref="NetField.Pos"/>, x in 1/256 tile; 0 with a y of 0 (version 133): the entity has no position of its own any more, it is in the middle of its tile.</summary>
     public int PosX;
 
     /// <summary><see cref="NetField.Pos"/>, y in 1/256 tile.</summary>
@@ -357,7 +361,7 @@ public struct EntityChange
 
     // ---- protocol version 103 ----
 
-    /// <summary><see cref="NetField.Mount"/>: what carries it now (what it is buckled to, else its puller), 0 for nothing.</summary>
+    /// <summary><see cref="NetField.Mount"/>: what carries it now (what it is buckled to, else its puller, else what it lies in), 0 for nothing.</summary>
     public long Mount;
 
     // ---- protocol version 119 ----
@@ -369,6 +373,9 @@ public struct EntityChange
 
     /// <summary><see cref="NetField.Radius"/>: the half width of its body now, 1/256 tile, 0 when it is in nobody's way.</summary>
     public byte Radius;
+
+    /// <summary><see cref="NetField.Loose"/>: how the thing moves now when somebody drags it or walks against it; none for one that stays.</summary>
+    public LooseBody Loose;
 }
 
 /// <summary>

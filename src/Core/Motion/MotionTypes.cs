@@ -215,6 +215,24 @@ public readonly record struct Flow(short FromX, short FromY, short ToX, short To
     /// <summary>Whether it carries a body up: one with weight hangs in it and does not fall.</summary>
     public bool Lifts => FromZ > 0 || ToZ > 0 || ThenZ > 0;
 
+    /// <summary>The speed it carries with now, in subunits a tick.</summary>
+    public (double X, double Y, double Z) Now => (At(FromX, ToX), At(FromY, ToY), At(FromZ, ToZ));
+
+    /// <summary>The speed it comes to at the next knot, in subunits a tick.</summary>
+    public (double X, double Y, double Z) Goal => (ToX / (double)Unit, ToY / (double)Unit, ToZ / (double)Unit);
+
+    /// <summary>
+    /// The flow of a loose thing, which no client has to know ahead: from one speed (subunits a tick) it takes on another within a period and keeps that. The second is a whole
+    /// number of halves, so that no part of a subunit is lost on the way and a <see cref="FlightArc"/> stays with it.
+    /// </summary>
+    public static Flow Turn((double X, double Y, double Z) from, (double X, double Y, double Z) to)
+    {
+        static short Half(double speed) => Speed(Math.Round(speed * 2) / 2);
+        (short x, short y, short z) = (Half(to.X), Half(to.Y), Half(to.Z));
+        var flow = new Flow(Speed(from.X), Speed(from.Y), x, y, x, y, 0, Speed(from.Z), z, z);
+        return flow.Active ? flow : default;
+    }
+
     /// <summary>A speed (subunits a tick) that goes on as it is.</summary>
     public static Flow Steady(double x, double y, double z = 0)
     {
@@ -248,6 +266,8 @@ public readonly record struct Flow(short FromX, short FromY, short ToX, short To
         var next = new Flow(ToX, ToY, ThenX, ThenY, ThenX, ThenY, 0, ToZ, ThenZ, ThenZ);
         return next.Active ? next : default;
     }
+
+    private double At(int from, int to) => (from + (to - from) * Tick / (double)Period) / Unit;
 
     private static int WayIn(int from, int to, int tick) => WayAfter(from, to, tick + 1) - WayAfter(from, to, tick);
 
@@ -379,12 +399,14 @@ public struct MotionState
 /// <param name="Tremor">DV1436 (protocol version 115): how much the mob jitters, 0 to 255: the own first-person view trembles by it.</param>
 /// <param name="Passes">Protocol version 127: tg's <c>pass_flags</c> of the mob: what has one of them in its <c>pass_flags_self</c> is not in its way (<see cref="WalkBox.Passes"/>: a table for a mouse, the blob for its creatures).</param>
 /// <param name="DriftZ">Protocol version 132: the drift up, subunits a tick (<see cref="DriftX"/>).</param>
+/// <param name="Cargo">Of a loose thing that is dragged or pushed: what it is like (docs/ai/specs/real-3d-things.md).</param>
+/// <param name="Haul">What takes it along in this tick, a loose thing or a person who is dragged.</param>
 /// <param name="PassesFlaps">DV360 (protocol version 73): tg's plastic flaps (<c>CanAllowThrough</c>) let this mover through standing: <c>PASSFLAPS</c> or <c>PASSGLASS</c>, a tiny or ventcrawling mob, a mulebot's passenger. Without it only a lying capsule goes under them (<see cref="BoxKind.Flaps"/>).</param>
 public readonly record struct MotionParams(float TilesPerTick, float Radius, bool CanMove, short MoveDelayTicks, bool NoClip = false, short DriftX = 0, short DriftY = 0, bool Floats = false,
     ulong GravityMask = 0, int GravityX = 0, int GravityY = 0, float OtherTilesPerTick = 0f, float IntentTilesPerTick = 0f, short IntentMoveDelayTicks = 0,
     bool OtherCanMove = false, float InertiaTilesPerTick = 0f, short UnblockTicks = 0, MoveFeel Feel = default, BeltField Belt = default,
     bool PassesFlaps = false, bool HaltsAtHandhold = false, bool SteersByHandhold = false, long Pulling = 0, byte TurnSeq = 0, ushort TurnYaw = 0,
-    byte Stagger = 0, byte Sway = 0, byte Tremor = 0, ushort Passes = 0, short DriftZ = 0)
+    byte Stagger = 0, byte Sway = 0, byte Tremor = 0, ushort Passes = 0, short DriftZ = 0, Cargo Cargo = default, Haul Haul = default)
 {
     /// <summary>The bits of a full <see cref="GravityMask"/>: 7 x 7 tiles.</summary>
     public const ulong GravityMaskAll = (1UL << 49) - 1;
@@ -392,6 +414,24 @@ public readonly record struct MotionParams(float TilesPerTick, float Radius, boo
     /// <summary>tg's running speed at <c>MOVE_SPEED_SCALE</c> 1: <c>RUN_DELAY</c> 1.5 ds per tile, 3 ticks of move delay.</summary>
     public static MotionParams DefaultRun => new(MotionMath.TilesPerTickFor(1.5f, 1f), MotionMath.DefaultRadius, true, 3);
 }
+
+/// <summary>
+/// A loose thing as <see cref="MotionStep"/> moves it: a crate, a locker, a chair that somebody drags or pushes (docs/ai/specs/real-3d-things.md). It is a body with a box for its outline.
+/// </summary>
+/// <param name="Id">Its world id, 0 for a body.</param>
+/// <param name="Box">Its box, from the middle of the thing and up from its feet. <see cref="BoxKind.Things"/> on it says that bodies go through it.</param>
+/// <param name="Weight">How many ticks longer it takes somebody to go a tile with it (tg's <c>drag_slowdown</c>).</param>
+/// <param name="Gives">Whether a body can push it.</param>
+public readonly record struct Cargo(long Id, WalkBox Box, byte Weight = 0, bool Gives = false)
+{
+    /// <summary>Whether bodies go through it, as through a chair. It gives way to a heavier thing that is pushed or dragged against it.</summary>
+    public bool Light => (Box.Kind & BoxKind.Things) != 0;
+}
+
+/// <summary>What takes a body or a thing along in a tick, besides its own wish: the rope of who drags it, or who pushes it. In subunits.</summary>
+/// <param name="By">The id of who or what does it, which is not in its way.</param>
+/// <param name="Slip">How far to one side a thing goes to get past what stops it straight ahead.</param>
+public readonly record struct Haul(short X, short Y, short Z, long By, short Slip = 0);
 
 /// <summary>
 /// DEVIATION(DV347): the running conveyor belts of the 9 x 9 tiles around (<see cref="X"/>, <see cref="Y"/>) that tg's convey component would

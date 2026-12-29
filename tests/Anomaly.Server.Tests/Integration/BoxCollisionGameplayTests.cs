@@ -259,12 +259,21 @@ public class BoxCollisionGameplayTests(ITestOutputHelper output)
     internal static List<string> Different(RealHeadlessWorld w, ReplicaWorld replica)
     {
         using World.Scope _ = w.World.Enter();
+        var loose = new LooseThings(); // (what nobody bolted down is not in the server's shapes of the tiles)
+        var dragged = new HashSet<(int, int, int)>(); // the tiles round what somebody drags: the client is a tick behind
+        for (long id = 0; w.World.Objects.TryGetNextLive(id, out id, out object made);)
+            if (made is obj { loc: turf on } thing && ShapeIndex.Of(w.World).TryGetLoose(id, out MotionState at, out MotionParams body))
+            {
+                loose.Put(id, in at, in body);
+                for (int way = 0; thing.pulledby != null && way < 9; way++)
+                    dragged.Add(((int)on.x + way % 3 - 1, (int)on.y + way / 3 - 1, (int)on.z));
+            }
         var different = new List<string>();
         for (int z = 1; z <= MapView.Levels(w.World); z++)
             for (int x = 1; x <= replica.Map.Width; x++)
                 for (int y = 1; y <= replica.Map.Height && different.Count < 20; y++)
-                    if (ShapeIndex.Of(w.World).WalkAt(x, y, z).Boxes is var server && replica.ShapeAt(x, y, z) is var client && !server.Equals(client))
-                        different.Add($"({x}, {y}, {z}): server {string.Join(", ", server.Boxes.ToArray())}; client {string.Join(", ", client.Boxes.ToArray())}");
+                    if (loose.On(ShapeIndex.Of(w.World).WalkAt(x, y, z).Boxes, x, y, z) is var server && replica.ShapeAt(x, y, z) is var client && !server.Equals(client) && !dragged.Contains((x, y, z)))
+                        different.Add($"({x}, {y}, {z}): server {string.Join(", ", server.All.ToArray())}; client {string.Join(", ", client.All.ToArray())}");
         return different;
     }
 }

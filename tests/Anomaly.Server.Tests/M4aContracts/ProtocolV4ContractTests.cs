@@ -16,8 +16,8 @@ public class ProtocolV4ContractTests
         Assert.Equal(1u << 15, (uint)NetField.Flags);
         Assert.Equal(NetField.Flags, NetField.Changeable & NetField.Flags);
         Assert.Equal(NetField.Flags, NetField.All & NetField.Flags);
-        Assert.Equal(EntityFlags.Thrown | EntityFlags.Lunge | EntityFlags.Hit | EntityFlags.Pushable | EntityFlags.LungeDir, EntityFlags.All); // the lunge: the owner's play test (2026-10-09); Pushable: version 56
-        Assert.Equal(0xFF, (int)EntityFlags.All); // every bit of the byte is defined since version 56
+        Assert.Equal(EntityFlags.Thrown | EntityFlags.Lunge | EntityFlags.Hit | EntityFlags.LungeDir, EntityFlags.All); // the lunge: the owner's play test (2026-10-09); Pushable: version 56
+        Assert.Equal(0xF7, (int)EntityFlags.All); // bit 3 says in an entity record that the loose body follows (version 133)
     }
 
     [Fact]

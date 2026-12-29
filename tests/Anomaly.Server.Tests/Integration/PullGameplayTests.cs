@@ -68,13 +68,13 @@ public class PullGameplayTests
         var me = (mob_living_carbon_human)w.MobOf(p);
         ReplicaWorld replica = p.Session.Replica;
         int bootRuntimes = w.World.RuntimeErrorCount; // Meta's boot reaches code of later milestones (strict: false)
-        // the spawn is a chair of the docked arrivals shuttle (M10 slice G3): the test starts in the arrivals corridor
+        // the spawn is a chair of the docked arrivals shuttle (M10 slice G3): the test starts in the arrivals corridor, beside its row of chairs, which stop a crate
         using (w.World.Enter())
-            Waiting.NoSleep(me.forceMove(Builtins.locate(40, 122, 1)));
+            Waiting.NoSleep(me.forceMove(Builtins.locate(40, 121, 1)));
         w.Run(2);
         (int sx, int sy) = Tile(w, me);
         int z = In(w, () => (int)me.z);
-        Assert.Equal((40, 122), (sx, sy)); // the arrivals corridor
+        Assert.Equal((40, 121), (sx, sy)); // the arrivals corridor
         w.Run(Second);
 
         // ---- 1. The HUD's pull button, unlit: tg's "pull0".
@@ -95,17 +95,20 @@ public class PullGameplayTests
         Assert.Contains("pull", States(replica, button));
         Assert.Contains(heard, e => e.File == Thud);
 
-        // ---- 3. East along the arrivals corridor: the crate follows a tile behind, in the world and on the client.
+        // ---- 3. East along the arrivals corridor: the crate follows on its rope, in the world and on the client.
         long corrections = p.Counters.Corrections, snaps = p.Counters.Snaps;
-        int ticks = WalkTo(w, p, 48, 122);
+        int ticks = WalkTo(w, p, 48, 121);
         long crateCorrections = p.Counters.Corrections - corrections, crateSnaps = p.Counters.Snaps - snaps;
         (int mx, int my) = Tile(w, me);
-        Assert.Equal((48, 122), (mx, my));
+        Assert.Equal((48, 121), (mx, my));
         Assert.Same(crate, In(w, () => me.pulling));
-        Assert.Equal((47, 122), Tile(w, crate));
+        float rope = LooseThing.Rope(p, crate.dm_id);
+        Assert.InRange(LooseThing.Apart(w, me, crate), rope - 0.02f, rope + 0.02f);
+        (int cx, int cy) = Tile(w, crate);
+        Assert.Equal(my, cy);
         EntityState onClient = replica.Entities.Single(e => e.Id == crate.dm_id).State;
-        Assert.Equal((47, 122), (onClient.X, onClient.Y));
-        _output.WriteLine($"the crate: {ticks} ticks to (48,122), crate at {Tile(w, crate)} (client {onClient.X},{onClient.Y}, glide size {onClient.GlideSize}); corrections {crateCorrections}, snaps {crateSnaps}");
+        Assert.Equal((cx, cy), (onClient.X, onClient.Y));
+        _output.WriteLine($"the crate: {ticks} ticks to (48,121), crate at {Tile(w, crate)} (client {onClient.X},{onClient.Y}, glide size {onClient.GlideSize}); corrections {crateCorrections}, snaps {crateSnaps}");
         Assert.Equal(In(w, () => me.glide_size), onClient.GlideSize, 2); // it glides at the puller's glide size (move_from_pull)
         Assert.Equal(In(w, () => DELAY_TO_GLIDE_SIZE(Dm.num(me.cached_multiplicative_slowdown))), onClient.GlideSize, 2); // the run: 32 / 3 pixels a tick
         Assert.Equal(0, crateCorrections); // walking alone gives none on this corridor
@@ -134,7 +137,7 @@ public class PullGameplayTests
         Assert.Same(me, In(w, () => them.pulledby));
         Assert.Equal(walk, In(w, () => Dm.num(me.cached_multiplicative_slowdown))); // a standing mob is no bulky drag
 
-        // east to the corridor north and up it: the pulled player follows, shifted toward the puller
+        // east to the corridor north and up it: the pulled player follows on the rope, drawn where they are (tg shifts the picture of one who is a tile behind)
         corrections = p.Counters.Corrections;
         snaps = p.Counters.Snaps;
         WalkTo(w, p, 51.5, 122);
@@ -142,9 +145,9 @@ public class PullGameplayTests
         Assert.Same(them, In(w, () => me.pulling));
         (mx, my) = Tile(w, me);
         (int ox, int oy) = Tile(w, them);
-        Assert.Equal(1, Math.Max(Math.Abs(mx - ox), Math.Abs(my - oy)));
+        Assert.InRange(LooseThing.Apart(w, me, them), 0.3f, LooseThing.Rope(p, them.dm_id) + 0.05f);
         float shift = In(w, () => Dm.num(((DmList)them.offsets[Defines.PIXEL_Y_OFFSET])?[Defines.GRABBING_TRAIT]) + Dm.num(((DmList)them.offsets[Defines.PIXEL_X_OFFSET])?[Defines.GRABBING_TRAIT]));
-        Assert.Equal(Defines.GRAB_PIXEL_SHIFT_PASSIVE, Math.Abs(shift));
+        Assert.Equal(0f, shift);
         long standingCorrections = p.Counters.Corrections - corrections, standingSnaps = p.Counters.Snaps - snaps;
         _output.WriteLine($"the standing player: puller at ({mx},{my}), pulled at ({ox},{oy}); corrections {standingCorrections}, snaps {standingSnaps}");
 

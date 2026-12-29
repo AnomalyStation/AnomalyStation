@@ -41,6 +41,9 @@ public sealed partial class FlightSeam
                 if (body.Arc.Z == z && body.Thing != at && Touches(px, py, lift))
                     inside.Add(body.Thing);
             }
+            foreach ((obj thing, double px, double py, int on_z, double lift) in LocomotionSeam.UnderWay(world))
+                if (on_z == z && Touches(px, py, lift))
+                    inside.Add(thing);
             foreach (Bodies.Body body in Bodies.Of(world).On(z))
                 if (Touches(body.X / FlightArc.PixelsPerTile, body.Y / FlightArc.PixelsPerTile, Bodies.PlaceOf(world, body.Thing).Up))
                     inside.Add(body.Thing);

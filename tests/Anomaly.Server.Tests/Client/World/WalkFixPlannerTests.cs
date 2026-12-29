@@ -282,6 +282,19 @@ public sealed class WalkFixPlannerTests : WalkFixBase
         Assert.Equal((ChunkPlanner.MaxGroundOffset, -ChunkPlanner.MaxGroundOffset), (far.OffsetX, far.OffsetY));
     }
 
+    [Theory]
+    [InlineData(false, WorldScale.TableTopHeight)]
+    [InlineData(true, 0f)]
+    public void WhatIsOnTheTileOfATableThatIsFlippedOverLiesOnTheFloor(bool flipped, float height)
+    {
+        static PlanEntity At(string path, bool flipped = false) => new(1, path, 6, 6, 1, 2, TableRef.Public(1), 0, 0, LightState.None, null, Flipped: flipped);
+        var index = new PlanIndex();
+        index.Add(At("/obj/structure/table", flipped));
+        var probe = new PlanProbe { IsWall = (_, _, _) => false, IsTable = (x, y, z) => index.Tables.Contains((x, y, z)) };
+        Assert.True(ChunkPlanner.TryPlace(At("/obj/item/wrench"), probe, out Placed wrench));
+        Assert.Equal(height, wrench.Height);
+    }
+
     [Fact]
     public void AnItemAndASmallMachineOnATableStandOnItsTop()
     {

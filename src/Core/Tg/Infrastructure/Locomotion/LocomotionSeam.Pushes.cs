@@ -124,6 +124,14 @@ public static partial class LocomotionSeam
             atom_movable[] things = PressedThings(world, events, state.Z);
             for (int i = 0; i < events.Count; i++)
             {
+                if (events[i] is { Kind: MotionEventKind.Shoving } loose && world.Objects.TryGet(loose.OtherId, out object known) && known is atom_movable against)
+                {
+                    int left = (int)(room - way), gives = Pushable(c.Mob, against) ? RoomOf(seam, loose, left, c.Id) : 0;
+                    if (gives >= left)
+                        return null;
+                    room = way + gives;
+                    return against;
+                }
                 if (events[i].Kind != MotionEventKind.Pressing || Pressed(world, c.Mob, events[i], things?[i], state.Z, out turf through) is not { } thing || through != null)
                     continue;
                 if (MovesAside(c.Mob, thing, events[i].Dir))
@@ -136,9 +144,24 @@ public static partial class LocomotionSeam
     }
 
     private static bool MovesAside(mob_living by, atom pressed, byte dir)
-        => pressed is atom_movable thing && !Dm.truthy(thing.anchored) && (by.client != null || Dm.num(by.mob_size) >= MOB_SIZE_SMALL)
-            && Dm.num(by.move_force) >= Dm.num(thing.move_resist) * MOVE_FORCE_PUSH_RATIO
+        => pressed is atom_movable thing && Pushable(by, thing)
             && Builtins.get_step(thing, (float)dir) is turf next && !Dm.truthy(Waiting.NoSleep(next.is_blocked_turf(source_atom: thing)));
+
+    // tg's PushAM: whether somebody is big and strong enough to push a thing.
+    private static bool Pushable(mob_living by, atom_movable thing)
+        => !Dm.truthy(thing.anchored) && (by.client != null || Dm.num(by.mob_size) >= MOB_SIZE_SMALL) && Dm.num(by.move_force) >= Dm.num(thing.move_resist) * MOVE_FORCE_PUSH_RATIO;
+
+    // How far a loose thing gets that something pushes `way` subunits along, until the next thing stops it.
+    // shortcut: what gives way in its turn, a chair before a crate, counts as standing fast; walk the push ahead on a copy of the things if that knocks people down too often
+    private static int RoomOf(Seam seam, in MotionEvent push, int way, long by)
+    {
+        if (!seam.View.TryGetThing(push.OtherId, out MotionState at, out MotionParams thing) || MotionStep.Falls(in at))
+            return 0;
+        (int east, int north) = (push.Dir == MotionDir.East ? way : push.Dir == MotionDir.West ? -way : 0, push.Dir == MotionDir.North ? way : push.Dir == MotionDir.South ? -way : 0);
+        MotionState to = at;
+        MotionStep.Step(ref to, MotionInput.Idle(0, at.Yaw), thing with { Haul = new Haul((short)east, (short)north, 0, by) }, seam.View, null, push.OtherId);
+        return Math.Max(Math.Abs(to.X - at.X), Math.Abs(to.Y - at.Y));
+    }
 
     // A registered capsule mob that walks on a grid: not weightless (DV69: tg's steps and drift move it there), buckled (what it is buckled to is moved) or through the dev
     // noclip.

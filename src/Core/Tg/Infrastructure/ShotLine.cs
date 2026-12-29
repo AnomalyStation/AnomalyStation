@@ -161,7 +161,8 @@ public static class ShotLine
             return;
         else if (solid.Picture is { } picture)
         {
-            (double at, double right, double up) = line.Across(thing.x * ShotGeometry.PixelsPerTile + picture.East * 16, thing.y * ShotGeometry.PixelsPerTile + picture.North * 16);
+            const double pixel = Anomaly.Core.Motion.MotionMath.SubunitsPerTile / (double)ShotGeometry.PixelsPerTile;
+            (double at, double right, double up) = (line with { H = line.H - solid.At.Height / pixel }).Across(solid.At.X / pixel + picture.East * 16, solid.At.Y / pixel + picture.North * 16);
             if (at >= 0 && at <= most && picture.Seen((float)(right / 16), (float)(up / 16)))
                 met.Add(new Met(thing, at, line.Round(right), Solid: solid));
         }

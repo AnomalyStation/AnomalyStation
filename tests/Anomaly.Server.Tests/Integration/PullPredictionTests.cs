@@ -10,10 +10,10 @@ using Xunit.Abstractions;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// Pulling (2026-10-15), RealServerPredictionTests' rig: the client's real stack against the real server at 0, 100 and 200 ms one way.
+/// Pulling, in RealServerPredictionTests' rig: the client's real stack against the real server at 0, 100 and 200 ms one way.
 /// The puller ctrl-clicks a crate (no drag slowdown), a locker (tg's drag_slowdown 1.5) or another player, standing or lying (tg's
 /// PULL_PRONE_SLOWDOWN 1.5), standing still, then walks a route that never turns back into what it drags. The pulled thing follows
-/// into the tiles the puller leaves; the puller's own prediction is corrected no more than walking alone (zero), because the pull's
+/// on its rope; the puller's own prediction is corrected no more than walking alone (zero), because the pull's
 /// slowdown reaches the client in the parameters of the tick the pull starts (DV48: refreshed before every capsule step).
 /// </summary>
 public class PullPredictionTests
@@ -93,11 +93,12 @@ public class PullPredictionTests
         float during = In(w, () => Dm.num(me.cached_multiplicative_slowdown));
         (int mx, int my) = Tile(w, me);
         (int tx, int ty) = Tile(w, thing);
+        float apart = LooseThing.Apart(w, me, thing), rope = LooseThing.Rope(p, thing.dm_id);
         long c = p.Counters.Corrections - corrections, s = p.Counters.Snaps - snaps;
         _output.WriteLine($"{latencySteps * 50} ms, {what}: slowdown {before} -> {during}; puller at ({mx},{my}), {what} at ({tx},{ty}); corrections {c}, snaps {s}, max error {p.Counters.MaxErrorTiles:0.000} tiles, mismatches {p.Counters.Mismatches}");
         Assert.Equal(0, lost);
         Assert.Same(thing, In(w, () => me.pulling));
-        Assert.Equal(1, Math.Max(Math.Abs(mx - tx), Math.Abs(my - ty))); // it followed
+        Assert.InRange(apart, rope - 0.05f, rope + 0.02f); // it followed
         Assert.True(mx >= start.X + 2, "the puller walked the route"); // its east legs are strafes (63 %, D314), a locker's 1.5 slower still
         Assert.Equal(0, c); // no worse than walking alone (RealServerPredictionTests: zero)
         Assert.Equal(0, s);

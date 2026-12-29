@@ -415,6 +415,11 @@ public class MultiZGameplayTests
         using (w.World.Enter())
         {
             Dm.@new<obj_structure_stairs_north>(locate(3, 3, 1));
+            Waiting.NoSleep(own.forceMove(locate(4, 2, 1)));
+        }
+        w.Run(2); // (one who is taken down a level beside his tile comes onto the edge of the next one, not into its middle)
+        using (w.World.Enter())
+        {
             Waiting.NoSleep(own.forceMove(locate(3, 2, 1)));
             crate = Dm.@new<obj_structure_closet_crate>(locate(2, 2, 1));
             Waiting.NoSleep(own.start_pulling(crate));

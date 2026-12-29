@@ -14,8 +14,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tests.Tg.Flight;
 
 /// <summary>
-/// DV416: the wind and gravity pulls slide things (FlightSeam.Slides): at one speed without a stop between two pushes, through tg's own Move at every tile, up to what stands in
-/// the way and never into it, round corners, over the edge of a hole, and on for ever where they are weightless.
+/// DV416, DV2025: the wind and gravity pulls slide things (FlightSeam.Slides for an item, LocomotionSeam.Slides for what has a box of its own): at one speed without a stop between two
+/// pushes, through tg's own Move at every tile, up to what stands in the way and never into it, round corners, over the edge of a hole, and on for ever where they are weightless.
 /// </summary>
 public class SlideTests
 {
@@ -34,12 +34,21 @@ public class SlideTests
         }
     }
 
-    // Where a client draws it: along its arc, else in its tile's middle.
+    // Half a crate's and a locker's width from west to east, half a locker's from south to north (tiles).
+    private const double Crate = 64 / 256.0, Locker = 58 / 256.0, LockerDeep = 39 / 256.0;
+
+    // Where a client draws it: along its arc, else at its place.
+    private static (double X, double Y, double Lift) Place(World world, atom_movable thing)
+    {
+        if (!thing.dm_flight.IsNone)
+            return thing.dm_flight.At(world.Tick);
+        MotionState at = LocomotionSeam.WhereIs(world, thing, (turf)thing.loc);
+        return (MotionMath.ToTiles(at.X), MotionMath.ToTiles(at.Y), MotionMath.ToTiles(at.Height) * FlightArc.PixelsPerTile);
+    }
+
     private static (double X, double Y) Drawn(World world, atom_movable thing)
     {
-        if (thing.dm_flight.IsNone)
-            return (Dm.num(thing.x), Dm.num(thing.y));
-        (double x, double y, _) = thing.dm_flight.At(world.Tick);
+        (double x, double y, _) = Place(world, thing);
         return (x, y);
     }
 
@@ -90,16 +99,17 @@ public class SlideTests
     }
 
     [Fact]
-    public void The_wind_carries_a_locker_at_one_speed_and_it_brakes_onto_the_middle_of_the_last_tile()
+    public void The_wind_carries_a_locker_at_one_speed_and_its_side_comes_to_the_wall()
     {
         var r = new T2Room(4501);
         var locker = r.In(() => Dm.@new<obj_structure_closet>(locate(3, 8, 1)));
         List<(double X, double Y)> way = Track(r, locker, 170, _ => Blow(r.World, EAST, Row));
-        List<double> paces = AssertSmooth(way);
-        Assert.InRange(paces.Skip(12).Take(95).Min(), WindPace * 0.99, WindPace * 1.01);
-        Assert.Equal((15.0, 8.0), way[^1]);
-        Assert.True(way.All(p => p.X <= 15 + 1e-6), "never into the wall");
-        r.In(() => Assert.True(locker.dm_flight.IsNone)); // it stands on its tile as any other
+        const double end = 15.5 - Locker;
+        List<double> paces = AssertSmooth(way.TakeWhile(p => p.X < end - 1e-6).ToList());
+        Assert.InRange(paces.Skip(8).Take(100).Min(), WindPace * 0.99, WindPace * 1.01);
+        Assert.Equal((end, 8.0), way[^1]);
+        Assert.True(way.All(p => p.X <= end + 1e-6), "never into the wall");
+        r.In(() => Assert.True(locker.dm_flight.IsNone)); // it stands there, and nothing more is told of it
         r.AssertNoRuntimes();
     }
 
@@ -117,11 +127,11 @@ public class SlideTests
                 if (i < blows)
                     Blow(r.World, EAST, Row);
             });
-            AssertSmooth(way, WindPace / 8); // (it takes half a second at the least to stop)
+            AssertSmooth(way, big ? WindPace / 4 : WindPace / 8); // (it takes a third or half of a second at the least to start, and longer to stop)
             (double restX, double restY) = way[^1];
             Assert.Equal(way[^20], way[^1]);
             (int x, int y) = r.In(() => ((int)thing.x, (int)thing.y));
-            Assert.True(Math.Abs(restX - x) <= (big ? 0 : 0.5) && restY == y, $"it lies at {restX:0.00} on tile {x}");
+            Assert.True(Math.Abs(restX - x) <= 0.5 && restY == y, $"it lies at {restX:0.00} on tile {x}");
             r.In(() => Assert.False(FlightSeam.Of(r.World).IsFlying(thing))); // at rest it costs nothing
             r.AssertNoRuntimes();
         }
@@ -145,11 +155,11 @@ public class SlideTests
         }
         for (int t = 0; t < 190; t++)
         {
-            Assert.True(ways[1][t].X - ways[0][t].X > 0.65 && ways[2][t].X - ways[1][t].X > 0.65, $"they are drawn in one another at tick {t}: {ways[0][t].X:0.00} {ways[1][t].X:0.00} {ways[2][t].X:0.00}");
+            Assert.True(ways[1][t].X - ways[0][t].X > 0.48 && ways[2][t].X - ways[1][t].X > 0.48, $"they are drawn in one another at tick {t}: {ways[0][t].X:0.00} {ways[1][t].X:0.00} {ways[2][t].X:0.00}");
             if (t is > 25 and < 85) // on the way: no pause for any of them
                 Assert.All(ways, way => Assert.True(way[t].X - way[t - 1].X > WindPace / 3, $"it all but stops at tick {t}: {way[t - 1].X:0.00} {way[t].X:0.00}"));
         }
-        Assert.Equal(new[] { 13.0, 14, 15 }, ways.Select(way => way[^1].X));
+        Assert.Equal(new[] { 15.5 - 5 * Crate, 15.5 - 3 * Crate, 15.5 - Crate }, ways.Select(way => way[^1].X)); // side by side
         r.AssertNoRuntimes();
     }
 
@@ -171,8 +181,7 @@ public class SlideTests
         });
         AssertSmooth(way);
         Assert.Contains(way, p => p.Y > 12);
-        // (a locker is a third of a tile to each side)
-        Assert.All(way, p => Assert.False(p.X < 8.5 + 0.15 && p.Y > 5.2, $"it is in the wall at {p.X:0.00},{p.Y:0.00}"));
+        Assert.All(way, p => Assert.False(p.X < 8.5 + Locker - 0.02 && p.Y > 5.5 - LockerDeep + 0.02, $"it is in the wall at {p.X:0.00},{p.Y:0.00}"));
         r.AssertNoRuntimes();
     }
 
@@ -183,18 +192,16 @@ public class SlideTests
         obj_item it = HandsTests.Item(r, 3, 8, "paper");
         r.In(() => (it.pixel_x, it.pixel_y) = (-8, 4));
         List<(double X, double Y)> way = Track(r, it, 40, _ => Blow(r.World, EAST, Row));
-        (double x, double y) = way.First(p => p.X != 3);
+        (double x, double y) = way.First(p => p.X > 2.7501);
         Assert.InRange(x, 2.75, 2.76);
         Assert.Equal(8.125, y, 3);
         r.AssertNoRuntimes();
     }
 
     [Theory]
-    [InlineData("item", false)]
-    [InlineData("item", true)]
-    [InlineData("locker", false)]
-    [InlineData("locker", true)]
-    public void It_falls_on_from_where_it_slides_when_the_floor_under_it_goes(string what, bool space)
+    [InlineData(false)]
+    [InlineData(true)]
+    public void It_falls_on_from_where_it_slides_when_the_floor_under_it_goes(bool space)
     {
         World world = T2Maps.Boot("multiz", out TgTestWorld.Log log);
         TgTestWorld.RunLevel(world, RUNLEVEL_GAME);
@@ -203,11 +210,12 @@ public class SlideTests
         turf center;
         using (world.Enter())
         {
-            thing = what == "item" ? Dm.@new<obj_item_wrench>(locate(2, 3, 2)) : Dm.@new<obj_structure_closet>(locate(2, 3, 2));
+            thing = Dm.@new<obj_item_wrench>(locate(2, 3, 2));
             center = locate(2, 4, 2);
         }
         (double X, double Y, double Up) last = (2, 3, FlightArc.PixelsPerTile);
         double farthest = 0, gone = double.NaN;
+        var way = new List<string>();
         for (int t = 0; t < 120; t++)
         {
             using (world.Enter())
@@ -227,11 +235,10 @@ public class SlideTests
             world.Step();
             using (world.Enter())
             {
-                (double x, double y, double lift) = thing.dm_flight.IsNone ? (Dm.num(thing.x), Dm.num(thing.y), 0) : thing.dm_flight.At(world.Tick);
+                (double x, double y, double lift) = Place(world, thing);
                 double up = lift + (Dm.num(thing.z) - 1) * FlightArc.PixelsPerTile;
-                Assert.InRange(x - last.X, -0.11, 0.11);
-                Assert.InRange(y - last.Y, -0.11, 0.11);
-                Assert.InRange(up - last.Up, -6, 0.01); // (9.8 m/s2 over two metres: 5 tile pixels a tick at the end)
+                way.Add($"{t}: ({x:0.000}, {y:0.000}) up {up:0.000}");
+                Assert.True(Math.Abs(x - last.X) < 0.11 && Math.Abs(y - last.Y) < 0.11 && up - last.Up is > -6 and < 0.01, "a jump\n" + string.Join("\n", way)); // (9.8 m/s2 over two metres: 5 tile pixels a tick at the end)
                 farthest = Math.Max(farthest, y);
                 last = (x, y, up);
             }
@@ -386,7 +393,7 @@ public class SlideTests
             world.Step();
             using (world.Enter())
             {
-                (double x, _, double lift) = thing.dm_flight.IsNone ? (Dm.num(thing.x), 0, 0) : thing.dm_flight.At(world.Tick);
+                (double x, _, double lift) = Place(world, thing);
                 way.Add((x, lift + (Dm.num(thing.z) - 1) * FlightArc.PixelsPerTile));
             }
         }

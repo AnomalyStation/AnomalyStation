@@ -98,13 +98,13 @@ public static partial class LocomotionSeam
     /// <summary>
     /// tg's wind pushes <paramref name="moving"/> toward <paramref name="direction"/> with <paramref name="moveProb"/> percent (its
     /// <c>move_prob</c>) on a tile of <paramref name="difference"/> kPa: true when the bridge carries it (a body, <see cref="TryBody"/>), which then
-    /// takes no tg step; the push holds through the next air pass. A thing goes a tile a pass at the most, as tg's step takes it, and nowhere by a wind up or down.
+    /// takes no tg step; the push holds through the next air pass. A thing goes a tile a pass at the most, as tg's step takes it, and an item nowhere by a wind up or down.
     /// </summary>
     public static bool Blow(atom_movable moving, float direction, float difference, float moveProb)
     {
         byte dir = (byte)direction;
         bool upright = dir is MotionDir.Up or MotionDir.Down, body = moving is mob_living or obj_vehicle_sealed_mecha || moving is obj_vehicle_ridden { buckled_mobs: not null };
-        if (upright && !body)
+        if (upright && !body && !(moving is obj and not obj_item && World.CurrentOrNull is World here && Seam.Of(here).Installed && IsLoose(here, moving)))
             return true;
         if (!upright && !Cardinal(dir) || !TryBody(moving, out _, out Seam seam, out Force force, out float scale))
             return upright;
@@ -155,10 +155,20 @@ public static partial class LocomotionSeam
         if (thing is not obj || World.CurrentOrNull is not { } world || Seam.Of(world) is not { Installed: true } seam || seam.Mechs.ContainsKey(thing.dm_id)
             || seam.Rides.TryGetValue(thing.dm_id, out RideCapsule ride) && ride.DriverId != 0)
             return false;
-        if (most != null || thing.dm_flight.IsMoving)
+        if (thing.dm_lies_in != null)
+            return true; // (DV2024: it goes with that)
+        LoosePlace place = PlaceToCarry(world, seam, thing);
+        if (most != null || thing.dm_flight.IsMoving || place is { State.Flow.Active: true })
             newtons = Math.Clamp(newtons / thing.inertia_force_weight, 0, most ?? INERTIA_FORCE_CAP); // tg's newtonian_impulse
-        double radians = angle * Math.PI / 180;
-        return FlightSeam.Float(thing, Math.Sin(radians), Math.Cos(radians), newtons < 0.1f ? 0 : MotionMath.TickDeciseconds / InertiaDelayFromRest(thing, newtons));
+        double radians = angle * Math.PI / 180, speed = newtons < 0.1f ? 0 : MotionMath.TickDeciseconds / InertiaDelayFromRest(thing, newtons);
+        (double east, double north) = (Math.Sin(radians), Math.Cos(radians));
+        if (place == null)
+            return FlightSeam.Float(thing, east, north, speed);
+        speed *= MotionMath.SubunitsPerTile;
+        (double vx, double vy, double vz) = place.State.Flow.Now;
+        if (speed == 0 || vx * east + vy * north < speed)
+            place.Drift = (east * speed, north * speed, vz);
+        return true;
     }
 
     /// <summary>
@@ -177,14 +187,16 @@ public static partial class LocomotionSeam
     }
 
     // What the wind or a pull takes hold of: a mob's own body, an exosuit's, its driver's for a vehicle that is driven, with what its speeds are scaled by; a thing by itself
-    // (FlightSeam.Slides), at tg's own pace. No force for a mob that sits on something: that is pushed itself. False for what tg goes on to step, and for a body nothing holds
-    // back (the dev noclip).
+    // (LocomotionSeam.Slides, FlightSeam.Slides), at tg's own pace. No force for a mob that sits on something, that is pushed itself, nor for what somebody has on a rope: it goes with
+    // them. False for what tg goes on to step, and for a body nothing holds back (the dev noclip).
     private static bool TryBody(atom_movable moving, out World world, out Seam seam, out Force force, out float scale)
     {
         (world, seam, force, scale) = (World.CurrentOrNull, null, null, 1f);
         if (world == null || moving?.dm_loc_raw is not turf)
             return false;
         seam = Seam.Of(world);
+        if (moving.dm_lies_in != null)
+            return true; // (DV2024: that shields it, and takes it along)
         scale = seam.SpeedScale;
         switch (moving)
         {
@@ -202,7 +214,10 @@ public static partial class LocomotionSeam
                 c.WakeUntil = Math.Max(c.WakeUntil, world.Tick + WakeTicks);
                 return true;
             default:
-                (force, scale) = (seam.Installed ? FlightSeam.ForceOn(moving) : null, 1f);
+                scale = 1f;
+                if (moving.pulledby is { } puller && IsOnRope(puller, moving))
+                    return true;
+                force = PlaceToCarry(world, seam, moving) is { } place ? place.Force ??= new Force() : seam.Installed ? FlightSeam.ForceOn(moving) : null;
                 return force != null;
         }
     }
@@ -243,7 +258,9 @@ public static partial class LocomotionSeam
     // hangs in what carries it until there is a floor under it.
     private static (double X, double Y, double Z) SpeedOf(World world, Seam seam, atom_movable body, Force force, in MotionState state, double least, bool flies)
     {
-        (double x, double y, double z) = WindOn(seam, body, force, state.TileX, state.TileY, state.Z, least, out bool sure);
+        // (one that leans over a tile that does not let it on is still on the one beside)
+        (int tileX, int tileY) = body.loc is turf on ? ((int)on.x, (int)on.y) : (state.TileX, state.TileY);
+        (double x, double y, double z) = WindOn(seam, body, force, tileX, tileY, state.Z, least, out bool sure);
         bool lifts = z > 0 && sure;
         if (force.PullSpeed > 0f && world.Tick <= force.PullUntil)
         {

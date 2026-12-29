@@ -1110,6 +1110,7 @@ public sealed partial class ServerHost
         // DV917: a capsule the server flies without the client's prediction (the blob's overmind) is no capsule of the private block
         bool has = s.OwnEntity != 0 && _locomotion.TryGetState(World, s.OwnEntity, out motion, out parameters) && !_locomotion.ServerFlown(World, s.OwnEntity);
         long clientId = s.Client != null ? s.Client.dm_id : 0;
+        long body = s.OwnEntity != 0 ? _locomotion.OwnBody(World, s.OwnEntity) : 0;
         return new PrivateInputs(s.Ordinal, clientId, s.OwnEntity, s.LastAppliedInputSeq, has, motion, parameters, (byte)Math.Min(s.Jitter.Depth, byte.MaxValue))
         {
             ActionsDone = s.ActionsReceived - (uint)s.PendingActions.Count,
@@ -1120,7 +1121,8 @@ public sealed partial class ServerHost
             ToolPassesSpills = s.ToolPassesSpills,
             FullPileUnits = s.FullPileUnits,
             MeleeCooldownMs = s.MeleeCooldownMs,
-            Body = s.OwnEntity != 0 ? _locomotion.OwnBody(World, s.OwnEntity) : 0,
+            Body = body,
+            Things = has ? _locomotion.TakenBy(World, body) : [],
         };
     }
 

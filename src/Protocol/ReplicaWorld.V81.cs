@@ -13,14 +13,27 @@ public sealed partial class ReplicaEntity
     private int _flightCount;
     private double _flightFrom; // when the state's own started
 
-    // The state's segment is replaced at `tick`. None takes over from a slide when that has come to its end, else at once (a fall would go on through the floor).
-    private void KeepFlight(long tick)
+    // The state's segment is replaced at `tick`. None takes over from a loose thing's when that came nearest to the place where it is now, from another slide when that has come to its
+    // end, else at once (a fall would go on through the floor).
+    private void KeepFlight(in EntityState next, long tick)
     {
         for (int i = Math.Min(_flightCount, FlightHistory - 1); i > 0; i--)
             _flights[i] = _flights[i - 1];
         _flights[0] = (_state.Flight, _state.Flight.IsNone ? _flightFrom : _state.Flight.StartTick);
         _flightCount = Math.Min(_flightCount + 1, FlightHistory);
-        _flightFrom = _state.Flight is { IsMoving: true, Gravity: 0f, VLift: 0f } ? tick : double.NegativeInfinity;
+        _flightFrom = _state.Flight.IsMoving && !next.Loose.IsNone ? tick - 1 + LastShare(_state.Flight, in next, tick)
+            : _state.Flight is { IsMoving: true, Gravity: 0f, VLift: 0f } ? tick : double.NegativeInfinity;
+    }
+
+    // In which share of tick `tick` a flight came nearest to where the thing is after it: something stopped it on its way.
+    private double LastShare(in FlightArc arc, in EntityState next, long tick)
+    {
+        (double x, double y, double lift) = arc.At(tick - 1);
+        (double toX, double toY, double toLift) = arc.At(tick);
+        (double wayX, double wayY, double wayUp) = (toX - x, toY - y, (toLift - lift) / FlightArc.PixelsPerTile);
+        double up = (next.Height + (next.Z - arc.Z) * _world.LevelHeight) / (double)MotionMath.SubunitsPerTile - lift / FlightArc.PixelsPerTile;
+        double along = (next.PosX / (double)MotionMath.SubunitsPerTile - x) * wayX + (next.PosY / (double)MotionMath.SubunitsPerTile - y) * wayY + up * wayUp, way2 = wayX * wayX + wayY * wayY + wayUp * wayUp;
+        return way2 > 0 ? Math.Clamp(along / way2, 0, 1) : 1;
     }
 
     private void ForgetFlights() => (_flightCount, _flightFrom) = (0, double.NegativeInfinity);

@@ -10,7 +10,7 @@ namespace Anomaly.Server.Tests.Integration;
 /// <summary>
 /// P8's finding at the M2 integration: with the cap of 3 queued frames and a remote client's target of 2, a lost message
 /// followed by the next one's redundant frames overflowed the server's jitter buffer (a dropped frame is a step the
-/// prediction cannot know: a correction). The cap was 4, 8 since D331 (<see cref="Limits.MaxJitterBufferFrames"/>); the starve policy
+/// prediction cannot know: a correction). The cap was 4, 8 since D331, now a second's (<see cref="Limits.MaxJitterBufferFrames"/>); the starve policy
 /// repeats the last frame, standing in for the next seq since D331. Measured over the client's real stack (<see cref="HeadlessWorld"/>) at 100 ms one way and 2 % loss.
 /// </summary>
 public class InputBufferCapTests
@@ -52,7 +52,6 @@ public class InputBufferCapTests
     {
         var old = Run(3);
         var now = Run(Limits.MaxJitterBufferFrames);
-        Assert.Equal(8, Limits.MaxJitterBufferFrames);
         Assert.True(old.Dropped > 0, "the old cap overflowed in these walks");
         Assert.Equal(0, now.Dropped);
         Assert.True(now.Corrections < old.Corrections, $"{now.Corrections} corrections at the new cap, {old.Corrections} at 3");

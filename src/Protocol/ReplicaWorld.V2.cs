@@ -30,6 +30,9 @@ public readonly record struct OwnState(long Tick, uint AckedSeq, bool HasMotion,
 
     /// <summary>Version 95: the own mob's melee click cooldown, milliseconds (<see cref="OwnBlock.MeleeCooldownMs"/>).</summary>
     public int MeleeCooldownMs { get; init; } = OwnBlock.DefaultMeleeCooldownMs;
+
+    /// <summary>Whether somebody drags the own mob: its place is theirs to say, no input of its own foretells it.</summary>
+    public bool Pulled { get; init; }
 }
 
 public sealed partial class ReplicaWorld
@@ -139,8 +142,8 @@ public sealed partial class ReplicaWorld
         if (_map == null || x < 1 || y < 1 || z < 1 || x > _map.Width || y > _map.Height || z > _map.Levels)
             return true;
         int i = CellIndex(x, y, z);
-        if (GuessAt(i) is { } guess) // version 43: an airlock the client guessed open, a thing it guessed pushed
-            return guess.Solid;
+        if (GuessAt(i) != null) // version 43: an airlock the client guessed open
+            return false;
         return _solid != null && (_solid[i >> 3] & (1 << (i & 7))) != 0;
     }
 
@@ -476,7 +479,8 @@ public sealed partial class ReplicaWorld
         ApplyOwnV78(block, isSnapshot); // version 78
         if (block.HasMotion && !block.ParamsOmitted)
             _ownParams = block.Params; // version 120: a block without parameters means the last ones sent
-        _own = new OwnState(tick, ackedSeq, block.HasMotion, block.Motion, block.HasMotion ? _ownParams : default, block.InputBufferDepth) { ActionsDone = block.ActionsDone, HandsBlocked = block.HandsBlocked, GuessLimits = block.GuessLimits, MeleeCooldownMs = block.MeleeCooldownMs };
+        TakeThings(block); // version 133
+        _own = new OwnState(tick, ackedSeq, block.HasMotion, block.Motion, block.HasMotion ? _ownParams : default, block.InputBufferDepth) { ActionsDone = block.ActionsDone, HandsBlocked = block.HandsBlocked, GuessLimits = block.GuessLimits, MeleeCooldownMs = block.MeleeCooldownMs, Pulled = IsPulled() };
         _ownPending = true;
     }
 
@@ -588,7 +592,7 @@ public sealed partial class ReplicaWorld
         public bool IsHandhold(int x, int y, int z)
         {
             (x, y) = At(x, y, z);
-            return !_world.IsOutsideMap(x, y, z) && (_world.IsSolid(x, y, z) || _world.FacesOf(x, y, z) != TileEdges.None || _world.IsLattice(x, y, z));
+            return !_world.IsOutsideMap(x, y, z) && (_world.IsSolid(x, y, z) && !_world.HasOnlyTheDragged(x, y, z) || _world.FacesOf(x, y, z) != TileEdges.None || _world.IsLattice(x, y, z));
         }
 
         public bool HoldsAhead(int x, int y, int z)
@@ -598,6 +602,39 @@ public sealed partial class ReplicaWorld
         }
 
         public TileEdges EdgesOf(int x, int y, int z) { (x, y) = At(x, y, z); return _world.FacesOf(x, y, z); }
+
+        // ---- version 133: loose things, as the replica has them at its own tick (ShapeAt too) and here at that of the frame ----
+
+        public long LooseAt(int x, int y, int z, byte thing) { (x, y) = At(x, y, z); return _world._loose.At(x, y, z, thing); }
+
+        public IReadOnlyList<long> UnderWay => _world.TakenUnderWay();
+
+        // Where the own body is for the things that move by themselves (the server's last word on it is a round trip old), null when it is in nobody's way.
+        private MotionState? _body;
+
+        public void StandsAt(MotionState? body) => _body = body;
+
+        public bool TryGetThing(long id, out MotionState state, out MotionParams parameters)
+        {
+            if (!_world.TryGetThing(id, out state, out parameters))
+                return false;
+            if (_frameTick != long.MinValue && _world.TramTrips.Count > 0)
+            {
+                (int dx, int dy) = _world.TramMoved(state.TileX, state.TileY, state.Z, _world.Tick, _frameTick);
+                MotionStep.Carry(ref state, dx, dy);
+            }
+            return true;
+        }
+
+        public void PutThing(long id, in MotionState state)
+        {
+            if (!_world.TryGetThing(id, out _, out MotionParams parameters))
+                return;
+            MotionState at = state;
+            (int x, int y) = At(at.TileX, at.TileY, at.Z);
+            MotionStep.Carry(ref at, x - at.TileX, y - at.TileY);
+            _world.Take(id, in at, in parameters);
+        }
 
         public bool OnLift(int x, int y, int z) { (x, y) = At(x, y, z); return _world.LiftAt(x, y, z); }
 
@@ -611,25 +648,31 @@ public sealed partial class ReplicaWorld
         public void GatherCapsules(int x, int y, int z, int range, long exclude, List<CapsuleObstacle> into)
         {
             // DV1719: the stepping body's own ridden vehicle is no obstacle to it (the own prediction excludes itself afterwards: OwnExcludingView)
-            long rider = exclude != 0 ? exclude : _world.OwnEntity;
-            long ownRide = _world.TryGet(rider, out ReplicaEntity self) && _world.TryGet(self.State.Mount, out ReplicaEntity seat) && IsFreeRide(seat) ? seat.Id : 0;
-            int width = self != null && self.HasPos ? self.State.Radius : 0;
-            bool passesMobs = self != null && self.HasPos && width == 0; // version 126: a mouse goes through the other bodies
-            foreach (ReplicaEntity e in _world.Entities)
+            long own = _world.OwnEntity;
+            bool known = _world.TryGet(exclude != 0 ? exclude : own, out ReplicaEntity self);
+            long ownRide = known && _world.TryGet(self.State.Mount, out ReplicaEntity seat) && IsFreeRide(seat) ? seat.Id : 0;
+            int width = !known ? 0 : self.HasPos ? self.State.Radius : self.IsLoose ? _world.LooseBodyOf(self.State).Cargo.Box is var box ? Math.Max(box.East - box.West, box.North - box.South) / 2 : 0 : 0;
+            bool passesMobs = known && self.HasPos && width == 0; // version 126: a mouse goes through the other bodies
+            foreach (ReplicaEntity e in _world.Bodies)
             {
-                // few things are capsules: the rest are passed before their whole state is copied (the own prediction asks at every step of every frame)
-                if (!e.HasPos)
-                    continue;
                 EntityState s = e.State;
-                // DV892: a mob riding a mob (its mount, version 103) moves with its mount, whose capsule stands for both; DV1719: so does a ridden vehicle's rider
+                // DV892: a mob riding a mob (its mount, version 103) moves with its mount, whose capsule stands for both; DV1719: so does a ridden vehicle's rider;
+                // a bed that is dragged takes its patient along
                 int radius = _frameTick == long.MinValue ? s.Radius : e.RadiusIn(_frameTick);
-                if (radius == 0 || s.Id == exclude || s.Id == ownRide || s.Z != z || PostureBits.IsLying(s.Posture) || passesMobs && IsMob(e)
-                    || PostureBits.IsBuckled(s.Posture) && _world.TryGet(s.Mount, out ReplicaEntity mount) && (IsMob(mount) || IsFreeRide(mount)))
+                bool mine = s.Id == own && exclude != 0;
+                if (mine && _body == null || radius == 0 || s.Id == exclude || s.Id == ownRide || (mine ? _body.Value.Posture != Posture.Standing : PostureBits.IsLying(s.Posture)) || passesMobs && IsMob(e)
+                    || PostureBits.IsBuckled(s.Posture) && _world.TryGet(s.Mount, out ReplicaEntity mount) && (mount.Id == exclude || IsMob(mount) || IsFreeRide(mount)))
                     continue;
-                int px = s.PosX, py = s.PosY;
-                if (_frameTick != long.MinValue)
-                    (px, py) = GoneOn(px - x, py - y, e.WayTo(_frameTick - (IsMob(e) && s.Id > rider ? 1 : 0)), radius + width, px, py); // (the bodies step in the order of their ids)
-                if (_frameTick != long.MinValue && _world.TramTrips.Count > 0)
+                (int px, int py, int pz, int height) = (s.PosX, s.PosY, s.Z, s.Height);
+                if (mine)
+                    (px, py, pz, height) = (_body.Value.X, _body.Value.Y, _body.Value.Z, _body.Value.Height);
+                else if (_world.TryGetTaken(s.Id, out MotionState taken))
+                    (px, py, pz, height) = (taken.X, taken.Y, taken.Z, taken.Height); // (it is where the own body took it)
+                else if (_frameTick != long.MinValue)
+                    (px, py) = GoneOn(px - x, py - y, e.WayTo(_frameTick - (IsMob(e) && s.Id > own ? 1 : 0)), radius + width, px, py); // (the bodies step in the order of their ids, what one takes along in its turn)
+                if (pz != z)
+                    continue;
+                if (!mine && _frameTick != long.MinValue && _world.TramTrips.Count > 0)
                 {
                     // DV403: a capsule on a tram is where the car will have carried it by the frame's tick
                     (int dx, int dy) = _world.TramMoved(MotionMath.TileOf(px), MotionMath.TileOf(py), z, _world.Tick, _frameTick);
@@ -638,7 +681,7 @@ public sealed partial class ReplicaWorld
                 }
                 if (Math.Abs(px - x) > range || Math.Abs(py - y) > range)
                     continue;
-                into.Add(new CapsuleObstacle(s.Id, px, py, radius / (float)MotionMath.SubunitsPerTile, s.Height));
+                into.Add(new CapsuleObstacle(s.Id, px, py, radius / (float)MotionMath.SubunitsPerTile, height));
             }
         }
 
@@ -657,17 +700,24 @@ public sealed partial class ReplicaWorld
             return (x + (int)MathF.Round(way.X * share), y + (int)MathF.Round(way.Y * share));
         }
 
-        private static bool IsMob(ReplicaEntity e) => e.TypePath?.StartsWith("/mob", StringComparison.Ordinal) == true;
-
-        // DV1719: a ridden vehicle with a free place (the server sends one for every ridden vehicle but the golf cart)
-        private static bool IsFreeRide(ReplicaEntity e) => e.HasPos && e.TypePath?.StartsWith("/obj/vehicle/ridden", StringComparison.Ordinal) == true;
     }
+
+    private static bool IsMob(ReplicaEntity e) => e.TypePath?.StartsWith("/mob", StringComparison.Ordinal) == true;
+
+    // DV1719: a ridden vehicle with a free place (the server sends one for every ridden vehicle but the golf cart)
+    private static bool IsFreeRide(ReplicaEntity e) => e.HasPos && e.TypePath?.StartsWith("/obj/vehicle/ridden", StringComparison.Ordinal) == true;
 }
 
 public sealed partial class ReplicaEntity
 {
-    /// <summary>True when the entity is a capsule mob (it has sent <see cref="NetField.Pos"/>); its continuous position is then <see cref="EntityState.PosX"/>, <see cref="EntityState.PosY"/>.</summary>
-    public bool HasPos => _state.HasPos;
+    /// <summary>
+    /// True when the entity is a body: a capsule mob, an exosuit, a ridden vehicle (it has sent <see cref="NetField.Pos"/>); its continuous position is then <see cref="EntityState.PosX"/>,
+    /// <see cref="EntityState.PosY"/>. A loose thing (<see cref="IsLoose"/>) is none, though it may have a place of its own too (<see cref="EntityState.HasPos"/>).
+    /// </summary>
+    public bool HasPos => _state.HasPos && _state.Loose.IsNone;
+
+    /// <summary>Version 133: true for a thing that nobody bolted down.</summary>
+    public bool IsLoose => !_state.Loose.IsNone;
 
     /// <summary>True when the entity announces a tram's trip (<see cref="EntityState.Tram"/>).</summary>
     public bool HasTram => !_state.Tram.IsNone;

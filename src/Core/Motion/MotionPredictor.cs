@@ -3,12 +3,6 @@ namespace Anomaly.Core.Motion;
 // Owner: the contract is the M2 contracts step's (frozen); the bodies are M2 P4's. Users: the Godot client (M2 P8) and the
 // bots (M2 P6); the headless prediction tests of the integration step.
 
-/// <summary>
-/// <see cref="MotionPredictor.Pushes"/>: whether the press <paramref name="press"/> of frame <paramref name="seq"/> on level <paramref name="z"/>
-/// pushes a thing away, the mob's glide after it taking <paramref name="glideTicks"/> ticks.
-/// </summary>
-public delegate bool PushGuess(in MotionEvent press, int z, uint seq, ushort glideTicks);
-
 /// <summary>What one <see cref="MotionPredictor.Reconcile"/> found.</summary>
 /// <param name="AckedSeq">The frame seq the authoritative state follows (<c>lastInputSeq</c>).</param>
 /// <param name="Replayed">How many newer frames were replayed on top of it.</param>
@@ -149,6 +143,12 @@ public sealed class MotionPredictor
     /// <summary>Frames sent and not yet acknowledged.</summary>
     public int Pending => _count;
 
+    /// <summary>The newest frame pushed: what the server repeats while no other comes (D331).</summary>
+    public MotionInput Newest { get; private set; }
+
+    /// <summary>Seqs the server has taken without a frame of this client since the last <see cref="Push"/>: the client hung, and the server repeated its last frame (D331).</summary>
+    public int StoodIn { get; private set; }
+
     /// <summary>The counters of every reconciliation so far.</summary>
     public PredictionCounters Counters => _counters;
 
@@ -167,6 +167,8 @@ public sealed class MotionPredictor
     {
         ArgumentNullException.ThrowIfNull(view);
         var frame = new MotionInput(_nextSeq++, moveX, moveY, yaw, flags, moveZ);
+        Newest = frame;
+        StoodIn = 0;
         if (events == null)
         {
             events = _replayEvents;
@@ -209,17 +211,20 @@ public sealed class MotionPredictor
     /// and <paramref name="view"/>, compares the result with the old prediction of the newest frame, and smooths or snaps
     /// the difference (<see cref="CorrectionKind"/>). An acknowledgement older than the last one is ignored (a Delta that
     /// arrived out of order); the same acknowledgement again is reconciled (the server may have stepped a repeated frame or
-    /// been displaced by tg since).
+    /// been displaced by tg since). A body that somebody drags (<paramref name="pulled"/>) is carried: its place is theirs to say.
     /// </summary>
-    public Reconciliation Reconcile(in MotionState authoritative, uint ackedSeq, in MotionParams parameters, ICollisionView view)
+    public Reconciliation Reconcile(in MotionState authoritative, uint ackedSeq, in MotionParams parameters, ICollisionView view, bool pulled = false)
     {
         ArgumentNullException.ThrowIfNull(view);
         if (ackedSeq < _ackedSeq)
             return new Reconciliation(ackedSeq, 0, 0f, CorrectionKind.None);
+        // The server went on without frames of this client, which hung: nothing the client could have predicted
+        bool alone = _nextSeq <= ackedSeq || StoodIn > 0;
         _ackedSeq = ackedSeq;
         // D331: the server stood in for seqs this client has not made yet (its own frames came late): they are taken, the next frame follows them
         if (_nextSeq <= ackedSeq)
         {
+            StoodIn += (int)Math.Min(ackedSeq - _nextSeq + 1, InputClock.MostStoodIn);
             _nextSeq = ackedSeq + 1;
             _recentCount = 0; // the redundant frames sent again are consecutive: none from before the gap
         }
@@ -256,7 +261,7 @@ public sealed class MotionPredictor
         bool column = old.Z != state.Z && Math.Abs(old.TileX - state.TileX) <= 1 && Math.Abs(old.TileY - state.TileY) <= 1
             && !(MathF.Abs(eh) < SnapAboveTiles / 2 && MotionStep.Flies(in state, in parameters));
         bool shoved = authoritative.Lurch is { Active: true, Shoves: true }; // DV2013
-        bool carried = !parameters.CanMove || climbed || lifted || column || shoved; // only the server moves it: nothing the client could have predicted
+        bool carried = !parameters.CanMove || climbed || lifted || column || shoved || pulled || alone; // only the server moves it: nothing the client could have predicted
         if (!SameBits(in old, in state) && !carried)
             _counters.Mismatches++;
         float ex = MotionMath.ToTiles(old.X - state.X);
@@ -303,11 +308,9 @@ public sealed class MotionPredictor
         int first = events.Count;
         bool driftedBefore = events.Drifting; // a caller's events may hold earlier frames: this frame's drift alone decides its halt
         events.Drifting = false;
-        MotionStep.Step(ref state, in frame, in now, view, events);
+        MotionStep.StepWithThings(ref state, in frame, in now, view, events);
         bool drifted = events.Drifting;
         events.Drifting |= driftedBefore;
-        ApplyPushes(ref state, in before, in frame, events, first, in now, view);
-        MotionStep.ChangeLevel(ref state, events, first, in now, view);
         if (now.NoClip || before.Slide.Active || state.Slide.Active)
             return known;
         return drifted ? AfterDrift(in before, in state, in known, events, first, frame.Seq, view) : AfterPush(in before, in state, in frame, in known, in now, view);
@@ -316,12 +319,6 @@ public sealed class MotionPredictor
     /// <summary>What <paramref name="frame"/> steps by where the capsule is: <paramref name="parameters"/>, the newest known, with all that the client can tell itself.</summary>
     public MotionParams ParamsOf(ref MotionState state, in MotionInput frame, in MotionParams parameters, ICollisionView view)
         => SpaceGateOf(in state, in frame, InGravityOf(ref state, IntentAt(frame.Seq, UnblockedAt(frame.Seq, in parameters))), view);
-
-    /// <summary>
-    /// The client's guess of tg's push (living.dm PushAM): asked for each press of a stepped frame (pushed or replayed), true when the pressed tile
-    /// holds a thing tg pushes away; DV535: the capsule then walks on into the pressed tile, where tg's mob steps after it at once.
-    /// </summary>
-    public PushGuess Pushes { get; set; }
 
     private readonly MotionEvents _replayEvents = new();
 
@@ -333,35 +330,6 @@ public sealed class MotionPredictor
         if (dx != 0 || dy != 0)
             MotionStep.Carry(ref state, dx, dy);
     }
-
-    // DEVIATION(DV535): a press guessed pushing leaves the capsule to walk on into the freed tile itself, as the server's does; its step is
-    // taken again through that tile (the guess makes it passable from the next frame on), as the server's bridge takes it again
-    private void ApplyPushes(ref MotionState state, in MotionState before, in MotionInput frame, MotionEvents events, int first, in MotionParams parameters, ICollisionView view)
-    {
-        if (Pushes == null || events == null)
-            return;
-        ushort glide = PushGlideTicks(parameters.TilesPerTick);
-        for (int i = first; i < events.Count; i++)
-        {
-            MotionEvent e = events[i];
-            if (e.Kind != MotionEventKind.Pressing || !Pushes(in e, state.Z, frame.Seq, glide))
-                continue;
-            if (MotionStep.WalksOnAfterPush(in state, events))
-            {
-                view.SteppingFrame = frame.Seq + 1;
-                MotionStep.StepAgain(ref state, in before, in frame, in parameters, view, events);
-                view.SteppingFrame = frame.Seq;
-            }
-            return;
-        }
-    }
-
-    /// <summary>
-    /// The glide of the mob's step after a push in ticks: the bridge's <c>set_glide_size(DELAY_TO_GLIDE_SIZE(slowdown / speed scale))</c>, whose
-    /// delay over the tick is one over <paramref name="tilesPerTick"/> (MotionMath.TilesPerTickFor), and LocomotionSeam.GlideTicks of it.
-    /// </summary>
-    public static ushort PushGlideTicks(float tilesPerTick)
-        => tilesPerTick > 0f ? (ushort)Math.Clamp((int)MathF.Ceiling(1f / tilesPerTick - 1e-4f), 1, 32) : (ushort)1;
 
     /// <summary>
     /// The player toggled walk and run with the action of frame <paramref name="seq"/> (a frame not pushed yet: the server applies the action
@@ -477,8 +445,8 @@ public sealed class MotionPredictor
         return known with { DriftX = 0, DriftY = 0, DriftZ = 0, CanMove = false, UnblockTicks = (short)Math.Clamp(seq - _ackedSeq + block, 1, short.MaxValue) };
     }
 
-    // Whether a body has weight on the tile (x, y), as the parameters' mask tells; null outside it.
-    private static bool? WeightAt(in MotionParams parameters, int x, int y)
+    /// <summary>Whether a body has weight on the tile (x, y), as the mask of the parameters tells; null outside it.</summary>
+    public static bool? WeightAt(in MotionParams parameters, int x, int y)
     {
         int dx = x - parameters.GravityX, dy = y - parameters.GravityY;
         return parameters.GravityMask == 0 || Math.Abs(dx) > 3 || Math.Abs(dy) > 3 ? null : ((parameters.GravityMask >> ((dy + 3) * 7 + dx + 3)) & 1) == 0;
@@ -564,9 +532,14 @@ public sealed class MotionPredictor
 /// call <see cref="Advance"/> with their frame time and send a frame for every tick it returns.
 /// <para>
 /// The rate follows a running average of the reported depth (each report moves it a tenth of the way): one frame of
-/// average depth above or below the target is half the largest nudge, two frames the whole of it. <see cref="Advance"/>
-/// returns at most <see cref="MaxFramesPerAdvance"/> frames (a long hitch drops the rest of the time instead of flooding
-/// the server, whose buffer keeps at most 3).
+/// average depth above or below the target is half the largest nudge, two frames the whole of it. Far off the target the
+/// clock changes by <see cref="Haste"/>: a server that stalled has the frames of all that time queued, and each of them
+/// makes what the player does come a tick later; an empty queue leaves the server to guess.
+/// </para>
+/// <para>
+/// After a hang of the client <see cref="Advance"/> returns the frames of all its time, at most <see cref="MostFrames"/>. The server
+/// took its last frame again in place of those that did not come in time (D331), so the first of them (<see cref="Late"/>)
+/// must repeat that one too, and the rest fill the server's queue again.
 /// </para>
 /// </summary>
 public sealed class InputClock
@@ -574,8 +547,17 @@ public sealed class InputClock
     /// <summary>The largest nudge of the clock's rate (0.05: 5 % faster or slower).</summary>
     public const double MaxNudge = 0.05;
 
-    /// <summary>The most frames one <see cref="Advance"/> returns.</summary>
-    public const int MaxFramesPerAdvance = 4;
+    /// <summary>The nudge when the queue is far from the target.</summary>
+    public const double Haste = 0.25;
+
+    /// <summary>So many frames above the target and more are far too many.</summary>
+    public const int FarTooMany = 3;
+
+    /// <summary>The most ticks in a row for which the server takes a client's last frame again, with the next seq (half a second); after that the client's body stands still.</summary>
+    public const int MostStoodIn = 10;
+
+    // An average depth below this says that the queue is empty at most ticks.
+    private const double Empty = 0.25;
 
     private double _phase;      // ticks accumulated toward the next frame
     private double _averageDepth;
@@ -592,19 +574,31 @@ public sealed class InputClock
     /// <summary>The queue depth the clock aims for.</summary>
     public int TargetDepth { get; }
 
-    /// <summary>The current rate: 1 plus or minus at most <see cref="MaxNudge"/>.</summary>
+    /// <summary>The current rate: 1 plus or minus at most <see cref="MaxNudge"/>, or <see cref="Haste"/> far from the target.</summary>
     public double Rate => _rate;
+
+    /// <summary>The most frames one <see cref="Advance"/> returns.</summary>
+    public int MostFrames => MostStoodIn + Math.Max(1, TargetDepth);
+
+    /// <summary>How many of <paramref name="due"/> frames that are due at once come too late for the server.</summary>
+    public int Late(int due) => Math.Max(0, due - Math.Max(1, TargetDepth));
 
     /// <summary>The server's jitter buffer depth after the tick of the last Delta (the private block).</summary>
     public void ObserveBufferDepth(int depth)
     {
         if (depth < 0) depth = 0;
+        if (depth >= TargetDepth + FarTooMany)
+        {
+            _averageDepth = depth;
+            _rate = 1.0 - Haste;
+            return;
+        }
         _averageDepth += (depth - _averageDepth) * 0.1;
         double nudge = (TargetDepth - _averageDepth) * (MaxNudge / 2);
-        _rate = 1.0 + Math.Clamp(nudge, -MaxNudge, MaxNudge);
+        _rate = 1.0 + (TargetDepth > 0 && _averageDepth < Empty ? Haste : Math.Clamp(nudge, -MaxNudge, MaxNudge));
     }
 
-    /// <summary>Lets <paramref name="seconds"/> of wall time pass; returns how many frames are due now (0, 1, rarely 2).</summary>
+    /// <summary>Lets <paramref name="seconds"/> of wall time pass; returns how many frames are due now (0, 1, rarely 2; more after a hang).</summary>
     public int Advance(double seconds)
     {
         if (!(seconds > 0)) return 0;
@@ -612,6 +606,6 @@ public sealed class InputClock
         int due = (int)Math.Floor(_phase);
         if (due <= 0) return 0;
         _phase -= due;
-        return Math.Min(due, MaxFramesPerAdvance);
+        return Math.Min(due, MostFrames);
     }
 }

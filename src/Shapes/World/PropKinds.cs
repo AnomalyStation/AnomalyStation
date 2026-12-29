@@ -103,7 +103,8 @@ public static class PropKinds
             return IsFullTileWindow(typePath) ? RenderKind.FullWindow : RenderKind.DirectionalWindow;
         if (Is(typePath, "/obj/structure/grille"))
             return RenderKind.Grille;
-        if (IsTable(typePath))
+        // (one on wheels is a thing like a crate: it holds up only what was put on it, and rolls over the rest)
+        if (IsTable(typePath) && !Is(typePath, "/obj/structure/table/rolling"))
             return RenderKind.Table;
         if (Is(typePath, "/obj/structure/railing"))
             return RenderKind.Railing;

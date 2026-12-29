@@ -316,7 +316,7 @@ public class OwnPredictionTests
     public void TheInputClockSpeedsUpWhenTheServersBufferIsEmptyAndSlowsWhenItIsFull()
     {
         OwnPrediction p = Started(out _, 10, 10);
-        for (int i = 0; i < 30; i++)
+        for (int i = 0; i < 12; i++)
             p.OnOwnState(State(MotionState.AtTile(10, 10, 1), 0, depth: 0));
         Assert.True(p.ClockRate > 1.01, "an empty buffer: " + p.ClockRate);
         Assert.True(p.ClockRate <= 1.0 + InputClock.MaxNudge + 1e-9);

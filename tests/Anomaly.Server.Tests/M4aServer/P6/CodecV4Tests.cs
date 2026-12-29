@@ -476,12 +476,12 @@ public class CodecV4Tests
     }
 
     [Fact]
-    public void ThePushableBitIsDecoded()
+    public void TheBitOfTheLooseBodyIsNoFlagOfAChange()
     {
-        // version 56: bit 3 (Pushable) was the byte's one undefined bit, refused before
-        byte[] craftedChange = Msg.Raw(MessageId.Delta, r => r.VarUInt(1).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).Byte(0).VarUInt(0).VarUInt(1).VarInt(4).VarUInt(4096).Byte(8).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).Byte(0).Byte(0).VarUInt(0).Byte(0).Byte(0));
-        Assert.True(Codec.TryDecode(craftedChange, out Delta delta, out ProtocolError error), error.ToString());
-        Assert.Equal(EntityFlags.Pushable, delta.Changed[0].Flags);
-        Assert.Equal(craftedChange, Codec.Encode(delta));
+        // version 133: bit 3 is an entity record's, a change has the loose body as a field of its own
+        byte[] craftedChange = Msg.Raw(MessageId.Delta, r => r.VarUInt(1).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).Byte(0).VarUInt(0).VarUInt(1).VarInt(4).VarUInt(4096).Byte(8));
+        Assert.False(Codec.TryDecode(craftedChange, out Delta _, out ProtocolError _));
+        craftedChange[^1] = 0; // (all but the bit is as it should be: it is refused only for what is missing after it)
+        Assert.False(Codec.TryDecode(craftedChange, out Delta _, out ProtocolError _));
     }
 }

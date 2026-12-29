@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using System.Runtime.InteropServices;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Models;
 using Anomaly.Client.Shared.World;
@@ -41,8 +42,14 @@ public sealed class ShapeIndex
         /// <summary>The side a flight of stairs leads up to (<see cref="WalkTile.Rise"/>), 0 for anything else.</summary>
         internal byte Rise;
 
-        // Whether its boxes are among those of its tiles: it stops bodies or things, or it carries them.
-        internal bool Counts => Stops == Stops.Everybody || Boxes != BoxKind.None;
+        // Whether its boxes are among those of its tiles: it stops bodies or things, or it carries them. Those of a loose thing are not, it has one of its own (Loose).
+        internal bool Counts => Loose == null && (Stops == Stops.Everybody || Boxes != BoxKind.None);
+
+        /// <summary>How a thing that nobody bolted down moves (<see cref="MotionParams.Cargo"/>); null for a fixed one.</summary>
+        internal MotionParams? Loose;
+
+        // Where its shapes are: in the middle of its tile, but for a loose one.
+        internal MotionState At;
 
         // Whether bodies meet the same as they met of another.
         internal bool StandsLike(Solid other)
@@ -60,6 +67,7 @@ public sealed class ShapeIndex
         internal RenderKind Kind;
         internal turf On;
         internal float Density;
+        internal bool Bolted;
         internal bool? TileWasSolid; // for a door whose picture does not say whether it is shut
         internal (int X, int Y, int Z)[] Tiles = [];
     }
@@ -83,6 +91,9 @@ public sealed class ShapeIndex
     private readonly HashSet<(int X, int Y, int Z)> _rebuilt = new(); // tiles whose floor or wall is a new one
     private readonly Dictionary<long, (int X, int Y, int Z)> _holders = new(); // what keeps one over a hole (a lattice, a ladder, a lift), and on which tile
     private readonly Dictionary<(int X, int Y, int Z), (WalkTile Shape, long Tick)> _coming = new(); // what tiles are about to be, and from which tick on
+    private LooseThings _loose;
+    private readonly HashSet<long> _stirred = new(); // the loose things that moved or changed since the replicator last asked
+    private readonly List<(int, int, int)> _reached = new(); // (of PlaceAt)
     private Hints _hints;
     private datum_controller_subsystem_mapping _mapping;
     private long _newest;
@@ -112,6 +123,45 @@ public sealed class ShapeIndex
         }
     }
 
+    /// <summary>The loose things that stand on the levels, or that somebody drags, where they are now: their boxes come on top of those of the tiles (<see cref="WalkAt"/>).</summary>
+    internal LooseThings Loose
+    {
+        get
+        {
+            Refresh();
+            return _loose;
+        }
+    }
+
+    /// <summary>A loose thing is somewhere else now, with all its shapes.</summary>
+    internal void Shift(atom_movable thing, in MotionState state)
+    {
+        Refresh();
+        if (!_things.TryGetValue(thing.dm_id, out Solid solid) || solid.Loose is not { } loose)
+            return;
+        (int, int, int)[] before = solid.Tiles;
+        PlaceAt(solid, in state);
+        if (!ReferenceEquals(before, solid.Tiles))
+        {
+            Leave(solid, before);
+            Enter(solid);
+        }
+        _loose.Put(thing.dm_id, in state, in loose);
+        _stirred.Add(thing.dm_id);
+    }
+
+    /// <summary>Where a thing is that moves when somebody drags it or walks against it, and how it does; false for one that stays.</summary>
+    public bool TryGetLoose(long id, out MotionState at, out MotionParams body) => Loose.TryGet(id, out at, out body);
+
+    /// <summary>The things that are loose, or were, and that moved or changed since this was last asked.</summary>
+    public long[] TakeStirred()
+    {
+        Refresh();
+        long[] ids = _stirred.Count == 0 ? [] : _stirred.ToArray();
+        _stirred.Clear();
+        return ids;
+    }
+
     /// <summary>Everything whose shape reaches into the tile, in no order that means anything.</summary>
     public IReadOnlyList<Solid> At(int x, int y, int z)
     {
@@ -126,7 +176,7 @@ public sealed class ShapeIndex
         return _tiles.TryGetValue((x, y, z), out there) ? there : Nothing;
     }
 
-    /// <summary>What is in the way of bodies on a tile.</summary>
+    /// <summary>What is in the way of bodies on a tile, without the loose things (<see cref="Loose"/>).</summary>
     public Ground WalkAt(int x, int y, int z)
     {
         if (MapView.TurfAt(_world, x, y, z) is not { } cell || Dm.truthy(cell.density))
@@ -266,7 +316,7 @@ public sealed class ShapeIndex
     // (a pile of a hundred crates on one tile is as solid as its first ones)
     internal const int MostBoxes = 64;
 
-    /// <summary>The shape of one thing; null for a thing without one (a picture nobody bumps into, a mob, a thing in a bag).</summary>
+    /// <summary>The shape of one thing; null for a thing without one (a picture nobody bumps into, dragged or not, a mob, a thing in a bag).</summary>
     public Solid Find(atom_movable thing)
     {
         Refresh();
@@ -274,16 +324,16 @@ public sealed class ShapeIndex
             CheckDensity(solid);
         if (_changed.Count > 0)
             Refresh();
-        return _things.GetValueOrDefault(thing.dm_id);
+        return _things.GetValueOrDefault(thing.dm_id) is { } found && (found.Hit.Count > 0 || found.Walk.Count > 0 || found.Rise != 0) ? found : null;
     }
 
     /// <summary>Something of a thing changed that has no notice of its own (whether one stands on it).</summary>
     internal void Changed(atom_movable thing) => _changed.Add(thing.dm_id);
 
-    // Density has no change notice of its own.
+    // Density has no change notice of its own, nor has whether a thing is bolted down.
     private void CheckDensity(Solid solid)
     {
-        if (solid.Density != solid.Thing.density || solid.TileWasSolid is { } was && was != LocomotionSeam.IsSolid(_world, (int)solid.On.x, (int)solid.On.y, (int)solid.On.z))
+        if (solid.Density != solid.Thing.density || solid.Bolted != Dm.truthy(solid.Thing.anchored) || solid.TileWasSolid is { } was && was != LocomotionSeam.IsSolid(_world, (int)solid.On.x, (int)solid.On.y, (int)solid.On.z))
             _changed.Add(solid.Thing.dm_id);
     }
 
@@ -294,6 +344,7 @@ public sealed class ShapeIndex
         if (_hints == null || !ReferenceEquals(sinks.Replication, _hints)) // the first time, or a replicator was attached since: what it missed is unknown
         {
             sinks.Replication = _hints = new Hints(this, sinks.Replication);
+            _loose = new LooseThings { Changed = (x, y, z) => _ways?.Forget(x, y, z) };
             _things.Clear();
             _tiles.Clear();
             _grounds.Clear();
@@ -385,12 +436,7 @@ public sealed class ShapeIndex
     {
         _things.Remove(id, out Solid before);
         if (before != null)
-            foreach ((int, int, int) tile in before.Tiles)
-            {
-                if (_tiles.TryGetValue(tile, out List<Solid> there) && there.Remove(before) && there.Count == 0)
-                    _tiles.Remove(tile);
-                _grounds.Remove(tile);
-            }
+            Leave(before, before.Tiles);
         Solid now = _world.Objects.TryGet(id, out object known) && known is atom_movable thing ? Shape(thing, probe) : null;
         TakeHolder(id, known);
         if (LocomotionSeam.RidesFree(known))
@@ -400,14 +446,14 @@ public sealed class ShapeIndex
         if (now != null)
         {
             _things[id] = now;
-            foreach ((int, int, int) tile in now.Tiles)
-            {
-                if (!_tiles.TryGetValue(tile, out List<Solid> there))
-                    _tiles[tile] = there = new List<Solid>();
-                there.Add(now);
-                _grounds.Remove(tile);
-            }
+            Enter(now);
         }
+        if (now?.Loose is { } loose)
+            _loose.Put(id, in now.At, in loose);
+        else
+            _loose.Remove(id);
+        if (now?.Loose != null || before?.Loose != null)
+            _stirred.Add(id);
         if (now == null ? before is { Counts: true } or { Rise: not 0 } : !now.StandsLike(before))
         {
             Array.ForEach(before?.Tiles ?? [], Reshape);
@@ -420,12 +466,35 @@ public sealed class ShapeIndex
                 NoteAround((int)on.x, (int)on.y, (int)on.z, beside);
     }
 
+    private void Leave(Solid solid, (int, int, int)[] tiles)
+    {
+        foreach ((int, int, int) tile in tiles)
+        {
+            if (_tiles.TryGetValue(tile, out List<Solid> there) && there.Remove(solid) && there.Count == 0)
+                _tiles.Remove(tile);
+            if (solid.Loose == null)
+                _grounds.Remove(tile);
+        }
+    }
+
+    private void Enter(Solid solid)
+    {
+        foreach ((int, int, int) tile in solid.Tiles)
+        {
+            if (!_tiles.TryGetValue(tile, out List<Solid> there))
+                _tiles[tile] = there = new List<Solid>();
+            there.Add(solid);
+            if (solid.Loose == null)
+                _grounds.Remove(tile);
+        }
+    }
+
     // (density: as if it were that)
     private Solid Shape(atom_movable thing, PlanProbe probe, float? density = null)
     {
         if (thing is not obj || thing is obj_vehicle_sealed_mecha || LocomotionSeam.RidesFree(thing) || thing.dm_loc_raw is not turf on)
             return null;
-        var solid = new Solid(thing) { On = on, Density = density ?? thing.density };
+        var solid = new Solid(thing) { On = on, Density = density ?? thing.density, Bolted = Dm.truthy(thing.anchored), At = LocomotionSeam.RestsAt(thing, on) };
         var hit = new List<ShapePart>();
         if (AtomShapes.IsSeen(thing))
         {
@@ -439,7 +508,7 @@ public sealed class ShapeIndex
         var walk = new List<ShapeBox>();
         solid.Stops = AtomShapes.Walk(solid, probe, _around, walk);
         solid.Rise = thing is obj_structure_stairs stairs ? RiseOf(stairs, on) : (byte)0;
-        if (hit.Count == 0 && walk.Count == 0 && solid.Rise == 0)
+        if (hit.Count == 0 && walk.Count == 0 && solid.Rise == 0 && !IsHandled(thing))
             return null;
         bool carries = walk.Count > 0 && LocomotionSeam.IsStoodOn(thing);
         solid.Boxes = solid.Stops switch
@@ -451,18 +520,84 @@ public sealed class ShapeIndex
         if (solid.Counts)
             solid.Passes = (ushort)((int)thing.pass_flags_self & ~((int)Defines.LETPASSTHROW | (int)Defines.LETPASSCLICKS));
         solid.Walk = walk.ToArray();
-        var tiles = new HashSet<(int, int, int)>();
+        solid.Loose = LooseOf((obj)thing, solid);
+        PlaceAt(solid, solid.Loose == null ? solid.At : LocomotionSeam.WhereIs(_world, thing, on));
+        return solid;
+    }
+
+    /// <summary>Whether a thing is loose, or would be if somebody took hold of it (an open locker).</summary>
+    internal bool MayBeLoose(obj thing) => !Dm.truthy(thing.anchored) && !KeepsToTiles(thing, Find(thing)?.Drawn ?? default);
+
+    // Whether a thing stands on tg's tiles whoever moves it: a piece of the building (a window frame), what is larger than a tile, a vehicle, what nobody sees.
+    private static bool KeepsToTiles(obj thing, DrawnAs drawn)
+    {
+        const int icon = 32;
+        return drawn == DrawnAs.Piece || LocomotionSeam.BlocksFace(thing) || thing is obj_vehicle || thing.bound_width > icon || thing.bound_height > icon || !AtomShapes.IsSeen(thing);
+    }
+
+    // Whether somebody drags a thing or left it somewhere else than in the middle of its tile.
+    private bool IsHandled(atom_movable thing) => thing.pulledby != null || LocomotionSeam.HasPlace(_world, thing);
+
+    // How a thing moves that somebody drags or walks against, with one box around what is in the way of others. Null for what is bolted down, for what keeps to tg's tiles, and for
+    // what is in nobody's way while nobody drags it.
+    private MotionParams? LooseOf(obj thing, Solid solid)
+    {
+        const int widest = MotionMath.SubunitsPerTile / 2 - 7; // (two that stand side by side do not touch)
+        if (solid.Bolted || KeepsToTiles(thing, solid.Drawn) || !IsHandled(thing) && (thing is obj_item || solid.Walk.Count == 0))
+            return null;
+        ShapeBox around = default;
+        void Add(ShapeBox box) => around = around == default ? box : ShapeBox.Around(around, box);
+        foreach (ShapeBox box in solid.Walk)
+            Add(box);
+        foreach (ShapePart part in solid.Walk.Count == 0 ? solid.Hit : [])
+        {
+            (Vector3 min, Vector3 max) = part.Bounds();
+            (min, max) = (min * ShapeBox.UnitsPerMetre, max * ShapeBox.UnitsPerMetre);
+            Add(new ShapeBox((int)min.X, (int)min.Y, (int)min.Z, (int)max.X, (int)max.Y, (int)max.Z));
+        }
+        (int east, int north) = MiddleOf(in solid.At);
+        WalkBox moves = around == default ? new WalkBox(-Unshaped, -Unshaped, Unshaped, Unshaped, 0, Unshaped) : new WalkBox((short)Math.Max(-widest, around.X0 - east), (short)Math.Max(-widest, -around.Z1 - north),
+            (short)Math.Min(widest, around.X1 - east), (short)Math.Min(widest, -around.Z0 - north), (short)Math.Max(0, around.Y0 - solid.At.Height), (short)(around.Y1 - solid.At.Height));
+        bool light = solid.Stops != Stops.Everybody;
+        moves = moves with { Passes = solid.Passes, Kind = light ? solid.Boxes | BoxKind.Things : solid.Boxes };
+        // tg's drag_slowdown is in tenths of a second a tile, PushAM pushes what a mob of the default force moves
+        var weight = (byte)Math.Clamp(Dm.num(thing.drag_slowdown) * 2 / LocomotionSeam.SpeedScale(_world), 0, sbyte.MaxValue); // (seven bits on the wire)
+        bool gives = light || Dm.num(thing.move_resist) * Defines.MOVE_FORCE_PUSH_RATIO <= Defines.MOVE_FORCE_DEFAULT;
+        return new MotionParams(0f, MotionStep.CargoRadius, false, 1, PassesFlaps: true, Passes: LocomotionSeam.PassesOf(thing), Cargo: new Cargo(thing.dm_id, moves, weight, gives));
+    }
+
+    // Half as wide as a thing is taken for that has no shape: 0.25 m.
+    private const short Unshaped = 32;
+
+    // The middle of a place, in the units of the shapes: east, and north.
+    private static (int East, int North) MiddleOf(in MotionState at) => (at.X - MotionMath.SubunitsPerTile / 2, at.Y - MotionMath.SubunitsPerTile / 2);
+
+    // Moves the shapes of a thing to a place, and notes the tiles they reach into, in a new array when those are others than before.
+    private void PlaceAt(Solid solid, in MotionState at)
+    {
+        (int dx, int dy, int up) = (at.X - solid.At.X, at.Y - solid.At.Y, at.Height - solid.At.Height);
+        if ((dx, dy, up) != (0, 0, 0))
+        {
+            var way = new Vector3(dx, up, -dy) / ShapeBox.UnitsPerMetre;
+            foreach (ref ShapePart part in ((ShapePart[])solid.Hit).AsSpan()) // (they are its own, and what moves does so every tick)
+                part = part with { Place = part.Place with { Translation = part.Place.Translation + way } };
+            foreach (ref ShapeBox box in ((ShapeBox[])solid.Walk).AsSpan())
+                box = new ShapeBox(box.X0 + dx, box.Y0 + up, box.Z0 - dy, box.X1 + dx, box.Y1 + up, box.Z1 - dy);
+        }
+        solid.At = at;
+        List<(int, int, int)> tiles = _reached;
+        tiles.Clear();
         if (solid.Rise != 0)
-            tiles.Add(((int)on.x, (int)on.y, (int)on.z));
+            tiles.Add(((int)solid.On.x, (int)solid.On.y, (int)solid.On.z));
         foreach (ShapePart part in solid.Hit)
         {
             (Vector3 min, Vector3 max) = part.Bounds();
-            Cover(tiles, min.X, -max.Z, max.X, -min.Z, (int)on.z);
+            Cover(tiles, min.X, -max.Z, max.X, -min.Z, at.Z);
         }
         foreach (ShapeBox box in solid.Walk)
-            Cover(tiles, box.Min.X, -box.Max.Z, box.Max.X, -box.Min.Z, (int)on.z);
-        solid.Tiles = tiles.ToArray();
-        return solid;
+            Cover(tiles, box.Min.X, -box.Max.Z, box.Max.X, -box.Min.Z, at.Z);
+        if (!CollectionsMarshal.AsSpan(tiles).SequenceEqual(solid.Tiles))
+            solid.Tiles = tiles.ToArray();
     }
 
     // Which way one goes through an open door, by the ends of its leaves: the first two stand across it. An open windoor has one, on the side it faces.
@@ -487,12 +622,13 @@ public sealed class ShapeIndex
     }
 
     // The tiles between two corners in metres (east, north). A shape that only touches a tile's edge, or stands a hair over it, is not in that tile.
-    private static void Cover(HashSet<(int, int, int)> tiles, float west, float south, float east, float north, int z)
+    private static void Cover(List<(int, int, int)> tiles, float west, float south, float east, float north, int z)
     {
         const float hair = 0.005f;
         for (int x = TileSpace.TileAt(west + hair); x <= TileSpace.TileAt(east - hair); x++)
             for (int y = TileSpace.TileAt(south + hair); y <= TileSpace.TileAt(north - hair); y++)
-                tiles.Add((x, y, z));
+                if (!tiles.Contains((x, y, z)))
+                    tiles.Add((x, y, z));
     }
 
     private sealed class Hints(ShapeIndex index, IReplicationHintSink next) : IReplicationHintSink

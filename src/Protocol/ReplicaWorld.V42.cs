@@ -29,7 +29,10 @@ public sealed partial class ReplicaWorld
                 continue;
             CheckPosition(MotionMath.TileOf(e.PosX), MotionMath.TileOf(e.PosY), entity.State.Z, _map);
             entity.Move(e, motion.Tick);
+            if (entity.IsLoose)
+                PlaceLoose(entity);
         }
+        _bodiesKnown = false;
         if (motion.Tick > _motionTick)
             _motionTick = motion.Tick;
     }

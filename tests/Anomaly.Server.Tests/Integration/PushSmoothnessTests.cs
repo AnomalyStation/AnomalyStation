@@ -10,10 +10,8 @@ using Xunit.Abstractions;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV535 and DV533 (the owner's play test, 2026-11-19): a pushed crate moved in jerks (smoothly one way, not the other), a pulled one jerked
-/// when the pull started from the puller's own tile (a crate just spawned there) and when the puller turned back into it. A headless client
-/// pushes a crate along the test room's hall in each direction, pulls one spawned on its own tile, and walks back into a pulled one; the
-/// crate's drawn pose, sampled every frame, keeps an even speed, is never drawn inside the own body and settles on its tile.
+/// A headless client pushes a crate along the test room's hall in each direction, pulls one that was made on its own tile, and walks back into a pulled one: the crate's drawn
+/// pose, sampled every frame, keeps an even speed, is never inside the own body and stays where it was left.
 /// </summary>
 public class PushSmoothnessTests
 {
@@ -72,7 +70,7 @@ public class PushSmoothnessTests
         Assert.True(In(w, () => Math.Abs(Dm.num(crate.x) - cx) + Math.Abs(Dm.num(crate.y) - cy)) >= length, "the crate was pushed along");
         float ahead = trace.Ahead(ux, uy).Min();
         _output.WriteLine($"ahead of the own body's centre at least {ahead:0.00} tiles");
-        Assert.True(ahead > Contact(p, crate.dm_id, ux, uy) - 0.02f, $"the crate was drawn {ahead:0.00} tiles ahead: inside the body");
+        Assert.True(ahead > LooseThing.Contact(p, crate.dm_id, ux, uy) - 0.02f, $"the crate was drawn {ahead:0.00} tiles ahead: inside the body");
         trace.AssertNoRestart("the pushed crate");
         trace.AssertBodyNeverSlows("pushing");
         trace.AssertSettled(p, crate.dm_id);
@@ -97,7 +95,7 @@ public class PushSmoothnessTests
     }
 
     // A pull the server ends by itself (here as the HUD's pull button does, with no stop-pulling key on the client) stops the trail at once:
-    // walking on, the crate is drawn on its own tile, not dragged toward the body (the client used to keep the pull it guessed from its click)
+    // walking on, the crate is drawn where it was, not dragged toward the body
     [Fact]
     public void A_crate_released_on_the_server_stops_trailing_at_once()
     {
@@ -107,16 +105,15 @@ public class PushSmoothnessTests
         Assert.True(p.Session.Click(crate.dm_id, ClickButton.Left, ClickModifiers.Ctrl));
         w.Run(5);
         Walk(w, p, crate.dm_id, (24, 14));
-        Assert.Equal(crate.dm_id, p.Session.Poses.PullTarget);
+        Assert.Equal(crate.dm_id, p.Session.Prediction.Params.Pulling);
         using (w.World.Enter())
             Waiting.NoSleep(w.MobOf(p).stop_pulling());
         w.Run(Fps); // the server's word reaches the client
-        Assert.Equal(0L, p.Session.Poses.PullTarget);
+        Assert.Equal(0L, p.Session.Prediction.Params.Pulling);
         var start = In(w, () => (Dm.num(crate.x), Dm.num(crate.y)));
         Trace on = Walk(w, p, crate.dm_id, (27, 14));
         Assert.Equal(start, In(w, () => (Dm.num(crate.x), Dm.num(crate.y)))); // the server left it where it was
-        // poses are worked out only when sampled, so the trail's ease-out (TrailBlendSeconds) runs in the walk's first frames
-        var settled = on.Poses.Skip(Fps / 2).ToList();
+        var settled = on.Poses;
         float moved = Math.Max(settled.Max(q => q.X) - settled.Min(q => q.X), settled.Max(q => q.Y) - settled.Min(q => q.Y));
         _output.WriteLine($"the released crate drawn moving at most {moved:0.00} tiles");
         Assert.True(moved < 0.02f, $"the released crate was drawn moving {moved:0.00} tiles while the body walked away");
@@ -137,16 +134,16 @@ public class PushSmoothnessTests
         w.Run(5);
         Walk(w, p, crate.dm_id, (25, 14));
         Trace back = Walk(w, p, crate.dm_id, (16, 14));
-        Assert.Null(In(w, () => w.MobOf(p).pulling)); // tg's PushAM stops pulling what it pushes
-        Assert.Equal(0L, p.Session.Poses.PullTarget);
-        // the first touch costs the body no time (DV535: its step is taken again through the freed tile), so the steady push starts at once
+        Assert.Same(crate, In(w, () => w.MobOf(p).pulling)); // (it follows 0.3 m behind him: a step back does not lose it)
+        Assert.Equal(crate.dm_id, p.Session.Prediction.Params.Pulling);
+        // the first touch costs the body no time (its step is taken again), so the steady push starts at once
         int pushed = back.Poses.FindIndex(q => q.X < back.Poses[0].X - 0.05f);
         back.Steady(_output, "pushed back", out float min, out float max, out float mean, pushed);
         Assert.True(min > 0.6f * mean, $"the crate slowed to {min:0.00} of a mean {mean:0.00}");
         Assert.True(max < 1.5f * mean, $"the crate rushed at {max:0.00} of a mean {mean:0.00}");
         float ahead = back.Ahead(-1, 0).Skip(Fps / 2).Min();
         _output.WriteLine($"ahead of the own body's centre at least {ahead:0.00} tiles");
-        Assert.True(ahead > Contact(p, crate.dm_id, -1, 0) - 0.02f, $"the crate was drawn {ahead:0.00} tiles ahead: inside the body");
+        Assert.True(ahead > LooseThing.Contact(p, crate.dm_id, -1, 0) - 0.02f, $"the crate was drawn {ahead:0.00} tiles ahead: inside the body");
         back.AssertNoRestart("the crate");
         back.AssertBodyNeverSlows("walking back into it");
         back.AssertSettled(p, crate.dm_id);
@@ -170,7 +167,7 @@ public class PushSmoothnessTests
             output.WriteLine($"{what}: drawn {min:0.00} to {max:0.00} tiles a second (mean {mean:0.00})");
         }
 
-        // after the body stops it slides on to its tile without stopping and starting again
+        // after the body stops it does not start again
         public void AssertNoRestart(string what)
         {
             int stop = OwnSpeeds.FindLastIndex(v => v > 1f);
@@ -179,7 +176,7 @@ public class PushSmoothnessTests
                 Assert.True(after[i] <= after[i - 1] + 0.3f, $"{what} sped up again after the body stopped: {after[i - 1]:0.00} then {after[i]:0.00} tiles a second");
         }
 
-        // DV535: the own body's drawn speed only grows (its ramp) or holds while the keys are held: a press that stood it for a tick shows as a dip
+        // the own body's drawn speed only grows (its ramp) or holds while the keys are held: a press that stood it for a tick shows as a dip
         public void AssertBodyNeverSlows(string what)
         {
             int first = OwnSpeeds.FindIndex(v => v > 1f), last = OwnSpeeds.FindLastIndex(v => v > 1f) - Fps / 3;
@@ -192,18 +189,10 @@ public class PushSmoothnessTests
         {
             ReplicaEntity e = p.Session.Replica.Entities.Single(x => x.Id == id);
             (float x, float y, _, _) = Poses[^1];
-            Assert.Equal(e.State.X, x, 2);
-            Assert.Equal(e.State.Y, y, 2);
+            Assert.Empty(p.Session.Replica.Taken); // (it is the server's word alone by now)
+            Assert.Equal(MotionMath.ToTiles(e.State.PosX), x, 2);
+            Assert.Equal(MotionMath.ToTiles(e.State.PosY), y, 2);
         }
-    }
-
-    // How near the body's centre a crate it pushes along (ux, uy) is drawn: its box touches the body.
-    private static float Contact(RealHeadlessWorld.Player p, long crate, int ux, int uy)
-    {
-        Assert.True(p.Session.Replica.TryGet(crate, out ReplicaEntity e));
-        float contact = p.Session.Poses.PushContact(e.State.X, e.State.Y, e.State.Z, ux, uy);
-        Assert.InRange(contact, 0.35f, 0.65f); // less than from a full tile
-        return contact;
     }
 
     // Steers the player to `to` from its own predicted position, as a player would, then stands for a second; the crate's pose is drawn every frame.

@@ -26,9 +26,12 @@ public class LevelFlightGameplayTests(ITestOutputHelper output)
 
     private const int Size = 24, Levels = 3, Hull = 12; // (the wall between the rooms and space)
 
-    private static readonly Lazy<string> Maps = new(() =>
+    private static readonly Lazy<string> Maps = new(() => HallMap("flight-hall", gravity: false));
+
+    /// <summary>Writes the map of an empty hall of three linked levels, every tile of them a floor of iron, and returns its folder; the map's name is "hall".</summary>
+    internal static string HallMap(string name, bool gravity)
     {
-        string folder = Path.Combine(AppContext.BaseDirectory, "flight-hall");
+        string folder = Path.Combine(AppContext.BaseDirectory, name);
         Directory.CreateDirectory(Path.Combine(folder, "map_files", "FlightHall"));
         Directory.CreateDirectory(Path.Combine(folder, "map_jsons"));
         const string area = " | /area/station/hallway/primary/central\n";
@@ -44,11 +47,11 @@ public class LevelFlightGameplayTests(ITestOutputHelper output)
                         text.Append($"{x},{y}: /obj/effect/landmark/latejoin | /turf/open/floor/iron{area}");
         }
         File.WriteAllText(Path.Combine(folder, "map_files", "FlightHall", "FlightHall.as3dmap"), text.ToString());
-        string trait(string under) => "{ \"Linkage\": \"Cross\", \"Gravity\": 0, \"Baseturf\": \"" + under + "\" }";
+        string trait(string under) => "{ \"Linkage\": \"Cross\", \"Gravity\": " + (gravity ? 1 : 0) + ", \"Baseturf\": \"" + under + "\" }";
         File.WriteAllText(Path.Combine(folder, "map_jsons", "hall.json"), "{ \"version\": 1, \"map_name\": \"Flight hall\", \"map_path\": \"map_files/FlightHall\", \"map_file\": \"FlightHall.dmm\", \"traits\": ["
             + trait("/turf/open/floor/plating") + ", " + trait("/turf/open/openspace") + ", " + trait("/turf/open/openspace") + "] }");
         return folder;
-    });
+    }
 
     /// <summary>The hall as above, with two gaps in the hull; with <paramref name="rooms"/> its rooms have gravity.</summary>
     private static RealHeadlessWorld Hall(int latency, bool rooms = false)

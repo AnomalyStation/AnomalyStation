@@ -491,7 +491,7 @@ public partial class atom_movable : atom
         {
             foreach (atom_movable moved_mov in Dm.each_cast<atom_movable>(moving_movs))
             {
-                if (Dm.truthy(Dm.bitand(z_move_flags, ZMOVE_CHECK_PULLEDBY)) && Dm.truthy(moved_mov.pulledby) && (moved_mov.z != moved_mov.pulledby.z || get_dist(moved_mov, moved_mov.pulledby) > 1))
+                if (Dm.truthy(Dm.bitand(z_move_flags, ZMOVE_CHECK_PULLEDBY)) && Dm.truthy(moved_mov.pulledby) && LocomotionSeam.OutOfPull(moved_mov.pulledby, moved_mov))
                     await moved_mov.pulledby.stop_pulling();
                 if (Dm.truthy(Dm.bitand(z_move_flags, ZMOVE_CHECK_PULLING)))
                     await moved_mov.check_pulling(TRUE);
@@ -812,7 +812,8 @@ public partial class atom_movable : atom
         if (!Dm.truthy(pulling))
             return FALSE;
         if (Dm.truthy(pulling.anchored) || Dm.num(pulling.move_resist) > Dm.num(move_force)
-            || !Dm.truthy(await pulling.Adjacent(this, this, pulling)) && !(pulling.loc is turf held && Dm.truthy(await held.Adjacent(this, this, pulling)))) // DEVIATION(DV2004): a hold taken in reach lasts over tg's tile, as in check_pulling
+            || (LocomotionSeam.IsOnRope(this, pulling) ? LocomotionSeam.OutOfPull(this, pulling)
+                : !Dm.truthy(await pulling.Adjacent(this, this, pulling)) && !(pulling.loc is turf held && Dm.truthy(await held.Adjacent(this, this, pulling))))) // DEVIATION(DV2004): a hold taken in reach lasts over tg's tile, as in check_pulling
         {
             await stop_pulling();
             return FALSE;
@@ -866,7 +867,7 @@ public partial class atom_movable : atom
         z_allowed ??= FALSE;
         if (Dm.truthy(pulling))
         {
-            if (get_dist(this, pulling) > 1 || (z != pulling.z && !Dm.truthy(z_allowed)))
+            if (LocomotionSeam.OutOfPull(this, pulling, any_level: Dm.truthy(z_allowed))) // DEVIATION(DV2023): the rope is longer than tg's next tile
                 await stop_pulling();
             else if (!isturf(loc))
                 await stop_pulling();
@@ -878,7 +879,7 @@ public partial class atom_movable : atom
             else if (Dm.truthy(pulling.anchored) || Dm.num(pulling.move_resist) > Dm.num(move_force))
                 await stop_pulling();
         }
-        if (!Dm.truthy(only_pulling) && Dm.truthy(pulledby) && moving_diagonally != FIRST_DIAG_STEP && (get_dist(this, pulledby) > 1 || (z != pulledby.z && !Dm.truthy(z_allowed)))) //separated from our puller and not in the middle of a diagonal move.
+        if (!Dm.truthy(only_pulling) && Dm.truthy(pulledby) && moving_diagonally != FIRST_DIAG_STEP && LocomotionSeam.OutOfPull(pulledby, this, any_level: Dm.truthy(z_allowed))) //separated from our puller and not in the middle of a diagonal move.
             await pulledby.stop_pulling();
     }
 
@@ -1217,6 +1218,8 @@ public partial class atom_movable : atom
     // tg: code/game/atoms_movable.dm:882
     public virtual async DmTask move_from_pull(atom_movable puller = null, turf target_turf = null, object glide_size_override = null)
     {
+        if (LocomotionSeam.IsOnRope(puller, this)) // DEVIATION(DV2023): the step of the puller's body takes it along
+            return;
         moving_from_pull = puller;
         await Move(target_turf, get_dir(this, target_turf), Dm.num_or_null(glide_size_override));
         moving_from_pull = null;
@@ -1237,7 +1240,7 @@ public partial class atom_movable : atom
     {
         momentum_change ??= TRUE;
         FlightSeam.NoteMoved(this); // DV416: a move tg makes itself ends the thing's free motion and its rest point
-        OutputSeam.NoteArrived(this); // DV1030: an item left on a solid thing's tile is moved off it
+        OutputSeam.NoteArrived(this, old_loc); // DV1030: an item left on a solid thing's tile is moved off it
 
         if (!Dm.truthy(moving_diagonally) && !Dm.truthy(inertia_moving) && Dm.truthy(momentum_change) && Dm.truthy(movement_dir))
             await newtonian_move(LocomotionSeam.MovementInertiaAngle(this, movement_dir), dm_rise: LocomotionSeam.MovementRise(this)); // DV69: continuous bridge crossing angle
@@ -1872,8 +1875,8 @@ public partial class atom_movable : atom
         if (!isturf(loc) || Dm.truthy(await Process_Spacemove(Dm.num_or_null(angle2dir(Dm.num(inertia_angle))), continuous_move: TRUE)))
             return FALSE;
 
-        // DEVIATION(DV416): a thing floats off in one motion, not a tile at a time
-        if (LocomotionSeam.Float(this, Dm.num(inertia_angle), Dm.num(drift_force), Dm.num_or_null(controlled_cap)))
+        // DEVIATION(DV416): a thing floats off in one motion, not a tile at a time, and along the floor: only so much of the push counts as goes that way
+        if (LocomotionSeam.Float(this, Dm.num(inertia_angle), Dm.num(drift_force) * MathF.Sqrt(1 - dm_rise * dm_rise), Dm.num_or_null(controlled_cap)))
             return TRUE;
 
         if (Dm.truthy(drift_handler?.newtonian_impulse(inertia_angle, start_delay, drift_force, Dm.num_or_null(controlled_cap), force_loop, dm_rise)))

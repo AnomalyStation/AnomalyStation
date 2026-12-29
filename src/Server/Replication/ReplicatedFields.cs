@@ -71,23 +71,24 @@ public static class ReplicatedFields
         new(NetField.GlideSize, "atom_movable.glide_size (an engine property)", "appearance changed (Glide)"),
         new(NetField.LastMoveTick, "the replicator's own observation: the tick in which X, Y or Z last changed, or the entity appeared", "moved"),
         new(NetField.OwnMob, "per connection, never in an entity record: the own entity id of the Welcome, Snapshot and Delta headers, which the host gives", null),
-        new(NetField.Pos, "the capsule mob's MotionState x and y (LocomotionSeam, M2 P4) in 1/256 tile, and the height of its feet over the level's floor; the tile centre once an entity has been a capsule and is not now", "polled every tick for every mob that is or was a capsule"),
+        new(NetField.Pos, "the capsule mob's MotionState x and y (LocomotionSeam, M2 P4) in 1/256 tile, and the height of its feet over the level's floor; the tile centre once a mob has been a capsule and is not now; DV2023: a loose thing's place, 0, 0 once it has none", "polled every tick for every mob that is or was a capsule; ShapeIndex.TakeStirred for a loose thing"),
         new(NetField.Yaw, "the high byte of the capsule's MotionState.Yaw (a buckled mob's dir as a yaw, DV126)", "polled with Pos"),
         new(NetField.Posture, "mob_living.body_position, lying_angle and stat != CONSCIOUS (PostureBits); a dead basic mob is sent lying (DEVIATION(DV1082))", "appearance changed (tg's update_transform and update_appearance), polled for capsule mobs"),
         new(NetField.Appearance, "the atom's builtin appearance vars and its overlays and underlays (IDmAppearance), interned in the run's public appearance table", "appearance changed (every aspect but Dir, Glide and Name)"),
         new(NetField.Light, "the atom's light_range, light_power, light_color, light_on, light_angle, light_dir, light_height, the visual offset and light_system (tg's light vars, read raw), none while range or power is 0; a selected camera's lamp follows the lens (DV1111); or the brightest light it carries (an overlay light shown on it, a COMPLEX_LIGHT in its contents; DV61)", "light changed (tg's update_light() and an overlay light's show and hide as IAppearanceSink.LightChanged, on the atom and its loc), lens selection and aim sampled each tick, the sweep, a visibility hint, creation"),
-        new(NetField.Flags, "atom_movable.throwing != null (tg's throwing datum is set: EntityFlags.Thrown); a dense, unanchored obj whose move_resist a mob's MOVE_FORCE_DEFAULT pushes (EntityFlags.Pushable, version 56), read raw", "moved (SSthrowing moves the item each tick), appearance changed (a closet's density follows its door), the sweep (an anchored var set raw), polled every tick while a flag but Pushable is set (a throw can end without a move)"),
+        new(NetField.Flags, "atom_movable.throwing != null (tg's throwing datum is set: EntityFlags.Thrown), read raw", "moved (SSthrowing moves the item each tick), polled every tick while a flag is set (a throw can end without a move)"),
         new(NetField.Flick, "BYOND flick(state, atom): the atom's appearance with the flicked icon state (or icon) in its place, interned in the public table when the entity is next read, and that tick", "flick (IAppearanceSink.Flick)"),
         new(NetField.Animation, "BYOND animate(): the atom's running chains (the steps' time, delay, easing, flags, loop and the pixel_x, pixel_y, pixel_z, pixel_w, alpha, color and transform they name, as tg gave them) and the vars' values before the call (AnimationRecorder); not tg's attack lunge (Flags) nor the lying turn (Posture)", "animate (IAppearanceSink.AnimateStep), polled when the chain ends (sent as none)"),
         new(NetField.VisHost, "tg's flick_overlay_view: an /atom/movable/flick_visual (or a gun's firing effect, M7x; a visual helper /atom/movable/visual, M8x; a unique vis overlay, M8y) in the vis_contents of a turf or an entity (the replicator's own index of the vis_contents writes): the host entity's dm_id, 0 for a turf; the visual stands at its host's turf", "appearance changed (VisContents) of the host, polled every tick while the visual lives"),
         new(NetField.Door, "M10 slice E: an airlock's req_access, req_one_access, unres_sides, emergency and whether a bump would open it now (the vars of door.dm and airlock.dm open's checks); none for any other entity", "read with the entity (a door's state change updates its icon, which hints it)"),
         new(NetField.Ride, "DV371: a level change tg makes after a wait, announced when the wait starts: the port's dm_ride_dz, dm_ride_end and dm_ride_ticks of a movable (LevelRides: an elevator's car and riders in linear_controller.move_after_delay, a ladder's climber over its do_after); none for any other", "polled every tick while LevelRides holds the movable"),
-        new(NetField.Mount, "what carries it: tg's buckled of a living mob (DV890: a mob; version 116: an object too), else tg's pulledby (version 116), as a world id", "read whenever the movable is (a mob every tick, with its posture); set_pulledby hints the pulled thing and what it is buckled to"),
+        new(NetField.Mount, "what carries it: tg's buckled of a living mob (DV890: a mob; version 116: an object too), else tg's pulledby (version 116), else the port's dm_lies_in of an item in an open crate or the rolling table under a mob (version 134), as a world id", "read whenever the movable is (a mob every tick, with its posture); set_pulledby hints the pulled thing and what it is buckled to"),
         new(NetField.GasColour, "DV822: tg's gas visual (/obj/effect/abstract/gas_visual, datum_pipeline.dm:353) in a pipe's vis_contents: its color, the weighted blend of its pipenet's gases (CalculateGasmixColor); none for any other entity", "appearance changed of the visual, which re-reads its holders (the vis_contents index)"),
         new(NetField.Flight, "DV416: the port's dm_flight (FlightSeam): a thrown thing's ballistic arc, a fall, a slide the air pushes, the point it rests at; none off a turf or once tg moved it itself", "polled while FlightSeam announces it (a change, every tick while it moves)"),
         new(NetField.Tram, "DV403: a tram's trip, announced when it starts: the port's dm_tram_ride of the tram's platform (TramRides: dispatch_transport, a step off the schedule, the stops); none for any other movable", "polled every tick while TramRides holds the platform"),
         new(NetField.VisChildren, "BYOND's vis_contents of the movable: the children that take their own clicks (not VIS_INHERIT_ID or VIS_HIDE, mouse_opacity not 0) and are in something (the steak in a griddle), each as its id, its appearance drawn alone and mouse_opacity 2; none for none", "read with the appearance (a write to its vis_contents or a child's appearance change re-reads the holder)"),
         new(NetField.Radius, "DV2006: the half width of a body that walks on its own (LocomotionSeam.BodyRadius: a human's is one for all, a creature's a third of its picture's width; an exosuit's and a ridden vehicle's are fixed), 0 for one that others walk through: not dense or PASSMOB as in tg, or a friendly creature that yields", "read with the position (a mob every tick)"),
+        new(NetField.Loose, "DV2023: how a thing moves that nobody bolted down, by the box around what is in the way of others (ShapeIndex.TryGetLoose): tg's drag_slowdown, whether PushAM moves it (move_resist), its pass flags; none for what is bolted down, a window, what is larger than a tile, a vehicle, an item that nobody drags", "ShapeIndex.TakeStirred: its shape was taken anew"),
         new(NetField.Shot, "D177: a shot's 3D line, the port's vars of tg's /obj/projectile (dm_origin_x, dm_origin_y, dm_origin_h, dm_slope and tg's angle) and of the effects a shot leaves (/obj/effect: its tracer, muzzle and impact); none for any other entity", "read with the entity (a projectile is read every tick it moves; the line changes on a turn in flight, set_angle)"),
     };
 
@@ -215,9 +216,10 @@ public static class ReplicatedFields
     /// <summary>
     /// Version 116: the world id of what carries <paramref name="movable"/>, 0 for nothing: what a mob is buckled to (tg's <c>buckled</c>: a mob
     /// since version 103, an object too now; its posture's buckled bit is set), else the mob that pulls it (tg's <c>pulledby</c>). A thing whose
-    /// buckled mob is pulled names that puller: tg's <c>living/Move</c> hands a buckled mob's move to what it is buckled to.
+    /// buckled mob is pulled names that puller: tg's <c>living/Move</c> hands a buckled mob's move to what it is buckled to. Version 134 (DV2024): an item
+    /// that nobody pulls names the open crate or locker it lies in, or the rolling table it lies on, and so does a mob on such a table.
     /// </summary>
-    public static long WireMount(atom_movable movable)
+    public static long WireMount(World world, atom_movable movable)
     {
         if (movable is mob_living { buckled: { } host })
             return host.dm_id;
@@ -225,7 +227,7 @@ public static class ReplicatedFields
         if (puller == null && movable.buckled_mobs != null)
             foreach (mob_living rider in Dm.each_cast<mob_living>(movable.buckled_mobs))
                 puller ??= rider.pulledby;
-        return puller != null && !ReferenceEquals(puller, movable) ? puller.dm_id : 0;
+        return puller != null && !ReferenceEquals(puller, movable) ? puller.dm_id : (movable is mob_living on ? LocomotionSeam.TableUnder(world, on) : movable.dm_lies_in)?.dm_id ?? 0;
     }
 
     /// <summary>Version 126: how wide the body of a capsule is for others (1/256 tile), 0 for one in nobody's way.</summary>
@@ -413,17 +415,9 @@ public static class ReplicatedFields
     }
 
     /// <summary>
-    /// The wire entity flags (version 4): <see cref="EntityFlags.Thrown"/> while tg's <c>throwing</c> datum is set; version 56:
-    /// <see cref="EntityFlags.Pushable"/> for a dense obj a walking mob's PushAM moves (read raw: nothing runs).
+    /// The wire entity flags (version 4): <see cref="EntityFlags.Thrown"/> while tg's <c>throwing</c> datum is set (read raw: nothing runs).
     /// </summary>
-    public static EntityFlags WireFlags(atom_movable movable)
-        => (movable.throwing != null ? EntityFlags.Thrown : EntityFlags.None) | (Pushable(movable) ? EntityFlags.Pushable : EntityFlags.None);
-
-    // living.dm PushAM's own refusals of a mob of the default move_force: an anchored thing, or one whose move_resist outweighs the force (a
-    // component's COMSIG_MOVABLE_BUMP_PUSHED veto is not read: the client's guess is corrected then). Mobs are capsules: MobBump, not this.
-    private static bool Pushable(atom_movable movable)
-        => movable is obj && Dm.truthy(movable.density) && !Dm.truthy(movable.anchored)
-            && Dm.num(movable.move_resist) * MOVE_FORCE_PUSH_RATIO <= MOVE_FORCE_DEFAULT;
+    public static EntityFlags WireFlags(atom_movable movable) => movable.throwing != null ? EntityFlags.Thrown : EntityFlags.None;
 
     /// <summary>
     /// Version 81 (DV416): the movable's free motion (FlightSeam's dm_flight): none off a turf, or on another level than the segment's (a

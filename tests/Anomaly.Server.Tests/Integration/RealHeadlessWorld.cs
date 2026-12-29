@@ -211,6 +211,30 @@ internal sealed class RealHeadlessWorld : IDisposable
         }
     }
 
+    /// <summary>The players' clients draw nothing for <paramref name="ticks"/> ticks while the server goes on: their next frame is that much longer.</summary>
+    public void HangClients(int ticks)
+    {
+        for (int i = 0; i < ticks; i++)
+        {
+            Host.RunTick();
+            Network.Advance();
+            Ticks++;
+        }
+    }
+
+    /// <summary>One of the server's ticks takes <paramref name="ticks"/> ticks longer while the clients go on: it makes no more of them for it.</summary>
+    public void HangServer(int ticks)
+    {
+        for (int i = 0; i < ticks; i++)
+        {
+            for (int f = 0; f < FramesPerTick; f++)
+                foreach (Player p in Players)
+                    p.Frame(Now + (f + 1) * TickSeconds / FramesPerTick, true);
+            Network.Advance();
+            Ticks++;
+        }
+    }
+
     private void Step(bool session, GameClient extra, Action<double> poll = null)
     {
         double start = Now;

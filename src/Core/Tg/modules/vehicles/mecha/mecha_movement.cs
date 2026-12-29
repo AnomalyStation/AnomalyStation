@@ -263,7 +263,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
         if (isobj(obstacle))
         {
             obj obj_obstacle = obstacle as obj;
-            if (!Dm.truthy(obj_obstacle.anchored) && Dm.num(obj_obstacle.move_resist) <= Dm.num(move_force))
+            if (!Dm.truthy(obj_obstacle.anchored) && Dm.num(obj_obstacle.move_resist) <= Dm.num(move_force) && !LocomotionSeam.PushesAlong(this, obj_obstacle)) // DEVIATION(DV2023)
                 await step(obstacle as atom_movable, push_dir);
         }
         else if (ismob(obstacle))

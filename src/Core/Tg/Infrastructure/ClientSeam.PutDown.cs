@@ -11,7 +11,8 @@ namespace Anomaly.Core.Tg;
 // DEVIATION(DV418) D329: the drop key puts the held item down where the crosshair is. tg drops at the feet (the drop_item keybinding,
 // dropItemToGround) and places on a table at the clicked pixel (table_place_act); in first person the crosshair names the point: on a
 // table in reach it is tg's own placing with that point as the click's pixel, on a free floor in reach the item is put there (tg's
-// transfer_item_to_turf with the point's pixel offset, as the table's), anywhere else it is tg's drop at the feet.
+// transfer_item_to_turf with the point's pixel offset, as the table's), into an open crate or locker in reach it goes as by a click on that,
+// anywhere else it is tg's drop at the feet.
 
 public static partial class ClientSeam
 {
@@ -47,6 +48,12 @@ public static partial class ClientSeam
         if (user.get_active_held_item() is obj_item item && user.loc is turf && get_turf(target) is turf spot && !HAS_TRAIT(user, TRAIT_HANDS_BLOCKED)
             && TryReadAim(modifiers, out double east, out double north, out double up, out double yaw, out double pitch))
         {
+            if ((target as obj_structure_closet ?? (target as atom_movable)?.dm_lies_in) is obj_structure_closet closet && LocomotionSeam.Carries(closet) && Dm.truthy(await closet.Adjacent(user)))
+            {
+                if (Dm.truthy(await user.transfer_item_to_turf(item, spot)))
+                    LocomotionSeam.NoteInto(item, closet, put: true); // DV2024
+                return;
+            }
             up += (user.z - spot.z) * LevelHeight.Pixels(World.Current); // the eye over the floor it looks at
             // the crosshair's point, and whether a hand gets there; on the floor above, which no ray from below comes down to, the edge nearest to the hand
             bool Reaches(double lift, out int x, out int y)

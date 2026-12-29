@@ -214,17 +214,11 @@ public enum EntityFlags : byte
     /// </summary>
     Hit = 4,
 
-    /// <summary>
-    /// Version 56: a dense obj a walking mob pushes (tg's living.dm PushAM: not anchored, move_resist within the default move_force), so the
-    /// client predicts the push and the mob's step after it (OwnGuesses.OnPush). Set for as long as it holds, not polled.
-    /// </summary>
-    Pushable = 8,
-
     /// <summary>Bits 4-7: the BYOND direction of a <see cref="Lunge"/> (NORTH 1, SOUTH 2, EAST 4, WEST 8, or a diagonal).</summary>
     LungeDir = 0xF0,
 
     /// <summary>Every valid bit; a decoder refuses any other.</summary>
-    All = Thrown | Lunge | Hit | Pushable | LungeDir,
+    All = Thrown | Lunge | Hit | LungeDir,
 }
 
 /// <summary>

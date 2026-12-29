@@ -40,11 +40,10 @@ public sealed class PlaySession : IDisposable
         Poses = new PoseSource(_replica, Prediction);
         Camera = new CameraLayer { HeadBob = Options.HeadBob, Shake = Options.CameraShake };
         _replica.OwnStateReceived += Prediction.OnOwnState;
+        _replica.OwnStateReceived += _ => Poses.OnReconciled();
         Guesses = new OwnGuesses(_replica, OwnTile);
         _replica.OwnStateReceived += Guesses.OnOwnState; // after the reconciliation, which still steps with the guessed doors
         Prediction.Pressed += Guesses.OnPressed;
-        Prediction.Pushes = Guesses.OnPush;
-        Prediction.WouldPush = Guesses.WouldPush;
         // version 21: tg's shake_camera path moves the eye (D70: the camera shake switch); version 34 (DV96): tg's recoil kick turns the view
         _replica.CameraShakeReceived += shake =>
         {

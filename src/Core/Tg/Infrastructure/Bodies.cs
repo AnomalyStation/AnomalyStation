@@ -94,6 +94,18 @@ public sealed class Bodies
         return (x, y, (int)Dm.num(thing.z), ShotGeometry.YawOfDir((byte)Dm.num(thing.dir)), up);
     }
 
+    /// <summary>
+    /// DEVIATION(DV2020): what a flier leaves behind it (a jetpack's trail, an exosuit's or a bike's flame) hangs where the flier is, not on the floor in the middle of the tile.
+    /// </summary>
+    internal static void LeaveAt(atom_movable effect, atom flier)
+    {
+        if (World.CurrentOrNull is not World world || effect?.loc is not turf on || flier is not atom_movable { dm_loc_raw: turf } body || !LocomotionSeam.TryGetState(world, body.dm_id, out _, out _))
+            return;
+        (double x, double y, int z, _, double up) = PlaceOf(world, body);
+        const double tile = ShotGeometry.PixelsPerTile;
+        FlightSeam.Glide(effect, FlightArc.Rest(world.Tick, (float)(x / tile), (float)(y / tile), (int)on.z, (float)Math.Max(0, up + (z - on.z) * ShotGeometry.CeilingPixels)));
+    }
+
     /// <summary>How high over its level's floor (tile pixels) a body is: its feet, a lying one on the bed or the table under it.</summary>
     internal static double UpOf(World world, atom_movable body)
     {

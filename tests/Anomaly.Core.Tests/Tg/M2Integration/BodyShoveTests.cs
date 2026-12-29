@@ -150,11 +150,11 @@ public class BodyShoveTests
         obj_structure_closet Locker(int x, int y) => r.In(() => Dm.@new<obj_structure_closet>(locate(x, y, 1)));
         obj_structure_closet loose = Locker(8, 8), held = Locker(8, 10);
         r.In(() => Waiting.NoSleep(locate(9, 10, 1).ChangeTurf(typeof(turf_closed_wall), flags: CHANGETURF_NO_AREA_CHANGE)));
-        mob_living_carbon_human a = Body(r, 6, 8), b = Body(r, 7, 8), c = Body(r, 6, 10), d = Body(r, 7, 10);
+        mob_living_carbon_human a = Body(r, 6, 8), b = Body(r, 7, 8), c = Body(r, 6, 10, east: 100), d = Body(r, 7, 10, east: 100); // (that locker has half a metre to the wall)
         MotionState to = Shove(r, a, b);
         Assert.False(Down(r, b));
-        Assert.Equal(9f, loose.x);
-        Assert.InRange(to.X, 8 * C - 20, 8 * C);
+        MotionState there = r.In(() => LocomotionSeam.WhereIs(r.World, loose, (turf)loose.loc));
+        Assert.True(there.X > 8 * C + 50 && there.X - to.X is > 100 and < 108, $"the locker went from {8 * C} to {there.X}, who was shoved into it to {to.X}"); // (it is against them)
         Shove(r, c, d);
         Assert.True(Down(r, d));
         Assert.True(truthy(held.opened));

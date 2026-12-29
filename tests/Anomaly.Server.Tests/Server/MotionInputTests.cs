@@ -173,17 +173,29 @@ public class MotionInputTests
     }
 
     [Fact]
-    public void MoreThanFourFramesQueuedDropTheOldest()
+    public void MoreFramesThanTheQueueHoldsDropTheOldest()
     {
         using var server = TestServer.Start();
         FakeRemote alice = server.Join("Alice");
         server.Locomotion.Frames.Clear();
-        for (int i = 0; i < Limits.MaxJitterBufferFrames + 2; i++) alice.Motion((sbyte)(10 + i), 0);
+        int sent = 0;
+        void Send(int count)
+        {
+            for (int i = 0; i < count; i++) alice.Motion((sbyte)(10 + sent++), 0);
+        }
+        Send(Limits.MotionInputRate.Burst); // no more at once than a session may send
         server.Tick();
         Session s = server.Host.SessionOf(1);
-        Assert.Equal(2, s.Jitter.Dropped); // two above the cap (Limits.MaxJitterBufferFrames, 8 since D331)
-        Assert.Equal(new[] { 3u }, server.Locomotion.Frames.Select(f => f.Frame.Seq)); // 1 and 2 were dropped
-        Assert.Equal(3u, s.LastAppliedInputSeq);
+        Assert.Equal((0L, 1u), (s.Jitter.Dropped, s.LastAppliedInputSeq));
+        // more than one a tick, which is what is taken
+        for (int tick = 0; s.Jitter.Dropped == 0 && tick < 100; tick++)
+        {
+            Send(1 + tick % 2);
+            server.Tick();
+            Assert.InRange(s.Jitter.Depth, 1, Limits.MaxJitterBufferFrames);
+        }
+        Assert.Equal(1, s.Jitter.Dropped); // one above the cap (Limits.MaxJitterBufferFrames)
+        Assert.Equal((uint)(sent - Limits.MaxJitterBufferFrames + 1), s.LastAppliedInputSeq);
     }
 
     [Fact]

@@ -381,6 +381,7 @@ public partial class GameScene : Node3D
         ClientArgs args = app.Args;
         _entities.Bind(_feed, textures, _map);
         _entities.Rest = _map.TryRest; // things at rest lie on shelves and table tops (docs/ai/specs/models.md)
+        _entities.RestIn = _map.TryRestIn; // DV2024: and in open crates, which take them along
         _entities.OwnVomited += () => _session?.Camera.Heave(_rig.Pitch); // DV1437: the view bows as the own mob throws up
         _entities.LieOn = _map.TryLieOn; // DV127: bodies lie on beds, stretchers and tables
         _entities.RampOn = _map.TryRampOn; // D325: things on the stairs are drawn up the flight (DV370)

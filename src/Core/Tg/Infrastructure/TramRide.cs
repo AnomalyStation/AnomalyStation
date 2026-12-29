@@ -116,15 +116,23 @@ public sealed class TramRides
 public static partial class LocomotionSeam
 {
     /// <summary>
-    /// DV403: tg's group_move took <paramref name="mob"/> a tile along with a tram (<c>mover.loc = get_step</c>): its capsule moves by exactly that
+    /// DV403: tg's group_move took <paramref name="mob"/>, or a loose thing, a tile along with a tram (<c>mover.loc = get_step</c>): its capsule moves by exactly that
     /// tile, keeping where on the tile it stands and its speed (the follow would slide it to the tile's centre and stop it), as the own client's
     /// predictor carries it (<see cref="TramRide.CarriesAt"/>).
     /// </summary>
     public static void CarryByTram(atom_movable mob, int dx, int dy)
     {
         World world = World.CurrentOrNull;
-        if (world == null || mob is not mob_living living || !Seam.Of(world).Capsules.TryGetValue(living.dm_id, out Capsule c) || !ReferenceEquals(c.Mob, living))
+        if (world == null)
             return;
-        MotionStep.Carry(ref c.State, dx, dy);
+        Seam seam = Seam.Of(world);
+        Mover mover = mob is mob_living ? seam.Capsules.GetValueOrDefault(mob.dm_id) : seam.Things.GetValueOrDefault(mob.dm_id);
+        if (mover == null || !ReferenceEquals(mover.What, mob))
+            return;
+        MotionStep.Carry(ref mover.State, dx, dy);
+        if (mover.Lean.Leans)
+            mover.Lean = new Footing(mover.Lean.X + dx, mover.Lean.Y + dy);
+        if (mover is LoosePlace place)
+            Shift(world, place);
     }
 }

@@ -106,5 +106,5 @@ public static class ActionLimits
     /// place (half a second): a client that went silent must not run into a wall for the 5 seconds its connection takes to
     /// time out.
     /// </summary>
-    public const int MaxRepeatedFrameTicks = 10;
+    public const int MaxRepeatedFrameTicks = Anomaly.Core.Motion.InputClock.MostStoodIn;
 }

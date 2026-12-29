@@ -8,6 +8,7 @@ using Anomaly.Client.Shared.World;
 using Anomaly.Core.Motion;
 using Anomaly.Core.Tg;
 using Anomaly.Protocol;
+using Anomaly.Shapes;
 
 namespace Anomaly.Client;
 
@@ -57,9 +58,10 @@ public partial class MapRenderer
     }
 
     /// <summary>
-    /// Where a thing on a tile rests (D121, docs/ai/specs/models.md), for the things the map renderer does not draw (a thing a player dropped): on a closet's shelf when a
-    /// closet model stands on the tile (<paramref name="onSlot"/>: the place is the slot itself, the thing's own pixel offset is not used), else on the top of a
-    /// table, a bed, a stretcher or a morgue's tray (the tile's centre at that height; the offset still applies). False: on the floor.
+    /// Where a thing on a tile rests (D121, docs/ai/specs/models.md), for the things the map renderer does not draw (a thing a player dropped): on a rack's shelf when a
+    /// rack model stands on the tile (<paramref name="onSlot"/>: the place is the slot itself, the thing's own pixel offset is not used), else on the top of a
+    /// table, a bed, a stretcher or a morgue's tray (the tile's centre at that height; the offset still applies). False: on the floor. What lies in a closet or a crate
+    /// is not on its tile (<see cref="TryRestIn"/>).
     /// </summary>
     public bool TryRest(long entityId, int x, int y, int z, out Vector3 world, out bool onSlot)
     {
@@ -69,15 +71,11 @@ public partial class MapRenderer
         {
             foreach (StaticRecord record in here)
             {
-                if (record.Model == null || record.Instances.Count == 0)
-                    continue;
-                System.Numerics.Vector3[] slots = _models.SlotsOf(record.Model);
-                if (slots.Length == 0)
-                    continue;
-                System.Numerics.Vector3 slot = slots[(int)((ulong)entityId % (ulong)slots.Length)];
-                world = record.ModelOrigin + new Basis(Vector3.Up, record.ModelYaw) * new Vector3(slot.X, slot.Y, slot.Z);
-                onSlot = true;
-                return true;
+                if (record.Model != null && !ModelPose.IsContainer(record.Model) && TrySlot(record, entityId, out Vector3 shelf))
+                {
+                    world = shelf;
+                    return onSlot = true;
+                }
             }
         }
         if (_plan != null && _plan.Index.Tables.Contains((x, y, z)))
@@ -91,6 +89,35 @@ public partial class MapRenderer
             return true;
         }
         return false;
+    }
+
+    /// <summary>
+    /// Where a thing is drawn that lies in something and goes along with it (DV2024, <see cref="RiderPose.LiesIn"/>): on a shelf of the closet or in the crate
+    /// (<paramref name="onSlot"/>: the place itself), else how far from the place of what it lies in, a rolling table's top higher. False: it lies in nothing.
+    /// </summary>
+    public bool TryRestIn(ReplicaEntity item, out Vector3 at, out bool onSlot)
+    {
+        at = Vector3.Zero;
+        onSlot = false;
+        if (RiderPose.LiesIn(item, _replica) is not (long into and not 0) || !_replica.TryGet(into, out ReplicaEntity carrier))
+            return false;
+        if (_records.TryGetValue(into, out StaticRecord record) && record.Model != null)
+            onSlot = TrySlot(record, item.Id, out at);
+        if (!onSlot && PropKinds.IsTable(carrier.TypePath))
+            at.Y = WorldGeometry.TableTop;
+        return true;
+    }
+
+    // The place on a built model's shelves that a thing lies on, by its id.
+    private bool TrySlot(StaticRecord record, long entityId, out Vector3 world)
+    {
+        world = Vector3.Zero;
+        System.Numerics.Vector3[] slots = _models.SlotsOf(record.Model);
+        if (record.Instances.Count == 0 || slots.Length == 0)
+            return false;
+        System.Numerics.Vector3 slot = slots[(int)((ulong)entityId % (ulong)slots.Length)];
+        world = record.ModelOrigin + record.CarryOffset + new Basis(Vector3.Up, record.ModelYaw) * new Vector3(slot.X, slot.Y, slot.Z);
+        return true;
     }
 
     /// <summary>
@@ -676,10 +703,12 @@ public partial class MapRenderer
     private bool TryShelf(StaticRecord record, out Vector3 at)
     {
         at = default;
+        if (TryRestIn(record.Entity, out at, out bool onSlot))
+            return onSlot;
         Placed p = record.Placed;
-        if (!_byCell.TryGetValue((p.X, p.Y, p.Z), out List<StaticRecord> here) || !here.Exists(r => r.Model != null && (r.Model.Rule is ModelRule.Closet or ModelRule.Crate || r.Model.RestOnShelves)))
+        if (!_byCell.TryGetValue((p.X, p.Y, p.Z), out List<StaticRecord> here) || !here.Exists(r => r.Model is { RestOnShelves: true }))
             return false;
-        return TryRest(record.Entity.Id, p.X, p.Y, p.Z, out at, out bool onSlot) && onSlot;
+        return TryRest(record.Entity.Id, p.X, p.Y, p.Z, out at, out onSlot) && onSlot;
     }
 
     private static int Dx(byte dir) => (dir & ByondDirConst.East) != 0 ? 1 : (dir & ByondDirConst.West) != 0 ? -1 : 0;

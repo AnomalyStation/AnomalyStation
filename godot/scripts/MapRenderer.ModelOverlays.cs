@@ -150,7 +150,7 @@ public partial class MapRenderer
                 feet = new Vector3(at.X, at.Y, at.Z);
             }
         if (feet == null && bounds is Aabb box)
-            feet = new Vector3(box.GetCenter().X, box.End.Y, box.GetCenter().Z);
+            feet = new Vector3(box.GetCenter().X, box.End.Y, box.GetCenter().Z) + record.CarryOffset; // (its parts are moved there after this)
         if (feet == null)
             return;
         float pixel = TileSpace.TileSize / AppearanceCompositor.DefaultIconSize;
@@ -215,11 +215,15 @@ public partial class MapRenderer
         _showpieceBoxes[record] = new Aabb(at - new Vector3(width * size / 2f, 0f, width * size / 2f), new Vector3(width, height, width) * size);
     }
 
-    // What stands in or lies on a carried model (a dragged tray's plant, a rolled bed's sheet) moves with it.
+    // What stands in, lies on or is stuck to a carried model (a dragged tray's plant, a rolled bed's sheet, a locker's charge) moves with it.
     private void MoveStanding(StaticRecord record, Vector3 by)
     {
         if (by == Vector3.Zero)
             return;
+        if (_recordAttachments.TryGetValue(record, out List<Attachment> stuck))
+            foreach (Attachment a in stuck)
+                foreach (PropInstance part in a.Instances)
+                    a.Batch.SetModelTransform(part, part.Transform.Translated(by));
         if (_standing.TryGetValue(record, out var nodes))
             foreach (MeshInstance3D node in nodes)
                 node.Position += by;

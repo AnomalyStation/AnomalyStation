@@ -88,7 +88,8 @@ public static class AtomShapes
         if (drawn == DrawnAs.Piece && thing is obj_machinery_door door)
             hit = LeavesOf(door, dense, probe, around);
         ShapeBox covers = hit.Count == 0 && Dm.truthy(Dm.bitand(thing.flags_1, Defines.ON_BORDER_1)) ? WalkShapes.Edge((int)on.x, (int)on.y, Dir(thing.dir)) : CoversOf(thing, on);
-        Stops stops = WalkShapes.Of(PathOf(thing), drawn, dense, covers, dense && drawn == DrawnAs.Model ? LineAt((int)on.x, (int)on.y, (int)on.z, probe) : WallLine.None, hit, into);
+        WallLine line = dense && drawn == DrawnAs.Model && Dm.truthy(thing.anchored) ? LineAt((int)on.x, (int)on.y, (int)on.z, probe) : WallLine.None; // (what is loose is as wide in a gap as elsewhere)
+        Stops stops = WalkShapes.Of(PathOf(thing), drawn, dense, covers, line, hit, into);
         if (stops != Stops.Nobody && drawn != DrawnAs.Piece && LocomotionSeam.IsStoodOn(thing))
             for (int i = 0; i < into.Count; i++)
                 into[i] = into[i] with { Y1 = HeightOn(solid, into[i].Y1) };
@@ -157,8 +158,10 @@ public static class AtomShapes
     {
         bool drawn = thing.icon != null || thing.overlays is { Count: > 0 };
         return new PlanEntity(thing.dm_id, PathOf(thing), (int)Dm.num(thing.x), (int)Dm.num(thing.y), (int)Dm.num(thing.z), Dir(thing.dir),
-            drawn ? new TableRef(1, false) : TableRef.None, Short(thing.pixel_x), Short(thing.pixel_y), default, StateOf(thing), Short(thing.plane), thing.layer);
+            drawn ? new TableRef(1, false) : TableRef.None, Short(thing.pixel_x), Short(thing.pixel_y), default, StateOf(thing), Short(thing.plane), thing.layer, IsFlipped(thing));
     }
+
+    private static bool IsFlipped(atom thing) => thing is obj_structure_table table && Dm.truthy(table.is_flipped);
 
     /// <summary>What a model's parts depend on.</summary>
     public static ThingLook LookOf(atom thing)
@@ -287,7 +290,7 @@ public static class AtomShapes
             _seen[(x, y, z)] = kinds = new HashSet<RenderKind>();
             if (MapView.TurfAt(_world, x, y, z) is { } cell)
                 foreach (atom thing in cell.dm_held)
-                    if (IsSeen(thing) && PropKinds.Classify(PathOf(thing), StateOf(thing)) is var kind && kind != RenderKind.Billboard && !(kind == RenderKind.FalseWall && PropKinds.IsMembrane(PathOf(thing))))
+                    if (IsSeen(thing) && !IsFlipped(thing) && PropKinds.Classify(PathOf(thing), StateOf(thing)) is var kind && kind != RenderKind.Billboard && !(kind == RenderKind.FalseWall && PropKinds.IsMembrane(PathOf(thing))))
                         kinds.Add(kind);
             return kinds;
         }

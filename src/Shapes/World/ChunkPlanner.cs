@@ -105,8 +105,9 @@ public enum PlacedKind : byte
 /// <param name="IconState">The appearance's icon state text (null for none).</param>
 /// <param name="Plane">M3 R5 (D122): the appearance's plane (0 when unknown), which with <paramref name="Layer"/> decides whether the thing lies flat under the floor tile's layers (<see cref="FloorLayers"/>).</param>
 /// <param name="Layer">M3 R5 (D122): the appearance's layer (0 when unknown).</param>
+/// <param name="Flipped">A table that is flipped over: nothing stands on it.</param>
 public readonly record struct PlanEntity(long Id, string TypePath, int X, int Y, int Z, byte Dir, TableRef Appearance, short PixelX, short PixelY, LightState Light, string IconState,
-    float Plane = 0f, float Layer = 0f);
+    float Plane = 0f, float Layer = 0f, bool Flipped = false);
 
 /// <summary>An entity placed by the planner.</summary>
 /// <param name="EntityId">The entity's id.</param>
@@ -260,7 +261,7 @@ public sealed class PlanIndex
     /// <summary>Cells with a door frame a window or grille joins: the doors of <see cref="Doors"/> but the firelocks, which stand in a hall beside the frames.</summary>
     public HashSet<(int X, int Y, int Z)> FrameDoors { get; } = new();
 
-    /// <summary>Cells with a table.</summary>
+    /// <summary>Cells with a table that stands: one flipped over holds nothing up.</summary>
     public HashSet<(int X, int Y, int Z)> Tables { get; } = new();
 
     /// <summary>The face of the plane of the door in each cell of <see cref="Doors"/> (<see cref="DoorAxis"/>).</summary>
@@ -343,7 +344,7 @@ public sealed class PlanIndex
             case RenderKind.Firelock:
                 Doors.Add(cell);
                 break;
-            case RenderKind.Table:
+            case RenderKind.Table when !e.Flipped:
                 Tables.Add(cell);
                 break;
             case RenderKind shape when BorderCorners.IsBorderShape(shape):

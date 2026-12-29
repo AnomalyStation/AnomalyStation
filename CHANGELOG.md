@@ -27,9 +27,19 @@ client's top-right corner, in its window title and in the first line of the serv
 - Creatures and bots find their way past furniture, through gaps they fit into, up and down stairs, and jump down holes after you.
 - You stand on racks, safes, tanks and beds at their real height too; an open crate lets you down into it.
 - Crates, lockers and other furniture can no longer be pushed or pulled onto a chair or a bed.
+- What you drag follows close behind you, smoothly and round corners, and stays exactly where you let go of it.
+- Walking against a crate, a locker or a chair pushes it along evenly, heavy ones slowly, and over an edge it falls.
+- Items in an open crate or locker stay in it when it is dragged, pushed, blown about or falls, instead of dropping out behind it.
+- Crates, lockers and chairs in the wind or near a black hole stop at walls, furniture and people, and you can push them as they slide.
+- Crates and items no longer stay on stairs: once nobody holds them they slide down to the foot.
+- Whoever flies lifts what they drag along, up and down between the floors.
+- Whoever stands or lies on a rolling table rides along evenly when somebody drags or pushes it.
+- The trail of a jetpack hangs in the air where you flew, no longer on the floor below.
+- What lies or stands on a table falls to the floor when the table is flipped over, broken or taken apart.
 - Without gravity, on a jetpack, on wings, as a ghost or as the AI you fly where you look, from floor to floor like a free camera.
 - Space flies straight up and Ctrl straight down; the separate keys for changing the level are gone.
 - Pushing off without gravity sends you where you look, and throwing, shooting or spraying pushes you straight back, up and down too.
+- What you throw without gravity flies straight where you look, up and down and from floor to floor, until it meets something.
 - A black hole pulls straight toward itself from any floor once nothing lies in between, and wind blows through openings between floors.
 - Flying creatures come at you from above and below, through shafts, broken floors and open space.
 - Outside the station you can fly past the edge of a floor to the one above or below.
@@ -43,11 +53,15 @@ client's top-right corner, in its window title and in the first line of the serv
 - Buttons and signs no longer hang in the gap between two windows that stand back to back.
 - Plastic flaps hang across the passage they are in instead of along it.
 - Walking right behind or into other people and creatures no longer jerks you back and forth, and two who stand in each other slide apart instead of jumping.
+- A black hole that eats the station no longer makes the server halt once a second.
+- A thing thrown over stairs flies over them evenly instead of hopping up, and their back and sides stop it.
 - Open fire doors and airlocks no longer catch or jerk someone who walks straight through them.
+- A short hang of your game or of the server no longer throws you back while you walk.
 - Every door lets you through the moment it opens, whoever opened it, without a jerk forward.
 - A flashlight on someone who stands on a crate or rides shines from the belt, no longer from the feet.
 - The small steps beside a raised platform face it and lead up to it.
 - Creatures and bots notice what is right under them: a cleanbot cleans the spot it stands on.
+- Floating without gravity past a lattice, a wall or a floor's edge, with a jetpack or with a crate in tow, no longer jerks you back.
 - Someone who crawls through the pipes can take a pipe to another floor.
 - The third-person camera no longer slips through the ceiling when you stand on something or look steeply down.
 - An aimed shot by someone who stands on a table starts at their eyes, not lower.

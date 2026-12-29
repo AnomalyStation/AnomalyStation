@@ -225,6 +225,46 @@ public sealed class PoseSmoother
 }
 
 /// <summary>
+/// How far beside its place a thing is drawn (tiles; height in metres). What puts that place elsewhere at once, a correction or another source of it, is taken on from where the thing was
+/// drawn and as fast as it went, and closes like a spring that is damped just enough not to swing.
+/// </summary>
+public struct SpringOffset
+{
+    /// <summary>How fast it closes (1/s): 95 % of it within 0.8 s.</summary>
+    public const double Stiffness = 6;
+
+    private (double X, double Y, double Up) _off, _speed;
+
+    public readonly (float X, float Y, float Up) Value => ((float)_off.X, (float)_off.Y, (float)_off.Up);
+
+    /// <summary>The place moved by the opposite of this at once, and its speed (a second) changed by the opposite of the other: what is drawn goes on as it did.</summary>
+    public void Add((double X, double Y, double Up) off, (double X, double Y) speed)
+    {
+        _off = (_off.X + off.X, _off.Y + off.Y, _off.Up + off.Up);
+        _speed = (_speed.X + speed.X, _speed.Y + speed.Y, _speed.Up);
+    }
+
+    /// <summary>Closes it for the time of a frame.</summary>
+    public void Close(double seconds)
+    {
+        if (this is { _off: (0, 0, 0), _speed: (0, 0, 0) })
+            return;
+        double left = Math.Exp(-Stiffness * seconds);
+        (_off.X, _speed.X) = Closed(_off.X, _speed.X);
+        (_off.Y, _speed.Y) = Closed(_off.Y, _speed.Y);
+        (_off.Up, _speed.Up) = Closed(_off.Up, _speed.Up);
+        if (Math.Abs(_off.X) + Math.Abs(_off.Y) + Math.Abs(_off.Up) < 1e-4 && Math.Abs(_speed.X) + Math.Abs(_speed.Y) + Math.Abs(_speed.Up) < 1e-3)
+            this = default;
+
+        (double, double) Closed(double off, double speed)
+        {
+            double pull = speed + Stiffness * off;
+            return ((off + pull * seconds) * left, (speed - Stiffness * pull * seconds) * left);
+        }
+    }
+}
+
+/// <summary>
 /// The per-frame speed of the entities that are drawn (the run summary's <c>p99_speed</c> and <c>peak_speed</c>, scope 1.6:
 /// "report the p99 per-frame speed instead of the maximum"): for every entity and every frame, the distance it was drawn
 /// to move divided by the frame's real time, in metres per second, teleports left out. One bad frame in 200,000 moves the

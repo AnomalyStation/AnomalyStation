@@ -272,7 +272,7 @@ public sealed partial class Bot
         OwnState own = Replica.Own;
         if (!own.HasMotion) return;
         _clock.ObserveBufferDepth(own.InputBufferDepth);
-        _predictor.Reconcile(own.Motion, own.AckedSeq, own.Params, _view);
+        _predictor.Reconcile(own.Motion, own.AckedSeq, own.Params, _view, own.Pulled);
         Stats.AddPrediction(ref _seenCounters, _predictor.Counters);
     }
 
@@ -394,6 +394,16 @@ internal sealed class SelfExcludingView : ICollisionView
     public (float Dx, float Dy) TramDrawShift(int x, int y, int z, float phase) => _inner.TramDrawShift(x, y, z, phase);
 
     public TileEdges EdgesOf(int x, int y, int z) => _inner.EdgesOf(x, y, z);
+
+    public long LooseAt(int x, int y, int z, byte thing) => _inner.LooseAt(x, y, z, thing);
+
+    public bool TryGetThing(long id, out MotionState state, out MotionParams parameters) => _inner.TryGetThing(id, out state, out parameters);
+
+    public void PutThing(long id, in MotionState state) => _inner.PutThing(id, in state);
+
+    public IReadOnlyList<long> UnderWay => _inner.UnderWay;
+
+    public void StandsAt(MotionState? body) => _inner.StandsAt(body);
 
     public void GatherCapsules(int x, int y, int z, int range, long exclude, List<CapsuleObstacle> into)
         => _inner.GatherCapsules(x, y, z, range, exclude == 0 ? _ownId : exclude, into);

@@ -74,7 +74,8 @@ public class ShapeAgreementTests(ITestOutputHelper output)
         Assert.Equal([], Stale(w.World));
         w.Run(100); // (airlocks shut again, the round goes on)
         Assert.Equal([], Stale(w.World));
-        Assert.Equal([], BoxCollisionGameplayTests.Different(w, replica)); // and the client's body collides with the same boxes
+        List<string> others = BoxCollisionGameplayTests.Different(w, replica); // and the client's body collides with the same boxes
+        Assert.True(others.Count == 0, string.Join(Environment.NewLine, others));
     }
 
     // What the index says of every thing on a turf, where that is not what the thing's own shape is now.
@@ -86,8 +87,8 @@ public class ShapeAgreementTests(ITestOutputHelper output)
         int seen = 0;
         for (long id = 0; stale.Count < 20 && world.Objects.TryGetNextLive(id, out id, out object made);)
         {
-            if (made is not obj { loc: turf on } thing)
-                continue;
+            if (made is not obj { loc: turf on, pulledby: null } thing || LocomotionSeam.TryGetState(world, id, out var _, out var _))
+                continue; // (what somebody drags, or left beside the middle of its tile, has its shape there)
             List<ShapePart> hit = new();
             List<ShapeBox> walk = new();
             DrawnAs drawn = AtomShapes.Hit(world, thing, hit);

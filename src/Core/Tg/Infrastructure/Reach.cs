@@ -256,12 +256,17 @@ public static class Reach
         return parts;
     }
 
-    /// <summary>Where a loose picture stands, metres: at most at its tile's edge, on the wall beside the tile, not in it.</summary>
+    /// <summary>
+    /// Where a loose picture stands, metres: an item where it lies, anything else by its pixel offsets, at most at its tile's edge (on the wall beside the tile, not in it).
+    /// </summary>
     internal static Vector3 SpotOf(World world, atom_movable thing)
     {
         static double Near(double pixels) => Math.Clamp(pixels, -12, 12);
-        (double east, double north) = (thing.x * ShotGeometry.PixelsPerTile + Near(thing.pixel_x), thing.y * ShotGeometry.PixelsPerTile + Near(thing.pixel_y));
-        return ShotGeometry.ToMetres(east, north, Bodies.Under(world, get_turf(thing), east, north, lying: false, out _));
+        (double x, double y, double lift) = FlightSeam.LiesAt(world, thing);
+        (double east, double north) = (x * ShotGeometry.PixelsPerTile, y * ShotGeometry.PixelsPerTile);
+        if (thing is not obj_item)
+            (east, north) = (east + Near(thing.pixel_x), north + Near(thing.pixel_y));
+        return ShotGeometry.ToMetres(east, north, Math.Max(lift, Bodies.Under(world, get_turf(thing), east, north, lying: false, out _)));
     }
 
     private static ShapePart Box(float east, float south, float half, float low, float high)

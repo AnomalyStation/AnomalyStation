@@ -41,7 +41,7 @@ public partial class obj_vehicle_ridden_speedbike : obj_vehicle_ridden
     public override async DmTask<object> Move(atom newloc = null, object direct = null, float? glide_size_override = null, float? update_dir = null)
     {
         if (Dm.truthy(has_buckled_mobs()))
-            Dm.@new<obj_effect_temp_visual_dir_setting_speedbike_trail>(loc, direct);
+            Bodies.LeaveAt(Dm.@new<obj_effect_temp_visual_dir_setting_speedbike_trail>(loc, direct), this); // DEVIATION(DV2020)
         return await base.Move(newloc, direct, glide_size_override, update_dir);
     }
 

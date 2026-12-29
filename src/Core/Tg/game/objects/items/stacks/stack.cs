@@ -123,7 +123,8 @@ public partial class obj_item_stack : obj_item
     public override async DmTask<object> Moved(atom old_loc = null, object movement_dir = null, object forced = null, DmList old_locs = null, float? momentum_change = null)
     {
         object dot = await base.Moved(old_loc, movement_dir, forced, old_locs, momentum_change);
-        if ((!Dm.truthy(throwing) || throwing.target_turf == loc) && old_loc != loc && Dm.truthy(Dm.bitand(flags_1, INITIALIZED_1)))
+        // DEVIATION(DV2024): one that goes by in a crate takes nothing from the floor
+        if ((!Dm.truthy(throwing) || throwing.target_turf == loc) && old_loc != loc && Dm.truthy(Dm.bitand(flags_1, INITIALIZED_1)) && dm_lies_in == null)
             await merge_with_loc(merge_into_ourselves: Dm.num(pulledby != null));
         if (ismob(loc) || ismob(old_loc) || (loc as atom)?.atom_storage != null || old_loc?.atom_storage != null)
             update_appearance(UPDATE_NAME);

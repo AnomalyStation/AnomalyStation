@@ -229,6 +229,12 @@ public static partial class LocomotionSeam
             parameters = default;
             return true;
         }
+        if (seam.Things.TryGetValue(mobId, out LoosePlace p)) // DV2023: a loose thing's place
+        {
+            state = p.State with { Yaw = MotionFacing.YawOf((byte)Dm.num(p.Thing.dir)) };
+            parameters = default;
+            return true;
+        }
         state = default;
         parameters = default;
         return false;
@@ -352,8 +358,8 @@ public static partial class LocomotionSeam
         return shapes.Find(furniture) is { Stops: Stops.Things } && (parked || Dm.truthy(mover.density) || shapes.Find(mover) is { Stops: Stops.Things });
     }
 
-    /// <summary>tg's <c>pass_flags</c> of a mob, for its motion parameters: the things that have one of them in their <c>pass_flags_self</c> are not in its way.</summary>
-    internal static ushort PassesOf(mob_living mob) => (ushort)(int)mob.pass_flags;
+    /// <summary>tg's <c>pass_flags</c> of a body or a thing, for its motion parameters: the things that have one of them in their <c>pass_flags_self</c> are not in its way.</summary>
+    internal static ushort PassesOf(atom_movable mover) => (ushort)(int)mover.pass_flags;
 
     /// <summary>DV397: whether a ladder stands on the tile (x, y, z): its rails block capsules (<see cref="LadderBody"/>); one linked to nothing lies flat and blocks nothing. Outside the map: false.</summary>
     public static bool LadderAt(World world, int x, int y, int z)

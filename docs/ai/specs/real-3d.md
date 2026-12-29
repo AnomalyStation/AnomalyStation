@@ -1,6 +1,6 @@
 # Real 3D: collision shapes, real distances, free bodies
 
-Status: agreed with the owner on 2026-12-27 with the answers in section 10 (D483). Stages 0 to 6 are built and measured (stage 4: [real-3d-bodies.md](real-3d-bodies.md), stage 5: [real-3d-ways.md](real-3d-ways.md)) and are being play tested; stage 7 is designed ([real-3d-things.md](real-3d-things.md)). The work is done in the branch `3d-enhancements`, apart from `main` and from the roadmap. The movement part builds on the
+Status: agreed with the owner on 2026-12-27 with the answers in section 10 (D483). Stages 0 to 7 are built and measured (stage 4: [real-3d-bodies.md](real-3d-bodies.md), stage 5: [real-3d-ways.md](real-3d-ways.md), stage 7: [real-3d-things.md](real-3d-things.md)) and are being play tested. The work is done in the branch `3d-enhancements`, apart from `main` and from the roadmap. The movement part builds on the
 study [12-full-3d.md](../research/12-full-3d.md). New here: a shape for every object, creatures without a player, and their
 navigation.
 
@@ -266,8 +266,7 @@ room. This holds for the admins' flight, jetpacks, weightless drift, ghosts, the
   at walls. Space Station 14 does it the same way.
 - Chairs, beds and other furniture that people walk through are in the way of other things: a crate stops at a bolted chair and
   pushes a loose one along, a thrown item hits it and drops, a dropped one lies on top. A dragged person passes through, like
-  any creature. That a crate, a locker or another chair stops there is built already (DV2017), a whole tile before the chair,
-  because until this stage things still go tile by tile.
+  any creature.
 - Walking into a loose crate pushes it at the speed its weight allows, not a tile at a time. Over an edge it falls.
 - Items lie where they land (that part exists, DV416), fall when their table is flipped, and slide off slopes.
 - Things slide, fall and stop, but do not tumble (section 10). What tg bolts down does not move.
@@ -437,6 +436,9 @@ before it acts there is no correction up to a round trip of 200 ms, and from fra
 `Life` of the many players that were hurt took up to 67 ms every two seconds.
 
 **Free flight** (stage 6, the same run twice): nothing measurable. While the worlds were still alike the mean tick was 19.4 and 20.1 ms (20.0 before), the steps of all bodies 3.8 and 4.0 ms (3.9 before).
+
+**Loose things** (stage 7, 100 crates in an empty hall, 2026-12-29): nothing while they stand where the map put them, 0.02 ms a tick once they stand anywhere else, **0.5 ms while all hundred slide in one gust**. No traffic
+at rest; one that slides costs each viewer 20 to 40 bytes a second.
 
 **Many hurt at once**: tg lets all mobs live in one tick, every two seconds. With a hundred players in a room without air that tick took up to 246 ms. The mobs' subsystem now counts what a
 life costs (DV2022), and tg's own check of the tick spreads them: the worst 1 % of ticks went from 81 to 53 ms with as many dying. What is left there are the deaths themselves.

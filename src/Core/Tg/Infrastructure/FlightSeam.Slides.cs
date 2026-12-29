@@ -12,9 +12,10 @@ namespace Anomaly.Core.Tg;
 // DEVIATION(DV416): the wind and gravity pulls carry a thing as they carry a body (LocomotionSeam.Wind): it takes on their speed evenly and keeps it while they last, then the
 // floor's friction stops it, or it flies on where it is weightless, and there a push has it float off the same way, at the speed of tg's drift. tg steps it a tile once an air
 // pass, once a pull or once in a drift's delay: a jump and a pause each time. Every tile it comes to is
-// still tg's own Move, asked for before the thing is drawn there. An item goes anywhere and asks where its side would touch a wall. A thing that fills its tile (a crate, a machine,
-// a girder) goes tg's own way over the tiles' middles: it asks for the next tile a little before the middle of its own, so where it is refused it brakes onto that middle and is
-// never drawn inside a wall, it turns only near a middle, and it comes to rest in one.
+// still tg's own Move, asked for before the thing is drawn there. An item goes anywhere and asks where its side would touch a wall. A loose thing goes by its own box
+// (LocomotionSeam.Slides.cs). What else fills its tile (a machine or a girder torn off the floor, a window, a vehicle) goes tg's own way over the tiles' middles: it asks for the
+// next tile a little before the middle of its own, so where it is refused it brakes onto that middle and is never drawn inside a wall, it turns only near a middle, and it comes to
+// rest in one.
 
 public sealed partial class FlightSeam
 {
@@ -76,8 +77,9 @@ public sealed partial class FlightSeam
         if (!seam._bodies.TryGetValue(thing.dm_id, out Body body))
         {
             FlightArc was = thing.dm_flight;
-            (double x, double y) = LiesAt(thing);
-            double lift = Dm.truthy(thing.has_gravity(here)) ? FloorLift(here) : 0;
+            (double x, double y, double lift) = LiesAt(world, thing);
+            if (lift == 0 && Dm.truthy(thing.has_gravity(here)))
+                lift = FloorLift(here, rolling: false);
             if (!was.IsNone && was.Z == (int)here.z)
                 (x, y, lift) = was.At(world.Tick);
             body = new Body { Thing = thing, Kind = Kind.Slide, Clock = world.Tick, Unmoved = !was.IsMoving, Arc = FlightArc.Rest(world.Tick, (float)x, (float)y, (int)here.z, (float)lift) };
@@ -87,6 +89,16 @@ public sealed partial class FlightSeam
         seam._pushed.Add(thing.dm_id);
         return body;
     }
+
+    /// <summary>What comes to lie on a flight of stairs does not stay there: it slides down it.</summary>
+    internal static void SlipOff(obj_item item)
+    {
+        if (item.loc is turf here && !Of(World.Current).IsFlying(item) && IsOnSlope(item, here))
+            Hold(item);
+    }
+
+    private static bool IsOnSlope(atom_movable am, turf here)
+        => am is obj_item && !Dm.truthy(am.anchored) && LocomotionSeam.SlopeOn(World.Current, (int)here.x, (int)here.y, (int)here.z) != default && Dm.truthy(am.has_gravity(here));
 
     /// <summary>Where the seam moves <paramref name="thing"/> along now (tiles); false when it does not.</summary>
     public bool TryPlace(atom_movable thing, out double x, out double y)
@@ -173,6 +185,8 @@ public sealed partial class FlightSeam
                 (toX, toY) = LocomotionSeam.SpeedOf(world, seam, am, body.Force, Within(x, here.x), Within(y, here.y), (int)here.z, least, fills);
                 (toX, toY) = (toX / MotionMath.SubunitsPerTile, toY / MotionMath.SubunitsPerTile);
             }
+            if ((toX, toY) == (0, 0) && am is obj_item && !weightless)
+                (toX, toY) = LocomotionSeam.SlopeOn(world, (int)here.x, (int)here.y, (int)here.z);
             if (!floats || Math.Abs(toX) >= NoSpeed || Math.Abs(toY) >= NoSpeed)
                 body.Drift = null;
             else if (body.Drift is not { } drift || Math.Abs(drift.X - vx) < NoSpeed && Math.Abs(drift.Y - vy) < NoSpeed)
@@ -319,7 +333,7 @@ public sealed partial class FlightSeam
         return when <= ramp ? Math.Max(start, when) : to > 0 ? Math.Max(start, ramp + (reach - Place(ramp)) / to) : double.PositiveInfinity;
     }
 
-    private static float DirOf(int dirX, int dirY) => (dirX > 0 ? EAST : dirX < 0 ? WEST : 0) + (dirY > 0 ? NORTH : dirY < 0 ? SOUTH : 0);
+    internal static float DirOf(int dirX, int dirY) => (dirX > 0 ? EAST : dirX < 0 ? WEST : 0) + (dirY > 0 ? NORTH : dirY < 0 ? SOUTH : 0);
 
     // tg's Move into the next tile on one axis or both; a way it does not get is held until the next push. False when the thing slides on here no more: it falls, or is gone.
     private async DmTask<bool> Enter(Body body, turf from, int dirX, int dirY, bool weightless, double vx, double vy)
@@ -327,7 +341,8 @@ public sealed partial class FlightSeam
         atom_movable am = body.Thing;
         float dir = DirOf(dirX, dirY);
         (double x, double y, double lift) = body.Arc.At(body.Clock);
-        if (get_step(from, dir) is turf to)
+        double high = weightless ? lift : lift + StairsLift(from, x, y); // over the level's floor
+        if (get_step(from, dir) is turf to && (weightless || !IsBesideStairs(to, x, y, high)))
         {
             if (!weightless && (body.FarX != dirX || body.FarY != dirY) && OpenBelow(am, to))
             {
@@ -371,9 +386,11 @@ public sealed partial class FlightSeam
             (body.Arc, body.Turn) = (new FlightArc(body.Clock, now.x, now.y, (int)now.z, (float)lift, (float)vx, (float)vy, 0f, 0f), body.Clock);
             return true;
         }
-        if (fell > 0 || !ReferenceEquals(now, from) && Dm.truthy(am.has_gravity(now)) && (lift > FloorLift(now) + 0.5 || OpenBelow(am, now)))
+        (double edgeX, double edgeY) = (x + dirX * WallMargin, y + dirY * WallMargin); // (it asks for the next tile that much before it is there: at the foot of stairs it is still on them)
+        double drop = weightless ? 0 : StairsLift(from, edgeX, edgeY) - StairsLift(now, edgeX, edgeY);
+        if (fell > 0 || !ReferenceEquals(now, from) && Dm.truthy(am.has_gravity(now)) && (lift + drop > FloorLift(now) + 0.5 || OpenBelow(am, now)))
         {
-            Fall(body, x, y, lift + fell * LevelPixels, vx, vy, 0, now); // over open space, off a table, or into gravity from a height
+            Fall(body, x, y, high + fell * LevelPixels, vx, vy, 0, now); // over open space, off a table or the side of stairs, or into gravity from a height
             return false;
         }
         (int heldX, int heldY) = (wentX != dirX ? dirX : 0, wentY != dirY ? dirY : 0);

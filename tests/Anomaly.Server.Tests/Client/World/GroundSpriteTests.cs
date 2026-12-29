@@ -245,13 +245,14 @@ public class GroundSpriteTests
             Msg.State(4, 0, 4, 3, glide: 8) with { Mount = 5 }, Msg.State(5, 1, 5, 3)));
         Assert.True(world.TryGet(4, out ReplicaEntity item));
         var poses = new PoseSource(world, null);
-        poses.BeginFrame(10, PoseSource.LandSeconds + 0.1);
+        poses.BeginFrame(10, 0.3);
         Assert.True(poses.TryGetPose(item, out _));
         var sprite = GroundSprite.For(type);
         world.Apply(Msg.Delta(11, changed: new[] { Msg.Move(4, 4, 4, 11) }));
         poses.BeginFrame(11, 0.05);
         Assert.True(poses.TryGetPose(item, out RenderPose drawn));
-        Assert.Equal((4f, 3.25f), (drawn.X, drawn.Y));
+        Assert.Equal(4f, drawn.X);
+        Assert.InRange(drawn.Y, 3.01f, 3.49f); // on its way, still over the tile it left
         Assert.True(sprite.CanUseSupport(item.State, false, sprite.Motion(item, 11), out bool slot));
         Assert.False(slot);
         Assert.Equal(sprite.Depth, sprite.RestingDepth(WorldLookMode.Auto, false, false, false, item.State));

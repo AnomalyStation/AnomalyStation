@@ -20,15 +20,15 @@ public static partial class LocomotionSeam
     private const int MechStride = MotionMath.SubunitsPerTile;
 
     // One exosuit's capsule.
-    internal sealed class MechCapsule
+    internal sealed class MechCapsule : Walker
     {
         internal obj_vehicle_sealed_mecha Mech;
-        internal long Id;
-        internal MotionState State;
+
+        internal override atom_movable What => Mech;
+
         internal MotionParams NextParams;
         internal mob_living Driver; // the occupant whose frames steer it this tick
         internal bool Busy;
-        internal bool Bridging;
         internal int StrideTravel;
         internal readonly Force Force = new(); // DV357
 
@@ -36,9 +36,6 @@ public static partial class LocomotionSeam
         internal long GateAgainTick;
         internal bool GateAnswer = true;
         internal byte GateDir;
-
-        // Per other capsule: the tick from which a contact bumps it again (once per move delay per pair).
-        internal readonly SortedDictionary<long, long> ContactReady = new();
 
         internal static MechCapsule Create(obj_vehicle_sealed_mecha mech)
         {
@@ -87,13 +84,6 @@ public static partial class LocomotionSeam
                 h.Add(pair.Value);
             }
         }
-
-        // DV2008: the tile the mech stands on for tg while its body leans over another.
-        internal Footing Lean;
-
-        internal readonly FallMark Fall = new();
-
-        internal (int X, int Y, int Z) Tile => TileOf(in State, Lean);
     }
 
     /// <summary>From now on the bridge walks <paramref name="mech"/> (its Initialize); a world without the locomotion phase keeps tg's tile steps.</summary>
@@ -231,7 +221,7 @@ public static partial class LocomotionSeam
         {
             obj_vehicle_sealed_mecha mech = m.Mech;
             FollowMech(seam, m);
-            ForgetOldMechContacts(m, world.Tick);
+            ForgetOldContacts(m, world.Tick);
             MotionInput frame = m.Driver != null && seam.Capsules.TryGetValue(m.Driver.dm_id, out Capsule pilot) ? pilot.Frame : MotionInput.Idle(0, m.State.Yaw);
             byte wishDir = WishDir(in frame, Floats(mech));
             bool mayDrive = m.Driver != null && mech.capsule_may_drive();
@@ -293,11 +283,17 @@ public static partial class LocomotionSeam
             var events = new MotionEvents();
             int fromX = m.State.X, fromY = m.State.Y;
             ushort yawBefore = m.State.Yaw;
-            int level = m.State.Z;
+            MotionState before = m.State;
             MotionStep.Step(ref m.State, in frame, in parameters, seam.View, events, m.Id);
+            await ApplyMechEvents(world, seam, m, events, parameters, MovedDir(m.State.X - fromX, m.State.Y - fromY, wishDir), flows, before.Z);
+            if (!QDELETED(mech) && await PushAlong(world, seam, m, events, parameters, before) && !QDELETED(mech) && MechStandsOn(mech, m.Tile.X, m.Tile.Y, m.State.Z))
+            {
+                var again = new MotionEvents();
+                MotionStep.StepAgain(ref m.State, in before, in frame, in parameters, seam.View, again, m.Id);
+                await ApplyMechEvents(world, seam, m, again, parameters, MovedDir(m.State.X - fromX, m.State.Y - fromY, wishDir), flows, before.Z);
+            }
             if (!turns)
                 m.State.Yaw = yawBefore; // the replicated yaw is the armour's; a prediction steps its own view's, and only the position is reconciled
-            await ApplyMechEvents(world, seam, m, events, parameters, MovedDir(m.State.X - fromX, m.State.Y - fromY, wishDir), flows, level);
             if (QDELETED(mech))
                 return;
             if (!m.State.Slide.Active)
@@ -327,20 +323,6 @@ public static partial class LocomotionSeam
 
     // The way it moved this tick as a BYOND direction, for tg's pushes (the wish's when it stands against a body).
     private static byte MovedDir(int dx, int dy, byte wishDir) => dx == 0 && dy == 0 ? wishDir : SectorDir(dx, dy);
-
-    private static void ForgetOldMechContacts(MechCapsule m, long tick)
-    {
-        if (m.ContactReady.Count == 0)
-            return;
-        var old = new List<long>();
-        foreach (KeyValuePair<long, long> pair in m.ContactReady)
-        {
-            if (pair.Value <= tick)
-                old.Add(pair.Key);
-        }
-        foreach (long id in old)
-            m.ContactReady.Remove(id);
-    }
 
     // As ApplyEvents for a mob: a crossing is tg's Move, a refused one clamps the capsule back; a press is the Bump of the thing in its way
     // (doors open by the occupants' access, try_bumpsmash); a contact is the Bump tg's dense mech gives a body in its way. z: the level the step began on.
@@ -387,7 +369,7 @@ public static partial class LocomotionSeam
                         (z, m.Lean) = (next, default);
                     break;
                 }
-                case MotionEventKind.Pressing:
+                case MotionEventKind.Pressing when e.Thing < WalkTile.Loose: // (loose things: PushAlong)
                 {
                     (int x, int y) = m.Lean.Of(e.FromX, e.FromY);
                     if (!moving || !MechStandsOn(mech, x, y, z) || Pressed(world, mech, in e, pressed?[i], z, out turf through) is not { } thing)
@@ -395,12 +377,7 @@ public static partial class LocomotionSeam
                     if (through != null)
                         moving &= !await MechMove(m, through, e.Dir, seam.SpeedScale); // tg lets it through: the capsule follows loc
                     else
-                    {
-                        mech.set_glide_size(DELAY_TO_GLIDE_SIZE(Dm.num(mech.movedelay) / seam.SpeedScale));
-                        m.Bridging = true;
-                        try { await Attempt(mech, thing, x, y, e); }
-                        finally { m.Bridging = false; }
-                    }
+                        await MechBump(m, thing, x, y, e, seam.SpeedScale);
                     break;
                 }
                 case MotionEventKind.Contact:
@@ -421,6 +398,15 @@ public static partial class LocomotionSeam
             return;
         mech.capsule_bump_dir = 0;
         HoldOnLevel(seam, ref m.State, mech, z);
+    }
+
+    // tg's Bump of what a mech walks against, as its refused Move into it would.
+    private static async DmTask MechBump(MechCapsule m, atom thing, int x, int y, MotionEvent press, float speedScale)
+    {
+        m.Mech.set_glide_size(DELAY_TO_GLIDE_SIZE(Dm.num(m.Mech.movedelay) / speedScale));
+        m.Bridging = true;
+        try { await Attempt(m.Mech, thing, x, y, press); }
+        finally { m.Bridging = false; }
     }
 
     private static bool MechStandsOn(obj_vehicle_sealed_mecha mech, int x, int y, int z)

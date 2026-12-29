@@ -294,6 +294,7 @@ public class JetpackTests
                 Assert.Equal("", trail.icon_state);
                 Assert.Equal(EAST, trail.dir); // set_dir: the holder's dir (effects_trail.dm:84)
                 Assert.Equal("icons/effects/effects.dmi", Dm.text("[]", trail.icon));
+                Assert.InRange(trail.dm_flight.X0, trail.x - 0.1f, trail.x + 1f); // where the flier left the tile, not in its middle
             }
         });
         Assert.True(sink.Flicks.Count(f => f.Target is obj_effect_particle_effect_ion_trails && Dm.eq(f.State, "ion_fade")) >= 3);

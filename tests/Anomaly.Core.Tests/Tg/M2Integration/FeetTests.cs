@@ -58,6 +58,20 @@ public class FeetTests
     }
 
     [Fact]
+    public void AThrownPeelIsSlippedOnWhereItCameToRest()
+    {
+        var r = new T2Room(1710);
+        var peel = Put<obj_item_grown_bananapeel>(r, 8, 8);
+        r.In(() => FlightSeam.Glide(peel, FlightArc.Rest(r.World.Tick, 8 + 90f / C, 8, 1, 0)));
+        mob_living_carbon_human who = r.Join(8, 7, "One");
+        Assert.True(Run(r, who, 0, () => Down(r, who)) >= 10 * C); // through the middle of its tile, 0.7 m beside it
+        Assert.False(Down(r, who));
+        Run(r, who, 90, () => Down(r, who));
+        Assert.True(Down(r, who));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void GlassAndATrapHurtOnlyTheFootThatComesOntoThem()
     {
         var r = new T2Room(1702);

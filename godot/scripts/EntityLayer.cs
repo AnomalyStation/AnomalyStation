@@ -173,6 +173,13 @@ public partial class EntityLayer : Node3D
     /// <summary>The resolver of resting places (docs/ai/specs/models.md); null: things lie on the floor.</summary>
     public RestResolver Rest { get; set; }
 
+    /// <summary>
+    /// Where a thing is drawn that lies in an open crate or on a rolling table (<see cref="MapRenderer.TryRestIn"/>): the place on a shelf, or how far from where that is drawn; false:
+    /// it lies in nothing.
+    /// </summary>
+    public delegate bool RestInResolver(ReplicaEntity item, out Vector3 at, out bool onSlot);
+    public RestInResolver RestIn { get; set; }
+
     /// <summary>The height a body lying on a tile is drawn at, above the floor (a bed's top: <see cref="MapRenderer.TryLieOn"/>, DV127); false: on the floor.</summary>
     public delegate bool LieSupportResolver(int x, int y, int z, out float height, out (string Model, float Yaw, Vector3 Offset) support);
     public LieSupportResolver LieOn { get; set; }
@@ -558,7 +565,10 @@ public partial class EntityLayer : Node3D
             e.HasLast = true;
             GroundMotion motion = e.Ground.Motion(e.Entity, renderTick);
             e.GroundInFlight = motion == GroundMotion.Flight;
-            e.OffTile = !e.Entity.FlightAt(renderTick).IsNone && (e.Entity.IsMob() || PropKinds.IsItem(e.Entity.TypePath));
+            Vector3 inside = default;
+            bool onShelf = false, liesIn = RestIn != null && e.Entity.State.Mount != 0 && !e.Entity.IsMob() && RestIn(e.Entity, out inside, out onShelf); // (DV2024)
+            bool offMiddle = pose.OnFeet && !e.Entity.IsMob() && !liesIn; // a thing with a place and a height of its own (DV2023)
+            e.OffTile = !e.Entity.FlightAt(renderTick).IsNone && (e.Entity.IsMob() || PropKinds.IsItem(e.Entity.TypePath)) || offMiddle && PropKinds.IsItem(e.Entity.TypePath);
             // A thing at rest on a tile lies on what is there: a closet's shelf (its own offset is not used), a table's top.
             e.OnSlot = false;
             e.LiesOnTop = false;
@@ -569,7 +579,12 @@ public partial class EntityLayer : Node3D
                 ? PlayerSpritePose.SupportCell(e.Entity.TypePath, e.Entity.State, pose, e.Entity.FlightAt(renderTick))
                 : null;
             e.CanRest = restCell.HasValue;
-            if (Rest != null && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath)
+            if (liesIn)
+            {
+                position = onShelf ? inside : position + inside;
+                e.OnSlot = onShelf;
+            }
+            else if (Rest != null && !offMiddle && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath)
                 && e.Ground.CanUseSupport(e.Entity.State, AtRest(pose, out int tx, out int ty), motion, out bool allowSlot)
                 && Rest(e.Entity.Id, tx, ty, pose.Z, out Vector3 rest, out bool onSlot) && (!onSlot || allowSlot))
             {
@@ -585,7 +600,7 @@ public partial class EntityLayer : Node3D
                 (e.LastLieHeight, e.LastSupport, e.LastLieAt) = (lieHeight, e.Support, nowSeconds);
             }
             // a body bag (or what slides into a morgue) lies on the tray, the bed or the table under it
-            else if (LieOn != null && e.Ground.Bulky && e.Ground.CanUseSupport(e.Entity.State, AtRest(pose, out int bagX, out int bagY), motion, out _)
+            else if (LieOn != null && !offMiddle && e.Ground.Bulky && e.Ground.CanUseSupport(e.Entity.State, AtRest(pose, out int bagX, out int bagY), motion, out _)
                 && LieOn(bagX, bagY, pose.Z, out float bagHeight, out e.Support))
                 position += new Vector3(e.Support.Offset.X, bagHeight, e.Support.Offset.Z);
             // a body buckled to a pushed or pulled bed: its tile and the bed's cell change a moment apart, so for that moment it keeps the bed
@@ -3302,7 +3317,7 @@ public partial class EntityLayer : Node3D
         public bool OnSlot;
         public GroundSprite Ground;
         public bool GroundInFlight;
-        public bool OffTile; // an item or a mob drawn along a free motion or where one left it (DV416)
+        public bool OffTile; // an item or a mob drawn along a free motion or where one left it (DV416), an item at a place of its own (DV2023)
         public (string Model, float Yaw, Vector3 Offset) Support;
         public Raster CentredBody;
         public SpriteRect CentredRect;

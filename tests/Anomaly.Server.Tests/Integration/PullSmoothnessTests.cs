@@ -10,11 +10,8 @@ using Xunit.Abstractions;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV529 (the owner's play test, 2026-11-18): a pulled item, object or mob moved in jerks behind the puller and lagged far behind it. tg steps the
-/// pulled thing into each tile the puller leaves, so a capsule walking at an angle made it step along a staircase at uneven times; its glide (a
-/// crate) or the server's slides (a mob) stopped and rushed, a step behind that tile. A headless client pulls a crate, then a second player, along
-/// the test room's hall at an angle; their drawn poses, sampled every frame, keep an even speed about a tile behind the own body, and a crate let go
-/// settles on its tile.
+/// A headless client pulls a crate, then a second player, along the test room's hall at an angle to the tiles: their drawn poses, sampled every frame, keep an even speed at the
+/// rope's length behind the own body, and a crate let go stays where it was.
 /// </summary>
 public class PullSmoothnessTests
 {
@@ -35,7 +32,7 @@ public class PullSmoothnessTests
     [InlineData(0.5f, 0.15, 0)]
     [InlineData(0.5f, 0.5, 0)]
     [InlineData(0.5f, 0.15, 3)]
-    public void A_pulled_crate_and_player_follow_a_tile_behind_at_an_even_speed(float speedScale, double slope, int jitterFrames)
+    public void A_pulled_crate_and_player_follow_on_the_rope_at_an_even_speed(float speedScale, double slope, int jitterFrames)
     {
         using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 7, TimeoutSteps = 4000, MinLatencySteps = jitterFrames > 0 ? 1 : 0, MaxLatencySteps = jitterFrames },
             new ServerConfig { Seed = 7, RoomWidth = 48, RoomHeight = 24, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = speedScale }, framesPerTick: Fps / 20);
@@ -59,7 +56,8 @@ public class PullSmoothnessTests
         Assert.Same(crate, In(w, () => me.pulling));
         Follow("the crate", w, p, crate.dm_id, to);
 
-        // let go and walk on: the crate is drawn on its tile again
+        // let go and walk on: the crate stays where it was left
+        MotionState left = LooseThing.At(w, crate);
         p.Session.Keybinding(KeybindingCode.StopPulling);
         w.Run(5);
         Assert.Null(In(w, () => me.pulling));
@@ -69,8 +67,8 @@ public class PullSmoothnessTests
         w.Run(20);
         w.AfterFrame = null;
         Assert.True(p.Session.Poses.TryGetPose(onClient, out RenderPose rest));
-        Assert.Equal(onClient.State.X, rest.X, 2);
-        Assert.Equal(onClient.State.Y, rest.Y, 2);
+        Assert.Equal(MotionMath.ToTiles(left.X), rest.X, 2);
+        Assert.Equal(MotionMath.ToTiles(left.Y), rest.Y, 2);
 
         RealHeadlessWorld.Player other = w.Join("Pulled");
         var them = w.MobOf(other);
@@ -122,8 +120,9 @@ public class PullSmoothnessTests
         _output.WriteLine($"{what}: drawn {steady.Min():0.00} to {steady.Max():0.00} tiles a second (mean {mean:0.00}); from the own body {near.Min():0.00} to {near.Max():0.00} tiles");
         Assert.True(steady.Min() > 0.6f * mean, $"{what} slowed to {steady.Min():0.00} of a mean {mean:0.00}");
         Assert.True(steady.Max() < 1.5f * mean, $"{what} rushed at {steady.Max():0.00} of a mean {mean:0.00}");
-        Assert.InRange(near.Min(), 0.85f, 1.05f); // tg's pulled thing is in the next tile: drawn a tile behind, not two
-        Assert.InRange(near.Max(), 0.85f, 1.05f);
+        float rope = LooseThing.Rope(p, id);
+        Assert.InRange(near.Min(), rope - 0.08f, rope + 0.08f);
+        Assert.InRange(near.Max(), rope - 0.08f, rope + 0.08f);
     }
 
     // Steers the player to `to` from its own predicted position, as a player would; then stands for a second.

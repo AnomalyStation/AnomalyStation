@@ -266,7 +266,7 @@ public class RadialClickButtonsGameplayTests
         RealHeadlessWorld.Player player = w.Join("Alice");
         mob me = w.MobOf(player);
         var rolling = Beside<obj_structure_table_rolling>(w, me, Dm.EAST);
-        var distant = In(w, () => Dm.@new<obj_structure_table>(get_step(get_step(me, Dm.WEST), Dm.WEST)));
+        var distant = In(w, () => Dm.@new<obj_structure_table>(get_step(get_step(get_step(me, Dm.WEST), Dm.WEST), Dm.WEST)));
         w.Run(Second);
 
         foreach (obj_structure_table table in new obj_structure_table[] { rolling, distant })

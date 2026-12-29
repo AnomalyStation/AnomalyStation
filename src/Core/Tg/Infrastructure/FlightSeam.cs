@@ -1,4 +1,5 @@
 using System.Linq;
+using Anomaly.Client.Shared.World;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Motion;
@@ -56,11 +57,20 @@ public sealed partial class FlightSeam
     /// <summary>The least a thing thrown from the floor rises (a blast's, a machine's: tg's flat speed would skid it; tile pixels, 0.4 m).</summary>
     public const float FloorThrowPeakPixels = 6f;
 
+    // What comes against the side of a flight of stairs this much lower than that is there (tile pixels, 0.25 m) does not go in under it.
+    private const double StairsStep = 4;
+
     /// <summary>How far from a wall's face a thing that hit it falls (tiles).</summary>
     public const float WallMargin = 0.2f;
 
     /// <summary>How much of its upward speed a thing keeps when a ceiling turns it back.</summary>
     public const float CeilingBounce = 0.3f;
+
+    // The steepest throw without gravity still goes this share of its way along the floor: whatever asks which way it goes needs an answer.
+    private const double Upright = 0.02;
+
+    // A throw without gravity that comes to the end of the lowest or highest level flies on beside it when it is at least this fast along it (tiles a tick).
+    private const double SkimPace = 0.1;
 
     /// <summary>The floor's friction on a sliding thing, tiles a second squared.</summary>
     public const float SlideFrictionTiles = 2.4f;
@@ -212,24 +222,32 @@ public sealed partial class FlightSeam
             sl = Math.Clamp(aimed is { } eye ? eye.Up - 4 : Bodies.UpOf(world, m) + (lying ? LyingHandPixels : HandPixels), 2, CeilingPixels);
         }
 
+        bool gravity = Dm.truthy(am.has_gravity(get_turf(am) as turf));
+        bool straight = !gravity && aimed != null; // DEVIATION(DV2020): what a player throws without gravity flies on where they look, up or down too
         atom target = tt.initial_target?.resolve() as atom ?? tt.target_turf;
-        (double px, double py, double pl) = TargetPoint(world, target, (int)Dm.num(am.z), aimed);
-        if (ismob(am))
+        (double px, double py, double pl) = TargetPoint(world, target, (int)Dm.num(am.z), aimed, straight);
+        if (ismob(am) && !straight)
             pl = Math.Min(pl, CeilingOf(am)); // a body's point is its feet: at most its headroom under the ceiling
         double dx = px - sx, dy = py - sy;
         // tg counts a diagonal step as one tile: the reach is maxrange steps
         double cheb = Math.Max(Math.Abs(dx), Math.Abs(dy)), range = Math.Max(0, Dm.num(tt.maxrange));
-        if (cheb > range)
+        if (cheb > range && !straight)
         {
             double k = range / cheb;
             (dx, dy, pl) = (dx * k, dy * k, 0);
         }
         double dist = Math.Sqrt(dx * dx + dy * dy);
+        if (straight)
+        {
+            double rise = (pl - sl) / FlightArc.PixelsPerTile, flat = Upright * Math.Max(0.1, Math.Sqrt(dist * dist + rise * rise));
+            if (dist < flat)
+                (dx, dy, dist) = (Math.Sin(aimed.Value.Yaw * Math.PI / 180) * flat, Math.Cos(aimed.Value.Yaw * Math.PI / 180) * flat, flat);
+            dist = Math.Sqrt(dist * dist + rise * rise);
+        }
         double tilesPerTick = Math.Max(0.01, Dm.num(tt.speed) * ThrowPace * World.TickLag);
-        bool gravity = Dm.truthy(am.has_gravity(get_turf(am) as turf));
         double g = gravity ? Gravity(world) : 0;
         // a throw from the floor hops at least FloorThrowPeakPixels high (its peak g T^2 / 8 over a level flight of T ticks)
-        double least = gravity && !fromHand ? Math.Sqrt(8 * FloorThrowPeakPixels / g) : MinFlightTicks;
+        double least = straight ? 0 : gravity && !fromHand ? Math.Sqrt(8 * FloorThrowPeakPixels / g) : MinFlightTicks;
         double ticks = Math.Max(least, dist / tilesPerTick);
         // a long slow throw (a mass driver's) would rise into the ceiling, bounce down and land a tile off: it flies faster and flatter,
         // its peak at most the ceiling (the rise from its start plus the fall to its end, each sqrt(2 h / g))
@@ -244,7 +262,7 @@ public sealed partial class FlightSeam
             (px, py, _) = goal.Arc.At(now + ticks);
             (dx, dy) = (px - sx, py - sy);
         }
-        double vl = gravity ? (pl - sl) / ticks + 0.5 * g * ticks : 0; // weightless: it flies on level, as tg's throw in space flies on
+        double vl = gravity ? (pl - sl) / ticks + 0.5 * g * ticks : straight ? (pl - sl) / ticks : 0; // weightless: it flies on level, as tg's throw in space flies on
         var body = new Body
         {
             Thing = am,
@@ -264,8 +282,8 @@ public sealed partial class FlightSeam
     }
 
     // Where the throw goes: the crosshair's point on the target (DV94's aim of the click), else the target's middle (a mob's at its height). The height is over the
-    // floor of level z, on whichever level the target is.
-    private static (double X, double Y, double Lift) TargetPoint(World world, atom target, int z, Aim? aimed)
+    // floor of level z, on whichever level the target is. `straight`: nothing will bring it down, so it goes along the crosshair's line where that meets nothing, too.
+    private static (double X, double Y, double Lift) TargetPoint(World world, atom target, int z, Aim? aimed, bool straight)
     {
         double tx = Dm.num(target?.x), ty = Dm.num(target?.y);
         turf on = get_turf(target);
@@ -297,6 +315,11 @@ public sealed partial class FlightSeam
         if (on != null && Reach.PointOf(world, target, seen, ShotGeometry.ToMetres(aim.East, aim.North, eye), aim.Yaw, aim.Pitch) is { } point)
             return ((point.X + 1) / 2, (1 - point.Z) / 2, over + Math.Clamp(point.Y * PixelsPerMetre, 0, CeilingPixels));
         along = Math.Sqrt((tx - ex) * (tx - ex) + (ty - ey) * (ty - ey));
+        if (straight)
+        {
+            double off = (eye - lift) / FlightArc.PixelsPerTile, far = Math.Max(1, Math.Sqrt(along * along + off * off));
+            return (ex + ux * Math.Cos(pitch) * far, ey + uy * Math.Cos(pitch) * far, aim.Up + Math.Sin(pitch) * far * FlightArc.PixelsPerTile);
+        }
         double up = Math.Clamp(eye + along * FlightArc.PixelsPerTile * Math.Tan(pitch), 0, CeilingPixels);
         return (ex + ux * along, ey + uy * along, over + (target is mob_living ? up : Math.Max(lift, up)));
     }
@@ -332,7 +355,7 @@ public sealed partial class FlightSeam
         return GravityMetres * PixelsPerMetre * secondsPerTick * secondsPerTick;
     }
 
-    private static double Friction(World world)
+    internal static double Friction(World world)
     {
         double secondsPerTick = World.TickLag / 10.0;
         return SlideFrictionTiles * secondsPerTick * secondsPerTick;
@@ -367,12 +390,18 @@ public sealed partial class FlightSeam
             double edge = body.Kind == Kind.Fall && am is not mob ? 0.5 - WallMargin : 0.5;
             double tx = EdgeTime(body.Clock, x, vx, tileX, edge);
             double ty = EdgeTime(body.Clock, y, vy, tileY, edge);
-            double floor = FloorLift(here);
-            double tf = LiftTime(arc, body.Clock, lift, floor, down: true);
+            double floor = FloorLift(here), rise = 0;
+            if (arc.Gravity > 0 && ShotGeometry.TryFlight(here, x * FlightArc.PixelsPerTile, y * FlightArc.PixelsPerTile, out double stairs, out int up))
+            {
+                (int east, int north) = TileFaces.Neighbour(0, 0, (byte)up);
+                (floor, rise) = (stairs, (vx * east + vy * north) * LevelPixels);
+            }
+            double tf = LiftTime(arc, body.Clock, lift, floor, down: true, rise);
             bool roofed = Roofed(here);
-            double tc = roofed ? LiftTime(arc, body.Clock, lift, CeilingOf(am), down: false)
-                : GET_TURF_ABOVE(here) is turf ? LiftTime(arc, body.Clock, lift, LevelPixels, down: false)
-                : double.PositiveInfinity; // nothing above (outside the station): nothing stops it
+            bool above = GET_TURF_ABOVE(here) is turf;
+            double tc = roofed || !above && arc.Gravity == 0 ? LiftTime(arc, body.Clock, lift, arc.Gravity == 0 ? CeilingPixels - MobHeadroomPixels : CeilingOf(am), down: false) // (what may stay there stays in sight)
+                : above ? LiftTime(arc, body.Clock, lift, LevelPixels, down: false)
+                : double.PositiveInfinity; // nothing above (outside the station): nothing stops it, and gravity brings it back
             double next = Math.Min(Math.Min(tx, ty), Math.Min(tf, tc));
 
             // DEVIATION(DV2005): the first thing its way meets, not what shares its tile
@@ -420,11 +449,12 @@ public sealed partial class FlightSeam
     private static double EdgeTime(double clock, double pos, double v, int tile, double edge = 0.5)
         => Math.Abs(v) < 1e-9 ? double.PositiveInfinity : clock + Math.Max(0, (tile + (v > 0 ? edge : -edge) - pos) / v);
 
-    // When the lift reaches `level` going down (or up): infinity if it does not
-    private static double LiftTime(FlightArc arc, double clock, double lift, double level, bool down)
+    // When the lift reaches `level` going down (or up): infinity if it does not. `rise`: how fast that level goes up itself from now on (the slope under its way)
+    private static double LiftTime(FlightArc arc, double clock, double lift, double level, bool down, double rise = 0)
     {
-        double g = arc.Gravity, l0 = arc.Lift0 - level, vl = arc.VLift;
-        double vNow = vl - g * (clock - arc.StartTick);
+        double since = clock - arc.StartTick;
+        double g = arc.Gravity, l0 = arc.Lift0 - level + rise * since, vl = arc.VLift - rise;
+        double vNow = vl - g * since;
         if (down && lift <= level + Epsilon)
             return vNow < -1e-9 || (vNow <= 0 && g > 0) ? clock : double.PositiveInfinity; // a thing resting on it is no event
         if (!down && lift >= level - Epsilon)
@@ -449,11 +479,50 @@ public sealed partial class FlightSeam
         return at >= clock - Epsilon ? Math.Max(clock, at) : double.PositiveInfinity;
     }
 
-    internal static double FloorLift(turf here)
+    // How high things come down on a tile: on the top of a table that stands there (one flipped over holds nothing up, nor does the one that is just going). What lies there already
+    // does not lie on a table that rolled over it (`rolling` false).
+    internal static double FloorLift(turf here, atom_movable going = null, bool rolling = true)
     {
-        foreach (obj_structure_table _ in Dm.each<obj_structure_table>(here))
-            return TableTopPixels;
+        foreach (obj_structure_table table in Dm.each<obj_structure_table>(here))
+            if (table != going && !Dm.truthy(table.is_flipped) && (rolling || table is not obj_structure_table_rolling))
+                return TableTopPixels;
         return 0;
+    }
+
+    // How high the flight of stairs on a tile is at a point of it (pixels over the level's floor); 0 where there is none. What flies has its lift over the level's floor, what lies or
+    // slides on the stairs over them: the clients draw it that much higher.
+    private static double StairsLift(turf here, double x, double y)
+        => ShotGeometry.TryFlight(here, x * FlightArc.PixelsPerTile, y * FlightArc.PixelsPerTile, out double height, out _) ? height : 0;
+
+    // Whether something at a height over the floor comes against the closed side of a flight of stairs.
+    private static bool IsBesideStairs(turf to, double x, double y, double lift) => StairsLift(to, x, y) > lift + StairsStep;
+
+    /// <summary>How high a thing stands that is put on a tile: what stands on tables (the clients draw it there: <see cref="PropKinds.StandsOnTable"/>) on the top of one.</summary>
+    internal static double LiftOn(atom_movable thing, turf on)
+        => FloorLift(on, rolling: false) is > 0 and double top && PropKinds.StandsOnTable(AtomShapes.PathOf(thing)) ? top : 0;
+
+    /// <summary>A table goes from under what is on its tile (it is flipped over, taken apart, broken or moved away): that falls to the floor.</summary>
+    internal static void LoseTop(atom_movable table, atom location)
+    {
+        if (table is not obj_structure_table or obj_structure_table_rolling || location is not turf here || FloorLift(here, table) > 0)
+            return; // (what lies on a rolling table goes with it: LocomotionSeam.CarryLoads)
+        World world = World.Current;
+        foreach (obj thing in Dm.each<obj>(here))
+        {
+            double lift = thing.dm_flight.IsNone ? TableTopPixels : thing.dm_flight.Lift0;
+            if (lift > 0 && !Dm.truthy(thing.anchored) && thing.dm_lies_in == null && PropKinds.StandsOnTable(AtomShapes.PathOf(thing)) && !LocomotionSeam.Unsupport(world, thing))
+                LetFall(thing, (float)lift);
+        }
+    }
+
+    /// <summary>A table comes over what lies on its tile (it is built there, or set upright again): that lies on it, as in tg's picture.</summary>
+    internal static void GainTop(atom_movable table, atom location)
+    {
+        if (table is not obj_structure_table or obj_structure_table_rolling || location is not turf here)
+            return; // (one that rolls passes over it)
+        foreach (obj thing in Dm.each<obj>(here))
+            if (thing.dm_flight is { IsNone: false, IsMoving: false, Lift0: < TableTopPixels } lies && PropKinds.StandsOnTable(AtomShapes.PathOf(thing)))
+                Glide(thing, lies with { Lift0 = TableTopPixels });
     }
 
     /// <summary>DV425: whether <paramref name="here"/> opens up into the level above (a hole or the stairs' opening over it, no ceiling).</summary>
@@ -503,13 +572,19 @@ public sealed partial class FlightSeam
                 StopAt(body, x, y, lift, Math.Min(vl, 0), dirX, dirY);
             return;
         }
+        bool beside = body.Arc.Gravity > 0 && IsBesideStairs(to, x, y, lift);
+        if (beside && tt == null)
+        {
+            StopAt(body, x, y, lift, Math.Min(vl, 0), dirX, dirY);
+            return;
+        }
         // DEVIATION(DV2005): it falls down before the tile of a dense thing its way leads into, or to the floor beside
-        if (tt != null && ThrowLine.Decides(am))
+        if (tt != null && (beside || ThrowLine.Decides(am)))
         {
             double leaves = Math.Min(EdgeTime(body.Clock, x, vx, (int)Dm.num(to.x)), EdgeTime(body.Clock, y, vy, (int)Dm.num(to.y)));
             double lands = LiftTime(body.Arc, body.Clock, lift, FloorLift(to), down: true);
-            atom before = (await ThrowLine.First(tt, to, WayAt(body, body.Clock), WayAt(body, Math.Min(leaves, lands)), body.Aimed != null, 0, ahead: true))?.Thing;
-            if (before != null || lands < leaves && Dm.each<atom_movable>(to).Any(a => KeepsOff(a, (obj_item)am)))
+            atom before = beside ? null : (await ThrowLine.First(tt, to, WayAt(body, body.Clock), WayAt(body, Math.Min(leaves, lands)), body.Aimed != null, 0, ahead: true))?.Thing;
+            if (beside || before != null || lands < leaves && Dm.each<atom_movable>(to).Any(a => KeepsOff(a, (obj_item)am)))
             {
                 await (before != null ? Finalize(tt, TRUE, before, bump: true) : Finalize(tt));
                 if (_bodies.ContainsKey(am.dm_id) && ReferenceEquals(am.loc, from))
@@ -579,7 +654,7 @@ public sealed partial class FlightSeam
         // the air changes with the tile: gravity on or off
         bool gravity = Dm.truthy(am.has_gravity(now));
         if (gravity != (body.Arc.Gravity > 0))
-            Restart(body, x, y, body.Arc.Z, lift, vx, vy, gravity || tt == null ? vl : 0, gravity ? Gravity(World.Current) : 0);
+            Restart(body, x, y, body.Arc.Z, lift, vx, vy, gravity || tt == null || body.Aimed != null ? vl : 0, gravity ? Gravity(World.Current) : 0);
     }
 
     // What an item does not come to rest under or inside of (OutputSeam would have to move it off).
@@ -617,7 +692,7 @@ public sealed partial class FlightSeam
     private static bool Climbed(turf now, turf to) => now != null && to != null && now.z == to.z + 1 && now.x == to.x && now.y == to.y;
 
     // How fast (tile pixels a tick) what lost the floor under it over a level without gravity comes down to that: 1.25 m a second.
-    private const double SinkPixels = 1;
+    internal const double SinkPixels = 1;
 
     private static bool OpenBelow(atom_movable am, turf here) => GET_TURF_BELOW(here) is turf below && Dm.truthy(am.can_z_move(DOWN, here, below, 0));
 
@@ -647,6 +722,8 @@ public sealed partial class FlightSeam
     {
         atom_movable am = body.Thing;
         (double x, double y, double lift) = body.Arc.At(body.Clock);
+        if (body.Arc.Gravity > 0)
+            lift = Math.Max(0, lift - StairsLift(here, x, y));
         (double vx, double vy, double vl) = body.Arc.VelocityAt(body.Clock);
         if (body.ImpactLevels > 0)
         {
@@ -694,6 +771,11 @@ public sealed partial class FlightSeam
             Restart(body, x, y, (int)Dm.num(below.z), lift + LevelPixels, vx, vy, vl, body.Arc.Gravity);
             return;
         }
+        if (body.Throw is not null && body.Arc.Gravity == 0)
+        {
+            await EndOfLevel(body, here is turf_open_space);
+            return;
+        }
         if (body.Throw is datum_thrownthing tt)
         {
             // tg's landing: finalize (throw_impact on the turf, the drift, zFall, the landed signals)
@@ -701,7 +783,22 @@ public sealed partial class FlightSeam
             await Finalize(tt);
             return;
         }
-        Slides(body, x, y, body.Arc.Z, lift, vx, vy);
+        if (!await HandOver(body, vx, vy))
+            Slides(body, x, y, body.Arc.Z, lift, vx, vy);
+    }
+
+    // DEVIATION(DV2025): what is down and has a box of its own goes on by its own step, from where it came down. False for an item, a mob, and what keeps to tg's tiles.
+    private async DmTask<bool> HandOver(Body body, double vx, double vy)
+    {
+        if (body.Thing is not obj thing || thing is obj_item)
+            return false;
+        (double x, double y, double lift) = body.Arc.At(body.Clock);
+        double since = World.Current.Tick - body.Clock;
+        _bodies.Remove(thing.dm_id);
+        if (await LocomotionSeam.Land(thing, x + vx * since, y + vy * since, lift, vx, vy, body.Force, body.Drift))
+            return true;
+        _bodies[thing.dm_id] = body;
+        return false;
     }
 
     private async DmTask Ceiling(Body body, turf here, bool roofed)
@@ -728,7 +825,34 @@ public sealed partial class FlightSeam
             Restart(body, x, y, (int)Dm.num(above.z), lift - LevelPixels, vx, vy, vl, body.Arc.Gravity);
             return;
         }
+        if (body.Throw is not null && body.Arc.Gravity == 0)
+        {
+            await EndOfLevel(body, !roofed && GET_TURF_ABOVE(here) is not turf);
+            return;
+        }
         Restart(body, x, y, body.Arc.Z, Math.Min(lift, CeilingOf(am)), vx, vy, -Math.Abs(vl) * CeilingBounce, body.Arc.Gravity);
+    }
+
+    // DEVIATION(DV2020): a throw without gravity comes to a floor or a ceiling: it ends there as it does on the ground, and what is not broken drifts on slowly along it. Over
+    // and under the station there is only space: it flies on beside the last level.
+    private async DmTask EndOfLevel(Body body, bool space)
+    {
+        (double x, double y, double lift) = body.Arc.At(body.Clock);
+        (double vx, double vy, _) = body.Arc.VelocityAt(body.Clock);
+        if (space && vx * vx + vy * vy >= SkimPace * SkimPace)
+            Restart(body, x, y, body.Arc.Z, lift, vx, vy, 0, 0);
+        else
+            await Finalize(body.Throw);
+    }
+
+    /// <summary>DV2020: the way a player's throw without gravity went that is ending now; null for any other: tg reckons that by the tiles to the target.</summary>
+    internal static LocomotionSeam.Thrust? WayOf(datum_thrownthing tt)
+    {
+        if (!Of(World.Current)._bodies.TryGetValue(tt.thrownthing.dm_id, out Body body) || body.Throw != tt || body.Aimed == null || body.Arc.Gravity > 0)
+            return null;
+        (double vx, double vy, double vl) = body.Arc.VelocityAt(body.Clock);
+        const int fine = 1 << 16;
+        return LocomotionSeam.Thrust.Along((int)(vx * fine), (int)(vy * fine), (int)(vl / FlightArc.PixelsPerTile * fine));
     }
 
     // The height of a level (tile pixels)
@@ -802,8 +926,10 @@ public sealed partial class FlightSeam
             Drop(body);
             return;
         }
+        if (body.Kind != Kind.Slide && await HandOver(body, 0, 0))
+            return;
         (double x, double y, double lift) = body.Arc.At(body.Clock);
-        if (body.Kind != Kind.Slide && (body.Force != null || body.Drift != null))
+        if (body.Kind != Kind.Slide && (body.Force != null || body.Drift != null || IsOnSlope(am, here)))
         {
             Slides(body, x, y, body.Arc.Z, lift, 0, 0);
             return;
@@ -817,7 +943,7 @@ public sealed partial class FlightSeam
             lift = Math.Max(lift, FloorLift(here));
         if (am is mob_living landed && LocomotionSeam.HasCapsule(World.Current, landed))
         {
-            LocomotionSeam.PlaceInFlight(World.Current, landed, x, y, lift);
+            LocomotionSeam.PlaceInFlight(World.Current, landed, x, y, weightless ? lift : lift + StairsLift(here, x, y));
             SetArc(am, FlightArc.None); // the capsule's own position from here on
             return;
         }
@@ -865,25 +991,37 @@ public sealed partial class FlightSeam
         _announced[am.dm_id] = am;
     }
 
-    // The point of a thing now: its body's, its rest point, else its tile's middle on the floor
+    // The point of a thing now: its body's, where it lies; without weight it rose to the height of a hand
     private (double X, double Y, double Lift) PointNow(atom_movable am, double tick)
     {
-        if (_bodies.TryGetValue(am.dm_id, out Body b))
+        bool flies = _bodies.TryGetValue(am.dm_id, out Body b);
+        if (flies && b.Kind != Kind.Slide)
             return b.Arc.At(tick);
+        (double x, double y, double lift) = flies ? b.Arc.At(tick) : LiesAt(World.Current, am);
+        if (!(am.loc is turf here && Dm.truthy(am.has_gravity(here))))
+            return (x, y, lift == 0 && !flies && am is not mob_living && am.dm_flight.IsNone ? HandPixels : lift);
+        bool own = !flies && LocomotionSeam.TryGetState(World.Current, am.dm_id, out _, out _); // (its height is over the level's floor already)
+        return (x, y, own ? lift : lift + StairsLift(here, x, y));
+    }
+
+    /// <summary>
+    /// Where a thing is that does not fly (tiles, and pixels over the floor): a body and a loose thing at their places, an item at its rest point or its pixel offsets, all else in
+    /// the middle of its tile; on the table there, if it stands on tables.
+    /// </summary>
+    internal static (double X, double Y, double Lift) LiesAt(World world, atom_movable am)
+    {
+        static double Off(object pixels) => Math.Clamp(Dm.num(pixels) / FlightArc.PixelsPerTile, -OnTile, OnTile);
+        if (LocomotionSeam.PlaceIn(world, am) is { } inside)
+            return inside;
         FlightArc rest = am.dm_flight;
         if (!rest.IsNone && !rest.IsMoving && rest.Z == (int)Dm.num(am.z))
             return (rest.X0, rest.Y0, rest.Lift0);
-        if (am is mob_living mob && am.loc is turf && LocomotionSeam.TryGetState(World.Current, mob.dm_id, out MotionState capsule, out _))
-            return (capsule.X / (double)MotionMath.SubunitsPerTile, capsule.Y / (double)MotionMath.SubunitsPerTile, capsule.Height * FlightArc.PixelsPerTile / (double)MotionMath.SubunitsPerTile);
-        (double x, double y) = LiesAt(am);
-        return (x, y, am.loc is turf t && Dm.truthy(am.has_gravity(t)) ? 0 : HandPixels);
-    }
-
-    // Where a thing without a rest point is drawn on its tile (tiles): an item at its pixel offsets, all else in the middle
-    private static (double X, double Y) LiesAt(atom_movable am)
-    {
-        static double Off(object pixels) => Math.Clamp(Dm.num(pixels) / FlightArc.PixelsPerTile, -OnTile, OnTile);
-        return am is obj_item && am.loc is turf ? (Dm.num(am.x) + Off(am.pixel_x), Dm.num(am.y) + Off(am.pixel_y)) : (Dm.num(am.x), Dm.num(am.y));
+        const double subunits = MotionMath.SubunitsPerTile;
+        if (am is mob_living or obj && am.loc is turf && LocomotionSeam.TryGetState(world, am.dm_id, out MotionState at, out _))
+            return (at.X / subunits, at.Y / subunits, at.Height * FlightArc.PixelsPerTile / subunits);
+        if (am is not obj || am.loc is not turf on)
+            return (Dm.num(am.x), Dm.num(am.y), 0);
+        return am is obj_item ? (Dm.num(on.x) + Off(am.pixel_x), Dm.num(on.y) + Off(am.pixel_y), LiftOn(am, on)) : (Dm.num(on.x), Dm.num(on.y), LiftOn(am, on));
     }
 
     // ---- tg's fall ----
@@ -949,7 +1087,7 @@ public sealed partial class FlightSeam
         }
         int below = (int)Dm.num(target.z);
         if (own != null)
-            own.New = ReferenceEquals(falling.loc, target) && below < (int)Dm.num(from.z) && Dm.truthy(falling.has_gravity(target));
+            own.New = ReferenceEquals(falling.loc, target) && below < (int)Dm.num(from.z);
         // the top of the stairs takes a one-level fall at once (stairs.dm intercept_zImpact): a walker steps down onto the flight, it does not drop to the floor under it
         if (QDELETED(falling) || !ReferenceEquals(falling.loc, target) || below >= (int)Dm.num(from.z) || !Dm.truthy(falling.has_gravity(target))
             || levels == 1 && Dm.each<obj_structure_stairs>(target.contents).Any(s => Dm.truthy(s.isTerminator())))
@@ -982,15 +1120,31 @@ public sealed partial class FlightSeam
 
     /// <summary>
     /// DEVIATION(DV1700): <paramref name="thing"/>, just made on its tile, falls to the floor from <paramref name="liftPixels"/> over it under
-    /// gravity (a folded stepladder's item, let go at the folded ladder's height). Nothing happens without gravity or while it already moves.
+    /// gravity (a folded stepladder's item, let go at the folded ladder's height; what lay on a table that is gone). What slides there falls and keeps its way. Without gravity
+    /// it hangs there. Nothing happens to what flies or falls already.
     /// </summary>
     public static void LetFall(atom_movable thing, float liftPixels)
     {
         World world = World.Current;
         FlightSeam seam = Of(world);
-        if (thing?.loc is not turf here || seam._bodies.ContainsKey(thing.dm_id) || !Dm.truthy(thing.has_gravity(here)))
+        if (thing?.loc is not turf here)
             return;
-        (double x, double y, _) = seam.PointNow(thing, world.Tick);
+        bool gravity = Dm.truthy(thing.has_gravity(here));
+        (double x, double y, double lift) = LiesAt(world, thing);
+        if (seam._bodies.TryGetValue(thing.dm_id, out Body slides))
+        {
+            if (slides.Kind != Kind.Slide || !gravity)
+                return;
+            (x, y, lift) = slides.Arc.At(slides.Clock);
+            (double vx, double vy, _) = slides.Arc.VelocityAt(slides.Clock);
+            seam.Fall(slides, x, y, lift, vx, vy, 0, here);
+            return;
+        }
+        if (!gravity)
+        {
+            seam.SetArc(thing, FlightArc.Rest(world.Tick, (float)x, (float)y, (int)Dm.num(here.z), liftPixels));
+            return;
+        }
         var body = new Body { Thing = thing, Clock = world.Tick, Kind = Kind.Fall };
         seam._bodies[thing.dm_id] = body;
         seam.Restart(body, x, y, (int)Dm.num(here.z), liftPixels, 0, 0, 0, Gravity(world));
@@ -1003,6 +1157,7 @@ public sealed partial class FlightSeam
         FlightSeam seam = Of(world);
         RunBodies(world, seam);
         seam.RunHoles(world);
+        LocomotionSeam.CarryLoads(world); // DV2024: after all that moves things
     }
 
     private static void RunBodies(World world, FlightSeam seam)

@@ -337,10 +337,46 @@ public class MotionPredictorTests
         Assert.Equal(20, frames); // one second, 20 ticks
         for (int i = 0; i < 100; i++) clock.ObserveBufferDepth(3); // too many queued: slow down
         Assert.InRange(clock.Rate, 1 - InputClock.MaxNudge, 0.99);
-        for (int i = 0; i < 200; i++) clock.ObserveBufferDepth(0); // starving: speed up
+        for (int i = 0; i < 18; i++) clock.ObserveBufferDepth(0); // fewer than wanted: speed up
         Assert.InRange(clock.Rate, 1.01, 1 + InputClock.MaxNudge);
-        Assert.Equal(InputClock.MaxFramesPerAdvance, clock.Advance(5.0)); // a long hitch does not flood the server
+        for (int i = 0; i < 200; i++) clock.ObserveBufferDepth(0); // starving: hurry
+        Assert.Equal(1 + InputClock.Haste, clock.Rate);
+        clock.ObserveBufferDepth(1 + InputClock.FarTooMany); // the server stalled, and has the frames of that time
+        Assert.Equal(1 - InputClock.Haste, clock.Rate);
+        clock.ObserveBufferDepth(InputClock.FarTooMany);
+        Assert.InRange(clock.Rate, 1 - InputClock.MaxNudge, 0.99);
         Assert.Equal(0, clock.Advance(0));
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void AfterAHangTheFramesThatComeTooLateRepeatTheLastOneAndTheOthersFillTheQueue(int depth)
+    {
+        var clock = new InputClock(depth);
+        Assert.Equal(0, clock.Late(1));
+        Assert.Equal(0, clock.Late(depth));
+        Assert.Equal(3, clock.Late(depth + 3));
+        Assert.Equal(6, clock.Advance(6.5 / MotionMath.TicksPerSecond));
+        Assert.Equal(InputClock.MostStoodIn + depth, clock.Advance(5.0)); // the server took no more for the client: it waits
+    }
+
+    [Fact]
+    public void TheSeqsTheServerStoodInForNeedNoFramesAndAreNoMisprediction()
+    {
+        var view = new GridView();
+        var predictor = new MotionPredictor(MotionState.AtTile(5, 5, 1));
+        MotionState server = predictor.Predicted;
+        MotionInput last = predictor.Push(127, 0, 0, MotionInputFlags.None, Run, view);
+        var events = new MotionEvents();
+        for (uint seq = 1; seq <= 4; seq++) // the client hangs after its first frame
+            MotionStep.Step(ref server, last with { Seq = seq }, Run, view, events);
+        predictor.Reconcile(in server, 4, Run, view);
+        Assert.Equal((3, 5u, last), (predictor.StoodIn, predictor.NextSeq, predictor.Newest));
+        Assert.Equal(server.X, predictor.Predicted.X);
+        Assert.Equal((0, 0, 1), (predictor.Counters.Corrections, predictor.Counters.Mismatches, predictor.Counters.Carried));
+        predictor.Push(127, 0, 0, MotionInputFlags.None, Run, view);
+        Assert.Equal(0, predictor.StoodIn);
     }
 
     [Theory]

@@ -361,8 +361,11 @@ public class FreeFlightTests
         r.In(() =>
         {
             Assert.Equal(3f, bob.z);
-            Assert.Equal(3f, crate.z);
             Assert.Same(crate, bob.pulling);
+            // it hangs under him on its rope: 1.15 m from middle to middle
+            MotionState him = r.State(bob), it = LocomotionSeam.WhereIs(r.World, crate, (turf)crate.loc);
+            float apart = MathF.Sqrt(MathF.Pow(him.X - it.X, 2) + MathF.Pow(him.Y - it.Y, 2) + MathF.Pow((him.Z - it.Z) * 256 + him.Height - it.Height, 2)) / 128f;
+            Assert.True(apart is > 1.1f and < 1.2f, $"he is at level {him.Z}, {him.Height} up, the crate at {it.Z}, {it.Height} up: {apart:F2} m apart");
         });
         r.AssertNoRuntimes();
     }

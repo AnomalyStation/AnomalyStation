@@ -17,11 +17,12 @@ namespace Anomaly.Core.Tg;
 public static partial class LocomotionSeam
 {
     // One ridden vehicle's continuous place: its driver's while one drives it, else where tg's moves leave it.
-    internal sealed class RideCapsule
+    internal sealed class RideCapsule : Mover
     {
         internal obj_vehicle_ridden Vehicle;
-        internal long Id;
-        internal MotionState State;
+
+        internal override atom_movable What => Vehicle;
+
         internal bool Bridging;
         internal long DriverId; // the capsule whose place it is: its driver's, once that capsule sat down where the vehicle is
 
@@ -51,12 +52,12 @@ public static partial class LocomotionSeam
             h.Add((int)State.Slide.TicksLeft);
             h.Add(GateAnswer);
             h.Add(DriverId);
+            if (Lean.Leans)
+            {
+                h.Add(Lean.X);
+                h.Add(Lean.Y);
+            }
         }
-
-        // The tile the place stands for: a slide's target while it slides (tg already moved the vehicle there).
-        internal (int X, int Y, int Z) Tile => State.Slide.Active
-            ? (MotionMath.TileOf(State.Slide.TargetX), MotionMath.TileOf(State.Slide.TargetY), State.Z)
-            : (State.TileX, State.TileY, State.Z);
     }
 
     /// <summary>
@@ -239,14 +240,14 @@ public static partial class LocomotionSeam
             if (driver == null)
                 r.DriverId = 0;
             else if (r.DriverId != driver.Id && !driver.State.Slide.Active && driver.State.X == r.State.X && driver.State.Y == r.State.Y && driver.State.Z == r.State.Z)
-                r.DriverId = driver.Id; // a new driver slid onto the vehicle's place (Follow): from now on it is that place
+                (r.DriverId, driver.Lean) = (driver.Id, r.Lean); // a new driver slid onto the vehicle's place (Follow): from now on it is that place
             if (driver != null && r.DriverId == driver.Id)
             {
                 r.State.X = driver.State.X;
                 r.State.Y = driver.State.Y;
                 r.State.Z = driver.State.Z;
                 (r.State.Height, r.State.VelH) = (driver.State.Height, driver.State.VelH);
-                r.State.Slide = driver.State.Slide;
+                (r.State.Slide, r.Lean) = (driver.State.Slide, driver.Lean);
                 continue;
             }
             turf here = get_turf(vehicle) as turf;
@@ -255,12 +256,11 @@ public static partial class LocomotionSeam
             if (FlightSeam.Of(World.Current).TryPlace(vehicle, out double slidX, out double slidY))
             {
                 // the wind or a pull carries it, or it was thrown: it is where it is drawn
-                (r.State.X, r.State.Y, r.State.Z, r.State.Slide) = (MotionMath.Quantize((float)slidX), MotionMath.Quantize((float)slidY), (int)here.z, default);
+                (r.State.Height, r.State.VelH) = (0, 0);
+                (r.State.X, r.State.Y, r.State.Z, r.State.Slide, r.Lean) = (MotionMath.Quantize((float)slidX), MotionMath.Quantize((float)slidY), (int)here.z, default, default);
                 continue;
             }
-            (int tx, int ty, int tz) = r.Tile;
-            if ((int)here.x != tx || (int)here.y != ty || (int)here.z != tz)
-                MotionStep.Displace(ref r.State, (int)here.x, (int)here.y, (int)here.z, GlideTicks(vehicle.glide_size), seam.View, in VehicleBody);
+            FollowTile(seam, r, here, in VehicleBody);
             if (r.State.Slide.Active)
                 MotionStep.AdvanceSlide(ref r.State, seam.View, in VehicleBody); // nobody steps a vehicle no driver drives: its glide to where tg put it (a push) goes on here
         }

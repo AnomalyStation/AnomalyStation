@@ -576,6 +576,8 @@ public partial class turf : atom
         levels ??= 1;
         force ??= FALSE;
         falling_from_move ??= FALSE;
+        if (falling.dm_lies_in != null)
+            return null; // DEVIATION(DV2024): it falls with what it lies in
         object direction = DOWN;
         if (Dm.le(falling.has_gravity(), NEGATIVE_GRAVITY))
             direction = UP;
@@ -645,7 +647,7 @@ public partial class turf : atom
                 await falling_mov.stop_pulling();
             if (!Dm.truthy(Dm.bitand(flags, FALL_INTERCEPTED)))
                 await falling_mov.onZImpact(this, levels);
-            if (Dm.truthy(falling_mov.pulledby) && (falling_mov.z != falling_mov.pulledby.z || get_dist(falling_mov, falling_mov.pulledby) > 1))
+            if (Dm.truthy(falling_mov.pulledby) && LocomotionSeam.OutOfPull(falling_mov.pulledby, falling_mov)) // DEVIATION(DV2023): by the rope's length
                 await falling_mov.pulledby.stop_pulling();
         }
         return TRUE;

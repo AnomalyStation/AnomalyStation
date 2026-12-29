@@ -277,7 +277,7 @@ public partial class MapRenderer
         (floor, dir) = (default, 0);
         if (!_records.TryGetValue(entityId, out StaticRecord record))
             return false;
-        (floor, dir) = (TileCenter(record.Placed.X, record.Placed.Y, record.Placed.Z), (int)record.SeenDir);
+        (floor, dir) = (TileCenter(record.Placed.X, record.Placed.Y, record.Placed.Z) + record.CarryOffset, (int)record.SeenDir);
         return true;
     }
 
@@ -291,7 +291,7 @@ public partial class MapRenderer
         Placed p = record.Placed;
         world = BoundsOf(record) is Aabb box
             ? new Vector3(box.GetCenter().X, box.End.Y + 0.1f, box.GetCenter().Z)
-            : TileCenter(p.X, p.Y, p.Z) + new Vector3(p.OffsetX, 0.85f, -p.OffsetY); // a billboard: EntityLayer's height for a thing that is not a mob
+            : TileCenter(p.X, p.Y, p.Z) + new Vector3(p.OffsetX, 0.85f, -p.OffsetY) + record.CarryOffset; // a billboard: EntityLayer's height for a thing that is not a mob
         return true;
     }
 
@@ -301,12 +301,12 @@ public partial class MapRenderer
     {
         if (record.Model != null && _models.AttachPointsOf(record.Model).Where(p => p.Name is not (AttachPoints.Occupant or AttachPoints.Overlay)).ToArray() is { Length: > 0 } own)
         {
-            var origin = new System.Numerics.Vector3(record.ModelOrigin.X, record.ModelOrigin.Y, record.ModelOrigin.Z);
+            System.Numerics.Vector3 origin = N(record.ModelOrigin + record.CarryOffset);
             return own.Select(p => AttachPoints.Placed(p, origin, record.ModelYaw)).ToArray();
         }
         if (BoundsOf(record) is not Aabb box)
             return Array.Empty<AttachPoint>();
-        float floor = TileCenter(record.Placed.X, record.Placed.Y, record.Placed.Z).Y;
+        float floor = TileCenter(record.Placed.X, record.Placed.Y, record.Placed.Z).Y + record.CarryOffset.Y;
         return AttachPoints.OfBox(N(box.Position), N(box.End), floor + AttachHeight);
     }
 

@@ -128,6 +128,38 @@ public class ArcPoseTests
     }
 
     [Fact]
+    public void AThingThrownOntoTheStairsIsDrawnOnItsArcAndComesDownThemWithoutAJump()
+    {
+        (ReplicaWorld world, PoseSource poses, ReplicaEntity wrench) = Standing(Wrench, Msg.State(4, 0, 3, 3));
+        poses.RampOn = Ramp; // stairs on (5, 3), up to the east
+        static bool Ramp(float x, float y, int z, out float height)
+        {
+            height = StairRamp.Progress(4, x, y, 5, 3) * TileSpace.LevelHeight;
+            return MathF.Round(x) == 5f;
+        }
+        // from the hand at 1 m over (3, 3) it comes down on the middle of the stairs, 1 m up, and slides back to their foot
+        const float ticks = 10f, gravity = 0.4f;
+        var thrown = new FlightArc(11, 3f, 3f, 1, 16f, 2f / ticks, 0f, gravity * ticks / 2f, gravity);
+        var slides = new FlightArc(11 + ticks, 5f, 3f, 1, 0f, -0.05f, 0f, 0f, 0f);
+        Tell(world, 11, Flies(thrown, 3));
+        Tell(world, 21, Flies(slides, 5));
+        float High(double tick)
+        {
+            RenderPose pose = Draw(poses, wrench, tick);
+            return pose.Rise + (!pose.OnFeet && Ramp(pose.X, pose.Y, pose.Z, out float up) ? up : 0f); // (as the entity layer places it)
+        }
+        float last = High(11);
+        for (double tick = 11 + TicksPerFrame; tick < 28; tick += TicksPerFrame)
+        {
+            float now = High(tick);
+            Assert.True(MathF.Abs(now - last) < 0.1f, $"it jumps from {last:0.00} to {now:0.00} m at tick {tick:0.0}");
+            double expected = tick < 21 ? thrown.At(tick).Lift / 16 : StairRamp.Progress(4, (float)slides.At(tick).X, 3, 5, 3) * TileSpace.LevelHeight;
+            Assert.Equal(expected, now, 2);
+            last = now;
+        }
+    }
+
+    [Fact]
     public void AThingDeletedInFlightIsStillFoundOnItsWayToWhereItWas()
     {
         (ReplicaWorld world, PoseSource poses, ReplicaEntity wrench) = Standing(Wrench, Msg.State(4, 0, 4, 3));

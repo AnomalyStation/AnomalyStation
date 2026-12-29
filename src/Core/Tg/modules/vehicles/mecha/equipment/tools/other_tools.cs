@@ -545,6 +545,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_thrusters : obj_item_m
             E.dir = reverse;
             await step(E, reverse);
         }
+        Bodies.LeaveAt(E, chassis); // DEVIATION(DV2020)
         _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), E), 5, file: "code/modules/vehicles/mecha/equipment/tools/other_tools.dm", line: 470); // QDEL_IN
     }
 }

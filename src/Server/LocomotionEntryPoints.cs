@@ -50,6 +50,9 @@ public interface ILocomotionEntryPoints
 
     /// <summary>The entity a session's client treats as its body (<see cref="LocomotionSeam.OwnBody"/>): the exosuit the mob sits in, else the mob.</summary>
     long OwnBody(World world, long mobId) => mobId;
+
+    /// <summary>What a body dragged or pushed lately, where that is now (<see cref="LocomotionSeam.TakenBy"/>); read outside the world after the step.</summary>
+    IReadOnlyList<(long Id, MotionState State, MotionParams Params)> TakenBy(World world, long body) => [];
 }
 
 /// <summary>The locomotion seam (M2 P4) as the host calls it.</summary>
@@ -87,4 +90,7 @@ public sealed class TgLocomotionEntryPoints : ILocomotionEntryPoints
 
     /// <inheritdoc/>
     public long OwnBody(World world, long mobId) => LocomotionSeam.OwnBody(world, mobId);
+
+    /// <inheritdoc/>
+    public IReadOnlyList<(long Id, MotionState State, MotionParams Params)> TakenBy(World world, long body) => LocomotionSeam.TakenBy(world, body);
 }

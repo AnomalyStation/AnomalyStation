@@ -161,6 +161,6 @@ public partial class MapRenderer
             PlacedKind.Item => (float)(16 * ParticleSet.PixelMetres * WorldScale.ItemScale),
             _ => (float)(16 * ParticleSet.PixelMetres),
         };
-        return new Vector3(TileSpace.WorldX(p.X) + p.OffsetX, TileSpace.WorldY(p.Z) + lift + middle, TileSpace.WorldZ(p.Y) - p.OffsetY);
+        return new Vector3(TileSpace.WorldX(p.X) + p.OffsetX, TileSpace.WorldY(p.Z) + lift + middle, TileSpace.WorldZ(p.Y) - p.OffsetY) + record.CarryOffset;
     }
 }

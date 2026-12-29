@@ -8,7 +8,7 @@ namespace Anomaly.Client.Shared;
 // Owner: M10 slice E (D38 stage 1, multiplayer.md section 8). Engine-free: no Godot API here (it is compiled into tests/Anomaly.Server.Tests too).
 
 /// <summary>
-/// The client's guesses of its own hands, doors and pushes: what an action or a bump will show, laid over the replica at once
+/// The client's guesses of its own hands and doors: what an action or a bump will show, laid over the replica at once
 /// (<see cref="ReplicaWorld.GuessScreen"/>, <see cref="ReplicaWorld.GuessHidden"/>, <see cref="ReplicaWorld.GuessDoorOpening"/>) and
 /// dropped when the server's answer is in the replica: a hand or inventory guess when the server has settled its action
 /// (<see cref="OwnState.ActionsDone"/>), a door guess when it has applied the bump's frame or the click's action, then kept passable for the
@@ -73,9 +73,6 @@ public sealed class OwnGuesses
     public void Reset()
     {
         _pending.Clear();
-        foreach (PushGuess g in _pushes)
-            _replica.ClearPlaceGuess(g.Thing);
-        _pushes.Clear();
         _actions = 0;
         _bumped = false;
     }
@@ -135,105 +132,9 @@ public sealed class OwnGuesses
         Keep(guess);
     }
 
-    // ---- pushes ----
-
-    // A thing guessed pushed from one cell to the next by the press of frame Frame (cells guessed from Frame + 1).
-    private readonly record struct PushGuess(long Thing, int FromX, int FromY, int ToX, int ToY, int Z, uint Frame, ushort GlideTicks);
-
-    private readonly List<PushGuess> _pushes = new();
-
-    /// <summary>Pushes guessed and not yet answered by the server.</summary>
-    public int PendingPushes => _pushes.Count;
-
-    /// <summary>
-    /// <see cref="MotionPredictor.Pushes"/>: the press of frame <paramref name="frame"/> on level <paramref name="z"/> pushes a thing tg's
-    /// PushAM moves (living.dm:385: <c>AM.Move(get_step(AM.loc, dir_to_target), dir_to_target, glide_size)</c>, then the mob after it): a thing
-    /// the server flags <see cref="EntityFlags.Pushable"/> in the pressed cell, the cell beyond it open. Then the pressed cell is guessed passable
-    /// and the one beyond solid from the next frame, and the thing is shown gliding there at the mob's glide (<see cref="ReplicaWorld.GuessPlace"/>),
-    /// until the server's state of that frame arrives. Called again for the same frame when the predictor replays it.
-    /// </summary>
-    public bool OnPush(in MotionEvent press, int z, uint frame, ushort glideTicks)
-    {
-        foreach (PushGuess g in _pushes)
-            if (g.Frame == frame)
-                return g.FromX == press.ToX && g.FromY == press.ToY && g.Z == z;
-        long thing = PushedBy(in press, z, frame);
-        if (thing == 0)
-            return false;
-        (int fx, int fy) = TileFaces.Neighbour(press.ToX, press.ToY, press.Dir);
-        _pushes.Add(new PushGuess(thing, press.ToX, press.ToY, fx, fy, z, frame, glideTicks));
-        _replica.GuessPushed(press.ToX, press.ToY, fx, fy, z, press.Thing, frame + 1);
-        ShowPlace(thing);
-        return true;
-    }
-
-    /// <summary>Whether <see cref="OnPush"/> would guess the press of frame <paramref name="frame"/> pushing, guessing nothing (the drawn tick in progress).</summary>
-    public bool WouldPush(in MotionEvent press, int z, uint frame) => PushedBy(in press, z, frame) != 0;
-
-    // The thing the press pushes (0: none): a Pushable thing in the pressed cell, the cell beyond it open and no mob there.
-    private long PushedBy(in MotionEvent press, int z, uint frame)
-    {
-        // a window or a railing on the way stops the body before the thing behind it
-        if (!_replica.IsSolid(press.ToX, press.ToY, z) || _replica.FacesOf(press.ToX, press.ToY, z) != 0 && _replica.ShapeAt(press.ToX, press.ToY, z).IsPane(press.Thing))
-            return 0;
-        (int fx, int fy) = TileFaces.Neighbour(press.ToX, press.ToY, press.Dir);
-        if (TileFaces.IsFaceBlocked(_replica.CollisionView, press.ToX, press.ToY, z, press.Dir) || _replica.IsSolid(fx, fy, z) || _replica.ShapeAt(fx, fy, z).StopsThings)
-            return 0;
-        long thing = 0;
-        foreach (ReplicaEntity e in _replica.Entities)
-        {
-            if (e.HasPos && e.State.X == fx && e.State.Y == fy && e.State.Z == z)
-                return 0; // a mob beyond: the pushed thing's Move bumps it
-            if (thing == 0 && Pushable(e) && CellAt(e, frame) == (press.ToX, press.ToY, z))
-                thing = e.Id;
-        }
-        return thing;
-    }
-
-    // The thing drawn where its newest push guess moved it, else where the server has it.
-    private void ShowPlace(long thing)
-    {
-        PushGuess? newest = null;
-        foreach (PushGuess g in _pushes)
-            if (g.Thing == thing && (newest == null || g.Frame > newest.Value.Frame))
-                newest = g;
-        if (newest is PushGuess n)
-            _replica.GuessPlace(thing, n.ToX, n.ToY, n.Z, EntityGlide.TilePixels / Math.Max((ushort)1, n.GlideTicks));
-        else
-            _replica.ClearPlaceGuess(thing);
-    }
-
-    // Where a thing is for frame <paramref name="frame"/>: the cell the last earlier push guess moved it to, else the replica's.
-    private (int X, int Y, int Z) CellAt(ReplicaEntity e, uint frame)
-    {
-        EntityState server = e.ServerState;
-        (int X, int Y, int Z) cell = (server.X, server.Y, server.Z);
-        uint newest = 0;
-        foreach (PushGuess g in _pushes)
-        {
-            if (g.Thing == e.Id && g.Frame < frame && g.Frame >= newest)
-            {
-                newest = g.Frame;
-                cell = (g.ToX, g.ToY, g.Z);
-            }
-        }
-        return cell;
-    }
-
-    private static bool Pushable(ReplicaEntity e) => (e.ServerState.Flags & EntityFlags.Pushable) != 0;
-
     /// <summary>A private block arrived: the guesses the server has answered are dropped, so the replica's state shows.</summary>
     public void OnOwnState(OwnState own)
     {
-        for (int i = _pushes.Count - 1; i >= 0; i--)
-        {
-            PushGuess g = _pushes[i];
-            if (own.AckedSeq < g.Frame)
-                continue;
-            _replica.ClearPushGuess(g.FromX, g.FromY, g.ToX, g.ToY, g.Z, g.Frame + 1);
-            _pushes.RemoveAt(i);
-            ShowPlace(g.Thing);
-        }
         for (int i = _pending.Count - 1; i >= 0; i--)
         {
             Guess g = _pending[i];

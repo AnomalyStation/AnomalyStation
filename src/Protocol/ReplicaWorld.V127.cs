@@ -16,14 +16,17 @@ public sealed partial class ReplicaWorld
     /// <summary>The height of a level in subunits, as the server's (<see cref="MotionMath.LevelHeight"/>).</summary>
     public int LevelHeight => MotionMath.LevelHeight(_map?.WallHeightMillimetres ?? MapGrid.MinWallHeightMillimetres);
 
-    /// <summary>What is in the way of bodies on the cell: a guess that holds for <see cref="GuessFrame"/>, else the server's word; outside the map a wall.</summary>
-    public WalkTile ShapeAt(int x, int y, int z)
+    /// <summary>What is in the way of bodies on the cell: what is fixed there, and the loose things (version 133) where they stand.</summary>
+    public WalkTile ShapeAt(int x, int y, int z) => _loose.On(GroundAt(x, y, z), x, y, z);
+
+    // What is fixed on the cell: a guess that holds for GuessFrame, else the server's word; outside the map a wall.
+    private WalkTile GroundAt(int x, int y, int z)
     {
         if (!InMap(x, y, z))
             return WalkTile.Wall;
         int cell = CellIndex(x, y, z);
         if (GuessAt(cell) is { } guess)
-            return guess.Shape;
+            return guess;
         if (_coming.Count > 0 && _coming.TryGetValue(cell, out (WalkTile Shape, long Tick) coming) && TickOfFrame(GuessFrame) >= coming.Tick)
             return coming.Shape;
         return _shapeCells != null && _shapeCells[cell] > 0 ? _shapes[_shapeCells[cell] - 1] : WalkTile.Of(IsSolidServer(x, y, z), FacesOf(x, y, z));
@@ -88,34 +91,10 @@ public sealed partial class ReplicaWorld
 
     // ---- guesses ----
 
-    // What the client takes a cell for from a frame on: a door it opens, a crate it pushes away or onto it.
-    private readonly record struct CellGuess(uint From, WalkTile Shape, bool Solid);
+    // What the client takes a cell for from a frame on: that of a door it opens.
+    private readonly Dictionary<int, (uint From, WalkTile Shape)> _cellGuess = new();
 
-    private readonly Dictionary<int, List<CellGuess>> _cellGuess = new();
-
-    private void GuessCell(int x, int y, int z, in CellGuess guess)
-    {
-        int cell = CellIndex(x, y, z);
-        if (!_cellGuess.TryGetValue(cell, out List<CellGuess> guesses))
-            _cellGuess.Add(cell, guesses = new List<CellGuess>());
-        guesses.Add(guess);
-    }
-
-    private void DropCellGuesses(int x, int y, int z, Predicate<CellGuess> which)
-    {
-        int cell = CellIndex(x, y, z);
-        if (_cellGuess.TryGetValue(cell, out List<CellGuess> guesses) && guesses.RemoveAll(which) > 0 && guesses.Count == 0)
-            _cellGuess.Remove(cell);
-    }
-
-    // The newest guess that holds at GuessFrame: a cell that a pushed thing left and then came back onto is what the later push made it.
-    private CellGuess? GuessAt(int cell)
-    {
-        CellGuess? newest = null;
-        if (_cellGuess.Count > 0 && _cellGuess.TryGetValue(cell, out List<CellGuess> guesses))
-            foreach (CellGuess guess in guesses)
-                if (GuessFrame >= guess.From && (newest == null || guess.From >= newest.Value.From))
-                    newest = guess;
-        return newest;
-    }
+    // The guess that holds at GuessFrame; null for none.
+    private WalkTile GuessAt(int cell)
+        => _cellGuess.Count > 0 && _cellGuess.TryGetValue(cell, out (uint From, WalkTile Shape) guess) && GuessFrame >= guess.From ? guess.Shape : null;
 }

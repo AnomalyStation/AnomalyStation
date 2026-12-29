@@ -379,13 +379,27 @@ public class CodecFuzzTests
             e = e with { Light = RandomLight(rng) };
         if (rng.Next(3) == 0)
             e = e with { Flags = EntityFlags.Thrown };
+        if (rng.Next(4) == 0)
+            e = e with { Loose = RandomLoose(rng) };
         return e;
+    }
+
+    private static LooseBody RandomLoose(Random rng) => new((ushort)rng.Next(1, 3000), (byte)rng.Next(256), (ushort)rng.Next(65536));
+
+    private static TakenThing RandomThing(Random rng, long id, int z)
+    {
+        bool body = rng.Next(3) == 0;
+        var at = new MotionState { X = rng.Next(128, 255 * 256), Y = rng.Next(128, 255 * 256), Z = rng.Next(3) == 0 ? rng.Next(1, 17) : z, Height = rng.Next(3) == 0 ? rng.Next(-300, 600) : 0 };
+        if (rng.Next(3) == 0) (at.VelX, at.VelY, at.VelH) = (rng.Next(-40000, 40001), rng.Next(-40000, 40001), rng.Next(-40000, 1));
+        if (rng.Next(3) == 0) at.Slide = new Slide(rng.Next(128, 255 * 256), rng.Next(128, 255 * 256), (ushort)rng.Next(1, 20));
+        if (body) (at.Posture, at.Driver) = ((Posture)rng.Next(2), rng.Next(2) == 0 ? MotionDriver.ZeroG : MotionDriver.Grounded);
+        return new TakenThing(id, at, body ? (byte)rng.Next(1, 256) : (byte)0, body ? (ushort)rng.Next(65536) : (ushort)0, rng.Next(3) == 0, body && rng.Next(2) == 0);
     }
 
     private static readonly NetField[] ChangeableFields =
     {
         NetField.X, NetField.Y, NetField.Z, NetField.Dir, NetField.Name, NetField.GlideSize, NetField.LastMoveTick,
-        NetField.Pos, NetField.Yaw, NetField.Posture, NetField.Appearance, NetField.Light, NetField.Flags,
+        NetField.Pos, NetField.Yaw, NetField.Posture, NetField.Appearance, NetField.Light, NetField.Flags, NetField.Loose,
     };
 
     private static EntityChange RandomChange(Random rng, long id, long tick)
@@ -415,6 +429,7 @@ public class CodecFuzzTests
             Appearance = TableRef.Public((uint)rng.Next(0, 5000)),
             Light = rng.Next(4) == 0 ? LightState.None : RandomLight(rng),
             Flags = rng.Next(2) == 0 ? EntityFlags.Thrown : EntityFlags.None,
+            Loose = rng.Next(4) == 0 ? default : RandomLoose(rng),
         };
     }
 
@@ -496,6 +511,8 @@ public class CodecFuzzTests
                 VelX = rng.Next(-40000, 40001), VelY = rng.Next(-40000, 40001), Height = rng.Next(-300, 600), VelH = rng.Next(-40000, 1),
             };
             if (rng.Next(3) == 0) own.Motion = own.Motion with { Slide = new Slide(rng.Next(128, 255 * 256), rng.Next(128, 255 * 256), (ushort)rng.Next(1, 20)) };
+            long taken = 0;
+            for (int i = rng.Next(0, 4); i > 0; i--) own.Things.Add(RandomThing(rng, taken += rng.Next(1, 500000), own.Motion.Z));
             own.Params = new MotionParams((float)(rng.NextDouble() * 2), (float)(rng.NextDouble() * 0.5), rng.Next(2) == 0, (short)rng.Next(0, 10),
                 Feel: new MoveFeel((short)rng.Next(0, MoveFeel.MaxTicks + 1), (short)rng.Next(0, MoveFeel.MaxTicks + 1), (float)rng.NextDouble() * MoveFeel.MaxSlow, (float)rng.NextDouble() * MoveFeel.MaxSlow));
         }

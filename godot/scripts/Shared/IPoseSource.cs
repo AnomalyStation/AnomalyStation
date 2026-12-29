@@ -18,7 +18,7 @@ namespace Anomaly.Client.Shared;
 /// <param name="Posture">tg's body position and lying angle (Anomaly.Protocol.PostureBits): lying mobs are drawn on a floor-aligned quad (D104).</param>
 /// <param name="Rise">Metres above (below, negative) the level's floor: while the entity changes level (DV371, <see cref="LevelRise"/>), and how high a body's feet are.</param>
 /// <param name="Climb">How far it is drawn climbing a ladder, 0 to 1 (<see cref="LadderPull"/>).</param>
-/// <param name="OnFeet">A body: <paramref name="Rise"/> already has what it stands on (the stairs, a table) or how high it flies; any other thing is put onto the stairs under it by who draws it.</param>
+/// <param name="OnFeet">A body, or what flies: <paramref name="Rise"/> already has what it stands on (the stairs, a table) or how high it flies; any other thing is put onto the stairs under it by who draws it.</param>
 public readonly record struct RenderPose(float X, float Y, int Z, byte Dir, byte Yaw, byte Posture, float Rise = 0f, float Climb = 0f, bool OnFeet = false);
 
 /// <summary>
@@ -33,7 +33,4 @@ public interface IPoseSource
 
     /// <summary>The entity is not drawn any more.</summary>
     void Forget(long id) { }
-
-    /// <summary>The cell whose thing the own body presses on this frame and is taken to push (before the server's step shows it); null for none.</summary>
-    (int X, int Y, int Z)? PushedCell => null;
 }

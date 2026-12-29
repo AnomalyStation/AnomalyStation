@@ -149,7 +149,8 @@ public enum NetField : uint
     /// shoulders, a piggyback rider, a rider on a borg or a creature), 0 for none (<see cref="EntityState.Mount"/>). The client draws the rider
     /// on that mob, and the rider's own eye rides with it. Version 116: what carries the entity, read for every movable: the object a mob is
     /// buckled to as well (its posture's buckled bit says it is buckled: the mob is drawn where that object is), else the mob that pulls it
-    /// (tg's <c>pulledby</c>: it is drawn following that mob).
+    /// (tg's <c>pulledby</c>: it is drawn following that mob). Version 134 (DV2024): else the open crate or locker an item lies in, or the rolling table it lies on: it is
+    /// drawn in that. A mob on a rolling table names that too, and is drawn as far from it as it stands.
     /// </summary>
     Mount = 1 << 25,
 
@@ -166,8 +167,14 @@ public enum NetField : uint
     /// </summary>
     Radius = 1 << 27,
 
+    /// <summary>
+    /// Version 133: how a thing that nobody bolted down moves when somebody drags it or walks against it (<see cref="EntityState.Loose"/>), none for one that stays. Such a
+    /// thing has a position of its own (<see cref="Pos"/>) while it is not in the middle of its tile.
+    /// </summary>
+    Loose = 1 << 28,
+
     /// <summary>The bits a change mask may hold (version 103): every field but <see cref="Id"/>, <see cref="Type"/> and <see cref="OwnMob"/>.</summary>
-    Changeable = X | Y | Z | Dir | Name | GlideSize | LastMoveTick | Pos | Yaw | Posture | Appearance | Light | Flags | Flick | Animation | VisHost | Shot | Door | Ride | Tram | Flight | GasColour | Mount | VisChildren | Radius,
+    Changeable = X | Y | Z | Dir | Name | GlideSize | LastMoveTick | Pos | Yaw | Posture | Appearance | Light | Flags | Flick | Animation | VisHost | Shot | Door | Ride | Tram | Flight | GasColour | Mount | VisChildren | Radius | Loose,
 
     /// <summary>Every field (version 34).</summary>
     All = Id | Type | Changeable | OwnMob,

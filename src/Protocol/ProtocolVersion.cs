@@ -117,8 +117,7 @@ public static class ProtocolVersion
     /// Version 55 (M10x slice G6, DV216): tg's browse() pages, windows <see cref="Limits.BrowseUiWindowFirst"/> and up with the interface
     /// <see cref="Limits.BrowseUiInterface"/> (the page's HTML in pieces, drawn as tg's chat lines; tgui's pooled windows stop below them),
     /// and tg's Adminhelp window (an older client would show both as unknown windows).
-    /// Version 56: <see cref="EntityFlags.Pushable"/>, a dense obj a walking mob pushes, so the client predicts the push (an older client
-    /// would refuse the bit).
+    /// Version 56: an entity flag for a dense obj a walking mob pushes, so the client predicts the push (gone since version 133).
     /// Version 57 (D295): a ceiling cell carries one of tg's floor blocks (its turf type, a lattice or catwalk, the broken pick and
     /// the support) and the public-table picture tg would draw for it, in place of version 44's material, integrity and cover.
     /// Version 58 (D295): a ceiling cell also carries its lattice's damage (tg's integrity kept between hits).
@@ -310,7 +309,14 @@ public static class ProtocolVersion
     /// Version 132 (docs/ai/specs/protocol.md section 136; no new messages): bodies that fly move in three directions. A frame's wish, the own motion's flow and its drift have a
     /// part up or down, the push speed is exact (<see cref="Anomaly.Core.Motion.MotionParams.InertiaTilesPerTick"/>), and a tile's shape says that a flier goes through it to
     /// the level below (<see cref="Anomaly.Core.Motion.WalkTile.Through"/>).
-    public const ushort Current = 132;
+    /// Version 133 (docs/ai/specs/protocol.md section 137; MessagesV133.cs): loose things. A thing that nobody bolted down says how it moves (<see cref="NetField.Loose"/>), has
+    /// a position of its own while it is not in the middle of its tile, and the private block lists what the own body took along (<see cref="OwnBlock.Things"/>), so that the
+    /// client's prediction drags and pushes things by the server's step. Version 56's flag of what a mob pushes is gone.
+    /// Version 134 (docs/ai/specs/protocol.md section 138; no new bytes): the mount (<see cref="NetField.Mount"/>) of an item that nobody pulls names the open crate or locker it
+    /// lies in, or the rolling table it lies on, and the client draws it there; that of a mob the rolling table it stands on.
+    /// Version 135 (docs/ai/specs/protocol.md section 139; no new messages): a loose thing that the wind or a pull carries over the floor. Its flight says where it is, for the
+    /// client's prediction too, and its place comes with the end of that; what the own body took along has its <see cref="Anomaly.Core.Motion.Flow"/>.
+    public const ushort Current = 135;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

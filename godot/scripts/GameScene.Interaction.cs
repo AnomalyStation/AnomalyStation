@@ -2090,7 +2090,7 @@ public partial class GameScene
         if (_mouse.CursorMode || _hudLayer.HeldItem != 0 || !_hit.IsHit || _hit.Kind is not (TargetKind.Entity or TargetKind.Turf))
             return;
         ReplicaWorld replica = _feed.Replica;
-        long pulled = _session.Poses.PullTarget;
+        long pulled = _session.Prediction.Params.Pulling;
         if (replica != null && replica.TryGet(_feed.OwnEntity, out ReplicaEntity me) && MovePulledCarry.TargetOf(TileOf(me), (_hit.X, _hit.Y, _hit.Z)) is { } target)
         {
             // with nothing known pulled, or the pulled thing not in the replica: tg's one click on that tile, as before
@@ -2121,7 +2121,7 @@ public partial class GameScene
             _movePulled.Stop();
             return;
         }
-        long pulled = _session.Poses.PullTarget;
+        long pulled = _session.Prediction.Params.Pulling;
         (int X, int Y, int Z)? at = pulled != 0 && replica.TryGet(pulled, out ReplicaEntity thing) ? TileOf(thing) : null;
         if (_movePulled.Update(now, pulled, at, TileOf(me), _hudLayer.HeldItem == 0))
             SendMovePulledStep(_movePulled.Target);

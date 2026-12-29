@@ -867,23 +867,7 @@ public static partial class Codec
         {
             throw Bad("a push that is not active carries a way");
         }
-        // version 130 (DV357): what the wind and pulls carry the body along with: the ticks since the last knot and one (0: nothing does), then the speeds at the three knots
-        Flow flow = state.Flow;
-        if (flow.Active ? flow.Tick >= Flow.Period : flow != default)
-            throw Bad("a flow past its knot, or without a speed");
-        w.WriteByte(flow.Active ? (byte)(flow.Tick + 1) : (byte)0);
-        if (flow.Active)
-        {
-            w.WriteVarInt(flow.FromX);
-            w.WriteVarInt(flow.FromY);
-            w.WriteVarInt(flow.ToX);
-            w.WriteVarInt(flow.ToY);
-            w.WriteVarInt(flow.ThenX);
-            w.WriteVarInt(flow.ThenY);
-            w.WriteVarInt(flow.FromZ); // version 132: up
-            w.WriteVarInt(flow.ToZ);
-            w.WriteVarInt(flow.ThenZ);
-        }
+        WriteFlow(ref w, state.Flow); // version 130 (DV357)
 
         // version 120: the parameters follow only when they differ from the last ones sent (the packed byte's parameter bits are then unread)
         w.WriteByte(paramsOmitted ? (byte)0 : (byte)1);
@@ -1010,15 +994,7 @@ public static partial class Codec
                 throw Bad("a push that reaches over the map");
             state.Lurch = new Lurch(dirX, dirY, (ushort)reach, (byte)left, shoves);
         }
-        byte knot = r.ReadByte(); // version 130 (DV357)
-        if (knot > Flow.Period)
-            throw Bad("a flow past its knot");
-        if (knot != 0)
-        {
-            state.Flow = new Flow(ReadFlow(ref r), ReadFlow(ref r), ReadFlow(ref r), ReadFlow(ref r), ReadFlow(ref r), ReadFlow(ref r), (byte)(knot - 1), ReadFlow(ref r), ReadFlow(ref r), ReadFlow(ref r));
-            if (!state.Flow.Active)
-                throw Bad("a flow without a speed");
-        }
+        state.Flow = ReadFlow(ref r); // version 130 (DV357)
 
         byte hasParams = r.ReadByte(); // version 120
         if (hasParams > 1)
@@ -1166,8 +1142,39 @@ public static partial class Codec
         return (short)ticks;
     }
 
-    // Version 130: a flow's speed, in its units.
-    private static short ReadFlow(ref WireReader r)
+    // Version 130: what the wind and pulls carry a body along with: the ticks since the last knot and one (0: nothing does), then the speeds at the three knots.
+    private static void WriteFlow(ref WireWriter w, in Flow flow)
+    {
+        if (flow.Active ? flow.Tick >= Flow.Period : flow != default)
+            throw Bad("a flow past its knot, or without a speed");
+        w.WriteByte(flow.Active ? (byte)(flow.Tick + 1) : (byte)0);
+        if (!flow.Active)
+            return;
+        w.WriteVarInt(flow.FromX);
+        w.WriteVarInt(flow.FromY);
+        w.WriteVarInt(flow.ToX);
+        w.WriteVarInt(flow.ToY);
+        w.WriteVarInt(flow.ThenX);
+        w.WriteVarInt(flow.ThenY);
+        w.WriteVarInt(flow.FromZ); // version 132: up
+        w.WriteVarInt(flow.ToZ);
+        w.WriteVarInt(flow.ThenZ);
+    }
+
+    private static Flow ReadFlow(ref WireReader r)
+    {
+        byte knot = r.ReadByte();
+        if (knot > Flow.Period)
+            throw Bad("a flow past its knot");
+        if (knot == 0)
+            return default;
+        var flow = new Flow(ReadFlowSpeed(ref r), ReadFlowSpeed(ref r), ReadFlowSpeed(ref r), ReadFlowSpeed(ref r), ReadFlowSpeed(ref r), ReadFlowSpeed(ref r), (byte)(knot - 1),
+            ReadFlowSpeed(ref r), ReadFlowSpeed(ref r), ReadFlowSpeed(ref r));
+        return flow.Active ? flow : throw Bad("a flow without a speed");
+    }
+
+    // A flow's speed, in its units.
+    private static short ReadFlowSpeed(ref WireReader r)
     {
         long v = r.ReadVarInt();
         if (v < short.MinValue || v > short.MaxValue)

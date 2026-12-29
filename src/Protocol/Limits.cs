@@ -145,10 +145,11 @@ public static class Limits
     /// took and the server never does. 4 since the M2 integration: with a remote client's target depth of 2, a lost message followed by
     /// the next one's redundant frames and a clock nudge overflowed 3 (measured: 100 ms one way, 2 % loss, 12 x 60 s walks: 5
     /// corrections, 3 of them drops, at 3; 2 corrections and no drop at 4, 5 or 6). 8 since D331 (2026-11-14): with a latency varying
-    /// by two ticks the bursts overflowed 4 (one to four drops in 12 s, each a correction; none at 8). The input delay is the depth the
+    /// by two ticks the bursts overflowed 4 (one to four drops in 12 s, each a correction; none at 8). 20 since the clients walk on while the
+    /// server stalls: a second of their frames waits for it. The input delay is the depth the
     /// client's clock keeps (its target), not the cap: the cap only bounds a burst.
     /// </summary>
-    public const int MaxJitterBufferFrames = 8;
+    public const int MaxJitterBufferFrames = 20;
 
     /// <summary>How far ahead of the last applied frame a frame's seq may be before it is refused as forged (a strike): a minute of frames.</summary>
     public const int MaxInputSeqLead = 1200;
@@ -225,6 +226,9 @@ public static class Limits
 
     /// <summary>New shapes in one Delta (version 127).</summary>
     public const int MaxNewShapesPerDelta = 1024;
+
+    /// <summary>Things that one's own body took along (version 133, <see cref="OwnBlock.Things"/>).</summary>
+    public const int MaxTakenThings = 64;
 
     /// <summary>Turf types of the map's turf type table including the ones the Deltas add (<see cref="Delta.NewTurfTypes"/>); the same cap as a type table.</summary>
     public const int MaxTurfTypeEntries = MaxTypeTableEntries;

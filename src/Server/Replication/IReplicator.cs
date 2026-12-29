@@ -75,6 +75,9 @@ public readonly record struct PrivateInputs(int Session, long ClientId, long Own
 
     private readonly long _body;
 
+    /// <summary>Version 133: what the own body dragged or pushed lately (<see cref="OwnBlock.Things"/>), in increasing id order.</summary>
+    public IReadOnlyList<(long Id, MotionState State, MotionParams Params)> Things { get; init; } = [];
+
     /// <summary>Version 43: the own mob's access as the host last read it (tg's <c>get_access()</c>), null when it was never read.</summary>
     public IReadOnlyList<string> Access { get; init; }
 }

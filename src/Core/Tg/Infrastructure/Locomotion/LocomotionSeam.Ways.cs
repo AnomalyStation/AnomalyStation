@@ -76,10 +76,8 @@ public static partial class LocomotionSeam
         {
             if (seam.Sees(c).LetsThrough(x, y, z, thing))
                 return true;
-            IReadOnlyList<atom_movable> things = ShapeIndex.Of(world).WalkAt(x, y, z).Things;
-            if (thing == 0 || thing > things.Count)
+            if (ThingAt(world, x, y, z, thing) is not { } what)
                 return false;
-            atom_movable what = things[thing - 1];
             if (!_lets.TryGetValue(what.dm_id, out bool lets))
                 _lets[what.dm_id] = lets = Asks(what);
             return lets;

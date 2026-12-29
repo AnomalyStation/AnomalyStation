@@ -63,6 +63,9 @@ public interface ILocomotionView
 
     /// <summary>Version 127: the boxes in the way of bodies on the tile (<see cref="ShapeIndex.WalkAt"/>, MapGrid's shapes); a default member, as <see cref="FacesOf"/>.</summary>
     WalkTile ShapeAt(World world, int x, int y, int z) => ShapeIndex.Of(world).WalkAt(x, y, z).Boxes;
+
+    /// <summary>Version 133: where a thing is that nobody bolted down, and how it moves (<see cref="ShapeIndex.TryGetLoose"/>); false for one that stays.</summary>
+    bool TryGetLoose(World world, long id, out MotionState at, out MotionParams body) => ShapeIndex.Of(world).TryGetLoose(id, out at, out body);
 }
 
 /// <summary>
@@ -97,6 +100,13 @@ public sealed class NoLocomotionView : ILocomotionView
 
     /// <inheritdoc/>
     public bool IsSolid(World world, int x, int y, int z) => DenseSolidity.IsSolid(world, x, y, z);
+
+    /// <inheritdoc/>
+    public bool TryGetLoose(World world, long id, out MotionState at, out MotionParams body)
+    {
+        (at, body) = (default, default);
+        return false;
+    }
 }
 
 /// <summary>

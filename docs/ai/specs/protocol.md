@@ -238,7 +238,7 @@ frame bytes at most 31 (cap 64, `Limits.MaxMotionInputMessageBytes`), well under
 The host's input policy (a host rule, not core logic; the lead's M2 decision): the host takes one frame per tick from the jitter
 buffer; a taken frame whose wish and yaw equal the last one of the session is acknowledged (its seq goes into the private block)
 but is not recorded as a `Motion` command, since the locomotion seam keeps a mob's last frame; with no frame queued the last one
-repeats, and after half a second of that (10 ticks, `ActionLimits.MaxRepeatedFrameTicks`) the host takes an idle frame (no wish)
+repeats with the next seq, and after half a second of that (10 ticks, `ActionLimits.MaxRepeatedFrameTicks`) the host takes an idle frame (no wish)
 in its place, so a client that went silent stops instead of walking on until its connection times out (docs/ai/specs/apps.md 1.8).
 
 ```
@@ -657,7 +657,7 @@ deterministic, independent of the wall clock and replays exactly from `LoopbackO
 | private images | 64 in all and per list | codec, replica |
 | `ScreenEntry.Group` | 0 to 6 (`HudGroup`) | codec, replica |
 | input seq lead | 1200 frames past the last applied | the host (a forged seq is a strike) |
-| jitter buffer | 4 frames per session (`Limits.MaxJitterBufferFrames`; 3 until the M2 integration) | the host |
+| jitter buffer | 20 frames per session (`Limits.MaxJitterBufferFrames`) | the host |
 | resource table (public, or one session's private) | 65536 entries, 8192 bytes each (512 before version 104) | codec, replicator |
 | string table | 2^20 entries, 1024 bytes each (256 before version 18) | codec, replicator |
 | appearance table | 262144 entries (the Snapshot carries a table whole) | codec, replicator |
@@ -4305,18 +4305,51 @@ A change of level is part of the predicted step: the client steps through an ope
 
 Tests: `Protocol/ProtocolV132Tests`, `Protocol/ProtocolV51Tests`, `Protocol/ProtocolV50SpaceStepTests`, `Integration/LevelFlightGameplayTests`.
 
+## 137. Version 133 (loose things)
 
+No new messages. What nobody bolted down stands where it was pushed or dragged to, not in the middle of a tile, and moves by the same step as a body (DV2023, `real-3d-things.md`). It is not in the shape of its tile
+any more (version 127): the server sends what is fixed there, and each side adds the boxes of the loose things to it.
 
+- **An entity's loose body** (`LooseBody`): `[varuint shape] [u8 load] [varuint passes]`. The shape is a number of the table of shapes: one box, counted from the middle of the thing. The low seven bits of the load are
+  its weight, the ticks that a tile takes longer with it; the top one says that it goes along with one who walks against it. Then tg's pass flags of what it goes through. In an entity record it follows the byte of
+  entity flags when that has bit 8 (`Pushable` until now, which is gone). In a change it is a field of its own, `NetField.Loose` (bit 28), at the end; there a shape of 0 stands alone and says that the thing is not
+  loose any more. A shape past the table, or an entity record with bit 8 and a shape of 0, is malformed.
+- **Its place** is `Pos`, `Yaw` and the `Motion` messages, as for a body. A thing that comes to the middle of a tile, or that tg puts there, has none: a changed `Pos` of 0, 0 says so. The client then takes the middle of
+  the tile, and the place comes with `X`, `Y` and `Z` again. So the many things that nobody ever touched cost nothing.
+- **What the own body took along** (`OwnBlock.Things`) follows the byte of guess limits (version 122) when that has bit 128: `[count]`, at most 64 and not 0, and for each, in increasing id order:
+  `[varint id difference] [varint x - own x] [varint y - own y] [u8 parts]`, what the parts say, `[varint height]`. The parts: 1 another level than the own, `[varuint z]`; 2 it has a speed, three varints; 4 tg moved it
+  and it glides there, a place and `[varuint ticks]`; 8 it hangs in the air (`Floats`); 16 it lies; 32 it is a body (a person, a vehicle), `[u8 radius] [varuint passes]`; 64 that body goes through plastic flaps;
+  128 it is weightless. It is the state after the frame that the block acknowledges: the client puts each thing there and plays the later frames again. Everything pushed or dragged in the last two seconds is in the
+  list, unless somebody else took it since, or the person walks by themselves again. A level that is the own one, a flag for speeds, a slide or a radius that is not there, and a thing that is no body and goes through
+  flaps are malformed.
 
+A client no longer guesses pushes over the shapes of tiles; its guess of a door stays.
 
+Tests: `Protocol/ProtocolV133Tests`, `Integration/PushPredictionTests`, `Integration/PullPredictionTests`, `Integration/LooseThingGameplayTests`.
 
+## 138. Version 134 (what lies in an open crate)
 
+No new messages and no new bytes. The mount of an entity (`NetField.Mount`, version 116) may also be the open crate or locker that an item lies in, or the rolling table it lies on (DV2024): then it is no mob, and the
+item is not pulled. The client draws the item in it, at the place and the height where it draws that. An item with a mount has no place and no flight of its own.
 
+A mob that is not pulled or buckled names the rolling table it stands or lies on. It keeps its place, and is drawn as far from the table's drawn place as the two are apart by the server's word at one and the same tick:
+whoever drags the table sees it by their own prediction, and who is on it sees themself ahead of it.
 
+Tests: `Integration/LooseThingGameplayTests`.
 
+## 139. Version 135 (loose things in the wind)
 
+No new messages. The wind and pulls carry a loose thing by its own box from where it stands (DV2025), and its client has to know where that is while it slides.
 
+- **Its place while it slides.** A loose thing with a flight that moves (`NetField.Flight`, version 81) sends no `Pos` and no `Motion`: the flight says where it is, for the drawing and for collisions. When the flight ends,
+  the place comes in the same change as the flight's `None` (`Pos` and `Yaw`; 0, 0 when it stands in the middle of its tile). Then a `Motion` of an earlier tick is dropped, as after every changed `Pos`. The old flight is
+  drawn up to the moment within that tick at which it came closest to the new place: a thing is not drawn into the wall that stopped it, nor short of it.
+- **What the own body took along** (section 137): its speeds (part 2) are followed by its flow, the bytes of the own motion's (version 130): `[u8 ticks since the knot + 1, 0 for none]` and nine varints. The part is there when
+  it has a speed or a flow; with neither it is malformed.
+- **Foretelling.** The client carries every loose thing on that slides within 8 tiles of the own body, until it is 14 tiles away: it takes its place and speed out of the flight at the tick of the block, and steps it in every frame it
+  plays again. Nothing on the wire says so.
 
+Tests: `Protocol/ProtocolV135Tests`, `Client/Play/ArcPoseTests`, `Integration/LooseThingGameplayTests.Wind`.
 
 
 

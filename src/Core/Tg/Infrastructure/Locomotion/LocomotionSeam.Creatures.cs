@@ -689,11 +689,14 @@ public static partial class LocomotionSeam
         {
             if (Dm.truthy(Dm.bitand(Mob.movement_type, PHASING)))
                 return true;
-            if (thing == 0 || MapView.TurfAt(world, x, y, z) is not { } cell)
-                return false;
-            IReadOnlyList<atom_movable> things = ShapeIndex.Of(world).WalkAt(x, y, z).Things;
-            return thing <= things.Count && !BlocksFace(things[thing - 1]) && Lets(things[thing - 1], cell);
+            return MapView.TurfAt(world, x, y, z) is { } cell && ThingAt(world, x, y, z, thing) is { } what && !BlocksFace(what) && Lets(what, cell);
         }
+
+        public long LooseAt(int x, int y, int z, byte thing) => all.LooseAt(x, y, z, thing);
+
+        public bool TryGetThing(long id, out MotionState state, out MotionParams parameters) => all.TryGetThing(id, out state, out parameters);
+
+        public void PutThing(long id, in MotionState state) => all.PutThing(id, in state);
 
         public TileEdges EdgesOf(int x, int y, int z) => all.EdgesOf(x, y, z);
 

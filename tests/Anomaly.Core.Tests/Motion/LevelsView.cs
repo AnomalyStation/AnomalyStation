@@ -19,10 +19,10 @@ internal sealed class LevelsView(int levels = 3, int size = 20) : ICollisionView
     }
 
     /// <summary>Puts a box on a tile, beside what is there: subunits from the tile's middle and from the floor.</summary>
-    public LevelsView Box(int x, int y, int z, int top, int west = -128, int south = -128, int east = 128, int north = 128, BoxKind kind = BoxKind.None, int bottom = 0)
+    public LevelsView Box(int x, int y, int z, int top, int west = -128, int south = -128, int east = 128, int north = 128, BoxKind kind = BoxKind.None, int bottom = 0, ushort passes = 0)
     {
         WalkTile there = this[x, y, z];
-        var box = new WalkBox((short)west, (short)south, (short)east, (short)north, (short)bottom, (short)top, Kind: kind, Thing: (byte)(there.All.Length + 1));
+        var box = new WalkBox((short)west, (short)south, (short)east, (short)north, (short)bottom, (short)top, passes, kind, Thing: (byte)(there.All.Length + 1));
         this[x, y, z] = new WalkTile([.. there.All, box], there.Open, there.Rise, there.Through);
         return this;
     }
@@ -56,7 +56,20 @@ internal sealed class LevelsView(int levels = 3, int size = 20) : ICollisionView
         return Hole(x, y, z + 1);
     }
 
-    public WalkTile ShapeAt(int x, int y, int z) => this[x, y, z];
+    /// <summary>The loose things, which come on top of what is on the tiles.</summary>
+    public LooseThings Loose { get; } = new();
+
+    public WalkTile ShapeAt(int x, int y, int z) => Loose.On(this[x, y, z], x, y, z);
+
+    public long LooseAt(int x, int y, int z, byte thing) => Loose.At(x, y, z, thing);
+
+    public bool TryGetThing(long id, out MotionState state, out MotionParams parameters) => Loose.TryGet(id, out state, out parameters);
+
+    public void PutThing(long id, in MotionState state)
+    {
+        Loose.TryGet(id, out _, out MotionParams parameters);
+        Loose.Put(id, in state, in parameters);
+    }
 
     public bool IsLinkedBelow(int z) => z > 1 && z <= levels;
 

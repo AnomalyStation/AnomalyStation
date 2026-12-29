@@ -45,20 +45,23 @@ public sealed class OutputSeam
 
     /// <summary>
     /// <paramref name="thing"/> was made or moved: an item that is on a tile with a solid thing it cannot pass is looked at again a tick later (once a hand,
-    /// a stack or a bag had its chance to take it) and moved off if it is still there.
+    /// a stack or a bag had its chance to take it) and moved off if it is still there. Into an open crate or locker there it may have come, or out of it
+    /// (<paramref name="from"/>) as that opened: it lies in that then (<see cref="LocomotionSeam.NoteInto"/>).
     /// </summary>
-    public static void NoteArrived(atom_movable thing)
+    public static void NoteArrived(atom_movable thing, atom from = null)
     {
         if (thing is not obj_item item || item.loc is not turf here || Dm.truthy(item.throwing) || Dm.truthy(item.anchored) || World.Current == null)
             return; // an anchored item (a wall's intercom) stays where it is fixed
+        if (item.dm_lies_in != null && ReferenceEquals(item.dm_lies_in.loc, here))
+            return; // it goes along with that
         bool solid = false;
         foreach (atom_movable a in Dm.each<atom_movable>(here))
         {
-            if (MayBlock(a, item))
-            {
-                solid = true;
-                break;
-            }
+            if (LocomotionSeam.Carries(a))
+                LocomotionSeam.NoteInto(item, a, put: a == from || a is obj_structure_table);
+            if (a is obj_structure_stairs)
+                FlightSeam.SlipOff(item);
+            solid = solid || MayBlock(a, item);
         }
         if (!solid)
             return;

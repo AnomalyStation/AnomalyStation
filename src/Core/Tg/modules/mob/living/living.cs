@@ -50,6 +50,8 @@ public partial class mob_living : mob
                 offset = GRAB_PIXEL_SHIFT_NECK;
                 break;
         }
+        if (LocomotionSeam.IsOnRope(this, mob_to_set))
+            offset = 0; // DEVIATION(DV2023): on the rope their body is that near already, and it is drawn where it is
         await mob_to_set.setDir(get_dir(mob_to_set, this));
         float dir_filter = Dm.num(mob_to_set.dir);
         if (Dm.truthy(ISDIAGONALDIR(dir_filter)))
@@ -564,6 +566,13 @@ public partial class mob_living : mob
         //               in get_step(W, dir_to_target)) { now_pushing = FALSE; return } }
         // GAP(M3): /obj/structure/window is not declared (windows come with the map, M3), so no AM is one and the test is
         // FALSE; the block is translated with the type.
+        // DEVIATION(DV2023): a body walks on against a loose thing and takes it along
+        if (LocomotionSeam.PushesAlong(this, AM))
+        {
+            AM.add_fingerprint(this);
+            now_pushing = FALSE;
+            return null;
+        }
         if (pulling == AM)
             await stop_pulling();
         object current_dir = null;

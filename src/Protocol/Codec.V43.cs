@@ -86,7 +86,9 @@ public static partial class Codec
         WriteOwnV78(ref w, own); // version 78
         if ((own.GuessLimits & ~OwnGuessLimits.All) != 0)
             throw Bad("a private block's guess limits set bits that are not defined");
-        w.WriteByte((byte)own.GuessLimits); // version 122
+        w.WriteByte((byte)((byte)own.GuessLimits | (own.Things.Count > 0 ? OwnV133Things : 0))); // version 122
+        if (own.Things.Count > 0)
+            WriteThings(ref w, own);
     }
 
     private static void ReadOwnV43(ref WireReader r, OwnBlock own)
@@ -103,10 +105,12 @@ public static partial class Codec
         own.HandsBlocked = (flags & OwnV89HandsBlocked) != 0; // version 89
         ReadOwnV78(ref r, own, flags); // version 78
         byte limits = r.ReadByte(); // version 122
-        if ((limits & ~(byte)OwnGuessLimits.All) != 0)
+        if ((limits & ~((byte)OwnGuessLimits.All | OwnV133Things)) != 0)
             throw Bad("a private block's guess limits set bits that are not defined");
-        own.GuessLimits = (OwnGuessLimits)limits;
+        own.GuessLimits = (OwnGuessLimits)(limits & ~OwnV133Things);
+        if ((limits & OwnV133Things) != 0)
+            ReadThings(ref r, own);
     }
 
-    private static long MaxOwnV43Bytes(OwnBlock own) => 5 + 1 + (own.Access == null ? 0 : MaxAccessListBytes(own.Access)) + (own.Eye == null ? 0 : 10) + MaxOwnV78Bytes(own) + 1; // version 122: the guess limits
+    private static long MaxOwnV43Bytes(OwnBlock own) => 5 + 1 + (own.Access == null ? 0 : MaxAccessListBytes(own.Access)) + (own.Eye == null ? 0 : 10) + MaxOwnV78Bytes(own) + 1 + 5 + own.Things.Count * (long)MaxThingBytes; // version 122: the guess limits, 133: the taken things
 }

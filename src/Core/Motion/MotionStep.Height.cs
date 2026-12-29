@@ -83,15 +83,22 @@ public static partial class MotionStep
         // A tick of falling, down to what is under the feet. Where the floor is missing it goes on below it: the body falls to the level below (ChangeLevel).
         public readonly void Fall(ref MotionState state)
         {
-            int carried = Math.Max(SlopeAt(_view, X, Y, _z), TopAt(_view, X, Y, _z, _radius, Height, in _parameters, _lying));
-            // (over a bed, but lower than its top: it stands there, and the next tick takes it up)
-            carried = Math.Max(carried, Math.Min(Height, LiftAt(_view.ShapeAt(MotionMath.TileOf(X), MotionMath.TileOf(Y), _z), X, Y, in _parameters)));
+            int carried = Under(_view, X, Y, _z, Height, _radius, in _parameters, _lying);
             state.VelH -= Gravity;
             state.Height = Height + (state.VelH >> 8);
             if (state.Height <= carried && (carried > 0 || !_view.ShapeAt(MotionMath.TileOf(X), MotionMath.TileOf(Y), _z).Open))
                 (state.Height, state.VelH) = (carried, 0);
         }
     }
+
+    // How high what is right under a body in the air is, no higher than its feet are. (Over a bed, but lower than its top: it stands there, and the next tick takes it up.)
+    private static int Under(ICollisionView view, int x, int y, int z, int height, int radius, in MotionParams parameters, bool lying)
+        => Math.Max(Math.Max(SlopeAt(view, x, y, z), TopAt(view, x, y, z, radius, height, in parameters, lying)),
+            Math.Min(height, LiftAt(view.ShapeAt(MotionMath.TileOf(x), MotionMath.TileOf(y), z), x, y, in parameters)));
+
+    /// <summary>Whether nothing is under a loose thing that is over the floor and does not fall: what held it up is gone.</summary>
+    public static bool Hangs(ICollisionView view, in MotionState state, in MotionParams parameters)
+        => state.Height > 0 && state.VelH == 0 && state.Height > Under(view, state.X, state.Y, state.Z, state.Height, Math.Max(1, RadiusSubunits(parameters.Radius)), in parameters, lying: false);
 
     // The highest top under any part of a body that is no higher than `limit`; 0, the floor, when there is none. What is as high as a level carries nobody.
     private static int TopAt(ICollisionView view, int x, int y, int z, int radius, int limit, in MotionParams parameters, bool lying, BoxKind kind = BoxKind.None)
@@ -103,18 +110,20 @@ public static partial class MotionStep
             for (int tx = MotionMath.TileOf(x - radius); tx <= MotionMath.TileOf(x + radius); tx++)
                 foreach (ref readonly WalkBox box in view.ShapeAt(tx, ty, z).Boxes)
                     if (box.Top > top && box.Top <= limit && box.Top < WalkTile.Full && (box.Kind & kind) == kind && Holds(in box, in parameters, lying)
-                        && Obstacle.Of(in box, tx, ty).Distance2(x, y) < (long)radius * radius && !view.LetsThrough(tx, ty, z, box.Thing))
+                        && Obstacle.Of(in box, tx, ty).Distance2(x, y) < (long)radius * radius && !view.LetsThrough(tx, ty, z, box.Thing)
+                        && (parameters.Cargo.Id == 0 || box.Thing < WalkTile.Loose || kind == BoxKind.None && view.LooseAt(tx, ty, z, box.Thing) != parameters.Cargo.Id))
                         top = box.Top;
         return top;
     }
 
     // How high what is under the middle of a body lifts it (WalkTile.LiftAt).
     private static int LiftAt(WalkTile tile, int x, int y, in MotionParams parameters)
-        => tile.LiftAt(x - MotionMath.TileOf(x) * MotionMath.SubunitsPerTile, y - MotionMath.TileOf(y) * MotionMath.SubunitsPerTile, parameters.Passes);
+        => tile.LiftAt(x - MotionMath.TileOf(x) * MotionMath.SubunitsPerTile, y - MotionMath.TileOf(y) * MotionMath.SubunitsPerTile, parameters.Passes, parameters.Cargo.Id != 0);
 
     /// <summary>
     /// How high a body stands at a point it is put to and did not walk to: on the flight of stairs there, on top of what one climbs (<see cref="BoxKind.Climbed"/>) or of a
-    /// bed (<see cref="BoxKind.Low"/>), else on the floor. One who goes through things is on the floor.
+    /// bed (<see cref="BoxKind.Low"/>), else on the floor. One who goes through things is on the floor. A loose thing stands on a table, but not on another loose one that it
+    /// shares its tile with.
     /// </summary>
     public static int RestHeight(ICollisionView view, int x, int y, int z, in MotionParams parameters, bool lying = false)
     {

@@ -36,7 +36,7 @@ public sealed partial class ReplicaWorld
     public uint GuessFrame { get; set; }
 
     /// <summary>Whether any guess is laid over the server's state.</summary>
-    public bool HasGuesses => _screenGuess.Count > 0 || _hidden.Count > 0 || _doorGuess.Count > 0 || _cellGuess.Count > 0 || _placeGuess.Count > 0;
+    public bool HasGuesses => _screenGuess.Count > 0 || _hidden.Count > 0 || _doorGuess.Count > 0 || _cellGuess.Count > 0;
 
     // ---- the client's own table entries ----
 
@@ -125,6 +125,7 @@ public sealed partial class ReplicaWorld
     {
         if (!_byId.TryGetValue(id, out ReplicaEntity entity) || !_hidden.Add(id))
             return;
+        _bodiesKnown = false;
         Despawned?.Invoke(entity);
     }
 
@@ -133,6 +134,7 @@ public sealed partial class ReplicaWorld
     {
         if (!_hidden.Remove(id))
             return;
+        _bodiesKnown = false;
         if (_byId.TryGetValue(id, out ReplicaEntity entity))
             Spawned?.Invoke(entity);
     }
@@ -152,7 +154,7 @@ public sealed partial class ReplicaWorld
             return;
         _doorGuess[door] = new DoorGuess(door, x, y, z, passableFrom);
         ClearPassable(x, y, z);
-        GuessCell(x, y, z, new CellGuess(passableFrom, ShapeAt(x, y, z).Opened(), false));
+        _cellGuess[CellIndex(x, y, z)] = (passableFrom, GroundAt(x, y, z).Opened());
     }
 
     /// <summary>The guessed icon state of a door (<see cref="DoorOpeningState"/>), or null when none is guessed.</summary>
@@ -173,7 +175,7 @@ public sealed partial class ReplicaWorld
     public void ClearPassable(int x, int y, int z)
     {
         if (_map != null && !IsOutsideMap(x, y, z))
-            DropCellGuesses(x, y, z, guess => !guess.Solid);
+            _cellGuess.Remove(CellIndex(x, y, z));
     }
 
     /// <summary>Whether the server's state (without the guesses) has the cell blocking capsules.</summary>
@@ -184,50 +186,6 @@ public sealed partial class ReplicaWorld
         int i = CellIndex(x, y, z);
         return _solid != null && (_solid[i >> 3] & (1 << (i & 7))) != 0;
     }
-
-    // ---- guessed pushes ----
-
-    /// <summary>
-    /// A thing the own capsule pushed (tg's PushAM) from cell (<paramref name="fromX"/>, <paramref name="fromY"/>) to (<paramref name="toX"/>,
-    /// <paramref name="toY"/>) on level <paramref name="z"/>: for the frames from <paramref name="from"/> on its boxes (those of the first cell with
-    /// the number <paramref name="thing"/>) are on the second (<see cref="ShapeAt"/>, <see cref="IsSolid"/>), until <see cref="ClearPushGuess"/>.
-    /// </summary>
-    public void GuessPushed(int fromX, int fromY, int toX, int toY, int z, byte thing, uint from)
-    {
-        if (_map == null || IsOutsideMap(fromX, fromY, z) || IsOutsideMap(toX, toY, z))
-            return;
-        WalkTile left = ShapeAt(fromX, fromY, z);
-        GuessCell(toX, toY, z, new CellGuess(from, ShapeAt(toX, toY, z).With(left, thing), true));
-        GuessCell(fromX, fromY, z, new CellGuess(from, left.Without(thing), false));
-    }
-
-    /// <summary>Drops a push guess of <see cref="GuessPushed"/> (each cell's only when a later guess has not replaced it).</summary>
-    public void ClearPushGuess(int fromX, int fromY, int toX, int toY, int z, uint from)
-    {
-        if (_map == null || IsOutsideMap(fromX, fromY, z) || IsOutsideMap(toX, toY, z))
-            return;
-        DropCellGuesses(fromX, fromY, z, guess => guess.From == from && !guess.Solid);
-        DropCellGuesses(toX, toY, z, guess => guess.From == from && guess.Solid);
-    }
-
-    private readonly Dictionary<long, (int X, int Y, int Z, float GlideSize)> _placeGuess = new();
-
-    /// <summary>
-    /// Version 56: shows entity <paramref name="id"/> on the cell (<paramref name="x"/>, <paramref name="y"/>, <paramref name="z"/>), gliding there at
-    /// <paramref name="glideSize"/> (<see cref="ReplicaEntity.State"/>; <see cref="ReplicaEntity.ServerState"/> keeps the server's), until
-    /// <see cref="ClearPlaceGuess"/>: a thing the own capsule pushed.
-    /// </summary>
-    public void GuessPlace(long id, int x, int y, int z, float glideSize) => _placeGuess[id] = (x, y, z, glideSize);
-
-    /// <summary>Drops the place guess of entity <paramref name="id"/>: the server's place shows again.</summary>
-    public void ClearPlaceGuess(long id) => _placeGuess.Remove(id);
-
-    internal bool HasPlaceGuesses => _placeGuess.Count > 0;
-
-    internal EntityState Guessed(in EntityState state)
-        => _placeGuess.TryGetValue(state.Id, out var at) && (at.X, at.Y, at.Z) != (state.X, state.Y, state.Z)
-            ? state with { X = at.X, Y = at.Y, Z = at.Z, PosX = at.X * MotionMath.SubunitsPerTile, PosY = at.Y * MotionMath.SubunitsPerTile, Height = 0, GlideSize = at.GlideSize }
-            : state;
 
     // A Snapshot (a resynchronisation) drops every guess: the hidden entities it still has come back, the guessed screen entries show the server's.
     private void ResetGuesses()
@@ -240,7 +198,6 @@ public sealed partial class ReplicaWorld
         _hidden.Clear();
         _doorGuess.Clear();
         _cellGuess.Clear();
-        _placeGuess.Clear();
         foreach (long id in hidden)
             if (_byId.TryGetValue(id, out ReplicaEntity entity))
                 Spawned?.Invoke(entity);

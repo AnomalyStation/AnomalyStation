@@ -168,6 +168,14 @@ public partial class obj_structure_table : obj_structure
         update_appearance();
         is_flipped = FALSE;
         flip_thrown.Clear(); // DEVIATION(DV420)
+        top_turned();
+    }
+
+    // DEVIATION(DV420): what is bolted down on the table's tile stands on its top, or on the floor when the table is flipped over: its shape goes with it
+    private void top_turned()
+    {
+        foreach (obj thing in Dm.each<obj>(loc))
+            ShapeIndex.Of(World.Current).Changed(thing);
     }
 
     //proc that removes elements present in now-flipped tables
@@ -234,6 +242,7 @@ public partial class obj_structure_table : obj_structure
         QUEUE_SMOOTH_NEIGHBORS(this);
 
         is_flipped = TRUE;
+        top_turned();
     }
 
     // tg: code/game/objects/structures/tables_racks.dm:206
@@ -573,6 +582,7 @@ public partial class obj_structure_table_rolling : obj_structure_table
         base.AfterPutItemOnTable(thing, user);
         LAZYADD(ref attached_items, thing);
         RegisterSignal(thing, COMSIG_MOVABLE_MOVED, nameof(on_item_moved));
+        LocomotionSeam.NoteInto(thing, this, put: true); // DEVIATION(DV2024): from now on it rolls with the table
     }
 
     /// Handles cases where any attached item moves, with or without the table. If we get picked up or anything, unregister the signal so we don't move with the table after removal from the surface.
@@ -596,11 +606,15 @@ public partial class obj_structure_table_rolling : obj_structure_table
         if (loc == null) // aw hell naw
             return dot;
 
-        foreach (mob_living living_mob in Dm.each<mob_living>(old_loc.contents)) //Kidnap everyone on top
-            await living_mob.forceMove(loc);
+        if (!LocomotionSeam.IsSettling(this)) // DEVIATION(DV2024): who drags or pushes it took them along already
+            foreach (mob_living living_mob in Dm.each<mob_living>(old_loc.contents)) //Kidnap everyone on top
+                if (LocomotionSeam.IsOnTop(living_mob)) // DEVIATION(DV2024): not who stands beside it, the one who drags it least of all
+                    await living_mob.forceMove(loc);
 
         foreach (atom_movable attached_movable in Dm.each<atom_movable>(attached_items))
         {
+            if (attached_movable.dm_lies_in == this) // DEVIATION(DV2024): it goes along by itself
+                continue;
             if (!Dm.truthy(await attached_movable.Move(loc))) // weird
                 clear_item_reference(attached_movable as obj_item); // we check again in on_item_moved() just in case something's wacky tobaccy
         }

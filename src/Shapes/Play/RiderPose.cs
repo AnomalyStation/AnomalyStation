@@ -60,4 +60,17 @@ public static class RiderPose
 
     /// <summary>The mob <paramref name="rider"/>'s state names as its mount (version 103), when the posture says it is buckled; 0 for none.</summary>
     public static long MountId(in EntityState rider) => PostureBits.IsBuckled(rider.Posture) && rider.Mount != rider.Id ? rider.Mount : 0;
+
+    /// <summary>
+    /// The open crate or locker an item lies in, or the rolling table it lies on (version 134), 0 for none: what its state names as its mount is that when it is no mob, which
+    /// would be the one who pulls it.
+    /// </summary>
+    public static long LiesIn(ReplicaEntity item, ReplicaWorld world)
+        => item.State.Mount != 0 && !IsMob(item) && world.TryGet(item.State.Mount, out ReplicaEntity mount) && !IsMob(mount) ? mount.Id : 0;
+
+    /// <summary>The rolling table that a mob stands or lies on, 0 for none: its mount when that is no mob and it is not buckled to it.</summary>
+    public static long StandsOn(ReplicaEntity who, ReplicaWorld world)
+        => who.State.Mount != 0 && IsMob(who) && !PostureBits.IsBuckled(who.State.Posture) && world.TryGet(who.State.Mount, out ReplicaEntity mount) && !IsMob(mount) ? mount.Id : 0;
+
+    private static bool IsMob(ReplicaEntity entity) => entity.TypePath?.StartsWith("/mob", StringComparison.Ordinal) != false;
 }

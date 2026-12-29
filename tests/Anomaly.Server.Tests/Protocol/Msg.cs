@@ -137,6 +137,7 @@ internal static class Msg
         Assert.Equal(e.ActionsDone, a.ActionsDone); // version 43
         Assert.Equal(e.HandsBlocked, a.HandsBlocked); // version 89
         Assert.Equal(e.GuessLimits, a.GuessLimits); // version 122
+        Assert.Equal(e.Things, a.Things); // version 133
         Assert.Equal(e.MeleeCooldownMs, a.MeleeCooldownMs); // version 95
         Assert.Equal(e.Access, a.Access);
         Assert.Equal(e.Eye, a.Eye); // version 51
@@ -217,6 +218,7 @@ internal static class Msg
             if ((e.Mask & NetField.GasColour) != 0) Assert.Equal(e.GasColour, a.GasColour); // version 102
             if ((e.Mask & NetField.Mount) != 0) Assert.Equal(e.Mount, a.Mount); // version 103
             if ((e.Mask & NetField.Radius) != 0) Assert.Equal(e.Radius, a.Radius); // version 126
+            if ((e.Mask & NetField.Loose) != 0) Assert.Equal(e.Loose, a.Loose); // version 133
         }
     }
 

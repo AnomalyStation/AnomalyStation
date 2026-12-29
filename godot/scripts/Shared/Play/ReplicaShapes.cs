@@ -11,12 +11,16 @@ namespace Anomaly.Client.Shared;
 /// <summary>What the shapes library asks about a thing, read from what the server sent of it (<see cref="AtomShapes"/> reads the same from the server's atoms).</summary>
 public static class ReplicaShapes
 {
+    // The icon of every table that is flipped over (tables_racks.dm flip_table).
+    private const string FlippedTables = "icons/obj/flipped_tables.dmi";
+
     /// <summary>What the placement asks about a thing.</summary>
     public static PlanEntity PlanOf(ReplicaWorld replica, ReplicaEntity e)
     {
         EntityState s = e.State;
         return replica.TryGetAppearance(s.Appearance, out AppearanceEntry look)
-            ? new PlanEntity(e.Id, e.TypePath, s.X, s.Y, s.Z, s.Dir, s.Appearance, look.PixelX, look.PixelY, s.Light, replica.ResolveString(look.IconState), look.Plane, look.Layer)
+            ? new PlanEntity(e.Id, e.TypePath, s.X, s.Y, s.Z, s.Dir, s.Appearance, look.PixelX, look.PixelY, s.Light, replica.ResolveString(look.IconState), look.Plane, look.Layer,
+                PropKinds.IsTable(e.TypePath) && replica.ResolveResource(look.Icon) == FlippedTables)
             : new PlanEntity(e.Id, e.TypePath, s.X, s.Y, s.Z, s.Dir, s.Appearance, 0, 0, s.Light, null);
     }
 

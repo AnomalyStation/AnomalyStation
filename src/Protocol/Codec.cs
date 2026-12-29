@@ -54,8 +54,8 @@ public static partial class Codec
     private const int MinTurfRunBytes = 2;
 
     // The most bytes one list item takes, for the size estimates (ids at 10 bytes, every count at its widest).
-    private const int MaxEntityStateFixedBytes = 10 + 5 + 5 + 5 + 5 + 1 + 10 + 4 + 10 + 1 + 2 + 2 + 1 + 1 + 5 + MaxLightBytes + 1 + 5 + 10 + 10 + MaxShotBytes + MaxRideBytes + MaxTramBytes + MaxFlightBytes + 5 + 10 + 1;
-    private const int MaxEntityChangeFixedBytes = 10 + 5 + 5 + 5 + 5 + 1 + 10 + 4 + 10 + 2 + 2 + 1 + 1 + 5 + MaxLightBytes + 1 + 10 + MaxShotBytes + MaxRideBytes + MaxTramBytes + MaxFlightBytes + 5 + 10 + 1;
+    private const int MaxEntityStateFixedBytes = MaxLooseBytes + 10 + 5 + 5 + 5 + 5 + 1 + 10 + 4 + 10 + 1 + 2 + 2 + 1 + 1 + 5 + MaxLightBytes + 1 + 5 + 10 + 10 + MaxShotBytes + MaxRideBytes + MaxTramBytes + MaxFlightBytes + 5 + 10 + 1;
+    private const int MaxEntityChangeFixedBytes = MaxLooseBytes + 10 + 5 + 5 + 5 + 5 + 1 + 10 + 4 + 10 + 2 + 2 + 1 + 1 + 5 + MaxLightBytes + 1 + 10 + MaxShotBytes + MaxRideBytes + MaxTramBytes + MaxFlightBytes + 5 + 10 + 1;
     private const int MaxDespawnBytes = 10;
     private const int MaxTurfRunBytes = 5 + 5;
 
@@ -943,7 +943,7 @@ public static partial class Codec
     // [u8 flags: bit 0 capsule (position), bit 1 posture, bit 2 light, bit 3 entity flags (version 4); the rest zero]
     //     if capsule: [u16 posX] [u16 posY] [u8 yaw] [u8 radius] (version 126)       if posture: [u8 posture]
     // [varuint appearance]   (a public table index, 0 for none)
-    //     if light: a light      if entity flags: [u8 EntityFlags, not 0]
+    //     if light: a light      if entity flags: [u8 EntityFlags, bit 3 for a loose body (version 133), not 0] and the loose body
     // version 8: flags bit 4, a flick; version 9: bit 5, an animation; version 10: bit 6, a visual: [varuint host id, 0 for its turf]
     // version 34: bit 7, a shot (Codec.V34.cs)
 
@@ -964,7 +964,7 @@ public static partial class Codec
             w.WriteSingle(e.GlideSize);
             WriteMoveTick(ref w, e.LastMoveTick, tick);
             CheckEntityFlags(e.Flags);
-            w.WriteByte((byte)((e.HasPos ? 1 : 0) | (e.Posture != 0 ? 2 : 0) | (e.Light.IsNone ? 0 : 4) | (e.Flags != EntityFlags.None ? 8 : 0) | (e.FlickAppearance.IsNone ? 0 : 16) | (e.Animation == null ? 0 : 32) | (e.IsVisual ? 64 : 0) | (e.Shot.HasValue || e.Door != null || !e.Ride.IsNone || !e.Tram.IsNone || !e.Flight.IsNone || e.GasColour != 0 || e.Mount != 0 || HasChildren(e.VisChildren) ? 128 : 0)));
+            w.WriteByte((byte)((e.HasPos ? 1 : 0) | (e.Posture != 0 ? 2 : 0) | (e.Light.IsNone ? 0 : 4) | (e.Flags != EntityFlags.None || !e.Loose.IsNone ? 8 : 0) | (e.FlickAppearance.IsNone ? 0 : 16) | (e.Animation == null ? 0 : 32) | (e.IsVisual ? 64 : 0) | (e.Shot.HasValue || e.Door != null || !e.Ride.IsNone || !e.Tram.IsNone || !e.Flight.IsNone || e.GasColour != 0 || e.Mount != 0 || HasChildren(e.VisChildren) ? 128 : 0)));
             if (e.HasPos)
             {
                 WritePos(ref w, e.PosX, e.PosY);
@@ -984,8 +984,8 @@ public static partial class Codec
             WriteEntityAppearance(ref w, e.Appearance);
             if (!e.Light.IsNone)
                 WriteLight(ref w, e.Light);
-            if (e.Flags != EntityFlags.None)
-                w.WriteByte((byte)e.Flags);
+            if (e.Flags != EntityFlags.None || !e.Loose.IsNone)
+                WriteFlags(ref w, e.Flags, e.Loose);
             if (!e.FlickAppearance.IsNone)
                 WriteFlick(ref w, e.FlickAppearance, e.FlickTick, tick);
             if (e.Animation != null)
@@ -1065,14 +1065,8 @@ public static partial class Codec
                     throw Bad("an entity record flags a light and its range is 0");
             }
 
-            var entityFlags = EntityFlags.None;
-            if ((flags & 8) != 0)
-            {
-                entityFlags = (EntityFlags)r.ReadByte();
-                CheckEntityFlags(entityFlags);
-                if (entityFlags == EntityFlags.None)
-                    throw Bad("an entity record flags entity flags and they are 0");
-            }
+            LooseBody loose = default;
+            EntityFlags entityFlags = (flags & 8) != 0 ? ReadFlags(ref r, out loose) : EntityFlags.None;
 
             TableRef flick = TableRef.None;
             long flickTick = 0;
@@ -1135,6 +1129,7 @@ public static partial class Codec
                 GasColour = gasColour,
                 Mount = mount,
                 VisChildren = visChildren,
+                Loose = loose,
             });
         }
     }
@@ -1155,7 +1150,7 @@ public static partial class Codec
         NetField.Pos, NetField.Yaw, NetField.X, NetField.Y, NetField.Z, NetField.Dir, NetField.LastMoveTick,
         NetField.Appearance, NetField.Posture, NetField.Name, NetField.GlideSize, NetField.Light, NetField.Flags, NetField.Flick,
         NetField.Animation, NetField.VisHost, NetField.Shot, NetField.Door, NetField.Ride, NetField.Tram, NetField.Flight,
-        NetField.GasColour, NetField.Mount, NetField.VisChildren, NetField.Radius,
+        NetField.GasColour, NetField.Mount, NetField.VisChildren, NetField.Radius, NetField.Loose,
     };
 
     private static uint ToWireMask(NetField mask)
@@ -1184,7 +1179,7 @@ public static partial class Codec
         w.WriteVarUInt(ToWireMask(mask));
         if ((mask & NetField.Pos) != 0)
         {
-            WritePos(ref w, change.PosX, change.PosY);
+            WritePlace(ref w, change.PosX, change.PosY);
             WriteHeight(ref w, change.Height);
         }
         if ((mask & NetField.Yaw) != 0)
@@ -1251,6 +1246,8 @@ public static partial class Codec
             WriteChangedChildren(ref w, change.VisChildren);
         if ((mask & NetField.Radius) != 0)
             w.WriteByte(change.Radius);
+        if ((mask & NetField.Loose) != 0)
+            WriteLoose(ref w, change.Loose);
     }
 
     // Version 10: a visual's host is the id of the entity it is drawn on, or 0 for its own turf; never itself, never negative.
@@ -1300,7 +1297,7 @@ public static partial class Codec
         var change = new EntityChange { Id = id, Mask = mask };
         if ((mask & NetField.Pos) != 0)
         {
-            ReadPos(ref r, out change.PosX, out change.PosY);
+            ReadPlace(ref r, out change.PosX, out change.PosY);
             change.Height = ReadHeight(ref r);
         }
         if ((mask & NetField.Yaw) != 0)
@@ -1367,6 +1364,8 @@ public static partial class Codec
             change.VisChildren = ReadChangedChildren(ref r);
         if ((mask & NetField.Radius) != 0)
             change.Radius = r.ReadByte();
+        if ((mask & NetField.Loose) != 0)
+            change.Loose = ReadLoose(ref r);
 
         return change;
     }

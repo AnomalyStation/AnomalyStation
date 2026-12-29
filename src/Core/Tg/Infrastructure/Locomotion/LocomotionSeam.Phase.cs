@@ -24,6 +24,8 @@ public static partial class LocomotionSeam
         RunGhosts(world, seam);
         EmbodyAll(seam);
         seam.SortIntoSquares();
+        FollowThings(world, seam);
+        CoastThings(world, seam);
         RunMechs(world, seam);
         SeekOn(world, seam);
         var ids = new List<long>(seam.Capsules.Keys); // a step may register or unregister mobs
@@ -60,6 +62,9 @@ public static partial class LocomotionSeam
         FollowGhosts(seam);
         FollowMechs(seam);
         FollowAiEyes(seam);
+        FollowThings(world, seam);
+        foreach (LoosePlace place in seam.Things.Values)
+            Tell(world, place);
         if (seam.Capsules.Count == 0)
             return;
         var ids = new List<long>(seam.Capsules.Keys);
@@ -275,9 +280,11 @@ public static partial class LocomotionSeam
             await ApplyEvents(world, seam, c, events, parameters, push, before.Z);
             if (ride != null && canMove && wishDir != MotionDir.None && !QDELETED(mob) && DrivenRide(seam, mob) == ride)
                 await RideFace(ride, dx, dy);
-            // DEVIATION(DV535): a press that pushed (PushAM) freed the way within this step: the step is taken again, so the
-            // press costs no time (the predictor takes it again on its guess of the push)
-            if (c.Pushed && !QDELETED(mob) && StandsOn(mob, c.Tile.X, c.Tile.Y, c.State.Z) && MotionStep.WalksOnAfterPush(in c.State, events))
+            // DEVIATION(DV2023): the loose things in its way go along, as far as they get
+            // DEVIATION(DV535): what pushed freed the way within this step: the step is taken again, so the press costs no time (the predictor
+            // takes it again on its guess of the push)
+            bool gave = !QDELETED(mob) && c.OnGrid && await PushAlong(world, seam, c, events, parameters, before);
+            if ((gave || c.Pushed && MotionStep.WalksOnAfterPush(in c.State, events)) && !QDELETED(mob) && StandsOn(mob, c.Tile.X, c.Tile.Y, c.State.Z))
             {
                 var again = new MotionEvents();
                 MotionStep.StepAgain(ref c.State, in before, in stepFrame, in parameters, creature ? seam.Sees(c) : seam.View, again, c.Id);
@@ -316,6 +323,11 @@ public static partial class LocomotionSeam
                     SyncPosture(c);
                     Follow(seam, c);
                 }
+                if (seam.Takers.Count > 0 && (dx, dy) != (0, 0) && mob.pulledby == null && !MotionStep.Falls(in c.State))
+                    seam.Takers.Remove(WhatOf(seam, c).dm_id); // (it goes its own way again: no longer the prediction's of who dragged it)
+                await DragAlong(world, seam, c, before, parameters);
+                if (QDELETED(mob))
+                    return;
                 c.NextParams = creature ? parameters : NextParamsOf(c, c.Scaled(seam.SpeedScale), refused);
             }
         }
@@ -397,7 +409,7 @@ public static partial class LocomotionSeam
                         (z, c.Lean) = (next, default); // (one that is held on its level goes on along it)
                     break;
                 }
-                case MotionEventKind.Pressing:
+                case MotionEventKind.Pressing when e.Thing < WalkTile.Loose: // (loose things: PushAlong)
                 {
                     (int x, int y) = c.Lean.Of(e.FromX, e.FromY);
                     if (!moving || !StandsOn(mob, x, y, z) || Pressed(world, body, in e, pressed?[i], z, out turf through) is not { } thing)
@@ -561,7 +573,11 @@ public static partial class LocomotionSeam
     // tg's zMove of what flew over the edge of its level, with what it pulls, if tg lets it. True when it is there after it.
     private static async DmTask<bool> FlyLevel(atom_movable body, turf from, turf to, byte dir)
     {
-        float flags = Dm.bitor(Dm.bitor(ZMOVE_CHECK_PULLS, ZMOVE_ALLOW_BUCKLED), ZMOVE_INCLUDE_PULLED);
+        // (what one has on the rope goes there by itself)
+        bool rope = IsOnRope(body, body.pulling);
+        foreach (mob_living rider in Dm.each<mob_living>(body.buckled_mobs))
+            rope |= IsOnRope(rider, rider.pulling);
+        float flags = Dm.bitor(Dm.bitor(ZMOVE_CHECK_PULLS, ZMOVE_ALLOW_BUCKLED), rope ? 0 : ZMOVE_INCLUDE_PULLED);
         if (to == null || !Dm.truthy(body.can_z_move((float)dir, from, to, flags)))
             return false;
         await body.zMove((float)dir, to, flags);
@@ -838,7 +854,7 @@ public static partial class LocomotionSeam
             atom_movable carrier = mob;
             while (carrier.loc is atom_movable outerMovable)
                 carrier = outerMovable;
-            if (carrier.loc is turf outer)
+            if (carrier.loc is turf outer && !SitsOn(seam, c, carrier, outer))
                 MotionStep.Displace(ref c.State, (int)outer.x, (int)outer.y, (int)outer.z, GlideTicks(carrier.glide_size), seam.View, BodyOf(c));
             c.Fall.Clear();
             (c.State.Lurch, c.State.Flow) = (default, default);
@@ -846,6 +862,8 @@ public static partial class LocomotionSeam
         }
         if (World.CurrentOrNull is World flightWorld && FlightSeam.Of(flightWorld).IsFlying(mob))
             return; // DV416: the flight seam places it (PlaceInFlight)
+        if (SitsOn(seam, c, mob.buckled, here))
+            return;
         (int tx, int ty, int tz) = c.Tile;
         int x = (int)here.x;
         int y = (int)here.y;
@@ -911,12 +929,12 @@ public static partial class LocomotionSeam
     private static bool StandsOn(mob_living mob, int x, int y, int z)
         => mob.loc is turf t && (int)t.x == x && (int)t.y == y && (int)t.z == z;
 
-    private static void ForgetOldContacts(Capsule c, long tick)
+    private static void ForgetOldContacts(Walker w, long tick)
     {
-        if (c.ContactReady.Count == 0)
+        if (w.ContactReady.Count == 0)
             return;
         List<long> done = null;
-        foreach (KeyValuePair<long, long> pair in c.ContactReady)
+        foreach (KeyValuePair<long, long> pair in w.ContactReady)
         {
             if (pair.Value <= tick)
                 (done ??= new List<long>()).Add(pair.Key);
@@ -924,7 +942,10 @@ public static partial class LocomotionSeam
         if (done != null)
         {
             foreach (long id in done)
-                c.ContactReady.Remove(id);
+            {
+                w.ContactReady.Remove(id);
+                w.Shoves.Remove(id);
+            }
         }
     }
 
@@ -1187,7 +1208,7 @@ public static partial class LocomotionSeam
             mask != 0 && SteersWithoutBackup(c.Mob), (weightless || mask != 0) && PushDrifts(c.Mob) ? MotionMath.TickDeciseconds / InertiaDelayFromRest(c.Mob) : 0f, blocked,
             Seam.Of(World.Current).Feel, BeltsAround(c), PassesFlaps: PassesFlaps(c.Mob), Passes: PassesOf(c.Mob),
             HaltsAtHandhold: (weightless || mask != 0) && HaltsAtHandhold(c.Mob), SteersByHandhold: byHandhold,
-            Pulling: c.Mob.pulling?.dm_id ?? 0, TurnSeq: c.TurnSeq, TurnYaw: c.TurnYaw, DriftZ: driftZ), c.Mob);
+            Pulling: DraggedOf(World.Current, Seam.Of(World.Current), c.Mob) is not 0 and long dragged ? dragged : c.Mob.pulling?.dm_id ?? 0, TurnSeq: c.TurnSeq, TurnYaw: c.TurnYaw, DriftZ: driftZ), c.Mob);
     }
 
     // Protocol version 89: whether tg's drift of this mob, or the one its next push starts, halts where it can grab something (drift_handler.dm:153
