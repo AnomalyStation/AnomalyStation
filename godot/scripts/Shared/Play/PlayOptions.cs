@@ -2234,6 +2234,8 @@ public sealed class PlayOptions
                 return TryBool(value, v => ShowStats = v, out problem);
             case "show_version_line":
                 return true; // retired: the version line always shows, so a screenshot names its build
+            case "gfx.cube_shadows":
+                return true; // retired: every lamp's shadow is a cube, the dual paraboloid let light through the walls
             case "minimap":
                 return TryBool(value, v => Minimap = v, out problem);
             case "minimap_zoom":

@@ -44,6 +44,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - A crate opened, shut or locked while you pull it no longer has its body drawn away from its lid.
 - Security records: posters and rapsheets carry the header, alias and description you typed.
 - Security records: details you type between the two clicks of Create are kept.
+- Wall lamps no longer shine through their wall as bright circles on the floor and ceiling behind it on low graphics.
 - A player who pulls a crate or a locker no longer hops up and down in other players' view.
 - The scrolling text of status displays runs off the left edge and comes in from the right one, instead of jumping back halfway.
 - The text of status displays fits their screens again: the letters are no longer cut off.

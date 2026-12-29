@@ -180,7 +180,6 @@ public partial class LightLayer : Node3D
 
     private bool _dynamic = true;
     private int _lightDistance = 18;
-    private bool _cubeShadows = true;
     private SunShadowPlan _sunPlan = SunShadowPlan.For(2);
     private readonly Dictionary<long, Lamp> _lamps = new();
     private readonly HashSet<long> _instant = new(); // sources switched on since the last selection: their lamps appear at once
@@ -470,7 +469,6 @@ public partial class LightLayer : Node3D
     {
         _budget = Math.Max(0, preset.ShadowedLights);
         _lightDistance = Math.Max(1, preset.LightDistance);
-        _cubeShadows = preset.CubeShadows;
         _sunPlan = SunShadowPlan.For(preset.SunShadow);
         _objectShadows = preset.ObjectShadows;
         _objectShadowLamps = Math.Max(0, preset.ObjectShadowLamps);
@@ -1509,13 +1507,11 @@ public partial class LightLayer : Node3D
             lamp.Light.QueueFree();
     }
 
-    // The preset's part of a lamp: its shadow's kind and the distance it fades out over (Godot's distance fade, the shadow's with it).
+    // The preset's part of a lamp: the distance it fades out over (Godot's distance fade, the shadow's with it). The shadow stays Godot's cube:
+    // a dual paraboloid bends only a mesh's corners, so a lamp close to its wall's 2 m quads shines through them.
     private void ApplyLampPreset(Lamp lamp)
     {
         OmniLight3D omni = lamp.Light;
-        OmniLight3D.ShadowMode mode = _cubeShadows ? OmniLight3D.ShadowMode.Cube : OmniLight3D.ShadowMode.DualParaboloid;
-        if (omni.OmniShadowMode != mode)
-            omni.OmniShadowMode = mode;
         float end = (lamp.Small ? Math.Min(_lightDistance, SmallLightTiles) : _lightDistance) * TileSpace.TileSize;
         omni.DistanceFadeBegin = Math.Max(0f, end - FadeMetres);
         omni.DistanceFadeLength = FadeMetres;

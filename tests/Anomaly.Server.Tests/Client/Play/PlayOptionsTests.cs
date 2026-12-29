@@ -354,6 +354,8 @@ public class PlayOptionsTests
         var options = new PlayOptions();
         Assert.True(options.TrySet("show_version_line", "false", out _));
         Assert.DoesNotContain("show_version_line", options.ToText());
+        Assert.True(options.TrySet("gfx.cube_shadows", "0", out _));
+        Assert.DoesNotContain("cube_shadows", options.ToText());
     }
 
     [Fact]
