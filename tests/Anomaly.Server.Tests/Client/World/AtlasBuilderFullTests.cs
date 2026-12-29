@@ -1,0 +1,128 @@
+using Anomaly.Client.Shared.Icons;
+using Anomaly.Client.Shared.World;
+
+namespace Anomaly.Server.Tests.Client.World;
+
+/// <summary>
+/// The static props' atlas never empties, and in a long round its pages are used up: it then says so and keeps what it has. Equal pictures share a place.
+/// </summary>
+public sealed class AtlasBuilderFullTests
+{
+    private const int Side = 254; // with its border an eighth of the atlas's width: 64 fill a page
+
+    private static Raster Square(int colour) => Raster.Solid(Side, Side, ((uint)(colour + 1) << 8) | 0xFF);
+
+    private static AtlasBuilder Filled(int pictures)
+    {
+        var atlas = new AtlasBuilder(maxPages: 1);
+        for (int i = 0; i < pictures; i++)
+            Assert.Equal(i, atlas.Add(Square(i), 0, 0, trim: false));
+        return atlas;
+    }
+
+    [Fact]
+    public void AFullAtlasRefusesANewPictureAndKeepsTheOnesItHas()
+    {
+        AtlasBuilder atlas = Filled(64);
+        int version = atlas.Version;
+        AtlasEntry[] before = atlas.Entries.ToArray();
+        for (int again = 0; again < 3; again++)
+            Assert.Equal(-1, atlas.Add(Square(64), 0, 0, trim: false));
+
+        Assert.Single(atlas.Pages);
+        Assert.Equal(version, atlas.Version); // nothing to upload
+        Assert.Equal(before, atlas.Entries);
+        for (int i = 0; i < before.Length; i++)
+        {
+            uint colour = Square(i).Get(0, 0);
+            Assert.Equal(colour, atlas.Get(before[i].X, before[i].Y));
+            Assert.Equal(colour, atlas.Get(before[i].X + Side - 1, before[i].Y + Side - 1));
+        }
+    }
+
+    [Fact]
+    public void ADoorsNewFramesAreRefusedTogetherAndItsOldPictureIsStillThere()
+    {
+        AtlasBuilder atlas = Filled(62);
+        int closed = 0, pictures = atlas.Entries.Count;
+        (Raster, int, int, Raster)[] opening = Enumerable.Range(62, 4).Select(i => (Square(i), 0, 0, (Raster)null)).ToArray();
+
+        // two of the four frames would fit: an animation's ids follow each other, so none is given
+        Assert.Equal(-1, atlas.AddAll(opening, trim: false));
+        Assert.Equal(pictures, atlas.Entries.Count);
+        Assert.True(StaticPropRule.TakesOldLookBack(drawn: true, noRoom: true, waits: false));
+
+        // shut again, it asks for the picture it had: that takes no room, in a full atlas too
+        int shut = atlas.Add(Square(closed), 0, 0, trim: false);
+        Assert.Equal(pictures, shut);
+        Assert.Equal((atlas.Entries[closed].X, atlas.Entries[closed].Y), (atlas.Entries[shut].X, atlas.Entries[shut].Y));
+        Assert.Equal(-1, atlas.AddAll(opening, trim: false)); // and asked for again, the frames are refused again
+    }
+
+    [Fact]
+    public void AThingThatArrivesWithoutRoomForItsPictureTakesNothingFromTheOthers()
+    {
+        AtlasBuilder atlas = Filled(63);
+        int pictures = atlas.Entries.Count;
+        // the last place takes its picture but not its emission mask: neither is given
+        Assert.Equal(-1, atlas.Add(Square(63), 0, 0, trim: false, mask: Square(64)));
+        Assert.Equal(pictures, atlas.Entries.Count);
+        Assert.False(StaticPropRule.TakesOldLookBack(drawn: false, noRoom: true, waits: false)); // it had no look to keep
+        Assert.False(StaticPropRule.TakesOldLookBack(drawn: true, noRoom: false, waits: false));
+        // the next thing, whose picture is there, is drawn
+        Assert.Equal(pictures, atlas.Add(Square(5), 0, 0, trim: false));
+    }
+
+    [Fact]
+    public void ARefusedLargePictureLeavesTheRoomForSmallOnes()
+    {
+        var atlas = new AtlasBuilder(maxPages: 1);
+        atlas.Add(Raster.Solid(2000, 1800, 0xFF0000FFu), 0, 0, trim: false);
+        Assert.Equal(-1, atlas.Add(Raster.Solid(500, 500, 0x00FF00FFu), 0, 0, trim: false));
+        int small = atlas.Add(Raster.Solid(100, 100, 0x0000FFFFu), 0, 0, trim: false);
+        Assert.Equal(1, small);
+        Assert.Equal(0x0000FFFFu, atlas.Get(atlas.Entries[small].X, atlas.Entries[small].Y));
+    }
+
+    [Fact]
+    public void EqualPicturesAndMasksShareOnePlaceAndKeepTheirOwnQuads()
+    {
+        var random = new Random(3);
+        var picture = new Raster(20, 12);
+        random.NextBytes(picture.Pixels);
+        for (int i = 3; i < picture.Pixels.Length; i += 4)
+            picture.Pixels[i] = 255;
+        // the same drawn pixels at two places of their icon squares
+        Raster In(int left, int top)
+        {
+            var square = new Raster(32, 32);
+            for (int y = 0; y < picture.Height; y++)
+                for (int x = 0; x < picture.Width; x++)
+                    square.Set(left + x, top + y, picture.Get(x, y));
+            return square;
+        }
+        var atlas = new AtlasBuilder();
+        int first = atlas.Add(In(0, 0), 0, 0, trim: true, mask: In(0, 0));
+        atlas.TakeDirtyRects();
+        int second = atlas.Add(In(12, 20), 0, 0, trim: true, mask: In(12, 20));
+
+        Assert.Equal(first + 1, second);
+        AtlasEntry a = atlas.Entries[first], b = atlas.Entries[second];
+        Assert.Equal((a.X, a.Y, a.Width, a.Height), (b.X, b.Y, b.Width, b.Height));
+        Assert.NotEqual((a.CenterX, a.BottomY), (b.CenterX, b.BottomY));
+        Assert.Equal((a.X, a.Y), atlas.MaskOf(first)); // a mask like its picture lies there as well
+        Assert.Equal((a.X, a.Y), atlas.MaskOf(second));
+        Assert.Empty(atlas.TakeDirtyRects()); // no pixels to upload
+
+        // one pixel's alpha differs: a picture of its own
+        Raster other = In(0, 0);
+        other.Set(7, 5, other.Get(7, 5) & 0xFFFFFF00u | 0xFE);
+        AtlasEntry c = atlas.Entries[atlas.Add(other, 0, 0)];
+        Assert.NotEqual((a.X, a.Y), (c.X, c.Y));
+        Assert.Equal(other.Get(7, 5), atlas.Get(c.X + 7, c.Y + 5));
+        // the same pixels in another shape are another picture
+        AtlasEntry wide = atlas.Entries[atlas.Add(Raster.Solid(8, 2, 0x112233FFu), 0, 0, trim: false)];
+        AtlasEntry high = atlas.Entries[atlas.Add(Raster.Solid(2, 8, 0x112233FFu), 0, 0, trim: false)];
+        Assert.NotEqual((wide.X, wide.Y), (high.X, high.Y));
+    }
+}

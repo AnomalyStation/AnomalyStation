@@ -1,3 +1,4 @@
+using System.Linq;
 using Godot;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
@@ -10,6 +11,8 @@ namespace Anomaly.Client.Render;
 /// The shared picture atlas of the static props (scope 2i): tg's composed pictures packed into one texture (<see cref="AtlasBuilder"/>)
 /// with the metrics texture the prop shader reads, and the one material every chunk's props and pieces use. A picture is composed
 /// once (by <see cref="AppearanceTextures"/>, cached) and stored once; the textures are uploaded by <see cref="Flush"/> when entries were added.
+/// The atlas has a largest size: past it a new picture is not given (as one whose icon is missing; <see cref="NoRoom"/>), and is asked for again
+/// the next time.
 /// </summary>
 public sealed class PropAtlas
 {
@@ -62,6 +65,34 @@ public sealed class PropAtlas
     /// <summary>Entries so far.</summary>
     public int EntryCount => _builder.Entries.Count;
 
+    /// <summary>Set when a picture found no room in the atlas; who wants to know clears it before asking for pictures.</summary>
+    public bool NoRoom { get; set; }
+
+    private bool _toldFull;
+
+    // Every picture comes in here: pictures that belong together, with consecutive ids from first, all of them or none.
+    private bool TryAdd(IReadOnlyList<(Raster Image, int OriginX, int OriginY, Raster Mask)> pictures, bool trim, out int first)
+    {
+        first = _builder.AddAll(pictures, trim);
+        return Fits(first);
+    }
+
+    // Whether the atlas took what it answers with id; the first time it did not is told in the log.
+    private bool Fits(int id)
+    {
+        if (id >= 0)
+            return true;
+        NoRoom = true;
+        if (!_toldFull)
+        {
+            _toldFull = true;
+            GD.PushWarning($"PropAtlas: the prop atlas is full ({_builder.Pages.Count} pages, {EntryCount} pictures); things keep the look they have when their new one finds no room.");
+        }
+        return false;
+    }
+
+    private bool TryAdd(Raster image, int originX, int originY, bool trim, Raster mask, out int id) => TryAdd([(image, originX, originY, mask)], trim, out id);
+
     /// <summary>The atlas size in pixels.</summary>
     public Vector2I Size => new(AtlasBuilder.AtlasWidth, _builder.Height);
 
@@ -94,15 +125,9 @@ public sealed class PropAtlas
             (Raster image, Raster mask, int originX, int originY) = Square(raster, trim);
             rasters.Add((image, originX, originY, mask));
         }
-        int first = -1;
-        foreach (var (image, ox, oy, mask) in rasters)
-        {
-            int id = _builder.Add(image, ox, oy, trim, mask);
-            if (first < 0)
-                first = id;
-        }
-        _pictures[key] = (first, count);
-        baseId = first;
+        if (!TryAdd(rasters, trim, out baseId))
+            return false;
+        _pictures[key] = (baseId, count);
         frames = count;
         return true;
     }
@@ -127,7 +152,8 @@ public sealed class PropAtlas
         if (!_textures.TryGet(tables, appearance, dir, 0, out ComposedRaster raster, out _))
             return false; // an icon is missing or still loading: try again later, nothing cached
         (Raster image, Raster mask, int originX, int originY) = Square(raster, trim);
-        id = _builder.Add(image, originX, originY, trim, mask);
+        if (!TryAdd(image, originX, originY, trim, mask, out id))
+            return false;
         _facing[key] = id;
         return true;
     }
@@ -136,7 +162,7 @@ public sealed class PropAtlas
     /// D142: an appearance's icon state animation (or its <c>flick</c>, <paramref name="once"/>) in the atlas: the timeline and, per
     /// picture of it, the first atlas id of its direction frames (<paramref name="facing"/> -1: by viewing direction, as
     /// <see cref="TryPicture"/> with frames; else that one direction, as <see cref="TryPictureFacing"/>). True with a null
-    /// <paramref name="animation"/> when nothing in it animates; false while an icon is missing or loading (try again later).
+    /// <paramref name="animation"/> when nothing in it animates; false while an icon is missing or loading, or without room for it (try again later).
     /// </summary>
     public bool TryAnimation(IAppearanceSource tables, TableRef appearance, int facing, bool trim, bool once, out AtlasAnimation animation)
     {
@@ -175,20 +201,24 @@ public sealed class PropAtlas
                 (Raster image, Raster mask, int originX, int originY) = Square(raster, trim);
                 rasters.Add((image, originX, originY, mask));
             }
-        var ids = new int[timeline.Count];
-        for (int k = 0; k < rasters.Count; k++)
-        {
-            int id = _builder.Add(rasters[k].Image, rasters[k].OriginX, rasters[k].OriginY, trim, rasters[k].Mask);
-            if (k % dirs.Length == 0)
-                ids[k / dirs.Length] = id;
-        }
-        _animations[key] = animation = new AtlasAnimation(timeline, ids, dirs.Length);
+        if (!TryAdd(rasters, trim, out int first))
+            return false;
+        _animations[key] = animation = new AtlasAnimation(timeline, Ids(first, timeline.Count, dirs.Length), dirs.Length);
         return true;
+    }
+
+    // The first id of each picture of an animation stored from first on, directions ids for each.
+    private static int[] Ids(int first, int pictures, int directions)
+    {
+        var ids = new int[pictures];
+        for (int i = 0; i < pictures; i++)
+            ids[i] = first + i * directions;
+        return ids;
     }
 
     /// <summary>
     /// A model surface's animation in its authored frame dimensions, including 64 x 32 bar signs.
-    /// False while an icon is missing or loading; a null animation means a still appearance.
+    /// False while an icon is missing or loading, or without room for it; a null animation means a still appearance.
     /// </summary>
     public bool TryModelAnimation(IAppearanceSource tables, TableRef appearance, byte dir, int width, int height, out AtlasAnimation animation)
     {
@@ -208,14 +238,16 @@ public sealed class PropAtlas
             _modelAnimations[key] = null;
             return true;
         }
-        var ids = new int[timeline.Count];
-        for (int i = 0; i < ids.Length; i++)
+        var frames = new List<(Raster Image, int OriginX, int OriginY, Raster Mask)>(timeline.Count);
+        for (int i = 0; i < timeline.Count; i++)
         {
             if (!compositor.TryCompose(tables, appearance, dir, timeline.SampleAt(i), out ComposedRaster raster))
                 return false;
-            ids[i] = AddCut(raster, raster.OriginX + liftX, raster.Image.Height - raster.OriginY - liftY - height, width, height);
+            frames.Add(Cut(raster, raster.OriginX + liftX, raster.Image.Height - raster.OriginY - liftY - height, width, height));
         }
-        _modelAnimations[key] = animation = new AtlasAnimation(timeline, ids, 1);
+        if (!TryAdd(frames, trim: false, out int first))
+            return false;
+        _modelAnimations[key] = animation = new AtlasAnimation(timeline, Ids(first, timeline.Count, 1), 1);
         return true;
     }
 
@@ -243,14 +275,16 @@ public sealed class PropAtlas
         if (!compositor.TryCompose(tables, appearance, ByondDir.South, seconds, out ComposedRaster raster))
             return false;
         int side = AppearanceCompositor.DefaultIconSize;
-        id = AddCut(raster, raster.OriginX, raster.Image.Height - raster.OriginY - side, side, side);
+        if (!TryAdd([Cut(raster, raster.OriginX, raster.Image.Height - raster.OriginY - side, side, side)], trim: false, out id))
+            return false;
         _pictures[key] = (id, 1);
         return true;
     }
 
     /// <summary>
     /// M4v slice 2: the animation of a library icon state's south frames (the picture of <see cref="TryLibraryPicture"/>; a border
-    /// firelock shows its full-tile counterpart's state, whose frames are tg's), the 32 x 32 square. Null when the state is still or missing.
+    /// firelock shows its full-tile counterpart's state, whose frames are tg's), the 32 x 32 square. Null when the state is still or missing, or without
+    /// room for its frames.
     /// </summary>
     public AtlasAnimation LibraryAnimation(string icon, string state, bool trim)
     {
@@ -264,10 +298,12 @@ public sealed class PropAtlas
         AtlasAnimation animation = null;
         if (timeline != null)
         {
-            var ids = new int[timeline.Count];
+            var frames = new List<(Raster Image, int OriginX, int OriginY, Raster Mask)>(timeline.Count);
             for (int i = 0; i < timeline.Count; i++)
-                ids[i] = _builder.Add(iconState.Get(0, iconState.FrameAt(timeline.SampleAt(i))), 0, 0, trim);
-            animation = new AtlasAnimation(timeline, ids, 1);
+                frames.Add((iconState.Get(0, iconState.FrameAt(timeline.SampleAt(i))), 0, 0, null));
+            if (!TryAdd(frames, trim, out int first))
+                return null;
+            animation = new AtlasAnimation(timeline, Ids(first, timeline.Count, 1), 1);
         }
         _animations[key] = animation;
         return animation;
@@ -319,7 +355,8 @@ public sealed class PropAtlas
         }
         Raster composed = iconState.Get(0, 0).Clone();
         composed.Blend(over.Get(0, 0), IconBlend.Overlay);
-        id = _builder.Add(composed, 0, 0, trim);
+        if (!TryAdd(composed, 0, 0, trim, null, out id))
+            return false;
         _pictures[picKey] = (id, 1);
         return true;
     }
@@ -337,7 +374,8 @@ public sealed class PropAtlas
             id = cached.Base;
             return true;
         }
-        id = _builder.Add(iconState.Get(0, 0), 0, 0, trim);
+        if (!TryAdd(iconState.Get(0, 0), 0, 0, trim, null, out id))
+            return false;
         _pictures[picKey] = (id, 1);
         return true;
     }
@@ -369,12 +407,12 @@ public sealed class PropAtlas
             over.Pixels[i + 2] = (byte)((frame.Pixels[i + 2] * a + bb * (255 - a)) / 255);
             over.Pixels[i + 3] = 255;
         }
-        id = _builder.Add(over, 0, 0, trim: false);
+        if (!TryAdd(over, 0, 0, trim: false, null, out id))
+            return false;
         _pictures[picKey] = (id, 1);
         return true;
     }
 
-    /// <summary>The atlas id of a flat colour (<c>0xRRGGBBAA</c>).</summary>
     /// <summary>
     /// The atlas id of an appearance composed facing south and cut to its icon's frame of <paramref name="width"/> by <paramref name="height"/> pixels from the icon
     /// square's lower-left corner (a closet's 32 x 48 frame, which <see cref="TryPicture"/> would cut to the 32 x 32 square).
@@ -385,14 +423,16 @@ public sealed class PropAtlas
         if (appearance.IsNone)
             return false;
         if (_frames.TryGetValue((appearance.Index, appearance.Private, width, height), out id))
-            return id >= 0;
+            return true;
+        id = -1;
         if (!_textures.TryGet(tables, appearance, ByondDir.South, 0, out ComposedRaster raster, out _))
             return false;
         Raster image = raster.Image;
         int top = image.Height - raster.OriginY - height;
         if (raster.OriginX < 0 || top < 0 || raster.OriginX + width > image.Width)
             return false;
-        id = AddCut(raster, raster.OriginX, top, width, height);
+        if (!TryAdd([Cut(raster, raster.OriginX, top, width, height)], trim: false, out id))
+            return false;
         _frames[(appearance.Index, appearance.Private, width, height)] = id;
         return true;
     }
@@ -415,11 +455,13 @@ public sealed class PropAtlas
             return false;
         var key = (appearance.Index, appearance.Private, dir, width, height);
         if (_liftedFrames.TryGetValue(key, out id))
-            return id >= 0;
+            return true;
+        id = -1;
         if (!_textures.TryGet(tables, appearance, dir, 0, out ComposedRaster raster, out _))
             return false;
         (int liftX, int liftY) = RootLift(tables, appearance);
-        id = AddCut(raster, raster.OriginX + liftX, raster.Image.Height - raster.OriginY - liftY - height, width, height);
+        if (!TryAdd([Cut(raster, raster.OriginX + liftX, raster.Image.Height - raster.OriginY - liftY - height, width, height)], trim: false, out id))
+            return false;
         _liftedFrames[key] = id;
         return true;
     }
@@ -433,18 +475,35 @@ public sealed class PropAtlas
         return (raster.Image.Crop(raster.OriginX, top, side, side), raster.Emission?.Crop(raster.OriginX, top, side, side), 0, 0);
     }
 
-    // A composed picture's (x, y, width, height) cut (rows from the top), with its emission mask cut the same way, stored untrimmed.
-    private int AddCut(ComposedRaster raster, int x, int y, int width, int height)
-        => _builder.Add(raster.Image.Crop(x, y, width, height), 0, 0, trim: false, raster.Emission?.Crop(x, y, width, height));
+    // A composed picture's (x, y, width, height) cut (rows from the top), with its emission mask cut the same way, to be stored untrimmed.
+    private static (Raster Image, int OriginX, int OriginY, Raster Mask) Cut(ComposedRaster raster, int x, int y, int width, int height)
+        => (raster.Image.Crop(x, y, width, height), 0, 0, raster.Emission?.Crop(x, y, width, height));
 
-    /// <summary>Stores a picture that is no tg icon (a 3D model's own texture, <see cref="ModelLibrary"/>): its whole raster, its id.</summary>
-    public int AddImage(Raster image) => _builder.Add(image, 0, 0, trim: false);
+    /// <summary>Stores a picture that is no tg icon (a 3D model's own texture, <see cref="ModelLibrary"/>): its whole raster, its id; -1 when there is no room.</summary>
+    public int AddImage(Raster image) => TryAdd(image, 0, 0, trim: false, null, out int id) ? id : -1;
 
+    /// <summary>The atlas id of a flat colour (<c>0xRRGGBBAA</c>); without room for it, that of the nearest colour stored.</summary>
     public int Swatch(uint rgba)
     {
-        if (!_swatches.TryGetValue(rgba, out int id))
-            _swatches[rgba] = id = _builder.AddSwatch(rgba);
+        if (_swatches.TryGetValue(rgba, out int id))
+            return id;
+        id = _builder.AddSwatch(rgba);
+        if (Fits(id))
+            _swatches[rgba] = id;
+        else if (_swatches.Count > 0)
+            id = _swatches.MinBy(s => Apart(s.Key, rgba)).Value;
         return id;
+    }
+
+    private static int Apart(uint a, uint b)
+    {
+        int apart = 0;
+        for (int shift = 0; shift < 32; shift += 8)
+        {
+            int d = (int)((a >> shift) & 0xFF) - (int)((b >> shift) & 0xFF);
+            apart += d * d;
+        }
+        return apart;
     }
 
     /// <summary>

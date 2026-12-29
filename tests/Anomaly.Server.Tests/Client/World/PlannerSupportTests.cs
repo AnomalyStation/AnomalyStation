@@ -65,7 +65,7 @@ public sealed class PlannerSupportTests
         for (int i = 0; i < 4000; i++)
         {
             int w = rng.Next(4, 60), h = rng.Next(4, 60);
-            int id = atlas.Add(Picture(64, 64, 0, 0, w - 1, h - 1, (uint)(0x01000000 * ((i % 250) + 1)) | 0xFF), 0, 0);
+            int id = atlas.Add(Picture(64, 64, 0, 0, w - 1, h - 1, ((uint)(i + 1) << 8) | 0xFF), 0, 0); // each its own colour: equal pictures share a place
             rects.Add(atlas.Entries[id]);
         }
         Assert.True(atlas.Pages.Count > 1, "it grew a page");

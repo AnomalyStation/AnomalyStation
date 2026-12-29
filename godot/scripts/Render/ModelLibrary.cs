@@ -379,7 +379,8 @@ public sealed class ModelLibrary
     /// <c>Tint</c> takes the image multiplied by <paramref name="tint"/> (tg's <c>color</c> on a greyscale sprite: a comfy chair's upholstery). A material that shows one
     /// frame of the entry's own tg sheet is a live frame (<see cref="ModelFrame"/>): its uv are local to the frame, and the renderer draws it with the thing's picture.
     /// A plain material's swatch is <see cref="ModelColors.Swatch"/>'s: a <c>Gags</c>N material takes that colour of <paramref name="gags"/>, the thing's GAGS key
-    /// (a canister's shell and stripes by its gas). False when the part cannot be built (reported once; the thing keeps its 2D picture).
+    /// (a canister's shell and stripes by its gas). False when the part cannot be built (reported once; the thing keeps its 2D picture), or while its
+    /// textures decode or find no room in the atlas.
     /// </summary>
     public bool TryPieces(ModelEntry entry, string part, uint tint, out ModelPiece[] pieces, int junction = -1, string gags = null)
     {
@@ -425,6 +426,8 @@ public sealed class ModelLibrary
                 pieces = null;
                 return false;
             }
+            if (built.Any(p => p.Picture < 0))
+                return false; // no room for its texture in the atlas (PropAtlas.NoRoom): asked for again the next time
             pieces = built.ToArray();
             _pieces[key] = pieces;
             return true;
@@ -759,7 +762,8 @@ public sealed class ModelLibrary
             for (int i = 3; i < raster.Pixels.Length; i += 4)
                 raster.Pixels[i] = 255; // glTF's OPAQUE, as Blender draws it: the colour under a transparent texel shows
         int id = _atlas.AddImage(raster);
-        _pictures[hash] = id;
+        if (id >= 0)
+            _pictures[hash] = id;
         return id;
     }
 

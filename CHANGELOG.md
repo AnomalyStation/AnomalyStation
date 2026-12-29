@@ -23,6 +23,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - Sunlit walls in rooms two or more decks high no longer have a dark strip where one deck meets the next.
 - Sunlight on a wall under a ceiling no longer comes and goes as you walk toward it.
 - Security records: a new crime's Create button wakes as soon as its name has three letters, instead of staying grey until something else changes.
+- In a very long round the client no longer fails on every new look once its room for pictures is used up: a thing keeps the look it had.
+- A thing with a 3D model no longer vanishes for a moment while the texture of its new look is loaded for the first time.
 
 ## [1.32.0-pre-alpha] - 2026-12-27
 
