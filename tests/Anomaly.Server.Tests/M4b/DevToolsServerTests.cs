@@ -67,6 +67,22 @@ public class DevToolsServerTests
     }
 
     [Fact]
+    public void CostsListsWhatTheLastWindowsTicksWereSpentOn()
+    {
+        (TestServer server, FakeRemote alice) = Start();
+        using (server)
+        {
+            Assert.Equal("the first window is not over yet", Run(server, alice, "costs"));
+            server.Host.Profiler.WindowSummary(10);
+            string[] lines = Run(server, alice, "costs").Split('\n');
+            Assert.StartsWith("the last 10 ticks", lines[0]);
+            Assert.Contains(lines, l => l.EndsWith(" | player commands", StringComparison.Ordinal) && l.Split(" | ").Length == 3);
+            Assert.All(alice.Messages(MessageId.ServerText).TakeLast(1), m => Assert.Equal(ServerHost.CostsTextType, FakeCodec.DecodeServerText(m).Type));
+            Assert.Contains("usage: costs", Run(server, alice, "costs me"));
+        }
+    }
+
+    [Fact]
     public void AReviveUnderGodmodeBringsThePlayerBackOnTheirFeet()
     {
         // the owner's play test (2026-10-13): dead, then godmode, then revive left the body in hard crit for good
@@ -248,6 +264,25 @@ public class DevToolsServerTests
                 Assert.False(HAS_TRAIT(me, Defines.TRAIT_GODMODE));
                 Assert.False(HAS_TRAIT(me, Defines.TRAIT_PUSHIMMUNE));
             }
+        }
+    }
+
+    [Fact]
+    public void InfiniteAmmoIsASwitchThatThePlayerTabShows()
+    {
+        (TestServer server, FakeRemote alice) = Start();
+        using (server)
+        {
+            string Shown()
+            {
+                using (server.World.Enter())
+                    return DevCommands.MobInfo(Dm.each<mob_living_carbon_human>().First(m => m.ckey == "alice")).Single(r => r.Key == "infiniteammo").Value;
+            }
+            Assert.Equal("off", Shown());
+            Assert.Contains("infinite ammo on", Run(server, alice, "infiniteammo me"));
+            Assert.Equal("on", Shown());
+            Assert.Contains("infinite ammo off", Run(server, alice, "infiniteammo me"));
+            Assert.Equal("off", Shown());
         }
     }
 

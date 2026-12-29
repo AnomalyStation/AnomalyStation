@@ -2868,6 +2868,14 @@ public partial class EntityLayer : Node3D
         }
     }
 
+    /// <summary>Where everything that this layer shows is drawn now, a shot at its body (the dev menu's paths, <c>PhysicsView</c>).</summary>
+    public void CollectPlaces(List<(long Id, Vector3 At)> into)
+    {
+        foreach (Entry e in _list)
+            if (e.NodeVisible && e.HasPose)
+                into.Add((e.Entity.Id, e.ShotDrawnAt ?? e.NodePosition));
+    }
+
     // Package T, slice T1: the body-only hit mask of a mob's drawn picture (BodyZoneAim.BodyMask; null: no body parts, the whole picture is hit), made
     // again only when the picture, the appearance or the frame changed.
     private Raster BodyMaskOf(Entry e)

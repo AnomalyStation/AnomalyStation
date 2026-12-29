@@ -61,6 +61,9 @@ public enum DevVerb : byte
     /// <summary><c>farcam WHO</c>: WHO's third-person camera rises over the walls and ceilings instead of staying inside the room.</summary>
     FarCamera,
 
+    /// <summary><c>infiniteammo WHO</c>: the guns that WHO fires stay loaded.</summary>
+    InfiniteAmmo,
+
     /// <summary>The owner's play test (2026-10-09): <c>god WHO</c> turns fly, noclip, godmode and the far camera on together, or off when all four are on.</summary>
     God,
 
@@ -369,6 +372,9 @@ public enum DevVerb : byte
     /// <summary><c>infinitepower</c> switches the station's infinite power on or off: its power storage units (SMES) are at full
     /// output and stay full.</summary>
     InfinitePower,
+
+    /// <summary><c>costs</c>: what the server spent its last ticks on (<see cref="StepProfiler.Costs"/>).</summary>
+    Costs,
 }
 
 /// <summary>A parsed dev command; the fields a verb does not use are default.</summary>
@@ -495,9 +501,11 @@ public static class DevCommandLine
         + "  esp WHO                                  toggles tg's Admin ESP: WHO sees the ghosts\n"
         + "  invisimin WHO                            toggles tg's Invisimin: only ghosts and esp see WHO\n"
         + "  farcam WHO                               toggles WHO's far third-person camera: over the walls and ceilings, not inside the room\n"
+        + "  infiniteammo WHO                         toggles infinite ammo: magazines, cells and charges of the guns WHO fires stay full (not syringes or grenades)\n"
         + "  god WHO                                  fly, noclip, godmode, farcam on together (off when all four are on)\n"
         + "  shapelist WHO                            the collision shapes within four tiles of WHO\n"
         + "  waylist WHO                              the creatures within twenty tiles of WHO that walk somewhere, and their ways\n"
+        + "  costs                                    what the server spent its last ticks on: the average and the worst of each piece, and the last slow ticks\n"
         + "  up WHO | down WHO                        tg's Move Upwards / Downwards: flying, a level up or down (with noclip through the floor)\n"
         + "  startnow                                 tg's admin Start Now: the round starts at once (again before then: cancels, 3 minutes)\n"
         + "  tram [PLATFORM]                          calls the tram to the platform (tg's call button request; default the next one on its line)\n"
@@ -726,6 +734,7 @@ public static class DevCommandLine
             case DevVerb.Esp:
             case DevVerb.Invisimin:
             case DevVerb.FarCamera:
+            case DevVerb.InfiniteAmmo:
             case DevVerb.God:
             case DevVerb.Up:
             case DevVerb.Shapes:
@@ -982,6 +991,13 @@ public static class DevCommandLine
             {
                 if (w.Length != 1)
                     return Fail("usage: infinitepower", out error);
+                command = new DevCommand(verb);
+                return true;
+            }
+            case DevVerb.Costs:
+            {
+                if (w.Length != 1)
+                    return Fail("usage: costs", out error);
                 command = new DevCommand(verb);
                 return true;
             }
@@ -1507,6 +1523,7 @@ public static class DevCommandLine
             case "esp": verb = DevVerb.Esp; return true;
             case "invisimin": verb = DevVerb.Invisimin; return true;
             case "farcam": verb = DevVerb.FarCamera; return true;
+            case "infiniteammo": verb = DevVerb.InfiniteAmmo; return true;
             case "god": verb = DevVerb.God; return true;
             case "up": verb = DevVerb.Up; return true;
             case "shapelist": verb = DevVerb.Shapes; return true;
@@ -1551,6 +1568,7 @@ public static class DevCommandLine
             case "emp": verb = DevVerb.Emp; return true;
             case "recharge": verb = DevVerb.Recharge; return true;
             case "infinitepower": verb = DevVerb.InfinitePower; return true;
+            case "costs": verb = DevVerb.Costs; return true;
             case "irradiate": verb = DevVerb.Irradiate; return true;
             case "zap": verb = DevVerb.Zap; return true;
             case "smcrystal": verb = DevVerb.SmCrystal; return true;

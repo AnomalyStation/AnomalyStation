@@ -42,7 +42,9 @@ public partial class obj_item_gun
 
 public partial class obj_item_gun_ballistic
 {
-    public override float? dm_rounds_shown() => get_ammo();
+    // the rounds that can still be fired: no spent casing (tg's get_ammo counts them), and a chambered round that stays in its magazine counts once
+    public override float? dm_rounds_shown()
+        => (magazine?.ammo_count(FALSE) ?? 0) + (chambered?.loaded_projectile != null && !Dm.@in(chambered, magazine?.stored_ammo) ? 1 : 0);
 
     // the magazine's rounds and the one in the chamber, where the chambered round leaves the magazine (chamber_round: not an open bolt's
     // nor a boltless internal magazine's, whose chambered round stays in it)
@@ -52,9 +54,6 @@ public partial class obj_item_gun_ballistic
 
 public partial class obj_item_gun_ballistic_revolver
 {
-    // a revolver's get_ammo counts the spent casings left in the cylinder (and its chambered round is one of the cylinder's): the live ones only
-    public override float? dm_rounds_shown() => get_ammo(FALSE, FALSE);
-
     public override float? dm_rounds_max() => magazine?.max_ammo;
 }
 

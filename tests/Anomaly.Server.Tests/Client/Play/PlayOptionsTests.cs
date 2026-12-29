@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using Anomaly.Client.Shared;
+using Anomaly.Client.Shared.Dev;
 
 namespace Anomaly.Server.Tests.Client.Play;
 
@@ -523,6 +524,9 @@ public class PlayOptionsTests
         options.Dev.CellCoordinates = true;
         options.Dev.CellCoordinatesRadius = 9;
         options.Dev.Ceiling = false;
+        options.Dev.Physics = PhysicsLayers.Both | PhysicsLayers.Reach;
+        options.Dev.PhysicsRadius = 8;
+        options.Dev.PhysicsThroughWalls = true;
         options.Dev.NamesOverlay = true;
         options.Dev.SpawnAmount = 12;
         options.Dev.GasMoles = 125.5f;
@@ -530,6 +534,7 @@ public class PlayOptionsTests
         string text = options.ToText();
         Assert.Contains("dev.airflow=false\n", text);
         Assert.Contains("dev.airflow_max_streams=900\n", text);
+        Assert.Contains("dev.physics=both,reach\n", text);
 
         var errors = new List<string>();
         PlayOptions back = PlayOptions.Parse(text, errors);
@@ -538,8 +543,8 @@ public class PlayOptionsTests
         Assert.Equal(text, back.ToText());
 
         var bad = new List<string>();
-        PlayOptions refused = PlayOptions.Parse("dev.airflow_max_streams=5000\ndev.gas_overlay_mode=fog\ndev.nonsense=1\ndev.airflow=maybe\n", bad);
-        Assert.Equal(4, bad.Count);
+        PlayOptions refused = PlayOptions.Parse("dev.airflow_max_streams=5000\ndev.gas_overlay_mode=fog\ndev.nonsense=1\ndev.airflow=maybe\ndev.physics=hit,wall\n", bad);
+        Assert.Equal(5, bad.Count);
         Assert.Equal(880, refused.Dev.AirflowMaxStreams);
         Assert.Equal("mix", refused.Dev.GasOverlayMode);
         Assert.True(refused.TrySet("dev.airflow_max_per_hole", "1", out _));

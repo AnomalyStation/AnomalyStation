@@ -91,7 +91,7 @@ The client and the server read `models.json` once at startup, so restart both af
    dotnet run --project tools/Anomaly.Tools.Shapes
    ```
 
-   In the client's dev console, `shapes hit` draws the boxes around you. A part that is only light over an opening gets `"passable": true` in its entry, so shots and clicks go through it.
+   In the client's dev console, `shapes hit` draws the boxes around you (so does the dev menu's Physics tab). A part that is only light over an opening gets `"passable": true` in its entry, so shots and clicks go through it.
 5. **Run the catalog test.** It loads every part of every catalog entry from the repository's files and fails on a missing GLB, a missing node or a broken entry:
 
    ```bash

@@ -1,4 +1,5 @@
 using Anomaly.Client.Shared;
+using Anomaly.Client.Shared.Dev;
 using Anomaly.Server;
 
 namespace Anomaly.Server.Tests.Client.Play;
@@ -71,6 +72,25 @@ public class ConsoleRouteTests
         Assert.True(console.TryRunLocal("ui"));
         Assert.Equal(new[] { "show", "toggle" }, modes);
         Assert.Contains(console.Log, l => l == "switched toggle");
+    }
+
+    [Fact]
+    public void TheShapesCommandHandsAllItsWordsToTheView()
+    {
+        var console = new DevConsoleModel();
+        var asked = new List<string>();
+        console.Shapes = words =>
+        {
+            asked.Add(words);
+            return "drawn";
+        };
+        Assert.True(console.TryRunLocal("shapes Hit  bodies"));
+        Assert.True(console.TryRunLocal("shapes"));
+        Assert.Equal(new[] { "hit bodies", "toggle" }, asked);
+        Assert.True(PhysicsLayerWords.TryParse(asked[0], out PhysicsLayers layers));
+        Assert.Equal(PhysicsLayers.Hit | PhysicsLayers.Bodies, layers);
+        foreach (string name in Enum.GetNames<PhysicsLayers>()) // the help names every layer
+            Assert.Contains(name.ToLowerInvariant(), ConsoleCatalog.Commands.Single(c => c.Verb == "shapes").Usage);
     }
 
     [Fact]

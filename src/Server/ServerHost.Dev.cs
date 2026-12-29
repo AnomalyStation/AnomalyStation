@@ -52,6 +52,11 @@ public sealed partial class ServerHost
             s.Outbox.Enqueue(new ServerText(ShapesTextType, cut.Length < list.Length ? cut[..cut.LastIndexOf('\n')] : cut)); // (whole lines only)
             return;
         }
+        if (dev.Verb == DevVerb.Costs)
+        {
+            s.Outbox.Enqueue(new ServerText(CostsTextType, Truncate(System.Net.WebUtility.HtmlEncode(Profiler.Costs()), Limits.MaxServerTextBytes))); // (asked again and again by the dev menu's tab)
+            return;
+        }
         if (dev.Verb == DevVerb.MinimapMobs)
         {
             s.MinimapMobs = dev.Mode == "on"; // D315: a view of this session's, nothing in the world
@@ -70,6 +75,9 @@ public sealed partial class ServerHost
 
     /// <summary>The ServerText type of a <c>shapelist</c> or <c>waylist</c> answer (the client's view of the shapes takes it, or its console).</summary>
     public const string ShapesTextType = "dev_shapes";
+
+    /// <summary>The ServerText type of a <c>costs</c> answer (the dev menu's Physics tab takes it while it shows them, or the console).</summary>
+    public const string CostsTextType = "dev_costs";
 
     // D140: mobinfo, read only and asked twice a second by the dev menu: no admin log line. The answer is one ServerText of
     // the type above: "section<TAB>key<TAB>value" lines, the online players first (section "players", key "#id").
@@ -220,6 +228,8 @@ public sealed partial class ServerHost
                 return DevCommands.Battlecruiser();
             case DevVerb.InfinitePower:
                 return DevCommands.InfinitePower();
+            case DevVerb.Costs:
+                return Profiler.Costs();
             case DevVerb.Tram:
                 return DevCommands.Tram((int)dev.Number);
             case DevVerb.NukeCode:
@@ -529,6 +539,7 @@ public sealed partial class ServerHost
             case DevVerb.Esp: return DevCommands.Esp(target);
             case DevVerb.Invisimin: return DevCommands.Invisimin(target);
             case DevVerb.FarCamera: return DevCommands.FarCamera(target);
+            case DevVerb.InfiniteAmmo: return DevCommands.InfiniteAmmo(target);
             case DevVerb.God: return DevCommands.God(target);
             case DevVerb.Up: return DevCommands.Level(target, up: true);
             case DevVerb.Shapes: return DevCommands.Shapes(target);

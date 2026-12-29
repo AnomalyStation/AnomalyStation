@@ -509,7 +509,7 @@ public partial class GameScene
             dir = (-camera.GlobalTransform.Basis.Z).Normalized();
         }
         (float px, float py, int pz) = ViewerPosition();
-        var mob = new Vector3(TileSpace.WorldX(px), TileSpace.WorldY(pz) + _session.Camera.EyeHeight, TileSpace.WorldZ(py));
+        var mob = new Vector3(TileSpace.WorldX(px), TileSpace.WorldY(pz) + _session.Camera.EyeHeight + _eyeLift, TileSpace.WorldZ(py));
         Vector3 view = (-camera.GlobalTransform.Basis.Z).Normalized(); // the camera's forward: an item's picture is square to it (PickShape.FacesEye)
         var ray = new PickRay(origin.X, -origin.Z, origin.Y - TileSpace.WorldY(z), z, dir.X, -dir.Z, dir.Y, WorldPicker.Range, view.X, -view.Z, view.Y);
         lead = WorldPicker.CameraLead(ray, mob.X, -mob.Z, mob.Y - TileSpace.WorldY(z));
@@ -566,6 +566,7 @@ public partial class GameScene
         _hit = default;
         _spillSurface = default;
         _hitShape = null;
+        _aimed = null;
         bool reach = false;
         if (aiming)
         {
@@ -588,7 +589,9 @@ public partial class GameScene
             _hit = _picker.SpillTarget(_hit, ray, exclude, _feed.Replica, ClickButton.Left, PreviewModifiers(), _throwModeOn);
             _hitShape = _hit.IsHit ? _picker.LastShape : null;
             (_throwRay, _throwLead, _throwExclude) = (ray, lead, exclude); // the one-key throw's pick (ThrowAtCrosshair)
-            reach = WorldPicker.InReach(TileSpace.WorldX(ox), -TileSpace.WorldZ(oy), _session.Camera.EyeHeight, z, LiftedPick.ForReach(_hit, _feed.Replica), _hitShape);
+            double metres = WorldPicker.Nearest(TileSpace.WorldX(ox), -TileSpace.WorldZ(oy), _session.Camera.EyeHeight + _eyeLift, z, LiftedPick.ForReach(_hit, _feed.Replica), _hitShape, out System.Numerics.Vector3 nearest);
+            reach = metres <= Anomaly.Core.Tg.Reach.Metres(1);
+            _aimed = double.IsFinite(metres) ? (new Vector3(nearest.X, nearest.Y + TileSpace.WorldY(z), nearest.Z), metres) : null;
             // D320: the held tool's next build on the aimed tile; the server names the tile, none where a click would not build
             BuildPreviewMessage preview = _feed.BuildPreview;
             _buildGhost?.Show(preview, BuildGhostPlacement.Shows(preview, _hit), preview.X, preview.Y, preview.Z, _ghostIcons);

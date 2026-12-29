@@ -493,28 +493,40 @@ public sealed class WorldPicker : IWorldPicker
     /// the server decides, and looks for what is in the way too.
     /// </summary>
     public static bool InReach(double east, double north, double up, int z, in PickHit hit, PickShape shape = null)
+        => Nearest(east, north, up, z, hit, shape, out _) <= Anomaly.Core.Tg.Reach.Metres(1);
+
+    /// <summary>
+    /// How far off that nearest point is, metres (infinity when nothing was hit), and where: metres east, up from the floor of level <paramref name="z"/>, and south.
+    /// </summary>
+    public static double Nearest(double east, double north, double up, int z, in PickHit hit, PickShape shape, out Vector3 at)
     {
+        at = default;
         if (!hit.IsHit || hit.Kind == TargetKind.Screen)
-            return false;
-        up += (z - hit.Z) * TileSpace.LevelHeight;
-        double reach = Anomaly.Core.Tg.Reach.Metres(1);
+            return double.PositiveInfinity;
+        float level = (z - hit.Z) * TileSpace.LevelHeight; // (the hit and its shape are over the floor of theirs)
+        up += level;
+        var eye = new Vector3((float)east, (float)up, (float)-north);
+        double metres = double.PositiveInfinity;
         if (shape?.Parts is { } parts)
         {
-            var eye = new Vector3((float)east, (float)up, (float)-north);
             foreach (ShapePart part in parts)
-                if (Vector3.Distance(eye, part.Nearest(eye)) <= reach)
-                    return true;
-            return false;
+                if (part.Nearest(eye) is var point && Vector3.Distance(eye, point) is var away && away < metres)
+                    (metres, at) = (away, point);
         }
-        static double Past(double at, double low, double high) => at - Math.Clamp(at, low, high);
-        (double e, double n, double u) = shape switch
+        else
         {
-            null => (Past(east, (hit.X - 1) * PickGrid.Tile, hit.X * PickGrid.Tile), Past(north, (hit.Y - 1) * PickGrid.Tile, hit.Y * PickGrid.Tile),
-                Past(up, hit.Surface == PickSurface.Ceiling ? TileSpace.LevelHeight : 0, hit.Surface == PickSurface.Floor ? 0 : TileSpace.LevelHeight)),
-            { Kind: PickShapeKind.Box } => (Past(east, shape.MinEast, shape.MaxEast), Past(north, shape.MinNorth, shape.MaxNorth), Past(up, shape.MinUp, shape.MaxUp)),
-            // a picture: what is seen of it up to the crosshair's height
-            _ => (Past(east, shape.East - 0.25, shape.East + 0.25), Past(north, shape.North - 0.25, shape.North + 0.25), Past(up, Math.Min(shape.Up, hit.HitUp), Math.Max(shape.Up, hit.HitUp))),
-        };
-        return e * e + n * n + u * u <= reach * reach;
+            (double e, double n, double u) = shape switch
+            {
+                null => (Math.Clamp(east, (hit.X - 1) * PickGrid.Tile, hit.X * PickGrid.Tile), Math.Clamp(north, (hit.Y - 1) * PickGrid.Tile, hit.Y * PickGrid.Tile),
+                    Math.Clamp(up, hit.Surface == PickSurface.Ceiling ? TileSpace.LevelHeight : 0, hit.Surface == PickSurface.Floor ? 0 : TileSpace.LevelHeight)),
+                { Kind: PickShapeKind.Box } => (Math.Clamp(east, shape.MinEast, shape.MaxEast), Math.Clamp(north, shape.MinNorth, shape.MaxNorth), Math.Clamp(up, shape.MinUp, shape.MaxUp)),
+                // a picture: what is seen of it up to the crosshair's height
+                _ => (Math.Clamp(east, shape.East - 0.25, shape.East + 0.25), Math.Clamp(north, shape.North - 0.25, shape.North + 0.25), Math.Clamp(up, Math.Min(shape.Up, hit.HitUp), Math.Max(shape.Up, hit.HitUp))),
+            };
+            at = new Vector3((float)e, (float)u, (float)-n);
+            metres = Math.Sqrt((e - east) * (e - east) + (n - north) * (n - north) + (u - up) * (u - up));
+        }
+        at.Y -= level;
+        return metres;
     }
 }

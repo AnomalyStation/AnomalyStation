@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using Anomaly.Client.Shared.Dev;
 
 namespace Anomaly.Client.Shared;
 
@@ -42,6 +43,11 @@ public sealed class DevMenuOptions
     public bool PlayerMarkers { get; set; } // the markers over the players in the world (the same trackers)
     public bool NamesOverlay { get; set; }
     public bool NamesOverHeads { get; set; } // D443: the other mobs' names over their heads, an admin's view (tg draws none)
+
+    /// <summary>What the Physics tab draws in the world, how many tiles around the player, and whether through the walls.</summary>
+    public PhysicsLayers Physics { get; set; }
+    public int PhysicsRadius { get; set; } = 5;
+    public bool PhysicsThroughWalls { get; set; }
 
     public bool SpawnMapping { get; set; }
     public bool SpawnAbstract { get; set; }
@@ -113,6 +119,9 @@ public sealed class DevMenuOptions
         Line("player_markers", B(PlayerMarkers));
         Line("names_overlay", B(NamesOverlay));
         Line("names_over_heads", B(NamesOverHeads));
+        Line("physics", PhysicsLayerWords.Text(Physics));
+        Line("physics_radius", PhysicsRadius.ToString(c));
+        Line("physics_through_walls", B(PhysicsThroughWalls));
         Line("spawn_mapping", B(SpawnMapping));
         Line("spawn_abstract", B(SpawnAbstract));
         Line("spawn_amount", SpawnAmount.ToString(c));
@@ -181,6 +190,16 @@ public sealed class DevMenuOptions
             case "player_markers": return Bool(value, v => PlayerMarkers = v, out problem);
             case "names_overlay": return Bool(value, v => NamesOverlay = v, out problem);
             case "names_over_heads": return Bool(value, v => NamesOverHeads = v, out problem);
+            case "physics":
+                if (PhysicsLayerWords.TryParse(value, out PhysicsLayers layers))
+                {
+                    Physics = layers;
+                    return true;
+                }
+                problem = "expected hit, walk, bodies, reach, paths, ways, corrections, separated by commas, or off";
+                return false;
+            case "physics_radius": return Int(value, 2, 12, v => PhysicsRadius = v, out problem);
+            case "physics_through_walls": return Bool(value, v => PhysicsThroughWalls = v, out problem);
             case "spawn_mapping": return Bool(value, v => SpawnMapping = v, out problem);
             case "spawn_abstract": return Bool(value, v => SpawnAbstract = v, out problem);
             case "spawn_amount": return Int(value, 1, 100, v => SpawnAmount = v, out problem);

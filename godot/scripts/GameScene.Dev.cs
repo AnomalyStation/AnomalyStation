@@ -88,7 +88,7 @@ public partial class GameScene
             }
             _overlayModeIndex = (int)_gasOverlay.Mode;
         }
-        // ANOMALY_DEV_MENU=spawn[:SEARCH]|gas|overlay|audio|view|commands: the menu open on that tab from the start (scripted shots)
+        // ANOMALY_DEV_MENU=spawn[:SEARCH]|gas|overlay|audio|view|physics|commands: the menu open on that tab from the start (scripted shots)
         string menu = System.Environment.GetEnvironmentVariable("ANOMALY_DEV_MENU");
         if (!string.IsNullOrEmpty(menu))
         {
@@ -160,6 +160,7 @@ public partial class GameScene
         _gasMoles = dev.GasMoles;
         _gasKelvin = dev.GasKelvin;
         _gasRadius = dev.GasRadius;
+        (_physicsView.Shown, _physicsView.Radius, _physicsView.ThroughWalls) = (dev.Physics, dev.PhysicsRadius, dev.PhysicsThroughWalls);
         ApplyAudioOptions(dev);
         ApplyLyingOptions(dev);
     }
@@ -200,6 +201,7 @@ public partial class GameScene
         dev.GasMoles = _gasMoles;
         dev.GasKelvin = _gasKelvin;
         dev.GasRadius = _gasRadius;
+        (dev.Physics, dev.PhysicsRadius, dev.PhysicsThroughWalls) = (_physicsView.Shown, _physicsView.Radius, _physicsView.ThroughWalls);
         SyncAudioOptions(dev);
         SyncLyingOptions(dev);
         if (dev.ToText() == _options.Dev.ToText()) return;
@@ -393,6 +395,11 @@ public partial class GameScene
         if (BeginTab("View"))
         {
             DrawViewTab();
+            ImGui.EndTabItem();
+        }
+        if (BeginTab("Physics"))
+        {
+            DrawPhysicsTab();
             ImGui.EndTabItem();
         }
         if (BeginTab("Tools"))

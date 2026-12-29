@@ -184,6 +184,7 @@ public partial class obj_item_gun : obj_item
         from_firing ??= TRUE;
         chamber_next_round ??= TRUE;
         await handle_chamber(empty_chamber, from_firing, chamber_next_round);
+        DevCommands.KeepLoaded(this, loc); // DEVIATION(DV2043): the infinite ammo switch
         if (Dm.truthy(_listen_lookup?[COMSIG_GUN_CHAMBER_PROCESSED]))
             _SendSignal(COMSIG_GUN_CHAMBER_PROCESSED, Dm.list(this));
     }

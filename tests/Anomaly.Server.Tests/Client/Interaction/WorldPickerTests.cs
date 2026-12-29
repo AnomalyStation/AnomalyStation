@@ -598,6 +598,11 @@ public class WorldPickerTests
         var above = new PickHit(PickSurface.StaticProp, TargetKind.Entity, 7, 4, 3, 2, 2.5, 6.8, 5, 1.1, 1, 1);
         Assert.True(Reaches(above, alarm));
         Assert.False(Reaches(above, alarm, east: 3.5));
+        // where that point is, over the floor of the eye's own level
+        double away = WorldPicker.Nearest(5, 5, Eye, 1, above, alarm, out System.Numerics.Vector3 at);
+        Assert.Equal((6.8, TileSpace.LevelHeight + 1.0, -5.0), (Math.Round(at.X, 2), Math.Round(at.Y, 2), Math.Round(at.Z, 2)));
+        Assert.Equal(Math.Sqrt(Math.Pow(at.X - 5, 2) + Math.Pow(at.Y - Eye, 2)), away, 3);
+        Assert.True(double.IsInfinity(WorldPicker.Nearest(5, 5, Eye, 1, PickHit.None, null, out _)));
     }
 
     [Fact]

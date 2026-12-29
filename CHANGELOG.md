@@ -9,6 +9,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- The dev menu's Physics tab draws collision shapes, reach, paths, creatures' ways and corrections in the world, and lists the server's costs.
+- Infinite ammo for a player: a check box in the dev menu's Player tab, or `infiniteammo WHO` in the console.
 
 ### Changed
 

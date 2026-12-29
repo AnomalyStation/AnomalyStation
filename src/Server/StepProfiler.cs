@@ -36,6 +36,8 @@ public sealed class StepProfiler : IStepProfiler
     private readonly Dictionary<string, Entry> _window = new(StringComparer.Ordinal);
     private readonly Dictionary<string, Entry> _all = new(StringComparer.Ordinal);
     private readonly List<string> _touched = new();
+    private readonly Queue<string> _slow = new(); // the last slow ticks' lines
+    private string _lastWindow = "the first window is not over yet";
     private int _gc0, _gc1, _gc2;
     private TimeSpan _pause;
     private long _allocated, _jitMethods;
@@ -143,6 +145,9 @@ public sealed class StepProfiler : IStepProfiler
         sb.Append(CultureInfo.InvariantCulture, $"slow tick={tick} step={stepMs:0.0} ms | gc gen0+{gc.Gen0} gen1+{gc.Gen1} gen2+{gc.Gen2} pause {gc.PauseMs:0.0} ms | allocated {(GC.GetAllocatedBytesForCurrentThread() - _allocated) / (1024 * 1024)} MB | jit +{System.Runtime.JitInfo.GetCompiledMethodCount(currentThread: false) - _jitMethods} methods {(System.Runtime.JitInfo.GetCompilationTime(currentThread: false) - _jitTime).TotalMilliseconds:0} ms | heap {GC.GetTotalMemory(false) / (1024 * 1024)} MB |");
         foreach (string name in _touched.OrderByDescending(n => _window[n].TickMs).Take(8))
             sb.Append(CultureInfo.InvariantCulture, $" {name} {_window[name].TickMs:0.0}");
+        _slow.Enqueue(sb.ToString());
+        if (_slow.Count > 8)
+            _slow.Dequeue();
         return sb.ToString();
     }
 
@@ -152,9 +157,14 @@ public sealed class StepProfiler : IStepProfiler
         var sb = new StringBuilder("costs (ms per tick avg/max):");
         foreach (var kv in _window.OrderByDescending(kv => kv.Value.TotalMs).Take(10))
             sb.Append(CultureInfo.InvariantCulture, $" {kv.Key} {kv.Value.TotalMs / Math.Max(1, ticks):0.00}/{kv.Value.MaxMs:0.0}");
+        _lastWindow = string.Create(CultureInfo.InvariantCulture, $"the last {ticks} ticks, ms a tick: average, worst, piece") + string.Concat(_window.Where(kv => kv.Value.TotalMs > 0)
+            .OrderByDescending(kv => kv.Value.TotalMs).Take(40).Select(kv => string.Create(CultureInfo.InvariantCulture, $"\n{kv.Value.TotalMs / Math.Max(1, ticks):0.000} | {kv.Value.MaxMs:0.0} | {kv.Key}")));
         foreach (Entry e in _window.Values) { e.Count = 0; e.TotalMs = 0; e.MaxMs = 0; }
         return sb.ToString();
     }
+
+    /// <summary>The dev command <c>costs</c>: the last whole window, a line per piece with the dearest first, then the last slow ticks.</summary>
+    public string Costs() => string.Join('\n', _slow.Prepend(_lastWindow));
 
     /// <inheritdoc/>
     public string Profile(int command, string type, bool json)

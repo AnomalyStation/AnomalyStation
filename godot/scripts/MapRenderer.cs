@@ -3697,6 +3697,13 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         }
     }
 
+    /// <summary>Where the things that are carried along now are drawn: dragged, pushed, blown, on a tram (the dev menu's paths, <c>PhysicsView</c>).</summary>
+    public void CollectCarried(List<(long Id, Vector3 At)> into)
+    {
+        foreach (StaticRecord record in _carried)
+            into.Add((record.Entity.Id, new Vector3(TileSpace.WorldX(record.Placed.X), TileSpace.WorldY(record.Placed.Z), TileSpace.WorldZ(record.Placed.Y)) + record.CarryOffset));
+    }
+
     /// <summary>
     /// M4a P7 (interaction.md 4.1): the pick shapes of the static things in cell (<paramref name="x"/>, <paramref name="y"/>, <paramref name="z"/>):
     /// a prop's picture as a standing quad at its scale on its support (the picture's alpha decides a hit), a wall decal as a thin slab on its face, a

@@ -76,6 +76,7 @@ public static partial class ClientSeam
         if (!player.dm_connected || player.gc_destroyed != null)
             return;
         player.dm_mouse_down = player.dm_mouse_held_over = target;
+        DevCommands.KeepLoaded(player.mob); // DEVIATION(DV2043): the infinite ammo switch
         if (target == null || target.gc_destroyed != null)
             return;
         WithUsr(player, () => Waiting.Detach(player.MouseDown(target, LocationOf(player, target), Defines.SKIN_MAPWINDOW_MAP, @params)));

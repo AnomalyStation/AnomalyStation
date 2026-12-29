@@ -36,7 +36,7 @@ smashing (a creature that smashes does so by its own mind, where it is stopped).
   (`generate_bot_path` needs that), or null without a way. `can_reach_target` asks here too.
 - **The mind across levels:** `basic_targeting_strategy`, `hostile` and `pawn_same_z_as_key` keep a target on another level of the same stack; whether it is seen is
   tg's question as before.
-- **To look at it:** `shapes ways` in the client's console draws the ways of the creatures around: green from point to point, yellow straight to what one is after, red where
+- **To look at it:** `shapes ways` in the client's console (or the dev menu's Physics tab) draws the ways of the creatures around: green from point to point, yellow straight to what one is after, red where
   it does not get there. `waylist WHO` lists them.
 
 ## 3. What it costs

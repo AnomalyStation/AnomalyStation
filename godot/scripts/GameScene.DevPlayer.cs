@@ -113,6 +113,7 @@ public partial class GameScene
             Switch("See ghosts", "esp", who);
             Switch("Invisible (like a ghost)", "invisimin", who);
             Switch("Far camera (third person over the ceilings)", "farcam", who);
+            Switch("Infinite ammo", "infiniteammo", who);
             if (ImGui.Button("All four")) OnConsoleSubmitted("god " + who);
             Switch("Infinite station power", "infinitepower", "", first: true); // the whole station's, whoever the target is
 

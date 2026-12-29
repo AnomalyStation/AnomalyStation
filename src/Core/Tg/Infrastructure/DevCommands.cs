@@ -1497,6 +1497,58 @@ public static class DevCommands
         return Inv($"{Label(target)}: far camera on (the third person rises over the ceilings)");
     }
 
+    /// <summary>The infinite ammo's trait (no tg trait: the port's own).</summary>
+    public const string TRAIT_DEV_INFINITE_AMMO = "anomaly_dev_infinite_ammo";
+
+    /// <summary>
+    /// <c>infiniteammo</c>: the guns that the mob fires stay loaded (<see cref="KeepLoaded(obj_item_gun, object)"/>), and so do the magazines of the exosuit that it
+    /// drives. Again: off.
+    /// </summary>
+    public static string InfiniteAmmo(mob_living target)
+    {
+        ArgumentNullException.ThrowIfNull(target);
+        if (HasInfiniteAmmo(target))
+        {
+            REMOVE_TRAIT(target, TRAIT_DEV_INFINITE_AMMO, ADMIN_TRAIT);
+            return Inv($"{Label(target)}: infinite ammo off");
+        }
+        ADD_TRAIT(target, TRAIT_DEV_INFINITE_AMMO, ADMIN_TRAIT);
+        KeepLoaded(target);
+        return Inv($"{Label(target)}: infinite ammo on (every shot is given back)");
+    }
+
+    /// <summary>True when the mob does not use up its ammo.</summary>
+    public static bool HasInfiniteAmmo(object shooter) => shooter is mob_living mob && HAS_TRAIT(mob, TRAIT_DEV_INFINITE_AMMO);
+
+    /// <summary>Loads the guns in the hands of a mob with infinite ammo. Called at the switch and at every press, so that an empty one fires too.</summary>
+    public static void KeepLoaded(mob shooter)
+    {
+        if (HasInfiniteAmmo(shooter))
+            foreach (obj_item_gun gun in Dm.each<obj_item_gun>(shooter.held_items))
+                KeepLoaded(gun, shooter);
+    }
+
+    /// <summary>
+    /// DEVIATION(DV2043): loads a gun of a mob with infinite ammo, as tg's ammo power-up does: a magazine, a cell, a wand's charges. Called after each round too.
+    /// </summary>
+    public static void KeepLoaded(obj_item_gun gun, object shooter)
+    {
+        if (!HasInfiniteAmmo(shooter))
+            return;
+        if (gun is obj_item_gun_ballistic { magazine: obj_item_ammo_box_magazine magazine } filled)
+        {
+            // a cylinder or a double barrel keeps its spent shells and has no room for new ones: they are made live again
+            foreach (obj_item_ammo_casing spent in Dm.each<obj_item_ammo_casing>(magazine.stored_ammo).Where(c => c.loaded_projectile == null).ToList())
+            {
+                spent.newshot();
+                spent.update_appearance();
+            }
+            filled.chamber_round();
+        }
+        if (gun.dm_rounds_shown() is not float left || left < gun.dm_rounds_max())
+            gun.SEND_SIGNAL(COMSIG_ITEM_RECHARGED, Dm.list(gun));
+    }
+
     /// <summary>The dev invulnerability's trait (no tg trait: the port's own).</summary>
     public const string TRAIT_DEV_INVULNERABLE = "anomaly_dev_invulnerable";
 
@@ -2388,6 +2440,7 @@ public static class DevCommands
         Row("Dev", "invuln", () => HAS_TRAIT(target, TRAIT_DEV_INVULNERABLE) ? "on" : "off");
         Row("Dev", "invisimin", () => HAS_TRAIT(target, TRAIT_INVISIMIN) ? "on" : "off");
         Row("Dev", "farcam", () => HAS_TRAIT(target, TRAIT_DEV_FAR_CAMERA) ? "on" : "off");
+        Row("Dev", "infiniteammo", () => HasInfiniteAmmo(target) ? "on" : "off");
         Row("Dev", "infinitepower", () => HAS_TRAIT(SSstation, TRAIT_DEV_INFINITE_POWER) ? "on" : "off"); // the station's, not the mob's
 
         Row("Damage", "brute", () => N(target.get_brute_loss()));

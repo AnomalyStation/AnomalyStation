@@ -278,7 +278,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic : obj
         object dot = await base.action(source, target, modifiers);
         if (!Dm.truthy(dot))
             return dot;
-        projectiles = Dm.num(projectiles) - projectiles_per_shot;
+        if (!DevCommands.HasInfiniteAmmo(source)) // DEVIATION(DV2043): the infinite ammo switch
+            projectiles = Dm.num(projectiles) - projectiles_per_shot;
         return dot;
     }
 }
@@ -297,7 +298,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launc
         obj O = Dm.@new(projectile, chassis.loc) as obj;
         playsound(chassis, fire_sound, 50, TRUE);
         log_message(Dm.text("Launched a [] from [], targeting [].", O.name, name, target), LOG_MECHA);
-        projectiles = Dm.num(projectiles) - 1;
+        if (!DevCommands.HasInfiniteAmmo(source)) // DEVIATION(DV2043): the infinite ammo switch
+            projectiles = Dm.num(projectiles) - 1;
         proj_init(O, source);
         await O.throw_at(target, missile_range, missile_speed, source, FALSE, diagonals_first: diags_first);
         await sleep(Math.Max(0, projectile_delay));

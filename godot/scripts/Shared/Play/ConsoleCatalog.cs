@@ -45,7 +45,7 @@ public static class ConsoleCatalog
     {
         new("help", ConsoleRoute.Client, "help [VERB]", "this list, or one command in detail", "?"),
         new("clear", ConsoleRoute.Client, "clear", "empty the log"),
-        new("shapes", ConsoleRoute.Client, "shapes hit|walk|both|ways|off", "draw the collision shapes around you: orange is aimed at and hit, blue stops everybody, violet stops things only; ways: the creatures' ways past the latter"),
+        new("shapes", ConsoleRoute.Client, "shapes hit|walk|both|bodies|reach|paths|ways|corrections|all|off", "draw what the physics go by around you, several at once: the collision shapes, the bodies, how far you reach, the paths of what moves, the creatures' ways, the server's corrections; the Physics tab of the dev menu says what the colours mean"),
         new("ui", ConsoleRoute.Client, "ui hide|show|toggle", "hide or show the whole interface (the HUD, the chat, the windows, the minimap; this console and the menu stay); its key: [UiKey]"),
 
         new("damage", ConsoleRoute.Dev, "damage WHO KIND N [ZONE]", "hurt by N (0 to 1000), on a body part or spread"),
@@ -99,9 +99,11 @@ public static class ConsoleCatalog
         new("esp", ConsoleRoute.Dev, "esp WHO", "toggle seeing the ghosts (tg's Toggle Admin ESP)"),
         new("invisimin", ConsoleRoute.Dev, "invisimin WHO", "toggle ghost-like invisibility: only ghosts and esp see WHO (tg's Invisimin)"),
         new("farcam", ConsoleRoute.Dev, "farcam WHO", "toggle the far third-person camera: over the walls and ceilings, not kept inside the room"),
+        new("infiniteammo", ConsoleRoute.Dev, "infiniteammo WHO", "toggle infinite ammo: the magazines, cells and charges of the guns WHO fires stay full (syringes and grenades still run out)"),
         new("god", ConsoleRoute.Dev, "god WHO", "fly, noclip, godmode and the far camera together"),
         new("shapelist", ConsoleRoute.Dev, "shapelist WHO", "the collision shapes within four tiles of WHO, as the server has them"),
         new("waylist", ConsoleRoute.Dev, "waylist WHO", "the creatures within twenty tiles of WHO that walk somewhere, and their ways"),
+        new("costs", ConsoleRoute.Dev, "costs", "what the server spent its last ticks on, in milliseconds: the average and the worst of each piece, and the last slow ticks"),
         new("up", ConsoleRoute.Dev, "up WHO", "flying, a level up where open space lets you (with noclip through the floor)"),
         new("down", ConsoleRoute.Dev, "down WHO", "flying, a level down where open space lets you (with noclip through the floor)"),
         new("startnow", ConsoleRoute.Dev, "startnow", "start the round now, skipping the lobby's countdown (again before it starts: cancel)"),

@@ -340,21 +340,17 @@ public sealed class PickShape
         return Inside(c * x + s * y, c * y - s * x, out pictureX, out pictureY);
     }
 
-    // The mesh lives in its shader's right/up/back frame. Undo the in-plane animation before
-    // intersecting the cap and the same exposed source-pixel edges that build the mesh.
-    private bool HitSpriteVolume(in PickRay ray, double maxT, out double t, out double east, out double north, out double up, out int pictureX, out int pictureY)
+    /// <summary>
+    /// The picture's own right, up and back (x east, y up, z south) as it is drawn for a camera that looks along <paramref name="ray"/>; false for one that looks straight
+    /// along its edge.
+    /// </summary>
+    public bool TryAxes(in PickRay ray, out Vec3 right, out Vec3 vertical, out Vec3 back)
     {
-        t = east = north = up = 0;
-        pictureX = pictureY = 0;
-        if (Image == null || SpriteOpacity * 255 < BillboardMath.PickAlpha || !SpritePlacement.TryInvert(out Affine inverse))
-            return false;
-
-        Vec3 right, vertical, back;
+        right = vertical = back = default;
         if (Kind == PickShapeKind.Flat && HasLieBasis)
         {
             right = LieRight;
             vertical = LieUp;
-            back = Cross(right, vertical);
         }
         else if (Kind == PickShapeKind.Flat)
         {
@@ -362,6 +358,7 @@ public sealed class PickShape
             right = new Vec3(c, 0, -s);
             vertical = new Vec3(-s, 0, -c);
             back = new Vec3(0, 1, 0);
+            return true;
         }
         else
         {
@@ -386,8 +383,19 @@ public sealed class PickShape
             }
             if (FacesBack)
                 right *= -1;
-            back = Cross(right, vertical);
         }
+        back = Cross(right, vertical);
+        return true;
+    }
+
+    // The mesh lives in its shader's right/up/back frame. Undo the in-plane animation before
+    // intersecting the cap and the same exposed source-pixel edges that build the mesh.
+    private bool HitSpriteVolume(in PickRay ray, double maxT, out double t, out double east, out double north, out double up, out int pictureX, out int pictureY)
+    {
+        t = east = north = up = 0;
+        pictureX = pictureY = 0;
+        if (Image == null || SpriteOpacity * 255 < BillboardMath.PickAlpha || !SpritePlacement.TryInvert(out Affine inverse) || !TryAxes(in ray, out Vec3 right, out Vec3 vertical, out Vec3 back))
+            return false;
 
         var origin = new Vec3(ray.OriginEast - East, ray.OriginUp - Up, North - ray.OriginNorth);
         var direction = new Vec3(ray.DirEast, ray.DirUp, -ray.DirNorth);
