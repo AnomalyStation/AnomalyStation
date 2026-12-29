@@ -10,6 +10,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Added
 
 - Mappers can turn a ladder so that it is climbed from any side of its tile; ladders in existing maps stay as they are.
+- The dev menu's Stats tab shows how full the client's store of pictures is and what fills it; the log says so when it is half full, three quarters full and full.
 
 ### Changed
 

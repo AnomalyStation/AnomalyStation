@@ -53,7 +53,9 @@ public sealed class AtlasBuilder
     // the rectangles drawn since the last TakeDirtyRects, one per shelf (a shelf's pictures side by side): the renderer uploads just them
     private readonly Dictionary<(int Page, int Y), (int X0, int X1, int Y1)> _dirtyRects = new();
     // where the stored pictures lie, by a hash of their pixels: one that comes again is compared with them and takes their place
-    private readonly Dictionary<int, List<(int X, int Y, int Width, int Height)>> _stored = new();
+    private readonly Dictionary<int, List<(int X, int Y, int Width, int Height, int Place)>> _stored = new();
+    private readonly List<(AtlasKind Kind, int Pixels)> _places = new();
+    private readonly List<(int First, int Picture, int Mask)> _of = new(); // per entry: the first one added with it, and its places
     private readonly int _maxPages;
 
     /// <summary>
@@ -74,6 +76,15 @@ public sealed class AtlasBuilder
 
     /// <summary>Entries so far.</summary>
     public IReadOnlyList<AtlasEntry> Entries => _entries;
+
+    /// <summary>The stored pictures and masks: what each is and the pixels it takes, with its border.</summary>
+    public IReadOnlyList<(AtlasKind Kind, int Pixels)> Places => _places;
+
+    /// <summary>The first id of the pictures entry <paramref name="id"/> was added with.</summary>
+    public int FirstOf(int id) => _of[id].First;
+
+    /// <summary>The indices in <see cref="Places"/> of entry <paramref name="id"/>'s picture and emission mask; -1: it has none.</summary>
+    public (int Picture, int Mask) PlacesOf(int id) => (_of[id].Picture, _of[id].Mask);
 
     /// <summary>The pages, top to bottom: atlas row y is row <c>y % PageHeight</c> of page <c>y / PageHeight</c>.</summary>
     public IReadOnlyList<Raster> Pages => _pages;
@@ -123,13 +134,14 @@ public sealed class AtlasBuilder
 
     /// <summary>
     /// Adds pictures that belong together (a thing's directions, an animation's frames), each as <see cref="Add"/> does, with consecutive ids: returns
-    /// the first one's id. When one of them finds no room none is added, and -1 is returned.
+    /// the first one's id. When one of them finds no room none is added, and -1 is returned. <paramref name="kind"/> is for the figures (<see cref="AtlasUse"/>).
     /// </summary>
-    public int AddAll(IReadOnlyList<(Raster Image, int OriginX, int OriginY, Raster Mask)> pictures, bool trim)
+    public int AddAll(IReadOnlyList<(Raster Image, int OriginX, int OriginY, Raster Mask)> pictures, bool trim, AtlasKind kind = AtlasKind.Flat)
     {
         int first = _entries.Count;
         var entries = new List<AtlasEntry>(pictures.Count);
         var masks = new List<(int X, int Y)>(pictures.Count);
+        var places = new List<(int First, int Picture, int Mask)>(pictures.Count);
         foreach ((Raster image, int originX, int originY, Raster mask) in pictures)
         {
             int id = first + entries.Count, tx = 0, ty = 0, tw = image.Width, th = image.Height;
@@ -139,13 +151,17 @@ public sealed class AtlasBuilder
             {
                 entries.Add(new AtlasEntry(id, 0, 0, 0, 0, 0f, 0f, 0f, 0f));
                 masks.Add(default);
+                places.Add((first, -1, -1));
                 continue;
             }
             (int X, int Y) maskAt = default;
+            int maskPlace = -1;
             // what was stored before one found no room stays, for the next time these are asked for
-            if (!TryStore(image, tx, ty, tw, th, out (int X, int Y) at) || (mask != null && !TryStore(mask, tx, ty, tw, th, out maskAt)))
+            if (!TryStore(image, tx, ty, tw, th, kind, out (int X, int Y) at, out int place)
+                || (mask != null && !TryStore(mask, tx, ty, tw, th, AtlasKind.Glow, out maskAt, out maskPlace)))
                 return -1;
             masks.Add(maskAt);
+            places.Add((first, place, maskPlace));
             SpriteRect full = SpriteRect.Of(image.Width, image.Height, originX, originY);
             double ps = SpriteRect.MetresPerPixel;
             double left = full.Left + tx * ps, top = full.Top - ty * ps;
@@ -153,6 +169,7 @@ public sealed class AtlasBuilder
         }
         _entries.AddRange(entries);
         _masks.AddRange(masks);
+        _of.AddRange(places);
         Version++;
         return first;
     }
@@ -162,17 +179,17 @@ public sealed class AtlasBuilder
 
     // The place of the (tx, ty, tw, th) part of an image, where its first pixel lies: that of a stored picture with the same pixels, else a new one it
     // is copied into with a one pixel border. False when it needs a new one and there is no room.
-    private bool TryStore(Raster image, int tx, int ty, int tw, int th, out (int X, int Y) at)
+    private bool TryStore(Raster image, int tx, int ty, int tw, int th, AtlasKind kind, out (int X, int Y) at, out int place)
     {
         int hash = HashOf(image, tx, ty, tw, th);
         if (_stored.TryGetValue(hash, out var alike))
-            foreach ((int x, int y, int width, int height) in alike)
+            foreach ((int x, int y, int width, int height, int known) in alike)
                 if (width == tw && height == th && Holds(x, y, image, tx, ty, tw, th))
                 {
-                    at = (x, y);
+                    (at, place) = ((x, y), known);
                     return true;
                 }
-        at = default;
+        (at, place) = (default, -1);
         if (!TryPlaceRect(tw + 2, th + 2, out int px, out int py))
             return false;
         int pageIndex = py / PageHeight;
@@ -207,7 +224,9 @@ public sealed class AtlasBuilder
         at = (px + 1, py + 1);
         if (alike == null)
             _stored[hash] = alike = new(1);
-        alike.Add((at.X, at.Y, tw, th));
+        place = _places.Count;
+        _places.Add((kind, (tw + 2) * (th + 2)));
+        alike.Add((at.X, at.Y, tw, th, place));
         return true;
     }
 

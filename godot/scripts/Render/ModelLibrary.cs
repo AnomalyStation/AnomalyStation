@@ -761,7 +761,7 @@ public sealed class ModelLibrary
         if (opaque)
             for (int i = 3; i < raster.Pixels.Length; i += 4)
                 raster.Pixels[i] = 255; // glTF's OPAQUE, as Blender draws it: the colour under a transparent texel shows
-        int id = _atlas.AddImage(raster);
+        int id = _atlas.AddImage(raster, colored: tint != 0xFFFFFFFFu);
         if (id >= 0)
             _pictures[hash] = id;
         return id;

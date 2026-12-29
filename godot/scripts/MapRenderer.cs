@@ -2868,6 +2868,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     break;
             }
         }
+        using (Dev.FrameProbe.Scope("map/atlas.Use"))
+            StepAtlasUse();
         using (Dev.FrameProbe.Scope("map/models.WarmUp"))
             _models?.StepWarmUp(WarmUpBudget);
         using (Dev.FrameProbe.Scope("map/batch.Upload"))
@@ -3137,6 +3139,31 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         record.Batch.SetQuadTransform(instance, new Transform3D(basis, origin));
         return true;
     }
+
+    private const double AtlasUsePass = 30; // seconds from one look at the batches' pictures to the next
+    private readonly List<ChunkBatch> _atlasUseBatches = new();
+    private int _atlasUseNext;
+    private double _atlasUseAt;
+
+    // Marks the pictures the batches show, a batch a frame, for the atlas's figures.
+    private void StepAtlasUse()
+    {
+        double now = Time.GetTicksMsec() / 1000.0;
+        if (_atlasUseNext < _atlasUseBatches.Count)
+            _atlasUseBatches[_atlasUseNext++].MarkPictures(_atlas.Use, now);
+        else if (now >= _atlasUseAt)
+        {
+            _atlasUseAt = now + AtlasUsePass;
+            _atlasUseBatches.Clear();
+            _atlasUseBatches.AddRange(_batches.Values);
+            _atlasUseNext = 0;
+        }
+        if (_atlasUseBatches.Count > 0 && _atlasUseNext == _atlasUseBatches.Count)
+            _atlas.StepLog(); // (after a whole round only: in the first, what was not looked at yet would count as unused)
+    }
+
+    /// <summary>How full the props' atlas is, in two lines; null without props.</summary>
+    public (string Whole, string Kinds)? AtlasFigures => _atlas?.Figures();
 
     // Scan's records and which of them its body has work for this tick (Quiet), reused from tick to tick.
     private StaticRecord[] _scanRecords = Array.Empty<StaticRecord>();

@@ -376,6 +376,21 @@ internal sealed class ChunkBatch
         group.Instances.Add(instance);
     }
 
+    /// <summary>Marks the pictures its instances show as in use at <paramref name="now"/> (seconds).</summary>
+    public void MarkPictures(AtlasUse use, double now)
+    {
+        Mark(Quads);
+        Mark(Pieces);
+        foreach (ModelGroup group in _models.Values)
+            Mark(group.Instances);
+
+        void Mark(List<PropInstance> instances)
+        {
+            foreach (PropInstance instance in instances)
+                use.Mark((int)instance.Custom.R + (int)instance.Custom.G * 2048, now);
+        }
+    }
+
     /// <summary>Removes instances of any kind.</summary>
     public void RemoveAll(HashSet<PropInstance> gone)
     {
