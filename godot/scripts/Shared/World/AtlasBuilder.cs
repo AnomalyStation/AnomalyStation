@@ -47,7 +47,7 @@ public sealed class AtlasBuilder
     private readonly List<AtlasEntry> _entries = new();
     private readonly List<(int X, int Y)> _masks = new(); // per entry, its emission mask's place; default: none
     private readonly List<Shelf> _shelves = new();
-    private int _nextShelfY;
+    private readonly List<int> _shelved = new() { 0 }; // per page, the rows its shelves take from its top
     private readonly List<Raster> _pages = new() { new Raster(AtlasWidth, PageHeight) };
     private readonly HashSet<int> _dirtyPages = new() { 0 };
     // the rectangles drawn since the last TakeDirtyRects, one per shelf (a shelf's pictures side by side): the renderer uploads just them
@@ -325,19 +325,21 @@ public sealed class AtlasBuilder
                 return true;
             }
         }
-        // A shelf that would cross into the next page starts on it instead.
-        int pageTop = _nextShelfY / PageHeight * PageHeight;
-        x = 0;
-        y = _nextShelfY + h > pageTop + PageHeight ? pageTop + PageHeight : _nextShelfY;
-        if (y + h > Height)
+        // A new shelf goes on the first page with room under its last one: a tall one that starts a page leaves the rest of the page before to lower ones.
+        x = y = 0;
+        int page = _shelved.FindIndex(rows => rows + h <= PageHeight);
+        if (page < 0)
         {
             if (_pages.Count >= _maxPages)
                 return false;
-            _dirtyPages.Add(_pages.Count);
+            page = _pages.Count;
+            _dirtyPages.Add(page);
             _pages.Add(new Raster(AtlasWidth, PageHeight));
+            _shelved.Add(0);
         }
+        y = page * PageHeight + _shelved[page];
         _shelves.Add(new Shelf { Y = y, Height = h, NextX = w });
-        _nextShelfY = y + h;
+        _shelved[page] += h;
         return true;
     }
 }

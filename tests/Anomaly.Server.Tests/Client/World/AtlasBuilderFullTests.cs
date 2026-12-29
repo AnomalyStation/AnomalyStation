@@ -85,6 +85,20 @@ public sealed class AtlasBuilderFullTests
     }
 
     [Fact]
+    public void ALowerRowGoesBackToTheRestOfAnEarlierPage()
+    {
+        var atlas = new AtlasBuilder();
+        AtlasEntry Add(int height, uint colour) => atlas.Entries[atlas.Add(Raster.Solid(1200, height, colour), 0, 0, trim: false)]; // one fills a row
+        AtlasEntry first = Add(1100, 0xFF0000FFu), second = Add(1100, 0x00FF00FFu), low = Add(900, 0x0000FFFFu), other = Add(900, 0xFFFF00FFu);
+
+        Assert.Equal(new[] { 0, 1, 0, 1 }, new[] { first, second, low, other }.Select(e => e.Y / AtlasBuilder.PageHeight));
+        Assert.Equal(2, atlas.Pages.Count);
+        Assert.True(low.Y > first.Y + first.Height && other.Y > second.Y + second.Height);
+        Assert.Equal(0xFF0000FFu, atlas.Get(first.X, first.Y + first.Height - 1)); // under it, not over it
+        Assert.Equal(0x0000FFFFu, atlas.Get(low.X, low.Y));
+    }
+
+    [Fact]
     public void EqualPicturesAndMasksShareOnePlaceAndKeepTheirOwnQuads()
     {
         var random = new Random(3);
