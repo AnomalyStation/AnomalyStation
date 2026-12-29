@@ -3,14 +3,14 @@ using Anomaly.Core.Motion;
 namespace Anomaly.Protocol;
 
 // Version 127 (MessagesV127.cs):
-//   [shape] = [u8 1: open, + 2 * the direction its stairs go up in (version 128)] [count] { [u8 west + 128] [u8 south + 128] [u8 east + 127] [u8 north + 127] [varuint bottom] [varuint top] [varuint pass flags] [u8 kind] [u8 thing] }*
+//   [shape] = [u8 1: open, + 2 * the direction its stairs go up in (version 128), + 32: not open, but a flier goes through (version 132)] [count] { [u8 west + 128] [u8 south + 128] [u8 east + 127] [u8 north + 127] [varuint bottom] [varuint top] [varuint pass flags] [u8 kind] [u8 thing] }*
 //   MapGrid, after the starlight: [count] { [shape] }*  [count] { [varuint run length] [varuint number] }* (none, or covering every cell)
 //   Delta, two more parts of the version-3 byte: 64 new shapes, [varuint first number] [count] { [shape] }*; 128 changes, [count] { [cell] [varuint number] }*
 
 public static partial class Codec
 {
     private const int V3NewShapes = 64, V3ShapeChanges = 128;
-    private const int MinShapeBoxBytes = 9, MaxShapeBoxBytes = 15;
+    private const int MinShapeBoxBytes = 9, MaxShapeBoxBytes = 15, ThroughBit = 32;
     private const BoxKind BothGates = BoxKind.GateNorthSouth | BoxKind.GateEastWest;
 
     private static long MaxShapeBytes(List<WalkTile> shapes)
@@ -23,7 +23,7 @@ public static partial class Codec
 
     private static void WriteShape(ref WireWriter w, WalkTile shape)
     {
-        w.WriteByte((byte)((shape.Open ? 1 : 0) | shape.Rise << 1));
+        w.WriteByte((byte)((shape.Open ? 1 : shape.Through ? ThroughBit : 0) | shape.Rise << 1));
         w.WriteCount(shape.All.Length, Limits.MaxShapeBoxes);
         foreach (WalkBox box in shape.All)
         {
@@ -43,8 +43,12 @@ public static partial class Codec
     private static WalkTile ReadShape(ref WireReader r)
     {
         byte way = r.ReadByte();
-        if (way >> 1 is not (MotionDir.None or MotionDir.North or MotionDir.South or MotionDir.East or MotionDir.West))
+        bool open = (way & 1) != 0, through = (way & ThroughBit) != 0;
+        var rise = (byte)(way >> 1 & 15);
+        if (rise is not (MotionDir.None or MotionDir.North or MotionDir.South or MotionDir.East or MotionDir.West) || way >= 2 * ThroughBit)
             throw Bad("a tile whose stairs go up in no direction there is");
+        if (open && through)
+            throw Bad("a tile without a floor that says a flier goes through it");
         var boxes = new WalkBox[r.ReadCount(Limits.MaxShapeBoxes, MinShapeBoxBytes)];
         for (int i = 0; i < boxes.Length; i++)
         {
@@ -54,7 +58,7 @@ public static partial class Codec
             boxes[i] = new WalkBox((short)west, (short)south, (short)east, (short)north, (short)bottom, (short)top, (ushort)passes, (BoxKind)r.ReadByte(), r.ReadByte());
             CheckBox(in boxes[i]);
         }
-        return new WalkTile(boxes, (way & 1) != 0, (byte)(way >> 1));
+        return new WalkTile(boxes, open, rise, through);
     }
 
     private static void CheckBox(in WalkBox box)

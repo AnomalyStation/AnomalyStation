@@ -52,10 +52,9 @@ public class WheelchairZeroGLevelTests(ITestOutputHelper output)
         w.Run(20);
         output.WriteLine("weightless: " + State());
 
-        p.Session.Keybinding(KeybindingCode.ZLevelUp);
-        w.Run(40);
-        p.Session.Keybinding(KeybindingCode.ZLevelUp, up: true);
-        w.Run(20);
+        using (w.World.Enter())
+            Waiting.Detach(me.up());
+        w.Run(60);
         output.WriteLine("after up: " + State());
         // tg's living zMove hands the level move to the chair: the chair and its rider go up together, the rider stays in it
         Assert.Equal(8, In(w, () => (int)me.z));

@@ -27,6 +27,8 @@ public sealed class OwnExcludingView : ICollisionView
 
     public int LevelHeight => _inner.LevelHeight;
 
+    public bool IsLinkedBelow(int z) => _inner.IsLinkedBelow(z);
+
     public WalkTile ShapeAt(int x, int y, int z) => _inner.ShapeAt(x, y, z);
 
     public bool IsHandhold(int x, int y, int z) => _inner.IsHandhold(x, y, z);
@@ -35,12 +37,11 @@ public sealed class OwnExcludingView : ICollisionView
 
     public bool LadderAt(int x, int y, int z) => _inner.LadderAt(x, y, z);
 
-    public bool DoorAt(int x, int y, int z) => _inner.DoorAt(x, y, z);
+    public bool HoldsAhead(int x, int y, int z) => _inner.HoldsAhead(x, y, z);
 
     public (int Dx, int Dy) TramCarry(int x, int y, int z) => _inner.TramCarry(x, y, z);
 
     public (float Dx, float Dy) TramDrawShift(int x, int y, int z, float phase) => _inner.TramDrawShift(x, y, z, phase);
-
 
     public TileEdges EdgesOf(int x, int y, int z) => _inner.EdgesOf(x, y, z);
 
@@ -75,6 +76,8 @@ internal sealed class OpenCellView : ICollisionView
 
     public int LevelHeight => _inner.LevelHeight;
 
+    public bool IsLinkedBelow(int z) => _inner.IsLinkedBelow(z);
+
     public WalkTile ShapeAt(int x, int y, int z) => (x, y, z) == (_x, _y, _z) ? _inner.ShapeAt(x, y, z).Without(_thing) : _inner.ShapeAt(x, y, z);
 
     public bool IsHandhold(int x, int y, int z) => _inner.IsHandhold(x, y, z);
@@ -83,7 +86,7 @@ internal sealed class OpenCellView : ICollisionView
 
     public bool LadderAt(int x, int y, int z) => _inner.LadderAt(x, y, z);
 
-    public bool DoorAt(int x, int y, int z) => _inner.DoorAt(x, y, z);
+    public bool HoldsAhead(int x, int y, int z) => _inner.HoldsAhead(x, y, z);
 
     public (int Dx, int Dy) TramCarry(int x, int y, int z) => _inner.TramCarry(x, y, z);
 
@@ -126,7 +129,7 @@ public sealed class OwnPrediction
     private MotionParams _params = MotionParams.DefaultRun;
     private double _phase;
     private ushort _yaw;
-    private (float East, float North) _wishNow;
+    private (float East, float North, float Up) _wishNow;
     private Reconciliation _last;
     private bool _hasLast;
     private long _framesSent;
@@ -283,22 +286,33 @@ public sealed class OwnPrediction
     /// </summary>
     public bool Weightless => _predictor != null && !TileDriven && _predictor.Predicted.Driver == MotionDriver.ZeroG;
 
+    /// <summary>The keys fly another thing than the own body: a camera eye it looks through.</summary>
+    public bool FliesEye { get; set; }
+
+    /// <summary>
+    /// Whether the keys mean a flight, up and down too: the own body is not on its feet (it has no weight, it has wings, it goes through walls), or they fly an eye. The server
+    /// takes the wish of the same ones so.
+    /// </summary>
+    public bool Flies => _predictor != null
+        && (FliesEye || !TileDriven && (_predictor.Predicted.Driver == MotionDriver.ZeroG || _params.NoClip || _params.Floats));
+
     /// <summary>
     /// One rendered frame. <paramref name="keys"/> are the held movement keys (view-relative) and <paramref name="godotYaw"/>
     /// the view's yaw (Godot's convention) for this frame; <paramref name="send"/> gets the message of every frame that came
-    /// due (usually none or one).
+    /// due (usually none or one). One who flies (<see cref="Flies"/>) goes by <paramref name="flight"/>, or level by the same keys without it.
     /// <para>
     /// The frame is cut at the tick's boundary: the part of this frame's time before it belongs to the tick that ends, the
     /// rest to the next one, so each frame carries exactly one tick's worth of the keys' time (the wish is analog). The phase
     /// inside the tick follows the input clock's rate; the clock itself says when a frame is due.
     /// </para>
     /// </summary>
-    public void Frame(double dtSeconds, MoveKeys keys, double godotYaw, Action<MotionInputMessage> send)
+    public void Frame(double dtSeconds, MoveKeys keys, double godotYaw, Action<MotionInputMessage> send, FlightKeys? flight = null)
     {
         if (_predictor == null || dtSeconds < 0)
             return;
         _yaw = MoveWish.CompassYaw(godotYaw);
-        _wishNow = MoveWish.FromKeys(keys, godotYaw);
+        (float east, float north) = MoveWish.FromKeys(keys, godotYaw);
+        _wishNow = Flies && flight is { } flown ? MoveWish.Fly(in flown) : (east, north, 0f);
         _predictor.Decay((float)dtSeconds);
         double tick = TickSeconds;
         int due = _clock.Advance(dtSeconds);
@@ -307,28 +321,25 @@ public sealed class OwnPrediction
         if (due <= 0)
         {
             double next = Math.Min(_phase + dtSeconds / tick, 1.0);
-            _wish.Add(_wishNow.East, _wishNow.North, next - _phase);
+            _wish.Add(_wishNow, next - _phase);
             _phase = next;
             return;
         }
         // The part of the frame before the boundary completes the tick that ends; each further due tick is a whole one.
         double toBoundary = Math.Clamp((1.0 - _phase) * tick, 0.0, dtSeconds);
-        _wish.Add(_wishNow.East, _wishNow.North, 1.0 - _phase);
+        _wish.Add(_wishNow, 1.0 - _phase);
         for (int i = 0; i < due; i++)
-        {
-            (sbyte east, sbyte north) = i == 0 ? _wish.Take(1.0) : MoveWishNow();
-            Push(east, north, send);
-        }
+            Push(i == 0 ? _wish.Take(1.0) : MoveWishNow(), send);
         double leftover = Math.Max(0.0, dtSeconds - toBoundary - (due - 1) * tick);
         _wish.Reset();
         _phase = Math.Min(leftover / tick, 1.0);
-        _wish.Add(_wishNow.East, _wishNow.North, _phase);
+        _wish.Add(_wishNow, _phase);
     }
 
-    private void Push(sbyte east, sbyte north, Action<MotionInputMessage> send)
+    private void Push((sbyte East, sbyte North, sbyte Up) wish, Action<MotionInputMessage> send)
     {
         _events.Clear();
-        MotionInput frame = _predictor.Push(east, north, _yaw, MotionInputFlags.None, _params, _view, _events);
+        MotionInput frame = _predictor.Push(wish.East, wish.North, _yaw, MotionInputFlags.None, _params, _view, _events, wish.Up);
         _params = _predictor.PredictedParams;
         for (int i = 0; i < _events.Count; i++)
             if (_events[i].Kind == MotionEventKind.Pressing)
@@ -341,7 +352,7 @@ public sealed class OwnPrediction
         send?.Invoke(_message);
     }
 
-    private (sbyte East, sbyte North) MoveWishNow() => (MoveWish.ToWire(_wishNow.East), MoveWish.ToWire(_wishNow.North));
+    private (sbyte East, sbyte North, sbyte Up) MoveWishNow() => (MoveWish.ToWire(_wishNow.East), MoveWish.ToWire(_wishNow.North), MoveWish.ToWire(_wishNow.Up));
 
     /// <summary>One tick at the input clock's rate, in seconds.</summary>
     private double TickSeconds => 1.0 / (MotionMath.TicksPerSecond * Math.Max(_clock.Rate, 0.5));
@@ -352,7 +363,7 @@ public sealed class OwnPrediction
     /// </summary>
     public (float X, float Y, int Z) RenderPosition() => RenderPosition(out _);
 
-    /// <summary><see cref="RenderPosition()"/>, and how high the feet are drawn over the floor of the level (metres): up a flight of stairs, on a table, in a fall.</summary>
+    /// <summary><see cref="RenderPosition()"/>, and how high the feet are drawn over the floor of the level (metres): up a flight of stairs, on a table, in a fall, in flight.</summary>
     public (float X, float Y, int Z) RenderPosition(out float height)
     {
         (float x, float y, int z) = RenderPositionOffTram(out height);
@@ -401,11 +412,15 @@ public sealed class OwnPrediction
         return ((a + (b - a) * share) / MotionMath.SubunitsPerTile + _predictor.VisualHeightOffset) * TileSpace.TileSize;
     }
 
+    // The level the feet of one who flies are in, a share of the way from one state to the next.
+    private int LevelBetween(in MotionState from, in MotionState to, float share)
+        => from.Z + (int)MathF.Floor((from.Height + (to.Height + (to.Z - from.Z) * _view.LevelHeight - from.Height) * share) / _view.LevelHeight);
+
     private (float X, float Y, int Z) RenderPositionOffTram(out float height)
     {
         PushingAhead = null;
         MotionState state = _predictor.Predicted;
-        (sbyte east, sbyte north) = _wish.Peek(1.0);
+        (sbyte east, sbyte north, sbyte up) = _wish.Peek(1.0);
         if (state.Slide.Active)
         {
             // A slide (a shove) plays the part of its next share that the tick in progress has reached, whatever the keys (M4c slice 7: a
@@ -418,39 +433,43 @@ public sealed class OwnPrediction
             return (MotionMath.ToTiles(state.X) + MotionMath.ToTiles(state.Slide.TargetX - state.X) * share + vx,
                 MotionMath.ToTiles(state.Y) + MotionMath.ToTiles(state.Slide.TargetY - state.Y) * share + vy, state.Z);
         }
-        MotionParams here = MotionPredictor.InGravityOf(ref state, in _params);
+        MotionParams here = _predictor.ParamsOf(ref state, new MotionInput(NewestSeq + 1, east, north, _yaw, MotionInputFlags.None, up), in _params, _view);
         if (state.Flow.Active || state.Driver is MotionDriver.Grounded or MotionDriver.Prone && (state.VelH != 0 || here.Feel.Ramps && here.CanMove)) // (who cannot move is blown along and falls all the same)
         {
             // DV263: the ramped velocity is no partial wish, so draw the share of the tick's whole step that has passed, the step taken with
             // the wish the frame will carry if the keys stay as they are; at the tick's end it is the step the frame makes.
             double phase = Math.Clamp(_phase, 0.0, 1.0);
-            (float soFarE, float soFarN) = _wish.Average(1.0);
-            float wholeE = soFarE + _wishNow.East * (float)(1.0 - phase), wholeN = soFarN + _wishNow.North * (float)(1.0 - phase);
+            (float soFarE, float soFarN, float soFarU) = _wish.Average(1.0);
+            float left = (float)(1.0 - phase);
             MotionState next = state;
             _renderEvents.Clear();
-            StepAhead(ref next, new MotionInput(0, MoveWish.ToWire(wholeE), MoveWish.ToWire(wholeN), _yaw, MotionInputFlags.None), in here);
+            StepAhead(ref next, new MotionInput(0, MoveWish.ToWire(soFarE + _wishNow.East * left), MoveWish.ToWire(soFarN + _wishNow.North * left), _yaw,
+                MotionInputFlags.None, MoveWish.ToWire(soFarU + _wishNow.Up * left)), in here);
             MotionStep.ChangeLevel(ref next, _renderEvents, 0, in here, _view);
             (float rx, float ry) = _predictor.VisualOffset;
             float x = MotionMath.ToTiles(state.X) + MotionMath.ToTiles(next.X - state.X) * (float)phase;
             float y = MotionMath.ToTiles(state.Y) + MotionMath.ToTiles(next.Y - state.Y) * (float)phase;
             // D325, DV370: the drawn point past the top stair is on the level above, as the tick's end will put it (no drop under the flight)
             bool crossed = (int)MathF.Round(x) != state.TileX || (int)MathF.Round(y) != state.TileY;
-            int level = crossed ? next.Z : state.Z;
+            int level = _renderEvents.Flies ? LevelBetween(in state, in next, (float)phase) : crossed ? next.Z : state.Z;
             height = FeetBetween(in state, in next, level, (float)phase);
             return (x + rx, y + ry, level);
         }
-        if (here.CanMove && (east != 0 || north != 0))
+        if (here.CanMove && (east != 0 || north != 0 || up != 0))
         {
-            var input = new MotionInput(0, east, north, _yaw, MotionInputFlags.None);
+            var input = new MotionInput(0, east, north, _yaw, MotionInputFlags.None, up);
             _renderEvents.Clear();
             StepAhead(ref state, input, in here);
             MotionStep.ChangeLevel(ref state, _renderEvents, 0, in here, _view);
         }
-        else if (state.Driver == MotionDriver.ZeroG && (here.DriftX != 0 || here.DriftY != 0))
+        else if (state.Driver == MotionDriver.ZeroG && (here.DriftX != 0 || here.DriftY != 0 || here.DriftZ != 0))
         {
             // DV69: the drift's share of the tick in progress
             float share = (float)Math.Clamp(_phase, 0.0, 1.0);
-            MotionParams part = here with { DriftX = (short)MathF.Round(here.DriftX * share), DriftY = (short)MathF.Round(here.DriftY * share) };
+            MotionParams part = here with
+            {
+                DriftX = (short)MathF.Round(here.DriftX * share), DriftY = (short)MathF.Round(here.DriftY * share), DriftZ = (short)MathF.Round(here.DriftZ * share),
+            };
             MotionStep.Step(ref state, new MotionInput(0, 0, 0, _yaw, MotionInputFlags.None), part, _view, null);
         }
         (float ox, float oy) = _predictor.VisualOffset;

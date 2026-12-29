@@ -23,9 +23,12 @@ public partial class datum_drift_handler : datum
     /// <summary>DEVIATION(DV412): the wind blew the parent into this drift (its push came within <see cref="atom_movable.BlownWindow"/>), so no handhold stops it.</summary>
     public bool dm_blown;
 
+    /// <summary>DEVIATION(DV2020): how steeply up it drifts: the sine of the climb, negative down, 0 along the floor as tg's.</summary>
+    public float dm_rise;
+
     /// Accepts three args. The direction to drift in, if the drift is instant or not, and if it's not instant, the delay on the start
     // tg: code/datums/drift_handler.dm:19
-    [DmParams("parent", "inertia_angle", "instant", "start_delay", "drift_force")]
+    [DmParams("parent", "inertia_angle", "instant", "start_delay", "drift_force", "dm_rise")]
     public override async DmTask New(params object[] __extra)
     {
         atom_movable parent = Dm.arg<atom_movable>(__extra, 0);
@@ -33,6 +36,7 @@ public partial class datum_drift_handler : datum
         object instant = Dm.arg<object>(__extra, 2) ?? FALSE;
         object start_delay = Dm.arg<object>(__extra, 3) ?? 0;
         object drift_force = Dm.arg<object>(__extra, 4) ?? 1;
+        dm_rise = Dm.num(Dm.arg<object>(__extra, 5));
         await base.New();
         this.parent = parent;
         parent.drift_handler = this;
@@ -127,7 +131,7 @@ public partial class datum_drift_handler : datum
      * Return TRUE if the loop is still valid and should be kept
      */
     // tg: code/datums/drift_handler.dm:100
-    public virtual object newtonian_impulse(object inertia_angle = null, object start_delay = null, object additional_force = null, float? controlled_cap = null, float? force_loop = null)
+    public virtual object newtonian_impulse(object inertia_angle = null, object start_delay = null, object additional_force = null, float? controlled_cap = null, float? force_loop = null, float dm_rise = 0f)
     {
         controlled_cap ??= INERTIA_FORCE_CAP;
         force_loop ??= TRUE;
@@ -139,7 +143,7 @@ public partial class datum_drift_handler : datum
         }
 
         float new_force = clamp(Dm.num(additional_force) / parent.inertia_force_weight, 0, Dm.num(controlled_cap));
-        if (new_force < drift_force && Dm.eq(drifting_loop.angle, inertia_angle)) // If we're already moving faster in this direction, don't change anything
+        if (new_force < drift_force && Dm.eq(drifting_loop.angle, inertia_angle) && this.dm_rise == dm_rise) // If we're already moving faster in this direction, don't change anything
             return TRUE;
 
         drift_force = new_force;
@@ -150,6 +154,7 @@ public partial class datum_drift_handler : datum
         }
 
         drifting_loop.set_angle(inertia_angle);
+        this.dm_rise = dm_rise;
         drifting_loop.set_delay(get_loop_delay(parent));
         // We have to forcefully fire it here to avoid stuttering in case of server lag
         if (Dm.num(drifting_loop.timer) <= world.time && Dm.truthy(force_loop))
@@ -256,7 +261,7 @@ public partial class datum_drift_handler : datum
     {
         // This does mean it falls very slightly behind, but otherwise they'll potentially run into us
         float next_move_in = Dm.num(drifting_loop.timer) - world.time + world.tick_lag;
-        Waiting.NoSleep(was_pulling.newtonian_move(angle2dir(Dm.num(drifting_loop.angle)), start_delay: next_move_in, drift_force: drift_force, controlled_cap: drift_force));
+        Waiting.NoSleep(was_pulling.newtonian_move(angle2dir(Dm.num(drifting_loop.angle)), start_delay: next_move_in, drift_force: drift_force, controlled_cap: drift_force, dm_rise: dm_rise));
     }
 
     // tg: code/datums/drift_handler.dm:200

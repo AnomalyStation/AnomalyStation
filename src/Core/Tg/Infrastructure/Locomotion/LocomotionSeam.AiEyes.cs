@@ -2,6 +2,7 @@ using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Motion;
 using static Anomaly.Core.Tg.Builtins;
+using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
@@ -9,8 +10,8 @@ namespace Anomaly.Core.Tg;
 // Owner: the AI eye's free flight (the owner, 2026-11-14). DEVIATION(DV423): the AI's eye is a capsule like a ghost's (DV68), through
 // walls, flown by its AI's frame while tg's client/Move gate lets the AI move (capsule_move_gate's isAI branch, FlyAiEye), at a third of
 // tg's lowest speed times tg's sprint steps (AIMove_capsule); each tile it crosses is tg's setLoc of the eye, as AIMove's steps.
-// DEVIATION(DV429): a holocall's eye (tg's relaymove steps it a tile at a time) flies the same way at the ghost's speed, flown by its
-// caller's frame (FlyRemoteEye), and the hologram either eye projects glides where the eye is (GlideHologram).
+// DEVIATION(DV429): the eye of a holocall and of every camera console (tg's relaymove steps it a tile at a time) flies the same way, flown by its
+// user's frame (FlyRemoteEye), and the hologram an eye projects glides where the eye is (GlideHologram).
 
 public static partial class LocomotionSeam
 {
@@ -19,7 +20,7 @@ public static partial class LocomotionSeam
 
     internal sealed class EyeCapsule
     {
-        internal mob_eye_camera Eye; // the AI's eye, or a holocall's (DV429)
+        internal mob_eye_camera Eye; // the AI's eye, or a holocall's or a console's (DV429)
         internal long Id;
         internal MotionState State;
         internal MotionInput Frame;
@@ -67,10 +68,11 @@ public static partial class LocomotionSeam
     }
 
     /// <summary>
-    /// DV429: the remote_control branch of the movement gate for a holocall's eye: it flies by its capsule this tick, flown by its
-    /// caller's frame, instead of tg's relaymove steps. False when it cannot (no locomotion seam, the caller not a capsule mob): relaymove steps it.
+    /// DV429: the remote_control branch of the movement gate for a holocall's or a console's eye: it flies by its capsule this tick, flown by its
+    /// user's frame, instead of tg's relaymove steps: a holocall's at the ghost's speed, a console's at that times the tiles tg would step it. False when it cannot
+    /// (no locomotion seam, the user not a capsule mob): relaymove steps it.
     /// </summary>
-    public static bool FlyRemoteEye(mob_living user, mob_eye_camera_remote_holo eye)
+    public static bool FlyRemoteEye(mob_living user, mob_eye_camera_remote eye, object direct)
     {
         World world = World.CurrentOrNull;
         if (world == null || user == null || eye == null || QDELETED(eye) || eye.loc is not turf here)
@@ -84,12 +86,12 @@ public static partial class LocomotionSeam
             seam.Eyes[eye.dm_id] = e;
         }
         e.Frame = body.Frame;
-        e.Speed = AiEyeTilesPerTick;
+        e.Speed = AiEyeTilesPerTick * (eye is mob_eye_camera_remote_holo ? 1f : eye.relaymove_capsule(direct));
         e.GrantTick = world.Tick;
         return true;
     }
 
-    // The eye's owner is gone (the AI's eye lost its AI, a holocall's eye its caller): it no longer flies
+    // The eye's owner is gone (the AI's eye lost its AI, another eye its user): it no longer flies
     private static bool Orphaned(mob_eye_camera eye)
         => eye is mob_eye_camera_ai ai_eye ? ai_eye.ai == null : (eye as mob_eye_camera_remote)?.user_ref?.resolve() == null;
 
@@ -117,39 +119,49 @@ public static partial class LocomotionSeam
             MotionInput frame = granted ? e.Frame : MotionInput.Idle(e.Frame.Seq, e.Frame.Yaw);
             var parameters = new MotionParams(e.Speed, MotionMath.DefaultRadius, granted, 1, NoClip: true);
             var events = new MotionEvents();
+            int z = bz;
             MotionStep.Step(ref e.State, in frame, in parameters, seam.View, events, e.Id);
             for (int i = 0; i < events.Count; i++)
             {
                 MotionEvent ev = events[i];
-                if (ev.Kind != MotionEventKind.Crossed)
+                if (ev.Kind is not (MotionEventKind.Crossed or MotionEventKind.Level))
                     continue;
-                turf from = e.Eye.loc as turf;
-                if (from == null || (int)from.x != ev.FromX || (int)from.y != ev.FromY)
+                if (e.Eye.loc is not turf from || (int)from.x != ev.FromX || (int)from.y != ev.FromY || (int)from.z != z)
                     break; // tg put it elsewhere: it follows
-                if (e.Eye is mob_eye_camera_ai aiEye && EyeUpStairs(aiEye, ev.Dir))
-                    break; // DV1441: up the stairs, it follows
-                turf to = locate(ev.ToX, ev.ToY, e.State.Z);
-                if (to != null)
-                    e.Eye.setLoc(to);
-                if (to == null || !ReferenceEquals(e.Eye.loc, to))
+                var to = locate(ev.ToX, ev.ToY, LevelBeyond(z, ev.Dir)) as turf;
+                EyeTo(e.Eye, from, to, ev.Dir);
+                if (to != null && ReferenceEquals(e.Eye.loc, to))
+                    z = (int)to.z;
+                else if (ev.Kind == MotionEventKind.Crossed)
                 {
                     MotionStep.ClampToTile(ref e.State, ev.FromX, ev.FromY, MotionMath.DefaultRadius);
                     break;
                 }
             }
+            HoldOnLevel(seam, ref e.State, e.Eye, z);
             FollowEye(seam, e);
             GlideHologram(world, e, bx, by, bz);
         }
     }
 
-    // DEVIATION(DV1441): the AI's eye stepping off the top stair its way goes up onto the turf over the one ahead (LocomotionSeam.ClimbOffStairs),
-    // by its own setLoc; stair_ascend's fall check would refuse it (a camera eye ignores floors and does not fly), though it never falls.
-    internal static bool EyeUpStairs(mob_eye_camera eye, byte dir)
+    // tg's step of an eye onto the tile beside its own, or the one over or under it (what its can_z_move says of its zMove). A console's eye that goes over the edge of
+    // its level comes out where tg's relaymove takes it, on the neighbouring one.
+    private static void EyeTo(mob_eye_camera eye, turf from, turf to, byte dir)
     {
-        if (TopStairOut(eye, dir) is not obj_structure_stairs stairs || get_step_multiz(stairs, Dm.bitor(stairs.dir, Dm.UP)) is not turf up)
-            return false;
-        eye.setLoc(up);
-        return ReferenceEquals(eye.loc, up);
+        if (to == null || from.z != to.z && !Dm.truthy(eye.can_z_move((float)dir, from, to, NONE)))
+            return;
+        bool leaves = dir switch
+        {
+            MotionDir.North => to.y >= Dm.world.maxy - TRANSITIONEDGE,
+            MotionDir.South => to.y <= TRANSITIONEDGE,
+            MotionDir.East => to.x >= Dm.world.maxx - TRANSITIONEDGE,
+            MotionDir.West => to.x <= TRANSITIONEDGE,
+            _ => false,
+        };
+        if (leaves && eye is mob_eye_camera_remote remote and not mob_eye_camera_remote_holo)
+            remote.transition_step(to, (float)dir);
+        else
+            eye.setLoc(to);
     }
 
     // DEVIATION(DV429): the hologram the AI projects stands where its eye flies and glides with it (tg's move_hologram still moves it a tile

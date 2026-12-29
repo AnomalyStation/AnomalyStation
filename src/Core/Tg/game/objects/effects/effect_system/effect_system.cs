@@ -30,7 +30,7 @@ public partial class obj_effect_particle_effect : obj_effect
 
     // Prevents effects from getting registered for SSnewtonian_movement
     // tg: code/game/objects/effects/effect_system/effect_system.dm:18
-    public override async DmTask<object> newtonian_move(object inertia_angle = null, float? instant = null, float? start_delay = null, float? drift_force = null, object controlled_cap = null, float? force_loop = null)
+    public override async DmTask<object> newtonian_move(object inertia_angle = null, float? instant = null, float? start_delay = null, float? drift_force = null, object controlled_cap = null, float? force_loop = null, float dm_rise = 0f)
     {
         return TRUE;
     }

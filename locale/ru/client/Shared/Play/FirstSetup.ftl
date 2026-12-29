@@ -53,6 +53,6 @@ put-down = Положить
 # machine draft
 swap-held-items = Сменить руку
 # machine draft
-up-a-level = Уровень вверх
+fly-up = Лететь вверх
 # machine draft
-down-a-level = Уровень вниз
+fly-down = Лететь вниз

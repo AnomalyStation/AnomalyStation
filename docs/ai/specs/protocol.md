@@ -4286,10 +4286,24 @@ shelf of a rack.
 
 Tests: `Protocol/ProtocolV127Tests`, `Protocol/ProtocolV126BodyTests`, `StandingGameplayTests`, `DoorFrameGameplayTests`, `MeetingGameplayTests`.
 
+## 136. Version 132 (free flight)
 
+No new messages. Whoever flies moves in three directions (DV2020), so what tells of a motion has a part up or down:
 
+- **A frame** is `[i8 moveX] [i8 moveY] [i8 moveZ] [u16 yaw] [u8 flags]`, six bytes. None of the three parts of the wish may be -128. A body on its feet ignores the part up.
+- **The own motion's flow** (version 130) has nine varints in place of six: after the six the speed up at the last knot, the next one and the one after that.
+- **The drift** in the own parameters has a third varint, the part up.
+- **The push speed** in the own parameters, how fast a push of its own sends the body off, is an `f32` in tiles a tick; bit 32 of the byte with the handhold flags (version 89) says that it follows. A push
+  speed of 0, or a higher bit, is malformed. The whole subunits of version 51 and the number that came with the gravity mask (version 50) are gone: rounded, they put a drift off by 2 cm a second.
+- With a gravity mask the parameters say whether the body steers on the other kind of tile (`OtherCanMove`), as before.
+- **Steering by a handhold**: the parameters of a weightless body say that it can move and that it needs something in reach (`SteersByHandhold`); whether there is something, the client sees for itself,
+  each frame. They used to say that it cannot move, which was a round trip old.
+- **A tile's shape**: its first byte has a bit 32, "not open, but a flier goes through to the level below" (plain space over a level, DV2019). The direction of the stairs is in bits 1 to 4. Both 1 and 32,
+  or a higher bit, are malformed.
 
+A change of level is part of the predicted step: the client steps through an opening in the frame in which the server will.
 
+Tests: `Protocol/ProtocolV132Tests`, `Protocol/ProtocolV51Tests`, `Protocol/ProtocolV50SpaceStepTests`, `Integration/LevelFlightGameplayTests`.
 
 
 

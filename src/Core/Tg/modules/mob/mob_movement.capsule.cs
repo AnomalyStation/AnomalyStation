@@ -92,8 +92,8 @@ public partial class client : datum
         // tg: :74
         if (Dm.truthy(mob.remote_control)) //we're controlling something, our movement is relayed to it
         {
-            // DEVIATION(DV429): a holocall's eye flies freely, as the AI's (DV423)
-            if (mob.remote_control is mob_eye_camera_remote_holo holo_eye && LocomotionSeam.FlyRemoteEye(mob as mob_living, holo_eye))
+            // DEVIATION(DV429): the eye of a holocall or a camera console flies freely, as the AI's (DV423)
+            if (mob.remote_control is mob_eye_camera_remote remote_eye && LocomotionSeam.FlyRemoteEye(mob as mob_living, remote_eye, direct))
                 return FALSE;
             // tg: :75  return mob.remote_control.relaymove(mob, direct)
             await mob.remote_control.relaymove(mob as mob_living, direct);

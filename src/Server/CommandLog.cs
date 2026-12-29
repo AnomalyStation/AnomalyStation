@@ -459,7 +459,7 @@ public sealed class CommandLog
     // The EXTRA field: what a command carries besides its text (the file comment).
     private static string Extra(in QueuedCommand c) => c.Kind switch
     {
-        CommandKind.Motion => Inv($"m{c.Motion.MoveX},{c.Motion.MoveY},{c.Motion.Yaw},{(byte)c.Motion.Flags}"),
+        CommandKind.Motion => Inv($"m{c.Motion.MoveX},{c.Motion.MoveY},{c.Motion.Yaw},{(byte)c.Motion.Flags}") + (c.Motion.MoveZ != 0 ? Inv($",{c.Motion.MoveZ}") : ""),
         CommandKind.Action when c.Action == ActionKind.Say => "s" + Hex(c.SayType) + "," + Hex(c.SayChannel) + "," + (c.SayVisible ? "1" : "0"),
         CommandKind.Action => Inv($"a{(byte)c.Action},{c.Target},{(byte)c.Button},{(byte)c.Modifiers},{(byte)c.TargetKind},{c.TurfX},{c.TurfY},{c.TurfZ},{c.IconX},{c.IconY},{(byte)c.Keybinding},{(c.KeyUp ? 1 : 0)}{(c.AimZone != AimZone.None || c.RadialMenu != 0 || c.UiWindow != 0 || IsDrop(c) || c.Aim.HasValue ? "," + (byte)c.AimZone : "")}{(c.RadialMenu != 0 || c.UiWindow != 0 || IsDrop(c) || c.Aim.HasValue ? "," + c.RadialMenu + "," + c.RadialElement : "")}{(c.UiWindow != 0 || IsDrop(c) || c.Aim.HasValue ? "," + c.UiWindow + "," + (c.UiParams == null ? "-" : Convert.ToHexString(Encoding.UTF8.GetBytes(c.UiParams))) : "")}{(IsDrop(c) || c.Aim.HasValue ? "," + (byte)c.OverKind + "," + c.OverTarget + "," + c.OverX + "," + c.OverY + "," + c.OverZ + "," + c.DragTime : "")}{(c.Aim is ShotAim aim ? "," + aim.East + "," + aim.North + "," + aim.Up + "," + aim.Yaw + "," + aim.Pitch + (aim.Seen != 0 ? "," + aim.Seen : "") : "")}"),
         CommandKind.Join when c.WaitsForLoad || c.Localized => (c.WaitsForLoad ? "w" : "") + (c.Localized ? "l" : ""), // versions 97 (DV597) and 125
@@ -490,7 +490,8 @@ public sealed class CommandLog
                 return new QueuedCommand(tick, session, seq, kind, text, (HeldDirs)byte.Parse(v[0], CultureInfo.InvariantCulture));
             case 'm':
                 var frame = new Anomaly.Core.Motion.MotionInput(seq, sbyte.Parse(v[0], CultureInfo.InvariantCulture), sbyte.Parse(v[1], CultureInfo.InvariantCulture),
-                    ushort.Parse(v[2], CultureInfo.InvariantCulture), (Anomaly.Core.Motion.MotionInputFlags)byte.Parse(v[3], CultureInfo.InvariantCulture));
+                    ushort.Parse(v[2], CultureInfo.InvariantCulture), (Anomaly.Core.Motion.MotionInputFlags)byte.Parse(v[3], CultureInfo.InvariantCulture),
+                    v.Length > 4 ? sbyte.Parse(v[4], CultureInfo.InvariantCulture) : (sbyte)0);
                 return new QueuedCommand(tick, session, seq, kind, text, Motion: frame);
             case 's':
                 return new QueuedCommand(tick, session, seq, kind, text, Action: ActionKind.Say, SayType: Unhex(v[0]), SayChannel: Unhex(v[1]), SayVisible: v[2] == "1");

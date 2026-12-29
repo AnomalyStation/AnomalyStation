@@ -37,12 +37,7 @@ public class CreatureWayTests
         var r = new AudioRoom(18, 12, levels: 2);
         r.In(() =>
         {
-            SSmapping.z_list = Dm.list(Dm.@new<datum_space_level>(1, "below", Dm.list(Dm.kv(ZTRAIT_UP, 1))), Dm.@new<datum_space_level>(2, "above", Dm.list(Dm.kv(ZTRAIT_DOWN, -1))));
-            SSmapping.multiz_levels.len = 2;
-            SSmapping.multiz_levels[1] = Dm.list_n(LARGEST_Z_LEVEL_INDEX);
-            SSmapping.multiz_levels[2] = Dm.list_n(LARGEST_Z_LEVEL_INDEX);
-            ((DmList)SSmapping.multiz_levels[1])[Z_LEVEL_UP] = TRUE;
-            ((DmList)SSmapping.multiz_levels[2])[Z_LEVEL_DOWN] = TRUE;
+            TgToyRoom.LinkLevels(2);
             LocomotionSeam.Install(r.World);
             if (stairs)
             {
@@ -55,6 +50,33 @@ public class CreatureWayTests
         r.Step(2);
         return r;
     }
+
+    // Three levels of a room without weight, the upper two without floors, or with one hole in each at (8, 6).
+    private static AudioRoom Weightless(bool shaft)
+    {
+        var r = new AudioRoom(18, 12, levels: 3);
+        r.In(() =>
+        {
+            TgToyRoom.LinkLevels(3);
+            LocomotionSeam.Install(r.World);
+            for (int z = 2; z <= 3; z++)
+                for (int x = shaft ? 8 : 2; x <= (shaft ? 8 : 17); x++)
+                    for (int y = shaft ? 6 : 2; y <= (shaft ? 6 : 11); y++)
+                        Waiting.NoSleep(((turf)locate(x, y, z)).ChangeTurf(typeof(turf_open_openspace)));
+            foreach (area place in Dm.each<area>(GLOB.areas))
+                place.default_gravity = 0f;
+        });
+        r.Step(2);
+        return r;
+    }
+
+    private static double Length(double x, double y) => Math.Sqrt(x * x + y * y);
+
+    // How far (metres) one body's feet are from another's, on whatever level.
+    private static double Between(in MotionState a, in MotionState b)
+        => Math.Sqrt(Sq(a.X - b.X) + Sq(a.Y - b.Y) + Sq(High(a) - High(b))) / 128;
+
+    private static int High(in MotionState s) => s.Z * WalkTile.Full + s.Height;
 
     private static mob_living_carbon_human Man(AudioRoom r, int x, int y, int z) => r.In(() => Dm.@new<mob_living_carbon_human>(locate(x, y, z)));
 
@@ -164,6 +186,67 @@ public class CreatureWayTests
         Assert.True(There(r, bat), $"it is at {StateOf(r, bat).TileX},{StateOf(r, bat).TileY},{StateOf(r, bat).Z}");
         Assert.Equal(3 - from, StateOf(r, bat).Z);
         r.In(() => Assert.Equal(bat.maxHealth, bat.health));
+        r.AssertNoRuntimes();
+    }
+
+    [Theory]
+    [InlineData(1, 3)]
+    [InlineData(3, 1)]
+    [InlineData(1, 2)]
+    public void OneOnWingsComesStraightThroughTheLevels(int from, int to)
+    {
+        AudioRoom r = Weightless(shaft: false);
+        var carp = Make<mob_living_basic_carp>(r, 4, 3, from);
+        mob_living_carbon_human man = Man(r, 14, 9, to);
+        r.Step(2);
+        MotionState start = StateOf(r, carp), end = StateOf(r, man);
+        r.In(() => GLOB.move_manager.move_to(carp, man, 1f, 4f));
+        double far = 0, most = 0, off = 0, straight = Between(start, end);
+        for (int i = 0; i < 1200 && !There(r, carp); i++)
+        {
+            MotionState was = StateOf(r, carp);
+            r.Step();
+            MotionState now = StateOf(r, carp);
+            double made = Between(was, now), share = Math.Clamp((Length(now.X - start.X, now.Y - start.Y)) / Length(end.X - start.X, end.Y - start.Y), 0, 1);
+            (far, most) = (far + made, Math.Max(most, made));
+            if (Between(now, end) > 3)
+                off = Math.Max(off, Math.Abs(High(now) - High(start) - (High(end) - High(start)) * share) / 128);
+        }
+        MotionState there = StateOf(r, carp);
+        Assert.True(There(r, carp), $"it is at {there.X / 256.0:0.00}, {there.Y / 256.0:0.00}, {there.Z}, {there.Height} up");
+        Assert.InRange(far, straight - 3, straight * 1.05);
+        Assert.InRange(most, 0.1, 0.52); // metres a tick
+        Assert.InRange(off, 0, 0.6); // metres above or below the line between them
+        Assert.InRange(Between(there, end), 0.35, 1.6);
+        r.AssertNoRuntimes();
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(3)]
+    public void OneOnWingsGoesThroughAShaftAndBitesWhoHangsInIt(int from)
+    {
+        AudioRoom r = Weightless(shaft: true);
+        var carp = Make<mob_living_basic_carp>(r, 3, 9, from);
+        mob_living_carbon_human man = Man(r, 8, 6, 2); // (one tile wide: it can only come to his feet or to his head)
+        r.Step(2);
+        r.In(() =>
+        {
+            Assert.True(LocomotionSeam.TilesTo(carp, man) > 1);
+            GLOB.move_manager.move_to(carp, man, 1f, 4f);
+        });
+        for (int i = 0; i < 1200 && !There(r, carp); i++)
+            r.Step();
+        MotionState there = StateOf(r, carp);
+        Assert.True(There(r, carp), $"it is at {there.X / 256.0:0.00}, {there.Y / 256.0:0.00}, {there.Z}, {there.Height} up");
+        r.In(() =>
+        {
+            Assert.Equal(1f, LocomotionSeam.TilesTo(carp, man));
+            Assert.True(Reach.IsNear(carp, man));
+            Waiting.Detach(((datum_ai_controller)carp.ai_controller).ai_interact(target: man, combat_mode: Dm.TRUE));
+        });
+        r.Step(4);
+        r.In(() => Assert.True(Dm.num(man.get_brute_loss()) > 0, "it does not get at him"));
         r.AssertNoRuntimes();
     }
 

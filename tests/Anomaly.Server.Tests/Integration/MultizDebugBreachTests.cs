@@ -197,19 +197,12 @@ public class MultizDebugBreachTests
             Waiting.NoSleep(body.forceMove(locate(30, 33, 7)));
         }
         w.Run(20);
-        void Press(KeybindingCode key)
-        {
-            p.Session.Keybinding(key);
-            w.Run(30);
-            p.Session.Keybinding(key, up: true);
-            w.Run(5);
-        }
-        for (int i = 0; i < 6; i++)
-            Press(KeybindingCode.ZLevelUp);
+        p.Keys = MoveKeys.Up;
+        w.Run(60);
         using (w.World.Enter())
             Assert.Equal(13f, body.z);
-        for (int i = 0; i < 12; i++)
-            Press(KeybindingCode.ZLevelDown);
+        p.Keys = MoveKeys.Down;
+        w.Run(80);
         using (w.World.Enter())
             Assert.Equal(1f, body.z);
     }

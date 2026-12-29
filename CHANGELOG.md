@@ -27,6 +27,12 @@ client's top-right corner, in its window title and in the first line of the serv
 - Creatures and bots find their way past furniture, through gaps they fit into, up and down stairs, and jump down holes after you.
 - You stand on racks, safes, tanks and beds at their real height too; an open crate lets you down into it.
 - Crates, lockers and other furniture can no longer be pushed or pulled onto a chair or a bed.
+- Without gravity, on a jetpack, on wings, as a ghost or as the AI you fly where you look, from floor to floor like a free camera.
+- Space flies straight up and Ctrl straight down; the separate keys for changing the level are gone.
+- Pushing off without gravity sends you where you look, and throwing, shooting or spraying pushes you straight back, up and down too.
+- A black hole pulls straight toward itself from any floor once nothing lies in between, and wind blows through openings between floors.
+- Flying creatures come at you from above and below, through shafts, broken floors and open space.
+- Outside the station you can fly past the edge of a floor to the one above or below.
 - Space helmets and sealed MODsuit helmets show their rim around the first-person view; it slides down when put on and up when taken off.
 - A lowered welding mask shows its window frame around the view, in pixel art like the space helmet's rim.
 - A welding mask and other things that darken the view darken what you hold only half as much.
@@ -42,6 +48,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - A flashlight on someone who stands on a crate or rides shines from the belt, no longer from the feet.
 - The small steps beside a raised platform face it and lead up to it.
 - Creatures and bots notice what is right under them: a cleanbot cleans the spot it stands on.
+- Someone who crawls through the pipes can take a pipe to another floor.
+- The third-person camera no longer slips through the ceiling when you stand on something or look steeply down.
 - An aimed shot by someone who stands on a table starts at their eyes, not lower.
 - The deployed blade of a tram's spoiler is no longer drawn a hundred thousand times too large.
 - Wall lamps no longer shine through their wall as bright circles on the floor and ceiling behind it on low graphics.

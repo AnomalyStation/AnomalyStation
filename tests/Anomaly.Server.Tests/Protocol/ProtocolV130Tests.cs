@@ -16,12 +16,12 @@ public class ProtocolV130Tests
     [Fact]
     public void AFlowRoundTripsInTheOwnMotionAndCostsAByteWhenThereIsNone()
     {
-        foreach (Flow flow in new[] { default, Flow.Steady(4.25, -60), new Flow(1, -2, 3, -4, short.MaxValue, short.MinValue, Flow.Period - 1) })
+        foreach (Flow flow in new[] { default, Flow.Steady(4.25, -60), new Flow(1, -2, 3, -4, short.MaxValue, short.MinValue, Flow.Period - 1), Flow.Steady(0, 0, 3), new Flow(1, 2, 3, 4, 5, 6, 2, 7, -8, 9) })
         {
             Assert.True(Codec.TryDecode(Codec.Encode(With(flow)), out Delta back, out ProtocolError error), error.ToString());
             Assert.Equal(flow, back.Own.Motion.Flow);
         }
-        Assert.Equal(Codec.Encode(With(default)).Length + 6, Codec.Encode(With(new Flow(1, 1, 1, 1, 1, 1))).Length);
+        Assert.Equal(Codec.Encode(With(default)).Length + 9, Codec.Encode(With(new Flow(1, 1, 1, 1, 1, 1))).Length);
     }
 
     [Fact]
@@ -35,7 +35,7 @@ public class ProtocolV130Tests
         bytes[at] = Flow.Period + 1;
         Assert.False(Codec.TryDecode(bytes, out Delta _, out ProtocolError _));
         bytes[at] = 1;
-        for (int i = 1; i <= 6; i++)
+        for (int i = 1; i <= 9; i++)
             bytes[at + i] = 0;
         Assert.False(Codec.TryDecode(bytes, out Delta _, out ProtocolError _));
     }

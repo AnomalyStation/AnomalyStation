@@ -106,7 +106,7 @@ public static class ProtocolVersion
     /// off and the speed of a drift from rest, so the client predicts stepping off a floor into space.
     /// Version 51 (M10x slice C, MessagesV51.cs): the private block's eye, tg's <c>client.eye</c> when it is another mob (a ghost
     /// observing through a player's eyes), and the <see cref="ActionKind.DblClick"/> action, BYOND's <c>DblClick</c>; the motion parameters'
-    /// <see cref="Anomaly.Core.Motion.MotionParams.ImpulseSpeed"/>, so the client predicts the drift of a push from rest in open space (DV177).
+    /// push speed, so the client predicts the drift of a push from rest in open space (DV177).
     /// Version 52 (M10x slice G): the escape menu's window, <see cref="Limits.EscapeMenuUiWindow"/> with the interface
     /// <see cref="Limits.EscapeMenuUiInterface"/> (tg's escape menu page, which the client draws as its Esc menu; an older client would
     /// show it as an unknown window).
@@ -307,7 +307,10 @@ public static class ProtocolVersion
     /// (<c>FlightArc.ToX</c>, <c>ToY</c>, <c>RampTicks</c>), in place of its friction.
     /// Version 131 (docs/ai/specs/protocol.md section 135; no new messages): four more kinds of boxes on a tile (<see cref="Anomaly.Core.Motion.BoxKind"/>): what carries
     /// bodies without being in their way (a bed), what only stops things (a chair), and the frame of an open door.
-    public const ushort Current = 131;
+    /// Version 132 (docs/ai/specs/protocol.md section 136; no new messages): bodies that fly move in three directions. A frame's wish, the own motion's flow and its drift have a
+    /// part up or down, the push speed is exact (<see cref="Anomaly.Core.Motion.MotionParams.InertiaTilesPerTick"/>), and a tile's shape says that a flier goes through it to
+    /// the level below (<see cref="Anomaly.Core.Motion.WalkTile.Through"/>).
+    public const ushort Current = 132;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

@@ -67,7 +67,7 @@ public sealed class ShapeIndex
     /// <summary>What is in the way of bodies on a tile, and whose it is: a box's <see cref="WalkBox.Thing"/> n is the n-th of the things.</summary>
     public sealed record Ground(WalkTile Boxes, IReadOnlyList<atom_movable> Things)
     {
-        public static readonly Ground Empty = new(WalkTile.Empty, []), Wall = new(WalkTile.Wall, []);
+        public static readonly Ground Empty = new(WalkTile.Empty, []), Wall = new(WalkTile.Wall, []), Space = new(new WalkTile([], through: true), []);
     }
 
     private static readonly IReadOnlyList<Solid> Nothing = [];
@@ -84,6 +84,7 @@ public sealed class ShapeIndex
     private readonly Dictionary<long, (int X, int Y, int Z)> _holders = new(); // what keeps one over a hole (a lattice, a ladder, a lift), and on which tile
     private readonly Dictionary<(int X, int Y, int Z), (WalkTile Shape, long Tick)> _coming = new(); // what tiles are about to be, and from which tick on
     private Hints _hints;
+    private datum_controller_subsystem_mapping _mapping;
     private long _newest;
     private WayGrid _ways;
 
@@ -91,6 +92,11 @@ public sealed class ShapeIndex
     {
         _world = world;
         _around = AtomShapes.Around(world);
+        CeilingSystem.Of(world).Changed += (x, y, z) =>
+        {
+            if (_hints != null && MapView.TurfAt(_world, x, y, z + 1) is turf_open_space)
+                Reopen((x, y, z)); // (the roof under open space)
+        };
     }
 
     /// <summary>The world's index, filled at the first question (a server asks when joins open).</summary>
@@ -127,18 +133,31 @@ public sealed class ShapeIndex
             return Ground.Wall;
         IReadOnlyList<Solid> there = At(x, y, z);
         if (there.Count == 0 && cell is not turf_open_openspace)
-            return Ground.Empty;
+            return IsThrough(cell, x, y, z) ? Ground.Space : Ground.Empty;
         if (!_grounds.TryGetValue((x, y, z), out Ground ground))
-            _grounds.Add((x, y, z), ground = GroundOf(x, y, there, IsHole(cell, x, y, z)));
+            _grounds.Add((x, y, z), ground = GroundOf(x, y, there, IsHole(cell, x, y, z), IsThrough(cell, x, y, z)));
         return ground;
     }
 
+    private bool LinkedBelow(int z)
+        => MapView.LinkedBelow((_mapping ??= Dm.each<datum_controller_subsystem_mapping>(TgState.Of(_world).Master?.subsystems).FirstOrDefault())?.z_list, z);
+
     // Whether one who comes onto the tile falls to the level below (tg's can_z_move down: zPassOut of the one tile, zPassIn of the other).
     private bool IsHole(turf cell, int x, int y, int z)
-        => cell is turf_open_openspace && !Dm.truthy(cell.force_no_gravity) && MapView.LinkedBelow(_world, z) && MapView.TurfAt(_world, x, y, z - 1) is turf_open below
+        => cell is turf_open_openspace && !Dm.truthy(cell.force_no_gravity) && LinkedBelow(z) && MapView.TurfAt(_world, x, y, z - 1) is turf_open below
             && !Holds(cell, Defines.BLOCK_Z_OUT_DOWN) && !Holds(below, Defines.BLOCK_Z_IN_DOWN);
 
-    private static bool Holds(turf cell, int flag)
+    // Whether one who flies gets through the tile to the level below, and back up: tg's zPassOut of the one tile and zPassIn of the other, both ways at once.
+    private bool IsThrough(turf cell, int x, int y, int z)
+        => cell is turf_open_openspace or turf_open_space && LinkedBelow(z) && MapView.TurfAt(_world, x, y, z - 1) is turf_open below
+            && (cell is turf_open_openspace or turf_open_space_openspace || !Roofed(_world, below))
+            && !Holds(cell, Defines.BLOCK_Z_OUT_DOWN | Defines.BLOCK_Z_IN_UP) && !Holds(below, Defines.BLOCK_Z_IN_DOWN | Defines.BLOCK_Z_OUT_UP);
+
+    /// <summary>Whether a turf under plain space has a roof over it (a room of the station), which keeps the levels apart. Space has none.</summary>
+    internal static bool Roofed(World world, turf below)
+        => below is not turf_open_space && CeilingSystem.Of(world) is not { Initialized: true } || CeilingSystem.Of(world).At((int)below.x, (int)below.y, (int)below.z).Exists;
+
+    internal static bool Holds(turf cell, int flag)
     {
         foreach (atom thing in cell.dm_held)
             if (thing is obj holder && ((int)Dm.num(holder.obj_flags) & flag) != 0)
@@ -189,7 +208,7 @@ public sealed class ShapeIndex
             List<Solid> there = At(x, y, z).Where(s => s.Thing != door).ToList();
             if (then != null)
                 there.Add(then);
-            _coming[(x, y, z)] = (GroundOf(x, y, there, IsHole(cell, x, y, z)).Boxes, tick);
+            _coming[(x, y, z)] = (GroundOf(x, y, there, IsHole(cell, x, y, z), IsThrough(cell, x, y, z)).Boxes, tick);
         }
     }
 
@@ -203,7 +222,7 @@ public sealed class ShapeIndex
         return coming;
     }
 
-    private static Ground GroundOf(int x, int y, IReadOnlyList<Solid> there, bool hole)
+    private static Ground GroundOf(int x, int y, IReadOnlyList<Solid> there, bool hole, bool through)
     {
         const int half = MotionMath.SubunitsPerTile / 2;
         // a level's shapes count from the west and south edges of its first tile, bodies from the middles
@@ -225,7 +244,7 @@ public sealed class ShapeIndex
             }
         }
         if (boxes.Count == 0)
-            return rise == 0 && !hole ? Ground.Empty : new Ground(new WalkTile([], hole, rise), []);
+            return rise != 0 || hole ? new Ground(new WalkTile([], hole, rise, through), []) : through ? Ground.Space : Ground.Empty;
         // tiles that look alike are to be alike, whatever came first (what is in a body's way is not to be cut off)
         (WalkBox Box, atom_movable Thing)[] sorted = boxes.OrderBy(b => (b.Box.Kind & (BoxKind.Low | BoxKind.Things)) != 0).ThenBy(b => b.Box.West).ThenBy(b => b.Box.South).ThenBy(b => b.Box.East).ThenBy(b => b.Box.North)
             .ThenBy(b => b.Box.Bottom).ThenBy(b => b.Box.Top).ThenBy(b => b.Box.Passes).ThenBy(b => b.Box.Kind).ToArray();
@@ -241,7 +260,7 @@ public sealed class ShapeIndex
             }
             all[i] = sorted[i].Box with { Thing = (byte)(number + 1) };
         }
-        return new Ground(new WalkTile(all, hole, rise), things);
+        return new Ground(new WalkTile(all, hole, rise, through), things);
     }
 
     // (a pile of a hundred crates on one tile is as solid as its first ones)
@@ -345,7 +364,7 @@ public sealed class ShapeIndex
     // A thing that keeps one over a hole came, went or moved.
     private void TakeHolder(long id, object known)
     {
-        const int holds = Defines.BLOCK_Z_OUT_DOWN | Defines.BLOCK_Z_IN_DOWN;
+        const int holds = Defines.BLOCK_Z_OUT_DOWN | Defines.BLOCK_Z_IN_DOWN | Defines.BLOCK_Z_OUT_UP | Defines.BLOCK_Z_IN_UP;
         (int X, int Y, int Z)? now = known is obj { dm_loc_raw: turf on } thing && ((int)Dm.num(thing.obj_flags) & holds) != 0 ? ((int)on.x, (int)on.y, (int)on.z) : null;
         (int X, int Y, int Z)? before = _holders.TryGetValue(id, out (int, int, int) at) ? at : null;
         if (now == before)

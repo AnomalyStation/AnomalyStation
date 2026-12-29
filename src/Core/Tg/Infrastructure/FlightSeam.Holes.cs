@@ -29,16 +29,20 @@ public sealed partial class FlightSeam
         foreach (int level in LinkedLevels.Around(on, (int)range).Prepend(0))
         {
             int z = (int)on.z + level;
-            double up = level * LevelPixels / FlightArc.PixelsPerTile, reach = (range + 0.5) * (range + 0.5) - up * up;
-            bool Touches(double px, double py) => (px - x) * (px - x) + (py - y) * (py - y) < reach;
+            // (on its own level it is as high as the room)
+            bool Touches(double px, double py, double lift)
+            {
+                double up = level == 0 ? 0 : (level * LevelPixels + lift) / FlightArc.PixelsPerTile;
+                return (px - x) * (px - x) + (py - y) * (py - y) + up * up < (range + 0.5) * (range + 0.5);
+            }
             foreach (Body body in _bodies.Values)
             {
-                (double px, double py, _) = body.Arc.At(world.Tick);
-                if (body.Arc.Z == z && body.Thing != at && Touches(px, py))
+                (double px, double py, double lift) = body.Arc.At(world.Tick);
+                if (body.Arc.Z == z && body.Thing != at && Touches(px, py, lift))
                     inside.Add(body.Thing);
             }
             foreach (Bodies.Body body in Bodies.Of(world).On(z))
-                if (Touches(body.X / FlightArc.PixelsPerTile, body.Y / FlightArc.PixelsPerTile))
+                if (Touches(body.X / FlightArc.PixelsPerTile, body.Y / FlightArc.PixelsPerTile, Bodies.PlaceOf(world, body.Thing).Up))
                     inside.Add(body.Thing);
         }
         foreach (atom_movable thing in inside)

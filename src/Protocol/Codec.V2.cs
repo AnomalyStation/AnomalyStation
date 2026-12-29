@@ -26,9 +26,9 @@ public static partial class Codec
 
     // ---- client to server: MotionInput (Input channel) ----
 
-    // [u8 id = 9] [u8 count 1..4] [varuint seq of the first frame] { [i8 moveX] [i8 moveY] [u16 yaw] [u8 flags] }*
+    // [u8 id = 9] [u8 count 1..4] [varuint seq of the first frame] { [i8 moveX] [i8 moveY] [i8 moveZ (version 132)] [u16 yaw] [u8 flags] }*
     // The frames are consecutive: frame i has seq first + i.
-    private const int MotionFrameBytes = 1 + 1 + 2 + 1;
+    private const int MotionFrameBytes = 1 + 1 + 1 + 2 + 1;
 
     /// <summary>The largest encoded <see cref="MotionInputMessage"/>.</summary>
     public const int MaxMotionInputBytes = 1 + 1 + 5 + Limits.MaxInputFramesPerMessage * MotionFrameBytes;
@@ -50,12 +50,13 @@ public static partial class Codec
             MotionInput f = frames[i];
             if (f.Seq != unchecked(frames[0].Seq + (uint)i) || (i > 0 && f.Seq <= frames[i - 1].Seq))
                 throw Bad("the frames of a MotionInput message must have consecutive seqs");
-            if (f.MoveX < -MotionInput.MaxMove || f.MoveY < -MotionInput.MaxMove)
+            if (f.MoveX < -MotionInput.MaxMove || f.MoveY < -MotionInput.MaxMove || f.MoveZ < -MotionInput.MaxMove)
                 throw Bad("a MotionInput move of -128 (the range is -127 to 127)");
             if (f.Flags != MotionInputFlags.None)
                 throw Bad("a MotionInput frame sets flag bits that are not defined");
             w.WriteByte((byte)f.MoveX);
             w.WriteByte((byte)f.MoveY);
+            w.WriteByte((byte)f.MoveZ);
             w.WriteUInt16(f.Yaw);
             w.WriteByte((byte)f.Flags);
         }
@@ -91,13 +92,14 @@ public static partial class Codec
             {
                 sbyte moveX = (sbyte)r.ReadByte();
                 sbyte moveY = (sbyte)r.ReadByte();
-                if (moveX < -MotionInput.MaxMove || moveY < -MotionInput.MaxMove)
+                sbyte moveZ = (sbyte)r.ReadByte();
+                if (moveX < -MotionInput.MaxMove || moveY < -MotionInput.MaxMove || moveZ < -MotionInput.MaxMove)
                     throw Bad("a MotionInput move of -128");
                 ushort yaw = r.ReadUInt16();
                 byte flags = r.ReadByte();
                 if (flags != 0)
                     throw Bad("a MotionInput frame sets flag bits that are not defined");
-                result.Frames.Add(new MotionInput((uint)(first + (ulong)i), moveX, moveY, yaw, (MotionInputFlags)flags));
+                result.Frames.Add(new MotionInput((uint)(first + (ulong)i), moveX, moveY, yaw, (MotionInputFlags)flags, moveZ));
             }
 
             r.ExpectEnd();
@@ -642,7 +644,7 @@ public static partial class Codec
     private const int OwnFlagImages = 8; // version 4: the private images
     private const int OwnFlagsAll = 255; // version 22: OwnFlagLayer (16), Codec.V22.cs; version 23: OwnFlagBody (32), Codec.V23.cs; version 29: OwnFlagGamePlane (64), Codec.V29.cs; version 31: OwnFlagVision (128), Codec.V31.cs
 
-    private const int MaxMotionBytes = 2 + 2 + 5 + 2 + 1 + 2 + 5 + 5 + 4 + 4 + 5 + 10 + 3 + 3 + 1 + 3; // version 101: the pulled world id and the view's turn; version 115: the unsteady mob's three bytes; version 127: the pass flags
+    private const int MaxMotionBytes = 48 + 7 + 6 + 28 + 110 + 55; // the state, a slide, a push and a flow; the parameters without and with the belts around, every part at its longest
     private const int MaxAppearanceFixedBytes = 5 + 5 + 5 + 1 + 4 + 80 + 1 + 4 + 5 + 10 + 10 + 24 + 5 + 1 + 5 + 5 + 5 + 5 + 5 + 5 + 5;
     private const int MaxScreenEntryFixedBytes = 10 + 5 + 5 + 1;
 
@@ -837,7 +839,7 @@ public static partial class Codec
         if (state.Driver > MotionDriver.ZeroG)
             throw Bad("an unknown motion driver " + (byte)state.Driver);
         bool slide = state.Slide.Active;
-        bool drift = parameters.DriftX != 0 || parameters.DriftY != 0;
+        bool drift = parameters.DriftX != 0 || parameters.DriftY != 0 || parameters.DriftZ != 0;
         w.WriteByte((byte)((byte)state.Posture | ((byte)state.Driver << 1) | (parameters.CanMove ? 8 : 0) | (slide ? 16 : 0) | (parameters.NoClip ? 32 : 0) | (drift ? 64 : 0) | (parameters.Floats ? 128 : 0))); // 128: version 128
         w.WriteVarInt(state.PressTimer);
         w.WriteVarInt(CheckVelocity(state.VelX)); // version 66 (DV263): the walking capsule's velocity
@@ -878,6 +880,9 @@ public static partial class Codec
             w.WriteVarInt(flow.ToY);
             w.WriteVarInt(flow.ThenX);
             w.WriteVarInt(flow.ThenY);
+            w.WriteVarInt(flow.FromZ); // version 132: up
+            w.WriteVarInt(flow.ToZ);
+            w.WriteVarInt(flow.ThenZ);
         }
 
         // version 120: the parameters follow only when they differ from the last ones sent (the packed byte's parameter bits are then unread)
@@ -893,6 +898,7 @@ public static partial class Codec
             // version 28 (DV69): a weightless capsule's drift, subunits a tick
             w.WriteVarInt(parameters.DriftX);
             w.WriteVarInt(parameters.DriftY);
+            w.WriteVarInt(parameters.DriftZ); // version 132
         }
         // version 48: the tiles around where the mob would be weightless, and its speed on the other kind
         w.WriteVarUInt(parameters.GravityMask);
@@ -901,11 +907,9 @@ public static partial class Codec
             w.WriteVarUInt(CheckCoordinate(parameters.GravityX, Limits.MaxMapSize, "gravity x"));
             w.WriteVarUInt(CheckCoordinate(parameters.GravityY, Limits.MaxMapSize, "gravity y"));
             w.WriteSingle(parameters.OtherTilesPerTick);
-            // version 50: whether it steers on a weightless tile with nothing to push off, and a drift's speed from rest
-            w.WriteByte(parameters.OtherCanMove ? (byte)1 : (byte)0);
-            w.WriteSingle(parameters.InertiaTilesPerTick);
+            w.WriteByte(parameters.OtherCanMove ? (byte)1 : (byte)0); // version 50: whether it steers on a weightless tile with nothing to push off
         }
-        else if (parameters.OtherCanMove || parameters.InertiaTilesPerTick != 0f)
+        else if (parameters.OtherCanMove)
         {
             throw Bad("the space step's parameters without a gravity mask");
         }
@@ -913,7 +917,6 @@ public static partial class Codec
         w.WriteSingle(parameters.IntentTilesPerTick);
         w.WriteVarUInt((ulong)parameters.IntentMoveDelayTicks);
         w.WriteVarUInt((ulong)parameters.UnblockTicks); // version 50
-        w.WriteVarUInt((ulong)parameters.ImpulseSpeed); // version 51 (DV177): the drift a push from rest would start, subunits a tick
         // version 66 (DV263): the speed ramp and the slower directions
         w.WriteVarUInt((ulong)parameters.Feel.AccelTicks);
         w.WriteVarUInt((ulong)parameters.Feel.DecelTicks);
@@ -926,8 +929,9 @@ public static partial class Codec
         // version 89 (DV534): the handhold flags; version 101: bit 4, what the mob pulls, [varuint world id] after the byte
         // version 101 (DV703): bit 8, Turn around's ask to turn the view, [byte number][u16 yaw] after the pulled world id
         // version 115 (DV1436): bit 16, the unsteady mob, [byte stagger][byte sway][byte tremor] after the view's turn
+        // version 132 (DV177): bit 32, the speed of the drift a push without weight starts, [f32 tiles a tick] after those
         bool unsteady = parameters.Stagger != 0 || parameters.Sway != 0 || parameters.Tremor != 0;
-        w.WriteByte((byte)((parameters.HaltsAtHandhold ? 1 : 0) | (parameters.SteersByHandhold ? 2 : 0) | (parameters.Pulling != 0 ? 4 : 0) | (parameters.TurnSeq != 0 ? 8 : 0) | (unsteady ? 16 : 0)));
+        w.WriteByte((byte)((parameters.HaltsAtHandhold ? 1 : 0) | (parameters.SteersByHandhold ? 2 : 0) | (parameters.Pulling != 0 ? 4 : 0) | (parameters.TurnSeq != 0 ? 8 : 0) | (unsteady ? 16 : 0) | (parameters.InertiaTilesPerTick != 0f ? 32 : 0)));
         if (parameters.Pulling != 0)
         {
             if (parameters.Pulling < 0)
@@ -945,6 +949,8 @@ public static partial class Codec
             w.WriteByte(parameters.Sway);
             w.WriteByte(parameters.Tremor);
         }
+        if (parameters.InertiaTilesPerTick != 0f)
+            w.WriteSingle(parameters.InertiaTilesPerTick);
     }
 
     private static void WriteField(ref WireWriter w, BeltField field, string what)
@@ -1009,7 +1015,7 @@ public static partial class Codec
             throw Bad("a flow past its knot");
         if (knot != 0)
         {
-            state.Flow = new Flow(ReadFlow(ref r), ReadFlow(ref r), ReadFlow(ref r), ReadFlow(ref r), ReadFlow(ref r), ReadFlow(ref r), (byte)(knot - 1));
+            state.Flow = new Flow(ReadFlow(ref r), ReadFlow(ref r), ReadFlow(ref r), ReadFlow(ref r), ReadFlow(ref r), ReadFlow(ref r), (byte)(knot - 1), ReadFlow(ref r), ReadFlow(ref r), ReadFlow(ref r));
             if (!state.Flow.Active)
                 throw Bad("a flow without a speed");
         }
@@ -1028,19 +1034,19 @@ public static partial class Codec
         ulong delay = r.ReadVarUInt();
         if (delay > (ulong)short.MaxValue)
             throw Bad("the own move delay is outside a 16-bit range");
-        short driftX = 0, driftY = 0;
+        short driftX = 0, driftY = 0, driftZ = 0;
         if ((packed & 64) != 0)
         {
             driftX = ReadDrift(ref r);
             driftY = ReadDrift(ref r);
-            if (driftX == 0 && driftY == 0)
+            driftZ = ReadDrift(ref r);
+            if (driftX == 0 && driftY == 0 && driftZ == 0)
                 throw Bad("the own motion flags a drift of zero");
         }
         ulong gravityMask = r.ReadVarUInt();
         int gravityX = 0, gravityY = 0;
         float otherTilesPerTick = 0f;
         bool otherCanMove = false;
-        float inertiaTilesPerTick = 0f;
         if (gravityMask != 0)
         {
             if (gravityMask > MotionParams.GravityMaskAll)
@@ -1052,21 +1058,20 @@ public static partial class Codec
             if (otherCanMoveByte > 1)
                 throw Bad("the gravity mask's steering flag is not 0 or 1");
             otherCanMove = otherCanMoveByte == 1;
-            inertiaTilesPerTick = r.ReadSingle();
         }
         float intentTilesPerTick = r.ReadSingle(); // version 49
         ulong intentDelay = r.ReadVarUInt();
         if (intentDelay > (ulong)short.MaxValue)
             throw Bad("the own move delay after a walk/run toggle is outside a 16-bit range");
         parameters = new MotionParams(tilesPerTick, radius, canMove, (short)delay, noClip, driftX, driftY, floats, gravityMask, gravityX, gravityY, otherTilesPerTick,
-            intentTilesPerTick, (short)intentDelay, otherCanMove, inertiaTilesPerTick, ReadUnblockTicks(ref r), ReadImpulse(ref r), ReadFeel(ref r), ReadBelt(ref r));
+            intentTilesPerTick, (short)intentDelay, otherCanMove, 0f, ReadUnblockTicks(ref r), ReadFeel(ref r), ReadBelt(ref r));
         byte passesFlaps = r.ReadByte(); // version 73 (DV360)
         if (passesFlaps > 1)
             throw Bad("the own flaps flag has bits other than 1");
         var passes = (ushort)ReadRanged(ref r, 0, ushort.MaxValue, "the own pass flags"); // version 127
         byte handhold = r.ReadByte(); // version 89 (DV534); version 101: bit 4, the pulled thing, and bit 8, the view's turn
-        if (handhold > 31)
-            throw Bad("the own handhold flags have bits other than 1, 2, 4, 8 and 16");
+        if (handhold > 63)
+            throw Bad("the own handhold flags have bits other than 1, 2, 4, 8, 16 and 32");
         long pulling = (handhold & 4) != 0 ? ReadNonNegativeLong(ref r, "the pulled world id") : 0;
         if ((handhold & 4) != 0 && pulling == 0)
             throw Bad("the own motion flags a pull of world id 0");
@@ -1088,11 +1093,14 @@ public static partial class Codec
             if (stagger == 0 && sway == 0 && tremor == 0)
                 throw Bad("the own motion flags an unsteady mob that is steady");
         }
+        float inertiaTilesPerTick = (handhold & 32) != 0 ? r.ReadSingle() : 0f; // version 132
+        if ((handhold & 32) != 0 && inertiaTilesPerTick == 0f)
+            throw Bad("the own motion flags a push without a speed");
         parameters = parameters with
         {
             PassesFlaps = passesFlaps != 0, Passes = passes,
             HaltsAtHandhold = (handhold & 1) != 0, SteersByHandhold = (handhold & 2) != 0, Pulling = pulling, TurnSeq = turnSeq, TurnYaw = turnYaw,
-            Stagger = stagger, Sway = sway, Tremor = tremor,
+            Stagger = stagger, Sway = sway, Tremor = tremor, DriftZ = driftZ, InertiaTilesPerTick = inertiaTilesPerTick,
         };
         CheckParams(parameters);
         return true;
@@ -1167,15 +1175,6 @@ public static partial class Codec
         return (short)v;
     }
 
-    // Version 51: the push speed, subunits a tick: at most the fastest speed (Limits.MaxTilesPerTick).
-    private static short ReadImpulse(ref WireReader r)
-    {
-        ulong v = r.ReadVarUInt();
-        if (v > (ulong)(Limits.MaxTilesPerTick * 256))
-            throw Bad("a push speed over " + Limits.MaxTilesPerTick + " tiles per tick");
-        return (short)v;
-    }
-
     // A drift component, subunits a tick: at most the fastest speed (Limits.MaxTilesPerTick) either way.
     private static short ReadDrift(ref WireReader r)
     {
@@ -1196,10 +1195,8 @@ public static partial class Codec
         if (p.MoveDelayTicks < 0 || p.IntentMoveDelayTicks < 0 || p.UnblockTicks < 0)
             throw Bad("a negative move delay");
         long maxDrift = (long)(Limits.MaxTilesPerTick * 256);
-        if (Math.Abs((long)p.DriftX) > maxDrift || Math.Abs((long)p.DriftY) > maxDrift)
+        if (Math.Abs((long)p.DriftX) > maxDrift || Math.Abs((long)p.DriftY) > maxDrift || Math.Abs((long)p.DriftZ) > maxDrift)
             throw Bad("a drift outside " + Limits.MaxTilesPerTick + " tiles per tick");
-        if (p.ImpulseSpeed < 0 || p.ImpulseSpeed > maxDrift)
-            throw Bad("a push speed outside 0 to " + Limits.MaxTilesPerTick + " tiles per tick");
         if (!p.Feel.IsValid)
             throw Bad("a movement feel outside its ranges");
         if (p.Belt.Speed < 0 || p.Belt.Speed > maxDrift)

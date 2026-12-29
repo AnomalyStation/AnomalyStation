@@ -61,17 +61,18 @@ public sealed class WalkTile : IEquatable<WalkTile>
     private readonly WalkBox[] _boxes;
     private readonly int _blocking, _hash;
 
-    public WalkTile(WalkBox[] boxes, bool open = false, byte rise = MotionDir.None)
+    public WalkTile(WalkBox[] boxes, bool open = false, byte rise = MotionDir.None, bool through = false)
     {
         ArgumentNullException.ThrowIfNull(boxes);
         _blocking = boxes.Count(Blocks);
         _boxes = _blocking is 0 || _blocking == boxes.Length ? boxes : [.. boxes.Where(Blocks), .. boxes.Where(b => !Blocks(b))];
         Carries = Array.Exists(boxes, b => (b.Kind & (BoxKind.Climbed | BoxKind.Low)) != 0);
         StopsThings = Array.Exists(boxes, b => (b.Kind & BoxKind.Things) != 0);
-        (Open, Rise) = (open, rise);
+        (Open, Rise, Through) = (open, rise, open || through);
         var hash = new HashCode();
         hash.Add(open);
         hash.Add(rise);
+        hash.Add(Through);
         foreach (WalkBox box in _boxes)
             hash.Add(box);
         _hash = hash.ToHashCode();
@@ -93,6 +94,9 @@ public sealed class WalkTile : IEquatable<WalkTile>
 
     /// <summary>Whether it has no floor: who comes onto it falls to the level below.</summary>
     public bool Open { get; }
+
+    /// <summary>Whether a body that flies gets through it to the level below, and back up: a hole, and open space, where nobody falls.</summary>
+    public bool Through { get; }
 
     /// <summary>The direction (a cardinal <see cref="MotionDir"/>) in which a flight of stairs goes up over the whole tile, to the level above; none without one.</summary>
     public byte Rise { get; }
@@ -118,14 +122,14 @@ public sealed class WalkTile : IEquatable<WalkTile>
     }
 
     /// <summary>The tile once a thing of it is gone.</summary>
-    public WalkTile Without(byte thing) => new(Array.FindAll(_boxes, box => box.Thing != thing), Open, Rise);
+    public WalkTile Without(byte thing) => new(Array.FindAll(_boxes, box => box.Thing != thing), Open, Rise, Through);
 
     /// <summary>The tile once its doors are open.</summary>
-    public WalkTile Opened() => new(Array.FindAll(_boxes, box => (box.Kind & BoxKind.Door) == 0), Open, Rise);
+    public WalkTile Opened() => new(Array.FindAll(_boxes, box => (box.Kind & BoxKind.Door) == 0), Open, Rise, Through);
 
     /// <summary>The tile once a thing of another came onto it.</summary>
     public WalkTile With(WalkTile other, byte thing)
-        => new([.. _boxes, .. Array.FindAll(other._boxes, box => box.Thing == thing).Select(box => box with { Thing = Newcomer })], Open, Rise);
+        => new([.. _boxes, .. Array.FindAll(other._boxes, box => box.Thing == thing).Select(box => box with { Thing = Newcomer })], Open, Rise, Through);
 
     /// <summary>Whether a thing of the tile is only a strip along its border: a window, a railing.</summary>
     public bool IsPane(byte thing) => Array.TrueForAll(_boxes, box => box.Thing != thing || Math.Min(box.East - box.West, box.North - box.South) <= Pane);
@@ -148,7 +152,7 @@ public sealed class WalkTile : IEquatable<WalkTile>
         return lines.ToArray();
     }
 
-    public bool Equals(WalkTile other) => other != null && _hash == other._hash && Open == other.Open && Rise == other.Rise && _boxes.AsSpan().SequenceEqual(other._boxes);
+    public bool Equals(WalkTile other) => other != null && _hash == other._hash && Open == other.Open && Rise == other.Rise && Through == other.Through && _boxes.AsSpan().SequenceEqual(other._boxes);
 
     public override bool Equals(object obj) => Equals(obj as WalkTile);
 

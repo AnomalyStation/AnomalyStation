@@ -45,7 +45,7 @@ public class ControlPresetTests
     {
         (PlayAction.MoveForward, new[] { "W", "Up" }), (PlayAction.MoveBack, new[] { "S", "Down" }),
         (PlayAction.MoveLeft, new[] { "A", "Left" }), (PlayAction.MoveRight, new[] { "D", "Right" }),
-        (PlayAction.MoveUpLevel, new[] { "Pageup" }), (PlayAction.MoveDownLevel, new[] { "Pagedown" }), // zlevel_upwards, zlevel_downwards
+        (PlayAction.MoveUp, new[] { "Pageup" }), (PlayAction.MoveDown, new[] { "Pagedown" }), // zlevel_upwards, zlevel_downwards
         (PlayAction.Rest, new[] { "U" }), (PlayAction.ToggleMoveIntent, new[] { "C" }), (PlayAction.ToggleCombatMode, new[] { "F" }),
         (PlayAction.ThrowMode, new[] { "R" }), (PlayAction.HoldThrow, new[] { "Space" }), (PlayAction.ViewPetCommands, new[] { "Shift" }),
         (PlayAction.Resist, new[] { "B" }), (PlayAction.StopPulling, new[] { "H", "Delete" }),
@@ -439,21 +439,21 @@ public class ControlPresetTests
     {
         var options = new PlayOptions();
         options.LoadControlPreset(ControlPreset.Ss14);
-        Assert.Equal(PlayAction.MoveUpLevel, options.Bindings.ActionOf("Space"));
-        Assert.Equal(PlayAction.MoveDownLevel, options.Bindings.ActionOf("Ctrl"));
+        Assert.Equal(PlayAction.MoveUp, options.Bindings.ActionOf("Space"));
+        Assert.Equal(PlayAction.MoveDown, options.Bindings.ActionOf("Ctrl"));
         Assert.Equal(PlayAction.ThrowMode, options.Bindings.ActionOfPress("Q", shift: false, ctrl: true));
         Assert.Empty(options.Bindings.KeysOf(PlayAction.HoldThrow));
 
-        options.Bindings.Bind(PlayAction.MoveUpLevel, "Apostrophe");
+        options.Bindings.Bind(PlayAction.MoveUp, "Apostrophe");
         options.Bindings.Bind(PlayAction.HoldThrow, "Space");
         PlayOptions read = PlayOptions.Parse(options.ToText());
-        Assert.Equal(PlayAction.MoveUpLevel, read.Bindings.ActionOf("Apostrophe"));
+        Assert.Equal(PlayAction.MoveUp, read.Bindings.ActionOf("Apostrophe"));
         Assert.Equal(PlayAction.HoldThrow, read.Bindings.ActionOf("Space"));
         read.LoadControlPreset(ControlPreset.Default);
-        Assert.Equal(PlayAction.MoveUpLevel, read.Bindings.ActionOf("Space"));
+        Assert.Equal(PlayAction.MoveUp, read.Bindings.ActionOf("Space"));
         Assert.Empty(read.Bindings.KeysOf(PlayAction.HoldThrow));
         read.LoadControlPreset(ControlPreset.ClassicTg);
-        Assert.Equal(PlayAction.MoveUpLevel, read.Bindings.ActionOf("Pageup"));
+        Assert.Equal(PlayAction.MoveUp, read.Bindings.ActionOf("Pageup"));
         Assert.Equal(PlayAction.HoldThrow, read.Bindings.ActionOf("Space"));
     }
 

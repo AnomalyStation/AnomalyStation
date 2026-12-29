@@ -103,6 +103,23 @@ internal sealed class TgToyRoom
         return new TgToyRoom(world, log.Runtimes, log, true, width, height, levels) { _room = built };
     }
 
+    /// <summary>In the current world: the levels of a room stand on each other, as a map's levels of one station do.</summary>
+    public static void LinkLevels(int levels)
+    {
+        SSmapping.z_list = Dm.list();
+        SSmapping.multiz_levels.len = levels;
+        for (int z = 1; z <= levels; z++)
+        {
+            DmList traits = Dm.list(), links = Dm.list_n(LARGEST_Z_LEVEL_INDEX);
+            if (z < levels)
+                (traits[ZTRAIT_UP], links[Z_LEVEL_UP]) = (1f, Dm.TRUE);
+            if (z > 1)
+                (traits[ZTRAIT_DOWN], links[Z_LEVEL_DOWN]) = (-1f, Dm.TRUE);
+            SSmapping.z_list.Add(Dm.@new<datum_space_level>(z, "level " + z, traits));
+            SSmapping.multiz_levels[z] = links;
+        }
+    }
+
     /// <summary>
     /// For a ported tg unit test: inside the test's own world (<see cref="TgUnitTest.New"/>, after the harness made GLOB), makes
     /// whatever of tg's world start is missing, builds the toy room, initializes SSatoms and sets the test's

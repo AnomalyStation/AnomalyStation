@@ -15,16 +15,16 @@ public class ProtocolV51Tests
     [Fact]
     public void ThePushSpeedRoundTripsAndOneOutOfRangeIsRefused()
     {
-        foreach (short impulse in new short[] { 0, 38, (short)(Limits.MaxTilesPerTick * 256) })
+        foreach (float push in new[] { 0f, 0.1f, Limits.MaxTilesPerTick })
         {
-            MotionParams p = MotionParams.DefaultRun with { ImpulseSpeed = impulse };
+            MotionParams p = MotionParams.DefaultRun with { InertiaTilesPerTick = push };
             var own = new OwnBlock { HasMotion = true, Motion = MotionState.AtTile(39, 118, 1), Params = p };
             Assert.True(Codec.TryDecode(Codec.Encode(new Delta { Tick = 4, Own = own }), out Delta decoded, out ProtocolError error), error.ToString());
             Assert.Equal(p, decoded.Own.Params);
         }
-        foreach (short impulse in new short[] { -1, (short)(Limits.MaxTilesPerTick * 256 + 1) })
+        foreach (float push in new[] { -0.1f, Limits.MaxTilesPerTick + 0.1f })
         {
-            var own = new OwnBlock { HasMotion = true, Motion = MotionState.AtTile(5, 5, 1), Params = MotionParams.DefaultRun with { ImpulseSpeed = impulse } };
+            var own = new OwnBlock { HasMotion = true, Motion = MotionState.AtTile(5, 5, 1), Params = MotionParams.DefaultRun with { InertiaTilesPerTick = push } };
             Assert.Throws<ProtocolException>(() => Codec.Encode(new Delta { Tick = 4, Own = own }));
         }
     }

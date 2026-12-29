@@ -246,7 +246,7 @@ public class ControlsEditorTests
         var editor = new ControlsEditor(options);
         editor.SelectPreset(ControlPreset.Ss14);
         editor.Clear(PlayAction.CursorMode); // Tab is free, but cannot trigger an inventory click
-        editor.Clear(PlayAction.MoveDownLevel); // the same applies to a lone Ctrl
+        editor.Clear(PlayAction.MoveDown); // the same applies to a lone Ctrl
         editor.Begin(PlayAction.QuickTransfer);
         Assert.Equal(BindingInput.Handled, editor.Keyboard("F8", true));
         Assert.Equal(BindingInput.Handled, editor.BindTab(PlayAction.QuickTransfer));

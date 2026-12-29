@@ -601,14 +601,14 @@ public class PlayOptionsTests
         // stay stop pulling: a version 4 file has no pull line, so Pull keeps its default (Ctrl+left click since ui-overhaul.md section 3; H was
         // the default DV422 gave it, which took H from stop pulling)
         PlayOptions old = PlayOptions.Parse("options_version=4\nbind.hold_throw=Space\nbind.stop_pulling=H,Delete\nbind.move_up_level=Pageup\nbind.move_down_level=Pagedown\n", null);
-        Assert.Equal(new[] { "Space" }, old.Bindings.KeysOf(PlayAction.MoveUpLevel));
+        Assert.Equal(new[] { "Space" }, old.Bindings.KeysOf(PlayAction.MoveUp));
         Assert.Empty(old.Bindings.KeysOf(PlayAction.HoldThrow));
-        Assert.Equal(new[] { "Ctrl" }, old.Bindings.KeysOf(PlayAction.MoveDownLevel));
+        Assert.Equal(new[] { "Ctrl" }, old.Bindings.KeysOf(PlayAction.MoveDown));
         Assert.Equal(new[] { "Ctrl_MouseLeft" }, old.Bindings.KeysOf(PlayAction.Pull));
         Assert.Equal(new[] { "H", "Delete" }, old.Bindings.KeysOf(PlayAction.StopPulling));
         // keys the player chose stay
         PlayOptions chosen = PlayOptions.Parse("options_version=4\nbind.hold_throw=Space\nbind.move_up_level=K\n", null);
-        Assert.Equal(new[] { "K" }, chosen.Bindings.KeysOf(PlayAction.MoveUpLevel));
+        Assert.Equal(new[] { "K" }, chosen.Bindings.KeysOf(PlayAction.MoveUp));
         Assert.Equal(new[] { "Space" }, chosen.Bindings.KeysOf(PlayAction.HoldThrow));
     }
 
@@ -710,8 +710,8 @@ public class PlayOptionsTests
         [PlayAction.CharacterMenu] = new string[0],
         [PlayAction.EscapeMenu] = new string[0],
         [PlayAction.ChatCommand] = new string[0], // DV871: Slash only in SS14 faithful
-        [PlayAction.MoveUpLevel] = new[] { "Space", "Pageup" },
-        [PlayAction.MoveDownLevel] = new[] { "Ctrl", "Pagedown" },
+        [PlayAction.MoveUp] = new[] { "Space" },
+        [PlayAction.MoveDown] = new[] { "Ctrl" },
         [PlayAction.Climb] = new[] { "Shift_Space" }, // DV1755: no other action uses the chord
         [PlayAction.CameraMode] = new[] { "Shift_F1" }, // the free camera: admins only
         [PlayAction.ThirdPersonView] = new[] { "F5" },
@@ -805,7 +805,7 @@ public class PlayOptionsTests
         Assert.Equal(PlayAction.WorldInteract, keys.ActionOfPress("E", shift: true, ctrl: true)); // the Ctrl pair before the Shift one
         // Ctrl itself is the level key, not a pair with itself
         Assert.Equal("Ctrl", KeyBindings.NameOf("Ctrl", false, true));
-        Assert.Equal(PlayAction.MoveDownLevel, keys.ActionOfPress("Ctrl", shift: false, ctrl: true));
+        Assert.Equal(PlayAction.MoveDown, keys.ActionOfPress("Ctrl", shift: false, ctrl: true));
         Assert.Equal(PlayAction.ViewPetCommands, keys.ActionOfPress("Shift", shift: true, ctrl: true));
         // a key without a Ctrl binding does its own action
         Assert.Equal(PlayAction.MoveForward, keys.ActionOfPress("W", shift: false, ctrl: true));

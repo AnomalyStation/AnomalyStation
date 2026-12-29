@@ -53,4 +53,4 @@ wheel = Колесо
 # machine draft
 mouse-sensitivity = Чувствительность мыши · { $a1 }
 # machine draft
-up-a-level-key-climbs = Клавиша «уровень вверх» залезает
+up-key-climbs = Клавиша «вверх» залезает

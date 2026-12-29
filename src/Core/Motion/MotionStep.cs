@@ -50,13 +50,25 @@ public interface ICollisionView
     int LevelHeight => MotionMath.SubunitsPerTile;
 
     /// <summary>
+    /// Whether level z stands right on level z - 1 (tg's <c>ZTRAIT_DOWN</c>): a <see cref="MotionParams.NoClip"/> body goes from one to the other through any floor. A view that
+    /// cannot tell answers false.
+    /// </summary>
+    bool IsLinkedBelow(int z) => false;
+
+    /// <summary>
     /// Whether a thing of the tile (<see cref="WalkBox.Thing"/>) lets the mover through though its box is in the way, by a rule of its own (a web and a spider). Only the
     /// server knows, and it says so for creatures only, which nobody predicts: a player's press asks tg.
     /// </summary>
     bool LetsThrough(int x, int y, int z, byte thing) => false;
 
-    /// <summary>DV534: whether a weightless capsule may hold on to the tile (x, y) of level z (tg's <c>get_spacemove_backup</c>): a solid cell, or a lattice where the view knows them.</summary>
+    /// <summary>
+    /// DV534: whether a weightless capsule may hold on to the tile (x, y) of level z (tg's <c>get_spacemove_backup</c>): a solid cell, or a pane or a lattice where the view
+    /// knows them.
+    /// </summary>
     bool IsHandhold(int x, int y, int z) => IsSolid(x, y, z);
+
+    /// <summary>Whether that handhold is one also for who moves straight into its tile: a wall or a lattice is, any other thing is not (tg: nobody pushes off what they walk into).</summary>
+    bool HoldsAhead(int x, int y, int z) => true;
 
     /// <summary>
     /// The blocked faces of the tile (x, y, z): from M3 the faces of the dense <c>ON_BORDER_1</c> objects on it by their
@@ -108,12 +120,6 @@ public interface ICollisionView
     /// (<see cref="LadderBody"/>), the rest of the tile stays open. A view that cannot tell answers false.
     /// </summary>
     bool LadderAt(int x, int y, int z) => false;
-
-    /// <summary>
-    /// Whether an airlock or a windoor (tg's /obj/machinery/door/airlock, /obj/machinery/door/window) stands on the tile, which a press opens (door.dm Bumped). The
-    /// server's <c>LocomotionSeam.DoorAt</c> and the replica's <c>ReplicaWorld.DoorAt</c>. A view that cannot tell answers false.
-    /// </summary>
-    bool DoorAt(int x, int y, int z) => false;
 }
 
 /// <summary>
@@ -177,6 +183,12 @@ public enum MotionEventKind : byte
 
     /// <summary>The mover touched the standing capsule <see cref="MotionEvent.OtherId"/> while moving toward it: the bridge runs <c>MobBump</c>'s signals only (DV16; no swap, no walk-push, D105), at most once per move delay per pair.</summary>
     Contact = 3,
+
+    /// <summary>
+    /// The feet of a body that flies came to the level above or below (<see cref="MotionEvent.Dir"/>: <see cref="MotionDir.Up"/>, <see cref="MotionDir.Down"/>) over the tile
+    /// (FromX, FromY); the state is on that level already. The bridge calls tg's <c>zMove</c>; a refused one takes the body back.
+    /// </summary>
+    Level = 4,
 }
 
 /// <summary>One event of a step (<see cref="MotionEventKind"/> says which fields mean something).</summary>
@@ -200,11 +212,14 @@ public sealed class MotionEvents
     /// <summary>DV357: what it drifted by was the flow of the wind and pulls, not tg's drift.</summary>
     public bool Flows { get; set; }
 
+    /// <summary>The body flew in this step (<see cref="MotionStep.Flies"/>): it falls through no hole.</summary>
+    public bool Flies { get; set; }
+
     /// <summary>Drops every event.</summary>
     public void Clear()
     {
         Count = 0;
-        Drifting = Flows = false;
+        Drifting = Flows = Flies = false;
     }
 
     /// <summary>Records an event (the controller; tests).</summary>
@@ -228,6 +243,13 @@ public sealed class MotionEvents
 /// </summary>
 public static partial class MotionStep
 {
+    /// <summary>
+    /// Whether a body is not on its feet and moves in all three directions: it has no weight, it has wings or a developer's flight, or something lifts it. It goes where its wish
+    /// points, up and down too, meets what is at its height, and gets to another level through a tile without a floor (<see cref="WalkTile.Through"/>).
+    /// </summary>
+    public static bool Flies(in MotionState state, in MotionParams parameters)
+        => state.Driver == MotionDriver.ZeroG || parameters.NoClip || parameters.Floats || state.Flow.Lifts;
+
     /// <summary>
     /// One tick of one capsule. In order:
     /// <list type="number">
@@ -314,6 +336,9 @@ public static partial class MotionStep
         if (state.PressTimer > 0)
             state.PressTimer--;
         state.Yaw = input.Yaw;
+        bool flies = Flies(in state, in parameters);
+        if (events != null)
+            events.Flies = flies;
         Flow flow = state.Flow;
         state.Flow = flow.Next(); // (whatever else moves the body)
         if (state.Slide.Active)
@@ -332,32 +357,38 @@ public static partial class MotionStep
         int x0 = state.X;
         int y0 = state.Y;
         int z = state.Z;
+        if (!flies)
+            state.VelH = Math.Min(state.VelH, 0); // (whose wings are gone does not go on up)
         var body = new Body(in state, in parameters, view, radius, stackalloc Obstacle[RoomForObstacles]);
         bool air = body.Air;
+        int height0 = body.Height;
 
-        // DV263: only a walking capsule with a ramp keeps a velocity, and one in the air; a slide, a throw, zero gravity and a stop drop it.
+        // DV263: only a walking or a winged capsule with a ramp keeps a velocity, and one in the air; a slide, a throw, zero gravity and a stop drop it.
         bool walking = !air && (state.Driver == MotionDriver.Grounded || state.Driver == MotionDriver.Prone);
-        bool ramped = walking && parameters.Feel.Ramps && parameters.CanMove;
+        bool lifted = flies && walking && !parameters.NoClip && !parameters.Floats; // it hangs in what carries it, with nothing to push off
+        bool ramped = walking && !lifted && parameters.Feel.Ramps && parameters.CanMove;
         if (!ramped && !air)
             state.Stop();
 
         // The wish vector: its length clamped to MotionInput.MaxMove, scaled to the speed, quantized.
-        int wishX = 0;
-        int wishY = 0;
+        int wishX = 0, wishY = 0, wishZ = 0;
         if (air)
             (wishX, wishY) = ((state.VelX + 128) >> 8, (state.VelY + 128) >> 8);
         else if (ramped)
-            Ramp(ref state, in input, in parameters, out wishX, out wishY);
-        else if (parameters.CanMove)
-            Wish(input.MoveX, input.MoveY, input.Yaw, walking ? parameters.Feel : default, parameters.TilesPerTick, out wishX, out wishY);
+            Ramp(ref state, in input, in parameters, flies, out wishX, out wishY, out wishZ);
+        else if (parameters.CanMove && !lifted)
+            Wish(in input, walking && !flies ? parameters.Feel : default, parameters.TilesPerTick, flies, out wishX, out wishY, out wishZ);
         // DV69: a weightless capsule that no key moves goes on at tg's drift; DV357: the wind and a pull take the drift's place while they last.
-        (int flowX, int flowY) = parameters.NoClip ? (0, 0) : flow.StepOf();
-        bool flows = flowX != 0 || flowY != 0;
-        bool drifting = state.Driver == MotionDriver.ZeroG && wishX == 0 && wishY == 0 && (flow.Active ? flows : parameters.DriftX != 0 || parameters.DriftY != 0);
+        (int flowX, int flowY, int flowZ) = parameters.NoClip ? (0, 0, 0) : flow.StepOf();
+        if (!flies)
+            flowZ = 0;
+        bool flows = flowX != 0 || flowY != 0 || flowZ != 0;
+        bool drifting = state.Driver == MotionDriver.ZeroG && wishX == 0 && wishY == 0 && wishZ == 0
+            && (flow.Active ? flows : parameters.DriftX != 0 || parameters.DriftY != 0 || parameters.DriftZ != 0);
         if (drifting)
         {
             if (!flow.Active)
-                (wishX, wishY) = (parameters.DriftX, parameters.DriftY);
+                (wishX, wishY, wishZ) = (parameters.DriftX, parameters.DriftY, parameters.DriftZ);
             if (events != null)
                 (events.Drifting, events.Flows) = (true, flow.Active);
         }
@@ -368,6 +399,7 @@ public static partial class MotionStep
         {
             wishX += flowX;
             wishY += flowY;
+            wishZ += flowZ;
             belted = true;
         }
         // DV1710, DV2013: a stumble or a shove pushes it, keys or not; its own wish is added, so it can lean against it. A shove takes one who cannot move along too, and one it
@@ -384,18 +416,28 @@ public static partial class MotionStep
             state.Lurch = state.Lurch.Next();
         }
 
+        // Under a ceiling it came to from the side, off the middle of a flight of stairs, or that was laid over its head, one who flies sinks until it fits.
+        int over = flies && !parameters.NoClip && !body.OnFlight ? height0 + BodyHeight - view.LevelHeight : 0;
+        if (over > 0 && !view.ShapeAt(MotionMath.TileOf(x0), MotionMath.TileOf(y0), z + 1).Through)
+            wishZ = Math.Min(wishZ, -Math.Min(over, SlideOff));
+
         // The standing capsules near the whole path (a prone capsule takes no part, D51), gathered once. The dev noclip (tg's INCORPOREAL_MOVE_BASIC) meets nothing but
         // the map's edge.
         List<CapsuleObstacle> others = null;
-        int furthest = Math.Abs(wishX) + Math.Abs(wishY), overlap = 0;
+        int furthest = Math.Abs(wishX) + Math.Abs(wishY) + Math.Abs(wishZ), overlap = 0;
         if ((parameters.CanMove || drifting || belted || air) && (state.Driver == MotionDriver.Grounded || state.Driver == MotionDriver.ZeroG) && !parameters.NoClip)
         {
             others = new List<CapsuleObstacle>();
-            view.GatherCapsules(x0, y0, z, furthest + 2 * radius + MaxOtherRadiusSubunits + 2, selfId, others);
+            int range = furthest + 2 * radius + MaxOtherRadiusSubunits + 2;
+            view.GatherCapsules(x0, y0, z, range, selfId, others);
             LadderBody.Gather(view, MotionMath.TileOf(x0), MotionMath.TileOf(y0), z, others); // DV397: a ladder's rails
+            if (flies && height0 + BodyHeight + Math.Max(wishZ, 0) + furthest > view.LevelHeight)
+                GatherBodies(view, x0, y0, z + 1, view.LevelHeight, range, selfId, others);
+            if (flies && height0 + wishZ < 0)
+                GatherBodies(view, x0, y0, z - 1, -view.LevelHeight, range, selfId, others);
             foreach (CapsuleObstacle other in others)
             {
-                Obstacle one = BodyOf(in other, radius, view.LevelHeight);
+                Obstacle one = BodyOf(in other, radius, view.LevelHeight, flies);
                 if (one.Distance2(x0, y0) < (long)one.Keep * one.Keep && body.Meets(in one))
                     overlap = Math.Max(overlap, one.Keep);
             }
@@ -407,17 +449,23 @@ public static partial class MotionStep
         Span<int> stopped = stackalloc int[4];
         int stops = 0;
         List<long> contacts = null;
-        if (wishX != 0 || wishY != 0 || overlap > 0 || air)
+        int level = 0; // how many levels over the one it started on its feet are
+        if (wishX != 0 || wishY != 0 || wishZ != 0 || overlap > 0 || air)
         {
-            int longest = body.Gather(furthest + overlap);
+            int longest = body.Gather(furthest + overlap, wishZ);
             if (others != null)
                 foreach (CapsuleObstacle other in others)
-                    body.Add(BodyOf(in other, radius, view.LevelHeight), ref longest);
-            int pieces = Math.Max(1, (furthest + longest - 1) / longest); // (furthest: at least as long as the way)
+                    body.Add(BodyOf(in other, radius, view.LevelHeight, flies), ref longest);
+            int pieces = Math.Max(1, Math.Max((furthest + longest - 1) / longest, (Math.Abs(wishZ) + LongestRise - 1) / LongestRise)); // (furthest: at least as long as the way)
             for (int piece = 1; piece <= pieces; piece++)
             {
                 int dx = wishX * piece / pieces - wishX * (piece - 1) / pieces;
                 int dy = wishY * piece / pieces - wishY * (piece - 1) / pieces;
+                if (flies)
+                {
+                    body.Rise(wishZ * piece / pieces - wishZ * (piece - 1) / pieces, ref dx, ref dy);
+                    AddLevel(in body, view.LevelHeight, ref level, events);
+                }
                 (int fromX, int fromY) = (body.X, body.Y);
                 bool went = body.Go(dx, dy, stopped, out stops);
                 for (bool part = went; !part && (dx != 0 || dy != 0); part = body.Go(dx, dy, stopped, out _)) // into a gap too narrow: as far as it gets
@@ -430,6 +478,8 @@ public static partial class MotionStep
                             && other.Distance2(body.X, body.Y) < (other.Keep + 2L) * (other.Keep + 2L) && (contacts == null || !contacts.Contains(other.Body)))
                             (contacts ??= new List<long>()).Add(other.Body);
                 }
+                if (flies)
+                    AddLevel(in body, view.LevelHeight, ref level, events); // (up a flight of stairs)
                 if (!went)
                     break; // (nor would the next piece)
             }
@@ -438,20 +488,21 @@ public static partial class MotionStep
 
         // DV263: a capsule that wanted to move and did not (a wall or a body ahead) has stopped; a slide along a wall keeps its speed.
         // DV347: not a rider a belt pins to a wall: stopped each tick, its own speed would never grow past the belt's and it could not walk off.
-        if ((ramped && !belted || air) && body.X == x0 && body.Y == y0 && (wishX != 0 || wishY != 0))
+        bool still = body.X == x0 && body.Y == y0 && (!flies || body.Height == height0);
+        if ((ramped && !belted || air) && still && (wishX != 0 || wishY != 0 || wishZ != 0))
             state.Stop();
 
         if (flows)
-            state.Flow = state.Flow.Stopped(flowX * wishX > 0 && body.X == x0, flowY * wishY > 0 && body.Y == y0); // (not when he runs into something against it)
+            state.Flow = state.Flow.Stopped(flowX * wishX > 0 && body.X == x0, flowY * wishY > 0 && body.Y == y0, flowZ * wishZ > 0 && body.Height == height0); // (not when he runs into something against it)
 
-        int presses = body.Air ? 0 : Pressed(body.X, body.Y, body.Near, stopped[..stops], pressX, pressY);
+        int presses = body.Air || level != 0 ? 0 : Pressed(body.X, body.Y, body.Near, stopped[..stops], pressX, pressY);
         if (presses == 1 || presses > 1 && IsGate(in body.Near[stopped[0]]) && IsGate(in body.Near[stopped[1]])) // (between two open doors: into the one it is deeper at)
             CentreOnDoor(x0, y0, ref body, stopped[0], pressX, pressY, Math.Max(Math.Abs(wishX), Math.Abs(wishY)), events);
-        (state.X, state.Y, state.Height) = (body.X, body.Y, body.Height);
+        (state.X, state.Y, state.Z, state.Height) = (body.X, body.Y, z + level, body.Height - level * view.LevelHeight);
         if (body.Air)
             body.Fall(ref state);
-        else
-            state.VelH = 0;
+        else if (!flies || !ramped || still)
+            state.VelH = lifted ? -1 : 0; // (what lifts it off its feet lets it fall)
         AddPresses(ref state, body.Near, stopped[..presses], pressX, pressY, parameters.MoveDelayTicks, events);
         if (contacts != null)
         {
@@ -461,11 +512,31 @@ public static partial class MotionStep
     }
 
     // Another body near the way: a circle around its middle, as high as a body; a ladder's rails go up to the level above.
-    private static Obstacle BodyOf(in CapsuleObstacle other, int radius, int level) => new()
+    private static Obstacle BodyOf(in CapsuleObstacle other, int radius, int level, bool flies) => new()
     {
         West = other.X, East = other.X, South = other.Y, North = other.Y, Keep = radius + RadiusSubunits(other.Radius), Body = other.Id,
-        Bottom = other.Height, Top = other.Height + (other.Id == LadderBody.Id ? level : BodyHeight) + StepUp, // (nobody steps onto a head)
+        Bottom = other.Height, Top = other.Height + (other.Id == LadderBody.Id ? level : BodyHeight) + (flies ? 0 : StepUp), // (nobody steps onto a head)
     };
+
+    // The bodies of the level above or below, with their heights over the floor of the one that asks.
+    private static void GatherBodies(ICollisionView view, int x, int y, int z, int lift, int range, long self, List<CapsuleObstacle> into)
+    {
+        int first = into.Count;
+        view.GatherCapsules(x, y, z, range, self, into);
+        for (int i = first; i < into.Count; i++)
+            into[i] = into[i] with { Height = into[i].Height + lift };
+    }
+
+    // The feet of one who flies came to another level.
+    private static void AddLevel(in Body body, int height, ref int level, MotionEvents events)
+    {
+        int now = body.Height >= height ? 1 : body.Height < 0 ? -1 : 0;
+        if (now == level)
+            return;
+        (int x, int y) = (MotionMath.TileOf(body.X), MotionMath.TileOf(body.Y));
+        events?.Add(new MotionEvent(MotionEventKind.Level, x, y, x, y, now > level ? MotionDir.Up : MotionDir.Down, 0));
+        level = now;
+    }
 
     /// <summary>
     /// DEVIATION(DV535): whether a step whose press pushed what it pressed (tg's PushAM) is taken again with that thing gone from its way
@@ -508,6 +579,11 @@ public static partial class MotionStep
         state.Lurch = default;
         state.Stop(); // DV263
     }
+
+    /// <summary>Holds a body on level <paramref name="z"/>, where tg kept its mob though the body flew to the next one: at the edge it went over.</summary>
+    /// <param name="height">How high a level is (<see cref="ICollisionView.LevelHeight"/>).</param>
+    public static void HoldOnLevel(ref MotionState state, int z, int height)
+        => (state.Height, state.VelH, state.Z) = (state.Z > z ? height - 1 : 0, 0, z);
 
     /// <summary>
     /// The displacement a tg-made move of the mob starts (scope 2a "moved by others"): a neighbouring tile on the same level
@@ -633,7 +709,8 @@ public static partial class MotionStep
         int left = slide.TicksLeft;
         state.X += (slide.TargetX - state.X) / left; // an equal share of what is left; the last tick lands on the target
         state.Y += (slide.TargetY - state.Y) / left;
-        state.Height += (RestHeight(view, slide.TargetX, slide.TargetY, state.Z, in parameters, state.Posture == Posture.Lying) - state.Height) / left;
+        if (!Flies(in state, in parameters))
+            state.Height += (RestHeight(view, slide.TargetX, slide.TargetY, state.Z, in parameters, state.Posture == Posture.Lying) - state.Height) / left;
         state.VelH = 0;
         left--;
         state.Slide = left > 0 ? new Slide(slide.TargetX, slide.TargetY, (ushort)left) : default;
@@ -644,39 +721,40 @@ public static partial class MotionStep
         }
     }
 
-    // The wish vector in subunits for this tick: (moveX, moveY) with its length clamped to MaxMove, slowed by the feel's direction
-    // (DV263), times tilesPerTick / MaxMove.
-    internal static void Wish(sbyte moveX, sbyte moveY, ushort yaw, in MoveFeel feel, float tilesPerTick, out int wishX, out int wishY)
+    // The wish vector in subunits for this tick: its length clamped to MaxMove, slowed by the feel's direction (DV263), times tilesPerTick / MaxMove.
+    internal static void Wish(in MotionInput input, in MoveFeel feel, float tilesPerTick, bool flies, out int wishX, out int wishY, out int wishZ)
     {
-        wishX = 0;
-        wishY = 0;
-        if (!WishTiles(moveX, moveY, yaw, in feel, tilesPerTick, out float tx, out float ty))
+        (wishX, wishY, wishZ) = (0, 0, 0);
+        if (!WishTiles(in input, in feel, tilesPerTick, flies, out float tx, out float ty, out float tz))
             return;
         wishX = MotionMath.Quantize(tx);
         wishY = MotionMath.Quantize(ty);
+        wishZ = MotionMath.Quantize(tz);
     }
 
-    // The wish in tiles a tick as floats; false when there is none.
-    private static bool WishTiles(sbyte moveX, sbyte moveY, ushort yaw, in MoveFeel feel, float tilesPerTick, out float tx, out float ty)
+    // The wish in tiles a tick as floats; false when there is none. Only one who flies has a part up, and is as fast in every direction.
+    private static bool WishTiles(in MotionInput input, in MoveFeel feel, float tilesPerTick, bool flies, out float tx, out float ty, out float tz)
     {
-        tx = 0f;
-        ty = 0f;
-        if ((moveX == 0 && moveY == 0) || !(tilesPerTick > 0f))
+        (tx, ty, tz) = (0f, 0f, 0f);
+        int moveZ = flies ? input.MoveZ : 0;
+        if ((input.MoveX == 0 && input.MoveY == 0 && moveZ == 0) || !(tilesPerTick > 0f))
             return false;
-        float mx = moveX;
-        float my = moveY;
-        float lengthSquared = mx * mx + my * my;
+        float mx = input.MoveX;
+        float my = input.MoveY;
+        float mz = moveZ;
+        float lengthSquared = mx * mx + my * my + mz * mz;
         const float max = MotionInput.MaxMove;
         if (lengthSquared > max * max)
         {
             float length = MathF.Sqrt(lengthSquared);
             mx = mx * max / length;
             my = my * max / length;
+            mz = mz * max / length;
         }
-        if (feel.Directional)
+        if (feel.Directional && !flies)
         {
             // DEVIATION(DV263): the part along the view's back and the part to its side are slowed (tg's speed is the same every way).
-            (float fx, float fy) = MotionMath.Facing(yaw);
+            (float fx, float fy) = MotionMath.Facing(input.Yaw);
             float along = mx * fx + my * fy;
             float side = mx * fy - my * fx; // the right of (fx, fy) is (fy, -fx)
             if (along < 0f)
@@ -688,6 +766,7 @@ public static partial class MotionStep
         float scale = tilesPerTick / max;
         tx = mx * scale;
         ty = my * scale;
+        tz = mz * scale;
         return true;
     }
 
@@ -695,58 +774,53 @@ public static partial class MotionStep
     // only through + - * / sqrt and quantized at once (the determinism rule). Within a quarter turn the velocity takes the wish's
     // direction at once and only its speed ramps (a turn of the view while running does not drift); a wish more than a quarter turn
     // away, or none, brakes the velocity toward it at the decel rate.
-    private static void Ramp(ref MotionState state, in MotionInput input, in MotionParams parameters, out int stepX, out int stepY)
+    private static void Ramp(ref MotionState state, in MotionInput input, in MotionParams parameters, bool flies, out int stepX, out int stepY, out int stepZ)
     {
-        int tvx = 0, tvy = 0;
-        if (WishTiles(input.MoveX, input.MoveY, input.Yaw, parameters.Feel, parameters.TilesPerTick, out float tx, out float ty))
+        int tvx = 0, tvy = 0, tvz = 0;
+        if (WishTiles(in input, parameters.Feel, parameters.TilesPerTick, flies, out float tx, out float ty, out float tz))
         {
             tvx = QuantizeVelocity(tx);
             tvy = QuantizeVelocity(ty);
+            tvz = QuantizeVelocity(tz);
         }
         long full = Math.Max(1, QuantizeVelocity(parameters.TilesPerTick));
         // rounded up, so full speed is reached (and lost) in exactly the feel's ticks
         long accel = parameters.Feel.AccelTicks > 0 ? (full + parameters.Feel.AccelTicks - 1) / parameters.Feel.AccelTicks : Instant;
         long decel = parameters.Feel.DecelTicks > 0 ? (full + parameters.Feel.DecelTicks - 1) / parameters.Feel.DecelTicks : Instant;
-        long vx = state.VelX, vy = state.VelY;
-        long dot = vx * tvx + vy * tvy;
-        if ((tvx != 0 || tvy != 0) && (vx != 0 || vy != 0) && dot >= 0)
+        long vx = state.VelX, vy = state.VelY, vz = flies ? state.VelH : 0;
+        long dot = vx * tvx + vy * tvy + vz * tvz;
+        if ((tvx != 0 || tvy != 0 || tvz != 0) && (vx != 0 || vy != 0 || vz != 0) && dot >= 0)
         {
-            float speed = MathF.Sqrt((float)(vx * vx + vy * vy));
-            float target = MathF.Sqrt((float)((long)tvx * tvx + (long)tvy * tvy));
+            float speed = MathF.Sqrt((float)(vx * vx + vy * vy + vz * vz));
+            float target = MathF.Sqrt((float)((long)tvx * tvx + (long)tvy * tvy + (long)tvz * tvz));
             float next = speed < target ? MathF.Min(target, speed + accel) : MathF.Max(target, speed - decel);
             if (next == target)
-            {
-                vx = tvx;
-                vy = tvy;
-            }
+                (vx, vy, vz) = (tvx, tvy, tvz);
             else
-            {
-                vx = RoundVelocity(tvx * next / target);
-                vy = RoundVelocity(tvy * next / target);
-            }
+                (vx, vy, vz) = (RoundVelocity(tvx * next / target), RoundVelocity(tvy * next / target), RoundVelocity(tvz * next / target));
         }
         else
         {
-            long rate = (tvx == 0 && tvy == 0) || dot < 0 ? decel : accel;
-            long dx = tvx - vx, dy = tvy - vy;
-            long d2 = dx * dx + dy * dy;
+            long rate = (tvx == 0 && tvy == 0 && tvz == 0) || dot < 0 ? decel : accel;
+            long dx = tvx - vx, dy = tvy - vy, dz = tvz - vz;
+            long d2 = dx * dx + dy * dy + dz * dz;
             if (d2 <= rate * rate)
-            {
-                vx = tvx;
-                vy = tvy;
-            }
+                (vx, vy, vz) = (tvx, tvy, tvz);
             else
             {
                 float d = MathF.Sqrt(d2);
                 vx += RoundVelocity(dx * (rate / d));
                 vy += RoundVelocity(dy * (rate / d));
+                vz += RoundVelocity(dz * (rate / d));
             }
         }
-        state.VelX = (int)vx;
-        state.VelY = (int)vy;
+        (state.VelX, state.VelY) = ((int)vx, (int)vy);
+        if (flies)
+            state.VelH = (int)vz;
         // a subunit is 256 velocity units: round halves up, as Quantize does
         stepX = (int)((vx + 128) >> 8);
         stepY = (int)((vy + 128) >> 8);
+        stepZ = (int)((vz + 128) >> 8);
     }
 
     // Tiles a tick as velocity units (1/65536 tile a tick), halves up.

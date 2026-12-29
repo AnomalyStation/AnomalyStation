@@ -394,6 +394,16 @@ public partial class turf_open_space : turf_open
 // tg: code/game/turfs/open/space/space.dm:165 (E13: the RCD)
 public partial class turf_open_space : turf_open
 {
+    // DEVIATION(DV2019): tg's plain space shuts a level off from the one under it (only its space/openspace does not); here one flies through it, and sees through it. What is
+    // over a room is its roof, and only a hole in that opens it.
+    internal bool OpensDown => GET_TURF_BELOW(this) is turf_open below && !ShapeIndex.Roofed(World.Current, below);
+
+    public override object zPassIn(object direction = null)
+        => Dm.eq(direction, UP) ? Dm.num(OpensDown && !ShapeIndex.Holds(this, BLOCK_Z_IN_UP)) : base.zPassIn(direction);
+
+    public override object zPassOut(object direction = null)
+        => Dm.eq(direction, DOWN) ? Dm.num(OpensDown && !ShapeIndex.Holds(this, BLOCK_Z_OUT_DOWN)) : base.zPassOut(direction);
+
     // tg: code/game/turfs/open/space/space.dm:165
     public override object rcd_vals(mob user = null, obj_item_construction_rcd the_rcd = null, params object[] __extra)
     {

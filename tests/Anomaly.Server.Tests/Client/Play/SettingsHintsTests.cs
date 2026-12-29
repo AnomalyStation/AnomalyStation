@@ -41,7 +41,7 @@ public class SettingsHintsTests
         string text = SettingsHints.Presets();
         Assert.Contains("Num 1 to Num 6 select equipment slots", text);
         Assert.DoesNotContain("belt hotbar", text);
-        Assert.Contains("Page Up and Page Down change level, Space held throws, the keypad aims at body zones; the F keys are the same in every set", text);
+        Assert.Contains("Page Up and Page Down fly up and down, Space held throws, the keypad aims at body zones; the F keys are the same in every set", text);
     }
 
     [Fact]

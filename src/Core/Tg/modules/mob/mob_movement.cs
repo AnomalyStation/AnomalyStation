@@ -396,6 +396,9 @@ public partial class mob : atom_movable
         if (Dm.truthy(continuous_move) || !(backup is atom_movable) || !Dm.truthy(movement_dir) || Dm.truthy(((atom_movable)backup).anchored))
             return TRUE;
 
+        if (Dm.truthy(Dm.bitand(movement_dir, Dm.bitor(UP, DOWN)))) // DEVIATION(DV2020): (what floats beside it stays where it is)
+            return TRUE;
+
         // last pushoff exists for one reason
         // to ensure pushing a mob doesn't just lead to it considering us as backup, and failing
         last_pushoff = world.time;

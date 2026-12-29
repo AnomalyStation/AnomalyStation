@@ -33,7 +33,7 @@ public static partial class LocomotionSeam
         internal float WindSpeed;
         internal long WindCycle;
 
-        // The pull: what it goes out from, its tile, its speed (subunits a tick), the tick of its last step and the tick it ends.
+        // The pull: what it goes out from, the tile and level of that, its speed (subunits a tick), the tick of its last step and the tick it ends.
         internal long PullBy;
         internal int PullX, PullY, PullZ;
         internal float PullSpeed;
@@ -63,14 +63,21 @@ public static partial class LocomotionSeam
 
     private static bool Cardinal(byte dir) => dir == MotionDir.North || dir == MotionDir.South || dir == MotionDir.East || dir == MotionDir.West;
 
-    /// <summary>SSair's pressure pass is about to push the movables on <paramref name="turf"/>: its wind joins the pass's (a cardinal one only, DV179).</summary>
+    /// <summary>
+    /// SSair's pressure pass is about to push the movables on <paramref name="turf"/>: its wind joins the pass's. A cardinal one, or the one up or down through an opening between
+    /// two levels; what blows out of a hole in the roof carries nobody (DV179).
+    /// </summary>
     public static void NoteWind(turf_open turf)
     {
         World world = World.CurrentOrNull;
         if (world == null || turf == null || !(turf.pressure_difference > 0))
             return;
         byte dir = (byte)Dm.num(turf.pressure_direction);
-        if (Cardinal(dir))
+        if (dir == MotionDir.None)
+            dir = (byte)turf.airflow_vertical;
+        else if (!Cardinal(dir))
+            return;
+        if (dir != MotionDir.None)
             Seam.Of(world).NextWinds[WindKey((int)turf.x, (int)turf.y, (int)turf.z)] = (dir, turf.pressure_difference);
     }
 
@@ -91,27 +98,30 @@ public static partial class LocomotionSeam
     /// <summary>
     /// tg's wind pushes <paramref name="moving"/> toward <paramref name="direction"/> with <paramref name="moveProb"/> percent (its
     /// <c>move_prob</c>) on a tile of <paramref name="difference"/> kPa: true when the bridge carries it (a body, <see cref="TryBody"/>), which then
-    /// takes no tg step; the push holds through the next air pass. A thing goes a tile a pass at the most, as tg's step takes it.
+    /// takes no tg step; the push holds through the next air pass. A thing goes a tile a pass at the most, as tg's step takes it, and nowhere by a wind up or down.
     /// </summary>
     public static bool Blow(atom_movable moving, float direction, float difference, float moveProb)
     {
         byte dir = (byte)direction;
-        if (!Cardinal(dir) || !TryBody(moving, out _, out Seam seam, out Force force, out float scale))
-            return false;
+        bool upright = dir is MotionDir.Up or MotionDir.Down, body = moving is mob_living or obj_vehicle_sealed_mecha || moving is obj_vehicle_ridden { buckled_mobs: not null };
+        if (upright && !body)
+            return true;
+        if (!upright && !Cardinal(dir) || !TryBody(moving, out _, out Seam seam, out Force force, out float scale))
+            return upright;
         if (force == null || moving.loc is not turf on)
             return true;
         long key = WindKey((int)on.x, (int)on.y, (int)on.z);
         seam.Winds[key] = seam.NextWinds[key] = (dir, difference); // a push outside a pass (a test, an admin) blows its tile at once
         float waitTicks = Math.Max(1f, Dm.num(SSair?.wait) / MotionMath.TickDeciseconds); // a tile a pass at 100
-        float most = moving is mob_living or obj_vehicle_sealed_mecha || moving is obj_vehicle_ridden { buckled_mobs: not null } ? MaxWindProb : 100f;
-        force.WindSpeed = Math.Clamp(moveProb, 0f, most) / 100f / waitTicks * scale * MotionMath.SubunitsPerTile;
+        force.WindSpeed = Math.Clamp(moveProb, 0f, body ? MaxWindProb : 100f) / 100f / waitTicks * scale * MotionMath.SubunitsPerTile;
         force.WindCycle = seam.WindCycles;
         return true;
     }
 
     /// <summary>
     /// A gravity pull (tg's <c>step_towards(<paramref name="moving"/>, <paramref name="center"/>)</c>) of a body or a thing: true when
-    /// it is carried toward the centre's tile (on another level, toward the point over or under it) at the pace the pull's steps come, and tg's step is not taken.
+    /// it is carried toward the centre at the pace the pull's steps come, and tg's step is not taken. The centre may be on another level: a body goes straight to it as far as it gets
+    /// off its floor (<see cref="SpeedOf(World, Seam, atom_movable, Force, in MotionState, double, bool)"/>), a thing to the point over or under it.
     /// </summary>
     public static bool Pull(atom_movable moving, atom center)
     {
@@ -128,7 +138,7 @@ public static partial class LocomotionSeam
             force.PullTick = now;
             force.PullBy = center.dm_id;
         }
-        (force.PullX, force.PullY, force.PullZ) = ((int)t.x, (int)t.y, (int)moving.z);
+        (force.PullX, force.PullY, force.PullZ) = ((int)t.x, (int)t.y, (int)t.z);
         return true;
     }
 
@@ -203,52 +213,89 @@ public static partial class LocomotionSeam
         Flow flow = state.Flow;
         if (flow.Tick != 0 || !flow.Active && !force.Acts(world, seam))
             return flow;
-        double speed = Math.Sqrt((double)flow.FromX * flow.FromX + (double)flow.FromY * flow.FromY) / Flow.Unit;
+        double speed = Math.Sqrt((double)flow.FromX * flow.FromX + (double)flow.FromY * flow.FromY + (double)flow.FromZ * flow.FromZ) / Flow.Unit;
         var angle = (float)((Math.Atan2(flow.FromX, flow.FromY) * 180 / Math.PI + 360) % 360);
         bool floats = weightless && !Dm.truthy(await body.Process_Spacemove(speed > 0 ? Dm.num(angle2dir(angle)) : 0, Dm.TRUE));
         double drift = floats ? MotionMath.SubunitsPerTile * MotionMath.TickDeciseconds / InertiaDelayFromRest(body) : 0; // tg's from rest
-        (double x, double y) = SpeedOf(world, seam, body, force, state.X, state.Y, state.Z, drift, steps: false);
-        bool calm = x == 0 && y == 0;
+        (double x, double y, double z) = SpeedOf(world, seam, body, force, in state, drift, weightless || Floats(body));
+        bool calm = x == 0 && y == 0 && z == 0;
         if (!floats || calm && !flow.Active)
-            return flow.Toward(x, y);
+            return flow.Toward(x, y, z);
         if (!flow.Active && body is mob_living mob)
         {
-            (short east, short north) = DriftOf(mob);
-            flow = Flow.Steady(east, north);
+            (short east, short north, short up) = DriftOf(mob);
+            flow = Flow.Steady(east, north, up);
         }
         if (body.drift_handler != null)
             qdel(body.drift_handler);
         if (!calm || speed == 0)
-            return flow.Toward(x, y);
+            return flow.Toward(x, y, z);
         // Nothing stops it: as soon as it is as fast as a drift, tg's takes it on, by the force that gives it that speed (get_loop_delay the other way round).
+        double share = drift / speed / Flow.Unit;
         if (speed < drift - 1)
-            return flow.Toward(drift / speed * flow.FromX / Flow.Unit, drift / speed * flow.FromY / Flow.Unit);
+            return flow.Toward(share * flow.FromX, share * flow.FromY, share * flow.FromZ);
         var newtons = (float)((speed / drift - (1 - INERTIA_SPEED_COEF)) / INERTIA_SPEED_COEF);
-        return Dm.truthy(await body.newtonian_move(angle, drift_force: newtons)) ? default : flow.Toward(0, 0);
+        return Dm.truthy(await body.newtonian_move(angle, drift_force: newtons, dm_rise: (float)(flow.FromZ / speed / Flow.Unit))) ? default : flow.Toward(0, 0);
     }
 
-    // The speed (subunits a tick) the wind of its tile and a pull give a body or a thing at (atX, atY), subunits, each at least `least`. A pull goes straight to the centre,
-    // or by tg's own `steps`, from tile to tile and across their corners, for what fills its tile.
-    internal static (double X, double Y) SpeedOf(World world, Seam seam, atom_movable body, Force force, int atX, int atY, int z, double least, bool steps)
+    // The speed (subunits a tick) the wind of its tile and a pull give a body, each at least `least`; a pull goes straight to its centre. DEVIATION(DV2021): up and down too for
+    // one who flies. What has weight they lift only where there is nothing over it: a wind that is sure to push it (tg's chance), a centre more over it than beside it. Up there it
+    // hangs in what carries it until there is a floor under it.
+    private static (double X, double Y, double Z) SpeedOf(World world, Seam seam, atom_movable body, Force force, in MotionState state, double least, bool flies)
     {
-        double x = 0, y = 0;
-        if (force.WindSpeed > 0f && force.WindCycle >= seam.WindCycles - 1 && seam.Winds.TryGetValue(WindKey(MotionMath.TileOf(atX), MotionMath.TileOf(atY), z), out (byte Dir, float Difference) wind)
-            && !(body.pressure_resistance > 0 && wind.Difference / body.pressure_resistance * 75 - 25 <= 25)) // tg's chance to push it there (PROBABILITY_OFFSET)
+        (double x, double y, double z) = WindOn(seam, body, force, state.TileX, state.TileY, state.Z, least, out bool sure);
+        bool lifts = z > 0 && sure;
+        if (force.PullSpeed > 0f && world.Tick <= force.PullUntil)
         {
-            double speed = Math.Max(force.WindSpeed, least);
-            (x, y) = wind.Dir switch { MotionDir.North => (0.0, speed), MotionDir.South => (0.0, -speed), MotionDir.East => (speed, 0.0), _ => (-speed, 0.0) };
-        }
-        if (force.PullSpeed > 0f && world.Tick <= force.PullUntil && force.PullZ == z)
-        {
-            if (steps)
-                return (x + Math.Sign(force.PullX - body.x) * Math.Max(force.PullSpeed, least), y + Math.Sign(force.PullY - body.y) * Math.Max(force.PullSpeed, least));
-            double east = force.PullX * MotionMath.SubunitsPerTile - atX, north = force.PullY * MotionMath.SubunitsPerTile - atY, way = Math.Sqrt(east * east + north * north);
+            double east = force.PullX * MotionMath.SubunitsPerTile - state.X, north = force.PullY * MotionMath.SubunitsPerTile - state.Y;
+            double up = (force.PullZ - state.Z) * seam.View.LevelHeight - state.Height, way = Math.Sqrt(east * east + north * north + up * up);
             if (way > 0)
             {
                 double speed = Math.Min(Math.Max(force.PullSpeed, least), way / (2 * Flow.Period)); // (what is set now acts up to two periods later: it comes to rest in the middle)
-                (x, y) = (x + east / way * speed, y + north / way * speed);
+                (x, y, z) = (x + east / way * speed, y + north / way * speed, z + up / way * speed);
+                lifts |= up > Math.Sqrt(east * east + north * north);
             }
         }
-        return (x, y);
+        if (flies || x == 0 && y == 0 && z == 0)
+            return (x, y, z);
+        const double hold = 1.0 / Flow.Unit;
+        bool hangs = state.Flow.Lifts && seam.View.ShapeAt(state.TileX, state.TileY, state.Z).Through;
+        return (x, y, hangs || lifts && seam.View.ShapeAt(state.TileX, state.TileY, state.Z + 1).Through ? Math.Max(z, hold) : 0);
+    }
+
+    // The same for a thing with no body of its own, along its floor. What fills its tile goes by tg's `steps`, from tile to tile and across their corners.
+    internal static (double X, double Y) SpeedOf(World world, Seam seam, atom_movable thing, Force force, int atX, int atY, int z, double least, bool steps)
+    {
+        (double x, double y, _) = WindOn(seam, thing, force, MotionMath.TileOf(atX), MotionMath.TileOf(atY), z, least, out _);
+        if (!(force.PullSpeed > 0f) || world.Tick > force.PullUntil)
+            return (x, y);
+        double speed = Math.Max(force.PullSpeed, least);
+        if (steps)
+            return (x + Math.Sign(force.PullX - thing.x) * speed, y + Math.Sign(force.PullY - thing.y) * speed);
+        double east = force.PullX * MotionMath.SubunitsPerTile - atX, north = force.PullY * MotionMath.SubunitsPerTile - atY, way = Math.Sqrt(east * east + north * north);
+        speed = Math.Min(speed, way / (2 * Flow.Period));
+        return way > 0 ? (x + east / way * speed, y + north / way * speed) : (x, y);
+    }
+
+    // The wind of a tile for what it blows on. `sure`: tg's chance to push it there is a whole one.
+    private static (double X, double Y, double Z) WindOn(Seam seam, atom_movable moving, Force force, int x, int y, int z, double least, out bool sure)
+    {
+        sure = false;
+        if (!(force.WindSpeed > 0f) || force.WindCycle < seam.WindCycles - 1 || !seam.Winds.TryGetValue(WindKey(x, y, z), out (byte Dir, float Difference) wind))
+            return default;
+        float chance = moving.pressure_resistance > 0 ? wind.Difference / moving.pressure_resistance * 75 - 25 : 100;
+        if (chance <= 25) // PROBABILITY_OFFSET
+            return default;
+        sure = chance >= 100;
+        double speed = Math.Max(force.WindSpeed, least);
+        return wind.Dir switch
+        {
+            MotionDir.North => (0, speed, 0),
+            MotionDir.South => (0, -speed, 0),
+            MotionDir.East => (speed, 0, 0),
+            MotionDir.West => (-speed, 0, 0),
+            MotionDir.Up => (0, 0, speed),
+            _ => (0, 0, -speed),
+        };
     }
 }

@@ -246,15 +246,17 @@ public class MispredictReproTests(ITestOutputHelper output)
                 });
             Assert.True(In(w, () => Dm.truthy(me.has_gravity())));
             Assert.False(In(w, () => Dm.truthy(((turf)locate(10, 12, 1)).has_gravity())));
+            var trace = new PredictionTrace(p);
             for (int leg = 0; leg < 3; leg++)
             {
+                trace.Leg = $"leg {leg}";
                 var before = p.Counters;
                 p.Keys = leg % 2 == 0 ? MoveKeys.Right : MoveKeys.Left;
                 for (int i = 0; i < Second * 4 && (leg % 2 == 0 ? w.ServerState(p).TileX < 14 : w.ServerState(p).TileX > 6); i++)
-                    w.Run(1);
+                    w.Run(1, _ => trace.Note());
                 p.Keys = MoveKeys.None;
-                w.Run(Second);
-                output.WriteLine($"leg {leg}: at {w.ServerState(p).TileX}; " + Report(p, before));
+                w.Run(Second, _ => trace.Note());
+                output.WriteLine($"leg {leg}: at {w.ServerState(p).TileX}; {Report(p, before)}\n{trace}");
                 Assert.Equal(leg % 2 == 0 ? 13 : 7, leg % 2 == 0 ? Math.Min(w.ServerState(p).TileX, 13) : Math.Max(w.ServerState(p).TileX, 7)); // across the gap
                 Assert.Equal(before.Corrections, p.Counters.Corrections);
                 Assert.Equal(before.Mismatches, p.Counters.Mismatches);

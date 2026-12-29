@@ -94,7 +94,7 @@ public partial class OptionsPanel
         CheckButton walk = Check(Tx.hold_to_switch_walk_and_run.Text, options.WalkHold, v => options.WalkHold = v);
         CheckButton eat = Check(Tx.use_in_hand_eat_drink_open.Text, options.UseInHandOnSelf, v => options.UseInHandOnSelf = v);
         CheckButton sit = Check(Tx.interact_to_sit.Text, options.InteractToSit, v => options.InteractToSit = v);
-        CheckButton climb = Check(Tx.up_a_level_key_climbs.Text, options.UpKeyClimbs, v => options.UpKeyClimbs = v); // DV1755
+        CheckButton climb = Check(Tx.up_key_climbs.Text, options.UpKeyClimbs, v => options.UpKeyClimbs = v); // DV1755
         input.AddChild(_keyTipRows.Walk = walk);
         input.AddChild(_keyTipRows.Eat = eat);
         input.AddChild(_keyTipRows.Sit = sit);

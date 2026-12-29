@@ -539,9 +539,12 @@ public partial class obj_item_mecha_parts_mecha_equipment_thrusters : obj_item_m
     public virtual async DmTask generate_effect(object movement_dir = null)
     {
         obj_effect_particle_effect E = Dm.@new(effect_type, get_turf(chassis)) as obj_effect_particle_effect;
-        float reverse = Dm.num(REVERSE_DIR(Dm.num(movement_dir)));
-        E.dir = reverse;
-        await step(E, reverse);
+        if (!Dm.truthy(Dm.bitand(movement_dir, Dm.bitor(UP, DOWN)))) // DEVIATION(DV2020): (it burns where it is when the exosuit rises or sinks)
+        {
+            float reverse = Dm.num(REVERSE_DIR(Dm.num(movement_dir)));
+            E.dir = reverse;
+            await step(E, reverse);
+        }
         _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), E), 5, file: "code/modules/vehicles/mecha/equipment/tools/other_tools.dm", line: 470); // QDEL_IN
     }
 }

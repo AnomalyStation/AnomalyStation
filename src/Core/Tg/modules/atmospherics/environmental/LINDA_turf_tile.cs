@@ -591,6 +591,12 @@ public partial class turf_open : turf
         if (target_turf is turf_open hole && hole is not turf_open_space && Dm.eq(hole.z, z) && Dm.num(difference) > hole.pressure_difference
             && get_step(hole, Dm.num(get_dir(this, hole))) is turf_open_space beyond && Dm.@in(beyond, hole.atmos_adjacent_turfs))
             hole.consider_pressure_difference(beyond, difference);
+        // DEVIATION(DV2021): what rises through an opening between two levels blows on in the opening, up to where it spreads
+        if (target_turf is turf_open_openspace opening && opening.z > z && Dm.num(difference) > opening.pressure_difference)
+        {
+            Dm.combine(ref SSair.high_pressure_delta, opening);
+            (opening.pressure_direction, opening.airflow_vertical, opening.pressure_difference) = (0, (int)UP, Dm.num(difference));
+        }
     }
 
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:383
@@ -598,8 +604,10 @@ public partial class turf_open : turf
     {
         // DEVIATION(DV179): an exposed ceiling's outlet blows UP (CeilingSystem.Atmos); its wind is only drawn: a step UP would
         // carry the mobs under it onto the next z-level (the owner, 2026-10-26: flung into the space of z 2 patching a hole)
-        if (Dm.truthy(Dm.bitand(pressure_direction, Dm.bitor(UP, DOWN))))
+        if (Dm.truthy(Dm.bitand(this.pressure_direction, Dm.bitor(UP, DOWN))))
             return;
+        // DEVIATION(DV2021): between two levels it blows up or down and carries bodies; tg has no direction for that, and pushes nothing
+        object pressure_direction = Dm.truthy(this.pressure_direction) ? this.pressure_direction : airflow_vertical;
         atom_movable moving_atom;
         foreach (object thing in Dm.each(this))
         {

@@ -371,11 +371,21 @@ internal sealed class SelfExcludingView : ICollisionView
 
     public bool IsSolid(int x, int y, int z) => _inner.IsSolid(x, y, z);
 
+    public bool IsOutsideMap(int x, int y, int z) => _inner.IsOutsideMap(x, y, z);
+
+    public int LevelHeight => _inner.LevelHeight;
+
+    public bool IsLinkedBelow(int z) => _inner.IsLinkedBelow(z);
+
     public WalkTile ShapeAt(int x, int y, int z) => _inner.ShapeAt(x, y, z);
 
-    public bool LadderAt(int x, int y, int z) => _inner.LadderAt(x, y, z);
+    public bool IsHandhold(int x, int y, int z) => _inner.IsHandhold(x, y, z);
 
-    public bool DoorAt(int x, int y, int z) => _inner.DoorAt(x, y, z);
+    public bool HoldsAhead(int x, int y, int z) => _inner.HoldsAhead(x, y, z);
+
+    public bool OnLift(int x, int y, int z) => _inner.OnLift(x, y, z);
+
+    public bool LadderAt(int x, int y, int z) => _inner.LadderAt(x, y, z);
 
     public uint SteppingFrame { set => _inner.SteppingFrame = value; } // DV403: the tram ride is read at the frame's tick
 

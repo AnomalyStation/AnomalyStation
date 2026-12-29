@@ -314,8 +314,7 @@ public sealed class PoseSource : IPoseSource
         {
             (float x, float y, int z) = _own.RenderPosition(out float height);
             MotionState predicted = _own.Predicted;
-            if (!_own.Params.NoClip) // (a ghost has no feet: it is drawn up the stairs it is over, as a thing)
-                (track.Lift, track.OnFeet) = (height, true);
+            (track.Lift, track.OnFeet) = (height, true);
             bool lying = predicted.Posture == Posture.Lying;
             int angle = PostureBits.IsLying(state.Posture) ? PostureBits.LyingAngle(state.Posture) : 90;
             byte posture = PostureBits.Encode(lying, lying ? angle : 0, PostureBits.IsLimp(state.Posture));
@@ -351,8 +350,7 @@ public sealed class PoseSource : IPoseSource
                 return false;
             }
             (float dx, float dy) = track.Smoother.Follow(sampled.X, sampled.Y, sampled.Z, _dt);
-            if (!PostureBits.IsIncorporeal(state.Posture))
-                (track.Lift, track.OnFeet) = (sampled.Height * TileSpace.TileSize, true);
+            (track.Lift, track.OnFeet) = (sampled.Height * TileSpace.TileSize, true);
             if (onTram)
             {
                 float steps = (float)tram.StepsAt(DrawTick());
@@ -666,7 +664,7 @@ public sealed class PoseSource : IPoseSource
         public readonly LevelRise Rise = new();
         public readonly LadderPull Pull = new();
         public float Lift; // how high it is above its level's floor this frame, metres: in free motion (DV416), or a body's feet
-        public bool OnFeet; // a body: Lift is the height of its feet, on whatever it stands
+        public bool OnFeet; // a body: Lift is the height of its feet, on whatever it stands or as high as it flies
         public bool Shown; // it was drawn in the last frame
         public bool HadFlight; // DV416: it was in free motion when last drawn
         public FlightArc Arc; // DV416: the segment it was drawn along then

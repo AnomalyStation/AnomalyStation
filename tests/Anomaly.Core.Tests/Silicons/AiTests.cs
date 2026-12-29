@@ -1,6 +1,7 @@
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Tests.M4bAudio;
+using Anomaly.Core.Tests.Tg;
 using Anomaly.Core.Tg;
 using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
@@ -20,9 +21,11 @@ public class AiTests
 {
     private const int Second = 20;
 
-    private static (AudioRoom R, Feed Feed, mob_living_carbon_human Bob) Room(ulong seed)
+    private static (AudioRoom R, Feed Feed, mob_living_carbon_human Bob) Room(ulong seed, int levels = 1)
     {
-        var r = new AudioRoom(11, 9, seed: seed);
+        var r = new AudioRoom(11, 9, seed: seed, levels: levels);
+        if (levels > 1)
+            r.In(() => TgToyRoom.LinkLevels(levels));
         Feed feed = Listen(r);
         mob_living_carbon_human bob = r.Join(3, 5, "Bob");
         r.In(() =>
@@ -193,6 +196,31 @@ public class AiTests
         r.Command(() => Waiting.Detach(ai.dm_meson_action.Trigger(ai)));
         r.Step(1);
         Assert.True(r.In(() => Dm.truthy(Dm.bitand(ai.sight, SEE_TURFS))), "the meson vision is back");
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void TheEyeFliesFromTheLowestLevelToTheHighestAndBack()
+    {
+        var (r, _, bob) = Room(9514, levels: 3);
+        r.In(() => LocomotionSeam.Install(r.World));
+        var ai = Aiize(r, bob);
+        r.In(() => LocomotionSeam.Register(ai));
+        (int X, int Y, int Z) Of(mob who) => r.In(() => ((int)who.x, (int)who.y, (int)who.z));
+        (int X, int Y, int Z) core = Of(ai);
+        uint seq = 0;
+        foreach ((sbyte up, int level) in new[] { ((sbyte)100, 3), ((sbyte)-100, 1) })
+        {
+            for (int i = 0; i < 15; i++)
+            {
+                r.In(() => LocomotionSeam.SetFrame(ai, new Anomaly.Core.Motion.MotionInput(++seq, 30, 0, 0, Anomaly.Core.Motion.MotionInputFlags.None, up)));
+                r.Step(1);
+                Assert.True(r.In(() => LocomotionSeam.TryGetState(World.Current, ai.eyeobj.dm_id, out Anomaly.Core.Motion.MotionState s, out _) && (s.TileX, s.TileY, s.Z) == ((int)ai.eyeobj.x, (int)ai.eyeobj.y, (int)ai.eyeobj.z)));
+            }
+            Assert.Equal(level, Of(ai.eyeobj).Z);
+        }
+        Assert.True(Of(ai.eyeobj).X > core.X);
+        Assert.Equal(core, Of(ai));
         r.AssertNoRuntimes();
     }
 

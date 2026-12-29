@@ -28,6 +28,12 @@ public static class MotionDir
     public const byte South = 2;
     public const byte East = 4;
     public const byte West = 8;
+
+    /// <summary>To the level above (<see cref="MotionEventKind.Level"/>).</summary>
+    public const byte Up = 16;
+
+    /// <summary>To the level below.</summary>
+    public const byte Down = 32;
 }
 
 /// <summary>
@@ -59,7 +65,7 @@ public enum MotionDriver : byte
     /// <summary>Reserved for M4a: thrown by tg's <c>throw_at</c>, moved by tg's tile steps; the controller only follows <c>loc</c>.</summary>
     Thrown = 2,
 
-    /// <summary>Zero gravity (DV69): the wish moves it as Grounded while tg's gate lets it (a push-off, a jetpack), else its drift (<see cref="MotionParams.DriftX"/>); crossings still call tg's <c>Move</c>.</summary>
+    /// <summary>Zero gravity (DV69): it flies (<see cref="MotionStep.Flies"/>): the wish moves it while tg's gate lets it (a push-off, a jetpack), else its drift (<see cref="MotionParams.DriftX"/>); crossings still call tg's <c>Move</c>.</summary>
     ZeroG = 3,
 }
 
@@ -81,7 +87,8 @@ public enum MotionInputFlags : byte
 /// <param name="MoveY">The north component of the wish vector, -127 to 127.</param>
 /// <param name="Yaw">Where the player looks (a compass bearing, see the file header): the server derives tg's <c>dir</c> from it (4 directions with M1's 5 degree hysteresis) and replicates it for billboard frames.</param>
 /// <param name="Flags">Reserved, <see cref="MotionInputFlags.None"/>.</param>
-public readonly record struct MotionInput(uint Seq, sbyte MoveX, sbyte MoveY, ushort Yaw, MotionInputFlags Flags)
+/// <param name="MoveZ">Protocol version 132: the component up, for a body that flies (<see cref="MotionStep.Flies"/>); one on its feet ignores it. The vector's length is taken over all three.</param>
+public readonly record struct MotionInput(uint Seq, sbyte MoveX, sbyte MoveY, ushort Yaw, MotionInputFlags Flags, sbyte MoveZ = 0)
 {
     /// <summary>The largest length of the wish vector (full speed).</summary>
     public const int MaxMove = 127;
@@ -191,7 +198,10 @@ public readonly record struct Lurch(sbyte DirX, sbyte DirY, ushort Reach, byte T
 /// <param name="ThenX">The speed east at the knot after it.</param>
 /// <param name="ThenY">The speed north at the knot after it.</param>
 /// <param name="Tick">The ticks since the last knot, 0 to <see cref="Period"/> - 1.</param>
-public readonly record struct Flow(short FromX, short FromY, short ToX, short ToY, short ThenX, short ThenY, byte Tick = 0)
+/// <param name="FromZ">The speed up at the last knot. Only a body that flies goes up and down with it, and one that it lifts off its feet (<see cref="Lifts"/>).</param>
+/// <param name="ToZ">The speed up at the next knot.</param>
+/// <param name="ThenZ">The speed up at the knot after it.</param>
+public readonly record struct Flow(short FromX, short FromY, short ToX, short ToY, short ThenX, short ThenY, byte Tick = 0, short FromZ = 0, short ToZ = 0, short ThenZ = 0)
 {
     /// <summary>The ticks from knot to knot: a round trip of about 0.15 s and the frames that wait on the server fit into them.</summary>
     public const int Period = 6;
@@ -200,27 +210,33 @@ public readonly record struct Flow(short FromX, short FromY, short ToX, short To
     public const int Unit = 16;
 
     /// <summary>Whether it carries the body, now or from the next knot on.</summary>
-    public bool Active => FromX != 0 || FromY != 0 || ToX != 0 || ToY != 0 || ThenX != 0 || ThenY != 0;
+    public bool Active => FromX != 0 || FromY != 0 || ToX != 0 || ToY != 0 || ThenX != 0 || ThenY != 0 || FromZ != 0 || ToZ != 0 || ThenZ != 0;
+
+    /// <summary>Whether it carries a body up: one with weight hangs in it and does not fall.</summary>
+    public bool Lifts => FromZ > 0 || ToZ > 0 || ThenZ > 0;
 
     /// <summary>A speed (subunits a tick) that goes on as it is.</summary>
-    public static Flow Steady(double x, double y)
+    public static Flow Steady(double x, double y, double z = 0)
     {
-        (short sx, short sy) = (Speed(x), Speed(y));
-        return new Flow(sx, sy, sx, sy, sx, sy);
+        (short sx, short sy, short sz) = (Speed(x), Speed(y), Speed(z));
+        return new Flow(sx, sy, sx, sy, sx, sy, 0, sz, sz, sz);
     }
 
     /// <summary>The flow with the knot after the next one set to a speed (subunits a tick); at a knot only (<see cref="Tick"/> 0), or a client would hear of it too late.</summary>
-    public Flow Toward(double x, double y) => this with { ThenX = Speed(x), ThenY = Speed(y) };
+    public Flow Toward(double x, double y, double z = 0) => this with { ThenX = Speed(x), ThenY = Speed(y), ThenZ = Speed(z) };
 
     /// <summary>The flow of a body that something stands in the way of on an axis: its speed there is gone, and it takes on the next knot's from none.</summary>
-    public Flow Stopped(bool x, bool y)
+    public Flow Stopped(bool x, bool y, bool z = false)
     {
-        Flow left = this with { FromX = x ? (short)0 : FromX, ToX = x ? (short)0 : ToX, FromY = y ? (short)0 : FromY, ToY = y ? (short)0 : ToY };
+        Flow left = this with
+        {
+            FromX = x ? (short)0 : FromX, ToX = x ? (short)0 : ToX, FromY = y ? (short)0 : FromY, ToY = y ? (short)0 : ToY, FromZ = z ? (short)0 : FromZ, ToZ = z ? (short)0 : ToZ,
+        };
         return left.Active ? left : default;
     }
 
     /// <summary>This tick's share of the way, in subunits (integers only: the server and the prediction agree).</summary>
-    public (int X, int Y) StepOf() => (WayAfter(FromX, ToX, Tick + 1) - WayAfter(FromX, ToX, Tick), WayAfter(FromY, ToY, Tick + 1) - WayAfter(FromY, ToY, Tick));
+    public (int X, int Y, int Z) StepOf() => (WayIn(FromX, ToX, Tick), WayIn(FromY, ToY, Tick), WayIn(FromZ, ToZ, Tick));
 
     /// <summary>The flow after one more tick; past a knot the speed set last goes on until the server sets another.</summary>
     public Flow Next()
@@ -229,9 +245,11 @@ public readonly record struct Flow(short FromX, short FromY, short ToX, short To
             return default;
         if (Tick + 1 < Period)
             return this with { Tick = (byte)(Tick + 1) };
-        var next = new Flow(ToX, ToY, ThenX, ThenY, ThenX, ThenY);
+        var next = new Flow(ToX, ToY, ThenX, ThenY, ThenX, ThenY, 0, ToZ, ThenZ, ThenZ);
         return next.Active ? next : default;
     }
+
+    private static int WayIn(int from, int to, int tick) => WayAfter(from, to, tick + 1) - WayAfter(from, to, tick);
 
     private static int WayAfter(int from, int to, int ticks) => (2 * Period * from * ticks + (to - from) * ticks * ticks) / (2 * Period * Unit);
 
@@ -297,7 +315,7 @@ public struct MotionState
     /// </summary>
     public int Height;
 
-    /// <summary>Protocol version 128: the velocity up in 1/65536 tile a tick, negative while the body falls; 0 while something carries it.</summary>
+    /// <summary>Protocol version 128: the velocity up in 1/65536 tile a tick, negative while the body falls; 0 while something carries it. A body that flies has it from <see cref="MoveFeel"/>'s ramp.</summary>
     public int VelH;
 
     /// <summary>The BYOND tile x of the centre: <c>floor((X + 128) / 256)</c>.</summary>
@@ -329,28 +347,27 @@ public struct MotionState
 /// </summary>
 /// <param name="TilesPerTick">Speed: tg's <c>cached_multiplicative_slowdown</c> (deciseconds per tile) turned into tiles per tick, <c>0.5 / slowdown</c>, times the server's <c>MOVE_SPEED_SCALE</c> (D106). Running 1.5 ds per tile is 1/3 tile per tick (6.67 tiles/s, 13.3 m/s).</param>
 /// <param name="Radius">The capsule radius in tiles (0.35 m at 2 m tiles is 0.175, scope 2c; <see cref="MotionMath.DefaultRadius"/>).</param>
-/// <param name="CanMove">tg's movement gate this tick (the bridge's <c>capsule_move_gate</c>: DEAD, <c>MOBILITY_MOVE</c>, buckled, <c>Process_Spacemove</c>, ... in tg's order, DV15). False: the wish vector is ignored (a slide still plays).</param>
+/// <param name="CanMove">tg's movement gate this tick (the bridge's <c>capsule_move_gate</c>: DEAD, <c>MOBILITY_MOVE</c>, buckled, <c>Process_Spacemove</c>, ... in tg's order, DV15). False: the wish vector is ignored (a slide still plays). In the parameters sent to a client a weightless mob without anything to push off may move too: the client sees for itself whether something is in reach (<see cref="SteersByHandhold"/>).</param>
 /// <param name="MoveDelayTicks">tg's move delay in ticks, the cadence of the attempts into a blocked face (<see cref="MotionState.PressTimer"/>): <c>max(1, floor(slowdown / tick_lag))</c> (waiting-model.md section 8's delay rule).</param>
 /// <param name="NoClip">The dev noclip (the owner's play test, 2026-10-09): tg's <c>incorporeal_move</c> is <c>INCORPOREAL_MOVE_BASIC</c>, so only the map's edge stops the capsule and its crossings are tg's <c>forceMove</c> (<c>Process_Incorpmove</c>), DV29.</param>
 /// <param name="DriftX">DV69: a weightless capsule's drift east, subunits a tick: tg's drift (its <c>drift_handler</c>'s angle, a tile per loop delay), what moves it while no key moves it (protocol version 28).</param>
 /// <param name="DriftY">DV69: the drift north, subunits a tick.</param>
-/// <param name="Floats">Protocol version 128: the mob flies or floats (tg's <c>movement_type</c>): it does not fall through a hole it comes over, so the predictor does not guess that it does.</param>
+/// <param name="Floats">Protocol version 128: the mob flies or floats (tg's <c>movement_type</c>): it goes up and down as it likes and does not fall (<see cref="MotionStep.Flies"/>).</param>
 /// <param name="GravityMask">Protocol version 48: the 7 x 7 tiles around (<see cref="GravityX"/>, <see cref="GravityY"/>) on which the mob would be weightless, bit <c>(dy + 3) * 7 + dx + 3</c>; 0 when they are all alike. The predictor switches the driver and the speed where the capsule crosses into the other kind (<see cref="MotionPredictor.InGravityOf"/>).</param>
 /// <param name="GravityX">The tile the mask is centred on (the mob's tile when the parameters were made).</param>
 /// <param name="GravityY">The tile the mask is centred on, north.</param>
 /// <param name="OtherTilesPerTick">The speed on the tiles of the other kind than the centre (tg's movespeed modifiers that apply only <c>FLOATING</c> or only not: the jetpack's full speed).</param>
 /// <param name="IntentTilesPerTick">Protocol version 49: the speed after a walk/run toggle (tg's <c>config_walk_run</c> modifier swapped for the other one), 0 when unknown; the predictor steps the frames from a toggle on with it (<see cref="MotionPredictor.ToggleIntentAt"/>).</param>
 /// <param name="IntentMoveDelayTicks">Protocol version 49: the move delay after a walk/run toggle.</param>
-/// <param name="OtherCanMove">Protocol version 50, with a <see cref="GravityMask"/>: whether tg's gate lets the mob steer on a weightless tile with nothing to push off (a lit jetpack's stabilizer, being pulled); the predictor stops the wish on such a tile without it.</param>
-/// <param name="InertiaTilesPerTick">Protocol version 50, with a <see cref="GravityMask"/>: the speed of a drift tg starts from rest (a <c>drift_handler</c> of 1 newton: <c>DEFAULT_INERTIA_SPEED</c> times the mob's inertia multipliers), which the predictor gives a step off a floor into space.</param>
+/// <param name="OtherCanMove">Protocol version 50, with a <see cref="GravityMask"/>: whether tg's gate lets the mob steer on a weightless tile with nothing to push off (a lit jetpack, being pulled); the predictor stops the wish on such a tile without it.</param>
+/// <param name="InertiaTilesPerTick">The speed of the drift that a push sends a weightless mob off with (tg's <c>drift_handler</c> of 1 newton: <c>DEFAULT_INERTIA_SPEED</c> times the mob's inertia multipliers), where it surely drifts: no stabilizers, nobody pulls it. The predictor gives it a step by the keys and a step off a floor into space (DV177). 0 where a push starts no drift, and where no weightless tile is near. Protocol version 50 with a <see cref="GravityMask"/>, 132 without one.</param>
 /// <param name="UnblockTicks">Protocol version 50, with <see cref="CanMove"/> false: the first of the next ticks (1 the next one) on which tg's drift input block (<c>drift_handler</c>'s <c>block_inputs_until</c> after a drift glides to a halt on a floor) no longer holds the mob and the gate lets the held wish move; 0 when that block is not what stops it.</param>
-/// <param name="ImpulseSpeed">Protocol version 51 (DV177), without a drift: the speed (subunits a tick, as the drift's) of the drift a push would start from rest where it surely drifts whatever its direction (no stabilizers, nothing to push off or a lit jetpack's <c>TRAIT_NOGRAV_ALWAYS_DRIFT</c>), which the predictor gives its own push; 0 elsewhere.</param>
 /// <param name="Feel">DV263 (protocol version 66): the walking capsule's speed ramp and its slower backward and sideways speeds; the default is tg's (none).</param>
 /// <param name="Belt">DV347 (protocol version 69): the running conveyor belts around the mob that carry it; the default is none.</param>
-/// <param name="HaltsAtHandhold">Protocol version 89, with a drift: tg's drift halts where the mob can grab something (<c>after_move</c>'s <c>Process_Spacemove</c>: a player's mob without a lit jetpack's <c>TRAIT_NOGRAV_ALWAYS_DRIFT</c> or DV412's blow), so the predictor halts it once a handhold is within <see cref="MotionMath.HandReach"/> (DV534).</param>
+/// <param name="HaltsAtHandhold">Protocol version 89: tg's drift of the mob, or the one its next push starts, halts where the mob can grab something (<c>after_move</c>'s <c>Process_Spacemove</c>: a player's mob without a lit jetpack's <c>TRAIT_NOGRAV_ALWAYS_DRIFT</c> or DV412's blow), so the predictor halts it once a handhold is within <see cref="MotionMath.HandReach"/> (DV534).</param>
 /// <param name="SteersByHandhold">Protocol version 89 (DV534): the weightless mob steers only by something to push off (no jetpack's stabilizer, no pull, no
 /// <c>TRAIT_NOGRAV_ALWAYS_DRIFT</c>), so the predictor lets the wish move it only while a handhold is within <see cref="MotionMath.HandReach"/>, and a step
-/// that leaves the last one behind starts the drift of <see cref="ImpulseSpeed"/>.</param>
+/// that leaves the last one behind starts the drift of <see cref="InertiaTilesPerTick"/>.</param>
 /// <param name="Pulling">Protocol version 101: the world id of what the mob pulls (tg's <c>pulling</c>), 0 for nothing; the client draws it trailing the
 /// own body (DV533) while the server says it is pulled.</param>
 /// <param name="TurnSeq">Protocol version 101 (DV703): Turn around's ask to the own client, a number that changes with each ask (0 for none yet): the
@@ -361,12 +378,13 @@ public struct MotionState
 /// <param name="Sway">DV1436 (protocol version 115): how dizzy the mob is, 0 to 255: the own first-person view sways by it.</param>
 /// <param name="Tremor">DV1436 (protocol version 115): how much the mob jitters, 0 to 255: the own first-person view trembles by it.</param>
 /// <param name="Passes">Protocol version 127: tg's <c>pass_flags</c> of the mob: what has one of them in its <c>pass_flags_self</c> is not in its way (<see cref="WalkBox.Passes"/>: a table for a mouse, the blob for its creatures).</param>
+/// <param name="DriftZ">Protocol version 132: the drift up, subunits a tick (<see cref="DriftX"/>).</param>
 /// <param name="PassesFlaps">DV360 (protocol version 73): tg's plastic flaps (<c>CanAllowThrough</c>) let this mover through standing: <c>PASSFLAPS</c> or <c>PASSGLASS</c>, a tiny or ventcrawling mob, a mulebot's passenger. Without it only a lying capsule goes under them (<see cref="BoxKind.Flaps"/>).</param>
 public readonly record struct MotionParams(float TilesPerTick, float Radius, bool CanMove, short MoveDelayTicks, bool NoClip = false, short DriftX = 0, short DriftY = 0, bool Floats = false,
     ulong GravityMask = 0, int GravityX = 0, int GravityY = 0, float OtherTilesPerTick = 0f, float IntentTilesPerTick = 0f, short IntentMoveDelayTicks = 0,
-    bool OtherCanMove = false, float InertiaTilesPerTick = 0f, short UnblockTicks = 0, short ImpulseSpeed = 0, MoveFeel Feel = default, BeltField Belt = default,
+    bool OtherCanMove = false, float InertiaTilesPerTick = 0f, short UnblockTicks = 0, MoveFeel Feel = default, BeltField Belt = default,
     bool PassesFlaps = false, bool HaltsAtHandhold = false, bool SteersByHandhold = false, long Pulling = 0, byte TurnSeq = 0, ushort TurnYaw = 0,
-    byte Stagger = 0, byte Sway = 0, byte Tremor = 0, ushort Passes = 0)
+    byte Stagger = 0, byte Sway = 0, byte Tremor = 0, ushort Passes = 0, short DriftZ = 0)
 {
     /// <summary>The bits of a full <see cref="GravityMask"/>: 7 x 7 tiles.</summary>
     public const ulong GravityMaskAll = (1UL << 49) - 1;

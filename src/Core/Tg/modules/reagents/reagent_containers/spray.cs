@@ -90,7 +90,8 @@ public partial class obj_item_reagent_containers_spray : obj_item_reagent_contai
 
         playsound(this, spray_sound, 50, TRUE, -6);
         user.changeNext_move(CLICK_CD_RANGE * 2);
-        await user.newtonian_move(get_angle(target, user));
+        LocomotionSeam.Thrust recoil = LocomotionSeam.RecoilOf(user, target);
+        await user.newtonian_move(recoil.Angle, dm_rise: recoil.Rise);
         return TRUE;
     }
 

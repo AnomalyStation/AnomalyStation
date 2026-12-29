@@ -70,8 +70,8 @@ public class CodecV2Tests
     {
         var m = new MotionInputMessage();
         m.Frames.Add(new MotionInput(300, -127, 127, 0x1234, MotionInputFlags.None));
-        m.Frames.Add(new MotionInput(301, 0, 5, 0xFFFF, MotionInputFlags.None));
-        Assert.Equal(new byte[] { 9, 2, 0xAC, 0x02, 0x81, 127, 0x34, 0x12, 0, 0, 5, 0xFF, 0xFF, 0 }, Codec.Encode(m));
+        m.Frames.Add(new MotionInput(301, 0, 5, 0xFFFF, MotionInputFlags.None, -3));
+        Assert.Equal(new byte[] { 9, 2, 0xAC, 0x02, 0x81, 127, 0, 0x34, 0x12, 0, 0, 5, 0xFD, 0xFF, 0xFF, 0 }, Codec.Encode(m));
     }
 
     [Fact]
@@ -95,18 +95,19 @@ public class CodecV2Tests
         Assert.Throws<ProtocolException>(() => Codec.Encode(flags));
 
         byte[] Craft(Action<Msg.RawWriter> body) => Msg.Raw(MessageId.MotionInput, body);
-        Assert.True(Codec.TryDecode(Craft(r => r.Byte(1).VarUInt(1).Bytes(0, 0, 0, 0, 0)), out MotionInputMessage _, out ProtocolError error), error.ToString());
+        Assert.True(Codec.TryDecode(Craft(r => r.Byte(1).VarUInt(1).Bytes(0, 0, 0, 0, 0, 0)), out MotionInputMessage _, out ProtocolError error), error.ToString());
         foreach (byte[] bad in new[]
                  {
                      Craft(r => r.Byte(0).VarUInt(1)),
-                     Craft(r => r.Byte(5).VarUInt(1).Bytes(new byte[25])),
-                     Craft(r => r.Byte(1).VarUInt(0).Bytes(0, 0, 0, 0, 0)),
-                     Craft(r => r.Byte(1).VarUInt(1).Bytes(0x80, 0, 0, 0, 0)), // move -128
-                     Craft(r => r.Byte(1).VarUInt(1).Bytes(0, 0x80, 0, 0, 0)),
-                     Craft(r => r.Byte(1).VarUInt(1).Bytes(0, 0, 0, 0, 1)), // a flag bit
-                     Craft(r => r.Byte(2).VarUInt(uint.MaxValue).Bytes(new byte[10])), // seqs past 32 bits
-                     Craft(r => r.Byte(2).VarUInt(1).Bytes(0, 0, 0, 0, 0)), // one frame short
-                     Craft(r => r.Byte(1).VarUInt(1).Bytes(0, 0, 0, 0, 0, 0)), // a byte too many
+                     Craft(r => r.Byte(5).VarUInt(1).Bytes(new byte[30])),
+                     Craft(r => r.Byte(1).VarUInt(0).Bytes(0, 0, 0, 0, 0, 0)),
+                     Craft(r => r.Byte(1).VarUInt(1).Bytes(0x80, 0, 0, 0, 0, 0)), // move -128
+                     Craft(r => r.Byte(1).VarUInt(1).Bytes(0, 0x80, 0, 0, 0, 0)),
+                     Craft(r => r.Byte(1).VarUInt(1).Bytes(0, 0, 0x80, 0, 0, 0)),
+                     Craft(r => r.Byte(1).VarUInt(1).Bytes(0, 0, 0, 0, 0, 1)), // a flag bit
+                     Craft(r => r.Byte(2).VarUInt(uint.MaxValue).Bytes(new byte[12])), // seqs past 32 bits
+                     Craft(r => r.Byte(2).VarUInt(1).Bytes(0, 0, 0, 0, 0, 0)), // one frame short
+                     Craft(r => r.Byte(1).VarUInt(1).Bytes(0, 0, 0, 0, 0, 0, 0)), // a byte too many
                  })
         {
             Assert.False(Codec.TryDecode(bad, out MotionInputMessage value, out error));

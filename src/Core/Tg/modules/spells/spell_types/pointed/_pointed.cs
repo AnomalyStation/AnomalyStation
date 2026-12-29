@@ -179,7 +179,8 @@ public partial class datum_action_cooldown_spell_pointed_projectile : datum_acti
         turf caster_front_turf = get_step(owner, owner.dir);
 
         await fire_projectile(cast_on);
-        await owner.newtonian_move(get_angle(caster_front_turf, caster_turf));
+        LocomotionSeam.Thrust recoil = LocomotionSeam.RecoilOf(owner, caster_front_turf);
+        await owner.newtonian_move(recoil.Angle, dm_rise: recoil.Rise);
         // DEVIATION(DV1003): A direct Wizarditis cast can borrow an owner while a different action holds their aim.
         if (current_amount <= 0 && owner.click_intercept == this)
             await unset_click_ability(owner, refund_cooldown: FALSE);

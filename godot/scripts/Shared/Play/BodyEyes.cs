@@ -106,6 +106,10 @@ public static class BodyEyes
     /// <summary>The least height a body on a structure is drawn at, metres, however near the structure's top is to the ceiling.</summary>
     public const float MinRoom = 0.2f;
 
+    /// <summary>Whether a ceiling stops this body: a ghost, a camera eye and one who goes through walls go through it, and are drawn so.</summary>
+    public static bool StaysUnderCeilings(string typePath, byte posture)
+        => typePath != null && typePath.StartsWith("/mob/living", StringComparison.Ordinal) && !PostureBits.IsIncorporeal(posture);
+
     /// <summary>
     /// The share of its height a body is drawn at when it stands <paramref name="height"/> metres over the floor (on a table, a crate) and its picture
     /// reaches <paramref name="top"/> metres over its feet: under a ceiling it ends there, in the open it keeps its height.

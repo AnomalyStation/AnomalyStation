@@ -139,6 +139,15 @@ public sealed partial class FlightSeam
         Of(world)._aims[clicker.dm_id] = new Aim(world.Tick, east, north, up, yaw, pitch, ClientSeam.ReadRewind(modifiers));
     }
 
+    /// <summary>Where the click that <paramref name="clicker"/> has just made aims (degrees, clockwise from north, and up).</summary>
+    internal static bool TryAimOf(mob clicker, out double yaw, out double pitch)
+    {
+        World world = World.Current;
+        bool has = Of(world)._aims.TryGetValue(clicker.dm_id, out Aim aim) && world.Tick - aim.Tick <= 1;
+        (yaw, pitch) = (aim.Yaw, aim.Pitch);
+        return has;
+    }
+
     /// <summary>tg moved <paramref name="thing"/> itself (a pick-up, a push, a teleport): the seam lets it go and its rest point is gone.</summary>
     public static void NoteMoved(atom_movable thing)
     {

@@ -24,8 +24,9 @@ public static partial class MotionStep
         public BoxKind Kind;
         public byte Thing;
 
-        // For a flight of stairs, the direction it goes up in.
+        // For a flight of stairs, the direction it goes up in, and how high over the floor of the body's level its foot is (0, or a level more or less).
         public byte Rise;
+        public int Lift;
 
         // Whether nothing answers a press against it: a flight, the level above.
         public bool Silent;
@@ -52,7 +53,7 @@ public static partial class MotionStep
         // A flight beside a body is in its way as far as it is higher than its feet and about a step: one gets on it at its low end, or from another flight beside it.
         public void Lay(int height, int radius, int level)
         {
-            int from = Math.Min(Half, height * MotionMath.SubunitsPerTile / level + radius + 1 - Half), cx = TileX * MotionMath.SubunitsPerTile, cy = TileY * MotionMath.SubunitsPerTile;
+            int from = Math.Min(Half, (height - Lift) * MotionMath.SubunitsPerTile / level + radius + 1 - Half), cx = TileX * MotionMath.SubunitsPerTile, cy = TileY * MotionMath.SubunitsPerTile;
             (West, South, East, North) = Rise switch
             {
                 MotionDir.North => (cx - Half, cy + from, cx + Half, cy + Half),
@@ -60,7 +61,7 @@ public static partial class MotionStep
                 MotionDir.East => (cx + from, cy - Half, cx + Half, cy + Half),
                 _ => (cx - Half, cy - Half, cx - from, cy + Half),
             };
-            Top = from < Half ? level + StepUp : 0;
+            (Bottom, Top) = (Lift, Lift + (from < Half ? level + StepUp : 0));
         }
     }
 
@@ -72,7 +73,7 @@ public static partial class MotionStep
         private readonly ICollisionView _view;
         private readonly ref readonly MotionParams _parameters;
         private readonly int _z, _radius, _level;
-        private readonly bool _lying, _weightless;
+        private readonly bool _lying, _flies;
         private Span<Obstacle> _near;
         private int _count;
 
@@ -84,6 +85,9 @@ public static partial class MotionStep
         private bool _lifts;
         private int _carried, _from;
 
+        // For one who flies: from where to where its feet may get in this step, by the floor under it and the ceiling over it.
+        private int _lowest, _highest;
+
         /// <summary>Where its middle is, and how high its feet are over the floor of its level.</summary>
         public int X, Y, Height;
 
@@ -94,37 +98,51 @@ public static partial class MotionStep
         {
             (_view, _z, _radius, _level) = (view, state.Z, radius, view.LevelHeight);
             _parameters = ref parameters;
-            (_lying, _weightless) = (state.Posture == Posture.Lying, state.Driver == MotionDriver.ZeroG);
+            (_lying, _flies) = (state.Posture == Posture.Lying, Flies(in state, in parameters));
             _near = room;
             (X, Y) = (state.X, state.Y);
+            _from = Height = Math.Max(0, state.Height); // (below the floor: it was to fall through a hole, and tg held it)
             if (parameters.NoClip)
                 return;
-            _from = Height = Math.Max(0, state.Height); // (below the floor: it was to fall through a hole, and tg held it)
-            Air = !_weightless && state.VelH != 0 && Height > 0;
+            Air = !_flies && state.VelH != 0 && (Height > 0 || state.Height == 0 && _view.ShapeAt(state.TileX, state.TileY, _z).Open);
             Settle();
         }
 
         /// <summary>What is near its way (its room is on the stack, and past that on the heap).</summary>
         public readonly Span<Obstacle> Near => _near[.._count];
 
-        private readonly int Stood => Math.Max(Height, _carried);
+        /// <summary>Whether it is on the slope of a flight of stairs.</summary>
+        public readonly bool OnFlight => _on.Is;
+
+        private readonly int Stood => _flies ? Height : Math.Max(Height, _carried);
 
         // How high it gets by a step on its way: from the floor nobody steps onto a box.
-        private readonly int Step => Air || _weightless || Stood == 0 ? 0 : StepUp;
+        private readonly int Step => Air || _flies || Stood == 0 ? 0 : StepUp;
 
         /// <summary>Whether something is in its way by its height.</summary>
         public readonly bool Meets(in Obstacle one) => one.Top > Stood + Step && one.Bottom < Height + BodyHeight;
 
-        /// <summary>Collects the boxes it may come to within <paramref name="furthest"/> of where it is; returns how long a piece of the way may be.</summary>
-        public int Gather(int furthest)
+        /// <summary>
+        /// Collects the boxes it may come to within <paramref name="furthest"/> of where it is; returns how long a piece of the way may be. <paramref name="rise"/>: how far one
+        /// who flies wants up or down.
+        /// </summary>
+        public int Gather(int furthest, int rise)
         {
             int piece = Math.Max(1, _radius / 2), reach = furthest + furthest / 4 + 4 + _radius; // (round a corner the way is a little longer than the wish)
             int west = MotionMath.TileOf(X - reach), east = MotionMath.TileOf(X + reach), south = MotionMath.TileOf(Y - reach), north = MotionMath.TileOf(Y + reach);
             (int X, int Y) own = (MotionMath.TileOf(X), MotionMath.TileOf(Y));
+            // One who flies gets to the level above or below through the tile it is in, and meets there what it can get to; its head may come to the level over that one. A floor
+            // is a sheet: one is over it, under it or beside its edge.
+            bool Leads(ref readonly Body body, int z) => body._parameters.NoClip ? body._view.IsLinkedBelow(z) : body._view.ShapeAt(own.X, own.Y, z).Through;
+            int head = Height + BodyHeight + Math.Max(rise, 0) + (_on.Is ? furthest * _level / MotionMath.SubunitsPerTile : 0), up = 0;
+            while (_flies && up < 2 && head > (up + 1) * _level && Leads(in this, _z + up + 1))
+                up++;
+            bool down = _flies && Height + rise < 0 && Leads(in this, _z);
+            (_lowest, _highest) = (down ? -_level : 0, up < 2 && head > (up + 1) * _level ? (up + 1) * _level - (_parameters.NoClip ? 1 : BodyHeight) : 2 * _level);
             // Under a hole, in the air or on the flight that leads up through it, a body in the upper half of its level is held by the floor of the level above and by what
             // stands on it: nobody gets under a floor from there. In the lower half it ducks. Past the upper end of the flight that floor is where it goes to, and what is
             // there on its own level is under it.
-            bool hole = (Air || _on.Is) && _view.ShapeAt(own.X, own.Y, _z + 1).Open, above = hole && 2 * (Height + (Air ? 0 : furthest * _level / MotionMath.SubunitsPerTile)) > _level;
+            bool hole = !_flies && (Air || _on.Is) && _view.ShapeAt(own.X, own.Y, _z + 1).Open, above = hole && 2 * (Height + (Air ? 0 : furthest * _level / MotionMath.SubunitsPerTile)) > _level;
             _flights = _on.Is;
             for (int ty = south; ty <= north; ty++)
                 for (int tx = west; tx <= east; tx++)
@@ -132,24 +150,35 @@ public static partial class MotionStep
                     if (_parameters.NoClip)
                     {
                         if (_view.IsOutsideMap(tx, ty, _z))
-                            AddBoxes(WalkTile.Wall, tx, ty, 0, false, reach, ref piece);
+                        {
+                            Obstacle edge = Obstacle.Of(in WalkTile.Wall.Boxes[0], tx, ty);
+                            (edge.Keep, edge.Bottom, edge.Top) = (_radius, -_level, 3 * _level); // (on whatever level it comes to)
+                            Add(edge, ref piece);
+                        }
                         continue;
                     }
                     WalkTile tile = _view.ShapeAt(tx, ty, _z);
                     _lifts |= tile.Carries;
-                    if (tile.Rise != MotionDir.None)
-                    {
-                        _flights = true;
-                        if ((tx, ty) != own)
-                        {
-                            var flight = new Obstacle { TileX = tx, TileY = ty, Rise = tile.Rise, Keep = _radius, Silent = true };
-                            flight.Lay(Height, _radius, _level);
-                            Add(flight, ref piece);
-                        }
-                    }
-                    bool past = hole && _on.Is && _on.IsBefore(tx, ty);
+                    bool past = (hole || up > 0) && _on.Is && _on.IsBefore(tx, ty);
+                    AddFlight(tile, tx, ty, 0, (tx, ty) == own, ref piece);
                     if (!past)
                         AddBoxes(tile, tx, ty, 0, (tx, ty) == own, reach, ref piece);
+                    if (down)
+                    {
+                        if (!tile.Through)
+                            AddSheet(tx, ty, 0, ref piece);
+                        tile = _view.ShapeAt(tx, ty, _z - 1);
+                        AddFlight(tile, tx, ty, -_level, (tx, ty) == own, ref piece);
+                        AddBoxes(tile, tx, ty, -_level, (tx, ty) == own, reach, ref piece);
+                    }
+                    for (int over = 1; over <= up; over++)
+                    {
+                        tile = _view.ShapeAt(tx, ty, _z + over);
+                        if (!tile.Through && !(past && over == 1))
+                            AddSheet(tx, ty, over * _level, ref piece);
+                        AddFlight(tile, tx, ty, over * _level, (tx, ty) == own, ref piece);
+                        AddBoxes(tile, tx, ty, over * _level, (tx, ty) == own, reach, ref piece);
+                    }
                     if (!above)
                         continue;
                     tile = _view.ShapeAt(tx, ty, _z + 1);
@@ -164,7 +193,28 @@ public static partial class MotionStep
             return piece;
         }
 
-        // The boxes of a tile, `lift` over the floor of the body's level: 0, or a level for the tiles above.
+        // A flight of stairs beside the body's own tile.
+        private void AddFlight(WalkTile tile, int tx, int ty, int lift, bool own, ref int piece)
+        {
+            if (tile.Rise == MotionDir.None)
+                return;
+            _flights = true;
+            if (own)
+                return;
+            var flight = new Obstacle { TileX = tx, TileY = ty, Rise = tile.Rise, Lift = lift, Keep = _radius, Silent = true };
+            flight.Lay(Height, _radius, _level);
+            Add(flight, ref piece);
+        }
+
+        // The floor of a tile at a height, for one who flies past its edge. On a flight of stairs it ducks under it in the lower half, as one who walks.
+        private void AddSheet(int tx, int ty, int height, ref int piece)
+        {
+            Obstacle floor = Obstacle.Of(in WalkTile.Wall.Boxes[0], tx, ty);
+            (floor.Keep, floor.Bottom, floor.Top, floor.Silent) = (_radius, height == _level && _on.Is ? _level / 2 + BodyHeight : height, height, true);
+            Add(floor, ref piece);
+        }
+
+        // The boxes of a tile, `lift` over the floor of the body's level: 0, or a level more or less for the tiles above and below.
         private void AddBoxes(WalkTile tile, int tx, int ty, int lift, bool own, int reach, ref int piece)
         {
             foreach (ref readonly WalkBox box in tile.Boxes)
@@ -172,11 +222,13 @@ public static partial class MotionStep
                 if (!Holds(in box, in _parameters, _lying) || own && (box.Kind & BoxKind.Shell) != 0)
                     continue;
                 Obstacle one = Obstacle.Of(in box, tx, ty);
-                if (one.Distance2(X, Y) > (long)reach * reach || _view.LetsThrough(tx, ty, lift == 0 ? _z : _z + 1, box.Thing))
+                if (one.Distance2(X, Y) > (long)reach * reach || _view.LetsThrough(tx, ty, _z + lift / _level, box.Thing))
                     continue;
                 one.Keep = _radius;
-                one.Top = lift + (box.Top >= WalkTile.Full ? _level + StepUp : box.Top); // (over a wall is the level above, and no step gets there)
-                if (lift != 0)
+                one.Top = lift + (box.Top >= WalkTile.Full ? _level + (_flies ? 0 : StepUp) : box.Top); // (over a wall is the level above, and no step gets there)
+                if (_flies)
+                    (one.Bottom, one.Silent) = (lift + box.Bottom, lift != 0);
+                else if (lift != 0)
                     (one.Bottom, one.Silent) = (_level / 2 + BodyHeight, true);
                 Add(one, ref piece);
             }
@@ -190,7 +242,7 @@ public static partial class MotionStep
         public void Add(Obstacle one, ref int piece)
         {
             long distance2 = one.Distance2(X, Y);
-            if (distance2 < (long)one.Keep * one.Keep)
+            if (distance2 < (long)one.Keep * one.Keep && (!_flies || Meets(in one))) // (what one who flies is over or under stays as it is, for Rise)
             {
                 var distance = (int)MathF.Sqrt(distance2);
                 if (distance == 0 && one.Body == 0)
@@ -206,6 +258,47 @@ public static partial class MotionStep
                 _near = more;
             }
             _near[_count++] = one;
+        }
+
+        /// <summary>
+        /// Takes the feet of one who flies up or down, as far as the ceiling, the floor and what is over or under it let it. At the edge of what stops it the body slides off it
+        /// as fast as it presses, so it finds its way through a hole it is not quite under: that is added to the way (<paramref name="dx"/>, <paramref name="dy"/>).
+        /// </summary>
+        public void Rise(int way, ref int dx, ref int dy)
+        {
+            int to = Math.Clamp(Height + way, Math.Min(Height, _lowest), Math.Max(Height, _highest)), edge = -1;
+            Span<Obstacle> near = Near;
+            for (int i = 0; i < near.Length; i++)
+            {
+                if (near[i].Distance2(X, Y) >= (long)near[i].Keep * near[i].Keep)
+                    continue;
+                int stop = way > 0 ? near[i].Bottom - BodyHeight : near[i].Top;
+                if (way > 0 ? stop >= Height && stop < to : stop <= Height && stop > to)
+                    (to, edge) = (stop, i);
+            }
+            int pressed = Math.Abs(Height + way - to);
+            Height = to;
+            if (_flights)
+            {
+                Settle();
+                LayFlights();
+            }
+            if (edge < 0)
+                return;
+            (long ox, long oy) = near[edge].To(X, Y);
+            float distance = MathF.Sqrt(ox * ox + oy * oy);
+            if (distance == 0f)
+                return; // (its middle is over or under it)
+            float slide = MathF.Min(pressed, near[edge].Keep - distance) / distance;
+            dx += AwayFromZero(ox * slide);
+            dy += AwayFromZero(oy * slide);
+        }
+
+        private readonly void LayFlights()
+        {
+            foreach (ref Obstacle one in Near)
+                if (one.Rise != MotionDir.None)
+                    one.Lay(Height, _radius, _level);
         }
 
         /// <summary>
@@ -252,13 +345,11 @@ public static partial class MotionStep
                     if (one.Body == 0 && Meets(in one) && one.Distance2(nx, ny) < (long)one.Keep * one.Keep)
                         return false;
             (X, Y) = (nx, ny);
-            if (Height > 0 || _flights || _lifts)
+            if (_flies ? _flights : Height > 0 || _flights || _lifts)
             {
                 Settle();
                 if (_flights)
-                    foreach (ref Obstacle one in near)
-                        if (one.Rise != MotionDir.None)
-                            one.Lay(Height, _radius, _level);
+                    LayFlights();
             }
             return true;
         }
@@ -326,9 +417,10 @@ public static partial class MotionStep
 
     /// <summary>
     /// Whether a body gets straight from one point to another with its feet at one height: nothing stands within its radius of the line. A box it is already in at the start
-    /// does not count, as in a step, nor does the tile <paramref name="but"/> (the one it goes to).
+    /// does not count, as in a step, nor does the tile <paramref name="but"/> (the one it goes to). Its feet may rise by <paramref name="rise"/> on the way; with a
+    /// <paramref name="height"/> below 0 it comes up through the floor, which must be open for it.
     /// </summary>
-    public static bool IsFree(ICollisionView view, int x0, int y0, int x1, int y1, int z, in MotionParams parameters, (int X, int Y)? but = null, int height = 0)
+    public static bool IsFree(ICollisionView view, int x0, int y0, int x1, int y1, int z, in MotionParams parameters, (int X, int Y)? but = null, int height = 0, int rise = 0)
     {
         int radius = Math.Max(1, RadiusSubunits(parameters.Radius)), step = height > 0 ? StepUp : 0;
         for (int ty = MotionMath.TileOf(Math.Min(y0, y1) - radius); ty <= MotionMath.TileOf(Math.Max(y0, y1) + radius); ty++)
@@ -338,6 +430,8 @@ public static partial class MotionStep
                 if ((tx, ty) == but || Distance2(in whole, x0, y0, x1, y1) >= (double)radius * radius)
                     continue;
                 WalkTile tile = view.ShapeAt(tx, ty, z);
+                if (height < 0 && !tile.Through)
+                    return false;
                 bool own = tx == MotionMath.TileOf(x0) && ty == MotionMath.TileOf(y0);
                 if (tile.Rise != MotionDir.None && !own)
                 {
@@ -349,12 +443,30 @@ public static partial class MotionStep
                 foreach (ref readonly WalkBox box in tile.Boxes)
                 {
                     Obstacle one = Obstacle.Of(in box, tx, ty);
-                    if (Holds(in box, in parameters, lying: false) && (box.Top >= WalkTile.Full || box.Top > height + step) && box.Bottom < height + BodyHeight
+                    if (Holds(in box, in parameters, lying: false) && (box.Top >= WalkTile.Full || box.Top > height + step) && box.Bottom < height + rise + BodyHeight
                         && Distance2(in one, x0, y0, x1, y1) < (radius - 1.0) * (radius - 1.0) && one.Distance2(x0, y0) >= (long)(radius - 1) * (radius - 1)
                         && !((box.Kind & BoxKind.Shell) != 0 && own) && !view.LetsThrough(tx, ty, z, box.Thing))
                         return false;
                 }
             }
+        return true;
+    }
+
+    /// <summary>
+    /// The same for a body that flies, which may get higher or lower on the way, and to another level: past the boxes of every level it is in, and through openings as wide
+    /// as itself.
+    /// </summary>
+    public static bool IsFree(ICollisionView view, int x0, int y0, int z0, int height0, int x1, int y1, int z1, int height1, in MotionParams parameters, (int X, int Y)? but = null)
+    {
+        int level = view.LevelHeight, rise = (z1 - z0) * level + height1 - height0, pieces = 1 + Math.Abs(rise) / StepUp;
+        for (int i = 0; i < pieces; i++)
+        {
+            int from = height0 + rise * i / pieces, to = height0 + rise * (i + 1) / pieces, low = Math.Min(from, to), high = Math.Max(from, to);
+            for (int up = (int)Math.Floor(low / (double)level); up * level < high + BodyHeight; up++)
+                if (!IsFree(view, x0 + (x1 - x0) * i / pieces, y0 + (y1 - y0) * i / pieces, x0 + (x1 - x0) * (i + 1) / pieces, y0 + (y1 - y0) * (i + 1) / pieces, z0 + up,
+                        in parameters, z0 + up == z1 ? but : null, low - up * level, high - low))
+                    return false;
+        }
         return true;
     }
 

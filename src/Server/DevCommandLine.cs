@@ -498,7 +498,7 @@ public static class DevCommandLine
         + "  god WHO                                  fly, noclip, godmode, farcam on together (off when all four are on)\n"
         + "  shapelist WHO                            the collision shapes within four tiles of WHO\n"
         + "  waylist WHO                              the creatures within twenty tiles of WHO that walk somewhere, and their ways\n"
-        + "  up WHO | down WHO                        tg's Move Upwards / Downwards [PageUp, PageDown]: flying, a level up or down (with noclip through the floor)\n"
+        + "  up WHO | down WHO                        tg's Move Upwards / Downwards: flying, a level up or down (with noclip through the floor)\n"
         + "  startnow                                 tg's admin Start Now: the round starts at once (again before then: cancels, 3 minutes)\n"
         + "  tram [PLATFORM]                          calls the tram to the platform (tg's call button request; default the next one on its line)\n"
         + "  shuttle call [norecall]|recall           tg's admin Call/Cancel Shuttle: the emergency shuttle is called or recalled\n"

@@ -151,4 +151,12 @@ public partial class mob_eye_camera_remote_base_construction : mob_eye_camera_re
         dir = Dm.num(direction);
         return await base.relaymove(user, direction);
     }
+
+    // tg: code/game/objects/structures/construction_console/construction_console.dm:122
+    public override float relaymove_capsule(object direction = null)
+    {
+        if (Dm.@in(direction, GLOB.alldirs))
+            dir = Dm.num(direction);
+        return base.relaymove_capsule(direction);
+    }
 }

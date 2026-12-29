@@ -112,7 +112,7 @@ public class JetpackTests
         r.Walk(bob, 0, 0, 1, yaw: 16384); // let go (a mob without a frame repeats its last one)
         Assert.Equal(start, r.Tile(bob));
         Assert.Equal(MotionDriver.ZeroG, r.State(bob).Driver);
-        Assert.False(r.Params(bob).CanMove);
+        Assert.True(r.Params(bob).SteersByHandhold);
         Assert.Equal("jetpack-black", r.In(() => jet.icon_state));
         // tg's CO2 fill: 6 atmospheres in 70 litres at 20 C (jetpack.dm:76)
         float full = Moles(r, jet);
@@ -257,12 +257,12 @@ public class JetpackTests
             Assert.False(Dm.truthy(bob.has_movespeed_modifier(typeof(datum_movespeed_modifier_jetpack_full_speed))));
         });
         Assert.Equal(lit - Thrust, Moles(r, jet), 5);
-        Assert.False(r.Params(bob).CanMove);
+        Assert.True(r.Params(bob).SteersByHandhold);
 
         // lit again with too little gas, the preview says no and leaves the jetpack on (tg's allow_thrust would turn it off)
         r.In(() => jet.on = TRUE);
         r.Walk(bob, 0, 0, 2, yaw: 16384);
-        Assert.False(r.Params(bob).CanMove);
+        Assert.True(r.Params(bob).SteersByHandhold);
         Assert.Equal(TRUE, r.In(() => jet.on));
         r.AssertNoRuntimes();
     }

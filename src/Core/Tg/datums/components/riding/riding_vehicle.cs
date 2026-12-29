@@ -156,7 +156,7 @@ public partial class datum_component_riding_vehicle : datum_component_riding
     {
         var movable_parent = parent as atom_movable;
 
-        var next = get_step(movable_parent, Dm.num(direction)) as turf;
+        var next = LocomotionSeam.StepToward(movable_parent, (byte)Dm.num(direction)) as turf; // DEVIATION(DV2020): (one that floats goes up and down too)
         var current = get_turf(movable_parent);
         if (next == null || current == null)
             return null; //not happening.

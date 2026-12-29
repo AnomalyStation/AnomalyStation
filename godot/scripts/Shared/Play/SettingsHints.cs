@@ -21,9 +21,9 @@ public static class SettingsHints
     public static string InteractToSit(KeyBindings bindings)
         => Loc.T(Tx.the_interact_key_or_a_click_with, Key(bindings, PlayAction.WorldInteract));
 
-    /// <summary>DV1755: the "Up-a-level key climbs" switch's explanation.</summary>
+    /// <summary>DV1755: the "Up key climbs" switch's explanation.</summary>
     public static string UpKeyClimbs(KeyBindings bindings)
-        => Loc.T(Tx.the_up_a_level_key_climbs_the, Key(bindings, PlayAction.MoveUpLevel), Key(bindings, PlayAction.Climb));
+        => Loc.T(Tx.the_up_key_climbs_the_table_rail, Key(bindings, PlayAction.MoveUp), Key(bindings, PlayAction.Climb));
 
     /// <summary>The "Hold to switch walk and run" switch's explanation.</summary>
     public static string WalkHold(KeyBindings bindings)
@@ -45,7 +45,7 @@ public static class SettingsHints
     {
         KeyBindings classic = KeyBindings.ClassicTg();
         string K(PlayAction action) => Key(classic, action);
-        return Loc.T(Tx.switches_between_key_sets_each_keeping_y, K(PlayAction.MoveUpLevel), K(PlayAction.MoveDownLevel), K(PlayAction.HoldThrow));
+        return Loc.T(Tx.switches_between_key_sets_each_keeping_y, K(PlayAction.MoveUp), K(PlayAction.MoveDown), K(PlayAction.HoldThrow));
     }
 
     /// <summary>

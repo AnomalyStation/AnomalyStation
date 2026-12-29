@@ -867,16 +867,9 @@ public partial class GameScene
             _session.Drop(new DragRelease(new ClickTarget(TargetKind.Entity, _feed.OwnEntity, 0, 0, 0, 16, 16), thing, ClickButton.Left, ClickModifiers.None, 255));
     }
 
-    // DV1755: the client's part of DV422's rule for whether the up-a-level key changes the own mob's level (ClimbKey.ChangesLevel)
-    private bool OwnChangesLevel()
-    {
-        ReplicaWorld replica = _feed.Replica;
-        if (replica == null)
-            return false;
-        bool onLadder = replica.TryGet(_feed.OwnEntity, out ReplicaEntity me) && replica.LadderAt(me.State.X, me.State.Y, me.State.Z);
-        bool cameraEye = replica.TryGet(replica.EyeEntity, out ReplicaEntity eye) && ObserverVision.IsCameraEye(eye.TypePath);
-        return ClimbKey.ChangesLevel(_session.Prediction.Params.NoClip, _session.Prediction.Weightless, onLadder, cameraEye);
-    }
+    // DV1755: whether the up key takes the own mob up: it flies, or is at a ladder
+    private bool OwnGoesUp()
+        => _session.Prediction.Flies || _feed.Replica is { } replica && replica.TryGet(_feed.OwnEntity, out ReplicaEntity me) && replica.LadderAt(me.State.X, me.State.Y, me.State.Z);
 
     private void SendClick(in ClickTarget clicked, ClickButton button, ClickModifiers modifiers, ShotAim? aim = null, bool carryShortcut = false)
     {
@@ -1957,13 +1950,13 @@ public partial class GameScene
                     _session.Interact(interacted);
                 break;
             case PlayAction.Climb:
-                // DV1755: the wheel's Climb on what the crosshair points at; changing level first where the plain key is the up-a-level key
-                switch (ClimbKey.OnPress(OwnChangesLevel(), HintsFor(_target), _options.Bindings.ActionOfPress(_pressKey, shift: false)))
+                // DV1755: the wheel's Climb on what the crosshair points at; going up first where the plain key is the up key
+                switch (ClimbKey.OnPress(OwnGoesUp(), HintsFor(_target), _options.Bindings.ActionOfPress(_pressKey, shift: false)))
                 {
                     case ClimbKey.Press.Climb:
                         DropSelfOn(_target);
                         break;
-                    case ClimbKey.Press.UpLevel:
+                    case ClimbKey.Press.Up:
                         _session.Keybinding(KeybindingCode.ZLevelUp);
                         break;
                 }
@@ -2140,7 +2133,6 @@ public partial class GameScene
         PlayAction action = code switch
         {
             KeybindingCode.HoldThrowMode => PlayAction.HoldThrow,
-            KeybindingCode.ZLevelUp => PlayAction.MoveUpLevel,
             KeybindingCode.Resist => PlayAction.Resist,
             KeybindingCode.ViewPetCommands => PlayAction.ViewPetCommands,
             _ => PlayAction.Scoreboard,
@@ -2180,8 +2172,6 @@ public partial class GameScene
         OnEmoteWheelKeyUp(key);
         if (_options.Bindings.Has(PlayAction.HoldThrow, key.PhysicalKeycode.ToString()))
             _session.Keybinding(KeybindingCode.HoldThrowMode, up: true);
-        if (_options.Bindings.Has(PlayAction.MoveUpLevel, key.PhysicalKeycode.ToString()))
-            _session.Keybinding(KeybindingCode.ZLevelUp, up: true); // DV422: lets go of the throw mode Space held for a mob that cannot change level
         if (_options.Bindings.Has(PlayAction.Resist, key.PhysicalKeycode.ToString()))
             _session.Keybinding(KeybindingCode.Resist, up: true); // tg's resist/up: the resist button unlit
         if (_options.Bindings.Has(PlayAction.ViewPetCommands, key.PhysicalKeycode.ToString()))
@@ -2226,6 +2216,9 @@ public partial class GameScene
     // dev menu's ImGui field): a lone Shift or Ctrl does nothing in the game (ModifierTap)
     private bool KeyboardTaken => _imgui?.WantsText == true || GetViewport().GuiGetFocusOwner() is LineEdit or TextEdit;
 
+    private bool MovesOwn(string key)
+        => _options.Bindings.ActionOf(key) is PlayAction.MoveForward or PlayAction.MoveBack or PlayAction.MoveLeft or PlayAction.MoveRight or PlayAction.MoveUp or PlayAction.MoveDown;
+
     // D292: the text field lets the keyboard go and the view takes the mouse; the windows stay open
     private void BackToGame()
     {
@@ -2262,7 +2255,7 @@ public partial class GameScene
     {
         // ModifierTap: any key or button pressed while a lone Ctrl or Shift waits cancels its action (seen here, before a window or field takes it)
         if (@event is InputEventKey { Pressed: true, Echo: false } pressed)
-            _modifierTap.AnyPress(pressed.PhysicalKeycode.ToString());
+            _modifierTap.AnyPress(pressed.PhysicalKeycode.ToString(), moves: _modifierTap.Waiting != null && MovesOwn(pressed.PhysicalKeycode.ToString()));
         else if (@event is InputEventMouseButton { Pressed: true } clicked)
             _modifierTap.AnyPress("Mouse" + clicked.ButtonIndex);
         // DV1096: take input before a focused control or a chat or storage panel underneath the list.

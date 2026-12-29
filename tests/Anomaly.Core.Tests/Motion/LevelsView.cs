@@ -23,7 +23,14 @@ internal sealed class LevelsView(int levels = 3, int size = 20) : ICollisionView
     {
         WalkTile there = this[x, y, z];
         var box = new WalkBox((short)west, (short)south, (short)east, (short)north, (short)bottom, (short)top, Kind: kind, Thing: (byte)(there.All.Length + 1));
-        this[x, y, z] = new WalkTile([.. there.All, box], there.Open, there.Rise);
+        this[x, y, z] = new WalkTile([.. there.All, box], there.Open, there.Rise, there.Through);
+        return this;
+    }
+
+    /// <summary>Open space: nobody falls through it, and one who flies gets through.</summary>
+    public LevelsView Space(int x, int y, int z)
+    {
+        this[x, y, z] = new WalkTile(this[x, y, z].All.ToArray(), through: true);
         return this;
     }
 
@@ -50,6 +57,8 @@ internal sealed class LevelsView(int levels = 3, int size = 20) : ICollisionView
     }
 
     public WalkTile ShapeAt(int x, int y, int z) => this[x, y, z];
+
+    public bool IsLinkedBelow(int z) => z > 1 && z <= levels;
 
     public bool IsSolid(int x, int y, int z) => this[x, y, z].Boxes.Length > 0;
 

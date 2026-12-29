@@ -2,7 +2,7 @@ using Anomaly.Protocol;
 
 namespace Anomaly.Client.Shared;
 
-/// <summary>The movement keys as the player sees them: relative to the view (W forward, S back, A left, D right).</summary>
+/// <summary>The movement keys as the player sees them: relative to the view (W forward, S back, A left, D right), and straight up and down for one who flies.</summary>
 [Flags]
 public enum MoveKeys : byte
 {
@@ -11,6 +11,8 @@ public enum MoveKeys : byte
     Back = 2,
     Left = 4,
     Right = 8,
+    Up = 16,
+    Down = 32,
 }
 
 /// <summary>
@@ -40,13 +42,15 @@ public static class ViewInput
         return ((turns % 4) + 4) % 4;
     }
 
-    /// <summary>Drops opposite keys (forward with back, left with right): neither counts, like tg.</summary>
+    /// <summary>Drops opposite keys (forward with back, left with right, up with down): neither counts, like tg.</summary>
     public static MoveKeys Cancel(MoveKeys keys)
     {
         if ((keys & MoveKeys.Forward) != 0 && (keys & MoveKeys.Back) != 0)
             keys &= ~(MoveKeys.Forward | MoveKeys.Back);
         if ((keys & MoveKeys.Left) != 0 && (keys & MoveKeys.Right) != 0)
             keys &= ~(MoveKeys.Left | MoveKeys.Right);
+        if ((keys & MoveKeys.Up) != 0 && (keys & MoveKeys.Down) != 0)
+            keys &= ~(MoveKeys.Up | MoveKeys.Down);
         return keys;
     }
 

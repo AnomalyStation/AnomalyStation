@@ -117,14 +117,14 @@ prediction alike, so a replay stays bit-exact:
   be weightless (the bridge's `UsesZeroG` there) and its speed on the other kind (`update_movespeed` with `FLOATING`
   flipped: the jetpack's full speed); before each predicted or replayed frame `MotionPredictor.InGravityOf` turns the
   driver and the speed from the capsule's tile as the bridge does at the start of its step, so flying off a floor into
-  space and back needs no correction. Whether the gate lets a weightless mob steer (a push-off backup) is not predicted.
+  space and back needs no correction. Whether something to push off from is in reach the client sees for itself, each frame (`MotionPredictor.InReach`).
 - **Climbing.** tg's climb (`do_climb`'s `forceMove`) is the server's move, a slide that ends on top of the thing. From there both sides walk by the heights: over whatever is as high, up a
   step, off the edge. tg's `TRAIT_ON_CLIMBABLE` follows the feet (`LocomotionSeam.StandsOver`).
 - **Stepping off a floor into space** (protocol version 50, the owner's play test of 2026-10-27: leaving a platform and
   reaching another were corrected). With a gravity mask the parameters say whether tg's gate lets the mob steer on a
   weightless tile with nothing to push off (`OtherCanMove`: `PreviewSpacemove`'s answers that need no backup, a lit
-  jetpack's above all) and the speed of a drift from rest (`InertiaTilesPerTick`: `get_loop_delay` of a 1 newton
-  `drift_handler`). On a weightless tile reached from a floor the predictor refuses the wish when the mob may not steer and
+  jetpack's above all), and always the speed of a drift from rest (`InertiaTilesPerTick`: `get_loop_delay` of a 1 newton
+  `drift_handler`, not rounded to ticks). On a weightless tile reached from a floor the predictor refuses the wish when the mob may not steer and
   nothing around is solid or under its feet (`get_spacemove_backup`; dense movables that are no solid tile are not looked
   at), and the frame that steps off the floor starts that drift along the step, as tg's `Moved` and the bridge's
   `newtonian_move` do. A drift that glides to a halt on a floor blocks the input for its glide (`drift_handler`'s
@@ -137,7 +137,11 @@ prediction alike, so a replay stays bit-exact:
   command phase applies before the locomotion phase steps that frame, and `MotionPredictor.ToggleIntentAt` steps that frame and
   the later ones at the other speed until the server's parameters after it arrive. A toggle by the HUD's button is a click and
   is not predicted.
-- **Zero gravity** (M4c slice 7, D146). The client predicts no step of a weightless capsule: tg's `client/Move` (its
+- **Flight** (DV2020, protocol version 132). Whoever flies or floats is predicted like a walker, in three directions: the wish, the push that a step gives, the drift it leaves, its halt at a
+  handhold with the block of the keys after it, and the change of level (`MotionPredictor.StepFrame`, `AfterPush`, `AfterDrift`). `LevelFlightGameplayTests` flies 200 to 670 m at random through
+  three levels, by every kind of flight and at a round trip of up to 400 ms, and needs no correction. What the client cannot foresee: the recoil of a shot or a throw, a push by others, other people as
+  something to push off from.
+- **Zero gravity before that** (M4c slice 7, D146). The client predicted no step of a weightless capsule: tg's `client/Move` (its
   `move_delay` with the diagonal's `FLOOR(delay * sqrt(2), tick_lag)` and the `old_move_delay` carry), `Process_Spacemove`
   (the push-off's `get_spacemove_backup`, the jetpack's stabilizer and gas) and the drift handler (which blocks the next
   `client/Move` while it drifts) decide every step on the server, and most of that (the backup around the next tile, the

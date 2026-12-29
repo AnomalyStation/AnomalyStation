@@ -234,7 +234,7 @@ public class ClimbGameplayTests(ITestOutputHelper output)
     /// <summary>
     /// DV1755: the climb key's path through the real server. Alice hovers a railing as the crosshair does; the server's answer decides what the key
     /// does (<see cref="ClimbKey.OnPress"/>): from behind it nothing is offered and the key climbs nothing; from in front of it, the wheel's Climb, and
-    /// she is over it after tg's wait. The up-a-level key with its switch on makes the same choice.
+    /// she is over it after tg's wait. The up key with its switch on makes the same choice.
     /// </summary>
     [MetaServerFact]
     public void The_climb_key_vaults_a_railing_only_where_the_server_offers_Climb()
@@ -270,7 +270,7 @@ public class ClimbGameplayTests(ITestOutputHelper output)
         // ---- 1. Behind the railing (north of its tile, which it guards on the south): tg's can_climb refuses, so nothing is offered.
         ContextHintsMessage behind = AnswerFrom(px, py + 1);
         Assert.NotNull(behind);
-        Assert.Equal(ClimbKey.Press.UpLevel, ClimbKey.OnPress(false, behind, space)); // the up press, nothing on foot (DV1091)
+        Assert.Equal(ClimbKey.Press.Up, ClimbKey.OnPress(false, behind, space)); // the up press, nothing on foot
         Assert.False(ClimbKey.UpKeyClimbs(true, false, behind));
 
         // ---- 2. In front of it (south): the key climbs, the switch's Space too, and tg's wait puts her on the railing's tile.
@@ -278,7 +278,7 @@ public class ClimbGameplayTests(ITestOutputHelper output)
         Assert.Equal(ClimbKey.Press.Climb, ClimbKey.OnPress(false, front, space));
         Assert.True(ClimbKey.UpKeyClimbs(true, false, front));
         Assert.False(ClimbKey.UpKeyClimbs(false, false, front)); // the switch off: Space does what it did
-        Assert.Equal(ClimbKey.Press.UpLevel, ClimbKey.OnPress(true, front, space)); // a mob that changes level goes up instead
+        Assert.Equal(ClimbKey.Press.Up, ClimbKey.OnPress(true, front, space)); // one who flies goes up instead
         Climb(w, alice, a, railing); // the key's drop, the wheel's
         w.Run(Second * 3 / 2);
         Assert.Equal((px, py - 1), Tile(w, a)); // still climbing

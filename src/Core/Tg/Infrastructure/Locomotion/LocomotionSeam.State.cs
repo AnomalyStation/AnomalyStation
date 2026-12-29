@@ -209,7 +209,7 @@ public static partial class LocomotionSeam
         }
 
         // DV69: scoped to the bridge's Move call, not retained as momentum after that call.
-        internal float? CrossingInertiaAngle;
+        internal Thrust? CrossingPush;
 
         // DV233: the walked distance (subunits) since the last stride, and whether a bridge Move is running (its Moved plays no step).
         internal int StrideTravel;
@@ -332,6 +332,8 @@ public static partial class LocomotionSeam
             h.Add((int)Frame.MoveY);
             h.Add((int)Frame.Yaw);
             h.Add((int)Frame.Flags);
+            if (Frame.MoveZ != 0)
+                h.Add((int)Frame.MoveZ);
             h.Add(Framed);
             h.Add(TurnSeq);
             h.Add(TurnYaw);
@@ -346,10 +348,11 @@ public static partial class LocomotionSeam
                 h.Add(0x464C); // hashed only when set, as NoClip
             if (NextParams.Passes != 0)
                 h.Add((int)NextParams.Passes);
-            if (NextParams.DriftX != 0 || NextParams.DriftY != 0)
+            if (NextParams.DriftX != 0 || NextParams.DriftY != 0 || NextParams.DriftZ != 0)
             {
                 h.Add((int)NextParams.DriftX);
                 h.Add((int)NextParams.DriftY);
+                h.Add((int)NextParams.DriftZ);
             }
             h.Add((int)NextParams.MoveDelayTicks);
             if (NextParams.Belt.Active)
@@ -364,10 +367,11 @@ public static partial class LocomotionSeam
                 h.Add((int)NextParams.Belt.Speed);
             }
             h.Add(Busy);
-            if (CrossingInertiaAngle is float crossingAngle)
+            if (CrossingPush is { } push)
             {
-                h.Add(0x4941); // a Move that suspends retains its scoped crossing angle
-                h.Add(crossingAngle);
+                h.Add(0x4941); // a Move that suspends retains the way of its crossing
+                h.Add(push.Angle);
+                h.Add(push.Rise);
             }
             if (StrideTravel != 0 || Bridging || Striding)
             {
@@ -418,6 +422,9 @@ public static partial class LocomotionSeam
             h.Add((int)flow.ToY);
             h.Add((int)flow.ThenX);
             h.Add((int)flow.ThenY);
+            h.Add((int)flow.FromZ);
+            h.Add((int)flow.ToZ);
+            h.Add((int)flow.ThenZ);
             h.Add((int)flow.Tick);
         }
 
@@ -447,13 +454,13 @@ public static partial class LocomotionSeam
 
         public bool IsOutsideMap(int x, int y, int z) => MapView.TurfAt(_world, x, y, z) == null;
 
+        public bool IsLinkedBelow(int z) => MapView.LinkedBelow(_world, z);
+
         public WalkTile ShapeAt(int x, int y, int z) => ShapeIndex.Of(_world).WalkAt(x, y, z).Boxes;
 
         public int LevelHeight => MotionMath.LevelHeight(Tg.LevelHeight.Of(_world).Millimetres);
 
         public bool LadderAt(int x, int y, int z) => LocomotionSeam.LadderAt(_world, x, y, z);
-
-        public bool DoorAt(int x, int y, int z) => LocomotionSeam.DoorAt(_world, x, y, z);
 
         public TileEdges EdgesOf(int x, int y, int z) => LocomotionSeam.FacesOf(_world, x, y, z);
 

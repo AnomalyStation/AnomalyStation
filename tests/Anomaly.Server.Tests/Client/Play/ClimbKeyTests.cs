@@ -6,8 +6,8 @@ using Anomaly.Protocol;
 namespace Anomaly.Server.Tests.Client.Play;
 
 /// <summary>
-/// DV1755: the climb key sends the wheel's Climb only where the server offers it, its keys in each preset, the up-a-level key's switch, and what
-/// Space and Shift+Space do where Space already changes level or nothing is climbable.
+/// DV1755: the climb key sends the wheel's Climb only where the server offers it, its keys in each preset, the up key's switch, and what
+/// Space and Shift+Space do where Space already goes up or nothing is climbable.
 /// </summary>
 public class ClimbKeyTests
 {
@@ -60,51 +60,39 @@ public class ClimbKeyTests
         Assert.False(ClimbKey.Offers(screen));
     }
 
-    // ---- what changes level, as far as the client knows ----
-
-    [Theory]
-    [InlineData(false, false, false, false, false)]
-    [InlineData(true, false, false, false, true)] // a ghost or an admin's noclip
-    [InlineData(false, true, false, false, true)] // weightless
-    [InlineData(false, false, true, false, true)] // on a ladder's tile
-    [InlineData(false, false, false, true, true)] // looking through a camera eye (the AI's, an advanced camera console's)
-    public void TheClientsPartOfTheLevelKeyRule(bool noClip, bool weightless, bool onLadder, bool cameraEye, bool changes)
-        => Assert.Equal(changes, ClimbKey.ChangesLevel(noClip, weightless, onLadder, cameraEye));
-
     // ---- the climb key's press ----
 
     [Fact]
     public void TheClimbKeyClimbsWhereOfferedAndOtherwiseIsTheUpKeysPress()
     {
-        Assert.Equal(ClimbKey.Press.Climb, ClimbKey.OnPress(false, Hints(Climb), PlayAction.MoveUpLevel));
-        // the server decides whether the mob goes up (a flyer, the AI, a blob) or nothing happens (DV1091)
-        Assert.Equal(ClimbKey.Press.UpLevel, ClimbKey.OnPress(false, null, PlayAction.MoveUpLevel));
-        Assert.Equal(ClimbKey.Press.UpLevel, ClimbKey.OnPress(false, Hints(Flip), PlayAction.MoveUpLevel));
-        Assert.Equal(ClimbKey.Press.UpLevel, ClimbKey.OnPress(false, Hints(Climb, Buckle), PlayAction.MoveUpLevel));
+        Assert.Equal(ClimbKey.Press.Climb, ClimbKey.OnPress(false, Hints(Climb), PlayAction.MoveUp));
+        Assert.Equal(ClimbKey.Press.Up, ClimbKey.OnPress(false, null, PlayAction.MoveUp));
+        Assert.Equal(ClimbKey.Press.Up, ClimbKey.OnPress(false, Hints(Flip), PlayAction.MoveUp));
+        Assert.Equal(ClimbKey.Press.Up, ClimbKey.OnPress(false, Hints(Climb, Buckle), PlayAction.MoveUp));
         // Classic TG's Space, or a key of its own: never a throw or another action from the climb key
         Assert.Equal(ClimbKey.Press.Nothing, ClimbKey.OnPress(false, null, PlayAction.HoldThrow));
         Assert.Equal(ClimbKey.Press.Nothing, ClimbKey.OnPress(false, null, null));
     }
 
     [Fact]
-    public void ChangingLevelComesFirstWhereThePlainKeyIsTheUpKey()
+    public void GoingUpComesFirstWhereThePlainKeyIsTheUpKey()
     {
-        // on a ladder, weightless, noclip or through a camera eye, Shift+Space goes up as plain Space would
-        Assert.Equal(ClimbKey.Press.UpLevel, ClimbKey.OnPress(true, Hints(Climb), PlayAction.MoveUpLevel));
-        Assert.Equal(ClimbKey.Press.UpLevel, ClimbKey.OnPress(true, null, PlayAction.MoveUpLevel));
-        // the climb key rebound away from the up key's key: it climbs, and is no level key
+        // at a ladder and in flight, Shift+Space goes up as plain Space would
+        Assert.Equal(ClimbKey.Press.Up, ClimbKey.OnPress(true, Hints(Climb), PlayAction.MoveUp));
+        Assert.Equal(ClimbKey.Press.Up, ClimbKey.OnPress(true, null, PlayAction.MoveUp));
+        // the climb key rebound away from the up key's key: it climbs, and goes nowhere else
         Assert.Equal(ClimbKey.Press.Climb, ClimbKey.OnPress(true, Hints(Climb), PlayAction.CraftingMenu));
         Assert.Equal(ClimbKey.Press.Nothing, ClimbKey.OnPress(true, null, null));
     }
 
-    // ---- the up-a-level key with the switch ----
+    // ---- the up key with the switch ----
 
     [Fact]
-    public void TheUpKeyClimbsOnlyWithTheSwitchWhereTheMobStaysOnItsLevel()
+    public void TheUpKeyClimbsOnlyWithTheSwitchAndOnFoot()
     {
         Assert.True(ClimbKey.UpKeyClimbs(true, false, Hints(Climb)));
         Assert.False(ClimbKey.UpKeyClimbs(false, false, Hints(Climb))); // switch off: Space does exactly what it did
-        Assert.False(ClimbKey.UpKeyClimbs(true, true, Hints(Climb))); // up a level comes first
+        Assert.False(ClimbKey.UpKeyClimbs(true, true, Hints(Climb))); // the ladder and the flight come first
         Assert.False(ClimbKey.UpKeyClimbs(true, false, Hints(Flip))); // nothing climbable: the up press, the server's to judge
         Assert.False(ClimbKey.UpKeyClimbs(true, false, null));
     }
@@ -117,7 +105,7 @@ public class ClimbKeyTests
         KeyBindings keys = KeyBindings.Defaults();
         Assert.Equal(new[] { "Shift_Space" }, keys.KeysOf(PlayAction.Climb));
         Assert.Equal(PlayAction.Climb, keys.ActionOfPress("Space", shift: true));
-        Assert.Equal(PlayAction.MoveUpLevel, keys.ActionOfPress("Space", shift: false));
+        Assert.Equal(PlayAction.MoveUp, keys.ActionOfPress("Space", shift: false));
         Assert.Equal(PlayAction.Climb, keys.ActionOf("Shift_Space")); // the only action on the chord
         Assert.Single(KeyBindings.AllActions, a => keys.Has(a, "Shift_Space"));
     }
@@ -127,7 +115,7 @@ public class ClimbKeyTests
     {
         KeyBindings keys = KeyBindings.Ss14();
         Assert.Equal(new[] { "Shift_Space" }, keys.KeysOf(PlayAction.Climb));
-        Assert.Equal(PlayAction.MoveUpLevel, keys.ActionOfPress("Space", shift: false));
+        Assert.Equal(PlayAction.MoveUp, keys.ActionOfPress("Space", shift: false));
         Assert.Equal(PlayAction.Climb, keys.ActionOfPress("Space", shift: true)); // Shift held to walk
     }
 

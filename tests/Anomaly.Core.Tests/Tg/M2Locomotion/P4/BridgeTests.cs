@@ -275,22 +275,33 @@ public class BridgeTests
         room.AssertNoRuntimes();
     }
 
-    // The owner's play test (2026-10-09): a weightless mob's view jerked forward and back, because the private block said it
-    // could move while the gate's Process_Spacemove refused every step. The preview now answers as the gate does.
+    // A weightless mob's view jerked forward and back while its client thought that it could move and the gate's Process_Spacemove refused every step. The client is told
+    // that something must be in reach, and looks for that itself.
     [Fact]
-    public void AWeightlessMobIsToldItCannotMove()
+    public void AWeightlessMobIsToldItNeedsAHandhold()
     {
         var room = new CapsuleRoom(seed: 53);
         mob_living_carbon_human a = room.Join(5, 5, "Alice");
-        // over space: a floor holds the feet even without gravity (DV178)
         room.In(() => ((turf)Waiting.NoSleep(((turf)a.loc).ChangeTurf(typeof(turf_open_space)))).force_no_gravity = TRUE);
         room.Step();
-        Assert.False(room.Params(a).CanMove);
+        Assert.True(room.Params(a).SteersByHandhold);
+        AssertStays(room, a);
         room.In(() => ADD_TRAIT(a, TRAIT_SPACEWALK, "test"));
         room.Step();
-        Assert.True(room.Params(a).CanMove);
+        Assert.True(room.Params(a) is { CanMove: true, SteersByHandhold: false });
         room.In(() => ((turf)a.loc).force_no_gravity = FALSE);
         room.AssertNoRuntimes();
+    }
+
+    // The keys do not move it, neither here nor on its client.
+    private static void AssertStays(CapsuleRoom room, mob_living who)
+    {
+        MotionState before = room.State(who), there = before;
+        var frame = new MotionInput(1, 127, 0, before.Yaw, MotionInputFlags.None);
+        Assert.False(new MotionPredictor(before).ParamsOf(ref there, in frame, room.Params(who), LocomotionSeam.CollisionView(room.World)).CanMove);
+        room.Walk(who, 127, 0, 4, yaw: before.Yaw);
+        room.Walk(who, 0, 0, 1, yaw: before.Yaw);
+        Assert.Equal((before.X, before.Y, before.Height), (room.State(who).X, room.State(who).Y, room.State(who).Height));
     }
 
     // The owner (2026-11-18, retiring DV178): a floor without gravity is no handhold, as in tg (get_spacemove_backup: dense things only),
@@ -303,7 +314,8 @@ public class BridgeTests
         room.In(() => ((turf)a.loc).force_no_gravity = TRUE);
         room.Step();
         Assert.IsAssignableFrom<turf_open_indestructible>(a.loc); // a walking surface, not space
-        Assert.False(room.Params(a).CanMove);
+        Assert.True(room.Params(a).SteersByHandhold);
+        AssertStays(room, a);
         room.In(() => ((turf)a.loc).force_no_gravity = FALSE);
         room.AssertNoRuntimes();
     }
@@ -342,10 +354,10 @@ public class BridgeTests
                 ((turf)Waiting.NoSleep(((turf)locate(x, 5, 1)).ChangeTurf(typeof(turf_open_space)))).force_no_gravity = TRUE;
         });
         room.Step();
-        Assert.False(room.Params(a).CanMove);
+        Assert.True(room.Params(a).SteersByHandhold);
         room.In(() => DevCommands.Fly(a));
         room.Step();
-        Assert.True(room.Params(a).CanMove);
+        Assert.True(room.Params(a) is { CanMove: true, SteersByHandhold: false });
         room.Walk(a, 127, 0, 6, yaw: 16384);
         Assert.True(room.Tile(a).X > 5);
         Assert.Contains("god on", room.In(() => DevCommands.God(a)));

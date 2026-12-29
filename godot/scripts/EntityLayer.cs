@@ -1402,7 +1402,7 @@ public partial class EntityLayer : Node3D
         if (e.Entity.IsMob())
         {
             // on a table under a ceiling the body is drawn from the table's top to the ceiling, whatever its height
-            float fit = e.StandsAt > 0f
+            float fit = e.StandsAt > 0f && BodyEyes.StaysUnderCeilings(e.Entity.TypePath, pose.Posture)
                 ? BodyEyes.CeilingFit(ground.Y + PictureTop(e, natural: true), e.StandsAt, BodyEyes.Covered(_replica, (int)Math.Round(pose.X), (int)Math.Round(pose.Y), pose.Z)) : 1f;
             e.Billboard.HeightShare = fit;
             ground.Y *= fit;

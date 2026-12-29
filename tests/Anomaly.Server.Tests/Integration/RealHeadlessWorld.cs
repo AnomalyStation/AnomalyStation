@@ -54,7 +54,7 @@ internal sealed class RealHeadlessWorld : IDisposable
                 }
             }
             else if (session)
-                Session.Frame(at, Keys, Yaw, true);
+                Session.Frame(at, Keys, Yaw, true, new FlightKeys(Keys, Yaw, Pitch));
             else
                 Client.Poll(at);
             if (Client.Phase == FeedPhase.BetweenRounds)
@@ -62,6 +62,8 @@ internal sealed class RealHeadlessWorld : IDisposable
         }
         public MoveKeys Keys { get; set; }
         public double Yaw { get; set; }
+        /// <summary>How far up (positive) or down the view looks, radians: where forward flies.</summary>
+        public double Pitch { get; set; }
         public bool Gone { get; internal set; }
         public PredictionCounters Counters => Session.Prediction.Counters;
     }

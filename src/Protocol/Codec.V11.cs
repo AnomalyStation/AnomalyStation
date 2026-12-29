@@ -37,16 +37,9 @@ public static partial class Codec
             WriteScreenInventory(ref w, e, slot);
             return;
         }
-        long reference = 0;
-        if (flick)
-        {
-            if (e.FlickTick < 0)
-                throw Bad("a screen entry's flick starts before tick 0");
-            reference = e.FlickTick;
-        }
-        if (animation && e.Animation.Tracks != null)
-            foreach (AnimationTrack t in e.Animation.Tracks)
-                if (t != null && t.StartTick > reference) reference = t.StartTick;
+        if (flick && e.FlickTick < 0)
+            throw Bad("a screen entry's flick starts before tick 0");
+        long reference = LatestStart(e.Animation, flick ? e.FlickTick : 0);
         w.WriteVarUInt((ulong)reference);
         if (flick)
         {
@@ -140,11 +133,22 @@ public static partial class Codec
             if (animation == null)
                 throw Bad("a screen entry's animation of 0 tracks");
         }
+        if (reference != LatestStart(animation, flickTick))
+            throw Bad("a screen entry's reference tick is not its latest start");
         if ((look & ScreenLookChildren) != 0)
             children = ReadScreenChildren(ref r, (look & ScreenLookItems) != 0, (look & ScreenLookChildFlicks) != 0);
         if ((look & ScreenLookActionTarget) != 0)
             actionTarget = ReadActionTarget(ref r);
         inventory = ReadScreenInventory(ref r, look);
+    }
+
+    // The latest start of an animation's tracks, or `other` when that is later: the reference tick the starts are counted back from.
+    private static long LatestStart(EntityAnimation animation, long other = 0)
+    {
+        if (animation?.Tracks != null)
+            foreach (AnimationTrack t in animation.Tracks)
+                if (t != null && t.StartTick > other) other = t.StartTick;
+        return other;
     }
 
     private static long ReadActionTarget(ref WireReader r)

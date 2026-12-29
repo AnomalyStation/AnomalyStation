@@ -168,6 +168,23 @@ public partial class mob_eye_camera_remote : mob_eye_camera
         return null;
     }
 
+    /**
+     * DEVIATION(DV429): relaymove for the eye's free flight (LocomotionSeam.AiEyes.cs): tg's sprint, minus the steps; returns how many tiles tg would step the eye this
+     * move, which the flight takes as its speed's multiple.
+     */
+    // tg: code/modules/mob/eye/camera/remote.dm:122
+    public virtual float relaymove_capsule(object direction = null)
+    {
+        float initial = Dm.initial(this, (mob_eye_camera_remote e) => e.sprint);
+        if (last_moved < world.timeofday) // It's been too long since we last moved, reset sprint
+            sprint = initial;
+
+        float steps = Dm.ceil(Dm.max(sprint, initial) / 20);
+        last_moved = world.timeofday + wait_time;
+        sprint = Dm.truthy(acceleration) ? Dm.min(sprint + momentum, max_sprint) : initial;
+        return steps;
+    }
+
     // tg: code/modules/mob/eye/camera/remote.dm:142
     public virtual void transition_step(turf destination = null, object direction = null)
     {

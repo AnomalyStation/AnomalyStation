@@ -102,12 +102,12 @@ public enum KeybindingCode : byte
     ViewPetCommands = 16,
 
     /// <summary>
-    /// Version 83 (DV422): tg's <c>/datum/keybinding/movement/zlevel_upwards</c> [Space]: <c>mob.up()</c> for a mob that can change level
-    /// (a ghost, an eye, the AI, a flyer, one on a ladder); for any other the key is tg's <see cref="HoldThrowMode"/>, press and release.
+    /// Version 83 (DV422): tg's <c>/datum/keybinding/movement/zlevel_upwards</c> [Space]: <c>mob.up()</c> for one at a ladder or crawling through pipes, the press
+    /// alone; nothing for any other (one who flies goes up by its wish, <see cref="Anomaly.Core.Motion.MotionInput.MoveZ"/>).
     /// </summary>
     ZLevelUp = 17,
 
-    /// <summary>Version 83 (DV422): tg's <c>zlevel_downwards</c> [Ctrl]: <c>mob.down()</c> for a mob that can change level; nothing for any other.</summary>
+    /// <summary>Version 83 (DV422): tg's <c>zlevel_downwards</c> [Ctrl]: <c>mob.down()</c> for the same ones.</summary>
     ZLevelDown = 18,
 
     /// <summary>Version 93 (DV585): the deathmatch scoreboard [K]: held, the kills and deaths table shows on the screen; released, it goes.</summary>

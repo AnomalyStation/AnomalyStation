@@ -149,9 +149,10 @@ public sealed class PlaySession : IDisposable
 
     /// <summary>
     /// One frame. <paramref name="controlling"/> says the keys drive the avatar (not in the free camera, not while a console
-    /// takes the keyboard); <paramref name="godotYaw"/> is the view's yaw, the avatar's facing.
+    /// takes the keyboard); <paramref name="godotYaw"/> is the view's yaw, the avatar's facing. One who flies goes by
+    /// <paramref name="flight"/> (<see cref="OwnPrediction.Flies"/>).
     /// </summary>
-    public void Frame(double now, MoveKeys keys, double godotYaw, bool controlling)
+    public void Frame(double now, MoveKeys keys, double godotYaw, bool controlling, FlightKeys? flight = null)
     {
         double dt = double.IsNaN(_lastNow) ? 0 : Math.Max(0, now - _lastNow);
         _lastNow = now;
@@ -193,7 +194,8 @@ public sealed class PlaySession : IDisposable
         MoveKeys driving = controlling ? keys : MoveKeys.None;
         if (Prediction.Active)
         {
-            Prediction.Frame(dt, driving, godotYaw, _feed.SendMotion);
+            Prediction.FliesEye = Overmind || _replica.EyeEntity != _feed.OwnEntity && _replica.TryGet(_replica.EyeEntity, out ReplicaEntity eye) && ObserverVision.IsCameraEye(eye.TypePath);
+            Prediction.Frame(dt, driving, godotYaw, _feed.SendMotion, controlling ? flight : null);
             // The key press that starts a walk is timed to the first drawn motion (M1's probe, now without the round trip).
             HeldDirs mask = driving == MoveKeys.None ? HeldDirs.None : HeldDirs.North;
             if (mask != _lastMask && !Prediction.TileDriven)
@@ -275,7 +277,8 @@ public sealed class PlaySession : IDisposable
         Camera.Stumble = CameraLayer.StumbleLean(Prediction.Predicted.Lurch, Prediction.Yaw); // DV1710
         // a seated rider (a wheelchair, a skateboard, a mount) is carried, not walking: no stride in the view
         bool seated = _replica.TryGet(_replica.OwnEntity, out ReplicaEntity self) && PostureBits.IsBuckled(self.State.Posture);
-        return Camera.Update(dtSeconds, lying, _ownSpeed, !lying && !floating && !seated && Prediction.Params.CanMove, floating, floating ? _ownSideways : 0f);
+        bool walks = !lying && !seated && !Prediction.Flies && Prediction.Params.CanMove; // (nor does one who flies)
+        return Camera.Update(dtSeconds, lying, _ownSpeed, walks, floating, floating ? _ownSideways : 0f);
     }
 
     private float _ownSideways;
@@ -546,7 +549,7 @@ public sealed class PlaySession : IDisposable
     }
 
     // The keybindings the scene also sends on the key's release (GameScene.OnKeyUp): tg acts on both, and keeps a state while one is held.
-    private static bool HasRelease(KeybindingCode code) => code is KeybindingCode.HoldThrowMode or KeybindingCode.ZLevelUp or KeybindingCode.Resist
+    private static bool HasRelease(KeybindingCode code) => code is KeybindingCode.HoldThrowMode or KeybindingCode.Resist
         or KeybindingCode.ViewPetCommands or KeybindingCode.Scoreboard;
 
     private readonly HashSet<KeybindingCode> _heldKeybindings = new(); // sent down, their release not yet sent

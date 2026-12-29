@@ -4,8 +4,8 @@ using Anomaly.Protocol;
 namespace Anomaly.Server.Tests.Protocol;
 
 /// <summary>
-/// Protocol version 50: with a gravity mask the motion parameters say whether the mob steers on a weightless tile with nothing to push off
-/// and the speed of a drift from rest, and the parameters carry the first tick a drift's input block lets the held wish move.
+/// Protocol version 50: with a gravity mask the motion parameters say whether the mob steers on a weightless tile with nothing to push off,
+/// and the parameters carry the first tick a drift's input block lets the held wish move, and the speed that a push without weight sends it off with.
 /// </summary>
 public class ProtocolV50SpaceStepTests
 {
@@ -26,9 +26,9 @@ public class ProtocolV50SpaceStepTests
     }
 
     [Fact]
-    public void TheSpaceStepParametersNeedAGravityMask()
+    public void SteeringOnTheOtherTilesNeedsAGravityMask()
     {
-        var own = new OwnBlock { HasMotion = true, Motion = MotionState.AtTile(5, 5, 1), Params = MotionParams.DefaultRun with { InertiaTilesPerTick = 0.1f } };
+        var own = new OwnBlock { HasMotion = true, Motion = MotionState.AtTile(5, 5, 1), Params = MotionParams.DefaultRun with { OtherCanMove = true } };
         Assert.ThrowsAny<Exception>(() => Codec.Encode(new Delta { Tick = 4, Own = own }));
     }
 }

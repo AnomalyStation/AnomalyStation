@@ -833,7 +833,7 @@ public partial class GameScene : Node3D
         if (_cover == null) // (the script's clock stands while the loading screen is up: GameScene.Loading.cs)
             RunScript(now);
         // a mouse press another part of the interface took (the dev menu) cancels a lone modifier too; one whose release went elsewhere is dropped
-        _modifierTap.Frame((long)Input.GetMouseButtonMask(), _modifierTap.Waiting is string waiting && Enum.TryParse(waiting, out Key held) && Input.IsPhysicalKeyPressed(held));
+        _modifierTap.Frame((long)Input.GetMouseButtonMask(), _modifierTap.Waiting is string waiting && Enum.TryParse(waiting, out Key held) && Input.IsPhysicalKeyPressed(held), dt);
         _session?.ReleaseLetGo(HeldKeyDown); // a held keybinding whose release went to a panel, the free camera or another window: released now
         // the keys are polled, so a field of the dev menu being typed in (ImGui's) is a UI that holds them too
         bool uiOpen = PanelsOpen || _imgui?.WantsText == true || _tguiHost?.Typing == true || ChatTyping;
@@ -847,10 +847,12 @@ public partial class GameScene : Node3D
             if (turned != _rig.Yaw)
                 _rig.Yaw = (float)(_bodyYaw = turned); // the free look's body turns with it
         }
+        // One who flies goes where the view looks. The third person's camera hangs over the body and looks down on it: there the forward key flies level, and climbs once it looks up.
+        var flight = new FlightKeys(keys | ReadFlightKeys(), _rig.Yaw, _rig.Mode == CameraMode.Orbit ? Math.Max(0f, _rig.Pitch) : _rig.Pitch);
         (MoveKeys moveKeys, double facing) = FreeLookMove(keys, now);
         _entities.OwnMoving = moveKeys != MoveKeys.None;
         using (Dev.FrameProbe.Scope("GameScene/session.Frame"))
-            _session.Frame(now, moveKeys, facing, controlling);
+            _session.Frame(now, moveKeys, facing, controlling, flight);
         ApplyMapLook();
         PollServerFiles(); // DV1070, DV1072: an internet sound to play, a file prompt to open
         while (_feed.TryTakePhotoRequest(out PhotoRequestMessage photo)) // DV685: a picture this client's camera took, rendered from the own eye
@@ -965,15 +967,12 @@ public partial class GameScene : Node3D
             hasOwn = true;
             _ownSeen = true;
             _ownPose = pose;
-            // (the eye is over the feet, wherever they are: up the stairs, on a table, in a fall)
-            // DEVIATION(DV370): a ghost has no feet: over the stairs its eye rises with the flight
-            if (!pose.OnFeet && _map.TryRampOn(pose.X, pose.Y, (int)MathF.Round(pose.Z), out float ramp))
-                standHeight = ramp;
+            // (the eye is over the feet, wherever they are: up the stairs, on a table, in a fall, in flight)
             // DEVIATION(DV890): carried over the shoulders or on a back, the eye rises with the body drawn on the carrier (whose spot the pose is)
-            else if (_entities != null && _entities.TryRiderLift(own, out float riderLift))
+            if (_entities != null && _entities.TryRiderLift(own, out float riderLift))
                 standHeight = Math.Max(0f, riderLift);
             // DEVIATION(DV154): on a table or a crate under a ceiling the eye is the drawn body's, which ends there
-            else if (pose.OnFeet && pose.Rise > 0f && !PostureBits.IsLying(pose.Posture)
+            else if (pose.OnFeet && pose.Rise > 0f && !PostureBits.IsLying(pose.Posture) && BodyEyes.StaysUnderCeilings(ownEntity.TypePath, pose.Posture)
                 && BodyEyes.Covered(_feed.Replica, (int)Math.Round(pose.X), (int)Math.Round(pose.Y), pose.Z))
             {
                 float ownEye = OwnBodyEye(own, false, pose) ?? CameraLayer.StandingEye;
@@ -1049,8 +1048,10 @@ public partial class GameScene : Node3D
         if (_light != null)
         {
             _light.OwnBeamFromBody = _rig.Mode == CameraMode.Orbit && hasOwn && !ghost && !cameraEye;
-            // the free camera's own level (its height); the map editor's camera hangs far above the level it edits
-            _light.ViewLevel = EditorOn ? _editorLevel : hasOwn && _rig.Mode != CameraMode.Free ? pose.Z : 0;
+            // the free camera's own level (its height), and that of one who flies: its eye is on the next level before its feet; the map editor's camera hangs far above the
+            // level it edits
+            bool byCamera = _rig.Mode == CameraMode.Free || _rig.Mode == CameraMode.FirstPerson && _session.Prediction.Flies;
+            _light.ViewLevel = EditorOn ? _editorLevel : hasOwn && !byCamera ? pose.Z : 0;
             _light.Fullbright = _fullbright;
             if (_gasFog != null)
                 _gasFog.ViewLevel = _light.ViewLevel;
@@ -1485,13 +1486,13 @@ public partial class GameScene : Node3D
             case PlayAction.ToggleCombatMode:
                 _session.ToggleCombatMode();
                 break;
-            case PlayAction.MoveUpLevel when ClimbKey.UpKeyClimbs(_options.UpKeyClimbs, OwnChangesLevel(), HintsFor(_target)):
+            case PlayAction.MoveUp when ClimbKey.UpKeyClimbs(_options.UpKeyClimbs, OwnGoesUp(), HintsFor(_target)):
                 DropSelfOn(_target); // DV1755: the wheel's Climb
                 break;
-            case PlayAction.MoveUpLevel:
-            case PlayAction.MoveDownLevel:
-                // DV422, DV1091: the server decides whether the mob can change level; for any other the key does nothing.
-                _session.Keybinding(action == PlayAction.MoveUpLevel ? KeybindingCode.ZLevelUp : KeybindingCode.ZLevelDown);
+            case PlayAction.MoveUp:
+            case PlayAction.MoveDown:
+                // a ladder (the server's to find); one who flies goes up and down while the key is held (ReadFlightKeys)
+                _session.Keybinding(action == PlayAction.MoveUp ? KeybindingCode.ZLevelUp : KeybindingCode.ZLevelDown);
                 break;
             case PlayAction.Console:
                 _console.Open();
@@ -1877,6 +1878,10 @@ public partial class GameScene : Node3D
         return keys;
     }
 
+    // Straight up and down, for one who flies.
+    private MoveKeys ReadFlightKeys()
+        => LensContext != null ? MoveKeys.None : (IsDown(PlayAction.MoveUp) ? MoveKeys.Up : MoveKeys.None) | (IsDown(PlayAction.MoveDown) ? MoveKeys.Down : MoveKeys.None);
+
     private MoveKeys ReadMoveKeys()
     {
         MoveKeys keys = MoveKeys.None;
@@ -1892,6 +1897,12 @@ public partial class GameScene : Node3D
     {
         foreach (string name in _options.Bindings.KeysOf(action))
         {
+            if (name is "Ctrl" or "Shift")
+            {
+                if (_modifierTap.HeldAlone(name)) // (the first half of many presses: it counts once it is held alone)
+                    return true;
+                continue;
+            }
             if (KeyBindings.IsMouseButton(name))
             {
                 MouseButton button = name == "MouseLeft" ? MouseButton.Left : name == "MouseRight" ? MouseButton.Right : MouseButton.Middle;

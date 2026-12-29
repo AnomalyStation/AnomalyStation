@@ -15,10 +15,7 @@ public static partial class Codec
     {
         WritePlainRef(ref w, own.GamePlane, true, Limits.MaxAppearanceTableEntries, "the game plane");
         EntityAnimation animation = own.GamePlane.IsNone ? null : own.GamePlaneAnimation;
-        long reference = 0;
-        if (animation?.Tracks != null)
-            foreach (AnimationTrack t in animation.Tracks)
-                if (t != null && t.StartTick > reference) reference = t.StartTick;
+        long reference = LatestStart(animation);
         w.WriteVarUInt((ulong)reference);
         WriteAnimation(ref w, animation, reference);
     }
@@ -31,5 +28,7 @@ public static partial class Codec
         own.GamePlaneAnimation = ReadAnimation(ref r, reference);
         if (own.GamePlane.IsNone && own.GamePlaneAnimation != null)
             throw Bad("an animation of no game plane");
+        if (reference != LatestStart(own.GamePlaneAnimation))
+            throw Bad("the game plane's reference tick is not its latest start");
     }
 }

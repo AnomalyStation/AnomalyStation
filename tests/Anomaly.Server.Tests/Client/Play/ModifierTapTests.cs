@@ -3,12 +3,12 @@ using Anomaly.Client.Shared;
 namespace Anomaly.Server.Tests.Client.Play;
 
 /// <summary>
-/// ui-overhaul.md section 5, a press does one thing: an action on Ctrl or Shift alone (down a level, walk and run) acts when the key is let go, and
+/// ui-overhaul.md section 5, a press does one thing: an action on Ctrl or Shift alone (down a ladder, walk and run) acts when the key is let go, and
 /// only when it was alone: no other modifier down as it went down, no key or mouse button going down while it was held.
 /// </summary>
 public class ModifierTapTests
 {
-    // SS14 faithful keeps the lone-modifier actions these cases need: Shift tapped switches walk and run, Ctrl tapped goes down a level, Ctrl+Q throws
+    // SS14 faithful keeps the lone-modifier actions these cases need: Shift tapped switches walk and run, Ctrl tapped goes down a ladder, Ctrl+Q throws
     private static readonly KeyBindings Keys = KeyBindings.Ss14();
     private const long LeftButton = 1, RightButton = 2;
 
@@ -28,8 +28,36 @@ public class ModifierTapTests
     {
         var tap = new ModifierTap();
         Assert.Null(Press(tap, "Ctrl", ctrl: true)); // nothing on the press
-        Assert.Equal(PlayAction.MoveDownLevel, tap.Release("Ctrl", false));
+        Assert.Equal(PlayAction.MoveDown, tap.Release("Ctrl", false));
         Assert.Null(tap.Release("Ctrl", false)); // once
+    }
+
+    [Fact]
+    public void CtrlHeldAloneFliesDownAndIsNoPressAnyMore()
+    {
+        var tap = new ModifierTap();
+        Assert.Null(Press(tap, "Ctrl", ctrl: true));
+        tap.Frame(0, keyDown: true, ModifierTap.HoldSeconds / 2);
+        Assert.False(tap.HeldAlone("Ctrl")); // (a Ctrl+click moves nobody)
+        tap.Frame(0, keyDown: true, ModifierTap.HoldSeconds / 2);
+        Assert.True(tap.HeldAlone("Ctrl"));
+        tap.AnyPress("W", moves: true); // on the way down it flies forward too
+        Assert.True(tap.HeldAlone("Ctrl"));
+        Assert.Null(tap.Release("Ctrl", false));
+        Assert.False(tap.HeldAlone("Ctrl"));
+
+        Assert.Null(Press(tap, "Ctrl", ctrl: true));
+        tap.Frame(0, keyDown: true, 1);
+        tap.AnyPress("E"); // Ctrl+E interacts: the flight down ends
+        Assert.False(tap.HeldAlone("Ctrl"));
+        // walk and run on Shift is a press however long it is held, and any key with it is another press
+        Assert.Null(Press(tap, "Shift", shift: true));
+        tap.Frame(0, keyDown: true, 1);
+        Assert.False(tap.HeldAlone("Shift"));
+        Assert.Equal(PlayAction.ToggleMoveIntent, tap.Release("Shift", false));
+        Assert.Null(Press(tap, "Shift", shift: true));
+        tap.AnyPress("W", moves: true);
+        Assert.Null(tap.Release("Shift", false));
     }
 
     [Fact]
@@ -52,7 +80,7 @@ public class ModifierTapTests
         Assert.Null(tap.Release("Ctrl", false));
         // and a later lone tap still works
         Assert.Null(Press(tap, "Ctrl", ctrl: true));
-        Assert.Equal(PlayAction.MoveDownLevel, tap.Release("Ctrl", false));
+        Assert.Equal(PlayAction.MoveDown, tap.Release("Ctrl", false));
     }
 
     [Fact]
@@ -157,7 +185,7 @@ public class ModifierTapTests
         var tap = new ModifierTap();
         Assert.True(Wait(tap, "Shift", PlayAction.ToggleMoveIntent, blocked: true)); // held back: not run on the press
         Assert.Null(tap.Release("Shift", blocked: true));
-        Assert.True(Wait(tap, "Ctrl", PlayAction.MoveDownLevel, blocked: true));
+        Assert.True(Wait(tap, "Ctrl", PlayAction.MoveDown, blocked: true));
         Assert.Null(tap.Release("Ctrl", blocked: false)); // nothing armed, even if the field let the keyboard go meanwhile
         // a wait armed before the field took the keyboard does not fire after it did
         Assert.True(Wait(tap, "Shift", PlayAction.ToggleMoveIntent));
@@ -195,7 +223,7 @@ public class ModifierTapTests
         var tap = new ModifierTap();
         Assert.True(Wait(tap, "Shift", PlayAction.ToggleMoveIntent, blocked: true)); // not run on the press
         Assert.Null(tap.Release("Shift", blocked: true)); // nor on the release
-        Assert.True(Wait(tap, "Ctrl", PlayAction.MoveDownLevel, blocked: true));
+        Assert.True(Wait(tap, "Ctrl", PlayAction.MoveDown, blocked: true));
         Assert.Null(tap.Release("Ctrl", blocked: true));
         // armed before the camera went free (F1 pressed during the hold cancels it anyway), let go in the free camera: nothing
         Assert.True(Wait(tap, "Shift", PlayAction.ToggleMoveIntent));

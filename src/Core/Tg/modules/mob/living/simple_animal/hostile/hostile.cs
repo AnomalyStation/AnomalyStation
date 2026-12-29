@@ -608,7 +608,10 @@ public partial class mob_living_simple_animal_hostile : mob_living_simple_animal
         {
             await fire_projectile(projectiletype, targeted_atom, projectilesound);
             if (!Dm.eq(AIStatus, AI_ON)) //Don't want mindless mobs to have their movement screwed up firing in space
-                await newtonian_move(get_angle(targeted_atom, target_from));
+            {
+                LocomotionSeam.Thrust recoil = LocomotionSeam.RecoilOf(this, targeted_atom);
+                await newtonian_move(recoil.Angle, dm_rise: recoil.Rise);
+            }
         }
     }
 

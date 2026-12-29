@@ -25,4 +25,4 @@ bind-tab = Bind Tab
 assign-tab-instead-of-moving-focus = Assign Tab instead of moving focus
 press-a-key = Press a key…
 wheel = Wheel
-up-a-level-key-climbs = Up-a-level key climbs
+up-key-climbs = Up key climbs

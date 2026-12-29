@@ -430,7 +430,7 @@ public partial class obj_effect_resin_container : obj_effect
 
     // Please don't spacedrift thanks
     // tg: code/game/objects/items/tanks/watertank.dm:361
-    public override async DmTask<object> newtonian_move(object inertia_angle = null, float? instant = null, float? start_delay = null, float? drift_force = null, object controlled_cap = null, float? force_loop = null) => TRUE;
+    public override async DmTask<object> newtonian_move(object inertia_angle = null, float? instant = null, float? start_delay = null, float? drift_force = null, object controlled_cap = null, float? force_loop = null, float dm_rise = 0f) => TRUE;
 }
 
 // tg: code/game/objects/items/tanks/watertank.dm:370

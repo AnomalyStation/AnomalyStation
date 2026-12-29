@@ -109,14 +109,7 @@ public static partial class LocomotionSeam
             if (!creature)
                 (c.Walk, c.Look, c.DirSeen) = (null, c.Frame.Yaw, (byte)Dm.num(mob.dir));
             MotionInput frame = creature ? Steer(world, seam, c) : c.Frame;
-            if (creature && LiftOf(c) is > 0f and float lift) // DEVIATION(DV2015)
-            {
-                await mob.zMove(lift);
-                if (QDELETED(mob))
-                    return;
-                Follow(seam, c);
-            }
-            byte wishDir = WishDir(frame.MoveX, frame.MoveY);
+            byte wishDir = WishDir(in frame, FliesItself(seam, mob));
             // tg's client/calculate_move_dir (bindings_atom.dm:40): the held movement keys as the client's
             // intended_direction, which keyLoop moves by and the jetpack, the mob swap and the scope read
             // (components/jetpack.dm:136, :192; living.dm:310; components/scope.dm:66). DEVIATION(DV15): the wish's BYOND
@@ -133,7 +126,7 @@ public static partial class LocomotionSeam
                 // DV358: an exosuit with a capsule reads its driver's frame itself (RunMechs); tg's relaymove would step it a tile
                 bool driven = mob.loc is obj_vehicle_sealed_mecha mech && seam.Mechs.ContainsKey(mech.dm_id);
                 if (!driven && wishDir != MotionDir.None && mob.client != null && mob.loc != null)
-                    await mob.client.capsule_move_gate(get_step(mob, wishDir), (float)wishDir);
+                    await mob.client.capsule_move_gate(StepToward(mob, wishDir), (float)wishDir);
                 if (!QDELETED(mob))
                 {
                     Follow(seam, c);
@@ -195,7 +188,7 @@ public static partial class LocomotionSeam
                 canMove = wishDir != MotionDir.None; // (Steer asked)
             else if (wishDir != MotionDir.None && weightless && world.Tick < c.GateAgainTick)
             {
-                canMove = c.GateAnswer && PreviewCanMove(mob); // a cached grant cannot outlive its fuel or handhold
+                canMove = c.GateAnswer && DriftBlockTicks(mob) == 0 && PreviewCanMove(mob, wishDir); // a cached grant cannot outlive its fuel or handhold, nor a halt
                 direct = c.GateDir;
             }
             else if (wishDir != MotionDir.None)
@@ -203,7 +196,7 @@ public static partial class LocomotionSeam
                 client player = mob.client;
                 if (player != null)
                     player.dm_capsule_direct = null;
-                canMove = player != null && Dm.truthy(await player.capsule_move_gate(get_step(mob, wishDir), (float)wishDir));
+                canMove = player != null && Dm.truthy(await player.capsule_move_gate(StepToward(mob, wishDir), (float)wishDir));
                 if (canMove && player.dm_capsule_direct != null)
                     direct = (byte)Dm.num(player.dm_capsule_direct);
                 if (weightless && !QDELETED(mob))
@@ -218,6 +211,9 @@ public static partial class LocomotionSeam
             {
                 canMove = PreviewCanMove(mob);
             }
+            // (with nothing in reach to push off the client foresees the refusal itself: SteersByHandhold)
+            bool refused = wishDir != MotionDir.None && !canMove
+                && !(weightless && !QDELETED(mob) && SteersByHandhold(mob) && Waiting.NoSleep(mob.get_spacemove_backup((float)wishDir, FALSE)) == null);
             // DEVIATION(DV15): the capsule moves the way client/Move's direct points after its COMSIG_MOB_CLIENT_PRE_MOVE (a confusion's
             // scramble, through move_args): the wish vector turned to it, its length kept. tg's client/Move runs once a move delay, so the
             // direction a step takes is the one of the gate at the step's start, held for that move delay (a confusion rolls its scramble
@@ -254,11 +250,11 @@ public static partial class LocomotionSeam
             c.Slowdown = creature && c.Walk is { } walk ? walk.Delay : Dm.num(mob.cached_multiplicative_slowdown);
             // DV357: (what one sits on is pushed itself)
             c.State.Flow = ride == null && Dm.truthy(mob.buckled) ? default : await FlowOf(world, seam, ride != null ? ride.Vehicle : mob, c.Force, c.State, weightless);
-            (short driftX, short driftY) = weightless ? DriftOf(mob) : ((short)0, (short)0);
+            (short driftX, short driftY, short driftZ) = weightless ? DriftOf(mob) : default;
             bool charges = creature && c.Walk is { Kind: WalkKind.Charge };
             MoveFeel feel = !creature ? seam.Feel : charges ? default : seam.Feel with { BackSlow = 0f, StrafeSlow = 0f };
             var parameters = ViewEffects.Unsteady(new MotionParams(MotionMath.TilesPerTickFor(c.Slowdown, charges ? 1f : c.Scaled(seam.SpeedScale)), c.Radius, canMove, MoveDelayTicks(c.Slowdown), IsNoClip(mob), driftX, driftY, Floats(mob),
-                Feel: feel, Belt: creature && !StandsOnBelt(mob) ? default : BeltsAround(c), PassesFlaps: PassesFlaps(mob), Passes: PassesOf(mob)), mob); // DEVIATION(DV1436)
+                Feel: feel, Belt: creature && !StandsOnBelt(mob) ? default : BeltsAround(c), PassesFlaps: PassesFlaps(mob), Passes: PassesOf(mob), DriftZ: driftZ), mob); // DEVIATION(DV1436)
             ICollisionView view = creature ? seam.Sees(c) : seam.View;
             if (ride != null)
                 parameters = RideParams(ride, mob, parameters, canMove, seam.SpeedScale);
@@ -275,8 +271,8 @@ public static partial class LocomotionSeam
             c.Pushed = false;
             MotionStep.Step(ref c.State, in stepFrame, in parameters, view, events, c.Id);
             int dx = c.State.X - fromX, dy = c.State.Y - fromY;
-            float? inertiaAngle = dx == 0 && dy == 0 ? null : (float)((Math.Atan2(dx, dy) * 180 / Math.PI + 360) % 360);
-            await ApplyEvents(world, seam, c, events, parameters, inertiaAngle);
+            Thrust? push = Thrust.Along(dx, dy, events.Flies ? c.State.Height - before.Height + (c.State.Z - before.Z) * view.LevelHeight : 0);
+            await ApplyEvents(world, seam, c, events, parameters, push, before.Z);
             if (ride != null && canMove && wishDir != MotionDir.None && !QDELETED(mob) && DrivenRide(seam, mob) == ride)
                 await RideFace(ride, dx, dy);
             // DEVIATION(DV535): a press that pushed (PushAM) freed the way within this step: the step is taken again, so the
@@ -285,7 +281,7 @@ public static partial class LocomotionSeam
             {
                 var again = new MotionEvents();
                 MotionStep.StepAgain(ref c.State, in before, in stepFrame, in parameters, creature ? seam.Sees(c) : seam.View, again, c.Id);
-                await ApplyEvents(world, seam, c, again, parameters, inertiaAngle);
+                await ApplyEvents(world, seam, c, again, parameters, push, before.Z);
                 dx = c.State.X - fromX;
                 dy = c.State.Y - fromY;
             }
@@ -298,10 +294,16 @@ public static partial class LocomotionSeam
             // DV177: thrust within a tile is still an impulse. Waiting for Moved would discard a short tap's
             // direction on release. Keep tg's newtonian checks/force and leave the loop's own timer alone.
             if (!QDELETED(mob) && canMove && wishDir != MotionDir.None && !events.Drifting
-                && !parameters.NoClip && !c.State.Slide.Active && inertiaAngle.HasValue && UsesZeroG(mob) && (heldAtStart || PreviewCanMove(mob)))
-                await mob.newtonian_move(inertiaAngle.Value, force_loop: FALSE);
+                && !parameters.NoClip && !c.State.Slide.Active && push is { } thrust && UsesZeroG(mob) && (heldAtStart || PreviewCanMove(mob)))
+            {
+                // what it holds on to at the end of the step ends the drift that went on beneath it, as tg's handle_move does on each tile
+                if (!Dm.truthy(await mob.newtonian_move(thrust.Angle, force_loop: FALSE, dm_rise: thrust.Rise)) && !QDELETED(mob) && mob.drift_handler is { drifting_loop: not null } drift)
+                    drift.handle_move(mob);
+            }
 
-            if (!QDELETED(mob))
+            if (events.Flies)
+                c.Fall.Clear();
+            else if (!QDELETED(mob))
                 await Falls(world, seam, c.Fall, ride != null ? ride.Vehicle : mob, c.State);
             if (!QDELETED(mob))
             {
@@ -314,7 +316,7 @@ public static partial class LocomotionSeam
                     SyncPosture(c);
                     Follow(seam, c);
                 }
-                c.NextParams = creature ? parameters : NextParamsOf(c, c.Scaled(seam.SpeedScale), gateRefused: wishDir != MotionDir.None && !canMove);
+                c.NextParams = creature ? parameters : NextParamsOf(c, c.Scaled(seam.SpeedScale), refused);
             }
         }
         finally
@@ -340,11 +342,10 @@ public static partial class LocomotionSeam
     // update_dir FALSE (DV15), followed by client/Move's tail; a refused one clamps the capsule back into its tile and
     // ends the movement of this step; a press is tg's Bump of the thing whose box stopped the body, at tg's move delay; a contact
     // runs MobBump's signal part, at most once per move delay per pair. When tg's code put the mob somewhere else the
-    // remaining movement events are dropped (the capsule follows loc instead).
-    private static async DmTask ApplyEvents(World world, Seam seam, Capsule c, MotionEvents events, MotionParams parameters, float? inertiaAngle)
+    // remaining movement events are dropped (the capsule follows loc instead). z: the level the step began on.
+    private static async DmTask ApplyEvents(World world, Seam seam, Capsule c, MotionEvents events, MotionParams parameters, Thrust? push, int z)
     {
         mob_living mob = c.Mob;
-        int z = c.State.Z;
         bool moving = true;
         RideCapsule ride = DrivenRide(seam, mob); // DV1719: its crossings and presses move the vehicle, which carries it
         atom_movable body = ride != null ? ride.Vehicle : mob;
@@ -372,10 +373,10 @@ public static partial class LocomotionSeam
                     Passage passage = parameters.NoClip ? Passage.Moves : Cross(world, body, new Footing(x, y), e.ToX, e.ToY, z, e.Dir, out to, out dir, out then);
                     if (passage == Passage.Stays)
                         c.Lean = then;
-                    else if (passage == Passage.Squeezes && !WalksIntoHarm(c, to, events, parameters) && await Squeeze(c, to, inertiaAngle))
+                    else if (passage == Passage.Squeezes && !WalksIntoHarm(c, to, events, parameters) && await Squeeze(c, to, push))
                         c.Lean = default;
                     else if (passage == Passage.Moves && !WalksIntoHarm(c, to, events, parameters) && (ride != null ? await RideMove(ride, mob, to, dir, seam.SpeedScale) && ReferenceEquals(mob.loc, to)
-                        : parameters.NoClip ? await IncorporealMove(mob, to, dir) : events.Drifting ? await DriftMove(mob, to, dir, events.Flows) : await BridgeMove(c, to, dir, c.Scaled(seam.SpeedScale), inertiaAngle)))
+                        : parameters.NoClip ? await IncorporealMove(mob, to, dir) : events.Drifting ? await DriftMove(mob, to, dir, events.Flows) : await BridgeMove(c, to, dir, c.Scaled(seam.SpeedScale), push)))
                         c.Lean = then;
                     else
                     {
@@ -383,6 +384,17 @@ public static partial class LocomotionSeam
                         if (StandsOn(mob, x, y, z))
                             MotionStep.ClampToTile(ref c.State, e.FromX, e.FromY, c.Lean.Leans ? 0f : parameters.Radius); // (one that leans is held at the border)
                     }
+                    break;
+                }
+                case MotionEventKind.Level:
+                {
+                    if (!moving)
+                        break;
+                    (int x, int y) = c.Lean.Of(e.FromX, e.FromY);
+                    int next = LevelBeyond(z, e.Dir);
+                    moving = StandsOn(mob, x, y, z);
+                    if (moving && await LevelMove(c, body, locate(e.FromX, e.FromY, z), locate(e.FromX, e.FromY, next), e.Dir, parameters.NoClip, events))
+                        (z, c.Lean) = (next, default); // (one that is held on its level goes on along it)
                     break;
                 }
                 case MotionEventKind.Pressing:
@@ -393,7 +405,7 @@ public static partial class LocomotionSeam
                     if (through == null)
                         await (ride != null ? RideBump(ride, thing, x, y, e, seam.SpeedScale) : BridgeBump(c, thing, x, y, e, c.Scaled(seam.SpeedScale), events.Drifting));
                     else if (ride != null ? await RideMove(ride, mob, through, e.Dir, seam.SpeedScale)
-                        : events.Drifting ? await DriftMove(mob, through, e.Dir, events.Flows) : await BridgeMove(c, through, e.Dir, c.Scaled(seam.SpeedScale), inertiaAngle))
+                        : events.Drifting ? await DriftMove(mob, through, e.Dir, events.Flows) : await BridgeMove(c, through, e.Dir, c.Scaled(seam.SpeedScale), push))
                         moving = false; // tg lets it through: the capsule follows loc
                     break;
                 }
@@ -449,13 +461,21 @@ public static partial class LocomotionSeam
                 }
             }
         }
+        HoldOnLevel(seam, ref c.State, mob, z);
+    }
+
+    // Holds a body on the level where tg kept its mob though it flew to the next one.
+    private static void HoldOnLevel(Seam seam, ref MotionState state, atom_movable mover, int z)
+    {
+        if (state.Z != z && mover.loc is turf here && (int)here.z == z)
+            MotionStep.HoldOnLevel(ref state, z, seam.View.LevelHeight);
     }
 
     // tg's Move of the capsule mob into a neighbouring turf: PASSMOB for this call (DEVIATION(DV16): tg's own mob-swap
     // trick, living.dm:232-245, so a turf with a standing mob is entered, not bumped), update_dir FALSE (DEVIATION(DV15): dir
     // follows the view, as tg's move loops pass it), no glide override; then client/Move's tail when it moved. True when
     // the mob is on that turf after it.
-    private static async DmTask<bool> BridgeMove(Capsule c, turf to, byte dir, float speedScale, float? inertiaAngle)
+    private static async DmTask<bool> BridgeMove(Capsule c, turf to, byte dir, float speedScale, Thrust? push)
     {
         if (to == null)
             return false;
@@ -470,8 +490,8 @@ public static partial class LocomotionSeam
         bool had_passmob = Dm.truthy(Dm.bitand(mob.pass_flags, PASSMOB));
         object moved;
         Dm.combine(ref mob.pass_flags, PASSMOB);
-        float? previousAngle = c.CrossingInertiaAngle;
-        c.CrossingInertiaAngle = inertiaAngle;
+        Thrust? previous = c.CrossingPush;
+        c.CrossingPush = push;
         c.Bridging = true;
         try
         {
@@ -480,7 +500,7 @@ public static partial class LocomotionSeam
         finally
         {
             c.Bridging = false;
-            c.CrossingInertiaAngle = previousAngle;
+            c.CrossingPush = previous;
             if (!had_passmob)
                 Dm.mask(ref mob.pass_flags, Dm.bitnot(PASSMOB));
         }
@@ -492,11 +512,11 @@ public static partial class LocomotionSeam
     }
 
     // DEVIATION(DV2008): puts the mob under its body, which got between two rows of machines, onto a tile that tg's Move refuses. True when it is there after it.
-    private static async DmTask<bool> Squeeze(Capsule c, turf to, float? inertiaAngle)
+    private static async DmTask<bool> Squeeze(Capsule c, turf to, Thrust? push)
     {
         mob_living mob = c.Mob;
-        float? previousAngle = c.CrossingInertiaAngle;
-        c.CrossingInertiaAngle = inertiaAngle;
+        Thrust? previous = c.CrossingPush;
+        c.CrossingPush = push;
         c.Bridging = true;
         try
         {
@@ -505,9 +525,47 @@ public static partial class LocomotionSeam
         finally
         {
             c.Bridging = false;
-            c.CrossingInertiaAngle = previousAngle;
+            c.CrossingPush = previous;
         }
         return ReferenceEquals(mob.loc, to);
+    }
+
+    // DEVIATION(DV2020): tg's move of a body that flew to the level over or under it: its zMove, with those who sit on it and what it pulls, without the key's messages.
+    // For a drift it is a move of its loop, as in DriftMove. True when the mob is on that turf after it.
+    private static async DmTask<bool> LevelMove(Capsule c, atom_movable body, turf from, turf to, byte dir, bool noclip, MotionEvents events)
+    {
+        mob_living mob = c.Mob;
+        if (noclip)
+            return to != null && await IncorporealMove(mob, to, dir);
+        datum_drift_handler drift = events.Drifting && !events.Flows ? mob.drift_handler : null;
+        drift?.before_move(null);
+        if (events.Drifting)
+            mob.inertia_moving = TRUE;
+        c.Bridging = !events.Drifting;
+        bool arrived;
+        try
+        {
+            arrived = await FlyLevel(body, from, to, dir) && ReferenceEquals(mob.loc, to);
+        }
+        finally
+        {
+            c.Bridging = false;
+            if (events.Drifting)
+                mob.inertia_moving = FALSE;
+        }
+        if (drift != null && !QDELETED(drift) && drift.drifting_loop != null)
+            drift.after_move(null, arrived ? MOVELOOP_SUCCESS : MOVELOOP_FAILURE, drift.drifting_loop.delay);
+        return arrived;
+    }
+
+    // tg's zMove of what flew over the edge of its level, with what it pulls, if tg lets it. True when it is there after it.
+    private static async DmTask<bool> FlyLevel(atom_movable body, turf from, turf to, byte dir)
+    {
+        float flags = Dm.bitor(Dm.bitor(ZMOVE_CHECK_PULLS, ZMOVE_ALLOW_BUCKLED), ZMOVE_INCLUDE_PULLED);
+        if (to == null || !Dm.truthy(body.can_z_move((float)dir, from, to, flags)))
+            return false;
+        await body.zMove((float)dir, to, flags);
+        return ReferenceEquals(body.loc, to);
     }
 
     // tg's Bump of what a capsule presses, as its refused Move into it would: at the capsule's glide, which a push gives the pushed thing; for a drift also the end of
@@ -606,9 +664,33 @@ public static partial class LocomotionSeam
     {
         World world = World.CurrentOrNull;
         if (world != null && moving is mob_living mob && Seam.Of(world).Capsules.TryGetValue(mob.dm_id, out Capsule c)
-            && ReferenceEquals(c.Mob, mob) && c.CrossingInertiaAngle is float angle)
-            return angle;
+            && ReferenceEquals(c.Mob, mob) && c.CrossingPush is { } push)
+            return push.Angle;
         return dir2angle(tileDirection);
+    }
+
+    /// <summary>How steeply the step of the body went up that <see cref="MovementInertiaAngle"/> gives the angle of (<see cref="Thrust.Rise"/>).</summary>
+    public static float MovementRise(atom_movable moving)
+        => World.CurrentOrNull is World world && moving is mob_living mob && Seam.Of(world).Capsules.TryGetValue(mob.dm_id, out Capsule c) && ReferenceEquals(c.Mob, mob)
+            && c.CrossingPush is { } push ? push.Rise : 0f;
+
+    /// <summary>
+    /// DEVIATION(DV2020): the push that one gets from what one shoots, throws or sprays: tg's goes away from the target along the floor, ours straight back from where the
+    /// click aims (its <paramref name="modifiers"/>, or the one made this tick), up or down as well.
+    /// </summary>
+    internal static Thrust RecoilOf(atom who, atom target, DmList modifiers = null)
+        => ClientSeam.TryReadAim(modifiers, out _, out _, out _, out double yaw, out double pitch) || who is mob clicker && FlightSeam.TryAimOf(clicker, out yaw, out pitch)
+            ? new Thrust((float)((yaw + 180) % 360), (float)-Math.Sin(pitch * Math.PI / 180)) : new Thrust(Dm.num(get_angle(target, who)), 0);
+
+    /// <summary>The way a body went: BYOND's angle over the floor (clockwise from north), and how steeply it went up (the sine; negative: down).</summary>
+    internal readonly record struct Thrust(float Angle, float Rise)
+    {
+        internal static Thrust? Along(int east, int north, int up)
+        {
+            double flat = Math.Sqrt((double)east * east + (double)north * north);
+            return east == 0 && north == 0 && up == 0 ? null
+                : new Thrust((float)((Math.Atan2(east, north) * 180 / Math.PI + 360) % 360), (float)(up / Math.Sqrt(flat * flat + (double)up * up)));
+        }
     }
 
     // DEVIATION(DV29): an incorporeal capsule's crossing (the dev noclip): tg's Process_Incorpmove's INCORPOREAL_MOVE_BASIC
@@ -620,35 +702,10 @@ public static partial class LocomotionSeam
     {
         if (to == null)
             return false;
-        if (await ClimbOffStairs(mob, dir))
-            return false; // on the level above: the capsule follows it
         if (Dm.eq(mob.incorporeal_move, INCORPOREAL_MOVE_JAUNT))
             return await client.jaunt_step(mob, to) && ReferenceEquals(mob.loc, to);
         await mob.forceMove(to);
         return ReferenceEquals(mob.loc, to);
-    }
-
-    // DEVIATION(DV1441): tg's stairs carry no ghost (stairs.dm on_exit_stairs: !isobserver), and an incorporeal step (forceMove, the ghost's
-    // abstract_move, the AI eye's setLoc, the overmind's forceMove) sends no Exit for them to catch; such a mover stepping off the top stair its
-    // way goes on through the wall under the level above. Here it climbs as a walker does (stair_ascend: an incorporeal mob and a ghost ignore
-    // the floors on the way; a placed blob's overmind cannot change levels). True when it is on another level after it.
-    internal static async DmTask<bool> ClimbOffStairs(mob mover, byte dir)
-    {
-        if (TopStairOut(mover, dir) is not obj_structure_stairs stairs)
-            return false;
-        float z = stairs.z;
-        await stairs.stair_ascend(mover);
-        return mover.loc is turf now && now.z != z;
-    }
-
-    // The top stair of a flight going dir that the mover stands on, null for none.
-    internal static obj_structure_stairs TopStairOut(mob mover, byte dir)
-    {
-        if (mover.loc is turf here)
-            foreach (obj_structure_stairs stairs in Dm.each<obj_structure_stairs>(here.contents))
-                if (Dm.truthy(stairs.isTerminator()) && Dm.eq(stairs.dir, (float)dir))
-                    return stairs;
-        return null;
     }
 
     // DEVIATION(DV69): a drifting capsule's crossing is its drift loop's move (smooth_move's move, movement_types.dm:1038, with the
@@ -708,26 +765,32 @@ public static partial class LocomotionSeam
         object dir = angle2dir(Dm.num(loop.angle));
         if (await mob.get_spacemove_backup(dir, TRUE) == null)
             return; // nothing in reach: no signals sent for it
-        if (Dm.truthy(await mob.Process_Spacemove(Dm.num(dir), continuous_move: TRUE)) && !QDELETED(drift) && drift.drifting_loop != null)
-            drift.glide_to_halt(loop.delay);
+        if (!Dm.truthy(await mob.Process_Spacemove(Dm.num(dir), continuous_move: TRUE)) || QDELETED(drift) || drift.drifting_loop == null)
+            return;
+        drift.delayed = FALSE; // (each tick is a move of the loop, whose before_move says so)
+        drift.glide_to_halt(loop.delay);
     }
 
     // DEVIATION(DV69): tg's drift of a weightless mob or thing as a velocity, subunits a tick: its drift loop's angle (BYOND's: clockwise
     // from north) at a tile per loop delay (smooth_move goes a tile a delay along its angle, a diagonal tile 1.4 delays). None without a
     // drift, or while the loop does not run.
-    internal static (short X, short Y) DriftOf(atom_movable moving)
+    // DEVIATION(DV2020): it rises or sinks as steeply as the push did (datum_drift_handler.dm_rise).
+    internal static (short X, short Y, short Z) DriftOf(atom_movable moving)
     {
         datum_drift_handler drift = moving.drift_handler;
         datum_move_loop_smooth_move loop = drift?.drifting_loop;
-        if (drift == null || QDELETED(drift) || loop == null || QDELETED(loop) || !(loop.delay > 0f))
-            return (0, 0);
+        if (drift == null || QDELETED(drift) || loop == null || QDELETED(loop))
+            return default;
         if (!Dm.truthy(Dm.bitand(loop.status, MOVELOOP_STATUS_RUNNING)))
-            return (0, 0);
-        float tiles = MotionMath.TickDeciseconds / loop.delay;
+            return default;
+        float delay = Dm.num(drift.get_loop_delay(moving)); // (the loop's own is rounded to whole ticks once a push turns the drift)
+        if (!(delay > 0f))
+            return default;
+        float tiles = MotionMath.TickDeciseconds / delay;
         double radians = (loop.angle ?? 0f) * Math.PI / 180.0;
-        int x = MotionMath.Quantize((float)(Math.Sin(radians) * tiles));
-        int y = MotionMath.Quantize((float)(Math.Cos(radians) * tiles));
-        return ((short)Math.Clamp(x, short.MinValue, short.MaxValue), (short)Math.Clamp(y, short.MinValue, short.MaxValue));
+        double flat = Math.Sqrt(1 - (double)drift.dm_rise * drift.dm_rise) * tiles;
+        static short Part(double way) => (short)Math.Clamp(MotionMath.Quantize((float)way), short.MinValue, short.MaxValue);
+        return (Part(Math.Sin(radians) * flat), Part(Math.Cos(radians) * flat), Part(drift.dm_rise * tiles));
     }
 
     /// <summary>
@@ -871,16 +934,36 @@ public static partial class LocomotionSeam
     // degrees away from the other axis (tan 22.5 is 0.414).
     public static byte WishDir(sbyte moveX, sbyte moveY) => SectorDir(moveX, moveY);
 
+    // Of one who flies: up or down too.
+    private static byte WishDir(in MotionInput wish, bool flies) => flies ? MotionFacing.FlightDir(in wish) : SectorDir(wish.MoveX, wish.MoveY);
+
+    // Whether a player's keys take the mob itself, the eye it looks through, or what it jaunts in or drives up and down too.
+    private static bool FliesItself(Seam seam, mob_living mob)
+        => isAI(mob) || mob.remote_control is mob_eye_camera_remote || mob.loc is obj_effect_dummy_phased_mob || DrivenRide(seam, mob) is { } ride && Floats(ride.Vehicle)
+            || mob.loc is turf && !Dm.truthy(mob.buckled) && (IsNoClip(mob) || Floats(mob) || UsesZeroG(mob));
+
+    // The turf a step in a direction of WishDir leads to: its own at the edge of the map and where there is no level over or under it (client/Move wants a turf).
+    internal static object StepToward(atom_movable mover, byte dir)
+        => ((dir & (MotionDir.Up | MotionDir.Down)) != 0 ? get_step_multiz(mover, (float)dir) : get_step(mover, dir)) ?? get_turf(mover);
+
     // DV15: the frame's wish vector (x east, y north) turned clockwise by the BYOND angle from one direction to another (dir2angle:
-    // north 0, east 90), its length kept; the rest of the frame unchanged.
+    // north 0, east 90), its length kept; the rest of the frame unchanged. From up or down, or to them, it points exactly that way.
     internal static MotionInput TurnWish(in MotionInput frame, byte from, byte to)
     {
+        static sbyte Clamp(double v) => (sbyte)Math.Clamp((int)Math.Round(v), -MotionInput.MaxMove, MotionInput.MaxMove);
+        if (((from | to) & (MotionDir.Up | MotionDir.Down)) != 0)
+        {
+            double length = Math.Sqrt(frame.MoveX * frame.MoveX + frame.MoveY * frame.MoveY + frame.MoveZ * frame.MoveZ);
+            if ((to & (MotionDir.Up | MotionDir.Down)) != 0)
+                return frame with { MoveX = 0, MoveY = 0, MoveZ = Clamp(to == MotionDir.Up ? length : -length) };
+            double angle = Dm.num(dir2angle((float)to)) * Math.PI / 180.0;
+            return frame with { MoveX = Clamp(Math.Sin(angle) * length), MoveY = Clamp(Math.Cos(angle) * length), MoveZ = 0 };
+        }
         double degrees = Dm.num(dir2angle((float)to)) - Dm.num(dir2angle((float)from));
         double r = degrees * Math.PI / 180.0;
         double cos = Math.Cos(r), sin = Math.Sin(r);
         double x = frame.MoveX * cos + frame.MoveY * sin;
         double y = -frame.MoveX * sin + frame.MoveY * cos;
-        sbyte Clamp(double v) => (sbyte)Math.Clamp((int)Math.Round(v), -MotionInput.MaxMove, MotionInput.MaxMove);
         return frame with { MoveX = Clamp(x), MoveY = Clamp(y) };
     }
 
@@ -897,8 +980,8 @@ public static partial class LocomotionSeam
     // The gate's answer without running it (no signal is sent, nothing is rolled): what the private block tells the
     // predictor (with the gate's own refusal of the tick, NextParamsOf). The gate itself decides each tick a key is held.
     // A weightless capsule mob (UsesZeroG) moves by tg's client/Move, whose own steps push move_delay: its preview leaves that
-    // test out, so CanMove says whether a held key would step once the cadence allows.
-    internal static bool PreviewCanMove(mob_living mob)
+    // test out, so CanMove says whether a held key would step once the cadence allows. Without holding, it may have nothing in reach to push off.
+    internal static bool PreviewCanMove(mob_living mob, byte dir = MotionDir.None, bool holding = true)
     {
         client player = mob.client;
         if (player == null || !Dm.truthy(mob.loc))
@@ -922,7 +1005,7 @@ public static partial class LocomotionSeam
             return false;
         if (mob.loc is not turf)
             return false;
-        return PreviewSpacemove(mob);
+        return PreviewSpacemove(mob, dir, holding);
     }
 
     // Process_Spacemove's answer without its signals (atoms_movable.dm:1287, mob_movement.dm:264), so that a weightless mob's
@@ -930,10 +1013,8 @@ public static partial class LocomotionSeam
     // back in space). The checks with side effects or signals are left out: the push off itself (newtonian_move of a loose
     // backup, the halt signal); COMSIG_MOVABLE_SPACEMOVE is asked without being sent (PreviewSpacemoveSignal, M4c slice 6:
     // a lit jetpack lets its wearer move). M4b slice 1: tg's get_spacemove_backup is
-    // translated, so a weightless mob next to something it can push off may step, as the gate lets it; the preview asks
-    // without a direction (the next frame's is not known), which differs from the gate only where tg's direction rules
-    // (priority directions, not pushing off what one walks into) refuse that one direction.
-    internal static bool PreviewSpacemove(mob_living mob)
+    // translated, so a weightless mob next to something it can push off may step, as the gate lets it.
+    internal static bool PreviewSpacemove(mob_living mob, byte dir, bool holding)
     {
         if (Dm.truthy(mob.has_gravity()))
             return true;
@@ -949,7 +1030,7 @@ public static partial class LocomotionSeam
             return true;
         if (HAS_TRAIT(mob, TRAIT_NOGRAV_ALWAYS_DRIFT))
             return false;
-        return Waiting.NoSleep(mob.get_spacemove_backup(0, FALSE)) != null;
+        return !holding || Waiting.NoSleep(mob.get_spacemove_backup((float)dir, FALSE)) != null;
     }
 
     // COMSIG_MOVABLE_SPACEMOVE's answer to a held step without sending it (atoms_movable.dm:1300): the jetpack's stabilize
@@ -1091,29 +1172,30 @@ public static partial class LocomotionSeam
     private static MotionParams NextWalkParamsOf(Capsule c, float speedScale, bool gateRefused)
     {
         c.Slowdown = Dm.num(c.Mob.cached_multiplicative_slowdown);
-        bool canMove = !gateRefused && PreviewCanMove(c.Mob);
-        (short driftX, short driftY) = c.OnGrid && UsesZeroG(c.Mob) ? DriftOf(c.Mob) : ((short)0, (short)0);
+        bool weightless = c.OnGrid && UsesZeroG(c.Mob), byHandhold = weightless && SteersByHandhold(c.Mob);
+        bool able = PreviewCanMove(c.Mob, holding: !byHandhold);
+        short blocked = able ? DriftBlockTicks(c.Mob) : (short)0;
+        (short driftX, short driftY, short driftZ) = weightless ? DriftOf(c.Mob) : default;
         (ulong mask, float otherSlowdown) = c.OnGrid && c.Mob.client != null ? GravityAround(c) : (0UL, 0f);
         var here = c.Mob.loc as turf;
         float? intentSlowdown = SlowdownAfterIntentToggle(c.Mob, c.Slowdown);
-        return ViewEffects.Unsteady(new MotionParams(MotionMath.TilesPerTickFor(c.Slowdown, speedScale), RadiusOf(c), canMove, MoveDelayTicks(c.Slowdown), IsNoClip(c.Mob), driftX, driftY, Floats(c.Mob),
-            mask, mask == 0 ? 0 : (int)here.x, mask == 0 ? 0 : (int)here.y, mask == 0 ? 0f : MotionMath.TilesPerTickFor(otherSlowdown, speedScale),
+        // (tg's FLOATING of one without weight ends where the floor has weight, which the client sees before this could tell it: its ZeroG driver flies it)
+        bool floats = !weightless && Floats(c.Mob) || c.Mob.loc is obj_effect_dummy_phased_mob;
+        return ViewEffects.Unsteady(new MotionParams(MotionMath.TilesPerTickFor(c.Slowdown, speedScale), RadiusOf(c), able && blocked == 0 && !gateRefused, MoveDelayTicks(c.Slowdown), IsNoClip(c.Mob), driftX, driftY,
+            floats, mask, mask == 0 ? 0 : (int)here.x, mask == 0 ? 0 : (int)here.y, mask == 0 ? 0f : MotionMath.TilesPerTickFor(otherSlowdown, speedScale),
             intentSlowdown is float s ? MotionMath.TilesPerTickFor(s, speedScale) : 0f, intentSlowdown is float d ? MoveDelayTicks(d) : (short)0,
-            mask != 0 && SteersWithoutBackup(c.Mob), mask == 0 ? 0f : MotionMath.TickDeciseconds / InertiaDelayFromRest(c.Mob),
-            canMove ? (short)0 : DriftBlockTicks(c.Mob),
-            canMove && c.OnGrid && driftX == 0 && driftY == 0 && UsesZeroG(c.Mob) && !IsNoClip(c.Mob) && PushDrifts(c.Mob)
-                ? (short)Math.Clamp(MotionMath.Quantize(MotionMath.TickDeciseconds / InertiaDelayFromRest(c.Mob)), 0, short.MaxValue) : (short)0,
+            mask != 0 && SteersWithoutBackup(c.Mob), (weightless || mask != 0) && PushDrifts(c.Mob) ? MotionMath.TickDeciseconds / InertiaDelayFromRest(c.Mob) : 0f, blocked,
             Seam.Of(World.Current).Feel, BeltsAround(c), PassesFlaps: PassesFlaps(c.Mob), Passes: PassesOf(c.Mob),
-            HaltsAtHandhold: (driftX != 0 || driftY != 0) && HaltsAtHandhold(c.Mob),
-            SteersByHandhold: c.OnGrid && UsesZeroG(c.Mob) && !IsNoClip(c.Mob) && !SteersWithoutBackup(c.Mob) && !HAS_TRAIT(c.Mob, TRAIT_NOGRAV_ALWAYS_DRIFT),
-            Pulling: c.Mob.pulling?.dm_id ?? 0, TurnSeq: c.TurnSeq, TurnYaw: c.TurnYaw), c.Mob);
+            HaltsAtHandhold: (weightless || mask != 0) && HaltsAtHandhold(c.Mob), SteersByHandhold: byHandhold,
+            Pulling: c.Mob.pulling?.dm_id ?? 0, TurnSeq: c.TurnSeq, TurnYaw: c.TurnYaw, DriftZ: driftZ), c.Mob);
     }
 
-    // Protocol version 89: whether tg's drift of this mob halts where it can grab something (drift_handler.dm:153 after_move's
-    // Process_Spacemove, then glide_to_halt with its client): not a lit jetpack's TRAIT_NOGRAV_ALWAYS_DRIFT, nor DV412's blow.
+    // Protocol version 89: whether tg's drift of this mob, or the one its next push starts, halts where it can grab something (drift_handler.dm:153
+    // after_move's Process_Spacemove, then glide_to_halt with its client): not a lit jetpack's TRAIT_NOGRAV_ALWAYS_DRIFT, nor DV412's blow.
     // shortcut: a COMSIG_MOB_ATTEMPT_HALT_SPACEMOVE blocker and a delayed loop are not looked at; the server corrects them.
     private static bool HaltsAtHandhold(mob_living mob)
-        => mob.client != null && !HAS_TRAIT(mob, TRAIT_NOGRAV_ALWAYS_DRIFT) && mob.drift_handler is { dm_blown: false };
+        => mob.client != null && !HAS_TRAIT(mob, TRAIT_NOGRAV_ALWAYS_DRIFT)
+            && !(mob.drift_handler is { } drift ? drift.dm_blown : Dm.num(Dm.world.time) - mob.dm_blown_at <= atom_movable.BlownWindow);
 
     // DEVIATION(DV347): the running belts around a capsule mob that rides them (RidesBelts), for its capsule to ride continuously on the
     // server and in its client's prediction: every belt of tg's GLOB.conveyors_by_id within the field with its movedir while it operates,
@@ -1186,27 +1268,20 @@ public static partial class LocomotionSeam
         return true;
     }
 
-    // DEVIATION(DV177): protocol version 51: whether a push from rest surely starts a drift whatever its direction, so the client may predict
+    // DEVIATION(DV177): whether a push without weight surely starts a drift whatever its direction, so the client may predict
     // it at InertiaDelayFromRest's speed: newtonian_move's Process_Spacemove(continuous) answers no (atoms_movable.dm:1287, mob_movement.dm:264)
     // without a backup, or with a lit jetpack's TRAIT_NOGRAV_ALWAYS_DRIFT (jetpack.dm:59). DV534: a backup is only one in the hand's reach,
     // which the client tells for itself (SteersByHandhold): a step that leaves the last one behind drifts.
     internal static bool PushDrifts(mob_living mob)
-    {
-        if (mob.loc is not turf || Dm.truthy(mob.has_gravity()) || PreviewSpacemoveSignal(mob, continuous: true)
-            || (Dm.truthy(mob.pulledby) && (mob.pulledby.pulledby != mob || Dm.truthy(mob.moving_from_pull))) || Dm.truthy(mob.throwing)
-            || HAS_TRAIT(mob, TRAIT_SPACEWALK) || Dm.truthy(mob.buckled)
-            || Dm.truthy(Dm.bitand(mob.movement_type, FLYING)) || HAS_TRAIT(mob, TRAIT_FREE_FLOAT_MOVEMENT))
-            return false;
-        // DV534: beside a handhold the push drifts once the step leaves its reach, which the client's predictor tells (SteersByHandhold)
-        return true;
-    }
+        => !(PreviewSpacemoveSignal(mob, continuous: true) || (Dm.truthy(mob.pulledby) && (mob.pulledby.pulledby != mob || Dm.truthy(mob.moving_from_pull))) || Dm.truthy(mob.throwing)
+            || HAS_TRAIT(mob, TRAIT_SPACEWALK) || Dm.truthy(mob.buckled) || Dm.truthy(Dm.bitand(mob.movement_type, FLYING)) || HAS_TRAIT(mob, TRAIT_FREE_FLOAT_MOVEMENT));
 
     // Protocol version 50: the first of the next ticks (1 the next one) whose gate tg's drift input block (drift_handler.dm:217,
-    // allow_final_movement: the glide to a halt on a floor) no longer refuses, for a mob the gate's preview would let move; 0 for none.
+    // allow_final_movement: the glide to a halt) no longer refuses; 0 for none, as for a lit jetpack without weight (jetpack.dm's on_input_block).
     private static short DriftBlockTicks(mob_living mob)
     {
         datum_drift_handler drift = mob.drift_handler;
-        if (drift == null || QDELETED(drift) || !Dm.truthy(drift.block_inputs_until) || !PreviewCanMove(mob))
+        if (drift == null || QDELETED(drift) || !Dm.truthy(drift.block_inputs_until) || Dm.truthy(Dm.bitand(mob.movement_type, FLOATING)) && PreviewSpacemoveSignal(mob))
             return 0;
         double left = (Dm.num(drift.block_inputs_until) - Dm.num(world.time)) / MotionMath.TickDeciseconds;
         return left <= 0 ? (short)0 : (short)Math.Min(Math.Ceiling(left), short.MaxValue);
@@ -1217,6 +1292,9 @@ public static partial class LocomotionSeam
     private static bool SteersWithoutBackup(mob_living mob)
         => PreviewSpacemoveSignal(mob) || (Dm.truthy(mob.pulledby) && (mob.pulledby.pulledby != mob || Dm.truthy(mob.moving_from_pull)))
            || Dm.truthy(mob.throwing) || HAS_TRAIT(mob, TRAIT_SPACEWALK);
+
+    // Whether a weightless mob steers only by something to push off.
+    private static bool SteersByHandhold(mob_living mob) => !SteersWithoutBackup(mob) && !HAS_TRAIT(mob, TRAIT_NOGRAV_ALWAYS_DRIFT);
 
     // Protocol version 50: tg's drift_handler/get_loop_delay (drift_handler.dm:225) for a new drift of 1 newton, the one a step off a floor starts.
     internal static float InertiaDelayFromRest(atom_movable body, float newtons = 1)

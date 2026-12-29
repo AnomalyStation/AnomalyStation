@@ -1,6 +1,6 @@
 # Real 3D: collision shapes, real distances, free bodies
 
-Status: agreed with the owner on 2026-12-27 with the answers in section 10 (D483). Stages 0 to 4 are built and measured (stage 4: [real-3d-bodies.md](real-3d-bodies.md)) and are being play tested; stage 5 is under way ([real-3d-ways.md](real-3d-ways.md)). The work is done in the branch `3d-enhancements`, apart from `main` and from the roadmap. The movement part builds on the
+Status: agreed with the owner on 2026-12-27 with the answers in section 10 (D483). Stages 0 to 6 are built and measured (stage 4: [real-3d-bodies.md](real-3d-bodies.md), stage 5: [real-3d-ways.md](real-3d-ways.md)) and are being play tested; stage 7 is designed ([real-3d-things.md](real-3d-things.md)). The work is done in the branch `3d-enhancements`, apart from `main` and from the roadmap. The movement part builds on the
 study [12-full-3d.md](../research/12-full-3d.md). New here: a shape for every object, creatures without a player, and their
 navigation.
 
@@ -211,7 +211,7 @@ AI eyes and holograms already fly freely (DV423, DV429) and only gain height in 
 | Choosing a target and what to do | Does not depend on how a body moves | Stays |
 | Move orders | Good as orders; only the one-tile step is wrong | Stays, the step is replaced |
 | `get_step_to`, behind the most common creature movement (`basic_avoidance`, 119 uses) | Sees only walls. Machines, windows and closed doors do not exist for it | Replaced |
-| The path search (JPS: bots and a few creatures) | A tile is free or blocked, every body is a point, and it refuses other levels (`jps.cs:129`) | Used in stage 3, replaced in stage 5 |
+| The path search (JPS: bots and a few creatures) | A tile is free or blocked, every body is a point, and it refuses other levels (`jps.cs:129`) | Used in stage 3, replaced in stage 5 by our own ([real-3d-ways.md](real-3d-ways.md)) |
 | Who may open which door (`CanAStarPass`) | Does not depend on geometry | Stays, asked at every door |
 
 In stage 3 bodies still collide with whole tiles, so tg's search gives good enough paths and all creatures use it. From
@@ -244,11 +244,15 @@ room. This holds for the admins' flight, jetpacks, weightless drift, ghosts, the
 
 - A weightless or flying body has a speed in three directions. The keys push where one looks: forward with the eyes on the
   ceiling goes up. Space pushes straight up, Ctrl straight down. No key changes the level any more (DV422): Page Up and Page
-  Down go too, and a floor or a ceiling stops only those who cannot pass it.
+  Down go too, and a floor or a ceiling stops only those who cannot pass it. At a ladder and in the pipes a press of Space or
+  Ctrl climbs, as before.
+- In the third person the camera hangs above and looks down, so there the forward key flies level and climbs only with the
+  camera turned up; ghosts and the AI start in that view. Space and Ctrl go up and down in both.
 - The head stays up; the body does not roll over (section 10).
-- tg's numbers stay: thrust, gas use, drift. Pushing off needs a surface within reach, in any direction, the floor and the
-  ceiling included, and sends one to where one looks.
-- Ghosts and eyes fly the same way through everything.
+- tg's numbers stay: thrust, gas use, drift. Pushing off needs something within reach, a wall, a machine or a lattice, and sends
+  one to where one looks. A floor or a ceiling without gravity is no handhold, as in tg (the owner, 2026-11-18). Whoever
+  shoots, throws or sprays is pushed straight back from where they aim.
+- Ghosts and eyes fly the same way through everything, stairs too: a flight does not carry them up any more (DV1441).
 - A singularity pulls straight toward itself, by the real distance, whatever level one is on: from the third floor to one on
   the first. A floor in between holds one until it is eaten.
 - Wind also blows up and down through the openings between levels and carries what it finds there.
@@ -427,6 +431,15 @@ a byte or two for a body that is off the floor. Where the bodies are is 8.4 KB/s
 
 **Wind and gravity pulls** (after the first play test, 2026-12-28): the own client was corrected at every push, and pulled things went by tiles. With the push known 0.3 s
 before it acts there is no correction up to a round trip of 200 ms, and from frame to frame the speed of a body or thing that is carried changes by no more than 0.006 tiles.
+
+**The way search** (stage 5, 100 bots on MetaStation, all 50 awake creatures hunting a player for every other half minute): **0.4 to 0.6 ms a tick** while they hunt, of its
+0.8, and 0.2 to 0.3 otherwise; the creatures with everything 1.1 to 1.3 ms. The traffic stayed at 20.3 KB/s. The worst 1 % of ticks took 37 ms in this made-up hunt, not by the search: tg's
+`Life` of the many players that were hurt took up to 67 ms every two seconds.
+
+**Free flight** (stage 6, the same run twice): nothing measurable. While the worlds were still alike the mean tick was 19.4 and 20.1 ms (20.0 before), the steps of all bodies 3.8 and 4.0 ms (3.9 before).
+
+**Many hurt at once**: tg lets all mobs live in one tick, every two seconds. With a hundred players in a room without air that tick took up to 246 ms. The mobs' subsystem now counts what a
+life costs (DV2022), and tg's own check of the tick spreads them: the worst 1 % of ticks went from 81 to 53 ms with as many dying. What is left there are the deaths themselves.
 
 **What was slow and is not any more** (2026-12-28): the server had become 1.5 times slower since October, creatures or not. It
 rebuilt every player's list of commands each tick, copied and sorted every change once for every player, and collected its

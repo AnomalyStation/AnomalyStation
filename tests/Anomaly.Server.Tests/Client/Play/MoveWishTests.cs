@@ -93,10 +93,10 @@ public class MoveWishTests
     public void TheIntegratorWeighsAKeyByTheTimeItWasHeld()
     {
         var integrator = new WishIntegrator();
-        integrator.Add(1f, 0f, 0.02);
+        integrator.Add((1f, 0f, 0f), 0.02);
         Assert.Equal((sbyte)51, integrator.Peek(0.05).East); // 40 per cent of 127
         Assert.Equal((sbyte)0, integrator.Peek(0.05).North);
-        integrator.Add(1f, 0f, 0.03);
+        integrator.Add((1f, 0f, 0f), 0.03);
         Assert.Equal((sbyte)127, integrator.Take(0.05).East);
         Assert.Equal((sbyte)0, integrator.Peek(0.05).East); // taken: starts again
     }
@@ -105,16 +105,40 @@ public class MoveWishTests
     public void TheIntegratorNeverExceedsFullSpeedAndFollowsAChangingDirection()
     {
         var integrator = new WishIntegrator();
-        integrator.Add(1f, 0f, 0.08); // a long frame
-        (sbyte e, sbyte n) = integrator.Peek(0.05);
+        integrator.Add((1f, 0f, 0f), 0.08); // a long frame
+        (sbyte e, sbyte n, _) = integrator.Peek(0.05);
         Assert.Equal((sbyte)127, e);
         Assert.Equal((sbyte)0, n);
         integrator.Reset();
-        integrator.Add(1f, 0f, 0.025);
-        integrator.Add(0f, 1f, 0.025);
-        (e, n) = integrator.Peek(0.05);
+        integrator.Add((1f, 0f, 0f), 0.025);
+        integrator.Add((0f, 1f, 0f), 0.025);
+        (e, n, _) = integrator.Peek(0.05);
         Assert.Equal(e, n);
         Assert.InRange((int)e, 60, 66); // (0.5, 0.5) of 127 is 63.5, and its length 0.707 is below 1
         Assert.Equal((sbyte)0, new WishIntegrator().Peek(0.0).East);
+    }
+
+    private static void Flown(MoveKeys keys, double yaw, double pitch, double east, double north, double up)
+    {
+        (float East, float North, float Up) wish = MoveWish.Fly(new FlightKeys(keys, yaw, pitch));
+        Assert.Equal(east, wish.East, 4);
+        Assert.Equal(north, wish.North, 4);
+        Assert.Equal(up, wish.Up, 4);
+    }
+
+    [Fact]
+    public void OneWhoFliesGoesWhereTheViewLooks()
+    {
+        double half = Math.Sqrt(0.5);
+        Flown(MoveKeys.Forward, 0, 0, 0, 1, 0);
+        Flown(MoveKeys.Forward, 0, Math.PI / 4, 0, half, half);
+        Flown(MoveKeys.Back, 0, Math.PI / 4, 0, -half, -half);
+        Flown(MoveKeys.Forward, Quarter, -Quarter, 0, 0, -1); // straight down, whichever way the view is turned
+        Flown(MoveKeys.Forward, 0, -2.2, 0, 0, -1); // (the first person can look past straight down, back at its own feet)
+        Flown(MoveKeys.Right, 0, 1.2, 1, 0, 0); // sideways stays level
+        Flown(MoveKeys.Up, 0.7, -1, 0, 0, 1); // straight up, whatever the view looks at
+        Flown(MoveKeys.Forward | MoveKeys.Up, 0, 0, 0, half, half);
+        Flown(MoveKeys.Up | MoveKeys.Down, 0, 0, 0, 0, 0);
+        Assert.Equal(MoveWish.FromKeys(MoveKeys.Forward | MoveKeys.Right, 0.3), MoveWish.FromKeys(MoveKeys.Forward | MoveKeys.Right | MoveKeys.Up, 0.3)); // a walker's feet stay on the floor
     }
 }

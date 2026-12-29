@@ -2,6 +2,9 @@ namespace Anomaly.Client.Shared;
 
 // Owner: M2 P8 (client play). Engine-free: no Godot API here (it is compiled into tests/Anomaly.Server.Tests too).
 
+/// <summary>What the held keys ask of one who flies: the keys as they are, the way the view looks, and how far up or down it looks (radians, up positive).</summary>
+public readonly record struct FlightKeys(MoveKeys Keys, double GodotYaw, double Pitch);
+
 /// <summary>
 /// The movement keys and the view yaw as the world-space wish vector of a <c>MotionInput</c> (scope 2b: "the client turns
 /// yaw and keys into the world-space wish vector, so the server does no trigonometry"). East is +x, north is +y, the unit
@@ -18,22 +21,31 @@ public static class MoveWish
     /// <summary>The wish of <paramref name="keys"/> (opposite keys cancel, as tg's own sanity check does) for a view facing <paramref name="godotYawRadians"/>: east and north components, together at most 1 long.</summary>
     public static (float East, float North) FromKeys(MoveKeys keys, double godotYawRadians)
     {
-        keys = ViewInput.Cancel(keys);
+        (float east, float north, _) = Fly(new FlightKeys(keys & ~(MoveKeys.Up | MoveKeys.Down), godotYawRadians, 0));
+        return (east, north);
+    }
+
+    /// <summary>
+    /// The wish of one who flies, as a free camera's: forward goes where the view looks, up and down too, and the up and down keys go straight up and down. East, north and up
+    /// components, together at most 1 long.
+    /// </summary>
+    public static (float East, float North, float Up) Fly(in FlightKeys flight)
+    {
+        MoveKeys keys = ViewInput.Cancel(flight.Keys);
         double forward = ((keys & MoveKeys.Forward) != 0 ? 1 : 0) - ((keys & MoveKeys.Back) != 0 ? 1 : 0);
         double right = ((keys & MoveKeys.Right) != 0 ? 1 : 0) - ((keys & MoveKeys.Left) != 0 ? 1 : 0);
-        if (forward == 0 && right == 0)
-            return (0f, 0f);
-        double sin = Math.Sin(godotYawRadians), cos = Math.Cos(godotYawRadians);
+        double up = ((keys & MoveKeys.Up) != 0 ? 1 : 0) - ((keys & MoveKeys.Down) != 0 ? 1 : 0);
+        double sin = Math.Sin(flight.GodotYaw), cos = Math.Cos(flight.GodotYaw), pitch = Math.Clamp(flight.Pitch, -Math.PI / 2, Math.PI / 2);
+        double level = forward * Math.Cos(pitch);
         // Facing: (-sin, cos) in (east, north); to its right: (cos, sin).
-        double east = -sin * forward + cos * right;
-        double north = cos * forward + sin * right;
-        double length = Math.Sqrt(east * east + north * north);
-        if (length > 1.0)
-        {
-            east /= length;
-            north /= length;
-        }
-        return ((float)east, (float)north);
+        return AtMostOne(-sin * level + cos * right, cos * level + sin * right, up + forward * Math.Sin(pitch));
+    }
+
+    /// <summary>A wish no longer than 1.</summary>
+    internal static (float East, float North, float Up) AtMostOne(double east, double north, double up)
+    {
+        double length = Math.Max(1.0, Math.Sqrt(east * east + north * north + up * up));
+        return ((float)(east / length), (float)(north / length), (float)(up / length));
     }
 
     /// <summary>A component of the wish in -1 to 1 as the wire's <c>sbyte</c> (-127 to 127).</summary>
@@ -79,44 +91,35 @@ public sealed class WishIntegrator
 {
     private double _east;
     private double _north;
+    private double _up;
 
     /// <summary>Adds a wish held for <paramref name="seconds"/>.</summary>
-    public void Add(float east, float north, double seconds)
+    public void Add((float East, float North, float Up) wish, double seconds)
     {
         if (seconds <= 0)
             return;
-        _east += east * seconds;
-        _north += north * seconds;
+        _east += wish.East * seconds;
+        _north += wish.North * seconds;
+        _up += wish.Up * seconds;
     }
 
     /// <summary>The integral so far over <paramref name="periodSeconds"/> (the tick's length at the clock's rate), at most one long, as the wire's components.</summary>
-    public (sbyte East, sbyte North) Peek(double periodSeconds)
+    public (sbyte East, sbyte North, sbyte Up) Peek(double periodSeconds)
     {
-        (float east, float north) = Average(periodSeconds);
-        return (MoveWish.ToWire(east), MoveWish.ToWire(north));
+        (float east, float north, float up) = Average(periodSeconds);
+        return (MoveWish.ToWire(east), MoveWish.ToWire(north), MoveWish.ToWire(up));
     }
 
     /// <summary>As <see cref="Peek"/>, in -1 to 1.</summary>
-    public (float East, float North) Average(double periodSeconds)
-    {
-        if (periodSeconds <= 0)
-            return (0f, 0f);
-        double east = _east / periodSeconds, north = _north / periodSeconds;
-        double length = Math.Sqrt(east * east + north * north);
-        if (length > 1.0)
-        {
-            east /= length;
-            north /= length;
-        }
-        return ((float)east, (float)north);
-    }
+    public (float East, float North, float Up) Average(double periodSeconds)
+        => periodSeconds <= 0 ? default : MoveWish.AtMostOne(_east / periodSeconds, _north / periodSeconds, _up / periodSeconds);
 
     /// <summary>The frame's wish for a tick of <paramref name="periodSeconds"/>, and a fresh start.</summary>
-    public (sbyte East, sbyte North) Take(double periodSeconds)
+    public (sbyte East, sbyte North, sbyte Up) Take(double periodSeconds)
     {
-        (sbyte east, sbyte north) = Peek(periodSeconds);
+        (sbyte East, sbyte North, sbyte Up) wish = Peek(periodSeconds);
         Reset();
-        return (east, north);
+        return wish;
     }
 
     /// <summary>Forgets what was added.</summary>
@@ -124,5 +127,6 @@ public sealed class WishIntegrator
     {
         _east = 0;
         _north = 0;
+        _up = 0;
     }
 }

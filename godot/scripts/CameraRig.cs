@@ -166,6 +166,25 @@ public partial class CameraRig : Node3D
         return (max, Mathf.Max(soft, max - OrbitComfortLead));
     }
 
+    // How high the room over the feet is, up to most: to within 2 cm, so the view does not tremble.
+    private float RoomOver(Vector3 feet, float most)
+    {
+        const float Step = 0.1f;
+        for (float up = Step; OrbitBlocked != null && up < most + Step; up += Step)
+        {
+            if (!OrbitBlocked(feet + new Vector3(0, up, 0)))
+                continue;
+            float open = up - Step;
+            if (open <= 0f)
+                break; // the feet are in a wall or a shut door: no ceiling to stay under
+            for (float part = Step / 2; part > 0.01f; part /= 2)
+                if (!OrbitBlocked(feet + new Vector3(0, open + part, 0)))
+                    open += part;
+            return open;
+        }
+        return float.PositiveInfinity;
+    }
+
     // Only a blocked prone origin needs a search. Keep the probe callback out of the normal frame path.
     private float ProneClearFraction(Vector3 centre, Vector3 look, Vector3 back, float fromMob)
         => OrbitFraming.ClearFraction(t => OrbitProbeBlocked(centre.Lerp(look, t) + back * Mathf.Min(fromMob * t, OrbitDistance), OrbitProbe, true));
@@ -309,10 +328,12 @@ public partial class CameraRig : Node3D
                 // a body taller than a human (the xenomorph queen, DV1713) is looked at about its own head, as high over the human's look as its eye is
                 if (patient == null)
                     lookHeight += Mathf.Max(0f, up - TileSpace.EyeHeight);
-                Vector3 ahead = new Basis(Vector3.Up, Yaw) * new Vector3(0, 0, -lead);
-                // under a low ceiling over the mob the look point comes down below it, so the camera is not started inside it
+                // under a low ceiling over the mob the look point comes nearer and down, so the camera is not started inside it
+                if (!steadyOrbit && patient == null)
+                    (lead, lookHeight) = OrbitFraming.Under(RoomOver(ownFeet, OrbitFraming.RoomNeeded(down, lead, lookHeight)), down, lead, lookHeight);
                 for (int i = 0; !steadyOrbit && i < 40 && lookHeight > 0.3f && OrbitBlocked?.Invoke(ownFeet + new Vector3(0, lookHeight + OrbitProbe, 0)) == true; i++)
                     lookHeight -= 0.05f;
+                Vector3 ahead = new Basis(Vector3.Up, Yaw) * new Vector3(0, 0, -lead);
                 // and the side offset comes in where a wall stands beside the mob, so the line does not start in it
                 Vector3 side = GlobalTransform.Basis.X;
                 for (int i = 0; !steadyOrbit && i < 40 && Mathf.Abs(shoulder) > 0.01f && OrbitBlocked?.Invoke(ownFeet + new Vector3(0, lookHeight, 0) + side * (shoulder + Mathf.Sign(shoulder) * OrbitProbe)) == true; i++)

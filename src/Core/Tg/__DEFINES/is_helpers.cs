@@ -456,7 +456,7 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/is_helpers.dm:102  #define istransparentturf(A) (HAS_TRAIT(A, TURF_Z_TRANSPARENT_TRAIT)) (M4b audio slice 1: playsound)
     public static bool istransparentturf(object A)
     {
-        return (HAS_TRAIT(A, TURF_Z_TRANSPARENT_TRAIT));
+        return HAS_TRAIT(A, TURF_Z_TRANSPARENT_TRAIT) || A is turf_open_space { OpensDown: true }; // DEVIATION(DV2019)
     }
 
     // tg: code/__DEFINES/is_helpers.dm:250  #define isnewplayer(A) (istype(A, /mob/dead/new_player)) (M4b audio slice 1: sound_to_playing_players)

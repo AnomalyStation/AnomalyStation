@@ -46,7 +46,7 @@ public partial class obj_effect_portal : obj_effect
 
     // Prevents portals spawned by jaunter/handtele from floating into space when relocated to an adjacent tile.
     // tg: code/game/objects/effects/portals.dm:68
-    public override DmTask<object> newtonian_move(object inertia_angle = null, float? instant = null, float? start_delay = null, float? drift_force = null, object controlled_cap = null, float? force_loop = null) => DmTask<object>.FromResult(TRUE);
+    public override DmTask<object> newtonian_move(object inertia_angle = null, float? instant = null, float? start_delay = null, float? drift_force = null, object controlled_cap = null, float? force_loop = null, float dm_rise = 0f) => DmTask<object>.FromResult(TRUE);
 
     // tg: code/game/objects/effects/portals.dm:71
     public override async DmTask<object> item_interaction(mob_living user = null, obj_item tool = null, DmList modifiers = null, params object[] __extra)

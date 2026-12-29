@@ -210,21 +210,21 @@ public enum PlayAction : ushort // D430: tg's keybinding datums are actions past
     PushToTalkTyping,
 
     /// <summary>
-    /// D325, DV422 (the owner, 2026-11-13): tg's <c>/datum/keybinding/movement/zlevel_upwards</c> [Space]: <c>mob.up()</c> for a ghost, the AI, a
-    /// flyer, a jetpack without gravity, one on a ladder. Otherwise it holds throw mode except in SS14 faithful (DV1091).
+    /// Held, straight up for one who flies: a ghost, the AI's eye, one with wings, one without weight [Space; PageUp in Classic TG]. A press takes the ladder one is at (tg's
+    /// <c>/datum/keybinding/movement/zlevel_upwards</c>), and with <see cref="PlayOptions.UpKeyClimbs"/> climbs.
     /// </summary>
-    MoveUpLevel,
+    MoveUp,
 
     /// <summary>
-    /// D325, DV422: tg's <c>zlevel_downwards</c> [Ctrl]: <c>mob.down()</c> for the same mobs. Ctrl alone acts when it is let go with nothing
-    /// else pressed meanwhile (<see cref="ModifierTap"/>), so Ctrl+Q and Ctrl+left click do not also go down a level.
+    /// Held, straight down for one who flies [Ctrl; PageDown in Classic TG]; a press goes down the ladder one is at (tg's <c>zlevel_downwards</c>). Ctrl begins many other
+    /// presses, so it counts only alone: as held after a moment, as a press when it is let go sooner (<see cref="ModifierTap"/>).
     /// </summary>
-    MoveDownLevel,
+    MoveDown,
 
     /// <summary>
     /// DEVIATION(DV1755): starts tg's climb on the table, rail or crate the crosshair points at, as the wheel's Climb does (<see cref="ClimbKey"/>)
-    /// [Shift+Space; none in Classic TG, as tg has no climb key]. Where the key without Shift is the up-a-level key, it is that key's press when the mob
-    /// changes level or there is nothing to climb.
+    /// [Shift+Space; none in Classic TG, as tg has no climb key]. Where the key without Shift is the up key, it is that key's press when the mob
+    /// flies, is at a ladder or has nothing to climb.
     /// </summary>
     Climb,
 
@@ -416,7 +416,7 @@ public sealed class KeyBindings
     /// <summary>
     /// The default layout (ui-overhaul.md section 3): tg's own default keys (<c>code/datums/keybinding</c>) wherever the port has the action and the key is
     /// free: U rests, C switches walk and run (a toggle), R throws at the crosshair on the press, E quick equips, Y, M and O the radio, me and OOC, G gives,
-    /// held Shift shows the pet commands. The port's own keys stay where tg's would clash: Space and Ctrl change level (PageUp and PageDown too), Ctrl+E
+    /// held Shift shows the pet commands. The port's own keys stay where tg's would clash: Space and Ctrl fly up and down, Ctrl+E
     /// world interact, Shift+G crafting, Shift+M navigate, J the emote wheel, L the language menu, the numpad the hotbar, Alt push to talk while typing.
     /// </summary>
     public static KeyBindings Defaults()
@@ -469,8 +469,8 @@ public sealed class KeyBindings
         b.Set(PlayAction.Inventory, "I");
         b.Set(PlayAction.PushToTalk, "N");
         b.Set(PlayAction.PushToTalkTyping, "Alt");
-        b.Set(PlayAction.MoveUpLevel, "Space", "Pageup");
-        b.Set(PlayAction.MoveDownLevel, "Ctrl", "Pagedown");
+        b.Set(PlayAction.MoveUp, "Space");
+        b.Set(PlayAction.MoveDown, "Ctrl");
         b.Set(TgKeybindings.ActionOf("Give_Item"), "G");
         b.Set(TgKeybindings.ActionOf("look down"), "Semicolon"); // look up stays unbound: L is the language menu
         b.Set(TgKeybindings.ActionOf("drop_item_specific"), "Ctrl_X");
@@ -547,8 +547,6 @@ public sealed class KeyBindings
         b.Claim(PlayAction.Navigate, "M");
         b.Claim(PlayAction.ViewPetCommands, "J");
         b.Claim(PlayAction.CloseWindows, "Shift_Escape"); // WindowCloseAll
-        b.Claim(PlayAction.MoveUpLevel, "Space");
-        b.Claim(PlayAction.MoveDownLevel, "Ctrl");
         b.Unbind(TgKeybindings.ActionOf("drop_item_specific"));
         b.Claim(PlayAction.MoveForward, "W");
         b.Claim(PlayAction.MoveBack, "S");
@@ -581,15 +579,15 @@ public sealed class KeyBindings
 
     /// <summary>
     /// DEVIATION(DV720): the Classic TG preset: the default layout (tg's keys already where the port has the action) and tg's keys where the default keeps
-    /// the port's own: PageUp and PageDown alone change level with Space held for throw mode, Home alone closes the windows, K the scoreboard, and tg's
+    /// the port's own: PageUp and PageDown fly up and down, Space being held for throw mode, Home alone closes the windows, K the scoreboard, and tg's
     /// datums with no client action of their own on tg's keys (the keypad targets, L looks up, Alt blocks movement, the admin keys on Shift and the F key),
     /// which takes L from the language menu and the keypad from the hotbar.
     /// </summary>
     public static KeyBindings ClassicTg()
     {
         KeyBindings b = Defaults(); // tg's keys already, where the port has the action and tg's key is free
-        b.Claim(PlayAction.MoveUpLevel, "Pageup");
-        b.Claim(PlayAction.MoveDownLevel, "Pagedown");
+        b.Claim(PlayAction.MoveUp, "Pageup");
+        b.Claim(PlayAction.MoveDown, "Pagedown");
         b.Claim(PlayAction.HoldThrow, "Space");
         b.Unbind(PlayAction.Climb); // DV1755: tg has no climb key (its keybinding datums name none); listed in Settings for the player to bind
         b.Claim(PlayAction.CloseWindows, "Home");
@@ -897,13 +895,15 @@ public sealed class KeyBindings
     }
 
     /// <summary>
-    /// M4a (risk 11): the ids M2's option files and <c>--bind</c> arguments use for the two actions that were renamed; they still read, and the file
-    /// is written with the new ids from then on.
+    /// The ids older option files and <c>--bind</c> arguments use for actions that were renamed; they still read, and the file is written with the new
+    /// ids from then on.
     /// </summary>
     public static readonly IReadOnlyDictionary<string, PlayAction> LegacyIds = new Dictionary<string, PlayAction>
     {
         ["help"] = PlayAction.PrimaryClick,
         ["shove"] = PlayAction.SecondaryClick,
+        ["move_up_level"] = PlayAction.MoveUp,
+        ["move_down_level"] = PlayAction.MoveDown,
     };
 
     /// <summary>The ids of actions the client no longer has, which an old options file may still name: read and ignored (slice E: the give key; the readout panel's key, gone with the panel, D184; the chat window's own key, as the window is always there and T types in it).</summary>
@@ -988,8 +988,8 @@ public sealed class KeyBindings
         PlayAction.Fullscreen => Tx.fullscreen.Text,
         PlayAction.PushToTalk => Tx.push_to_talk_speech_to_text.Text,
         PlayAction.PushToTalkTyping => Tx.push_to_talk_while_typing_in_the.Text,
-        PlayAction.MoveUpLevel => Tx.up_a_level_flying.Text,
-        PlayAction.MoveDownLevel => Tx.down_a_level_flying.Text,
+        PlayAction.MoveUp => Tx.fly_up_or_climb_a_ladder.Text,
+        PlayAction.MoveDown => Tx.fly_down_or_go_down_a_ladder.Text,
         PlayAction.Climb => Tx.climb_what_the_crosshair_points_at_a.Text,
         PlayAction.Pull => Tx.pull_what_the_crosshair_points_at.Text,
         PlayAction.Scoreboard => Tx.scoreboard_deathmatch_while_held.Text,
@@ -1470,7 +1470,7 @@ public sealed class PlayOptions
     private bool _upKeyClimbs, _upKeyClimbsByHand;
 
     /// <summary>
-    /// DEVIATION(DV1755): the up-a-level key (Space) climbs the climbable thing the crosshair points at when the mob would not change level
+    /// DEVIATION(DV1755): the up key (Space) climbs the climbable thing the crosshair points at when the mob neither flies nor is at a ladder
     /// (<see cref="ClimbKey.UpKeyClimbs"/>); otherwise it does what it does without the switch. On with SS14 faithful, off with the default
     /// preset and Classic TG, unless the player set it by hand.
     /// </summary>
@@ -1826,10 +1826,10 @@ public sealed class PlayOptions
         if (ReadVersion < 5)
         {
             // DV422: the level keys move from PageUp and PageDown to Space and Ctrl (Space leaves hold throw mode), pulling to H
-            if (IsOnly(PlayAction.MoveUpLevel, "Pageup") && (IsOnly(PlayAction.HoldThrow, "Space") || Bindings.ActionOf("Space") == null))
-                Bindings.Claim(PlayAction.MoveUpLevel, "Space");
-            if (IsOnly(PlayAction.MoveDownLevel, "Pagedown") && Bindings.ActionOf("Ctrl") == null)
-                Bindings.Set(PlayAction.MoveDownLevel, "Ctrl");
+            if (IsOnly(PlayAction.MoveUp, "Pageup") && (IsOnly(PlayAction.HoldThrow, "Space") || Bindings.ActionOf("Space") == null))
+                Bindings.Claim(PlayAction.MoveUp, "Space");
+            if (IsOnly(PlayAction.MoveDown, "Pagedown") && Bindings.ActionOf("Ctrl") == null)
+                Bindings.Set(PlayAction.MoveDown, "Ctrl");
             if (Bindings.KeysOf(PlayAction.Pull).Count == 0 && Bindings.Has(PlayAction.StopPulling, "H"))
                 Bindings.Claim(PlayAction.Pull, "H");
         }

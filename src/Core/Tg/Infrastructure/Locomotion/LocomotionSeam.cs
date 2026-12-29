@@ -153,7 +153,8 @@ public static partial class LocomotionSeam
     {
         World world = World.CurrentOrNull;
         return mob != null && world != null && Seam.Of(world).Capsules.TryGetValue(mob.dm_id, out Capsule c) && ReferenceEquals(c.Mob, mob)
-            && c.Framed && WishDir(c.Frame.MoveX, c.Frame.MoveY) != MotionDir.None && c.NextParams.CanMove;
+            && c.Framed && WishDir(in c.Frame, FliesItself(Seam.Of(world), c.Mob)) is var dir and not MotionDir.None && c.NextParams.CanMove
+            && (!c.NextParams.SteersByHandhold || Waiting.NoSleep(mob.get_spacemove_backup((float)dir, Dm.FALSE)) != null);
     }
 
     /// <summary>
@@ -353,21 +354,6 @@ public static partial class LocomotionSeam
 
     /// <summary>tg's <c>pass_flags</c> of a mob, for its motion parameters: the things that have one of them in their <c>pass_flags_self</c> are not in its way.</summary>
     internal static ushort PassesOf(mob_living mob) => (ushort)(int)mob.pass_flags;
-
-    /// <summary>DV915: whether an airlock or a windoor stands on the tile (x, y, z) (<see cref="ICollisionView.DoorAt"/>). Outside the map: false.</summary>
-    public static bool DoorAt(World world, int x, int y, int z)
-    {
-        ArgumentNullException.ThrowIfNull(world);
-        turf cell = MapView.TurfAt(world, x, y, z);
-        if (cell == null)
-            return false;
-        foreach (atom thing in cell.dm_held)
-        {
-            if (thing is obj_machinery_door_airlock or obj_machinery_door_window)
-                return true;
-        }
-        return false;
-    }
 
     /// <summary>DV397: whether a ladder stands on the tile (x, y, z): its rails block capsules (<see cref="LadderBody"/>); one linked to nothing lies flat and blocks nothing. Outside the map: false.</summary>
     public static bool LadderAt(World world, int x, int y, int z)

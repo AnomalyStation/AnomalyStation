@@ -581,17 +581,27 @@ public sealed partial class ReplicaWorld
 
         public int LevelHeight => _world.LevelHeight;
 
+        public bool IsLinkedBelow(int z) => _world.IsLinkedBelow(z);
+
         public WalkTile ShapeAt(int x, int y, int z) { (x, y) = At(x, y, z); return _world.ShapeAt(x, y, z); }
 
-        public bool IsHandhold(int x, int y, int z) { (x, y) = At(x, y, z); return _world.IsSolid(x, y, z) || _world.IsLattice(x, y, z); }
+        public bool IsHandhold(int x, int y, int z)
+        {
+            (x, y) = At(x, y, z);
+            return !_world.IsOutsideMap(x, y, z) && (_world.IsSolid(x, y, z) || _world.FacesOf(x, y, z) != TileEdges.None || _world.IsLattice(x, y, z));
+        }
+
+        public bool HoldsAhead(int x, int y, int z)
+        {
+            (x, y) = At(x, y, z);
+            return _world.TurfTypeAt(x, y, z)?.StartsWith("/turf/closed", StringComparison.Ordinal) == true || _world.IsLattice(x, y, z);
+        }
 
         public TileEdges EdgesOf(int x, int y, int z) { (x, y) = At(x, y, z); return _world.FacesOf(x, y, z); }
 
         public bool OnLift(int x, int y, int z) { (x, y) = At(x, y, z); return _world.LiftAt(x, y, z); }
 
         public bool LadderAt(int x, int y, int z) { (x, y) = At(x, y, z); return _world.LadderAt(x, y, z); }
-
-        public bool DoorAt(int x, int y, int z) { (x, y) = At(x, y, z); return _world.DoorAt(x, y, z); }
 
         public (int Dx, int Dy) TramCarry(int x, int y, int z) => _frameTick == long.MinValue ? (0, 0) : _world.TramCarry(x, y, z, _frameTick);
 

@@ -85,6 +85,8 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
             atom_movable backup = backup_found as atom_movable;
             if (backup == null || !Dm.truthy(movement_dir) || Dm.truthy(backup.anchored) || Dm.truthy(continuous_move)) //get_spacemove_backup() already checks if a returned turf is solid, so we can just go
                 return TRUE;
+            if (Dm.truthy(Dm.bitand(movement_dir, Dm.bitor(UP, DOWN)))) // DEVIATION(DV2020): (what floats beside it stays where it is)
+                return TRUE;
             last_pushoff = world.time;
             if (Dm.truthy(await backup.newtonian_move(dir2angle(REVERSE_DIR(Dm.num(movement_dir))), instant: TRUE)))
             {

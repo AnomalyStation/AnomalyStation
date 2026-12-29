@@ -233,7 +233,7 @@ public static partial class LocomotionSeam
             FollowMech(seam, m);
             ForgetOldMechContacts(m, world.Tick);
             MotionInput frame = m.Driver != null && seam.Capsules.TryGetValue(m.Driver.dm_id, out Capsule pilot) ? pilot.Frame : MotionInput.Idle(0, m.State.Yaw);
-            byte wishDir = WishDir(frame.MoveX, frame.MoveY);
+            byte wishDir = WishDir(in frame, Floats(mech));
             bool mayDrive = m.Driver != null && mech.capsule_may_drive();
 
             if (mech.loc is not turf)
@@ -293,10 +293,11 @@ public static partial class LocomotionSeam
             var events = new MotionEvents();
             int fromX = m.State.X, fromY = m.State.Y;
             ushort yawBefore = m.State.Yaw;
+            int level = m.State.Z;
             MotionStep.Step(ref m.State, in frame, in parameters, seam.View, events, m.Id);
             if (!turns)
                 m.State.Yaw = yawBefore; // the replicated yaw is the armour's; a prediction steps its own view's, and only the position is reconciled
-            await ApplyMechEvents(world, seam, m, events, parameters, MovedDir(m.State.X - fromX, m.State.Y - fromY, wishDir), flows);
+            await ApplyMechEvents(world, seam, m, events, parameters, MovedDir(m.State.X - fromX, m.State.Y - fromY, wishDir), flows, level);
             if (QDELETED(mech))
                 return;
             if (!m.State.Slide.Active)
@@ -309,7 +310,10 @@ public static partial class LocomotionSeam
                     mech.play_stepsound();
                 }
             }
-            await Falls(world, seam, m.Fall, mech, m.State);
+            if (events.Flies)
+                m.Fall.Clear();
+            else
+                await Falls(world, seam, m.Fall, mech, m.State);
             if (QDELETED(mech))
                 return;
             FollowMech(seam, m);
@@ -339,11 +343,10 @@ public static partial class LocomotionSeam
     }
 
     // As ApplyEvents for a mob: a crossing is tg's Move, a refused one clamps the capsule back; a press is the Bump of the thing in its way
-    // (doors open by the occupants' access, try_bumpsmash); a contact is the Bump tg's dense mech gives a body in its way.
-    private static async DmTask ApplyMechEvents(World world, Seam seam, MechCapsule m, MotionEvents events, MotionParams parameters, byte movingDir, bool flows)
+    // (doors open by the occupants' access, try_bumpsmash); a contact is the Bump tg's dense mech gives a body in its way. z: the level the step began on.
+    private static async DmTask ApplyMechEvents(World world, Seam seam, MechCapsule m, MotionEvents events, MotionParams parameters, byte movingDir, bool flows, int z)
     {
         obj_vehicle_sealed_mecha mech = m.Mech;
-        int z = m.State.Z;
         bool moving = true;
         mech.capsule_bump_dir = movingDir;
         atom_movable[] pressed = PressedThings(world, events, z);
@@ -373,6 +376,15 @@ public static partial class LocomotionSeam
                         if (MechStandsOn(mech, x, y, z))
                             MotionStep.ClampToTile(ref m.State, e.FromX, e.FromY, m.Lean.Leans ? 0f : MotionMath.MechRadius);
                     }
+                    break;
+                }
+                case MotionEventKind.Level:
+                {
+                    (int x, int y) = m.Lean.Of(e.FromX, e.FromY);
+                    int next = LevelBeyond(z, e.Dir);
+                    moving &= MechStandsOn(mech, x, y, z);
+                    if (moving && await FlyLevel(mech, locate(e.FromX, e.FromY, z), locate(e.FromX, e.FromY, next), e.Dir))
+                        (z, m.Lean) = (next, default);
                     break;
                 }
                 case MotionEventKind.Pressing:
@@ -405,8 +417,10 @@ public static partial class LocomotionSeam
                 }
             }
         }
-        if (!QDELETED(mech))
-            mech.capsule_bump_dir = 0;
+        if (QDELETED(mech))
+            return;
+        mech.capsule_bump_dir = 0;
+        HoldOnLevel(seam, ref m.State, mech, z);
     }
 
     private static bool MechStandsOn(obj_vehicle_sealed_mecha mech, int x, int y, int z)

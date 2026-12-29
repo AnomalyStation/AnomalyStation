@@ -138,8 +138,7 @@ public partial class obj_effect_dummy_phased_mob : obj_effect_dummy
     {
         if (movedelay > world.time || !Dm.truthy(direction))
             return null;
-        // shortcut: get_step_multiz's UP and DOWN need multi-z (one level on the maps run today), upgrade with multi-z
-        turf newloc = get_step(this, Dm.num(direction)) as turf;
+        turf newloc = get_step_multiz(this, direction) as turf;
         if (newloc == null)
             return null;
         area destination_area = newloc.loc as area;

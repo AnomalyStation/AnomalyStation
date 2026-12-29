@@ -98,35 +98,20 @@ public static partial class ClientSeam
             EmotePanel(player);
         else if (down && code == 14)
             OpenMessenger(player);
-        else if (code is 17 or 18)
-            LevelKey(player, code == 17, down);
+        else if (down && code is 17 or 18)
+            LevelKey(player, code == 17);
         else if (code == 19)
             datum_deathmatch_scoreboard.Current?.Hold(player, down); // DV585: version 93's scoreboard key
     }
 
-    // DEVIATION(DV422): Space and Ctrl are tg's Move Upwards and Move Downwards (version 83) for a mob that can change level, and do nothing for
-    // any other (DV1091: Space never holds throw mode; throwing has its own keys).
-    private static void LevelKey(client player, bool up, bool down)
+    // DEVIATION(DV422): a press of Space or Ctrl is tg's Move Upwards or Move Downwards for one at a ladder and one who crawls through pipes, and nothing for any other: one who
+    // flies goes up and down by its wish (DV2020), and throwing has its own keys (DV1091).
+    private static void LevelKey(client player, bool up)
     {
-        if (!player.dm_connected || player.gc_destroyed != null || player.mob == null)
+        if (!player.dm_connected || player.gc_destroyed != null || player.mob is not mob_living { remote_control: null, incorporeal_move: 0 } who)
             return;
-        if (down && ChangesLevel(player.mob))
+        if (who.loc is obj_machinery_atmospherics || who.loc is turf here && Dm.locate<obj_structure_ladder>(here) != null)
             PressKeybinding(player, up ? typeof(datum_keybinding_movement_zlevel_upwards) : typeof(datum_keybinding_movement_zlevel_downwards));
-    }
-
-    /// <summary>
-    /// DV422: whether <paramref name="who"/> changes level by tg's up and down rather than by stairs, ladders and lifts alone: a ghost, an eye, the
-    /// AI (its eye), a mob steering an eye, an incorporeal one, one on a ladder (tg's up climbs it), a flying or floating one, or one without gravity.
-    /// </summary>
-    public static bool ChangesLevel(mob who)
-    {
-        if (who is mob_dead_observer or mob_eye or mob_living_silicon_ai || who.remote_control != null)
-            return true;
-        if (who is mob_living living && Dm.truthy(living.incorporeal_move))
-            return true;
-        if (who.loc is not turf here)
-            return false;
-        return Dm.locate<obj_structure_ladder>(here) != null || Dm.truthy(Dm.bitand(who.movement_type, Dm.bitor(FLYING, FLOATING))) || !Dm.truthy(who.has_gravity());
     }
 
     // Version 40 (M9 slice E, D251): code 14 is the big chat window's Message button: the messenger of the PDA the player carries opens

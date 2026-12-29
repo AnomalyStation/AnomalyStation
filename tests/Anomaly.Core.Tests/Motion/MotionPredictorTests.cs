@@ -18,7 +18,7 @@ public class MotionPredictorTests
         start.Driver = MotionDriver.ZeroG;
         var predictor = new MotionPredictor(start);
         var view = new GridView();
-        MotionParams parameters = MotionParams.DefaultRun with { DriftX = 26 };
+        MotionParams parameters = MotionParams.DefaultRun with { DriftX = 26, InertiaTilesPerTick = 0.1f };
         predictor.Push(0, 12, 0, MotionInputFlags.None, parameters, view);
         Assert.Equal((short)0, predictor.PredictedParams.DriftX);
         Assert.Equal((short)26, predictor.PredictedParams.DriftY);
@@ -39,9 +39,9 @@ public class MotionPredictorTests
         MotionState start = MotionState.AtTile(10, 10, 1);
         start.Driver = MotionDriver.ZeroG;
         var view = new GridView();
-        // protocol version 51 (DV177): no drift yet; the server's impulse speed starts one along the push
+        // no drift yet; the server's push speed starts one along the push
         var predictor = new MotionPredictor(start);
-        MotionParams parameters = MotionParams.DefaultRun with { ImpulseSpeed = 38 };
+        MotionParams parameters = MotionParams.DefaultRun with { InertiaTilesPerTick = 38f / 256 };
         predictor.Push(12, 0, 0, MotionInputFlags.None, parameters, view);
         Assert.Equal(((short)38, (short)0), (predictor.PredictedParams.DriftX, predictor.PredictedParams.DriftY));
         int pushed = predictor.Predicted.X;

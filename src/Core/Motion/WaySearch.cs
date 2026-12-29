@@ -25,7 +25,8 @@ public readonly record struct WayPoint(int X, int Y, int Z, WayKind Kind = WayKi
 /// <param name="Until">So many subunits before the point it ends, with nothing in between.</param>
 /// <param name="Near">So near is enough, whatever is in between; 0: it is not.</param>
 /// <param name="Filled">The tile the goal fills itself: what is on it is not in the way.</param>
-public readonly record struct WayGoal(int X, int Y, int Z, int Until = 0, int Near = 0, (int X, int Y)? Filled = null);
+/// <param name="Height">How high over the floor it is, for one that flies.</param>
+public readonly record struct WayGoal(int X, int Y, int Z, int Until = 0, int Near = 0, (int X, int Y)? Filled = null, int Height = 0);
 
 /// <summary>Who looks for a way.</summary>
 public interface IWayfarer
@@ -180,22 +181,34 @@ public sealed class WaySearch
             return true;
         if (far - _goal.Until > 2 * Tile)
             return false;
-        return on = IsStraight(_view, _who, node.X, node.Y, z, node.From == 0 ? _startHeight : 0, _goal, in _body);
+        return on = IsStraight(_view, _who, node.X, node.Y, z, node.From == 0 ? _startHeight : 0, _goal, in _body, out _);
     }
 
-    /// <summary>Whether a body gets straight from a point to the goal: past everything solid, and only over tiles it may enter.</summary>
-    public static bool IsStraight(ICollisionView view, IWayfarer who, int x, int y, int z, int height, in WayGoal goal, in MotionParams body)
+    /// <summary>
+    /// Whether a body gets straight from a point to the goal: past everything solid, and only over tiles it may enter. One that flies gets to the goal's height on the way, on
+    /// another level too; where that is not free it may still get there at the height it has (<paramref name="level"/>).
+    /// </summary>
+    public static bool IsStraight(ICollisionView view, IWayfarer who, int x, int y, int z, int height, in WayGoal goal, in MotionParams body, out bool level)
+    {
+        level = false;
+        if (who.Flies && (goal.Z != z || goal.Height != height) && IsStraight(view, who, x, y, z, height, in goal, goal.Z, goal.Height, in body))
+            return true;
+        return goal.Z == z && IsStraight(view, who, x, y, z, height, in goal, z, height, in body) && (level = true);
+    }
+
+    private static bool IsStraight(ICollisionView view, IWayfarer who, int x, int y, int z, int height, in WayGoal goal, int endZ, int endHeight, in MotionParams body)
     {
         double east = goal.X - x, north = goal.Y - y, far = Math.Sqrt(east * east + north * north), share = far <= goal.Until ? 0 : (far - goal.Until) / far;
-        (int endX, int endY) = (x + (int)(east * share), y + (int)(north * share));
-        if (!MotionStep.IsFree(view, x, y, endX, endY, z, in body, goal.Filled, height))
+        (int endX, int endY, int rise) = (x + (int)(east * share), y + (int)(north * share), (endZ - z) * view.LevelHeight + endHeight - height);
+        if (!(who.Flies ? MotionStep.IsFree(view, x, y, z, height, endX, endY, endZ, endHeight, in body, goal.Filled) : MotionStep.IsFree(view, x, y, endX, endY, z, in body, goal.Filled, height)))
             return false;
-        (int X, int Y) tile = (MotionMath.TileOf(x), MotionMath.TileOf(y));
-        int steps = (int)Math.Ceiling(far * share / (Tile / 4));
+        (int X, int Y, int Z) tile = (MotionMath.TileOf(x), MotionMath.TileOf(y), z);
+        int steps = (int)Math.Ceiling(Math.Max(far * share, Math.Abs(rise)) / (Tile / 4));
         for (int i = 1; i <= steps; i++)
         {
-            (int X, int Y) now = (MotionMath.TileOf(x + (endX - x) * i / steps), MotionMath.TileOf(y + (endY - y) * i / steps));
-            if (now != tile && !(who.MayEnter(now.X, now.Y, z) && (who.Flies || !view.ShapeAt(now.X, now.Y, z).Open)))
+            (int X, int Y, int Z) now = (MotionMath.TileOf(x + (endX - x) * i / steps), MotionMath.TileOf(y + (endY - y) * i / steps),
+                rise == 0 ? z : z + (int)Math.Floor((height + rise * i / steps) / (double)view.LevelHeight));
+            if (now != tile && !(who.MayEnter(now.X, now.Y, now.Z) && (who.Flies || !view.ShapeAt(now.X, now.Y, now.Z).Open)))
                 return false;
             tile = now;
         }
@@ -263,9 +276,9 @@ public sealed class WaySearch
         }
         if (!_who.Flies)
             return;
-        if (_grid.ShapeAt(x, y, z).Open)
+        if (_grid.ShapeAt(x, y, z).Through)
             Onto(key, node, x, y, z - 1, WayKind.Flight, Tile);
-        if (_grid.ShapeAt(x, y, z + 1).Open)
+        if (_grid.ShapeAt(x, y, z + 1).Through)
             Onto(key, node, x, y, z + 1, WayKind.Flight, Tile);
     }
 

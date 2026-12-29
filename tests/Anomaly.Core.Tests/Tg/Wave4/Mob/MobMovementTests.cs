@@ -429,7 +429,7 @@ public class obj_test_mob_pusher : obj
     [NotHashed] public readonly List<string> pushed = new();
     [NotHashed] public object newtonian_result = TRUE;
 
-    public override async DmTask<object> newtonian_move(object inertia_angle = null, float? instant = null, float? start_delay = null, float? drift_force = null, object controlled_cap = null, float? force_loop = null)
+    public override async DmTask<object> newtonian_move(object inertia_angle = null, float? instant = null, float? start_delay = null, float? drift_force = null, object controlled_cap = null, float? force_loop = null, float dm_rise = 0f)
     {
         pushed.Add(Dm.str(inertia_angle) + " instant=" + Dm.str(instant));
         return newtonian_result;

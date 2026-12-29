@@ -45,9 +45,12 @@ internal sealed class T2Room
     private readonly Queue<Action> _commands = new();
     private uint _seq;
 
-    public T2Room(ulong seed = 91)
+    /// <param name="levels">How many levels the room has, one over the other, each with a floor.</param>
+    public T2Room(ulong seed = 91, int levels = 1)
     {
-        Room = TgToyRoom.Boot(Size, Size, seed: seed);
+        Room = TgToyRoom.Boot(Size, Size, levels, seed);
+        if (levels > 1)
+            In(() => TgToyRoom.LinkLevels(levels));
         DmWorldState.Of(World).NotTranslatedThrows = true;
         ClientSeam.SetHost(World, Host);
         In(() =>
@@ -117,18 +120,18 @@ internal sealed class T2Room
     }
 
     /// <summary>Sets the frame of the next tick for <paramref name="who"/> (the host's Motion command).</summary>
-    public void Frame(mob_living who, sbyte moveX, sbyte moveY, ushort yaw)
+    public void Frame(mob_living who, sbyte moveX, sbyte moveY, ushort yaw, sbyte up = 0)
     {
         uint seq = ++_seq;
-        Command(() => LocomotionSeam.SetFrame(who, new MotionInput(seq, moveX, moveY, yaw, MotionInputFlags.None)));
+        Command(() => LocomotionSeam.SetFrame(who, new MotionInput(seq, moveX, moveY, yaw, MotionInputFlags.None, up)));
     }
 
     /// <summary>Steps <paramref name="ticks"/> ticks with the same frame each tick.</summary>
-    public void Go(mob_living who, sbyte moveX, sbyte moveY, ushort yaw, int ticks = 1)
+    public void Go(mob_living who, sbyte moveX, sbyte moveY, ushort yaw, int ticks = 1, sbyte up = 0)
     {
         for (int i = 0; i < ticks; i++)
         {
-            Frame(who, moveX, moveY, yaw);
+            Frame(who, moveX, moveY, yaw, up);
             Step();
         }
     }

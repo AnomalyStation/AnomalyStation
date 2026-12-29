@@ -5,8 +5,8 @@ namespace Anomaly.Protocol;
 //   a mob other than the own mob (a ghost observing a player through his eyes, do_observe), else 0; sent when it changed (every
 //   Snapshot names it). The client's camera then looks from that mob (DV201).
 // - ActionKind.DblClick (MessagesV2.cs): BYOND's DblClick, the second press of a double click, with a mouse action's fields.
-// - The motion parameters end with [varuint push speed] (MotionParams.ImpulseSpeed, Codec.V2.cs): the drift a push from
-//   rest would start where it surely would, so the predictor starts it (DV177).
+// - The motion parameters' push speed, the drift a push would start where it surely would, so the predictor starts it (DV177;
+//   since version 132 MotionParams.InertiaTilesPerTick, Codec.V2.cs).
 
 public sealed partial class OwnBlock
 {

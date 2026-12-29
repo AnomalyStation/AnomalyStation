@@ -49,7 +49,8 @@ public partial class obj_item_ammo_casing : obj_item
 
         if (!Dm.truthy(tk_firing(user, fired_from)))
         {
-            await user.newtonian_move(get_angle(target, user), drift_force: newtonian_force);
+            LocomotionSeam.Thrust recoil = LocomotionSeam.RecoilOf(user, target, params2list(@params) as DmList);
+            await user.newtonian_move(recoil.Angle, drift_force: newtonian_force, dm_rise: recoil.Rise);
         }
         else if (ismovable(fired_from))
         {

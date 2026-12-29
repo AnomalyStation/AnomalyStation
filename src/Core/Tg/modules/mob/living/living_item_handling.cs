@@ -193,7 +193,8 @@ public partial class mob_living : mob
             drift_force *= 0.2f * NEWTONS + thrown_item.w_class * 0.4f * NEWTONS;
         }
 
-        await newtonian_move(get_angle(target, this), drift_force: drift_force);
+        LocomotionSeam.Thrust recoil = LocomotionSeam.RecoilOf(this, target);
+        await newtonian_move(recoil.Angle, drift_force: drift_force, dm_rise: recoil.Rise);
         await thrown_thing.safe_throw_at(target, thrown_thing.throw_range + extra_throw_range, max(1, thrown_thing.throw_speed + power_throw), this, null, null, null, move_force);
         return dot;
     }

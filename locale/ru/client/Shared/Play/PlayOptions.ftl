@@ -113,7 +113,7 @@ push-to-talk-speech-to-text = Говорить (распознавание ре�
 # machine draft
 push-to-talk-while-typing-in-the = Говорить при вводе в чате
 # machine draft
-down-a-level-flying = Вниз на уровень (полёт)
+fly-down-or-go-down-a-ladder = Лететь вниз или спуститься по лестнице
 # machine draft
 pull-what-the-crosshair-points-at = Тащить то, на что указывает прицел
 # machine draft
@@ -187,7 +187,7 @@ second-row-action-button = Кнопка действия второго ряда
 # machine draft
 chat-channel-wheel = Колесо каналов чата
 # machine draft
-up-a-level-flying = Уровень вверх (в полёте)
+fly-up-or-climb-a-ladder = Лететь вверх или подняться по лестнице
 # machine draft
 now-does-unbound = { $a1 } теперь отвечает за «{ $a2 }»; без этой клавиши теперь: { $a3 }.
 # machine draft

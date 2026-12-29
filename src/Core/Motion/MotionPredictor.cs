@@ -163,28 +163,16 @@ public sealed class MotionPredictor
     /// (the newest the server sent) and <paramref name="view"/>, rings the frame with the state after it, and returns the
     /// frame to send. A full ring drops its oldest frame (<see cref="PredictionCounters.Overflows"/>).
     /// </summary>
-    public MotionInput Push(sbyte moveX, sbyte moveY, ushort yaw, MotionInputFlags flags, in MotionParams parameters, ICollisionView view, MotionEvents events = null)
+    public MotionInput Push(sbyte moveX, sbyte moveY, ushort yaw, MotionInputFlags flags, in MotionParams parameters, ICollisionView view, MotionEvents events = null, sbyte moveZ = 0)
     {
         ArgumentNullException.ThrowIfNull(view);
-        var frame = new MotionInput(_nextSeq++, moveX, moveY, yaw, flags);
-        view.SteppingFrame = frame.Seq;
-        ApplyTramCarry(ref _predicted, view);
-        MotionParams stepParams = SpaceGateOf(in _predicted, in frame, InGravityOf(ref _predicted, UnblockedAt(frame.Seq, IntentAt(frame.Seq, in parameters))), view);
-        MotionState before = _predicted;
-        int firstEvent = events?.Count ?? 0;
+        var frame = new MotionInput(_nextSeq++, moveX, moveY, yaw, flags, moveZ);
         if (events == null)
         {
             events = _replayEvents;
             events.Clear();
         }
-        bool driftedBefore = events.Drifting; // a caller's events may hold earlier frames: this frame's drift alone decides its halt
-        events.Drifting = false;
-        MotionStep.Step(ref _predicted, in frame, in stepParams, view, events);
-        bool drifted = events.Drifting;
-        events.Drifting |= driftedBefore;
-        ApplyPushes(ref _predicted, in before, in frame, events, firstEvent, in stepParams, view);
-        MotionStep.ChangeLevel(ref _predicted, events, firstEvent, in stepParams, view);
-        PredictedParams = HaltAtHandhold(in _predicted, in stepParams, DriftAfterInput(before, _predicted, frame, parameters, view), drifted && !before.Flow.Active, frame.Seq, view);
+        PredictedParams = StepFrame(ref _predicted, in frame, in parameters, view, events);
         if (_count == _frames.Length)
         {
             _head = (_head + 1) % _frames.Length;
@@ -248,16 +236,8 @@ public sealed class MotionPredictor
         for (int i = 0; i < _count; i++)
         {
             int slot = (_head + i) % _frames.Length;
-            view.SteppingFrame = _frames[slot].Seq;
-            ApplyTramCarry(ref state, view);
-            MotionParams stepParams = SpaceGateOf(in state, in _frames[slot], InGravityOf(ref state, UnblockedAt(_frames[slot].Seq, IntentAt(_frames[slot].Seq, in replayParams))), view);
-            MotionState before = state;
-            MotionEvents events = _replayEvents;
-            events.Clear();
-            MotionStep.Step(ref state, in _frames[slot], in stepParams, view, events);
-            ApplyPushes(ref state, in before, in _frames[slot], events, 0, in stepParams, view);
-            MotionStep.ChangeLevel(ref state, events, 0, in stepParams, view);
-            replayParams = HaltAtHandhold(in state, in stepParams, DriftAfterInput(before, state, _frames[slot], replayParams, view), events.Drifting && !before.Flow.Active, _frames[slot].Seq, view);
+            _replayEvents.Clear();
+            replayParams = StepFrame(ref state, in _frames[slot], in replayParams, view, _replayEvents);
             _after[slot] = state;
         }
         view.SteppingFrame = _nextSeq - 1;
@@ -270,17 +250,17 @@ public sealed class MotionPredictor
             && MotionStep.RestHeight(view, climb.TargetX, climb.TargetY, authoritative.Z, in parameters) > authoritative.Height;
         // D325: an elevator's car moved its rider a level (tg's group_move on the lift's timer) or a ladder its climber: a carry, as a transit tube's
         bool lifted = old.Z != state.Z && (view.OnLift(state.TileX, state.TileY, state.Z) || view.OnLift(old.TileX, old.TileY, old.Z));
-        // DV422: a level up or down the same column (a flyer's or a ghost's level key, a hole that opened) is the server's move too; the predictor changes the level only on
-        // stairs and over a hole it knows, which its replay does as the server
-        bool column = old.Z != state.Z && Math.Abs(old.TileX - state.TileX) <= 1 && Math.Abs(old.TileY - state.TileY) <= 1;
+        // (how high in the world: a fall that one side made a tick before the other is a small error, a lift's or a ladder's level a whole one)
+        float eh = MotionMath.ToTiles(old.Height - state.Height + (old.Z - state.Z) * view.LevelHeight);
+        // a level up or down the same column is the server's move too (tg's zMove, a hole that opened), but not the one a body flew itself: there it is where it was, by its height
+        bool column = old.Z != state.Z && Math.Abs(old.TileX - state.TileX) <= 1 && Math.Abs(old.TileY - state.TileY) <= 1
+            && !(MathF.Abs(eh) < SnapAboveTiles / 2 && MotionStep.Flies(in state, in parameters));
         bool shoved = authoritative.Lurch is { Active: true, Shoves: true }; // DV2013
         bool carried = !parameters.CanMove || climbed || lifted || column || shoved; // only the server moves it: nothing the client could have predicted
         if (!SameBits(in old, in state) && !carried)
             _counters.Mismatches++;
         float ex = MotionMath.ToTiles(old.X - state.X);
         float ey = MotionMath.ToTiles(old.Y - state.Y);
-        // (how high in the world: a fall that one side made a tick before the other is a small error, a lift's or a ladder's level a whole one)
-        float eh = MotionMath.ToTiles(old.Height - state.Height + (old.Z - state.Z) * view.LevelHeight);
         float error = old.Z != state.Z && !(MathF.Abs(eh) < SnapAboveTiles / 2) ? float.PositiveInfinity : MathF.Sqrt(ex * ex + ey * ey + eh * eh);
         if (error > _counters.MaxErrorTiles && !float.IsInfinity(error) && !carried)
             _counters.MaxErrorTiles = error;
@@ -312,6 +292,30 @@ public sealed class MotionPredictor
             error = column ? 0f : SnapAboveTiles + 1f; // another level: a snap (no error shown, so no shake, for the server's move up or down a column)
         return new Reconciliation(ackedSeq, _count, error, kind);
     }
+
+    // One frame's step, new or made again, as the server's bridge makes it. The answer: the parameters for the frame after it, as far as the client can tell.
+    private MotionParams StepFrame(ref MotionState state, in MotionInput frame, in MotionParams parameters, ICollisionView view, MotionEvents events)
+    {
+        view.SteppingFrame = frame.Seq;
+        ApplyTramCarry(ref state, view);
+        MotionParams known = UnblockedAt(frame.Seq, in parameters), now = ParamsOf(ref state, in frame, in known, view);
+        MotionState before = state;
+        int first = events.Count;
+        bool driftedBefore = events.Drifting; // a caller's events may hold earlier frames: this frame's drift alone decides its halt
+        events.Drifting = false;
+        MotionStep.Step(ref state, in frame, in now, view, events);
+        bool drifted = events.Drifting;
+        events.Drifting |= driftedBefore;
+        ApplyPushes(ref state, in before, in frame, events, first, in now, view);
+        MotionStep.ChangeLevel(ref state, events, first, in now, view);
+        if (now.NoClip || before.Slide.Active || state.Slide.Active)
+            return known;
+        return drifted ? AfterDrift(in before, in state, in known, events, first, frame.Seq, view) : AfterPush(in before, in state, in frame, in known, in now, view);
+    }
+
+    /// <summary>What <paramref name="frame"/> steps by where the capsule is: <paramref name="parameters"/>, the newest known, with all that the client can tell itself.</summary>
+    public MotionParams ParamsOf(ref MotionState state, in MotionInput frame, in MotionParams parameters, ICollisionView view)
+        => SpaceGateOf(in state, in frame, InGravityOf(ref state, IntentAt(frame.Seq, UnblockedAt(frame.Seq, in parameters))), view);
 
     /// <summary>
     /// The client's guess of tg's push (living.dm PushAM): asked for each press of a stepped frame (pushed or replayed), true when the pressed tile
@@ -421,12 +425,10 @@ public sealed class MotionPredictor
     }
 
     /// <summary>
-    /// Protocol version 50: on a weightless tile reached from a floor (the parameters were made where the mob had gravity) tg's gate refuses
-    /// a step with nothing to push off (<c>get_spacemove_backup</c>: a dense tile around), unless the mob may
-    /// steer without (<see cref="MotionParams.OtherCanMove"/>). An airlock straight ahead of the wish is no handhold: tg does not push off a dense
+    /// On a weightless tile tg's gate refuses a step with nothing to push off (<c>get_spacemove_backup</c>: a dense tile around), unless the mob may
+    /// steer without. A thing straight ahead of the wish is no handhold: tg does not push off a dense
     /// thing the mob moves into (mob_movement.dm:347), so a step into a door with nothing else in reach is refused and never bumps it.
-    /// shortcut: dense movables that are no solid tile (a mob, a pane on a border) are not looked at, and of the solid cells ahead only a door is
-    /// left out (not a window or a machine), until a play test shows them missed.
+    /// shortcut: other people, whom tg takes for a handhold too, are not looked at, until a play test shows them missed.
     /// </summary>
     private static MotionParams SpaceGateOf(in MotionState state, in MotionInput input, MotionParams parameters, ICollisionView view)
     {
@@ -436,13 +438,13 @@ public sealed class MotionPredictor
         bool fromGround = parameters.GravityMask != 0 && ((parameters.GravityMask >> 24) & 1) == 0;
         if (fromGround ? parameters.OtherCanMove : !parameters.SteersByHandhold)
             return parameters;
-        return InReach(in state, view, MotionFacing.SectorDir(input.MoveX, input.MoveY)) ? parameters : parameters with { CanMove = false };
+        return InReach(in state, view, steering: true, MotionFacing.FlightDir(in input)) ? parameters : parameters with { CanMove = false };
     }
 
-    // tg's get_spacemove_backup (mob_movement.dm:306) as the view knows it: DV534's handhold (a solid cell, a lattice) within the hand's reach of the centre,
-    // but not a door in the cell the mob moves into (moving, the BYOND direction of the gate's step; None for a drift's halt check, which also reaches
-    // its diagonal tiles no farther than the metre).
-    private static bool InReach(in MotionState state, ICollisionView view, byte moving = MotionDir.None)
+    // tg's get_spacemove_backup (mob_movement.dm:306) as the view knows it: DV534's handhold (a solid cell, a pane, a lattice) within the hand's reach of the centre,
+    // but not a thing in the cell the mob moves into (moving, the BYOND direction of the gate's step). A drift's halt reaches its diagonal tiles no farther than the metre,
+    // a step by the keys (steering) does.
+    private static bool InReach(in MotionState state, ICollisionView view, bool steering = false, byte moving = MotionDir.None)
     {
         int aheadX = (moving & MotionDir.East) != 0 ? 1 : (moving & MotionDir.West) != 0 ? -1 : 0;
         int aheadY = (moving & MotionDir.North) != 0 ? 1 : (moving & MotionDir.South) != 0 ? -1 : 0;
@@ -451,84 +453,53 @@ public sealed class MotionPredictor
             for (int dx = -1; dx <= 1; dx++)
             {
                 int x = state.TileX + dx, y = state.TileY + dy;
-                if (MotionMath.InHandReach(state.X, state.Y, x, y, steering: moving != MotionDir.None) && view.IsHandhold(x, y, state.Z)
-                    && !(moving != MotionDir.None && dx == aheadX && dy == aheadY && view.DoorAt(x, y, state.Z)))
+                if (MotionMath.InHandReach(state.X, state.Y, x, y, steering) && view.IsHandhold(x, y, state.Z)
+                    && !((dx != 0 || dy != 0) && dx == aheadX && dy == aheadY && !view.HoldsAhead(x, y, state.Z)))
                     return true;
             }
         }
         return false;
     }
 
-    /// <summary>
-    /// Protocol version 89 (DV534; tg's <c>after_move</c>, drift_handler.dm:153): a drift halts on the tick a handhold comes within the hand's
-    /// reach, as the server checks each drifting tick; the input stays blocked until tg's <c>block_inputs_until</c>, the loop's delay and 1 ds
-    /// after the halt.
-    /// </summary>
-    private MotionParams HaltAtHandhold(in MotionState state, in MotionParams stepParams, MotionParams next, bool drifting, uint seq, ICollisionView view)
+    // The drift after a tick of it. What it runs into ends it (tg's after_move of a move that failed, drift_handler.dm:144); a floor with weight, or a handhold within the
+    // hand's reach (DV534), halts it, and holds the input until tg's block_inputs_until: the loop's delay and 1 ds more.
+    private MotionParams AfterDrift(in MotionState before, in MotionState after, in MotionParams known, MotionEvents events, int first, uint seq, ICollisionView view)
     {
-        if (!drifting || !stepParams.HaltsAtHandhold || (stepParams.DriftX == 0 && stepParams.DriftY == 0) || stepParams.NoClip
-            || state.Driver != MotionDriver.ZeroG || state.Slide.Active || !InReach(in state, view))
-            return next;
-        double speed = Math.Sqrt((double)stepParams.DriftX * stepParams.DriftX + (double)stepParams.DriftY * stepParams.DriftY);
-        long block = (long)Math.Ceiling(MotionMath.SubunitsPerTile / speed) + (long)Math.Round(1 / MotionMath.TickDeciseconds);
-        return next with
-        {
-            DriftX = 0, DriftY = 0, HaltsAtHandhold = false, ImpulseSpeed = 0, CanMove = false,
-            UnblockTicks = (short)Math.Clamp(seq - _ackedSeq + block, 1, short.MaxValue),
-        };
+        for (int i = first; i < events.Count; i++)
+            if (events[i].Kind == MotionEventKind.Pressing)
+                return known with { DriftX = 0, DriftY = 0, DriftZ = 0 };
+        if (before.Flow.Active || !(WeightAt(in known, after.TileX, after.TileY) == true || known.HaltsAtHandhold && InReach(in after, view)))
+            return known;
+        double speed = Length(known.DriftX, known.DriftY, known.DriftZ), push = known.InertiaTilesPerTick * MotionMath.SubunitsPerTile;
+        if (Math.Abs(speed - push) < 1)
+            speed = push; // (its parts are whole subunits)
+        long block = (long)Math.Ceiling(MotionMath.SubunitsPerTile / speed - 1e-6) + (long)Math.Round(1 / MotionMath.TickDeciseconds);
+        return known with { DriftX = 0, DriftY = 0, DriftZ = 0, CanMove = false, UnblockTicks = (short)Math.Clamp(seq - _ackedSeq + block, 1, short.MaxValue) };
     }
 
-    // Protocol version 50: whether the parameters' mask has tile (x, y) weightless.
-    private static bool WeightlessIn(in MotionParams parameters, int x, int y)
+    // Whether a body has weight on the tile (x, y), as the parameters' mask tells; null outside it.
+    private static bool? WeightAt(in MotionParams parameters, int x, int y)
     {
         int dx = x - parameters.GravityX, dy = y - parameters.GravityY;
-        return parameters.GravityMask != 0 && Math.Abs(dx) <= 3 && Math.Abs(dy) <= 3 && ((parameters.GravityMask >> ((dy + 3) * 7 + dx + 3)) & 1) != 0;
+        return parameters.GravityMask == 0 || Math.Abs(dx) > 3 || Math.Abs(dy) > 3 ? null : ((parameters.GravityMask >> ((dy + 3) * 7 + dx + 3)) & 1) == 0;
     }
 
-    // DV177: the server updates tg's inertia after accepted continuous input, even without a cell crossing.
-    // Predict that direction for subsequent idle frames and replay it in sequence. The server still supplies
-    // the drift's speed and whether thrust is possible; a first impulse in open space starts at the server's ImpulseSpeed
-    // (protocol version 51), one beside something to push off and environmental stops remain authoritative.
-    private static MotionParams DriftAfterInput(in MotionState before, in MotionState after, in MotionInput input, in MotionParams parameters, ICollisionView view)
+    // DV177: the drift after a step that the body made itself: the step is an impulse along the way it went, also within a tile (the bridge's newtonian_move). Without weight it
+    // sends the body off at the speed of a push, whatever its drift was; with something to hold on to in reach at its end it ends the drift instead (tg's handle_move). So does a
+    // step off a floor onto a weightless tile, from where the body goes on while the gate refuses the keys (SpaceGateOf).
+    private static MotionParams AfterPush(in MotionState before, in MotionState after, in MotionInput input, in MotionParams known, in MotionParams now, ICollisionView view)
     {
-        // Protocol version 50: a step off a floor onto a weightless tile is tg's Moved and the bridge's newtonian_move: a drift from rest
-        // along the step, which carries the capsule on while the gate refuses the keys (SpaceGateOf).
-        if (before.Driver == MotionDriver.Grounded && !before.Slide.Active && !after.Slide.Active && parameters.CanMove && !parameters.NoClip
-            && !parameters.OtherCanMove && parameters.InertiaTilesPerTick > 0f && parameters.DriftX == 0 && parameters.DriftY == 0
-            && ((parameters.GravityMask >> 24) & 1) == 0 && WeightlessIn(in parameters, after.TileX, after.TileY))
-        {
-            double sx = after.X - before.X, sy = after.Y - before.Y;
-            double run = Math.Sqrt(sx * sx + sy * sy);
-            if (run > 0)
-            {
-                double inertia = parameters.InertiaTilesPerTick * MotionMath.SubunitsPerTile;
-                return parameters with
-                {
-                    DriftX = (short)Math.Clamp((int)Math.Round(sx / run * inertia), short.MinValue, short.MaxValue),
-                    DriftY = (short)Math.Clamp((int)Math.Round(sy / run * inertia), short.MinValue, short.MaxValue),
-                };
-            }
-        }
-        if (before.Driver != MotionDriver.ZeroG || before.Slide.Active || after.Slide.Active || parameters.NoClip
-            || !parameters.CanMove || (input.MoveX == 0 && input.MoveY == 0)
-            || (parameters.DriftX == 0 && parameters.DriftY == 0 && parameters.ImpulseSpeed == 0))
-            return parameters;
-        // DV534: a step that keeps a handhold in reach pushes off nothing; one that leaves the last behind drifts on
-        if (parameters.DriftX == 0 && parameters.DriftY == 0 && parameters.SteersByHandhold && InReach(in after, view))
-            return parameters;
-        double dx = after.X - before.X, dy = after.Y - before.Y;
-        double length = Math.Sqrt(dx * dx + dy * dy);
-        if (length == 0)
-            return parameters;
-        // protocol version 51: a push from rest starts the drift the server said it would; a push while drifting turns it at its speed
-        double speed = parameters.DriftX == 0 && parameters.DriftY == 0 ? parameters.ImpulseSpeed
-            : Math.Sqrt((double)parameters.DriftX * parameters.DriftX + (double)parameters.DriftY * parameters.DriftY);
-        return parameters with
-        {
-            DriftX = (short)Math.Clamp((int)Math.Round(dx / length * speed), short.MinValue, short.MaxValue),
-            DriftY = (short)Math.Clamp((int)Math.Round(dy / length * speed), short.MinValue, short.MaxValue),
-        };
+        bool pushes = before.Driver == MotionDriver.ZeroG ? now.CanMove && (input.MoveX != 0 || input.MoveY != 0 || input.MoveZ != 0)
+            : before.Driver == MotionDriver.Grounded && known.CanMove && WeightAt(in known, after.TileX, after.TileY) == false;
+        double dx = after.X - before.X, dy = after.Y - before.Y, dz = after.Height - before.Height + (after.Z - before.Z) * view.LevelHeight;
+        double length = Length(dx, dy, dz);
+        if (!pushes || length == 0)
+            return known;
+        double speed = known.HaltsAtHandhold && InReach(in after, view) ? 0 : known.InertiaTilesPerTick * MotionMath.SubunitsPerTile / length;
+        return known with { DriftX = (short)Math.Round(dx * speed), DriftY = (short)Math.Round(dy * speed), DriftZ = (short)Math.Round(dz * speed) };
     }
+
+    private static double Length(double x, double y, double z) => Math.Sqrt(x * x + y * y + z * z);
 
     /// <summary>
     /// Lets <paramref name="seconds"/> of render time pass: the visible error decays toward zero, linearly, so that an

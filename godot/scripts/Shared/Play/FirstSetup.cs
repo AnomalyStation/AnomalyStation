@@ -83,7 +83,7 @@ public sealed class FirstSetup
         (PlayAction.CursorMode, Tx.cursor_mode.Text), (PlayAction.QuickEquip, Tx.quick_equip.Text), (PlayAction.DropItem, Tx.put_down.Text),
         (PlayAction.ThrowMode, Tx.@throw.Text), (PlayAction.SwapHand, Tx.swap_hands.Text), (PlayAction.SwapHeldItems, Tx.swap_held_items.Text),
         (PlayAction.ActivateInHand, Tx.use_in_hand.Text), (PlayAction.Say, Tx.say.Text), (PlayAction.Radio, Tx.radio.Text), (PlayAction.Ooc, Tx.ooc.Text),
-        (PlayAction.MoveUpLevel, Tx.up_a_level.Text), (PlayAction.MoveDownLevel, Tx.down_a_level.Text), (PlayAction.Options, Tx.settings.Text),
+        (PlayAction.MoveUp, Tx.fly_up.Text), (PlayAction.MoveDown, Tx.fly_down.Text), (PlayAction.Options, Tx.settings.Text),
     };
 
     /// <summary>The Controls page's table: each main action's short name and its keys ("unbound" for none).</summary>

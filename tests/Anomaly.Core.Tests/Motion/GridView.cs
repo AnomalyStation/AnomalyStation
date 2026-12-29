@@ -94,7 +94,7 @@ internal sealed class GridView : ICollisionView
         return this;
     }
 
-    public bool DoorAt(int x, int y, int z) => z == 1 && _doors.Contains((x, y));
+    public bool HoldsAhead(int x, int y, int z) => z != 1 || !_doors.Contains((x, y));
 
     public GridView Edge(int x, int y, TileEdges edges)
     {

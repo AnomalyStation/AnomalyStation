@@ -88,8 +88,9 @@ Open the belt like any other storage to see all its contents. The retired belt s
 | I | the inventory |
 | Ctrl+right click | move what you pull one step toward the tile under the crosshair (empty hand only) |
 | Shift+middle click | point |
-| Space or PageUp / Ctrl or PageDown | up a level / down a level (a ghost, a flyer, one on a ladder or without gravity; for any other mob nothing); Ctrl acts when it is let go with nothing else pressed, so Ctrl+E and Ctrl+click do not also go down |
-| Shift+Space | climb the table, rail or crate the crosshair points at (tg's climb, as the wheel's Climb); with nothing to climb it is Space. The setting "Up-a-level key climbs" lets plain Space climb too |
+| hold Space / hold Ctrl | fly straight up / straight down: a ghost, the AI's eye, anyone with wings or without weight. The forward key flies where you look, from level to level as through a room (in the third person level, and up when the view looks up). Ctrl counts once it has been held alone for a moment, so Ctrl+E and Ctrl+click do not also go down |
+| Space / Ctrl at a ladder | climb up / down it. The Classic TG preset has these two keys on PageUp and PageDown |
+| Shift+Space | climb the table, rail or crate the crosshair points at (tg's climb, as the wheel's Climb); with nothing to climb it is Space. The setting "Up key climbs" lets plain Space climb too |
 | Tab | cursor mode: the mouse is free for the HUD and open windows |
 | Shift+left click | examine |
 | Ctrl+left click / H or Delete | pull what is under the crosshair (or the pointer in cursor mode) / stop pulling (also the HUD's pull button) |

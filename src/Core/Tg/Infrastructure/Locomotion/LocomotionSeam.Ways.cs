@@ -151,7 +151,7 @@ public static partial class LocomotionSeam
 
     // Where a way to a goal ends: where the walk does, or with the body over a thing that lies too near a wall for that.
     private static WayGoal GoalOf(Capsule c, float near, in Goal goal)
-        => new(goal.X, goal.Y, goal.Z, Math.Max(StopOf(c, near, goal), Subunits(c.Radius)), near >= 2f ? (int)(near * MotionMath.SubunitsPerTile) : 0, goal.Solid ? goal.Tile : null);
+        => new(goal.X, goal.Y, goal.Z, Math.Max(StopOf(c, near, goal), Subunits(c.Radius)), near >= 2f ? (int)(near * MotionMath.SubunitsPerTile) : 0, goal.Solid ? goal.Tile : null, goal.Height);
 
     // Searches for a walk's way. When there is none, one of tg's path loops is told so, and any other walk goes to the place nearest to its goal.
     private static void Seek(World world, Seam seam, Capsule c, Walk w, in Goal goal, float longest, Action<DmList> tell)
@@ -214,7 +214,7 @@ public static partial class LocomotionSeam
         if (!TryCreature(mob, out World world, out Seam seam, out Capsule c) || !TryGoal(world, seam, c, target, out Goal goal, levels: true))
             return false;
         RadiusOf(c);
-        if (IsStraight(WhoOf(world, seam, c), c, GoalOf(c, near, goal)))
+        if (IsStraight(WhoOf(world, seam, c), c, GoalOf(c, near, goal), out _))
             return true;
         WaySearch search = SearchFor(world, seam, c, near, goal, longest);
         bool over = false;
@@ -230,18 +230,18 @@ public static partial class LocomotionSeam
     // The point to head for on the way to the goal: the goal itself when the body can go straight there, else the farthest point of its way that it can.
     private static (int X, int Y) Next(World world, Seam seam, Capsule c, Walk w, in Goal goal)
     {
-        if (w.Climbs && !IsAt(c, w.Way[w.At]))
-            return (w.AimX, w.AimY); // (on the stairs and over an edge there is nothing else to look for)
         (int, int) from = (c.State.TileX, c.State.TileY);
+        if (w.Climbs && !IsAt(seam, c, w.Way[w.At]) && (w.Way[w.At].Kind != WayKind.Flight || world.Tick < w.LookAt && from == w.LookedFrom && goal.Place == w.LookedTo))
+            return (w.AimX, w.AimY); // (on the stairs and over an edge there is nothing else to look for)
         if (w.Climbs || world.Tick >= w.LookAt || from != w.LookedFrom || goal.Place != w.LookedTo || !w.Direct && Length(w.AimX - c.State.X, w.AimY - c.State.Y) < OnPoint)
         {
             (w.LookAt, w.LookedFrom, w.LookedTo, w.Climbs) = (world.Tick + LookTicks, from, goal.Place, false);
             Wayfarer who = WhoOf(world, seam, c);
-            w.Direct = IsStraight(who, c, GoalOf(c, w.Near, goal));
+            w.Direct = IsStraight(who, c, GoalOf(c, w.Near, goal), out w.Level);
             if (!w.Direct)
             {
                 Ask(world, seam, c, w, goal);
-                if (!Along(c, w, who))
+                if (!Along(seam, c, w, who))
                 {
                     // no way there: straight on until something stops it, which its AI may break; while one is searched for it waits
                     w.Direct = w.Owner is not datum_move_loop_has_target_jps && w.Search == null && goal.Z == c.State.Z;
@@ -269,12 +269,13 @@ public static partial class LocomotionSeam
     }
 
     // Along its way: it heads for the farthest of the next points that it can go straight to. False when it has come to the end, or lost it.
-    private static bool Along(Capsule c, Walk w, Wayfarer who)
+    private static bool Along(Seam seam, Capsule c, Walk w, Wayfarer who)
     {
         List<WayPoint> way = w.Way;
+        w.Level = false;
         if (way == null)
             return false;
-        while (w.At < way.Count && IsAt(c, way[w.At]))
+        while (w.At < way.Count && IsAt(seam, c, way[w.At]))
             w.At++;
         if (w.At < way.Count && way[w.At] is { Kind: not WayKind.Walk } climb)
         {
@@ -286,7 +287,7 @@ public static partial class LocomotionSeam
             end++;
         for (int i = end - 1; i >= w.At; i--)
         {
-            if (!IsStraight(who, c, new WayGoal(way[i].X, way[i].Y, way[i].Z)))
+            if (!IsStraight(who, c, new WayGoal(way[i].X, way[i].Y, way[i].Z), out w.Level))
                 continue;
             (w.At, w.AimX, w.AimY) = (i, way[i].X, way[i].Y);
             return true;
@@ -315,13 +316,10 @@ public static partial class LocomotionSeam
             loop.movement_path = null;
     }
 
-    // Whether the body has come to a point of its way; past stairs, a fall or a flight it has to stand on that level.
-    private static bool IsAt(Capsule c, in WayPoint p)
-        => p.Z == c.State.Z && (p.Kind == WayKind.Walk || c.State.Height == 0 && c.State.VelH == 0) && (p.Kind >= WayKind.Drop || Length(p.X - c.State.X, p.Y - c.State.Y) < OnPoint);
-
-    // Which way (tg's UP, DOWN) one on wings goes through the hole it is in now, 0 for none.
-    private static float LiftOf(Capsule c)
-        => c.Walk is { Climbs: true } w && w.Way[w.At] is { Kind: WayKind.Flight } p && p.Z != c.State.Z && Length(p.X - c.State.X, p.Y - c.State.Y) < OnPoint ? p.Z > c.State.Z ? UP : DOWN : 0f;
+    // Whether the body has come to a point of its way; past stairs and a fall it has to stand on that level, past a hole it flew through to be out of it.
+    private static bool IsAt(Seam seam, Capsule c, in WayPoint p)
+        => p.Z == c.State.Z && (p.Kind == WayKind.Walk || (p.Kind == WayKind.Flight ? c.State.Height + MotionStep.BodyHeight <= seam.View.LevelHeight : c.State.Height == 0 && c.State.VelH == 0))
+            && (p.Kind >= WayKind.Drop || Length(p.X - c.State.X, p.Y - c.State.Y) < OnPoint);
 
     /// <summary>The creatures that walk somewhere: how each goes there, and where to, from where it is.</summary>
     internal static IEnumerable<(mob_living Mob, string How, List<WayPoint> Points)> Ways(World world)
@@ -340,6 +338,6 @@ public static partial class LocomotionSeam
     }
 
     // Whether the body can go straight to a goal: past everything solid, over no ground it should not tread on.
-    private static bool IsStraight(Wayfarer who, Capsule c, in WayGoal goal)
-        => goal.Z == c.State.Z && WaySearch.IsStraight(who, who, c.State.X, c.State.Y, c.State.Z, c.State.Height, in goal, who.Body);
+    private static bool IsStraight(Wayfarer who, Capsule c, in WayGoal goal, out bool level)
+        => WaySearch.IsStraight(who, who, c.State.X, c.State.Y, c.State.Z, c.State.Height, in goal, who.Body, out level);
 }

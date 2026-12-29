@@ -151,7 +151,7 @@ public sealed partial class ServerHost
     }
 
     private static bool SameWish(in MotionInput a, in MotionInput b)
-        => a.MoveX == b.MoveX && a.MoveY == b.MoveY && a.Yaw == b.Yaw && a.Flags == b.Flags;
+        => a.MoveX == b.MoveX && a.MoveY == b.MoveY && a.MoveZ == b.MoveZ && a.Yaw == b.Yaw && a.Flags == b.Flags;
 
     // ---- SSmobs' peak tick (metrics) ----
 

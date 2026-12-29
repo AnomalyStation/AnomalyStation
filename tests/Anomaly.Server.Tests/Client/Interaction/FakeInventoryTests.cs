@@ -290,7 +290,7 @@ public class FakeInventoryTests
         Assert.Equal(new[] { "X" }, m2.Bindings.KeysOf(PlayAction.SwapHand));
         Assert.Equal(new[] { "Z" }, m2.Bindings.KeysOf(PlayAction.ActivateInHand));
         Assert.Equal(new[] { "E" }, m2.Bindings.KeysOf(PlayAction.QuickEquip)); // tg's key again (R for a while; world interact is Ctrl+E)
-        Assert.Equal(new[] { "Space", "Pageup" }, m2.Bindings.KeysOf(PlayAction.MoveUpLevel)); // DV422: Space, and tg's PageUp
+        Assert.Equal(new[] { "Space" }, m2.Bindings.KeysOf(PlayAction.MoveUp));
         Assert.Equal(new[] { "MouseMiddle" }, m2.Bindings.KeysOf(PlayAction.MiddleClick));
     }
 

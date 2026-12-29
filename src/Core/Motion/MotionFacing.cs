@@ -66,4 +66,8 @@ public static class MotionFacing
             dir |= x > 0 ? MotionDir.East : MotionDir.West;
         return dir;
     }
+
+    /// <summary>The direction one who flies wants to go in: <see cref="MotionDir.Up"/> or <see cref="MotionDir.Down"/> where the wish is steeper than 45 degrees, else its <see cref="SectorDir"/>.</summary>
+    public static byte FlightDir(in MotionInput wish)
+        => wish.MoveZ * wish.MoveZ > wish.MoveX * wish.MoveX + wish.MoveY * wish.MoveY ? wish.MoveZ > 0 ? MotionDir.Up : MotionDir.Down : SectorDir(wish.MoveX, wish.MoveY);
 }

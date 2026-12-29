@@ -62,6 +62,8 @@ public static partial class LocomotionSeam
             h.Add((int)Frame.MoveX);
             h.Add((int)Frame.MoveY);
             h.Add((int)Frame.Yaw);
+            if (Frame.MoveZ != 0)
+                h.Add((int)Frame.MoveZ);
             h.Add(Framed);
             h.Add(NextParams.CanMove);
             h.Add(Busy);
@@ -166,18 +168,24 @@ public static partial class LocomotionSeam
             FollowGhost(seam, g); // tg moved it: an orbit, a teleport, a jump
             MotionParams parameters = ParamsOf(ghost);
             var events = new MotionEvents();
-            MotionStep.Step(ref g.State, in g.Frame, in parameters, seam.View, events, g.Id);
             int z = g.State.Z;
+            MotionStep.Step(ref g.State, in g.Frame, in parameters, seam.View, events, g.Id);
             for (int i = 0; i < events.Count; i++)
             {
                 if (QDELETED(ghost))
                     return;
                 MotionEvent e = events[i];
-                if (e.Kind != MotionEventKind.Crossed)
+                if (e.Kind is not (MotionEventKind.Crossed or MotionEventKind.Level))
                     continue;
                 Crossing crossed = await GhostCross(ghost, e.FromX, e.FromY, e.ToX, e.ToY, z, e.Dir);
                 if (crossed == Crossing.Elsewhere)
                     break; // tg put it elsewhere: it follows
+                if (e.Kind == MotionEventKind.Level)
+                {
+                    if (crossed == Crossing.Crossed)
+                        z = LevelBeyond(z, e.Dir);
+                    continue; // (one that is held on its level goes on along it)
+                }
                 if (crossed == Crossing.Refused)
                 {
                     // DV917: held at the border its Move refused (no step back: the capsule has no body), its way along the border goes
@@ -205,6 +213,7 @@ public static partial class LocomotionSeam
             }
             if (!QDELETED(ghost))
             {
+                HoldOnLevel(seam, ref g.State, ghost, z);
                 FollowGhost(seam, g);
                 g.NextParams = ParamsOf(ghost);
             }
@@ -217,16 +226,16 @@ public static partial class LocomotionSeam
 
     private enum Crossing { Crossed, Refused, Elsewhere }
 
-    // One crossing of the capsule's tiles: tg's gate and Move from the tile (fromX, fromY) the ghost is on; Elsewhere when tg put it on another.
+    // One crossing of the capsule's tiles, or of the edge of its level: tg's gate and move from the tile (fromX, fromY) the ghost is on; Elsewhere when tg put it on another.
     private static async DmTask<Crossing> GhostCross(mob ghost, int fromX, int fromY, int toX, int toY, int z, byte dir)
     {
         if (ghost.loc is not turf from || (int)from.x != fromX || (int)from.y != fromY || (int)from.z != z)
             return Crossing.Elsewhere;
-        if (await ClimbOffStairs(ghost, dir))
-            return Crossing.Elsewhere; // DV1441: up the stairs (a placed blob's overmind cannot change levels: its can_z_move), it follows
-        turf to = locate(toX, toY, z);
-        return to != null && await GhostMove(ghost, to, dir) ? Crossing.Crossed : Crossing.Refused;
+        return locate(toX, toY, LevelBeyond(z, dir)) is turf to && await GhostMove(ghost, from, to, dir) ? Crossing.Crossed : Crossing.Refused;
     }
+
+    // The level a step in a direction leads to.
+    private static int LevelBeyond(int z, byte dir) => dir == MotionDir.Up ? z + 1 : dir == MotionDir.Down ? z - 1 : z;
 
     // DV917: the centre back inside the tile (x, y) along one axis only, onto the border it crossed: the rest of its way stays.
     private static void HoldAtBorder(ref MotionState state, int x, int y, bool northSouth)
@@ -242,14 +251,17 @@ public static partial class LocomotionSeam
     }
 
     // tg's client/Move for a mob that is not living (mob_movement.dm:55-61): its pre-move signal may refuse, then the observer's
-    // Move (observer.dm:328: abstract_move, its dir and glide; the overmind's, overmind.dm:382). True when the ghost is on that turf after it.
-    private static async DmTask<bool> GhostMove(mob ghost, turf to, byte dir)
+    // Move (observer.dm:328: abstract_move, its dir and glide; the overmind's, overmind.dm:382), or its zMove to another level (a placed blob's overmind cannot: its
+    // can_z_move). True when the ghost is on that turf after it.
+    private static async DmTask<bool> GhostMove(mob ghost, turf from, turf to, byte dir)
     {
         if (HAS_TRAIT(ghost, TRAIT_NO_TRANSFORM))
             return false;
         if (Dm.truthy(ghost._listen_lookup?[COMSIG_MOB_CLIENT_PRE_NON_LIVING_MOVE])
             && Dm.truthy(Dm.bitand(ghost._SendSignal(COMSIG_MOB_CLIENT_PRE_NON_LIVING_MOVE, Dm.list(ghost, to, (float)dir)), COMSIG_MOB_CLIENT_BLOCK_PRE_NON_LIVING_MOVE)))
             return false;
+        if (from.z != to.z)
+            return await FlyLevel(ghost, from, to, dir);
         await ghost.Move(to, (float)dir);
         return ReferenceEquals(ghost.loc, to);
     }

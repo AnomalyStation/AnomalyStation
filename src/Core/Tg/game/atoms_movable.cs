@@ -1140,7 +1140,7 @@ public partial class atom_movable : atom
                     if (!Dm.truthy(dot) && Dm.truthy(set_dir_on_move) && Dm.truthy(update_dir))
                         await setDir(first_step_dir);
                     else if (!Dm.truthy(inertia_moving))
-                        await newtonian_move(LocomotionSeam.MovementInertiaAngle(this, direct)); // DV69: continuous bridge crossing angle
+                        await newtonian_move(LocomotionSeam.MovementInertiaAngle(this, direct), dm_rise: LocomotionSeam.MovementRise(this)); // DV69: continuous bridge crossing angle
                 }
                 moving_diagonally = 0;
                 return dot;
@@ -1240,7 +1240,7 @@ public partial class atom_movable : atom
         OutputSeam.NoteArrived(this); // DV1030: an item left on a solid thing's tile is moved off it
 
         if (!Dm.truthy(moving_diagonally) && !Dm.truthy(inertia_moving) && Dm.truthy(momentum_change) && Dm.truthy(movement_dir))
-            await newtonian_move(LocomotionSeam.MovementInertiaAngle(this, movement_dir)); // DV69: continuous bridge crossing angle
+            await newtonian_move(LocomotionSeam.MovementInertiaAngle(this, movement_dir), dm_rise: LocomotionSeam.MovementRise(this)); // DV69: continuous bridge crossing angle
 
         if (Dm.truthy(this._listen_lookup?[COMSIG_MOVABLE_MOVED]))
             this._SendSignal(COMSIG_MOVABLE_MOVED, Dm.list(this, old_loc, movement_dir, forced, old_locs, momentum_change));
@@ -1861,8 +1861,9 @@ public partial class atom_movable : atom
     /// Only moves the object if it's under no gravity
     /// Accepts the direction to move, if the push should be instant, and an optional parameter to fine tune the start delay
     /// Drift force determines how much acceleration should be applied. Controlled cap, if set, will ensure that if the object was moving slower than the cap before, it cannot accelerate past the cap from this move.
+    /// DEVIATION(DV2020): dm_rise, the sine of how steeply up (negative: down) the push goes; tg's go along the floor.
     // tg: code/game/atoms_movable.dm:1324
-    public virtual async DmTask<object> newtonian_move(object inertia_angle = null, float? instant = null, float? start_delay = null, float? drift_force = null, object controlled_cap = null, float? force_loop = null)
+    public virtual async DmTask<object> newtonian_move(object inertia_angle = null, float? instant = null, float? start_delay = null, float? drift_force = null, object controlled_cap = null, float? force_loop = null, float dm_rise = 0f)
     {
         instant ??= FALSE;
         start_delay ??= 0;
@@ -1875,10 +1876,10 @@ public partial class atom_movable : atom
         if (LocomotionSeam.Float(this, Dm.num(inertia_angle), Dm.num(drift_force), Dm.num_or_null(controlled_cap)))
             return TRUE;
 
-        if (Dm.truthy(drift_handler?.newtonian_impulse(inertia_angle, start_delay, drift_force, Dm.num_or_null(controlled_cap), force_loop)))
+        if (Dm.truthy(drift_handler?.newtonian_impulse(inertia_angle, start_delay, drift_force, Dm.num_or_null(controlled_cap), force_loop, dm_rise)))
             return TRUE;
 
-        Dm.@new<datum_drift_handler>(this, inertia_angle, instant, start_delay, drift_force);
+        Dm.@new<datum_drift_handler>(this, inertia_angle, instant, start_delay, drift_force, dm_rise);
         // Qdeleted = failed to create itself = most likely we have a higher priority loop already
         return Dm.num(!QDELETED(drift_handler));
     }
