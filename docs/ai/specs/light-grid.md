@@ -154,7 +154,7 @@ to a starlit cell gets a full `power * colour` per source, and the sum is normal
   chosen fades out over 0.35 s before it is released (so a light never pops: a new one fades in over the same time).
 - **The positional shadow atlas** (`ShadowAtlasPlan.For(n)`, set by `Quality.Apply`): Godot's Forward+ atlas is one square split
   into four quadrants, each cut into 1, 4, 16, 64 or 256 slots (`positional_shadow_atlas_quad_N`); a spot's shadow takes one slot
-  and an omni light's two of one quadrant (its two halves, cube or dual paraboloid), and a light with no free slot has no shadow.
+  and an omni light's two of one quadrant (its two halves), and a light with no free slot has no shadow.
   So the atlas holds `2n + 1` (the +1 is the camera's own flashlight spot, which casts a shadow outside the budget), and every
   quadrant is cut the same, 4 times finer until the four hold it: low (4, 2048) 4 slots a quadrant (16 of 512 px), medium
   (24, 4096) 16 (64 of 512 px), high (64, 8192) and max (96, 8192) 64 (256 of 512 px). Until 2026-12-21 only the last quadrants
@@ -385,7 +385,6 @@ the share so mesons and night vision see as far as before. At a share of 0 the t
   | Lamps with shadows | 4 | 24 | 64 | 96 |
   | Shadow atlas (px) | 2048 | 4096 | 8192 | 8192 |
   | Shadow softness | hard | low | medium | high |
-  | Lamp shadows | dual paraboloid | cube | cube | cube |
   | Object shadows | off | lamps | lamps | lamps and sun |
   | Lamps with character shadows | 4 | 4 | 8 | 16 |
   | Character shadows | off | on | on | on |
@@ -412,7 +411,10 @@ the share so mesons and night vision see as far as before. At a share of 0 the t
   things the presets were 235, 195, 150 and 131; with things in every lamp's shadow and the sun's, 169, 121, 71 and 56; the sun's
   shadow holding the things costs about 3 ms at high (4 splits over 100 m draw most of the chunks), so only max has it. The
   rest of the difference to the grid is the lamps' shadows; the sun's shadow without things costs little and is off deep
-  inside; dual paraboloid shadows instead of cubes gain 2 per cent at medium and 18 at high (so only low has them). After the
+  inside; dual paraboloid shadows instead of cubes gained 2 per cent at medium and 18 at high (so only low had them, until
+  2026-12-28: they bend only a mesh's corners, so a lamp at its tube shone through its wall's 2 m quads as circles on the floor
+  and the ceiling behind; with the shadows kept between frames cubes cost low nothing measurable, about 250 FPS either way at
+  MetaStation Tall's centre, and the mode and its setting are gone). After the
   owner's play test of 2026-10-29 (shut doors in every shadow, the own body's shadow, the lights reaching the view first, 8 and 16
   lamps' shadows holding the things on high and max), on the same path with the user's server idle beside it: low 215, medium
   122, high 93, max 52; without the lights reaching the view first medium 136 and max 64 (the bench flies at 82 m/s and turns

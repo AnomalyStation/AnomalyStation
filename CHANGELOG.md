@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Wall lamps no longer shine through their wall as bright circles on the floor and ceiling behind it on low graphics.
 - The exosuit fabricator prints mech parts and equipment: a Ripley can be built from the start of the round, the other mechs once researched.
 - A player who pulls a crate or a locker no longer hops up and down in other players' view.
 - The scrolling text of status displays runs off the left edge and comes in from the right one, instead of jumping back halfway.

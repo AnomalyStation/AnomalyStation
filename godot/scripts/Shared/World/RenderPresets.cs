@@ -23,9 +23,6 @@ public sealed record RenderPreset
     /// <summary>Godot's soft shadow filter: 0 hard, 1 very low, 2 low, 3 medium, 4 high, 5 ultra (<c>RenderingServer.ShadowQuality</c>).</summary>
     public int ShadowFilter { get; init; } = 2;
 
-    /// <summary>A lamp's shadow is a cube map (six passes); false: a dual paraboloid (two passes, seams).</summary>
-    public bool CubeShadows { get; init; } = true;
-
     /// <summary>The sun's shadow, 0 off to 4 ultra (<see cref="SunShadowPlan"/>).</summary>
     public int SunShadow { get; init; } = 2;
 
@@ -90,7 +87,7 @@ public sealed record RenderPreset
 
     public static readonly RenderPreset Low = new()
     {
-        Name = "low", LightDistance = 12, ShadowedLights = 4, ShadowAtlas = 2048, ShadowFilter = 0, CubeShadows = false, SunShadow = 1, ObjectShadows = 0,
+        Name = "low", LightDistance = 12, ShadowedLights = 4, ShadowAtlas = 2048, ShadowFilter = 0, SunShadow = 1, ObjectShadows = 0,
         CharacterShadows = false, Msaa = 0, RenderScalePercent = 75, ViewDistance = 64f, ObjectChunks = 4,
     };
 
@@ -137,8 +134,6 @@ public sealed record GraphicsSetting(string Id, string Title, (string Label, int
             p => p.ShadowAtlas, (p, v) => p with { ShadowAtlas = v }),
         new("shadow_filter", Tx.shadow_softness.Text, new[] { ("hard", 0), (Tx.very_low.Text, 1), ("low", 2), ("medium", 3), ("high", 4), ("ultra", 5) },
             p => p.ShadowFilter, (p, v) => p with { ShadowFilter = v }),
-        new("cube_shadows", Tx.lamp_shadows.Text, new[] { (Tx.fast_dual_paraboloid.Text, 0), (Tx.accurate_cube.Text, 1) },
-            p => p.CubeShadows ? 1 : 0, (p, v) => p with { CubeShadows = v != 0 }),
         new("object_shadows", Tx.object_shadows.Text, new[] { ("off", 0), ("lamps", 1), (Tx.lamps_and_sun.Text, 2) },
             p => p.ObjectShadows, (p, v) => p with { ObjectShadows = v }),
         new("object_shadow_lamps", Tx.lamps_with_character_shadows.Text, new[] { 2, 4, 8, 16, 32 }.Select(n => (n.ToString(System.Globalization.CultureInfo.InvariantCulture), n)).ToArray(),

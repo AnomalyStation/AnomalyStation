@@ -19,12 +19,6 @@ shadow-softness = Мягкость теней
 # machine draft
 very-low = очень низкое
 # machine draft
-lamp-shadows = Тени ламп
-# machine draft
-fast-dual-paraboloid = быстро (двойной параболоид)
-# machine draft
-accurate-cube = точно (куб)
-# machine draft
 object-shadows = Тени объектов
 # machine draft
 lamps-and-sun = лампы и солнце
