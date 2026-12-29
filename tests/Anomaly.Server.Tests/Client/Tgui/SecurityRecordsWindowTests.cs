@@ -136,7 +136,11 @@ public class SecurityRecordsWindowTests
         w.Local.Set("selectedTab", 2);
         UiNode tree = w.Render();
         Assert.True(ByKey(tree, "createCrime").Disabled);
-        w.Local.Set("input:crimeName", "Arson");
+        // typed as the kit's field does it: its text kept quietly, then OnInput, which must ask for the redraw that wakes the button
+        int drawn = w.Local.Serial;
+        w.Local.SetQuiet("input:crimeName", "Arson");
+        ByKey(tree, "crimeName").OnInput("Arson");
+        Assert.NotEqual(drawn, w.Local.Serial);
         w.Local.Set("input:crimeDetails", "Lit the bar");
         tree = w.Render();
         Assert.False(ByKey(tree, "createCrime").Disabled);
@@ -150,6 +154,7 @@ public class SecurityRecordsWindowTests
         Assert.Equal(new (string, string)[] { ("add_crime", "{\"crew_ref\":\"[0x2]\",\"details\":\"Lit the bar\",\"fine\":50,\"name\":\"Arson\"}") }, w.Acts);
         Assert.Equal(1, w.Local.Get("selectedTab", -1)); // a fine: on to the citations
         Assert.Equal("", w.Local.Get("input:crimeName", "x"));
+        Assert.Equal("", w.Local.Get("crimeName", "x"));
     }
 
     [Fact]
