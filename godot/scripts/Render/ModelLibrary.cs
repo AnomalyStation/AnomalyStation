@@ -404,18 +404,19 @@ public sealed class ModelLibrary
                     continue; // which sheet's frame it shows is still being worked out: nothing of it is made yet
                 byte[] image = entry.Image != null ? ImageBytes(entry.Image)
                     : material != null && material.Image >= 0 && material.Image < file.Images.Count ? file.Images[material.Image] : null;
+                ModelFrame cut = frame ?? ModelFrame.UsedPart(entry, file, spec, index); // what is stored of its image; only a frame is ever live
                 bool tinted = material != null && (spec.TintOverlay != null || material.Name.Contains("Tint", StringComparison.Ordinal)) && tint != 0xFFFFFFFFu;
                 System.Numerics.Vector4 c = material?.BaseColor ?? System.Numerics.Vector4.One;
                 int picture;
                 if (entry.Image != null)
                     picture = Picture(ImageBytes(entry.Image), tinted ? tint : 0xFFFFFFFFu);
                 else if (material != null && material.Image >= 0 && material.Image < file.Images.Count && file.Images[material.Image] != null)
-                    // a frame's uv are local to it: its own pixels; the material's colour (glTF's linear factor, back to the image's sRGB) tints its image: a first
+                    // the uv are local to the frame or the used part: its own pixels; the material's colour (glTF's linear factor, back to the image's sRGB) tints its image: a first
                     // aid station's reagent bars
-                    picture = Picture(file.Images[material.Image], tinted ? tint : Rgba(Srgb(c.X), Srgb(c.Y), Srgb(c.Z)), frame, spec.Opaque, spec.Fill);
+                    picture = Picture(file.Images[material.Image], tinted ? tint : Rgba(Srgb(c.X), Srgb(c.Y), Srgb(c.Z)), cut, spec.Opaque, spec.Fill);
                 else
                     picture = _atlas.Swatch(tinted && spec.TintOverlay != null ? tint : ModelColors.Swatch(entry.FlatColors ? "Flat_" + material?.Name : material?.Name, c, gags, tint, spec.Color)); // its alpha is the glass's own, in the mesh
-                (int mesh, Vector3 pivot) = PieceMesh(file, entry, part, spec, index, frame, junction, image, c);
+                (int mesh, Vector3 pivot) = PieceMesh(file, entry, part, spec, index, cut, junction, image, c);
                 // a flat-colour material (Flat: no shading painted into it) is shaded by its faces' normals in the prop shader
                 bool shaded = image == null && material != null && (entry.FlatColors || material.Name.Contains("Flat", StringComparison.Ordinal));
                 built.Add(new ModelPiece(mesh, picture, pivot, frame, material?.Name ?? string.Empty, material?.Glow ?? 1f, shaded, material?.Emissive ?? false));

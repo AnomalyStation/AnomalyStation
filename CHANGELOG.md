@@ -15,6 +15,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Changed
 
 - A ladder you build from rods stands on the side you are looking at, so you stand in front of it.
+- 3D models take less video memory: the client stores only the part of a texture that a model shows, not the whole sheet.
 ### Fixed
 
 - Machines on a running conveyor belt pass their output on along it: boulders reach the refinery, and a recycler no longer eats its own sheets.
