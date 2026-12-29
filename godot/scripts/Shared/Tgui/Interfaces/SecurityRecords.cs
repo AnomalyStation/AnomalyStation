@@ -467,7 +467,7 @@ public static class SecurityRecords
     {
         string crew_ref = foundRecord.Str("crew_ref");
 
-        const string NameKey = "input:crimeName";
+        const string NameKey = "crimeName";
         const string DetailsKey = "input:crimeDetails";
         const string FineKey = "crimeFine";
         string crimeName = c.UseState(NameKey, "");
@@ -484,6 +484,7 @@ public static class SecurityRecords
             c.SetState(FineKey, 0.0);
             c.SetState("input:" + FineKey, "0");
             c.SetState(NameKey, "");
+            c.SetState("input:" + NameKey, "");
             c.SetState(SelectedTabKey, crimeFine != 0 ? TabCitations : TabCrimes);
         }
 
@@ -501,11 +502,11 @@ public static class SecurityRecords
                 new UiNode(UiKind.Box) { Color = "label", Text = Tx.name.Text },
                 new UiNode(UiKind.Input)
                 {
-                    Key = "crimeName",
+                    Key = NameKey,
                     Fluid = true,
                     MaxLength = 25,
                     Tooltip = Tx.brief_overview.Text,
-                    OnInput = _ => c.SetState(NameKey, c.Local.Get(NameKey, "")), // a redraw: the Create button reads the name
+                    OnInput = value => c.SetState(NameKey, value), // under its own key: the field keeps "input:crimeName" quietly, so setting that again would not redraw
                 }),
             new UiNode(UiKind.StackItem) { Key = "detailsRow", Color = "label" }.With(
                 new UiNode(UiKind.Box) { Color = "label", Text = Tx.details_2.Text },
