@@ -291,7 +291,14 @@ public class DisarmTests
             Assert.True(Has(target, typeof(datum_status_effect_staggered)));
             Assert.Equal(30f, Duration(target, typeof(datum_status_effect_staggered)));
         });
-        // DV2013: it slides tg's tile straight away from the shover, in half a second
+        AssertSlidesAway(room, shover, target);
+        Assert.Equal((8, 8), room.Tile(shover));
+        room.AssertNoRuntimes();
+    }
+
+    // DV2013: it slides tg's tile straight away from the shover, in half a second
+    private static void AssertSlidesAway(CapsuleRoom room, mob_living shover, mob_living target)
+    {
         MotionState by = room.State(shover), from = room.State(target);
         double east = from.X - by.X, north = from.Y - by.Y, way = 256 / Math.Sqrt(east * east + north * north);
         room.Walk(shover, 0, 0, Lurch.Ticks);
@@ -299,8 +306,6 @@ public class DisarmTests
         Assert.InRange(to.X - from.X - east * way, -3, 3);
         Assert.InRange(to.Y - from.Y - north * way, -3, 3);
         Assert.Equal((MotionMath.TileOf(to.X), MotionMath.TileOf(to.Y)), room.Tile(target));
-        Assert.Equal((8, 8), room.Tile(shover));
-        room.AssertNoRuntimes();
     }
 
     [Fact]
@@ -308,7 +313,6 @@ public class DisarmTests
     {
         var room = new CapsuleRoom(seed: 412);
         (mob_living_carbon_human shover, mob_living_carbon_human target) = SharedTile(room, 8, 8, 127, 0);
-        (int dx, int dy) = CentreDir(room, shover, target);
         room.In(() =>
         {
             var modifiers = Dm.list();
@@ -317,8 +321,7 @@ public class DisarmTests
             Waiting.NoSleep(target.attack_hand(shover, modifiers));
             Assert.True(Has(target, typeof(datum_status_effect_staggered)));
         });
-        room.Walk(shover, 0, 0, Lurch.Ticks);
-        Assert.Equal((8 + dx, 8 + dy), room.Tile(target));
+        AssertSlidesAway(room, shover, target);
         room.AssertNoRuntimes();
     }
 

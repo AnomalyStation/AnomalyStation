@@ -59,7 +59,7 @@ public partial class obj_item_ammo_casing_strilka310_lionhunter : obj_item_ammo_
         }
 
         float distance = Dm.num(get_dist(user, target));
-        if (target.z != user.z || distance > MAX_LIONHUNTER_RANGE)
+        if (distance > MAX_LIONHUNTER_RANGE) // DEVIATION(DV2028): on other levels too
             return FALSE;
 
         float fire_time = min(distance * seconds_per_distance, 10 * SECONDS);

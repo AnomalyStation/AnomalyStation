@@ -19,7 +19,7 @@ public partial class obj_item_organ_heart_gland_mindshock : obj_item_organ_heart
         to_chat(owner, span_notice(I18n.T(Tx.you_get_a_headache)));
 
         turf owner_turf = get_turf(owner);
-        foreach (object O in Dm.each(orange(4, owner_turf)))
+        foreach (object O in Dm.each(orange_through_floors(4, owner_turf)))
         {
             if (O is not mob_living_carbon target)
                 continue;

@@ -282,7 +282,7 @@ public partial class datum_map_generator_cave_generator : datum_map_generator
                     bool can_spawn = true;
                     foreach (turf spawn_turf in Dm.each<turf>(spawn_data[CAVE_SPAWN_FEATURE]))
                     {
-                        if (get_dist(spawn_turf, target_turf) <= feature_exclusion_radius)
+                        if (Distances.Steps(spawn_turf, target_turf) <= feature_exclusion_radius)
                         {
                             can_spawn = false;
                             break;
@@ -316,7 +316,7 @@ public partial class datum_map_generator_cave_generator : datum_map_generator
                 // Prevents tendrils spawning in each other's collapse range
                 foreach (turf spawn_turf in Dm.each<turf>(spawn_data[CAVE_SPAWN_TENDRIL]))
                 {
-                    if (get_dist(spawn_turf, target_turf) <= 2)
+                    if (Distances.Steps(spawn_turf, target_turf) <= 2)
                     {
                         can_spawn_mob = false;
                         break;
@@ -326,7 +326,7 @@ public partial class datum_map_generator_cave_generator : datum_map_generator
                 // Also avoid spawning them next to megafauna
                 foreach (turf spawn_turf in Dm.each<turf>(spawn_data[CAVE_SPAWN_MEGAFAUNA]))
                 {
-                    if (get_dist(spawn_turf, target_turf) <= megafauna_exclusion_radius)
+                    if (Distances.Steps(spawn_turf, target_turf) <= megafauna_exclusion_radius)
                     {
                         can_spawn_mob = false;
                         break;
@@ -338,7 +338,7 @@ public partial class datum_map_generator_cave_generator : datum_map_generator
                 // Megafauna can spawn wherever it wants as long as its not next to another mega
                 foreach (turf spawn_turf in Dm.each<turf>(spawn_data[CAVE_SPAWN_MEGAFAUNA]))
                 {
-                    if (get_dist(spawn_turf, target_turf) <= megafauna_exclusion_radius)
+                    if (Distances.Steps(spawn_turf, target_turf) <= megafauna_exclusion_radius)
                     {
                         can_spawn_mob = false;
                         break;
@@ -349,7 +349,7 @@ public partial class datum_map_generator_cave_generator : datum_map_generator
             {
                 foreach (turf spawn_turf in Dm.each<turf>(spawn_data[CAVE_SPAWN_MOB]))
                 {
-                    if (get_dist(spawn_turf, target_turf) <= mob_exclusion_radius)
+                    if (Distances.Steps(spawn_turf, target_turf) <= mob_exclusion_radius)
                     {
                         can_spawn_mob = false;
                         break;

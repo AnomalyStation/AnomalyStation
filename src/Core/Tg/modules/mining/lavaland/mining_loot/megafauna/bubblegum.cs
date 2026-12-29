@@ -26,7 +26,7 @@ public partial class obj_item_mayhem : obj_item
         if (QDELETED(this) || !Dm.truthy(user.is_holding(this)) || Dm.truthy(user.incapacitated))
             return null;
 
-        foreach (mob_living_carbon_human target in Dm.each<mob_living_carbon_human>(range(7, user)))
+        foreach (mob_living_carbon_human target in Dm.each<mob_living_carbon_human>(range_through_floors(7, user)))
             await target.apply_status_effect(typeof(datum_status_effect_mayhem));
 
         to_chat(user, span_notice(I18n.T(Tx.you_shatter_the_bottle)));

@@ -103,7 +103,7 @@ public partial class obj_item_slimecross_burning_blue : obj_item_slimecross_burn
         user.visible_message(span_danger(I18n.T(Tx.flash_freezes_the_area, this)));
         foreach (turf_open T in Dm.each<turf_open>(range(3, get_turf(user))))
             await T.MakeSlippery(TURF_WET_PERMAFROST, min_wet_time: 10, wet_time_to_add: 5);
-        foreach (mob_living_carbon M in Dm.each<mob_living_carbon>(range(5, get_turf(user))))
+        foreach (mob_living_carbon M in Dm.each<mob_living_carbon>(range_through_floors(5, get_turf(user))))
         {
             if (M != user)
             {
@@ -139,7 +139,7 @@ public partial class obj_item_slimecross_burning_yellow : obj_item_slimecross_bu
     {
         user.visible_message(span_danger(I18n.T(Tx.explodes_into_an_electrical_field, this)));
         playsound(get_turf(this), "sound/items/weapons/zapbang.ogg", 50, TRUE);
-        foreach (mob_living M in Dm.each<mob_living>(range(4, get_turf(user))))
+        foreach (mob_living M in Dm.each<mob_living>(range_through_floors(4, get_turf(user))))
         {
             if (M != user)
             {
@@ -367,7 +367,7 @@ public partial class obj_item_slimecross_burning_oil : obj_item_slimecross_burni
     {
         turf T = get_turf(this);
         playsound(T, "sound/effects/explosion/explosion2.ogg", 200, TRUE);
-        foreach (mob_living target in Dm.each<mob_living>(range(2, T)))
+        foreach (mob_living target in Dm.each<mob_living>(range_through_floors(2, T)))
         {
             Dm.@new<obj_effect_temp_visual_explosion>(get_turf(target));
             Dm.append(ref SSexplosions.med_mov_atom, target);

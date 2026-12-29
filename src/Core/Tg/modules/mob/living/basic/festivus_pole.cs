@@ -36,7 +36,7 @@ public partial class mob_living_basic_festivus : mob_living_basic
         if (user is mob_living living_user && Dm.truthy(living_user.combat_mode))
             return dot;
         visible_message(span_warning(I18n.T(Tx.crackles_with_static_electricity, this)));
-        foreach (atom affected in Dm.each<atom>(range(2, get_turf(this))))
+        foreach (atom affected in Dm.each<atom>(range_through_floors(2, get_turf(this))))
         {
             if (affected is obj_item_stock_parts_power_store_cell cell)
             {

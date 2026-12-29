@@ -38,7 +38,7 @@ public partial class obj_machinery_status_display_door_timer : obj_machinery_sta
 
         if (id != null)
         {
-            DmList near = LinkedLevels.Through(this, c => urange(20, c) as DmList); // DEVIATION(DV925)
+            DmList near = urange_through_floors(20, this); // DEVIATION(DV925)
             foreach (obj_machinery_door_window_brigdoor M in Dm.each<obj_machinery_door_window_brigdoor>(near))
             {
                 if (Dm.eq(M.id, id))

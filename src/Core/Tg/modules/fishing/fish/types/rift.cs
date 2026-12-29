@@ -524,7 +524,7 @@ public partial class obj_item_fish_babbelfish : obj_item_fish
         }
 
         float affected = 0;
-        foreach (obj_item_fish fishie in Dm.each<obj_item_fish>(range(7, this)))
+        foreach (obj_item_fish fishie in Dm.each<obj_item_fish>(range_through_floors(7, this)))
         {
             if (HAS_TRAIT(fishie, TRAIT_RESIST_PSYCHIC))
                 continue;

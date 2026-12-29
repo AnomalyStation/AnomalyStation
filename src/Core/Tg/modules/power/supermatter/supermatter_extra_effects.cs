@@ -207,7 +207,7 @@ public partial class obj_machinery_power_supermatter_crystal : obj_machinery_pow
         pull_range ??= 3;
         // SHIM-GAP: world.view ("15x15" in tg's world.dm) reads in BYOND as the number 7 (dm_view_read)
         playsound(center, Dm.resource("sound/items/weapons/marauder.ogg"), 100, TRUE, extrarange: Dm.num(pull_range) - Dm.num(dm_view_read(world.view)));
-        foreach (atom_movable movable_atom in Dm.each<atom_movable>(orange(pull_range, center)))
+        foreach (atom_movable movable_atom in Dm.each<atom_movable>(orange_through_floors(pull_range, center)))
         {
             if ((Dm.truthy(movable_atom.anchored) || movable_atom.move_resist >= MOVE_FORCE_EXTREMELY_STRONG)) //move resist memes.
             {

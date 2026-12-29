@@ -8,6 +8,7 @@ public static partial class Codec
 {
     private const byte LooseBit = 8; // of the byte of entity flags in an entity record: the loose body follows
     private const byte OwnV133Things = 128; // of the byte of guess limits in the private block: the taken things follow
+    private const byte OwnV136Reach = 64; // of the same byte: [varuint centimetres] follows it (MessagesV136.cs)
 
     private const int MaxLooseBytes = 3 + 1 + 3;
     private const int MaxThingBytes = 10 + 3 + 3 + 1 + 5 + 3 * 5 + 1 + 9 * 3 + 4 + 3 + 1 + 3 + 3; // id, x, y, parts, level, speeds, a flow, a slide's end and ticks, radius, passes, height

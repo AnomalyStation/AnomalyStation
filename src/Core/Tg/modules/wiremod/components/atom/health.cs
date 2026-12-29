@@ -45,7 +45,7 @@ public partial class obj_item_circuit_component_health : obj_item_circuit_compon
         mob_living organism = input_port.value as mob_living;
         turf current_turf = get_location() as turf;
         turf target_location = get_turf(organism);
-        if (!(organism is mob_living) || get_dist(current_turf, target_location) > max_range || current_turf.z != target_location.z)
+        if (!(organism is mob_living) || get_dist(current_turf, target_location) > max_range)
         {
             brute.set_output(null);
             burn.set_output(null);

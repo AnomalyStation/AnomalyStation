@@ -316,7 +316,8 @@ public static class ProtocolVersion
     /// lies in, or the rolling table it lies on, and the client draws it there; that of a mob the rolling table it stands on.
     /// Version 135 (docs/ai/specs/protocol.md section 139; no new messages): a loose thing that the wind or a pull carries over the floor. Its flight says where it is, for the
     /// client's prediction too, and its place comes with the end of that; what the own body took along has its <see cref="Anomaly.Core.Motion.Flow"/>.
-    public const ushort Current = 135;
+    /// Version 136 (docs/ai/specs/protocol.md section 140; no new messages): how far a hand reaches, the server's setting (<see cref="OwnBlock.HandReachCm"/>).
+    public const ushort Current = 136;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

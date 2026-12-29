@@ -275,7 +275,7 @@ public partial class datum_heretic_knowledge_ultimate_void_final : datum_heretic
     [SignalHandler]
     public virtual void on_life(mob_living source = null, object seconds_per_tick = null)
     {
-        foreach (atom thing_in_range in Dm.each<atom>(range(10, source)))
+        foreach (atom thing_in_range in Dm.each<atom>(range_through_floors(10, source)))
         {
             if (thing_in_range is mob_living_carbon close_carbon)
             {

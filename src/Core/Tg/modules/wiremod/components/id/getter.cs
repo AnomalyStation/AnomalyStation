@@ -35,7 +35,7 @@ public partial class obj_item_circuit_component_id_getter : obj_item_circuit_com
     {
         mob_living target_mob = target.value as mob_living;
         turf current_turf = get_location() as turf;
-        if (!(target_mob is mob_living) || get_dist(current_turf, target_mob) > max_range || current_turf.z != target_mob.z)
+        if (!(target_mob is mob_living) || get_dist(current_turf, target_mob) > max_range)
         {
             id_port.set_output(null);
             return null;

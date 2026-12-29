@@ -29,6 +29,9 @@ public partial class datum_proximity_monitor_advanced : datum_proximity_monitor
     private const string FIELD_TURFS_KEY = "field_turfs";
     private const string EDGE_TURFS_KEY = "edge_turfs";
 
+    /// <summary>How far a tile is from the host's: a field is made of tiles, wherever on its own one the host is (DV2028).</summary>
+    protected float tiles_to(atom at) => MathF.Max(0f, get_dist(get_turf(at), get_turf(host)));
+
     // tg: code/datums/proximity_monitor/field.dm:23
     public override object Destroy(float? force = null)
     {
@@ -113,7 +116,7 @@ public partial class datum_proximity_monitor_advanced : datum_proximity_monitor
     public override void on_entered(atom source = null, atom_movable entered = null, turf old_loc = null)
     {
         base.on_entered(source, entered, old_loc);
-        if (Dm.eq(get_dist(source, host), current_range))
+        if (Dm.eq(tiles_to(source), current_range))
             field_edge_crossed(entered, old_loc, source as turf);
         else
             field_turf_crossed(entered, old_loc, source as turf);
@@ -144,7 +147,7 @@ public partial class datum_proximity_monitor_advanced : datum_proximity_monitor
     [SignalHandler]
     public override void on_uncrossed(atom source = null, atom_movable gone = null, object direction = null)
     {
-        if (Dm.eq(get_dist(source, host), current_range))
+        if (Dm.eq(tiles_to(source), current_range))
             field_edge_uncrossed(gone, source as turf, get_turf(gone));
         else
             field_turf_uncrossed(gone, source as turf, get_turf(gone));
@@ -193,7 +196,10 @@ public partial class datum_proximity_monitor_advanced : datum_proximity_monitor
         if (Dm.gt(current_range, 0))
             Dm.append(ref local_field_turfs, RANGE_TURFS(Dm.num(current_range) - 1, center));
         if (Dm.gt(current_range, 1))
+        {
             local_edge_turfs = Dm.sub(RANGE_TURFS(current_range, center), local_field_turfs) as DmList;
+            dm_add_levels(local_edge_turfs, center);
+        }
         return Dm.list(Dm.kv(FIELD_TURFS_KEY, local_field_turfs), Dm.kv(EDGE_TURFS_KEY, local_edge_turfs));
     }
 

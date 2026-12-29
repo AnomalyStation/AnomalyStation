@@ -174,10 +174,8 @@ public partial class datum_sound_token : datum
         object is_muted = Dm.bitand(listeners[listener_mob], SOUND_MUTE);
         float should_be_muted = FALSE;
 
-        if (source_turf.z != listener_turf.z)
-            should_be_muted = TRUE;
-
-        float distance = Dm.num(get_dist_euclidean(source_turf, listener_turf));
+        // DEVIATION(DV1728): other levels are only as far as they are; tg hears nothing from them
+        float distance = Dm.num(get_dist_euclidean(source, listener_mob));
         if (distance > Dm.num(range))
         {
             should_be_muted = TRUE;
@@ -283,9 +281,7 @@ public partial class datum_sound_token : datum
         turf source_turf = get_turf(this.source);
         if (!Dm.truthy(player_turf) || !Dm.truthy(source_turf))
             return;
-        if (player_turf.z != source_turf.z)
-            return;
-        if (Dm.num(get_dist_euclidean(source_turf, player_turf)) > Dm.num(range))
+        if (Dm.num(get_dist_euclidean(this.source, player)) > Dm.num(range)) // DEVIATION(DV1728)
             return;
         add_or_update_listener(player);
     }

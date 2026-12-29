@@ -55,7 +55,7 @@ public partial class obj_structure_mecha_wreckage : obj_structure
         QDEL_LIST(crowbar_salvage);
         visible_message(span_danger(I18n.T(Tx.s_superstructure_folds_in_on_itself_coll, this)));
         playsound(this, Dm.resource("sound/effects/meteorimpact.ogg"), 100, TRUE);
-        foreach (mob_living witness in Dm.each<mob_living>(range(2, this)))
+        foreach (mob_living witness in Dm.each<mob_living>(range_through_floors(2, this)))
             shake_camera(witness, 2, 1);
         Dm.@new<obj_effect_decal_cleanable_blood_gibs_robot_debris>(get_turf(this));
         return base.Destroy(force);

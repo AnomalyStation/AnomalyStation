@@ -139,26 +139,26 @@ public class MapBuiltinTests
     }
 
     [Fact]
-    public void GetDistIsTheLargestAxisDistanceIncludingZ()
+    public void GetDistIsTheStraightWayInWholeTiles()
     {
         var t = new EngineWorld(9, 9, 3);
         using (t.World.Enter())
         {
-            // BYOND ref get_dist: "the number of full-tile movements (disregarding any obstacles and allowing diagonal moves
-            // including across Z levels) ... the max of their x, y, and z distances".
+            // DV2028: n tiles are up to n and a half on the straight way; levels that do not lie over each other are infinitely far apart
             turf a = locate(2, 3, 1);
             Assert.Equal(0f, get_dist(a, Dm.@new<obj_test_engine_box>(a)));
             Assert.Equal(1f, get_dist(a, locate(3, 4, 1)));
             Assert.Equal(5f, get_dist(a, locate(7, 4, 1)));
             Assert.Equal(6f, get_dist(a, locate(4, 9, 1)));
-            Assert.Equal(2f, get_dist(a, locate(2, 3, 3)));
-            Assert.Equal(2f, get_dist(a, locate(3, 4, 3)));
-            Assert.Equal(get_dist(a, locate(8, 1, 2)), get_dist(locate(8, 1, 2), a));
+            Assert.Equal(7f, get_dist(a, locate(7, 8, 1))); // (five steps of a tile)
+            Assert.Equal(5f, Distances.Steps(a, locate(7, 8, 1)));
+            Assert.Equal(float.PositiveInfinity, get_dist(a, locate(2, 3, 3)));
+            Assert.Equal(get_dist(a, locate(8, 1, 1)), get_dist(locate(8, 1, 1), a));
 
             var mob = Dm.@new<mob_test_engine_mob>(locate(5, 5, 1));
             var item = Dm.@new<obj_test_engine_box>(Dm.@new<obj_test_engine_box>(mob)); // in a bag the mob holds
             Assert.Equal(0f, get_dist(mob, item));
-            Assert.Equal(3f, get_dist(item, a));
+            Assert.Equal(4f, get_dist(item, a)); // (3.6 tiles)
         }
     }
 
@@ -322,7 +322,7 @@ public class MapBuiltinTests
             Dm.append(hall.contents, locate(3, 2, 2));
             Dm.append(hall.contents, locate(1, 3, 2));
             Assert.Same(locate(3, 2, 2), get_turf(hall));
-            Assert.Equal(2f, get_dist(hall, locate(1, 1, 1)));
+            Assert.Equal(2f, get_dist(hall, locate(1, 1, 2)));
         }
     }
 }

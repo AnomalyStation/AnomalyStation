@@ -131,7 +131,7 @@ public class PlaysoundTests
     {
         var room = new AudioRoom(26, 26, seed: 5104);
         mob_living_carbon_human at15 = room.Join(20, 5, "At15");
-        mob_living_carbon_human diagonal = room.Join(16, 16, "Diagonal"); // get_dist 11, euclidean 15.56
+        mob_living_carbon_human diagonal = room.Join(16, 16, "Diagonal"); // 15.56 tiles away
         mob_living_carbon_human at16 = room.Join(21, 5, "At16");
         mob_living_carbon_human deaf = room.Join(7, 5, "Deaf");
         mob_living_carbon_human at8 = room.Join(13, 5, "At8");
@@ -148,12 +148,12 @@ public class PlaysoundTests
         Assert.Empty(room.Sounds.Of(deaf, Airlock));
         Assert.Single(room.Sounds.Of(at8, Airlock));
         Assert.DoesNotContain(room.Sounds.Heard, h => ReferenceEquals(h.Target, dummy));
-        // the grid search returns the deaf player and the diagonal one too (the filters are playsound_local's and the range's)
+        // the search returns the deaf player too (that filter is playsound_local's)
         var list = Assert.IsType<DmList>(listeners);
         room.In(() =>
         {
             Assert.True(Dm.@in(deaf, list));
-            Assert.True(Dm.@in(diagonal, list));
+            Assert.False(Dm.@in(diagonal, list));
             Assert.False(Dm.@in(at16, list));
             Assert.False(Dm.@in(dummy, list)); // no client: not in the client channel
         });

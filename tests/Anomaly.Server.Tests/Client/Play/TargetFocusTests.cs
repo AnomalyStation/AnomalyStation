@@ -67,7 +67,7 @@ public class TargetFocusTests
     {
         var hit = new PickHit(PickSurface.Billboard, TargetKind.Entity, 17, x, y, z, 1, 0, 0, 1.2, 16, 26);
         var body = new PickShape { Surface = hit.Surface, East = x * 2 - 1, North = y * 2 - 1, HitMask = Raster.Solid(32, 32, 0xFFFFFFFF) };
-        bool reach = WorldPicker.InReach(9, 11, 1.3, 2, hit, body);
+        bool reach = WorldPicker.InReach(3f, 9, 11, 1.3, 2, hit, body);
         Assert.Equal(expected, reach);
         var options = new PlayOptions { TargetOutline = TargetScope.All, TargetHologram = TargetScope.Bodies };
         var ink = TargetInk.For(options, body, AimZone.Eyes, reach);

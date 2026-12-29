@@ -98,7 +98,7 @@ public sealed class ThingsHereState
     {
         if (!replica.TryGet(own, out _))
             return "no own mob";
-        if (!WorldPicker.InReach(eye.East, eye.North, eye.Up, eye.Z, new PickHit(PickSurface.Floor, TargetKind.Turf, 0, Tile.X, Tile.Y, Tile.Z, 0, 0, 0, 0, 0, 0)))
+        if (!WorldPicker.InReach(replica.Own.HandReach, eye.East, eye.North, eye.Up, eye.Z, new PickHit(PickSurface.Floor, TargetKind.Turf, 0, Tile.X, Tile.Y, Tile.Z, 0, 0, 0, 0, 0, 0)))
             return "out of reach";
         PileOn(replica, own, Tile, Items);
         if (Items.Count == 0)

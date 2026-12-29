@@ -193,7 +193,7 @@ public partial class obj_item_clothing_suit_armor_reactive_fire : obj_item_cloth
         attack_text ??= "the attack";
         owner.visible_message(span_danger(I18n.T(Tx.blocks_sending_out_jets_of_flame, this, attack_text)));
         playsound(get_turf(owner), "sound/effects/magic/fireball.ogg", 100, TRUE);
-        foreach (mob_living_carbon carbon_victim in Dm.each<mob_living_carbon>(range(6, get_turf(this))))
+        foreach (mob_living_carbon carbon_victim in Dm.each<mob_living_carbon>(range_through_floors(6, get_turf(this))))
         {
             if (carbon_victim != owner)
             {
@@ -498,7 +498,7 @@ public partial class obj_item_clothing_suit_armor_reactive_bioscrambling : obj_i
     public virtual async DmTask bioscrambler_pulse(mob_living_carbon_human owner = null, float? can_hit_owner = null)
     {
         can_hit_owner ??= FALSE;
-        foreach (mob_living_carbon nearby in Dm.each<mob_living_carbon>(Builtins.range(range, get_turf(this))))
+        foreach (mob_living_carbon nearby in Dm.each<mob_living_carbon>(Builtins.range_through_floors(range, get_turf(this))))
         {
             if (!Dm.truthy(can_hit_owner) && nearby == owner)
                 continue;

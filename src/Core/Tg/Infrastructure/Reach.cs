@@ -3,6 +3,7 @@ using Anomaly.Client.Shared;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Motion;
+using Anomaly.Protocol;
 using Anomaly.Shapes;
 using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
@@ -13,25 +14,43 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// DEVIATION(DV2004): how far a hand, a weapon and an open window reach, in metres from the eye to the nearest point of a thing, whichever floor it is on
-/// (docs/ai/specs/real-3d.md, section 5.2): tg's n tiles around one's own are 2n + 1 metres. A hand needs a free line to the thing, past what tg's does not pass: a
-/// wall, glass, a shut door, a floor. Built things among themselves keep tg's tiles.
+/// (docs/ai/specs/real-3d.md, section 5.2). A hand's reach (tg's next tile) is a setting of the world, and each tile that something reaches further in tg is 2 m more.
+/// A hand needs a free line to the thing, past what tg's does not pass: a wall, glass, a shut door, a floor. Built things among themselves keep tg's tiles.
 /// </summary>
 public static class Reach
 {
+    /// <summary>How far a hand reaches unless it is set otherwise, and what it can be set to, metres.</summary>
+    public const float DefaultHand = OwnBlock.DefaultHandReachCm / 100f, ShortestHand = OwnBlock.MinHandReachCm / 100f, LongestHand = OwnBlock.MaxHandReachCm / 100f;
+
+    /// <summary>As far as tg's screen reaches to each side, 7 tiles: how far one sees and hears, metres.</summary>
+    public const float Screen = 7 * TileSpace.TileSize + 1f;
+
+    private sealed class Setting
+    {
+        public float Hand = DefaultHand;
+    }
+
     /// <summary>The way of a hand that is held over a thing on the floor, metres.</summary>
     private const float OverFloor = 0.05f;
 
     // A player's own client puts the bodies a few centimetres beside where the server has them.
     private const float Slack = 0.1f;
 
-    /// <summary>How far tg's screen reaches to each side.</summary>
-    internal const float ScreenTiles = 7f;
-
     /// <summary>How much longer than the straight line an arm's way round the edge of a floor may be for one who does not stand under the hole, metres.</summary>
     private const float Bend = 0.3f;
 
-    /// <summary>tg's reach over so many tiles, metres.</summary>
-    public static float Metres(float tiles) => tiles * TileSpace.TileSize + 1f;
+    /// <summary>How far a hand reaches in a world, metres: the server's <c>hand_reach</c>, which the dev command <c>reach</c> changes while it runs.</summary>
+    public static float HandOf(World world) => world.GetExtension(static _ => new Setting()).Hand;
+
+    public static bool IsValidHand(float metres) => metres >= ShortestHand && metres <= LongestHand;
+
+    public static void SetHand(World world, float metres)
+        => world.GetExtension(static _ => new Setting()).Hand = IsValidHand(metres) ? metres : throw new ArgumentOutOfRangeException(nameof(metres), metres, "a hand's reach outside its range");
+
+    /// <summary>tg's reach over so many tiles in metres, where a hand's, over one, is <paramref name="hand"/>.</summary>
+    public static float Metres(float hand, float tiles) => hand + (tiles - 1f) * TileSpace.TileSize;
+
+    private static float Metres(float tiles) => Metres(HandOf(World.Current), tiles);
 
     /// <summary>
     /// Whether one of the two reaches the other over so many tiles; null when tg's tiles decide: neither is a body, or one is a creature that goes from tile to tile
@@ -64,6 +83,9 @@ public static class Reach
 
     /// <summary>Whether two things are as near to each other as so many tiles are, whatever stands between (tg's <c>get_dist(thing, user) &lt;= n</c>).</summary>
     internal static bool IsNear(atom a, atom b, float tiles = 1f) => Distance(a, b) <= Metres(tiles) + Slack;
+
+    /// <summary>Whether a thing is as near as tg's screen reaches.</summary>
+    internal static bool IsOnScreen(atom who, atom thing) => Distance(who, thing) <= Screen + Slack;
 
     /// <summary>How well an open window works for one so far from its thing (tg's 1, 2 and 5 tiles).</summary>
     internal static float WindowAt(mob who, atom_movable thing, bool sight)

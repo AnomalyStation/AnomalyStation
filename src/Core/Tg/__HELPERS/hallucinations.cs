@@ -122,7 +122,7 @@ public static partial class GlobalProcs
     {
         radius ??= 7;
         hallucination_duration ??= 50 * SECONDS;
-        foreach (mob_living nearby_living in Dm.each<mob_living>(range(radius, center)))
+        foreach (mob_living nearby_living in Dm.each<mob_living>(range_through_floors(radius, center)))
         {
             if (HAS_MIND_TRAIT(nearby_living, TRAIT_MADNESS_IMMUNE))
                 continue;

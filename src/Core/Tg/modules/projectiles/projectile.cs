@@ -620,10 +620,15 @@ public partial class obj_projectile : obj
     // tg: code/modules/projectiles/projectile.dm:684
     public virtual async DmTask scan_moved_turf()
     {
-        // DEVIATION(DV2003): what stands on the turf is met by the shot's line, one that walks into the shot too (tg's on_entered, projectile.dm:704).
-        // Left here is the turf that a shot without a camera's aim was fired at (an aimed one's line ends on it)
+        // DEVIATION(DV2003): what stands on the turf is met by the shot's line. Left here is the turf that a shot without a camera's aim was fired at (an aimed one's line ends on it)
         if (!dm_aimed && original is turf && Dm.truthy(await can_hit_target(original, TRUE, FALSE)))
             await impact(original);
+    }
+
+    // tg: code/modules/projectiles/projectile.dm:704
+    public virtual void on_entered(datum source = null, atom_movable entered_atom = null)
+    {
+        // DEVIATION(DV2003): nothing listens for this: the shot's line meets one that walks into the shot too
     }
 
     /**

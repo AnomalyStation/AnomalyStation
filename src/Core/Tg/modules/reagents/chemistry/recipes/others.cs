@@ -577,7 +577,7 @@ public partial class datum_chemical_reaction_eigenstate : datum_chemical_reactio
         turf location = get_turf(holder.my_atom);
         do_sparks(3, FALSE, location);
         playsound(location, Dm.resource("sound/effects/phasein.ogg"), 80, TRUE);
-        foreach (mob_living nearby_mob in Dm.each<mob_living>(range(location, 3)))
+        foreach (mob_living nearby_mob in Dm.each<mob_living>(range_through_floors(location, 3)))
         {
             do_sparks(3, FALSE, nearby_mob);
             await do_teleport(nearby_mob, get_turf(holder.my_atom), 3, no_effects: TRUE);
@@ -605,7 +605,7 @@ public partial class datum_chemical_reaction_eigenstate : datum_chemical_reactio
         }
         float lets_not_go_crazy = 15; //Teleport 15 items at max
         DmList items = Dm.list();
-        foreach (obj_item item in Dm.each<obj_item>(range(location, 3)))
+        foreach (obj_item item in Dm.each<obj_item>(range_through_floors(location, 3)))
             Dm.append(items, item);
         shuffle_inplace(items);
         foreach (obj_item item in Dm.each_cast<obj_item>(items))

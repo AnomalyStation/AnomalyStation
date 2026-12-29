@@ -46,9 +46,12 @@ public static partial class GlobalProcs
         pulse_information.threshold = threshold;
         pulse_information.chance = chance;
         pulse_information.minimum_exposure_time = minimum_exposure_time;
-        // DEVIATION(DV1733): and the turfs of the levels joined to the source's column by see-through open space (a tall room's two halves);
-        // the insulation between is still taken along the line on the source's level (get_line keeps to it), the open space adding none
-        pulse_information.turfs_to_process = LinkedLevels.Through(source, c => RANGE_TURFS(max_range, c));
+        DmList turfs = RANGE_TURFS(max_range, source);
+        // DEVIATION(DV1733): and those of the levels that are open to the source's nearby; whether a straight line gets to a thing there is asked for each (turfs_to)
+        World world = World.Current;
+        if (Distances.TryPlace(world, source, out Distances.Place from))
+            Distances.AddLevels(world, turfs, get_turf(source), Dm.num(max_range), Openings.Of(world).LevelsInSight(from, Dm.num(max_range) + Distances.Half));
+        pulse_information.turfs_to_process = turfs;
 
         Dm.append(ref SSradiation.processing, pulse_information);
 

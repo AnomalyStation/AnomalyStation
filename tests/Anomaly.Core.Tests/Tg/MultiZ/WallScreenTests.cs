@@ -23,18 +23,18 @@ public class WallScreenTests
         World world = T2Maps.Boot("multiz", out TgTestWorld.Log log);
         TgTestWorld.RunLevel(world, RUNLEVEL_GAME);
         obj_structure_table_optable table;
-        obj_machinery_vitals_reader overHole, overFloor;
+        obj_machinery_vitals_reader overHole, besideHole;
         using (world.Enter())
         {
             table = Dm.@new<obj_structure_table_optable>(locate(3, 3, 1));
             overHole = Dm.@new<obj_machinery_vitals_reader>(locate(3, 3, 2));
-            overFloor = Dm.@new<obj_machinery_vitals_reader>(locate(2, 2, 2)); // a sealed floor between it and the table: tg's own level only
+            besideHole = Dm.@new<obj_machinery_vitals_reader>(locate(2, 2, 2));
         }
         world.Step(20);
         using (world.Enter())
         {
             Assert.Same(table, overHole.connected);
-            Assert.Null(overFloor.connected);
+            Assert.Same(table, besideHole.connected);
             mob_living_carbon_human patient = Dm.@new<mob_living_carbon_human>(locate(3, 3, 1));
             Waiting.NoSleep(table.set_patient(patient));
             Assert.Same(patient, overHole.patient);
@@ -50,6 +50,16 @@ public class WallScreenTests
             mob_living_carbon_human surgeon = Dm.@new<mob_living_carbon_human>(locate(2, 3, 1));
             var tend = Dm.@new<datum_surgery_operation_basic_tend_wounds>();
             Assert.True(Dm.truthy(tend.show_stats(surgeon, overHole.patient)));
+            Assert.Empty(log.Runtimes);
+
+            // over a sealed floor there is no table for it
+            Waiting.NoSleep(locate(3, 3, 2).ChangeTurf(typeof(turf_open_floor_iron)));
+            besideHole = Dm.@new<obj_machinery_vitals_reader>(locate(4, 4, 2));
+        }
+        world.Step(20);
+        using (world.Enter())
+        {
+            Assert.Null(besideHole.connected);
             Assert.Empty(log.Runtimes);
         }
     }

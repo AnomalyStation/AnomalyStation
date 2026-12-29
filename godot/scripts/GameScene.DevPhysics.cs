@@ -26,6 +26,8 @@ public partial class GameScene
     private readonly Queue<string> _corrections = new();
     private string[] _costs = [];
     private double _costsDrawnAt = double.MinValue, _nextCostsAt;
+    private float? _handAsked; // where the slider of the hand's reach was put
+    private double _handAskedAt;
 
     private void BuildPhysicsView()
     {
@@ -67,6 +69,9 @@ public partial class GameScene
     private void DrawPhysicsTab()
     {
         ImGui.PushTextWrapPos(0f);
+        float hand = _feed.Replica?.Own.HandReach ?? Anomaly.Core.Tg.Reach.DefaultHand;
+        if (ImGui.CollapsingHeader("Set on the server, for everybody", ImGuiTreeNodeFlags.DefaultOpen))
+            HandSlider(hand);
         if (ImGui.CollapsingHeader("Draw in the world", ImGuiTreeNodeFlags.DefaultOpen))
         {
             int layers = (int)_physicsView.Shown;
@@ -76,8 +81,8 @@ public partial class GameScene
                 if ((layers & (int)layer) == 0)
                     continue;
                 ImGui.Indent();
-                foreach ((Color colour, string what) in colours)
-                    Swatch(colour, what);
+                for (int i = 0; i < colours.Length; i++)
+                    Swatch(colours[i].Colour, layer == PhysicsLayers.Reach ? string.Create(CultureInfo.InvariantCulture, $"{PhysicsView.DistancesOf(hand)[i]:0.##} m: {colours[i].What}") : colours[i].What);
                 ImGui.Unindent();
             }
             _physicsView.Shown = (PhysicsLayers)layers;
@@ -121,6 +126,23 @@ public partial class GameScene
             DrawCosts();
     }
 
+    // The server is asked when the slider is let go; until its answer is here, the slider stays where it was put.
+    private void HandSlider(float hand)
+    {
+        if (_handAsked is { } asked)
+            hand = asked;
+        if (ImGui.SliderFloat("Hand's reach", ref hand, Anomaly.Core.Tg.Reach.ShortestHand, Anomaly.Core.Tg.Reach.LongestHand, "%.2f m"))
+            _handAsked = MathF.Round(hand * 20f) / 20f;
+        if (ImGui.IsItemDeactivatedAfterEdit())
+        {
+            _handAskedAt = App.NowSeconds;
+            OnConsoleSubmitted(string.Create(CultureInfo.InvariantCulture, $"reach {_handAsked ?? hand:0.##}"));
+        }
+        else if (!ImGui.IsItemActive() && App.NowSeconds > _handAskedAt + 1.0)
+            _handAsked = null;
+        ImGui.TextDisabled("Metres from the eye to the nearest point of a thing. A long weapon reaches 2 m further, an open window closes 8 m further.");
+    }
+
     // A dev command with the place in front of the player in it.
     private void RunAhead(string command)
     {
@@ -147,7 +169,7 @@ public partial class GameScene
         else
             yield return "you have no body here";
         if (_aimed is var (_, metres))
-            yield return string.Create(c, $"crosshair: {metres:0.00} m from your eye, {(metres <= Anomaly.Core.Tg.Reach.Metres(1) ? "in reach" : "out of reach")}   {AimedName()}");
+            yield return string.Create(c, $"crosshair: {metres:0.00} m from your eye, {(metres <= replica.Own.HandReach ? "in reach" : "out of reach")}   {AimedName()}");
     }
 
     private string AimedName() => _hit.Kind == TargetKind.Entity && _feed.Replica.TryGet(_hit.Id, out ReplicaEntity thing) ? thing.TypePath : _hit.Surface.ToString().ToLowerInvariant();

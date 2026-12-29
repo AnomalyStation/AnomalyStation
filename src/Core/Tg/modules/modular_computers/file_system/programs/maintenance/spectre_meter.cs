@@ -102,7 +102,7 @@ public partial class datum_computer_file_program_maintenance_spectre_meter : dat
         float spook_value = 0;
         turf turf = get_turf(computer) as turf;
 
-        foreach (atom atom in Dm.each<atom>(range(5, turf)))
+        foreach (atom atom in Dm.each<atom>(range_through_floors(5, turf)))
         {
             float spook_amount = 0;
             if (Dm.truthy(ismob(atom)))

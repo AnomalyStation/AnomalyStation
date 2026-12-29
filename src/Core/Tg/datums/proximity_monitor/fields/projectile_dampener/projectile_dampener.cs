@@ -64,7 +64,7 @@ public partial class datum_proximity_monitor_advanced_bubble_projectile_dampener
     // tg: code/datums/proximity_monitor/fields/projectile_dampener/projectile_dampener.dm:33
     public override void field_turf_uncrossed(atom_movable movable = null, turf old_location = null, turf new_location = null)
     {
-        if (!isprojectile(movable) || get_dist(new_location, host) <= (Dm.truthy(edge_is_a_field) ? Dm.num(current_range) : Dm.num(current_range) - 1))
+        if (!isprojectile(movable) || tiles_to(new_location) <= (Dm.truthy(edge_is_a_field) ? Dm.num(current_range) : Dm.num(current_range) - 1))
             return;
         release_bullet_effect(movable as obj_projectile);
     }
@@ -146,7 +146,7 @@ public partial class datum_proximity_monitor_advanced_bubble_projectile_dampener
     // tg: code/datums/proximity_monitor/fields/projectile_dampener/projectile_dampener.dm:84
     public override void field_turf_uncrossed(atom_movable movable = null, turf old_location = null, turf new_location = null)
     {
-        if (!iscyborg(movable) || get_dist(new_location, host) <= (Dm.truthy(edge_is_a_field) ? Dm.num(current_range) : Dm.num(current_range) - 1))
+        if (!iscyborg(movable) || tiles_to(new_location) <= (Dm.truthy(edge_is_a_field) ? Dm.num(current_range) : Dm.num(current_range) - 1))
             return;
         REMOVE_TRAIT(movable, TRAIT_GOT_DAMPENED, REF(this));
     }

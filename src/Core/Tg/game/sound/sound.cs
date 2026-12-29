@@ -79,29 +79,17 @@ public static partial class GlobalProcs
 
         DmList listeners = null;
 
-        turf above_turf = GET_TURF_ABOVE(turf_source) as turf;
-        turf below_turf = GET_TURF_BELOW(turf_source) as turf;
-
-        // DEVIATION(DV1728): the levels right above and below are gathered whatever the turf between them, not only through see-through
-        // open space (tg's istransparentturf): in 3D a sound carries through a floor, and the listener's client muffles it by the station
-        // graph's occlusion (SoundFeed.Occlusion: no path of air through a solid floor). Combined, not appended: the hearer searches cross
-        // levels themselves (DV1729), so a listener must not be gathered twice.
+        // DEVIATION(DV1728): the other levels come with the searches: a sound that carries through walls carries through a floor too, and the listener's client muffles it by the
+        // station graph's occlusion (SoundFeed.Occlusion: no path of air through a solid floor); one that does not goes only through what is open.
         // tg passes a fourth argument (TRUE) to get_hearers_in_range and get_hearers_in_view, which declare three: dropped (rules 7.3)
         if (Dm.truthy(ignore_walls))
         {
-            // the levels right above and below come with the search itself (DV1729)
             listeners = get_hearers_in_range(maxdistance, turf_source, RECURSIVE_CONTENTS_CLIENT_MOBS) as DmList;
         }
 
         else //these sounds don't carry through walls
         {
             listeners = get_hearers_in_view(maxdistance, turf_source, RECURSIVE_CONTENTS_CLIENT_MOBS) as DmList;
-
-            if (Dm.truthy(above_turf)) // DEVIATION(DV1728)
-                Dm.combine(ref listeners, get_hearers_in_view(maxdistance, above_turf, RECURSIVE_CONTENTS_CLIENT_MOBS));
-
-            if (Dm.truthy(below_turf)) // DEVIATION(DV1728)
-                Dm.combine(ref listeners, get_hearers_in_view(maxdistance, below_turf, RECURSIVE_CONTENTS_CLIENT_MOBS));
             foreach (mob listening_ghost in Dm.each_cast<mob>(datum_controller_subsystem_mobs.dead_players_by_zlevel[source_z]))
                 Dm.append(ref listeners, listening_ghost);
         }
@@ -111,7 +99,7 @@ public static partial class GlobalProcs
             turf mob_turf = get_turf(listening_mob);
             if (!Dm.truthy(mob_turf))
                 continue;
-            if (Dm.num(get_dist_euclidean(mob_turf, turf_source)) <= maxdistance)
+            if (get_dist(listening_mob, turf_source) <= maxdistance)
                 listening_mob.playsound_local(turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, S, maxdistance, falloff_distance, 1, use_reverb, volume_preference);
         }
 
@@ -239,7 +227,7 @@ public partial class mob : atom_movable
             turf turf_loc = get_turf(this);
 
             //sound volume falloff with distance
-            distance = Dm.num(get_dist_euclidean(turf_loc, turf_source)) * Dm.num(distance_multiplier);
+            distance = Dm.num(get_dist_euclidean(this, turf_source)) * Dm.num(distance_multiplier);
 
             if (Dm.truthy(max_distance)) //If theres no max_distance we're not a 3D sound, so no falloff.
                 sound_to_use.volume -= CALCULATE_SOUND_VOLUME_RATIO(vol, distance, max_distance, falloff_distance, falloff_exponent) * (Dm.num(vol) - Dm.num(min_volume));

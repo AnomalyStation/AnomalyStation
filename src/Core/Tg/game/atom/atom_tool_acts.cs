@@ -310,7 +310,7 @@ public partial class atom : datum
         // DEVIATION(DV2004): what tg lets act on anything its screen shows acts as far as that screen reaches: here a click names a thing at any distance
         if (tool is obj_item_hand_tele or obj_item_door_remote or obj_item_storage_part_replacer_bluespace or obj_item_abductor or obj_item_heretic_labyrinth_handbook
                 or obj_item_machine_remote or obj_item_flashlight_pen or obj_item_pen_red_security or obj_item_chisel or obj_item_minebot_remote_control
-            && !Reach.IsNear(user, this, Reach.ScreenTiles))
+            && !Reach.IsOnScreen(user, this))
             return NONE;
 
         object interact_return = Dm.truthy(is_left_clicking)

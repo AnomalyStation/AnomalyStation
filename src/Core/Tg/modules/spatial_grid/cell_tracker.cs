@@ -113,6 +113,13 @@ public partial class datum_cell_tracker : datum
         // Assuming it ever becomes a real problem
         DmList inner_window = SSspatial_grid.get_cells_in_bounds(center, inner_window_x_radius, inner_window_y_radius) as DmList;
         DmList outer_window = SSspatial_grid.get_cells_in_bounds(center, outer_window_x_radius, outer_window_y_radius) as DmList;
+        // DEVIATION(DV2028): the window has a height too: the same cells of the levels that are no farther over or under it
+        foreach (int z in Distances.LevelsWithin(World.Current, (int)center.z, Dm.num(inner_window_x_radius)))
+        {
+            turf level = locate(center.x, center.y, z);
+            Dm.append(ref inner_window, SSspatial_grid.get_cells_in_bounds(level, inner_window_x_radius, inner_window_y_radius));
+            Dm.append(ref outer_window, SSspatial_grid.get_cells_in_bounds(level, outer_window_x_radius, outer_window_y_radius));
+        }
 
         DmList new_cells = Dm.sub(inner_window, member_cells) as DmList;
         // The outer window may contain cells we don't actually have, so we do it like this

@@ -357,7 +357,7 @@ public partial class obj_effect_abstract_gazer_beam_filling : obj_effect_abstrac
     // tg: code/modules/mob/living/basic/heretic/star_gazer.dm:298
     public virtual async DmTask pull_victims()
     {
-        foreach (atom_movable movable_atom in Dm.each<atom_movable>(orange(5, this)))
+        foreach (atom_movable movable_atom in Dm.each<atom_movable>(orange_through_floors(5, this)))
         {
             if (Dm.truthy(movable_atom.anchored) || Dm.num(movable_atom.move_resist) >= MOVE_FORCE_EXTREMELY_STRONG)
                 continue;

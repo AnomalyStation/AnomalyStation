@@ -35,7 +35,7 @@ public partial class obj_effect_anomaly_grav : obj_effect_anomaly
     {
         await base.anomalyEffect(seconds_per_tick);
         boing = 1;
-        foreach (obj O in Dm.each<obj>(orange(4, this)))
+        foreach (obj O in Dm.each<obj>(orange_through_floors(4, this)))
         {
             if (!Dm.truthy(O.anchored))
                 await LocomotionSeam.PullOrStep(O, this); // DEVIATION(DV416)
@@ -47,7 +47,7 @@ public partial class obj_effect_anomaly_grav : obj_effect_anomaly
             if (!Dm.truthy(M.mob_negates_gravity()))
                 await gravShock(M);
         }
-        foreach (mob_living M in Dm.each<mob_living>(orange(4, this)))
+        foreach (mob_living M in Dm.each<mob_living>(orange_through_floors(4, this)))
         {
             if (InertSeam.IsInert(M)) // DEVIATION(DV83)
                 continue;

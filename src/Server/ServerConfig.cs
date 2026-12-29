@@ -126,6 +126,9 @@ public sealed class ServerConfig
     /// </summary>
     public float WallHeight { get; init; } = Anomaly.Core.Tg.LevelHeight.DefaultMetres;
 
+    /// <summary>How far a hand reaches from the eye, metres (key <c>hand_reach</c>); the dev command <c>reach</c> changes it while the server runs.</summary>
+    public float HandReach { get; init; } = Anomaly.Core.Tg.Reach.DefaultHand;
+
     /// <summary>
     /// DV96 (the owner, 2026-11-20): the share of tg's spread an aimed shot's cone keeps, 0 to 2 (key <c>spread_scale</c>; 1 is tg's); the world's
     /// <c>ShotSpread</c>.
@@ -499,6 +502,7 @@ public sealed class ServerConfig
         + "  --airflow-radius N    tiles around each player whose air flow is sent for the streams (default 20; 0 off, at most 64)\n"
         + "  --move-speed-scale F  D106: the scale of every capsule's speed, tg's tiles per second times F (default 1; 0 to 4, above 0)\n"
         + "  --wall-height M       the height of every level's walls and ceiling in metres, 2 to 4 (default 2); the clients build their world with it\n"
+        + "  --hand-reach M        how far a hand reaches from the eye in metres, 1 to 6 (default 2); a long weapon and an open window go by it too\n"
         + "  --spread-scale F      the share of tg's gun spread an aimed shot keeps, 0 to 2 (default 0.5; 1 is tg's)\n"
         + "  --run-delay D        tg's RUN_DELAY: the run speed's move delay in deciseconds (default 1.5, tg's game_options.txt)\n"
         + "  --walk-delay D        tg's WALK_DELAY: the walk speed's move delay in deciseconds (default 4)\n"
@@ -550,6 +554,7 @@ public sealed class ServerConfig
         ["airflow_radius"] = ("airflow_radius", Kind.Int),
         ["move_speed_scale"] = ("move_speed_scale", Kind.Text),
         ["wall_height"] = ("wall_height", Kind.Text),
+        ["hand_reach"] = ("hand_reach", Kind.Text),
         ["spread_scale"] = ("spread_scale", Kind.Text),
         ["inventory_keys"] = ("inventory_keys", Kind.Text),
         ["dev_commands"] = ("dev_commands", Kind.Flag),
@@ -806,6 +811,13 @@ public sealed class ServerConfig
             error = string.Create(CultureInfo.InvariantCulture, $"--wall-height expects metres from {Anomaly.Core.Tg.LevelHeight.MinMetres} to {Anomaly.Core.Tg.LevelHeight.MaxMetres}, got '{wallText}'");
             return null;
         }
+        float handReach = d.HandReach;
+        if (values.TryGetValue("hand_reach", out string reachText)
+            && (!float.TryParse(reachText, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out handReach) || !Anomaly.Core.Tg.Reach.IsValidHand(handReach)))
+        {
+            error = string.Create(CultureInfo.InvariantCulture, $"--hand-reach expects metres from {Anomaly.Core.Tg.Reach.ShortestHand} to {Anomaly.Core.Tg.Reach.LongestHand}, got '{reachText}'");
+            return null;
+        }
         float spreadScale = d.SpreadScale;
         if (values.TryGetValue("spread_scale", out string spreadText)
             && (!float.TryParse(spreadText, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out spreadScale) || !Anomaly.Core.Tg.ShotSpread.IsValid(spreadScale)))
@@ -927,6 +939,7 @@ public sealed class ServerConfig
             AirflowRadius = airflowRadius,
             MoveSpeedScale = scale,
             WallHeight = wallHeight,
+            HandReach = handReach,
             SpreadScale = spreadScale,
             BoilRules = Entries<Anomaly.Core.Tg.BoilRule>(repeated["boil_rule"], "BOIL_RULE", Anomaly.Core.Tg.BoilRule.Parse, warnings),
             BoilVessels = Entries<Type>(repeated["boil_vessel"], "BOIL_VESSEL", Anomaly.Core.Tg.BoilTable.ParseVessel, warnings),

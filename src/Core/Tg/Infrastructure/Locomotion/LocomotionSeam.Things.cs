@@ -145,6 +145,16 @@ public static partial class LocomotionSeam
     /// <summary>Whether a loose thing has a place of its own: it is somewhere else than in the middle of its tile, or on the way.</summary>
     internal static bool HasPlace(World world, atom_movable thing) => Seam.Of(world).Things.ContainsKey(thing.dm_id);
 
+    /// <summary>The place that a thing has beside its tile's middle; false for what stands there, and while tg has just put it somewhere else.</summary>
+    internal static bool TryPlaceOf(World world, atom_movable thing, turf on, out MotionState state)
+    {
+        if (thing is mob or obj_vehicle)
+            return TryGetState(world, thing.dm_id, out state, out _) && IsNear(state, on);
+        bool found = Seam.Of(world).Things.TryGetValue(thing.dm_id, out LoosePlace place);
+        state = found ? place.State : default;
+        return found && IsNear(state, on);
+    }
+
     // Whether tg has a thing on a tile that its place is over, or on one beside that.
     private static bool IsNear(in MotionState state, turf on) => state.Z == (int)on.z && Math.Abs(state.TileX - (int)on.x) <= 1 && Math.Abs(state.TileY - (int)on.y) <= 1;
 
@@ -377,9 +387,9 @@ public static partial class LocomotionSeam
     internal static bool OutOfPull(atom_movable puller, atom_movable pulled, bool any_level = false)
     {
         if (World.CurrentOrNull is World world && Seam.Of(world) is { } seam && puller.pulling == pulled && DraggedOf(world, seam, puller) is not 0 and long id
-            && seam.Capsules.TryGetValue(puller.dm_id, out Capsule c) && puller.loc is turf on && IsNear(in c.State, on))
+            && seam.Capsules.TryGetValue(puller.dm_id, out Capsule c) && puller.loc is turf on && IsNear(in c.State, on)
+            && TryGetThing(world, seam, id, out MotionState at, out MotionParams body) && HasFollowed(world, id, in at))
         {
-            TryGetThing(world, seam, id, out MotionState at, out MotionParams body);
             (MotionState lower, MotionState upper) = at.Z < c.State.Z ? (at, c.State) : (c.State, at);
             bool Rises(int east, int north) => seam.View.ShapeAt(lower.TileX + east, lower.TileY + north, lower.Z).Rise != 0;
             if (at.Z != c.State.Z && !any_level && !body.Floats && !Rises(0, 0) && !Rises(Math.Sign(upper.TileX - lower.TileX), Math.Sign(upper.TileY - lower.TileY)))
@@ -388,8 +398,13 @@ public static partial class LocomotionSeam
             long longest = MotionStep.RopeLength(in body, DrivenRide(seam, c.Mob) != null ? VehicleBody : BodyOf(c)) + RopeGives;
             return dx * dx + dy * dy + dz * dz > longest * longest;
         }
-        return puller.z != pulled.z && !any_level || get_dist(puller, pulled) > 1;
+        return puller.z != pulled.z && !any_level || Distances.Steps(puller, pulled) > 1;
     }
+
+    // Whether a body is about where tg has it: it follows a teleport at the end of the tick.
+    private static bool HasFollowed(World world, long id, in MotionState at)
+        => world.Objects.TryGet(id, out object known) && known is atom_movable { dm_loc_raw: turf on }
+            && Math.Abs(at.TileX - (int)on.x) <= 1 && Math.Abs(at.TileY - (int)on.y) <= 1 && Math.Abs(at.Z - (int)on.z) <= 1;
 
     // Whether somebody who flies holds a thing up by the rope, or the patient on it.
     private static bool HangsOn(atom_movable thing)
@@ -414,6 +429,8 @@ public static partial class LocomotionSeam
             await puller.Mob.stop_pulling();
             return;
         }
+        if (!TryGetThing(world, seam, id, out MotionState at, out _) || !HasFollowed(world, id, in at))
+            return;
         MotionStep.Drag(seam.View, in before, in puller.State, parameters with { Pulling = id }, puller.Id, seam.Met);
         await Settle(world, seam, puller, row);
     }

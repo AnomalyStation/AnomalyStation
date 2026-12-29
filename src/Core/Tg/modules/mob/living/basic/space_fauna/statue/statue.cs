@@ -55,7 +55,7 @@ public partial class datum_action_cooldown_spell_aoe_flicker_lights : datum_acti
     public override DmList get_things_to_cast_on(atom center = null)
     {
         DmList things = Dm.list();
-        foreach (obj_machinery_light nearby_light in Dm.each<obj_machinery_light>(range(aoe_radius, center)))
+        foreach (obj_machinery_light nearby_light in Dm.each<obj_machinery_light>(range_through_floors(aoe_radius, center)))
         {
             if (!Dm.truthy(nearby_light.on))
                 continue;
@@ -88,7 +88,7 @@ public partial class datum_action_cooldown_spell_aoe_blindness : datum_action_co
     public override DmList get_things_to_cast_on(atom center = null)
     {
         DmList things = Dm.list();
-        foreach (mob_living nearby_mob in Dm.each<mob_living>(range(aoe_radius, center)))
+        foreach (mob_living nearby_mob in Dm.each<mob_living>(range_through_floors(aoe_radius, center)))
         {
             if (nearby_mob == owner || nearby_mob == center)
                 continue;

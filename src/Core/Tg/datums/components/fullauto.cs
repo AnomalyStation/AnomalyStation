@@ -307,7 +307,7 @@ public partial class datum_component_automatic_fire : datum_component
             return true;
         if (QDELETED(target) || get_turf(target) != target_loc) //Target moved or got destroyed since we last aimed.
             target = target_loc; //So we keep firing on the emptied tile until we move our mouse and find a new target.
-        if (Dm.num(get_dist(shooter, target)) <= 0)
+        if (Distances.Steps(shooter, target) <= 0)
         {
             target = get_step(shooter, Dm.num(shooter.dir)) as atom; //Shoot in the direction faced if the mouse is on the same tile as we are.
             target_loc = target as turf;

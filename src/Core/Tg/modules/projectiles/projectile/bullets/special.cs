@@ -95,7 +95,7 @@ public partial class obj_projectile_bullet_marksman : obj_projectile_bullet
         turf cur_turf = get_turf(this); // check to see if we're passing over a turf with a coin on it
         obj_projectile_bullet_coin coin_check = cur_turf != null ? Dm.locate<obj_projectile_bullet_coin>(cur_turf.contents) : null;
 
-        if (coin_check == null || (ricoshot_level == 0 && get_dist(coin_check.target_turf, coin_check) >= 1) || Dm.truthy(coin_check.used)) // no coin, keep trucking
+        if (coin_check == null || (ricoshot_level == 0 && Distances.Steps(coin_check.target_turf, coin_check) >= 1) || Dm.truthy(coin_check.used)) // no coin, keep trucking
         {
             await base.scan_moved_turf();
             return;

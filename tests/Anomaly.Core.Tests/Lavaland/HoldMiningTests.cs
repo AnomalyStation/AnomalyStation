@@ -133,7 +133,7 @@ public class HoldMiningTests
         var (r, bob, rock) = Room(9707);
         Press(r, bob, rock);
         r.Step(Second);
-        r.In(() => Waiting.NoSleep(bob.forceMove(locate(2, 4, 1))));
+        r.In(() => Waiting.NoSleep(bob.forceMove(locate(2, 6, 1)))); // (from two tiles straight off the hand just reaches its face)
         r.Step(5 * Second);
         Assert.True(IsRock(r));
         Assert.Equal(0, Cracks(r, rock));

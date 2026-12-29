@@ -655,7 +655,7 @@ public partial class obj_item_organ_eyes_robotic_tacvisor : obj_item_organ_eyes_
             if (target == user)
                 continue;
 
-            if (get_dist(user, target) <= Dm.num(proximity_monitor.current_range))
+            if (get_dist(get_turf(user), get_turf(target)) <= Dm.num(proximity_monitor.current_range))
                 on_entered(target);
             else
                 refresh_overlay(target);
@@ -1067,7 +1067,7 @@ public partial class datum_proximity_monitor_tacvisor_on_uncrossed : datum_proxi
     public override void on_uncrossed(atom source = null, atom_movable gone = null, object direction = null)
     {
         mob exited = gone as mob;
-        if (exited != host && (iscarbon(exited) || isliving(exited) && Dm.truthy(Dm.bitand(owner.obj_flags, EMAGGED))) && get_dist(exited, host) > Dm.num(current_range))
+        if (exited != host && (iscarbon(exited) || isliving(exited) && Dm.truthy(Dm.bitand(owner.obj_flags, EMAGGED))) && get_dist(get_turf(exited), get_turf(host)) > Dm.num(current_range))
             owner.on_exited(exited as mob_living);
     }
 }

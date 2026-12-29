@@ -237,7 +237,7 @@ public class SlimeExtractTests
         r.In(() => r.World.Rng.Reseed(13806, 1));
         Inject(r, extract, (typeof(datum_reagent_water), 1)); // the friendly summoning
         Assert.True(feed.Any("The slime extract begins to vibrate adorably!"));
-        int before = Around(r, 7, 5, 5).OfType<mob_living>().Count();
+        int before = Around(r, 7, 5, 6).OfType<mob_living>().Count();
         r.Step(6 * Second);
         var spawned = Around(r, 7, 5, 6).OfType<mob_living>().Where(m => HAS_TRAIT(m, TRAIT_SPAWNED_MOB)).ToList();
         Assert.True(spawned.Count >= 1, "the extract summoned its creatures: " + spawned.Count);
@@ -252,7 +252,7 @@ public class SlimeExtractTests
     public void TheOilExtractWarnsAndExplodes()
     {
         var (r, feed, bob) = Room(13807);
-        var extract = Extract<obj_item_slime_extract_oil>(r, 9, 6);
+        var extract = Extract<obj_item_slime_extract_oil>(r, 8, 5);
         Inject(r, extract, (typeof(datum_reagent_toxin_plasma), 15));
         Assert.True(feed.Any("The slime extract begins to vibrate violently !"), "the warning, as tg spells it");
         r.Step(6 * Second);
@@ -279,14 +279,14 @@ public class SlimeExtractTests
     public void TheOrangeExtractBurstsIntoFlames()
     {
         var (r, feed, _) = Room(13809);
-        var extract = Extract<obj_item_slime_extract_orange>(r, 9, 6);
+        var extract = Extract<obj_item_slime_extract_orange>(r, 8, 5);
         Inject(r, extract, (typeof(datum_reagent_toxin_plasma), 15));
         Assert.True(feed.Any("The slime extract begins to vibrate adorably!"));
         r.Step(6 * Second);
         r.In(() =>
         {
             Assert.True(QDELETED(extract));
-            var air = (locate(9, 6, 1) as turf_open).air as datum_gas_mixture;
+            var air = (locate(8, 5, 1) as turf_open).air as datum_gas_mixture;
             Assert.True(Dm.num(air.temperature) > T20C + 50, "the fire's heat: " + Dm.num(air.temperature));
         });
     }

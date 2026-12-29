@@ -101,7 +101,7 @@ public partial class obj_projectile_magic_star_ball : obj_projectile_magic
     {
         object dot = await base.on_hit(target, blocked, pierce_hit);
         var cast_on = firer as mob_living;
-        foreach (mob_living nearby_mob in Dm.each<mob_living>(range(star_mark_range, target)))
+        foreach (mob_living nearby_mob in Dm.each<mob_living>(range_through_floors(star_mark_range, target)))
         {
             if (cast_on == nearby_mob || cast_on?.buckled == nearby_mob)
                 continue;

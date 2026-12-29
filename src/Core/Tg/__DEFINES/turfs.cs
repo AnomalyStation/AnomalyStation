@@ -20,7 +20,19 @@ public static partial class GlobalProcs
 {
     ///Returns a list of turf in a square
     // tg: code/__DEFINES/turfs.dm:16  #define RANGE_TURFS(RADIUS, CENTER) RECT_TURFS(RADIUS, RADIUS, CENTER)
-    public static DmList RANGE_TURFS(object RADIUS, atom CENTER) => RECT_TURFS(RADIUS, RADIUS, CENTER);
+    // DEVIATION(DV2028): in a circle, whose middles are within the distance; the nine of a radius of one all are.
+    public static DmList RANGE_TURFS(object RADIUS, atom CENTER)
+    {
+        DmList square = RECT_TURFS(RADIUS, RADIUS, CENTER);
+        float radius = Dm.num(RADIUS), x = CENTER.x, y = CENTER.y;
+        if (radius <= 1)
+            return square;
+        DmList turfs = Dm.list();
+        foreach (turf near in Dm.each<turf>(square))
+            if (Distances.IsAround(near.dm_grid_x - x, near.dm_grid_y - y, radius))
+                turfs.Add(near);
+        return turfs;
+    }
 
     // tg: code/__DEFINES/turfs.dm:19
     public static DmList RECT_TURFS(object H_RADIUS, object V_RADIUS, atom CENTER)
@@ -67,6 +79,7 @@ public static partial class GlobalProcs
         if (!HAS_TRAIT(modturf, TURF_Z_TRANSPARENT_TRAIT))
             Waiting.NoSleep(modturf.AddElement(typeof(datum_element_turf_z_transparency)));
         ADD_TRAIT(modturf, TURF_Z_TRANSPARENT_TRAIT, source);
+        Openings.Of(World.Current).Stir(modturf.dm_grid_x, modturf.dm_grid_y, modturf.dm_grid_z - 1);
     }
 
     /// Removes the transparency from the set turf
@@ -74,6 +87,7 @@ public static partial class GlobalProcs
     public static void REMOVE_TURF_TRANSPARENCY(turf modturf, object source)
     {
         REMOVE_TRAIT(modturf, TURF_Z_TRANSPARENT_TRAIT, source);
+        Openings.Of(World.Current).Stir(modturf.dm_grid_x, modturf.dm_grid_y, modturf.dm_grid_z - 1);
         if (!HAS_TRAIT(modturf, TURF_Z_TRANSPARENT_TRAIT))
             modturf.RemoveElement(typeof(datum_element_turf_z_transparency));
     }

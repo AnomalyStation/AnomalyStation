@@ -46,7 +46,7 @@ public partial class datum_mutation_telekinesis : datum_mutation
         state.datum_mutation_telekinesis__blacklisted_atoms ??= typecacheof(Dm.list(typeof(atom_movable_screen))) as DmList;
         if (Dm.truthy(is_type_in_typecache(target, state.datum_mutation_telekinesis__blacklisted_atoms)))
             return null;
-        if (!Dm.truthy(tkMaxRangeCheck(source, target)) || source.z != target.z)
+        if (!Dm.truthy(tkMaxRangeCheck(source, target))) // DEVIATION(DV2028): on other levels too
             return null;
         return Waiting.NoSleep(target.attack_tk(source));
     }

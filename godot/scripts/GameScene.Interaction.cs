@@ -590,7 +590,7 @@ public partial class GameScene
             _hitShape = _hit.IsHit ? _picker.LastShape : null;
             (_throwRay, _throwLead, _throwExclude) = (ray, lead, exclude); // the one-key throw's pick (ThrowAtCrosshair)
             double metres = WorldPicker.Nearest(TileSpace.WorldX(ox), -TileSpace.WorldZ(oy), _session.Camera.EyeHeight + _eyeLift, z, LiftedPick.ForReach(_hit, _feed.Replica), _hitShape, out System.Numerics.Vector3 nearest);
-            reach = metres <= Anomaly.Core.Tg.Reach.Metres(1);
+            reach = metres <= _feed.Replica?.Own.HandReach;
             _aimed = double.IsFinite(metres) ? (new Vector3(nearest.X, nearest.Y + TileSpace.WorldY(z), nearest.Z), metres) : null;
             // D320: the held tool's next build on the aimed tile; the server names the tile, none where a click would not build
             BuildPreviewMessage preview = _feed.BuildPreview;

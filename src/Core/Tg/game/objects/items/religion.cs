@@ -55,7 +55,7 @@ public partial class obj_item_banner : obj_item
         bool has_job_loyalties = job_loyalties != NONE;
         float has_role_loyalties = LAZYLEN(role_loyalties);
         Dm.append(ref inspired, user); //The user is always inspired, regardless of loyalties
-        foreach (mob_living_carbon_human H in Dm.each<mob_living_carbon_human>(range(4, get_turf(this))))
+        foreach (mob_living_carbon_human H in Dm.each<mob_living_carbon_human>(range_through_floors(4, get_turf(this))))
         {
             if (H.stat == DEAD || H == user)
                 continue;

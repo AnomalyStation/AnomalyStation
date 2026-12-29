@@ -33,7 +33,7 @@ public partial class obj_item_circuit_component_pull : obj_item_circuit_componen
             return null;
 
         mob shell = parent.shell as mob;
-        if (!(shell is mob) || get_dist(shell, target_atom) > 1 || shell.z != target_atom.z)
+        if (!(shell is mob) || !in_range(shell, target_atom) || shell.z != target_atom.z)
             return null;
 
         Waiting.Detach(shell.start_pulling(target_atom as atom_movable));

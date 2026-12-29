@@ -80,7 +80,7 @@ public class RadiationTests
     public void ThePulseMultipliesTheInsulationOfWallsDoorsAndWindowsOnItsLine()
     {
         var room = T1.Room(width: 15, height: 15);
-        // the source at 8,8; a crowbar 3 tiles away in each direction, the blocker 2 tiles away on the line
+        // the source at 8,8; a crowbar 3 tiles away along each axis and 4 aslant, the blocker 2 tiles away on the line
         var targets = new Dictionary<string, (int X, int Y)>
         {
             ["open"] = (11, 8), ["wall"] = (5, 8), ["airlock"] = (8, 11), ["window"] = (8, 5),
@@ -98,7 +98,7 @@ public class RadiationTests
         });
         var probes = targets.ToDictionary(t => t.Key, t => Probe(room, T1.At<obj_item_crowbar>(room, t.Value.X, t.Value.Y)));
 
-        Assert.Equal(TRUE, Pulse(room, 8, 8, 3, 0, 100));
+        Assert.Equal(TRUE, Pulse(room, 8, 8, 4, 0, 100));
         Fire(room);
 
         // the insulation each target hears (signals_radiation.dm:6), tg's RAD_* defines (__DEFINES/radiation.dm:29-35)

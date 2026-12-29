@@ -493,7 +493,7 @@ public partial class datum_action_cooldown_spell_aoe_revenant_haunt_object : dat
     public override DmList get_things_to_cast_on(atom center = null)
     {
         DmList things = Dm.list();
-        foreach (obj_item nearby_item in Dm.each<obj_item>(range(aoe_radius, center)))
+        foreach (obj_item nearby_item in Dm.each<obj_item>(range_through_floors(aoe_radius, center)))
         {
             // Don't throw around anchored things or dense things
             // (Or things not on a turf but I am not sure if range can catch that)

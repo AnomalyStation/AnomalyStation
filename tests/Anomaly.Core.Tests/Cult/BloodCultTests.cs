@@ -354,7 +354,7 @@ public class BloodCultTests
         var summon = SummonObjective(r, team, 10, 6);
         var rune = Spawn<obj_effect_rune_narsie>(r, 10, 6);
         r.In(() => Waiting.Detach(rune.invoke(Dm.list(bob))));
-        r.Step(5 * Second); // the rune calls her down after four seconds
+        r.Step(7 * Second); // the rune calls her down after four seconds, and her first bite takes a second
         var narsie = r.In(() => GLOB.cult_narsie);
         Assert.NotNull(narsie);
         Assert.True(r.In(() => Dm.truthy(summon.check_completion())), "the summoning objective is won");

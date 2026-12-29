@@ -285,7 +285,7 @@ public partial class obj_item_fishing_rod : obj_item
 
         //Try to move it 'till it's under the user's feet, then try to pick it up
         //Not an item, so just delete the line if it's adjacent to the user.
-        if (!isitem(currently_hooked) && Dm.num(get_dist(currently_hooked, get_turf(this))) < 1)
+        if (!isitem(currently_hooked) && Distances.Steps(currently_hooked, get_turf(this)) < 1)
         {
             QDEL_NULL(ref fishing_line);
             return;
@@ -1024,8 +1024,14 @@ public partial class obj_projectile_fishing_cast : obj_projectile
             await owner.create_fishing_line(this, firer as mob_living);
     }
 
+    // tg: code/modules/fishing/fishing_rod.dm:856
+    public override void on_entered(datum source = null, atom_movable entered_atom = null)
+    {
+        // DEVIATION(DV2003): as every shot's; a phasing line has every pass flag
+    }
+
     ///Cannot phase through r-walls for balance reasons (stealing from the armory *wink wink*)
-    // tg: code/modules/fishing/fishing_rod.dm:862  (its on_entered, :856, is the line's: a phasing line has every pass flag)
+    // tg: code/modules/fishing/fishing_rod.dm:862
     public override async DmTask scan_moved_turf()
     {
         await base.scan_moved_turf();

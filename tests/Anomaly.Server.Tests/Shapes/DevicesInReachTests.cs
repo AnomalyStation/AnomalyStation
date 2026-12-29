@@ -13,8 +13,9 @@ using static Anomaly.Core.Tg.Builtins;
 namespace Anomaly.Server.Tests.Shapes;
 
 /// <summary>
-/// Every device of a map that a hand gets to by tg's tiles is in reach in metres too (docs/ai/specs/real-3d.md, section 5.2): for every machine, cabinet, locker and
-/// board, whether somebody standing on some free tile touches it. The rest are listed in <c>build/reach/</c> with a tile tg reaches them from.
+/// Every device of a map that a hand gets to by tg's tiles can be touched (docs/ai/specs/real-3d.md, section 5.2): for every machine, cabinet, locker and board, whether
+/// somebody standing on some free tile reaches it when a hand reaches 3 metres. The rest are listed in <c>build/reach/</c> with a tile tg reaches them from. By default
+/// a hand reaches 2 metres, and what hangs on the wall behind a table is out of reach until one climbs it.
 /// </summary>
 public class DevicesInReachTests(ITestOutputHelper output)
 {
@@ -25,6 +26,7 @@ public class DevicesInReachTests(ITestOutputHelper output)
     {
         using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 7, TimeoutSteps = 20000 }, MapJoinTests.MapConfig(map, MetaServer.Folder(), noInterest: true), strict: false);
         w.Run(20);
+        Reach.SetHand(w.World, 3f);
         var out_of_reach = new List<string>();
         int all = 0;
         using (w.World.Enter())

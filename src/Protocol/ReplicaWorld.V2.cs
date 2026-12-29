@@ -31,6 +31,9 @@ public readonly record struct OwnState(long Tick, uint AckedSeq, bool HasMotion,
     /// <summary>Version 95: the own mob's melee click cooldown, milliseconds (<see cref="OwnBlock.MeleeCooldownMs"/>).</summary>
     public int MeleeCooldownMs { get; init; } = OwnBlock.DefaultMeleeCooldownMs;
 
+    /// <summary>Version 136: how far a hand reaches from the eye, metres (<see cref="OwnBlock.HandReachCm"/>).</summary>
+    public float HandReach { get; init; } = OwnBlock.DefaultHandReachCm / 100f;
+
     /// <summary>Whether somebody drags the own mob: its place is theirs to say, no input of its own foretells it.</summary>
     public bool Pulled { get; init; }
 }
@@ -480,7 +483,7 @@ public sealed partial class ReplicaWorld
         if (block.HasMotion && !block.ParamsOmitted)
             _ownParams = block.Params; // version 120: a block without parameters means the last ones sent
         TakeThings(block); // version 133
-        _own = new OwnState(tick, ackedSeq, block.HasMotion, block.Motion, block.HasMotion ? _ownParams : default, block.InputBufferDepth) { ActionsDone = block.ActionsDone, HandsBlocked = block.HandsBlocked, GuessLimits = block.GuessLimits, MeleeCooldownMs = block.MeleeCooldownMs, Pulled = IsPulled() };
+        _own = new OwnState(tick, ackedSeq, block.HasMotion, block.Motion, block.HasMotion ? _ownParams : default, block.InputBufferDepth) { ActionsDone = block.ActionsDone, HandsBlocked = block.HandsBlocked, GuessLimits = block.GuessLimits, MeleeCooldownMs = block.MeleeCooldownMs, HandReach = block.HandReachCm / 100f, Pulled = IsPulled() };
         _ownPending = true;
     }
 

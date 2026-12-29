@@ -133,7 +133,7 @@ public partial class obj_effect_temp_visual_meteor_heart_death : obj_effect_temp
                 continue;
             _addtimer(Dm.@new<datum_callback>(eyeball, nameof(atom.take_damage), eyeball.max_integrity), rand(0.5f * SECONDS, 2 * SECONDS), file: "code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm", line: 119); // pop!
         }
-        foreach (mob murderer in Dm.each<mob>(range(10, this)))
+        foreach (mob murderer in Dm.each<mob>(range_through_floors(10, this)))
         {
             if (!Dm.truthy(murderer.client) || isspaceturf(get_turf(murderer)))
                 continue;

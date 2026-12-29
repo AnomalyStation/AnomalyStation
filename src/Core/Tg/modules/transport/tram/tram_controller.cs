@@ -164,7 +164,7 @@ public partial class datum_transport_controller_linear_tram : datum_transport_co
 
         destination_platform = destination as obj_effect_landmark_transport_nav_beacon_tram_platform;
         travel_direction = Dm.num(get_dir(nav_beacon, destination_platform));
-        travel_remaining = Dm.num(get_dist(nav_beacon, destination_platform));
+        travel_remaining = Distances.Steps(nav_beacon, destination_platform);
         travel_trip_length = travel_remaining;
         log_transport(Dm.text("TC: [] trip calculation: src: [], [], [] dst: [] [], [], [] = Dir [] Dist [].", specific_transport_id, nav_beacon.x, nav_beacon.y, nav_beacon.z, destination_platform, destination_platform.x, destination_platform.y, destination_platform.z, travel_direction, travel_remaining));
         return TRUE;
@@ -464,7 +464,7 @@ public partial class datum_transport_controller_linear_tram : datum_transport_co
         }
 
         travel_direction = Dm.num(get_dir(nav_beacon, reset_beacon));
-        travel_remaining = Dm.num(get_dist(nav_beacon, reset_beacon));
+        travel_remaining = Distances.Steps(nav_beacon, reset_beacon);
         travel_trip_length = travel_remaining;
         destination_platform = reset_beacon as obj_effect_landmark_transport_nav_beacon_tram_platform;
         internal_movement_delay = 1.5f;
@@ -825,7 +825,7 @@ public partial class datum_transport_controller_linear_tram : datum_transport_co
         if (push_destination == null)
             return null;
         travel_direction = Dm.num(get_dir(nav_beacon, push_destination));
-        travel_remaining = Dm.num(get_dist(nav_beacon, push_destination));
+        travel_remaining = Distances.Steps(nav_beacon, push_destination);
         travel_trip_length = travel_remaining;
         destination_platform = null; // tg assigns the nav beacon to its platform-typed var: the push has no platform to stop at
         log_transport(Dm.text("TC: [] collided at ([], [], []) towards [] ([], [], []) Dir [] Dist [].", specific_transport_id, nav_beacon.x, nav_beacon.y, nav_beacon.z, push_destination, push_destination.x, push_destination.y, push_destination.z, travel_direction, travel_remaining));

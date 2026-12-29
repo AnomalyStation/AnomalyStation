@@ -28,6 +28,7 @@ public enum DevVerb : byte
     Analyze,
     Spawn,
     SpeedScale,
+    HandReach,
 
     /// <summary>The owner (2026-10-30, the dev menu's Player tab): <c>speed WHO F</c>, one mob's speed times F over the world's <c>speedscale</c>.</summary>
     Speed,
@@ -487,6 +488,7 @@ public static class DevCommandLine
         + "  analyze WHO                              tg's healthscan, verbose, to you only\n"
         + "  spawn TYPE [X Y [Z [N [DIR]]]]           tg's spawn panel: N (1 to 100) of an /obj, /mob or /turf type at X Y Z (else at your feet), facing DIR (0: the type's own)\n"
         + "  speedscale F                             the capsule speed scale (above 0, at most " + ServerConfig.MaxMoveSpeedScale.ToString(CultureInfo.InvariantCulture) + ")\n"
+        + "  reach METRES                             how far everybody's hand reaches from the eye, 1 to 6 (2 by default)\n"
         + "  urc [NAME [VALUE]] | urc reset [NAME|boil] server URC settings; urc boil [REAGENT_PATH KELVIN|ANY]: its boiling points; urc preset NAME\n"
         + "  clean [RADIUS] | clean X Y Z [RADIUS]    wash puddles, piles, pools and decals within RADIUS (0 to 255, default 3); clean all [Z]: a whole level; clean stop\n"
         + "  footstride run|walk TILES                the tiles walked per footstep stride, a step every two (above 0, at most 4)\n"
@@ -1289,6 +1291,14 @@ public static class DevCommandLine
                 command = new DevCommand(verb, Number: f);
                 return true;
             }
+            case DevVerb.HandReach:
+            {
+                if (w.Length != 2) return Fail("usage: reach METRES", out error);
+                if (!TryNumber(w[1], out float f) || !Anomaly.Core.Tg.Reach.IsValidHand(f))
+                    return Fail(string.Create(CultureInfo.InvariantCulture, $"a hand reaches {Anomaly.Core.Tg.Reach.ShortestHand} to {Anomaly.Core.Tg.Reach.LongestHand} metres, got '{w[1]}'"), out error);
+                command = new DevCommand(verb, Number: f);
+                return true;
+            }
             case DevVerb.Speed:
             {
                 if (w.Length != 3) return Fail("usage: speed WHO F", out error);
@@ -1503,6 +1513,7 @@ public static class DevCommandLine
             case "analyze": verb = DevVerb.Analyze; return true;
             case "spawn": verb = DevVerb.Spawn; return true;
             case "speedscale": verb = DevVerb.SpeedScale; return true;
+            case "reach": verb = DevVerb.HandReach; return true;
             case "urc": verb = DevVerb.Urc; return true;
             case "clean": verb = DevVerb.Clean; return true;
             case "speed": verb = DevVerb.Speed; return true;

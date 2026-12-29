@@ -227,7 +227,7 @@ public partial class obj_effect_collapse : obj_effect
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/ash_walker_den.dm:187
     public virtual async DmTask collapse()
     {
-        foreach (mob viewer in Dm.each<mob>(range(7, this)))
+        foreach (mob viewer in Dm.each<mob>(range_through_floors(7, this)))
             shake_camera(viewer, 15, 1);
         playsound(get_turf(this), Dm.resource("sound/effects/explosion/explosionfar.ogg"), 200, TRUE);
         visible_message(span_bolddanger(I18n.T(Tx.the_tendril_falls_inward_the_ground_arou)));

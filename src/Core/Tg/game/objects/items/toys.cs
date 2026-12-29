@@ -1050,7 +1050,7 @@ public partial class obj_item_toy_minimeteor : obj_item_toy
     private async DmTask<object> throw_impact__body(atom hit_atom, datum_thrownthing throwingdatum, object[] __extra)
     {
         playsound(this, Dm.resource("sound/effects/meteorimpact.ogg"), 40, TRUE);
-        foreach (mob M in Dm.each<mob>(urange(10, this)))
+        foreach (mob M in Dm.each<mob>(urange_through_floors(10, this)))
         {
             if (!IS_UNCONSCIOUS_OR_CRIT(M) && !isAI(M))
                 shake_camera(M, 3, 1);
@@ -1075,7 +1075,7 @@ public partial class obj_item_toy_redbutton : obj_item_toy
             cooldown = (world.time + 300); // Sets cooldown at 30 seconds
             user.visible_message(span_warning(I18n.T(Tx.presses_the_big_red_button, user)), span_notice(I18n.T(Tx.you_press_the_button_it_plays_a)), span_hear(I18n.T(Tx.the_button_clicks_loudly)));
             playsound(this, Dm.resource("sound/effects/explosion/explosionfar.ogg"), 50, FALSE);
-            foreach (mob M in Dm.each<mob>(urange(10, this))) // Checks range
+            foreach (mob M in Dm.each<mob>(urange_through_floors(10, this))) // Checks range
             {
                 if (!IS_UNCONSCIOUS_OR_CRIT(M) && !isAI(M)) // Checks to make sure whoever's getting shaken is alive/not the AI
                 {

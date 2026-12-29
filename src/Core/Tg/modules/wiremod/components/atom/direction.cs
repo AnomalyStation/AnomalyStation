@@ -50,7 +50,7 @@ public partial class obj_item_circuit_component_direction : obj_item_circuit_com
         turf location = get_location() as turf;
         float measured_distance = get_dist(location, @object);
 
-        if (@object.z != location.z || measured_distance > max_range)
+        if (measured_distance > max_range)
         {
             output.set_output(null);
             return null;

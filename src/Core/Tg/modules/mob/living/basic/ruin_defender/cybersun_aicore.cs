@@ -121,7 +121,7 @@ public partial class obj_effect_temp_visual_cybersun_ai_core_death : obj_effect_
         turf my_turf = get_turf(this) as turf;
         Dm.@new<obj_effect_gibspawner_robot>(my_turf);
         playsound(loc as atom, Dm.resource("sound/effects/explosion/explosion2.ogg"), vol: 75, vary: TRUE, pressure_affected: FALSE);
-        foreach (mob witness in Dm.each<mob>(range(10, this)))
+        foreach (mob witness in Dm.each<mob>(range_through_floors(10, this)))
         {
             if (!Dm.truthy(witness.client) || !isliving(witness))
                 continue;

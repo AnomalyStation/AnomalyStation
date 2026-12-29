@@ -330,7 +330,7 @@ public class CrossbreedTests
     public void ChillingRedPacifiesTheSlimesAndChillingCeruleanMakesAControlledClone()
     {
         var (r, feed, bob) = Room(13911);
-        var slime = r.In(() => Dm.@new<mob_living_basic_slime>(locate(3, 3, 1), typeof(datum_slime_type_grey)));
+        var slime = r.In(() => Dm.@new<mob_living_basic_slime>(locate(5, 5, 1), typeof(datum_slime_type_grey)));
         r.Step(1);
         Squeeze(r, bob, InHand<obj_item_slimecross_chilling_red>(r, bob));
         Assert.True(r.In(() => Dm.truthy(slime.hunger_disabled)), "the slime is pacified");
@@ -471,7 +471,7 @@ public class CrossbreedTests
     public void ARecurringExtractWrapsAPlainOneAndRechargesItsUses()
     {
         var (r, feed, bob) = Room(13916);
-        var recurring = r.In(() => Dm.@new<obj_item_slimecross_recurring_grey>(locate(4, 4, 1)));
+        var recurring = r.In(() => Dm.@new<obj_item_slimecross_recurring_grey>(locate(6, 6, 1)));
         r.Step(1);
         var extract = r.In(() => recurring.extract);
         r.In(() =>

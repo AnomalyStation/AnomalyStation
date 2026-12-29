@@ -662,7 +662,7 @@ public partial class obj_machinery_atmospherics_components_unary_hypertorus_core
         float grav_range = round(Dm.log(2.5f, critical_threshold_proximity));
         foreach (mob alive_mob in Dm.each<mob>(GLOB.alive_mob_list))
         {
-            if (alive_mob.z != z || get_dist(alive_mob, this) > grav_range || Dm.truthy(alive_mob.mob_negates_gravity()))
+            if (get_dist(alive_mob, this) > grav_range || Dm.truthy(alive_mob.mob_negates_gravity()))
                 continue;
             await LocomotionSeam.PullOrStep(alive_mob, loc); // DEVIATION(DV357)
         }

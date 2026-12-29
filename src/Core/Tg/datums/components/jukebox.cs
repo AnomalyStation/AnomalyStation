@@ -263,16 +263,14 @@ public partial class datum_jukebox : datum
     {
         foreach (mob nearby in Dm.each<mob>(hearers(sound_range, parent)))
             register_listener(nearby);
-        // DEVIATION(DV1732): and the mobs in hearing range on the levels right above and below, through the floor
-        turf here = get_turf(parent);
-        foreach (turf level in new[] { GET_TURF_ABOVE(here) as turf, GET_TURF_BELOW(here) as turf })
-        {
-            if (level == null)
-                continue;
-            foreach (mob nearby in Dm.each<mob>(hearers(sound_range, level)))
+        // DEVIATION(DV1732): and the mobs as near on the other levels of the stack, through the floors
+        foreach (mob nearby in Dm.each<mob>(range_through_floors(sound_range, parent)))
+            if (nearby.z != parent.z && !Dm.@in(nearby, listeners))
                 register_listener(nearby);
-        }
     }
+
+    // DEVIATION(DV2028): by the real distance; tg asks for the columns and rows of its screen, and for the same level
+    private bool is_too_far(mob listener) => get_dist(parent, listener) > max(Dm.num(x_cutoff), Dm.num(z_cutoff));
 
     /// Helper to get all mobs currently, ACTIVELY listening to the jukebox.
     // tg: code/datums/components/jukebox.dm:209
@@ -392,11 +390,7 @@ public partial class datum_jukebox : datum
             var listener_turf = get_turf(listener);
             if (sound_turf == null || listener_turf == null)
                 return FALSE;
-            if (Math.Abs(sound_turf.z - listener_turf.z) > 1 || !Dm.@in(listener_turf.z, SSmapping.get_connected_levels(sound_turf))) // DEVIATION(DV1732)
-                return FALSE;
-            if (abs(sound_turf.x - listener_turf.x) > Dm.num(x_cutoff))
-                return FALSE;
-            if (abs(sound_turf.y - listener_turf.y) > Dm.num(z_cutoff))
+            if (is_too_far(listener))
                 return FALSE;
         }
 
@@ -433,9 +427,9 @@ public partial class datum_jukebox : datum
             active_song_sound.z = 0;
             active_song_sound.y = 0; // DEVIATION(DV1732): the sound is shared, another listener's level offset must not stay on it
         }
-        // DEVIATION(DV1732): the levels right above and below of the same stack hear it, as playsound_local places a sound of another
+        // DEVIATION(DV1732): the levels of the same stack hear it, as playsound_local places a sound of another
         // level (its y, 5 a level); the listener's client muffles it through a floor by the station graph's occlusion
-        else if (Math.Abs(sound_turf.z - listener_turf.z) > 1 || !Dm.@in(listener_turf.z, SSmapping.get_connected_levels(sound_turf)))
+        else if (float.IsInfinity(get_dist(parent, listener)))
             listeners[listener] = Dm.bitor(listeners[listener], SOUND_MUTE);
         else
         {
@@ -443,7 +437,7 @@ public partial class datum_jukebox : datum
             float new_x = sound_turf.x - listener_turf.x;
             float new_z = sound_turf.y - listener_turf.y;
 
-            if (abs(new_x) > Dm.num(x_cutoff) || abs(new_z) > Dm.num(z_cutoff))
+            if (is_too_far(listener))
                 listeners[listener] = Dm.bitor(listeners[listener], SOUND_MUTE);
             else if (Dm.truthy(Dm.bitand(listeners[listener], SOUND_MUTE)))
                 unmute_listener(listener, MUTE_RANGE);

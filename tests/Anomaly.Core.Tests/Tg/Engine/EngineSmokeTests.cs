@@ -201,7 +201,7 @@ public class EngineSmokeTests
             Assert.Equal(0f, get_dir(middle, inner));
             Assert.Equal(-1f, get_dist(box, box));
             Assert.Equal(0f, get_dist(box, inner));
-            Assert.Equal(2f, get_dist(locate(1, 1, 1), locate(3, 2, 2)));
+            Assert.Equal(2f, get_dist(locate(1, 1, 1), locate(3, 2, 1)));
             Assert.Equal(float.PositiveInfinity, get_dist(box, Dm.@new<obj_test_engine_smoke_box>()));
 
             DmList cells = block(locate(3, 2, 1), locate(2, 3, 1));

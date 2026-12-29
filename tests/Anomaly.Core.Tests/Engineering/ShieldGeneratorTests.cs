@@ -89,7 +89,7 @@ public class ShieldGeneratorTests
         {
             for (int y = 2; y <= 8; y++)
             {
-                bool inRange = Math.Abs(x - 4) <= 4 && Math.Abs(y - 5) <= 4;
+                bool inRange = (x - 4) * (x - 4) + (y - 5) * (y - 5) <= 4.5 * 4.5;
                 Assert.Equal(inRange ? 1 : 0, On<obj_structure_emergency_shield>(r, x, y).Count);
                 expected += inRange ? 1 : 0;
             }

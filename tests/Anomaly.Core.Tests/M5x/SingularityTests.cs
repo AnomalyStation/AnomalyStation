@@ -47,7 +47,7 @@ public class SingularityTests
         r.In(() =>
         {
             DmList spiral = (DmList)spiral_range_turfs(2, At(10, 10));
-            Assert.Equal(25f, spiral.len);
+            Assert.Equal(21f, spiral.len); // (the corners are farther than two tiles)
             Assert.Same(At(10, 10), spiral[1]);
             // ring 1 starts at its north row, west of the corner: (10, 11), (11, 11), then down the east side
             Assert.Same(At(10, 11), spiral[2]);
@@ -97,7 +97,7 @@ public class SingularityTests
     [Fact]
     public void ABiteIsSpreadEvenlyOverTheSecondToTheNextOne()
     {
-        // a stage four pulls at 21 x 21 tiles once a second and eats the 7 x 7 in the middle: about 22 of them in each of twenty ticks
+        // a stage four pulls at the tiles around it, ten tiles far, once a second and eats those within three: about 17 of them in each of twenty ticks
         var r = Room(6612);
         obj_singularity singulo = Spawn(r, 20, 15, 1500);
         r.In(() => ((datum_component_singularity)singulo.GetComponent(typeof(datum_component_singularity))).roaming = FALSE);
@@ -117,8 +117,8 @@ public class SingularityTests
         Assert.Equal(20, changed.Count);
         Assert.All(changed, torn => Assert.InRange(torn, 1, 23));
         for (int i = 0; i < near.Length; i++)
-            if (Math.Max(Math.Abs(near[i].X - 20), Math.Abs(near[i].Y - 15)) <= 3)
-                Assert.True(before[i] != whole[i], $"the tile at {near[i]} was eaten in the first bite");
+            if (Math.Pow(near[i].X - 20, 2) + Math.Pow(near[i].Y - 15, 2) <= 3.5 * 3.5)
+                Assert.True(before[i] != whole[i], $"the tile at {near[i]} was not eaten in the first bite");
         r.AssertNoRuntimes();
     }
 

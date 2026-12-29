@@ -817,6 +817,13 @@ public partial class mob : atom_movable
     private static bool LitFromBelow(turf t)
         => istransparentturf(t) && GET_TURF_BELOW(t) is turf below && (Dm.truthy(below.luminosity) || Dm.truthy(below.get_dynamic_lumcount()));
 
+    // DEVIATION(DV1730): in view within the screen; view lists no turfs of the other levels, which are seen through what is open
+    private bool is_on_screen(atom thing)
+    {
+        object screen = client != null ? client.view : world.view;
+        return Dm.@in(thing, view(screen, this)) || isturf(thing) && thing.z != get_turf(this)?.z && Dm.truthy(can_see(this, thing, view_radius(screen)));
+    }
+
     // tg: code/modules/mob/mob.dm:556
     public virtual async DmTask run_examinate(atom examinify = null, float? force_examinate_more = null)
     {
@@ -824,8 +831,7 @@ public partial class mob : atom_movable
         if (QDELETED(examinify)) // since this can run async we might have had the atom get qdeleted already
             return;
 
-        // DEVIATION(DV1730): the view takes in the levels seen through the open space of the mob's column (LinkedLevels.Through)
-        if (isturf(examinify) && !Dm.truthy(Dm.bitand(sight, SEE_TURFS)) && !Dm.@in(examinify, LinkedLevels.Through(this, c => view(Dm.truthy(client) ? client.view : world.view, c))))
+        if (isturf(examinify) && !Dm.truthy(Dm.bitand(sight, SEE_TURFS)) && !is_on_screen(examinify))
         {
             // shift-click catcher may issue examinate() calls for out-of-sight turfs
             return;
@@ -904,7 +910,7 @@ public partial class mob : atom_movable
         {
             atom examined_atom = Dm.locate_ref(href_list["run_examinate"]) as atom;
             //run_examinate only early returns this check for turfs for some reason.
-            if (Dm.@in(examined_atom, LinkedLevels.Through(this, c => view(client != null ? client.view : world.view, c)))) // DEVIATION(DV1730)
+            if (is_on_screen(examined_atom))
                 await run_examinate(examined_atom, force_examinate_more: TRUE);
         }
         return dot;

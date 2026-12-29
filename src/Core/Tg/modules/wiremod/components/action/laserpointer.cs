@@ -56,7 +56,7 @@ public partial class obj_item_circuit_component_laserpointer : obj_item_circuit_
         object pointer_icon_state = lasercolour_option.value;
 
         turf current_turf = get_location() as turf;
-        if (get_dist(current_turf, target) > max_range || current_turf.z != target.z)
+        if (get_dist(current_turf, target) > max_range)
             return null;
 
         // only has cyborg flashing since felinid moving spikes time dilation when spammed and the other two features of laserpointers would be unbalanced when spammed

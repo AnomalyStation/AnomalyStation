@@ -1121,6 +1121,7 @@ public sealed partial class ServerHost
             ToolPassesSpills = s.ToolPassesSpills,
             FullPileUnits = s.FullPileUnits,
             MeleeCooldownMs = s.MeleeCooldownMs,
+            HandReachCm = (int)MathF.Round(Anomaly.Core.Tg.Reach.HandOf(World) * 100),
             Body = body,
             Things = has ? _locomotion.TakenBy(World, body) : [],
         };

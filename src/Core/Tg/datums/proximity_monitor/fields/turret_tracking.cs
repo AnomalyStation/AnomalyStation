@@ -48,6 +48,13 @@ public partial class datum_proximity_monitor_advanced_turret_tracking : datum_pr
         return dot;
     }
 
+    // DEVIATION(DV2029): a turret sees through what is open to other levels, so who comes near it there wakes it too
+    internal override void dm_add_levels(DmList turfs, turf center)
+    {
+        float range = Dm.num(current_range);
+        Distances.AddLevels(World.Current, turfs, center, range, Distances.LevelsWithin(World.Current, (int)center.z, range + Distances.Half));
+    }
+
     // tg: code/datums/proximity_monitor/fields/turret_tracking.dm:28
     public override void setup_field_turf(turf target = null)
     {
@@ -71,7 +78,7 @@ public partial class datum_proximity_monitor_advanced_turret_tracking : datum_pr
     // tg: code/datums/proximity_monitor/fields/turret_tracking.dm:39
     public override void field_turf_uncrossed(atom_movable movable = null, turf old_location = null, turf new_location = null)
     {
-        if (get_dist(new_location, host) > Dm.num(current_range))
+        if (tiles_to(new_location) > Dm.num(current_range))
             stop_tracking(movable);
     }
 

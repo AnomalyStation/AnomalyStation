@@ -41,7 +41,7 @@ public partial class datum_action_changeling_resonant_shriek : datum_action_chan
             await living.set_jitter_if_lower(100 * SECONDS);
         }
 
-        foreach (obj_machinery_light light in Dm.each<obj_machinery_light>(range(4, user)))
+        foreach (obj_machinery_light light in Dm.each<obj_machinery_light>(range_through_floors(4, user)))
         {
             light.on = TRUE;
             await light.break_light_tube();
@@ -67,7 +67,7 @@ public partial class datum_action_changeling_dissonant_shriek : datum_action_cha
         // tg passes a fourth positional argument, 1, which the named emp_source replaces (empulse takes epicenter, heavy_range,
         // light_range, emp_source)
         await empulse(get_turf(user), 2, 5, emp_source: this);
-        foreach (obj_machinery_light L in Dm.each<obj_machinery_light>(range(5, usr)))
+        foreach (obj_machinery_light L in Dm.each<obj_machinery_light>(range_through_floors(5, usr)))
         {
             L.on = TRUE;
             await L.break_light_tube();

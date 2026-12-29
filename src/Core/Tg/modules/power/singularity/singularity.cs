@@ -553,7 +553,7 @@ public partial class obj_singularity : obj
     // tg: code/modules/power/singularity/singularity.dm:434
     public virtual async DmTask combust_mobs()
     {
-        foreach (mob_living_carbon burned_mob in Dm.each<mob_living_carbon>(urange(20, this, 1)))
+        foreach (mob_living_carbon burned_mob in Dm.each<mob_living_carbon>(urange_through_floors(20, this, orange: true)))
         {
             burned_mob.visible_message(
                 span_warning(I18n.T(Tx.s_skin_bursts_into_flame, burned_mob)),

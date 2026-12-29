@@ -81,7 +81,7 @@ public partial class datum_component_ranged_mob_full_auto : datum_component
             set_target(target_loc);
             target = target_loc; // So we keep firing on the emptied tile until we move our mouse and find a new target.
         }
-        if (Dm.num(get_dist(living_parent, target)) <= 0)
+        if (Distances.Steps(living_parent, target) <= 0)
         {
             set_target(get_step(living_parent, living_parent.dir) as atom); // Shoot in the direction faced if the mouse is on the same tile as we are.
             target_loc = target as turf;

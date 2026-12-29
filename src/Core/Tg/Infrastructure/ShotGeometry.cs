@@ -522,7 +522,7 @@ public static class ShotGeometry
         World world = World.Current;
         var from = p.loc as turf;
         var target = p.original as atom_movable;
-        bool aims = target != null && from != null && target.loc is turf on && on != from && on.z == from.z;
+        bool aims = target != null && from != null && target.loc is turf on && on != from && !float.IsInfinity(Distances.Rise(world, (int)from.z, (int)on.z));
         double tiles = aims ? Dm.num(get_angle(p, target.loc)) : 0; // as aim_projectile found it
         double height = UnaimedHeightPixels;
         var firer = p.firer as atom_movable;
@@ -548,17 +548,35 @@ public static class ShotGeometry
             AimAt(p, target, aside);
     }
 
-    /// <summary>Turns a shot's line to the middle of a thing on its level, <paramref name="aside"/> degrees beside it.</summary>
+    /// <summary>
+    /// Turns a shot's line to a thing, <paramref name="aside"/> degrees beside it: to its middle, on another level to the first of its middle, its head and its feet that no
+    /// floor hides.
+    /// </summary>
     public static void AimAt(obj_projectile p, atom_movable target, double aside = 0)
     {
+        World world = World.Current;
+        int z = (int)p.z, other = (int)get_turf(target).z;
         (double x, double y) = PointOf(p);
         (double tx, double ty, double th) = MiddleOf(target);
         double distance = Math.Sqrt((tx - x) * (tx - x) + (ty - y) * (ty - y));
-        if (distance < 1)
+        if (distance < 1 && z == other)
             return;
         Rebase(p);
+        if (z != other)
+        {
+            static Distances.Place At(double x, double y, int z) => new((float)(x / PixelsPerTile), (float)(y / PixelsPerTile), 0f, z);
+            double feet = target is mob_living or obj_vehicle ? Bodies.UpOf(world, target) : 0;
+            foreach (double height in new[] { th, feet + Openings.EyeOver(target) * PixelsPerTile, feet + 3 })
+            {
+                if (!Openings.Of(world).IsClear(At(x, y, z), p.dm_origin_h / PixelsPerTile, At(tx, ty, other), (float)(height / PixelsPerTile)))
+                    continue;
+                th = height;
+                break;
+            }
+            th += Distances.Rise(world, z, other) * PixelsPerTile;
+        }
         p.set_angle((float)(Bearing(tx - x, ty - y) + aside));
-        p.dm_slope = (float)((th - p.dm_origin_h) / distance);
+        p.dm_slope = (float)((th - p.dm_origin_h) / Math.Max(distance, 1));
     }
 
     /// <summary>A point in absolute tile pixels and its height as the shapes count it: metres east, up from the level's floor and south (<see cref="ShapePart"/>).</summary>

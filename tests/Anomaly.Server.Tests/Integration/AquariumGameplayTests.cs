@@ -58,8 +58,8 @@ public class AquariumGameplayTests(ITestOutputHelper output)
 
     /// <summary>An open tile next to the mob with nothing dense on it.</summary>
     private static turf Beside(mob me) => Dm.each(range(1, me)).OfType<turf>()
-        .Where(t => t is turf_open && !Dm.truthy(t.density) && t != me.loc && !Dm.each_cast<atom>(t.contents).Any(a => Dm.truthy(a.density)))
-        .First();
+        .Where(t => t is turf_open && !Dm.truthy(t.density) && t != me.loc && (t.x == me.x || t.y == me.y) && !Dm.each_cast<atom>(t.contents).Any(a => Dm.truthy(a.density)))
+        .First(); // (what lies on a diagonal tile is out of the hand's reach)
 
     private static void HoldNew<T>(RealHeadlessWorld w, mob_living_carbon_human me) where T : obj_item
     {

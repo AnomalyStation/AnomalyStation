@@ -582,10 +582,10 @@ public class WorldPickerTests
     }
 
     [Fact]
-    public void TheReachMirrorIsThreeMetresFromTheEyeToTheNearestPoint()
+    public void TheReachMirrorGoesFromTheEyeToTheNearestPoint()
     {
         // the eye in the middle of tile (3, 3), at 5 m east and north
-        static bool Reaches(in PickHit hit, PickShape shape = null, double east = 5) => WorldPicker.InReach(east, 5, Eye, 1, hit, shape);
+        static bool Reaches(in PickHit hit, PickShape shape = null, double east = 5) => WorldPicker.InReach(3f, east, 5, Eye, 1, hit, shape);
         var floor = new PickHit(PickSurface.Floor, TargetKind.Turf, 0, 4, 4, 1, 1, 0, 0, 0, 1, 1);
         Assert.True(Reaches(floor));
         Assert.False(Reaches(floor with { X = 5 })); // 3 m to its edge, and the eye is over the floor
@@ -622,7 +622,7 @@ public class WorldPickerTests
         PickHit lamp = picker.Pick(ray, 0);
         Assert.Equal(40L, lamp.Id);
         Assert.Equal((4, 3, 2), (lamp.X, lamp.Y, lamp.Z));
-        Assert.False(WorldPicker.InReach(3, 5, Eye, 1, lamp, picker.LastShape)); // over the wall-high lamp's 3 metres
+        Assert.False(WorldPicker.InReach(3f, 3, 5, Eye, 1, lamp, picker.LastShape)); // over the wall-high lamp's 3 metres
 
         picker.EmptyCeilingsYield = false; // Alt asks for the ceiling itself
         Assert.Equal(PickSurface.Ceiling, picker.Pick(ray, 0).Surface);

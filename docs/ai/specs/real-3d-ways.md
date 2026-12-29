@@ -35,7 +35,7 @@ smashing (a creature that smashes does so by its own mind, where it is stopped).
 - **tg's path loops (bots):** `recalculate_path` of a creature asks here; the answer goes to `on_finish_pathing` as the list of tiles, the goal's last
   (`generate_bot_path` needs that), or null without a way. `can_reach_target` asks here too.
 - **The mind across levels:** `basic_targeting_strategy`, `hostile` and `pawn_same_z_as_key` keep a target on another level of the same stack; whether it is seen is
-  tg's question as before.
+  asked through the openings between them (DV2029, [real-3d-distances.md](real-3d-distances.md)).
 - **To look at it:** `shapes ways` in the client's console (or the dev menu's Physics tab) draws the ways of the creatures around: green from point to point, yellow straight to what one is after, red where
   it does not get there. `waylist WHO` lists them.
 

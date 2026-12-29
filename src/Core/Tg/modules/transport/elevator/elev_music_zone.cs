@@ -128,7 +128,7 @@ public partial class datum_proximity_monitor_elevator_music_area : datum_proximi
         base.on_uncrossed(source, gone, direction);
         if (!Dm.@in(gone, tracked_mobs))
             return;
-        if (Dm.num(get_dist(host, gone)) <= Dm.num(current_range))
+        if (get_dist(get_turf(host), get_turf(gone)) <= Dm.num(current_range))
             return;
         qdel(tracked_mobs[gone]);
         Dm.remove(tracked_mobs, gone);

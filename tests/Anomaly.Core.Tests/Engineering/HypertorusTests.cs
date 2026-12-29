@@ -429,7 +429,7 @@ public class HypertorusTests
         var hfr_interface = r.In(() => core.linked_interface);
         Act(r, hfr_interface, bob, "fuel", ("mode", "h2_t2_fuel"));
         r.In(() => Waiting.NoSleep(bob.forceMove(locate(1, 1, 1)))); // out of the blast
-        float RoomTritium() => r.In(() => Dm.each_cast<turf>(RANGE_TURFS(5, locate(X, Y, 1))).OfType<turf_open>()
+        float RoomTritium() => r.In(() => Dm.each_cast<turf>(RANGE_TURFS(8, locate(X, Y, 1))).OfType<turf_open>()
             .Sum(t => Dm.num(((datum_gas_mixture)Waiting.NoSleep(t.return_air())).moles[typeof(datum_gas_tritium)])));
         float before = RoomTritium();
         r.In(() =>

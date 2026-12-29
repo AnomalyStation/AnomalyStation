@@ -138,7 +138,7 @@ public partial class datum_gizpulse_electric_revive : datum_gizpulse_electric
 
         await electromaster.power.use(defib_cost);
 
-        foreach (mob_living dead in Dm.each<mob_living>(orange(holder, 3)))
+        foreach (mob_living dead in Dm.each<mob_living>(orange_through_floors(holder, 3)))
         {
             if (dead.stat == DEAD)
             {

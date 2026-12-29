@@ -4351,9 +4351,14 @@ No new messages. The wind and pulls carry a loose thing by its own box from wher
 
 Tests: `Protocol/ProtocolV135Tests`, `Client/Play/ArcPoseTests`, `Integration/LooseThingGameplayTests.Wind`.
 
+## 140. Version 136 (how far a hand reaches)
 
+No new messages. How far a hand reaches is a setting of the server (DV2004, `HAND_REACH`), and the dev command `reach` changes it while it runs; the client has to know it to outline what is in reach.
 
+- **`OwnBlock.HandReachCm`** is sent when it is not the default of 200: the byte of guess limits (version 122) then has bit 64, and `[varuint centimetres]` follows right after it, before what the own body took along
+  (section 137). Less than 100 or more than 600 is malformed.
 
+Tests: `Protocol/ProtocolV136Tests`, `Integration/HandReachGameplayTests`.
 
 
 

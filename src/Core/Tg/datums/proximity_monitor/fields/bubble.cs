@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (silicons SI2, D326: the peacekeeper cyborg's hyperkinetic dampening field): a square field drawn by edge effects in
+// The whole file (silicons SI2, D326: the peacekeeper cyborg's hyperkinetic dampening field): a field drawn by edge effects in
 // a holder that follows the host. The var blocks are generated (D111).
 
 //Only use square radius for this!
@@ -86,24 +86,20 @@ public partial class datum_proximity_monitor_advanced_bubble : datum_proximity_m
     // tg: code/datums/proximity_monitor/fields/bubble.dm:58
     public virtual void draw_effect()
     {
-        float max_pixel_offset = Dm.num(current_range) * ICON_SIZE_ALL;
-        DmList top_right_corner = Dm.list(effect_direction_images[Dm.text("[]", NORTHEAST)], max_pixel_offset, max_pixel_offset);
-        DmList top_left_corner = Dm.list(effect_direction_images[Dm.text("[]", NORTHWEST)], -max_pixel_offset, max_pixel_offset);
-        DmList bottom_left_corner = Dm.list(effect_direction_images[Dm.text("[]", SOUTHWEST)], -max_pixel_offset, -max_pixel_offset);
-        DmList bottom_right_corner = Dm.list(effect_direction_images[Dm.text("[]", SOUTHEAST)], max_pixel_offset, -max_pixel_offset);
-
-        DmList corners = Dm.list(top_right_corner, top_left_corner, bottom_left_corner, bottom_right_corner);
-        foreach (DmList corner in Dm.each_cast<DmList>(corners))
-            draw_corner(corner);
-
-        DmList corners_to_connect = Dm.list(
-            Dm.list(Dm.kv(OVERLAY_DATA, effect_direction_images[Dm.text("[]", NORTH)]), Dm.kv(CHANGING_OFFSET, "x_offset"), Dm.kv(STARTING_POSITION, max_pixel_offset)),
-            Dm.list(Dm.kv(OVERLAY_DATA, effect_direction_images[Dm.text("[]", SOUTH)]), Dm.kv(CHANGING_OFFSET, "x_offset"), Dm.kv(STARTING_POSITION, -max_pixel_offset)),
-            Dm.list(Dm.kv(OVERLAY_DATA, effect_direction_images[Dm.text("[]", WEST)]), Dm.kv(CHANGING_OFFSET, "y_offset"), Dm.kv(STARTING_POSITION, -max_pixel_offset)),
-            Dm.list(Dm.kv(OVERLAY_DATA, effect_direction_images[Dm.text("[]", EAST)]), Dm.kv(CHANGING_OFFSET, "y_offset"), Dm.kv(STARTING_POSITION, max_pixel_offset))
-        );
-        foreach (DmList direction in Dm.each_cast<DmList>(corners_to_connect))
-            draw_edge(direction, max_pixel_offset);
+        // DEVIATION(DV2028): round, as the field is: each tile of its rim has the picture of the sides on which the field ends; tg draws four corners and the edges between
+        int range = (int)Dm.num(current_range);
+        for (int y = range; y >= -range; y--)
+        {
+            for (int x = -range; x <= range; x++)
+            {
+                if (!Distances.IsAround(x, y, range))
+                    continue;
+                float ends = (Distances.IsAround(x, y + 1, range) ? 0 : NORTH) + (Distances.IsAround(x, y - 1, range) ? 0 : SOUTH)
+                    + (Distances.IsAround(x + 1, y, range) ? 0 : EAST) + (Distances.IsAround(x - 1, y, range) ? 0 : WEST);
+                if (effect_direction_images[Dm.text("[]", ends)] is image piece)
+                    draw_corner(Dm.list(piece, x * ICON_SIZE_ALL, y * ICON_SIZE_ALL));
+            }
+        }
     }
 
     ///rendering the corners
@@ -124,29 +120,7 @@ public partial class datum_proximity_monitor_advanced_bubble : datum_proximity_m
     // tg: code/datums/proximity_monitor/fields/bubble.dm:90
     public virtual void draw_edge(DmList edge_data = null, object target_offset = null)
     {
-        float starting_offset = Dm.num(edge_data[STARTING_POSITION]);
-        float current_offset = (-1 * Dm.num(target_offset)) + ICON_SIZE_ALL;
-        image overlay = edge_data[OVERLAY_DATA] as image;
-        while (current_offset != Dm.num(target_offset))
-        {
-            obj_effect_overlay_vis_field edge_effect = Dm.@new<obj_effect_overlay_vis_field>();
-            edge_effect.alpha = 0;
-            edge_effect.icon = overlay.icon;
-            edge_effect.icon_state = overlay.icon_state;
-
-            if (Dm.eq(edge_data[CHANGING_OFFSET], "x_offset"))
-            {
-                edge_effect.pixel_y = starting_offset;
-                edge_effect.pixel_x = current_offset;
-            }
-            else
-            {
-                edge_effect.pixel_x = starting_offset;
-                edge_effect.pixel_y = current_offset;
-            }
-            add_effect_to_host(edge_effect);
-            current_offset += ICON_SIZE_ALL;
-        }
+        // DEVIATION(DV2028): draw_effect draws the whole rim
     }
 
     ///handles adding the visual effect's data

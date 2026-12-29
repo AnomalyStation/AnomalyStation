@@ -419,12 +419,12 @@ public class BrainTraumasB1Tests
             Type type = cosmic ? typeof(datum_brain_trauma_magic_stalker_cosmic) : typeof(datum_brain_trauma_magic_stalker);
             var trauma = (datum_brain_trauma_magic_stalker)Waiting.NoSleep(bob.gain_trauma(type, TRAUMA_RESILIENCE_ABSOLUTE));
             var phantom = trauma.stalker;
-            Assert.Equal(12f, get_dist(phantom, bob));
+            Assert.Equal(17f, get_dist(phantom, bob)); // (12 tiles off to both sides)
             Assert.Equal(cosmic ? "star_gazer" : "curseblob", phantom.image_state);
             Assert.True(Dm.@in(phantom.shown_image, bob.client.images));
             Assert.False(Dm.@in(phantom.shown_image, witness.client.images));
             Waiting.NoSleep(trauma.on_life(10000));
-            Assert.Equal(11f, get_dist(phantom, bob));
+            Assert.Equal(16f, get_dist(phantom, bob));
             Waiting.NoSleep(phantom.forceMove(locate(24, 16, 1)));
             Waiting.NoSleep(trauma.on_life(0));
             Waiting.NoSleep(trauma.on_life(0));

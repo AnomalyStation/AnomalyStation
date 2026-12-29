@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tests.Tg.MultiZ;
 
 /// <summary>
-/// DV1729: the hearer searches on the multi-z fixture (tests/fixtures/maps/t2/multiz.dmm: two linked levels, a 3 x 3 room on each from
+/// DV2029: the hearer searches on the multi-z fixture (tests/fixtures/maps/t2/multiz.dmm: two linked levels, a 3 x 3 room on each from
 /// (2, 2) to (4, 4), open space at (3, 3, 2) over the middle of the lower room).
 /// </summary>
 public class HearersAcrossLevelsTests
@@ -27,14 +27,18 @@ public class HearersAcrossLevelsTests
             mob_living_carbon_human overFloor = Dm.@new<mob_living_carbon_human>(locate(4, 4, 2));
             world.Step(2);
 
-            // seen through the hole: the level above, as far as it is in view from the open turf over the speaker
+            // through the hole
             var inView = (DmList)get_hearers_in_view(7, underHole);
             Assert.True(Dm.@in(atEdge, inView));
             Assert.True(Dm.@in(underFloor, inView));
             Assert.True(Dm.@in(atEdge, get_hearers_in_LOS(7, underHole)));
             Assert.Equal(1, Dm.each<object>(inView).Count(o => ReferenceEquals(o, atEdge))); // each once
-            // under a solid floor nothing is seen of the level above, but a search that ignores walls ignores the floor too
+            // round the edge of the hole
+            Assert.True(Dm.@in(overFloor, get_hearers_in_view(7, underFloor)));
+            // nothing goes through a solid floor, but for a search that ignores walls
+            Waiting.NoSleep(((turf)locate(3, 3, 2)).ChangeTurf(typeof(turf_open_floor_iron)));
             Assert.False(Dm.@in(overFloor, get_hearers_in_view(7, underFloor)));
+            Assert.False(Dm.@in(atEdge, get_hearers_in_view(7, underHole)));
             Assert.True(Dm.@in(overFloor, get_hearers_in_range(3, underFloor)));
             Assert.True(log.Runtimes.Count == 0, string.Join("\n", log.Runtimes));
         }

@@ -164,7 +164,7 @@ public class FishingGameplayTests(ITestOutputHelper output)
         var (p, me, rod) = Fisher(w);
         var porter = In(w, () =>
         {
-            turf spot = Dm.each(range(1, me)).OfType<turf>().First(t => t is turf_open && t != me.loc && !Dm.each_cast<atom>(t.contents).Any(a => Dm.truthy(a.density)));
+            turf spot = Dm.each(range(1, me)).OfType<turf>().First(t => t is turf_open && t != me.loc && (t.x == me.x || t.y == me.y) && !Dm.each_cast<atom>(t.contents).Any(a => Dm.truthy(a.density)));
             return Dm.@new<obj_machinery_fishing_portal_generator>(spot);
         });
         w.Run(Second);

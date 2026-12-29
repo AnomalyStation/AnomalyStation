@@ -31,7 +31,7 @@ public partial class PhysicsView : MeshInstance3D
 
     private static readonly Color HitColour = new(1f, 0.55f, 0.1f), WalkColour = new(0.2f, 0.7f, 1f), WallColour = new(0.1f, 0.3f, 0.5f), ThingsColour = new(0.85f, 0.4f, 1f), ClimbColour = new(0.2f, 1f, 0.8f);
     private static readonly Color OwnColour = new(0.3f, 1f, 0.3f), ServerColour = new(1f, 1f, 1f), BodyColour = new(1f, 0.9f, 0.3f), ForetoldColour = new(1f, 0.35f, 0.7f), RopeColour = new(0.75f, 0.75f, 0.75f);
-    private static readonly Color HandColour = new(0.3f, 1f, 0.3f), LongColour = new(1f, 0.9f, 0.2f), WindowColour = new(1f, 0.5f, 0.2f), FarColour = new(1f, 0.25f, 0.2f);
+    private static readonly Color HandColour = new(0.3f, 1f, 0.3f), LongColour = new(1f, 0.9f, 0.2f), WindowColour = new(1f, 0.5f, 0.2f), SightColour = new(0.6f, 0.6f, 1f), FarColour = new(1f, 0.25f, 0.2f);
     private static readonly Color PathColour = new(1f, 0.6f, 0.85f), FlightColour = new(0.4f, 0.9f, 1f);
     private static readonly Color WayColour = new(0.2f, 1f, 0.3f), StraightColour = new(1f, 0.95f, 0.2f), NoWayColour = new(1f, 0.2f, 0.2f);
 
@@ -44,8 +44,8 @@ public partial class PhysicsView : MeshInstance3D
         (PhysicsLayers.Bodies, "Bodies, where your client meets them",
             [(OwnColour, "you, with your speed"), (ServerColour, "you, by the server's last word"), (BodyColour, "others, with a line to where they are drawn"),
                 (ForetoldColour, "things your client foretells: pushed, dragged, sliding"), (RopeColour, "the rope of what you drag (red: taut)")]),
-        (PhysicsLayers.Reach, "Distances from your eye, and to what you look at",
-            [(HandColour, "3 m: a hand; a window can be used"), (LongColour, "5 m: a long weapon; a window still shows"), (WindowColour, "11 m: a window closes")]),
+        (PhysicsLayers.Reach, "Distances from your eye, and to what you look at", // (each with its metres before it: DistancesOf)
+            [(HandColour, "a hand; a window can be used"), (LongColour, "a long weapon; a window still shows"), (WindowColour, "a window closes"), (SightColour, "speech is heard, creatures notice")]),
         (PhysicsLayers.Paths, "Paths of what moves, the last 3 seconds", [(PathColour, "where it was drawn, a tick for each frame"), (FlightColour, "the flight the server announced")]),
         (PhysicsLayers.Ways, "Ways of the creatures", [(WayColour, "from point to point"), (StraightColour, "straight to what it is after"), (NoWayColour, "it does not get there")]),
         (PhysicsLayers.Corrections, "Corrections of your movement, the last 20 seconds", [(FarColour, "where your client had you"), (OwnColour, "where the server had you")]),
@@ -108,10 +108,10 @@ public partial class PhysicsView : MeshInstance3D
     public override void _Ready()
     {
         _ringMaterial = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/reach_rings.gdshader"), RenderPriority = (int)Material.RenderPriorityMax };
-        _ringMaterial.SetShaderParameter("reaches", new Vector3(Anomaly.Core.Tg.Reach.Metres(1), Anomaly.Core.Tg.Reach.Metres(2), Anomaly.Core.Tg.Reach.Metres(5)));
         _ringMaterial.SetShaderParameter("colour_0", HandColour);
         _ringMaterial.SetShaderParameter("colour_1", LongColour);
         _ringMaterial.SetShaderParameter("colour_2", WindowColour);
+        _ringMaterial.SetShaderParameter("colour_3", SightColour);
         _rings = new MeshInstance3D
         {
             Name = "ReachRings", Mesh = new QuadMesh { Size = new Vector2(2f, 2f) }, MaterialOverride = _ringMaterial, ExtraCullMargin = 16384f, // the shader places it, not its transform
@@ -351,16 +351,21 @@ public partial class PhysicsView : MeshInstance3D
 
     // ---- the distances ----
 
+    /// <summary>The distances of the layer <see cref="PhysicsLayers.Reach"/> in the legend's order, metres, where a hand reaches so far.</summary>
+    public static Vector4 DistancesOf(float hand) => new(hand, Anomaly.Core.Tg.Reach.Metres(hand, 2), Anomaly.Core.Tg.Reach.Metres(hand, 5), Anomaly.Core.Tg.Reach.Screen);
+
     private void DrawReach(in Frame f)
     {
         bool on = Shown.HasFlag(PhysicsLayers.Reach) && f.Eye != null;
         _rings.Visible = on;
         if (!on)
             return;
+        Vector4 distances = DistancesOf(f.Session.Replica.Own.HandReach);
         _ringMaterial.SetShaderParameter("eye", f.Eye.Value);
+        _ringMaterial.SetShaderParameter("reaches", distances);
         if (f.Aimed is not var (at, metres))
             return;
-        Color colour = metres <= Anomaly.Core.Tg.Reach.Metres(1) ? HandColour : metres <= Anomaly.Core.Tg.Reach.Metres(2) ? LongColour : FarColour;
+        Color colour = metres <= distances.X ? HandColour : metres <= distances.Y ? LongColour : FarColour;
         Cross(at, 0.05f, colour);
         Label(at, string.Create(CultureInfo.InvariantCulture, $"{metres:0.00} m"), colour);
     }

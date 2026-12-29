@@ -171,7 +171,7 @@ public partial class obj_item_vaporizer : obj_item
         to_chat(this, span_warning(I18n.T(Tx.overloads_spewing_out_a_cloud_of_hot, this)));
         playsound(this, Dm.resource("sound/effects/spray.ogg"), rand(50, 80), TRUE);
         tile.atmos_spawn_air(Dm.text("[]=[];[]", GAS_WATER_VAPOR, clamp(cell.maxcharge * 0.1f, 1, 100), TURF_TEMPERATURE(1000)));
-        foreach (mob_living nearby_mob in Dm.each<mob_living>(Builtins.range(4, tile)))
+        foreach (mob_living nearby_mob in Dm.each<mob_living>(Builtins.range_through_floors(4, tile)))
         {
             await nearby_mob.set_jitter_if_lower(rand(5 * SECONDS, 15 * SECONDS));
             await nearby_mob.set_eye_blur_if_lower(rand(3 * SECONDS, 7 * SECONDS));

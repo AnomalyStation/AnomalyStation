@@ -173,7 +173,7 @@ public partial class datum_heretic_knowledge_ultimate_moon_final : datum_heretic
             radius: 7,
             hallucination_duration: 60 * SECONDS);
 
-        foreach (mob_living_carbon carbon_view in Dm.each<mob_living_carbon>(range(7, source)))
+        foreach (mob_living_carbon carbon_view in Dm.each<mob_living_carbon>(range_through_floors(7, source)))
         {
             float carbon_sanity = Dm.num(carbon_view.mob_mood.sanity);
             if (IS_UNCONSCIOUS_OR_CRIT(carbon_view))

@@ -168,6 +168,7 @@ turf WHO faces, or on the turf at those map coordinates.
 | `godmode WHO`, `fly WHO`, `noclip WHO`, `farcam WHO`, `god WHO` | no damage; moving without gravity; passing walls; the far third-person camera; all four at once |
 | `pilot WHO` | climb into the mech on or next to the target's tile at once, or out of the one it is in; an AI is uploaded into an AI-compatible mech. With no mech by it, the target sits on a ridden vehicle (a wheelchair, the janicart, a skateboard) or gets into a car next to it, and gets off or out of the one it is in |
 | `speedscale F` | everyone's movement speed times F (up to 4) |
+| `reach METRES` | how far everyone's hand reaches from the eye, 1 to 6 metres (2 by default; the Physics tab has a slider for it) |
 | `gas air\|vacuum\|MIX [X Y [Z]]` | replaces the air of one turf, or of the whole map, with a gas string like `o2=22;n2=82;TEMP=293.15` |
 | `breach WHO \| X Y [Z]` | that turf becomes space; the windows and doors on it are removed |
 | `patch WHO \| X Y [Z]` | a space turf becomes plating |

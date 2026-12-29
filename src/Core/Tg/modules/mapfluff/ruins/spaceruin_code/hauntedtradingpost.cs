@@ -225,7 +225,7 @@ public partial class obj_effect_overloader_trap : obj_effect
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:297
     public virtual async DmTask trap_effect()
     {
-        foreach (mob_living living_mob in Dm.each<mob_living>(range(shock_range, this)))
+        foreach (mob_living living_mob in Dm.each<mob_living>(range_through_floors(shock_range, this)))
         {
             if (Dm.truthy(faction_check_atom(living_mob)))
                 continue;

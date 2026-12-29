@@ -451,7 +451,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
     {
         Dm.@new<obj_effect_temp_visual_circle_wave_bioscrambler_light>(get_turf(this));
         playsound(this, Dm.resource("sound/effects/magic/cosmic_energy.ogg"), vol: 50, vary: TRUE);
-        foreach (mob_living_carbon nearby in Dm.each<mob_living_carbon>(range(2, get_turf(this)))) //needs get_turf() to work
+        foreach (mob_living_carbon nearby in Dm.each<mob_living_carbon>(range_through_floors(2, get_turf(this)))) //needs get_turf() to work
         {
             await nearby.bioscramble(name);
             playsound(nearby, SFX_SPARKS, rand(25, 50), TRUE, SHORT_RANGE_SOUND_EXTRARANGE);

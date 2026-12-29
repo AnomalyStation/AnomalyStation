@@ -118,60 +118,46 @@ public static partial class GlobalProcs
      * * source - object at the center of our search area. everything in get_turf(source) is guaranteed to be part of the search area
      * * contents_type - the type of contents we want to be looking for. defaults to hearing sensitive
      */
-    // DEVIATION(DV1729): in 3D the search also runs from the turfs of the source's column joined to it by see-through open space
-    // (LinkedLevels.Through): a tall room's two levels see and hear each other; a solid floor still stops it, as a wall does.
-    public static object get_hearers_in_view(object view_radius = null, atom source = null, string contents_type = null)
-    {
-        if (get_turf(source) == null || Dm.le(view_radius, 0))
-            return get_hearers_in_view_on_level(view_radius, source, contents_type);
-        return LinkedLevels.Through(source, a => get_hearers_in_view_on_level(view_radius, a, contents_type) as DmList);
-    }
-
     // tg: code/__HELPERS/spatial_info.dm:84
-    private static object get_hearers_in_view_on_level(object view_radius, atom source, string contents_type)
+    // DEVIATION(DV2028, DV2029): by the real distance, on other levels through what is open between; the grid gives those near, whose view is only made where something opaque is
+    // between, so tg's stand-ins for them (its oranges ears) are not needed.
+    public static object get_hearers_in_view(object view_radius = null, atom source = null, string contents_type = null)
+        => gather_hearers(source, view_radius, contents_type, sight: true);
+
+    // Who of a kind hears something n tiles around it: within its view, along a straight line, or whatever is between.
+    private static DmList gather_hearers(atom source, object range, string contents_type, bool sight, bool straight = false)
     {
         contents_type ??= RECURSIVE_CONTENTS_HEARING_SENSITIVE;
-        DmList dot = null;
         turf center_turf = get_turf(source);
-        if (!Dm.truthy(center_turf))
-            return dot;
-
-        dot = Dm.list();
-
-        if (Dm.le(view_radius, 0))//special case for if only source cares
+        if (center_turf == null)
+            return null;
+        DmList dot = Dm.list();
+        if (Dm.le(range, 0))//special case for if only source cares
         {
-            foreach (atom_movable target in Dm.each_cast<atom_movable>(center_turf))
-            {
-                DmList recursive_contents = target.important_recursive_contents?[contents_type] as DmList;
-                if (Dm.truthy(recursive_contents))
+            foreach (atom_movable target in Dm.each<atom_movable>(center_turf))
+                if (target.important_recursive_contents?[contents_type] is DmList recursive_contents)
                     Dm.append(ref dot, recursive_contents);
-            }
             return dot;
         }
-
-        DmList hearables_from_grid = SSspatial_grid.orthogonal_range_search(source, contents_type, view_radius) as DmList;
-
-        if (!Dm.truthy(length(hearables_from_grid)))//we know that something is returned by the grid, but we dont know if we need to actually filter down the output
-            return dot;
-
-        DmList assigned_oranges_ears = SSspatial_grid.assign_oranges_ears(hearables_from_grid) as DmList;
-
-        //this is the ENTIRE reason all this shit is worth it due to how view()-like procs and the contents list works and can be optimized
-        //internally, the contents list is secretly two linked lists, one for /obj's and one for /mob's (/atom/movable counts as /obj here)
-        //by default, for(var/atom/name in view()) iterates through both the /obj linked list then the /mob linked list of each turf
-        //but because what we want are only a tiny proportion of all movables, most of the things in the /obj contents list are not what we're looking for
-        //while every mob can hear. for this case view() and similar procs have an optimization to only look through 1 of these lists if it can (eg youre only looking for mobs)
-        //so by representing every hearing contents on a turf with a single /mob/oranges_ear containing references to all of them, we are:
-        //1. making view() only go through the smallest of the two linked lists per turf, which contains the type we're looking for at the end
-        //2. typechecking all mobs in the output to only actually return mobs of type /mob/oranges_ear
-        //on a whole this can outperform iterating through all movables in view() by ~2x especially when hearables are a tiny percentage of movables in view
-        //using hearers is a further optimization of that because for our purposes its the same as view except we dont have to set center's luminosity to 6 and then unset it
-        foreach (mob_oranges_ear ear in Dm.each<mob_oranges_ear>(hearers(view_radius, center_turf)))
-            Dm.append(ref dot, ear.references);
-
-        foreach (mob_oranges_ear remaining_ear in Dm.each_cast<mob_oranges_ear>(assigned_oranges_ears))//we need to clean up our mess
-            remaining_ear.unassign();
-
+        World world = World.Current;
+        earshot sound = earshot.Of(source, range);
+        Distances.TryPlace(world, source, out Distances.Place from);
+        void level(turf center)
+        {
+            if (center == null)
+                return;
+            foreach (atom_movable hearable in Dm.each<atom_movable>(SSspatial_grid.orthogonal_range_search(center, contents_type, sound.radius + 1)))
+            {
+                if (Reach.Outermost(hearable) is not atom_movable { dm_loc_raw: turf { dm_on_grid: true } on } outer)
+                    continue;
+                Distances.Place ear = Distances.Of(world, outer, on);
+                if (sight ? sound.reaches(ear, on, straight) : Distances.Between(world, from, ear) <= sound.radius + Distances.Half)
+                    dot.Add(hearable);
+            }
+        }
+        level(center_turf);
+        foreach (int z in sight ? sound.levels() : Distances.LevelsWithin(world, from.Z, sound.radius + Distances.Half))
+            level(locate(center_turf.x, center_turf.y, z));
         return dot;
     }
 
@@ -203,56 +189,10 @@ public static partial class GlobalProcs
      * * source - object at the center of our search area. everything in get_turf(source) is guaranteed to be part of the search area
      * * contents_type - the type of contents we want to be looking for. defaults to hearing sensitive
      */
-    // DEVIATION(DV1729): in 3D the levels right above and below are searched too, whatever the turf between: a search that ignores
-    // walls ignores floors as well (playsound's ignore_walls, DV1728).
-    public static object get_hearers_in_range(object range = null, atom source = null, string contents_type = null)
-    {
-        DmList dot = get_hearers_in_range_on_level(range, source, contents_type) as DmList;
-        turf center_turf = get_turf(source);
-        if (dot == null || Dm.le(range, 0))
-            return dot;
-        if (GET_TURF_ABOVE(center_turf) is turf above)
-            Dm.combine(ref dot, get_hearers_in_range_on_level(range, above, contents_type));
-        if (GET_TURF_BELOW(center_turf) is turf below)
-            Dm.combine(ref dot, get_hearers_in_range_on_level(range, below, contents_type));
-        return dot;
-    }
-
     // tg: code/__HELPERS/spatial_info.dm:133
-    private static object get_hearers_in_range_on_level(object range, atom source, string contents_type)
-    {
-        contents_type ??= RECURSIVE_CONTENTS_HEARING_SENSITIVE;
-        DmList dot = null;
-        turf center_turf = get_turf(source);
-        if (!Dm.truthy(center_turf))
-            return dot;
-
-        dot = Dm.list();
-
-        if (Dm.le(range, 0))//special case for if only source cares
-        {
-            foreach (atom_movable target in Dm.each_cast<atom_movable>(center_turf))
-            {
-                DmList recursive_contents = target.important_recursive_contents?[contents_type] as DmList;
-                if (Dm.truthy(recursive_contents))
-                    Dm.append(ref dot, recursive_contents);
-            }
-            return dot;
-        }
-
-        DmList hearables_from_grid = SSspatial_grid.orthogonal_range_search(source, contents_type, range) as DmList;
-
-        if (!Dm.truthy(length(hearables_from_grid)))//we know that something is returned by the grid, but we dont know if we need to actually filter down the output
-            return dot;
-
-        foreach (atom_movable hearable in Dm.each_cast<atom_movable>(hearables_from_grid))
-        {
-            if (Dm.le(get_dist(center_turf, hearable), range))
-                Dm.append(ref dot, hearable);
-        }
-
-        return dot;
-    }
+    // DEVIATION(DV2028): by the real distance, through floors as through walls
+    public static object get_hearers_in_range(object range = null, atom source = null, string contents_type = null)
+        => gather_hearers(source, range, contents_type, sight: false);
 
     /**
      * Returns a list of movable atoms that are hearing sensitive in view_radius and line of sight to source
@@ -263,75 +203,10 @@ public static partial class GlobalProcs
      * * view_radius - what radius search circle we are using, worse performance as this increases but not as much as it used to
      * * source - object at the center of our search area. everything in get_turf(source) is guaranteed to be part of the search area
      */
-    // DEVIATION(DV1729): as get_hearers_in_view, through the see-through open space of the source's column
-    public static DmList get_hearers_in_LOS(object view_radius = null, atom source = null, string contents_type = null)
-    {
-        if (get_turf(source) == null || Dm.le(view_radius, 0))
-            return get_hearers_in_LOS_on_level(view_radius, source, contents_type);
-        return LinkedLevels.Through(source, a => get_hearers_in_LOS_on_level(view_radius, a, contents_type));
-    }
-
     // tg: code/__HELPERS/spatial_info.dm:167
-    private static DmList get_hearers_in_LOS_on_level(object view_radius, atom source, string contents_type)
-    {
-        contents_type ??= RECURSIVE_CONTENTS_HEARING_SENSITIVE;
-        turf center_turf = get_turf(source);
-        if (center_turf == null)
-            return null;
-
-        DmList dot;
-        if (Dm.le(view_radius, 0))//special case for if only source cares
-        {
-            dot = Dm.list();
-            foreach (atom_movable target in Dm.each_cast<atom_movable>(center_turf))
-            {
-                DmList hearing_contents = target.important_recursive_contents?[contents_type] as DmList;
-                if (hearing_contents != null)
-                    Dm.append(ref dot, hearing_contents);
-            }
-            return dot;
-        }
-
-        dot = SSspatial_grid.orthogonal_range_search(source, contents_type, view_radius) as DmList ?? Dm.list();
-
-        foreach (atom_movable target in Dm.each_cast<atom_movable>(dot.Copy()))
-        {
-            turf target_turf = get_turf(target);
-
-            float distance = Dm.num(get_dist(center_turf, target_turf));
-
-            if (Dm.gt(distance, view_radius))
-            {
-                Dm.remove(dot, target);
-                continue;
-            }
-
-            else if (distance < 2) //we should always be able to see something 0 or 1 tiles away
-                continue;
-
-            //this turf search algorithm is the worst scaling part of this proc, scaling worse than view() for small-moderate ranges and > 50 length contents_to_return
-            //luckily its significantly faster than view for large ranges in large spaces and/or relatively few contents_to_return
-            //i can do things that would scale better, but they would be slower for low volume searches which is the vast majority of the current workload
-            //maybe in the future a high volume algorithm would be worth it
-            turf inbetween_turf = center_turf;
-
-            //this is the lowest overhead way of doing a loop in dm other than a goto. distance is guaranteed to be >= steps taken to target by this algorithm
-            for (float step_counter = 1; step_counter <= distance; step_counter++)
-            {
-                inbetween_turf = get_step_towards(inbetween_turf, target_turf) as turf;
-
-                if (inbetween_turf == target_turf)//we've gotten to target's turf without returning due to turf opacity, so we must be able to see target
-                    break;
-
-                if (inbetween_turf == null || inbetween_turf.directional_opacity == ALL_CARDINALS)//this turf or something on it is opaque so we cant see through it (IS_OPAQUE_TURF, __DEFINES/lighting.dm)
-                {
-                    Dm.remove(dot, target);
-                    break;
-                }
-            }
-        }
-        return dot;
-    }
+    // DEVIATION(DV2028, DV2029): by the real distance and a real straight line, on other levels as get_hearers_in_view
+    public static DmList get_hearers_in_LOS(object view_radius = null, atom source = null, string contents_type = null)
+        => gather_hearers(source, view_radius, contents_type, sight: true, straight: true);
 
     /**
      * Returns a list of mobs who are in hearing range of every radio in the list of radios given
@@ -368,12 +243,10 @@ public static partial class GlobalProcs
     // tg: code/__HELPERS/spatial_info.dm:332
     public static object get_dist_euclidean(atom first_location = null, atom second_location = null)
     {
-        float dx = first_location.x - second_location.x;
-        float dy = first_location.y - second_location.y;
-
-        float dist = sqrt(Dm.pow(dx, 2) + Dm.pow(dy, 2));
-
-        return dist;
+        // DEVIATION(DV2028): between their real places, the height included; tg has two levels at one place
+        World world = World.Current;
+        return Distances.TryPlace(world, first_location, out Distances.Place first) && Distances.TryPlace(world, second_location, out Distances.Place second)
+            ? Distances.Between(world, first, second) : INFINITY;
     }
 
     ///Returns all atoms present in a circle around the center
@@ -667,7 +540,7 @@ public static partial class GlobalProcs
     // tg: code/__HELPERS/spatial_info.dm:545
     public static async DmTask<object> diagonally_blocked(turf our_turf = null, turf dest_turf = null)
     {
-        if (get_dist(our_turf, dest_turf) != 1)
+        if (Distances.Steps(our_turf, dest_turf) != 1)
             return FALSE;
         float direction_to_turf = get_dir(dest_turf, our_turf);
         if (!Dm.truthy(ISDIAGONALDIR(direction_to_turf)))

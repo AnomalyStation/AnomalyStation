@@ -167,7 +167,7 @@ public partial class datum_action_vehicle_sealed_mecha_skyfall : datum_action_ve
         button_icon_state = "mech_savannah_cooldown";
         await build_all_button_icons();
         _addtimer(Dm.@new<datum_callback>(this, nameof(reset_button_icon)), skyfall_cooldown_time, file: "code/modules/vehicles/mecha/combat/savannah_ivanov.dm", line: 156);
-        foreach (mob_living shaken in Dm.each<mob_living>(range(7, chassis)))
+        foreach (mob_living shaken in Dm.each<mob_living>(range_through_floors(7, chassis)))
             shake_camera(shaken, 3, 3);
 
         turf launch_turf = get_turf(chassis);
@@ -222,7 +222,7 @@ public partial class datum_action_vehicle_sealed_mecha_skyfall : datum_action_ve
         SET_PLANE(chassis, Dm.num(Dm.initial(chassis, nameof(chassis.plane))), landed_on);
         skyfall_charge_level = 0;
         chassis.update_appearance(UPDATE_ICON_STATE);
-        foreach (mob_living shaken in Dm.each<mob_living>(range(7, chassis)))
+        foreach (mob_living shaken in Dm.each<mob_living>(range_through_floors(7, chassis)))
             shake_camera(shaken, 5, 5);
         foreach (object thing in Dm.each<object>(range(1, chassis)))
         {

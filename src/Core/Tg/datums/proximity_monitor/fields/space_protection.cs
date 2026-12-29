@@ -50,7 +50,7 @@ public partial class datum_proximity_monitor_advanced_bubble_space_protection : 
     // tg: code/datums/proximity_monitor/fields/space_protection.dm:28
     public override void field_turf_uncrossed(atom_movable movable = null, turf old_location = null, turf new_location = null)
     {
-        if (!isliving(movable) || get_dist(new_location, host) <= (Dm.truthy(edge_is_a_field) ? Dm.num(current_range) : Dm.num(current_range) - 1))
+        if (!isliving(movable) || tiles_to(new_location) <= (Dm.truthy(edge_is_a_field) ? Dm.num(current_range) : Dm.num(current_range) - 1))
             return;
         remove_space_immunity((mob_living)movable);
     }

@@ -145,7 +145,7 @@ public partial class datum_camerachunk : datum
                     continue;
                 }
                 turf point = locate(Dm.num(x) + (CHUNK_SIZE / 2), Dm.num(y) + (CHUNK_SIZE / 2), z_level);
-                if (get_dist(point, current_camera) > MAX_CAMERA_RANGE + (CHUNK_SIZE / 2))
+                if (Distances.Steps(point, current_camera) > MAX_CAMERA_RANGE + (CHUNK_SIZE / 2))
                     continue;
                 foreach (turf vis_turf in Dm.each<turf>(Dm.bitand(current_camera.can_see(), turfs)))
                     updated_visible_turfs[vis_turf] = vis_turf;
@@ -175,7 +175,7 @@ public partial class datum_camerachunk : datum
                 if (!Dm.truthy(current_camera?.can_use()))
                     continue;
                 turf point = locate(Dm.num(x) + (CHUNK_SIZE / 2), Dm.num(y) + (CHUNK_SIZE / 2), z_level);
-                if (get_dist(point, current_camera) > MAX_CAMERA_RANGE + (CHUNK_SIZE / 2))
+                if (Distances.Steps(point, current_camera) > MAX_CAMERA_RANGE + (CHUNK_SIZE / 2))
                     continue;
                 foreach (turf vis_turf in Dm.each<turf>(Dm.bitand(current_camera.can_see(), turfs)))
                     updated_visible_turfs[vis_turf] = vis_turf;

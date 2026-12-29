@@ -1173,7 +1173,7 @@ public partial class atom_movable : atom
                     if (pulling.z != z)
                         target_turf = get_step(pulling, get_dir(pulling, current_turf));
 
-                    if (!Dm.eq(target_turf, current_turf) || (moving_diagonally != SECOND_DIAG_STEP && Dm.truthy(ISDIAGONALDIR(pull_dir))) || get_dist(this, pulling) > 1)
+                    if (!Dm.eq(target_turf, current_turf) || (moving_diagonally != SECOND_DIAG_STEP && Dm.truthy(ISDIAGONALDIR(pull_dir))) || Distances.Steps(this, pulling) > 1)
                         await pulling.move_from_pull(this, target_turf as turf, glide_size);
                 }
                 if (Dm.truthy(pulledby))

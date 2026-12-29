@@ -109,6 +109,10 @@ ROOM_LAYOUT rooms
 ## 2 m per tile); 0.5, the default, is the owner's (DV70: running 6.7 m/s). The dev command speedscale changes it at run time.
 MOVE_SPEED_SCALE 0.5
 
+## How far a hand reaches from the eye, in metres (1 to 6). A long weapon reaches 2 m further. The dev command reach and the dev menu's
+## Physics tab change it at run time.
+HAND_REACH 2
+
 ## tg's walk and run speeds (tgstation's config/game_options.txt keys; the host hands them to tg's own configuration): the
 ## move delay in deciseconds of a running (RUN_DELAY) and a walking (WALK_DELAY) mob. tg ships 1.5 and 4.
 RUN_DELAY 1.5

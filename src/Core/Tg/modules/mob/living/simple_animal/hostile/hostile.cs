@@ -158,7 +158,7 @@ public partial class mob_living_simple_animal_hostile : mob_living_simple_animal
         {
             dot = Dm.sub(hearers(vision_range, target_from), this); //Remove self, so we don't suicide
 
-            foreach (object HM in Dm.each(typecache_filter_list(range(vision_range, target_from), hostile_machines)))
+            foreach (object HM in Dm.each(typecache_filter_list(range_through_floors(vision_range, target_from), hostile_machines)))
             {
                 if (Dm.truthy(can_see(target_from, HM as atom, vision_range)))
                     Dm.append(ref dot, HM);

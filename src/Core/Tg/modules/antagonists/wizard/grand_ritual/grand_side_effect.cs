@@ -106,7 +106,7 @@ public partial class datum_grand_side_effect_translocate : datum_grand_side_effe
     public override object can_trigger(turf location)
     {
         int count = 0;
-        foreach (var victim in Dm.each<mob_living>(range(5, location)))
+        foreach (var victim in Dm.each<mob_living>(range_through_floors(5, location)))
             if (++count == 2)
                 return TRUE;
         return FALSE;
@@ -117,7 +117,7 @@ public partial class datum_grand_side_effect_translocate : datum_grand_side_effe
     {
         var mobs = Dm.list();
         var locations = Dm.list();
-        foreach (var victim in Dm.each<mob_living>(range(5, location)))
+        foreach (var victim in Dm.each<mob_living>(range_through_floors(5, location)))
         {
             mobs.Add(victim);
             locations.Add(victim.loc);

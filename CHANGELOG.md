@@ -11,6 +11,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - The dev menu's Physics tab draws collision shapes, reach, paths, creatures' ways and corrections in the world, and lists the server's costs.
 - Infinite ammo for a player: a check box in the dev menu's Player tab, or `infiniteammo WHO` in the console.
+- How far a hand reaches is a server setting (`HAND_REACH`), and a slider in the dev menu's Physics tab changes it while you play.
 
 ### Changed
 
@@ -19,6 +20,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The server runs steadier with many players: it clears its memory between ticks, not in the middle of them.
 - A server on Windows keeps time: its ticks begin when they are due, and clearing the memory slows them far less.
 - Shots and thrown items hit what they visibly touch: they pass between a chair's legs, over a table or beside a locker, and hit its door.
+- Hands and weapons reach by real distance: 2 metres from the eye, 4 with a long weapon, through a hole in the floor too, never through glass.
 - Animals, monsters and bots walk smoothly like players, with bodies as wide as they look, and pets step out of your way.
 - You walk past lockers, into doorways and round corners as they look: bodies stop at the things themselves, not at the edge of their tile.
 - A closing locker or scanner takes only someone who stands in it, not someone beside it.
@@ -47,6 +49,10 @@ client's top-right corner, in its window title and in the first line of the serv
 - A black hole pulls straight toward itself from any floor once nothing lies in between, and wind blows through openings between floors.
 - Flying creatures come at you from above and below, through shafts, broken floors and open space.
 - Outside the station you can fly past the edge of a floor to the one above or below.
+- Sight, hearing, blasts and auras reach equally far in every direction, by real distance, no longer farther toward the corners.
+- People on another floor are seen and heard through a hole or past a floor's edge, and turrets and creatures there shoot through it.
+- Shocks, EMPs, radiation and auras that pass walls reach the floors above and below too.
+- Telekinesis takes hold of things on other floors.
 - Space helmets and sealed MODsuit helmets show their rim around the first-person view; it slides down when put on and up when taken off.
 - A lowered welding mask shows its window frame around the view, in pixel art like the space helmet's rim.
 - A welding mask and other things that darken the view darken what you hold only half as much.

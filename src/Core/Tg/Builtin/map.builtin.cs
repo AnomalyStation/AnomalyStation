@@ -76,17 +76,16 @@ public static partial class Builtins
     }
 
     /// <summary>
-    /// BYOND <c>get_dist(Loc1, Loc2)</c>: the number of tile moves from one to the other, diagonal moves and moves across z
-    /// levels included, the largest of the x, y and z distances; -1 when Loc1 and Loc2 are the same object; infinite when
-    /// either is not on the map (BYOND ref <c>/proc/get_dist</c>, 515 and later).
+    /// BYOND <c>get_dist(Loc1, Loc2)</c> in the 3D world, DEVIATION(DV2028): the straight way between the real places of the two in whole tiles, n for up to n and a half
+    /// (<see cref="Distances"/>); BYOND counts tile moves, <see cref="Distances.Steps"/>. -1 when Loc1 and Loc2 are the same object; infinite when either is not on the map or
+    /// their levels do not lie over each other.
     /// </summary>
     public static float get_dist(object Loc1, object Loc2)
     {
         if (Loc1 != null && ReferenceEquals(Loc1, Loc2)) return -1;
-        MapGrid grid = MapGrid.Current;
-        if (!grid.Position(Loc1, out int x1, out int y1, out int z1) || !grid.Position(Loc2, out int x2, out int y2, out int z2))
-            return float.PositiveInfinity;
-        return Math.Max(Math.Abs(x2 - x1), Math.Max(Math.Abs(y2 - y1), Math.Abs(z2 - z1)));
+        World world = World.Current;
+        return Distances.TryPlace(world, Loc1, out Distances.Place one) && Distances.TryPlace(world, Loc2, out Distances.Place other)
+            ? Distances.Whole(Distances.Between(world, one, other)) : float.PositiveInfinity;
     }
 
     /// <summary>BYOND <c>isturf(Loc)</c> (tg leaves it to BYOND, is_helpers.dm:28; rules 1.6).</summary>
@@ -189,7 +188,7 @@ public static partial class Builtins
     /// </summary>
     public static async DmTask<object> step_to(atom_movable Ref, object Trg, float Min = 0, float Speed = 0)
     {
-        if (get_dist(Ref, Trg) <= Min)
+        if (Distances.Steps(Ref, Trg) <= Min)
             return null;
         return await step(Ref, get_dir(Ref, Trg), Speed);
     }
@@ -253,7 +252,7 @@ public static partial class Builtins
 
     /// <summary>
     /// BYOND <c>orange(Dist, Center)</c> (BYOND ref <c>/proc/orange</c>: "the same as range(), except Center is excluded"):
-    /// the atoms in the square of <c>Dist</c> tiles around <c>Center</c> without the centre, in OpenDream's order
+    /// the atoms within <c>Dist</c> tiles of <c>Center</c> (<see cref="around"/>) without the centre, in OpenDream's order
     /// (DreamProcNativeRoot <c>orange</c>, DreamProcNativeHelpers <c>ResolveViewArguments</c>, <c>HandleRange</c> with
     /// <c>includeCenter</c> false, <c>DantomSpiral</c>). The arguments may come in either order: an atom is the centre (by
     /// default <c>usr</c>), a number is the distance and a <c>"WxH"</c> text a box (by default <c>world.view</c>), null is
@@ -263,7 +262,21 @@ public static partial class Builtins
     /// another atom it is that atom and its other contents only. For an area centre it is the area, then its turfs, each with
     /// its contents. Atoms with an <c>invisibility</c> of 101 or more are left out (the area of an area centre excepted).
     /// </summary>
-    public static DmList orange(object Dist = null, object Center = null)
+    public static DmList orange(object Dist = null, object Center = null) => around(Dist, Center, with_center: false, through_floors: false);
+
+    /// <summary>
+    /// <see cref="range"/> for what goes through floors as it goes through walls (a pulse, an aura, a shake): after what it finds on the centre's level, what is as near on the
+    /// levels over and under it.
+    /// </summary>
+    public static DmList range_through_floors(object Dist = null, object Center = null) => around(Dist, Center, with_center: true, through_floors: true);
+
+    /// <summary><see cref="range_through_floors"/> without the centre (<see cref="orange"/>).</summary>
+    public static DmList orange_through_floors(object Dist = null, object Center = null) => around(Dist, Center, with_center: false, through_floors: true);
+
+    // DEVIATION(DV2028): what is around something: the turfs whose middle is within the distance of the middle of its own turf, so that what builds on them or changes them makes the
+    // same round pattern wherever on its tile the centre is; everything else by the way between its real place and the centre's (Distances). Only a text of another shape than a
+    // square, a screen's, is a box of tiles as in BYOND.
+    private static DmList around(object Dist, object Center, bool with_center, bool through_floors)
     {
         atom center = GlobalProcs.usr;
         object range = Dm.world.view;
@@ -275,7 +288,6 @@ public static partial class Builtins
         DmList result = Dm.list();
         if (center == null)
             return result;
-        range_size(range, out int width, out int height);
         var seen_areas = new HashSet<area>();
 
         void add(atom value)
@@ -301,33 +313,100 @@ public static partial class Builtins
             }
             return result;
         }
-        if (center is not turf)
+        if (center is turf)
         {
-            // the loc's contents include the centre, which orange leaves out
+            if (with_center)
+            {
+                add(center);
+                foreach (atom content in Dm.each<atom>(center))
+                    add(content);
+            }
+        }
+        else
+        {
+            // a container: its own contents first
+            if (with_center)
+                foreach (atom content in Dm.each<atom>(center))
+                    add(content);
+            // the loc's contents include the centre
             if (center.loc is atom holder)
             {
                 add(holder);
                 foreach (atom content in Dm.each<atom>(holder))
-                {
-                    if (content == center)
-                        continue;
-                    add(content);
-                }
+                    if (with_center || content != center)
+                        add(content);
                 if (holder is not turf)
                     return result;
             }
         }
         if (!grid.Position(center, out int cx, out int cy, out int cz))
             return result;
-        foreach ((int x, int y) in dantom_spiral(cx, cy, width, height))
+        range_size(range, out int width, out int height);
+        if (width != height || width % 2 == 0)
         {
-            turf t = grid.TurfAt(x, y, cz);
-            if (t == null)
-                continue;
-            add(t);
-            foreach (atom content in Dm.each<atom>(t))
+            foreach ((int x, int y) in dantom_spiral(cx, cy, width, height))
+            {
+                turf t = grid.TurfAt(x, y, cz);
+                if (t == null)
+                    continue;
+                add(t);
+                foreach (atom content in Dm.each<atom>(t))
+                    add(content);
+            }
+            return result;
+        }
+        if (width > 1 && Distances.TryPlace(World.Current, center, out Distances.Place from))
+            ball(grid, from, cx, cy, (width - 1) / 2, through_floors, add);
+        return result;
+    }
+
+    // The ball of n tiles around a place but for its own tile: turf by turf, the nearest rings first, each followed by what is on it; then the other levels'.
+    private static void ball(MapGrid grid, Distances.Place from, int cx, int cy, int n, bool through_floors, Action<atom> add)
+    {
+        World world = World.Current;
+        void tile(int x, int y, int z, float rise)
+        {
+            if (grid.TurfAt(x, y, z) is not { } t)
+                return;
+            if (Distances.IsAround(x - cx, y - cy, n, rise))
+                add(t);
+            foreach (atom_movable content in Distances.On(world, from, n, t, rise))
                 add(content);
         }
+        // (one ring more than there are turfs in it: what leans out of its tile toward the centre)
+        foreach ((int x, int y) in dantom_spiral(cx, cy, 2 * n + 3, 2 * n + 3))
+            tile(x, y, from.Z, 0f);
+        if (!through_floors)
+            return;
+        foreach (int z in Distances.LevelsWithin(world, from.Z, n + Distances.Half))
+        {
+            float rise = Distances.Rise(world, from.Z, z);
+            tile(cx, cy, z, rise);
+            foreach ((int x, int y) in dantom_spiral(cx, cy, 2 * n + 3, 2 * n + 3))
+                tile(x, y, z, rise);
+        }
+    }
+
+    /// <summary>
+    /// The turfs of a ball around something, wherever it is, each followed by all that is on it (tg's <c>urange</c> and <c>spiral_range</c>: no areas, nothing left out for not
+    /// being seen).
+    /// </summary>
+    internal static DmList turfs_and_things(float dist, object center, bool with_own_tile, bool through_floors)
+    {
+        DmList result = Dm.list();
+        MapGrid grid = MapGrid.Current;
+        grid.Sync();
+        if (!grid.Position(center, out int cx, out int cy, out int cz) || !Distances.TryPlace(World.Current, center, out Distances.Place from))
+            return result;
+        if (with_own_tile)
+        {
+            turf own = grid.TurfAt(cx, cy, cz);
+            result.Add(own);
+            foreach (atom_movable content in Dm.each<atom_movable>(own))
+                result.Add(content);
+        }
+        if (dist >= 1)
+            ball(grid, from, cx, cy, (int)dist, through_floors, thing => result.Add(thing));
         return result;
     }
 
@@ -341,78 +420,7 @@ public static partial class Builtins
     /// there. For an area centre it is the area, then its turfs, each with its contents. Atoms with an <c>invisibility</c> of
     /// 101 or more are left out (the area of an area centre excepted).
     /// </summary>
-    public static DmList range(object Dist = null, object Center = null)
-    {
-        atom center = GlobalProcs.usr;
-        object view_range = Dm.world.view;
-        foreach (object arg in new[] { Dist, Center })
-        {
-            if (arg is atom given) center = given;
-            else if (arg != null) view_range = arg;
-        }
-        DmList result = Dm.list();
-        if (center == null)
-            return result;
-        range_size(view_range, out int width, out int height);
-        var seen_areas = new HashSet<area>();
-
-        void add(atom value)
-        {
-            if (value.invisibility >= 101)
-                return;
-            result.Add(value);
-            if (value is turf t && t.loc is area a && seen_areas.Add(a))
-                result.Add(a);
-        }
-
-        MapGrid grid = MapGrid.Current;
-        grid.Sync();
-        if (center is area area_center)
-        {
-            result.Add(area_center); // dodges the invisibility check (OpenDream)
-            seen_areas.Add(area_center);
-            foreach (turf t in Dm.each<turf>(area_center))
-            {
-                add(t);
-                foreach (atom content in Dm.each<atom>(t))
-                    add(content);
-            }
-            return result;
-        }
-        if (center is turf turf_center)
-        {
-            add(turf_center);
-            foreach (atom content in Dm.each<atom>(turf_center))
-                add(content);
-        }
-        else
-        {
-            // a container: its own contents first
-            foreach (atom content in Dm.each<atom>(center))
-                add(content);
-            // the loc's contents include the centre
-            if (center.loc is atom holder)
-            {
-                add(holder);
-                foreach (atom content in Dm.each<atom>(holder))
-                    add(content);
-                if (holder is not turf)
-                    return result;
-            }
-        }
-        if (!grid.Position(center, out int cx, out int cy, out int cz))
-            return result;
-        foreach ((int x, int y) in dantom_spiral(cx, cy, width, height))
-        {
-            turf t = grid.TurfAt(x, y, cz);
-            if (t == null)
-                continue;
-            add(t);
-            foreach (atom content in Dm.each<atom>(t))
-                add(content);
-        }
-        return result;
-    }
+    public static DmList range(object Dist = null, object Center = null) => around(Dist, Center, with_center: true, through_floors: false);
 
     /// <summary>
     /// BYOND <c>view(Dist, Center)</c> (BYOND ref <c>/proc/view</c>): the centre's contents, then the visible turfs of the box
@@ -422,7 +430,11 @@ public static partial class Builtins
     /// OpenDream leaves as TODO). The arguments may come in either order, as for <see cref="orange"/>. M3 P4 (the random
     /// spawners' scatter, spawners/random/_random.dm:131).
     /// </summary>
-    public static DmList view(object Dist = null, object Center = null)
+    public static DmList view(object Dist = null, object Center = null) => in_view(Dist, Center, with_center: true);
+
+    // DEVIATION(DV2028, DV2029): what is seen from something: on its own level the turfs in view whose middle is within the distance of its turf's, the rest by its real place; on
+    // the other levels the things that a straight line gets to through what is open between them. No turfs of those: what builds or changes the ground in sight keeps to its level.
+    private static DmList in_view(object Dist, object Center, bool with_center)
     {
         atom center = GlobalProcs.usr;
         object view_range = Dm.world.view;
@@ -434,28 +446,67 @@ public static partial class Builtins
         DmList result = Dm.list();
         if (center == null)
             return result;
-        foreach (atom item in Dm.each<atom>(center))
-            result.Add(item);
+        if (with_center && center is not turf) // (a turf's are listed with it)
+            foreach (atom item in Dm.each<atom>(center))
+                result.Add(item);
         MapGrid grid = MapGrid.Current;
         grid.Sync();
         if (!grid.Position(center, out int eye_x, out int eye_y, out int eye_z))
             return result;
-        range_size(view_range, out int width, out int height);
-        if (width <= 0 || height <= 0) // a negative Dist: an empty box (DV524; OpenDream would throw on the negative array)
+        World world = World.Current;
+        int n = view_radius(view_range);
+        if (n < 0 || !Distances.TryPlace(world, center, out Distances.Place from)) // a negative Dist: nothing (DV524; OpenDream would throw on the negative array)
             return result;
-        view_tile[,] tiles = view_box(grid, eye_x, eye_y, eye_z, width, height);
+        int side = 2 * n + (n > 0 ? 3 : 1), middle = side / 2; // (one ring more than there are turfs in it: what leans out of its tile toward the centre)
+        view_tile[,] tiles = view_box(grid, eye_x, eye_y, eye_z, side, side, cut: n + 1);
+        void things(IEnumerable<atom_movable> on)
+        {
+            foreach (atom_movable movable in on)
+                if (with_center || movable != center)
+                    result.Add(movable);
+        }
         void add(view_tile tile)
         {
             if (tile == null || tile.Vis == 0)
                 return;
-            result.Add(tile.Turf);
-            foreach (atom_movable movable in Dm.each<atom_movable>(tile.Turf))
-                result.Add(movable);
+            if (Distances.IsAround(tile.DeltaX, tile.DeltaY, n))
+                result.Add(tile.Turf);
+            things(Distances.On(world, from, tile.DeltaX == 0 && tile.DeltaY == 0 ? float.PositiveInfinity : n, tile.Turf)); // (all that is on its own tile)
         }
-        add(tiles[width / 2, height / 2]);
-        foreach ((int x, int y) in dantom_spiral(width / 2, height / 2, width, height))
+        if (with_center || center is atom_movable { dm_loc_raw: turf })
+            add(tiles[middle, middle]);
+        foreach ((int x, int y) in dantom_spiral(middle, middle, side, side))
             add(tiles[x, y]);
+        if (n < 1)
+            return result;
+        Openings openings = Openings.Of(world);
+        float eye = from.Up + Openings.EyeOver(center);
+        foreach (int z in openings.LevelsInSight(from, n + Distances.Half))
+        {
+            float rise = Distances.Rise(world, eye_z, z);
+            for (int ring = 0; ring <= n + 1; ring++)
+            {
+                foreach ((int x, int y) in ring_around(eye_x, eye_y, ring))
+                {
+                    if (grid.TurfAt(x, y, z) is { dm_held.Count: > 0 } t && Distances.IsAround(x - from.X, y - from.Y, n + 1, rise) && openings.SeesTile(from, eye, x, y, z))
+                        things(Distances.On(world, from, n, t, rise));
+                }
+            }
+        }
         return result;
+    }
+
+    // One ring of the spiral of tiles around a tile; the tile itself for the ring 0.
+    private static IEnumerable<(int X, int Y)> ring_around(int x, int y, int ring)
+    {
+        if (ring == 0)
+        {
+            yield return (x, y);
+            yield break;
+        }
+        foreach ((int X, int Y) at in dantom_spiral(x, y, 2 * ring + 1, 2 * ring + 1))
+            if (Math.Max(Math.Abs(at.X - x), Math.Abs(at.Y - y)) == ring)
+                yield return at;
     }
 
     /// <summary>
@@ -489,41 +540,7 @@ public static partial class Builtins
     /// something stands on is in it, with whatever else is there (a cleanbot sees the dirt it drove onto); a turf's own is not. (OpenDream leaves
     /// that tile out for both.) The arguments may come in either order. The M7 zaps slice (tg's tesla_zap, energy_ball.dm:250).
     /// </summary>
-    public static DmList oview(object Dist = null, object Center = null)
-    {
-        atom center = GlobalProcs.usr;
-        object view_range = Dm.world.view;
-        foreach (object arg in new[] { Dist, Center })
-        {
-            if (arg is atom given) center = given;
-            else if (arg != null) view_range = arg;
-        }
-        DmList result = Dm.list();
-        if (center == null)
-            return result;
-        MapGrid grid = MapGrid.Current;
-        grid.Sync();
-        if (!grid.Position(center, out int eye_x, out int eye_y, out int eye_z))
-            return result;
-        range_size(view_range, out int width, out int height);
-        if (width <= 0 || height <= 0) // a negative Dist: an empty box (DV524; OpenDream would throw on the negative array)
-            return result;
-        view_tile[,] tiles = view_box(grid, eye_x, eye_y, eye_z, width, height);
-        void add(view_tile tile)
-        {
-            if (tile == null || tile.Vis == 0)
-                return;
-            result.Add(tile.Turf);
-            foreach (atom_movable movable in Dm.each<atom_movable>(tile.Turf))
-                if (movable != center)
-                    result.Add(movable);
-        }
-        if (center is atom_movable { dm_loc_raw: turf })
-            add(tiles[width / 2, height / 2]);
-        foreach ((int x, int y) in dantom_spiral(width / 2, height / 2, width, height))
-            add(tiles[x, y]);
-        return result;
-    }
+    public static DmList oview(object Dist = null, object Center = null) => in_view(Dist, Center, with_center: false);
 
     /// <summary>
     /// BYOND <c>hearers(Depth = world.view, Center = usr)</c> (BYOND ref <c>/proc/hearers</c>: "just like viewers(), but it is a
@@ -547,68 +564,116 @@ public static partial class Builtins
             else if (arg != null) view_range = arg;
         }
         DmList result = Dm.list();
-        if (center == null)
-            return result;
         MapGrid grid = MapGrid.Current;
         grid.Sync();
-        if (!grid.Position(center, out int center_x, out int center_y, out int center_z))
-            return result;
-        range_size(view_range, out int width, out int height);
-        if (width <= 0 || height <= 0) // a negative Dist: an empty box (DV524; OpenDream would throw on the negative array)
-            return result;
-        var seen_from = new Dictionary<turf, bool>();
-        view_tile[,] box = null;
-        var known = new byte[(2 * width + 1) * (2 * height + 1)]; // per tile around: 0 not looked at yet, 1 clear, 2 opaque
+        int n = view_radius(view_range);
+        if (center == null || n < 0 || !Distances.TryPlace(World.Current, center, out Distances.Place from) || !grid.Position(center, out int center_x, out int center_y, out int center_z))
+            return result; // (a negative Dist: nobody, DV524; OpenDream would throw on the negative array)
+        var sound = new earshot(from, center_x, center_y, n);
+        void consider(int x, int y, int z)
+        {
+            if (grid.TurfAt(x, y, z) is not { dm_held.Count: > 0 } tile)
+                return;
+            foreach (mob listener in Dm.each<mob>(tile))
+                if (sound.reaches(Distances.Of(World.Current, listener, tile), tile))
+                    result.Add(listener);
+        }
+        void level(int z)
+        {
+            consider(center_x, center_y, z);
+            if (n > 0)
+                foreach ((int x, int y) in dantom_spiral(center_x, center_y, 2 * n + 3, 2 * n + 3))
+                    consider(x, y, z);
+        }
+        level(center_z);
+        foreach (int z in sound.levels())
+            level(z);
+        return result;
+    }
+
+    /// <summary>
+    /// DEVIATION(DV2028, DV2029): who hears a sound, or notices what is done at a place: everybody no further than n tiles from it whose view gets to it by the algorithm of
+    /// <see cref="view"/>, on another level through what is open between the two (<see cref="Openings"/>).
+    /// </summary>
+    internal sealed class earshot
+    {
+        private readonly World _world = World.Current;
+        private readonly MapGrid _grid = MapGrid.Current;
+        private readonly Openings _openings;
+        private readonly Distances.Place _from;
+        private readonly int _x, _y, _n, _around;
+        private readonly Dictionary<turf, bool> _heard = new();
+        private Dictionary<int, List<(int X, int Y)>> _ways;
+        private view_tile[,] _box;
+        private byte[] _known; // per tile around: 0 not looked at yet, 1 clear, 2 opaque
+
+        /// <summary>The place, the tile that tg has it on, and tg's radius.</summary>
+        internal earshot(in Distances.Place from, int x, int y, int n)
+        {
+            _openings = Openings.Of(_world);
+            (_from, _x, _y, _n, _around) = (from, x, y, n, n + 1);
+        }
+
+        internal static earshot Of(atom source, object radius)
+            => MapGrid.Current.Position(source, out int x, out int y, out _) && Distances.TryPlace(World.Current, source, out Distances.Place from) ? new earshot(from, x, y, view_radius(radius)) : null;
+
+        internal int radius => _n;
+
+        /// <summary>The other levels where it may be heard, the nearest first.</summary>
+        internal IEnumerable<int> levels() => _n < 1 ? [] : _openings.LevelsInSight(_from, _n + Distances.Half);
+
+        /// <summary>Whether it is heard at a place on a turf; with <paramref name="straight"/> on its own level only along a straight line.</summary>
+        internal bool reaches(in Distances.Place ear, turf on, bool straight = false)
+        {
+            if (_n < 1)
+                return on.dm_grid_x == _x && on.dm_grid_y == _y && on.dm_grid_z == _from.Z;
+            if (Distances.Between(_world, _from, ear) > _n + Distances.Half)
+                return false;
+            if (ear.Z != _from.Z)
+            {
+                _ways ??= new();
+                if (!_ways.TryGetValue(ear.Z, out List<(int X, int Y)> ways))
+                    _ways[ear.Z] = ways = _openings.WaysTo(_from, ear.Z, _n + Distances.Half);
+                return _openings.Carries(_from, ear, ways, _n + Distances.Half);
+            }
+            if (straight) // (tg: whoever is on the next tile hears it whatever stands there)
+                return Math.Max(Math.Abs(on.dm_grid_x - _x), Math.Abs(on.dm_grid_y - _y)) < 2 || _openings.IsClear(_from, 0f, ear, 0f);
+            if (!_heard.TryGetValue(on, out bool hears))
+                _heard[on] = hears = in_the_open(on.dm_grid_x, on.dm_grid_y) || in_view_of(on.dm_grid_x, on.dm_grid_y);
+            return hears;
+        }
+
         // Nothing opaque between the two: the view from there reaches the centre whatever stands farther off (it grows from the eye through
         // clear tiles), so it need not be made. In a crowd that is nearly everybody.
-        bool in_the_open(int x, int y)
+        private bool in_the_open(int x, int y)
         {
-            for (int tx = Math.Min(x, center_x); tx <= Math.Max(x, center_x); tx++)
+            int side = 2 * _around + 1;
+            if (Math.Max(Math.Abs(x - _x), Math.Abs(y - _y)) > _around)
+                return false;
+            _known ??= new byte[side * side];
+            for (int tx = Math.Min(x, _x); tx <= Math.Max(x, _x); tx++)
             {
-                for (int ty = Math.Min(y, center_y); ty <= Math.Max(y, center_y); ty++)
+                for (int ty = Math.Min(y, _y); ty <= Math.Max(y, _y); ty++)
                 {
-                    if (tx == x && ty == y || tx == center_x && ty == center_y)
+                    if (tx == x && ty == y || tx == _x && ty == _y)
                         continue;
-                    ref byte tile = ref known[(tx - center_x + width) * (2 * height + 1) + ty - center_y + height];
+                    ref byte tile = ref _known[(tx - _x + _around) * side + ty - _y + _around];
                     if (tile == 0)
-                        tile = is_opaque(grid.TurfAt(tx, ty, center_z)) ? (byte)2 : (byte)1;
+                        tile = is_opaque(_grid.TurfAt(tx, ty, _from.Z)) ? (byte)2 : (byte)1;
                     if (tile == 2)
                         return false;
                 }
             }
             return true;
         }
-        void consider(int x, int y)
+
+        private bool in_view_of(int x, int y)
         {
-            turf eye_turf = grid.TurfAt(x, y, center_z);
-            if (eye_turf == null)
-                return;
-            bool hears = false;
-            bool computed = false;
-            foreach (mob listener in Dm.each<mob>(eye_turf))
-            {
-                if (!computed)
-                {
-                    if (!seen_from.TryGetValue(eye_turf, out hears))
-                    {
-                        hears = in_the_open(x, y);
-                        if (!hears)
-                        {
-                            box = view_box(grid, x, y, center_z, width, height, box);
-                            hears = box[center_x - x + width / 2, center_y - y + height / 2] is { Vis: not 0 };
-                        }
-                        seen_from[eye_turf] = hears;
-                    }
-                    computed = true;
-                }
-                if (hears)
-                    result.Add(listener);
-            }
+            if (Math.Max(Math.Abs(x - _x), Math.Abs(y - _y)) > _around)
+                return false;
+            _box = view_box(_grid, x, y, _from.Z, 2 * _around + 1, 2 * _around + 1, _box, _around + 1);
+            return _box[_x - x + _around, _y - y + _around] is { Vis: not 0 };
         }
-        consider(center_x, center_y);
-        foreach ((int x, int y) in dantom_spiral(center_x, center_y, width, height))
-            consider(x, y);
-        return result;
     }
 
     /// <summary>
@@ -691,6 +756,13 @@ public static partial class Builtins
         return view;
     }
 
+    // The radius of a view: a number, or the longer half of a box, a screen's.
+    internal static int view_radius(object range)
+    {
+        range_size(range, out int width, out int height);
+        return Math.Max(width, height) < 1 ? -1 : Math.Max(width, height) / 2;
+    }
+
     // M3 P4 (the lead's assignment, a P4 row in m3-ownership.md): the box of a view or range argument, a number Dist
     // (2 * Dist + 1 on each side) or a "WxH" text (OpenDream ViewRange); anything else is world.view's default, 5.
     private static void range_size(object range, out int width, out int height)
@@ -748,8 +820,8 @@ public static partial class Builtins
 
     // OpenDream's CollectViewData and ViewAlgorithm.CalculateVisibility (DreamProcNativeHelpers.cs): the view box of width by
     // height around the eye (eye_x, eye_y, eye_z), a tile opaque when its turf or a movable on it is, with each tile's visibility.
-    // `used`: a box of the same size that is not needed any more, to fill again.
-    private static view_tile[,] view_box(MapGrid grid, int eye_x, int eye_y, int eye_z, int width, int height, view_tile[,] used = null)
+    // `used`: a box of the same size that is not needed any more, to fill again. `cut`: only the round of so many tiles of it (Distances.IsAround).
+    private static view_tile[,] view_box(MapGrid grid, int eye_x, int eye_y, int eye_z, int width, int height, view_tile[,] used = null, float cut = float.PositiveInfinity)
     {
         view_tile[,] tiles = used ?? new view_tile[width, height];
         for (int vx = 0; vx < width; vx++)
@@ -757,7 +829,7 @@ public static partial class Builtins
             for (int vy = 0; vy < height; vy++)
             {
                 int dx = -(width / 2) + vx, dy = -(height / 2) + vy;
-                turf t = grid.TurfAt(eye_x + dx, eye_y + dy, eye_z);
+                turf t = Distances.IsAround(dx, dy, cut) ? grid.TurfAt(eye_x + dx, eye_y + dy, eye_z) : null;
                 if (t == null)
                 {
                     tiles[vx, vy] = null;

@@ -83,7 +83,7 @@ public partial class datum_component_aura_healing : datum_component
         }
         else
         {
-            foreach (mob_living candidate in Dm.each<mob_living>(Builtins.range(range, parent)))
+            foreach (mob_living candidate in Dm.each<mob_living>(Builtins.range_through_floors(range, parent)))
             {
                 if (limit_to_trait != null && !HAS_TRAIT(candidate, limit_to_trait))
                     continue;

@@ -372,7 +372,7 @@ public partial class mob_eye_imaginary_friend : mob_eye
 
         foreach (mob dead_player in Dm.each<mob>(GLOB.dead_mob_list))
         {
-            if (dead_player.z != z || get_dist(this, dead_player) > 7)
+            if (get_dist(this, dead_player) > 7)
             {
                 if (eavesdrop_range != 0)
                 {

@@ -483,7 +483,7 @@ public partial class datum_component_supermatter_crystal : datum_component
 
         //Some poor sod got eaten, go ahead and irradiate people nearby.
         radiation_pulse(atom_source, max_range: radiation_range, threshold: 1.2f / max(object_size, 1), chance: 10 * object_size);
-        foreach (mob_living near_mob in Dm.each<mob_living>(range(10)))
+        foreach (mob_living near_mob in Dm.each<mob_living>(range_through_floors(10)))
         {
             atom_source.investigate_log(Dm.text("has irradiated [] after consuming [].", key_name(near_mob), consumed_object), INVESTIGATE_ENGINE);
             if (HAS_TRAIT(near_mob, TRAIT_RADIMMUNE) || issilicon(near_mob))

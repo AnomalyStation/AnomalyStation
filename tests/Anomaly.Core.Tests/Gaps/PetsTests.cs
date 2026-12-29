@@ -338,11 +338,12 @@ public class PetsTests
     public void Poly_steals_a_small_thing_and_repeats_a_line_over_his_headset()
     {
         var r = new AudioRoom(17, 11, seed: 8113);
-        r.Join(15, 8, "Bob");
+        var bob = r.Join(15, 8, "Bob");
         var feed = GapsHarness.Listen(r);
         var poly = r.In(() => Dm.@new<mob_living_basic_parrot_poly>(locate(3, 4, 1)));
         var pen = r.In(() => Dm.@new<obj_item_pen>(locate(8, 4, 1)));
         Assert.True(RunUntil(r, 1800, () => pen.loc != locate(8, 4, 1)), r.In(() => $"Poly at {poly.x},{poly.y}, nest {Brain(poly).blackboard[BB_HOARD_LOCATION]}, target {Brain(poly).blackboard[BB_CURRENT_TARGET]}"));
+        r.In(() => Waiting.NoSleep(bob.forceMove(locate(9, 5, 1)))); // the room's middle, in earshot of all of it
         // the leaf itself: a line with a channel prefix goes out of his mouth (the parrot's say cuts the prefix to its channel)
         r.In(() => poly.speech_probability_rate = 100);
         r.In(() => poly.update_speech_blackboards());

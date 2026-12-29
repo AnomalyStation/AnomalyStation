@@ -94,7 +94,7 @@ public partial class datum_component_damage_aura : datum_component
         }
         else
         {
-            foreach (mob_living candidate in Dm.each<mob_living>(Builtins.range(range, parent)))
+            foreach (mob_living candidate in Dm.each<mob_living>(Builtins.range_through_floors(range, parent)))
                 Dm.append(ref to_damage, candidate);
         }
 

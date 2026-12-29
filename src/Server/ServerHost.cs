@@ -381,6 +381,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             HttpSeam.Install(world, new HostHttp(this, _ownHttp ??= new WebhookRequests(this))); // rust-g's HTTP: the admin help webhook, the VPN lookup (a replay sends none, and is given the recorded answers)
             ClientSeam.SetHost(world, this);
             LevelHeight.Of(world).Set(_config.WallHeight); // the owner (2026-11-20): the one wall height, the clients' too (MapGrid, protocol 91)
+            Reach.SetHand(world, _config.HandReach);
             ShotSpread.Of(world).Set(_config.SpreadScale); // DV96: the share of tg's spread aimed shots keep
             BoilTable.Of(world).Set(_config.BoilRules, _config.BoilVessels); // DV961, DV962: what boils off, before any cup initializes
             InventoryKeys.Of(world).Mode = _config.InventoryKeys; // DV693: only historical replays can select belt cells

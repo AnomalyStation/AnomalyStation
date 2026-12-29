@@ -22,9 +22,12 @@ public class ExamineAcrossLevelsGameplayTests
     {
         using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 24, TimeoutSteps = 2000 }, MapJoinTests.MapConfig("multiz", ReachUpGameplayTests.Fixture()), strict: false);
         RealHeadlessWorld.Player alice = w.Join("Alice");
-        using (w.World.Enter())
-            Waiting.NoSleep(w.MobOf(alice).forceMove(locate(x, y, 1)));
-        w.Run(40);
+        foreach ((int toX, int toY) in new[] { (4, 4), (x, y) }) // (put straight onto the tile beside hers on the other level she would stand at its edge, from where she sees the floor)
+        {
+            using (w.World.Enter())
+                Waiting.NoSleep(w.MobOf(alice).forceMove(locate(toX, toY, 1)));
+            w.Run(20);
+        }
         var chat = new List<ServerText>();
         alice.Client.ServerTextReceived += chat.Add;
         Assert.True(alice.Session.Click(new ClickTarget(TargetKind.Turf, 0, 4, 3, 2, 16, 16), ClickButton.Left, ClickModifiers.Shift));

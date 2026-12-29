@@ -348,7 +348,7 @@ public partial class obj_structure_transport_linear : obj_structure_transport
                     turf_closed_wall hit_wall = (turf_closed_wall)dest_turf;
                     do_sparks(2, FALSE, hit_wall);
                     await hit_wall.dismantle_wall(devastated: TRUE);
-                    foreach (mob nearby_witness in Dm.each<mob>(urange(8, this)))
+                    foreach (mob nearby_witness in Dm.each<mob>(urange_through_floors(8, this)))
                         shake_camera(nearby_witness, 2, 3);
                     playsound(hit_wall, Dm.resource("sound/effects/meteorimpact.ogg"), 100, TRUE);
                 }
@@ -478,7 +478,7 @@ public partial class obj_structure_transport_linear : obj_structure_transport
                                 extra_ouch = true;
                                 break;
                             }
-                            if (!Dm.eq(get_dist(my_spoiler, victim_living), 1))
+                            if (Distances.Steps(my_spoiler, victim_living) != 1)
                                 continue;
                             if (Dm.truthy(my_spoiler.deployed))
                             {

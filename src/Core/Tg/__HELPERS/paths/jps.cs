@@ -56,7 +56,7 @@ public partial class datum_jps_node : datum
     {
         previous_node = new_parent;
         node_goal = previous_node.node_goal;
-        jumps = get_dist(tile, previous_node.tile);
+        jumps = Distances.Steps(tile, previous_node.tile);
         number_tiles = Dm.num(previous_node.number_tiles) + Dm.num(jumps);
         heuristic = get_dist_euclidean(tile, node_goal);
         f_value = Dm.num(number_tiles) + Dm.num(heuristic);
@@ -128,7 +128,7 @@ public partial class datum_pathfind_jps : datum_pathfind
         }
         if (start.z != end.z || start == end) //no pathfinding between z levels
             return FALSE;
-        if (Dm.truthy(max_distance) && max_distance < get_dist(start, end)) //if start turf is farther than max_distance from end turf, no need to do anything
+        if (Dm.truthy(max_distance) && max_distance < Distances.Steps(start, end)) //if start turf is farther than max_distance from end turf, no need to do anything
             return FALSE;
 
         datum_jps_node current_processed_node = Dm.@new<datum_jps_node>(start, -1, 0, end);
@@ -239,7 +239,7 @@ public partial class datum_pathfind_jps : datum_pathfind
             if (!CAN_STEP(lag_turf, current_turf, simulated_only, pass_info, avoid))
                 return null;
 
-            if (current_turf == end || (Dm.truthy(mintargetdist) && get_dist(current_turf, end) <= mintargetdist && !Dm.truthy(await diagonally_blocked(current_turf, end))))
+            if (current_turf == end || (Dm.truthy(mintargetdist) && Distances.Steps(current_turf, end) <= mintargetdist && !Dm.truthy(await diagonally_blocked(current_turf, end))))
             {
                 datum_jps_node final_node = Dm.@new<datum_jps_node>(current_turf, parent_node, steps_taken);
                 found_turfs[current_turf] = TRUE;
@@ -322,7 +322,7 @@ public partial class datum_pathfind_jps : datum_pathfind
             if (!CAN_STEP(lag_turf, current_turf, simulated_only, pass_info, avoid))
                 return;
 
-            if (current_turf == end || (Dm.truthy(mintargetdist) && get_dist(current_turf, end) <= mintargetdist && !Dm.truthy(await diagonally_blocked(current_turf, end))))
+            if (current_turf == end || (Dm.truthy(mintargetdist) && Distances.Steps(current_turf, end) <= mintargetdist && !Dm.truthy(await diagonally_blocked(current_turf, end))))
             {
                 datum_jps_node final_node = Dm.@new<datum_jps_node>(current_turf, parent_node, steps_taken);
                 found_turfs[current_turf] = TRUE;
@@ -381,7 +381,7 @@ public partial class datum_pathfind_jps : datum_pathfind
                 {
                     possible_child_node.update_parent(newnode);
                     open.insert(possible_child_node);
-                    if (possible_child_node.tile == end || (Dm.truthy(mintargetdist) && get_dist(possible_child_node.tile, end) <= mintargetdist))
+                    if (possible_child_node.tile == end || (Dm.truthy(mintargetdist) && Distances.Steps(possible_child_node.tile, end) <= mintargetdist))
                         unwind_path(possible_child_node);
                 }
                 return;

@@ -231,6 +231,7 @@ public class HereticVoidPathTests
         // a space tile at the edge of the room
         r.In(() => Waiting.NoSleep(locate(13, 4, 1).ChangeTurf(typeof(turf_open_space))));
         r.In(() => Waiting.NoSleep(bob.forceMove(locate(12, 4, 1))));
+        r.In(() => bob.pressure_resistance = 1000f); // (the wind out into space must not carry him off meanwhile)
         var sword = r.In(() => Dm.@new<obj_item_melee_sickly_blade_void>(bob.loc));
         r.In(() => Waiting.NoSleep(bob.put_in_hands(sword)));
         // an ordinary floor is not valid

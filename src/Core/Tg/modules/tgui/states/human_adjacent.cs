@@ -33,8 +33,7 @@ public partial class datum_ui_state_human_adjacent_state : datum_ui_state
     {
         object dot = user.default_can_use_topic(src_object);
 
-        float dist = get_dist(src_object, user);
-        if ((dist > 1) || (!ishuman(user)))
+        if (!in_range(src_object, user) || !ishuman(user))
         {
             // Can't be used unless adjacent and human, even with TK
             dot = Dm.min(dot, UI_UPDATE);

@@ -90,6 +90,11 @@ public partial class datum_proximity_monitor : datum
         return dot;
     }
 
+    /// <summary>DEVIATION(DV2029): adds the turfs of other levels that the monitor watches too to those around its host. tg's watch their own level only.</summary>
+    internal virtual void dm_add_levels(DmList turfs, turf center)
+    {
+    }
+
     // tg: code/datums/proximity_monitor/proximity_monitor.dm:61
     [SignalHandler]
     public virtual void on_moved(atom_movable source = null, atom old_loc = null)

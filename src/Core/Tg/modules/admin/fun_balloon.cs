@@ -155,7 +155,7 @@ public partial class obj_effect_fun_balloon_sentience : obj_effect_fun_balloon
     public override async DmTask effect()
     {
         DmList bodies = Dm.list();
-        foreach (mob_living possessable in Dm.each<mob_living>(range(effect_range, get_turf(this))))
+        foreach (mob_living possessable in Dm.each<mob_living>(range_through_floors(effect_range, get_turf(this))))
         {
             if (!Dm.truthy(possessable.ckey) && !IS_UNCONSCIOUS_OR_CRIT(possessable)) // Only assign ghosts to living, non-occupied mobs!
                 bodies.Add(possessable);
@@ -211,7 +211,7 @@ public partial class obj_effect_fun_balloon_scatter : obj_effect_fun_balloon
     // tg: code/modules/admin/fun_balloon.dm:137
     public override async DmTask effect()
     {
-        foreach (mob_living dispersed_mob in Dm.each<mob_living>(range(effect_range, get_turf(this))))
+        foreach (mob_living dispersed_mob in Dm.each<mob_living>(range_through_floors(effect_range, get_turf(this))))
         {
             var drop_off = find_safe_turf(z) as turf;
             Dm.@new<obj_effect_temp_visual_gravpush>(get_turf(dispersed_mob));

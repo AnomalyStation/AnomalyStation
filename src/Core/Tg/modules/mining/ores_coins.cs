@@ -703,7 +703,7 @@ public partial class obj_item_coin_eldritch : obj_item_coin
             await living_user.adjust_brute_loss(5);
             return;
         }
-        foreach (obj_machinery_door_airlock target_airlock in Dm.each<obj_machinery_door_airlock>(range(airlock_range, user)))
+        foreach (obj_machinery_door_airlock target_airlock in Dm.each<obj_machinery_door_airlock>(range_through_floors(airlock_range, user)))
         {
             if (Dm.truthy(target_airlock.density))
             {
@@ -724,7 +724,7 @@ public partial class obj_item_coin_eldritch : obj_item_coin
             await living_user.adjust_fire_loss(5);
             return;
         }
-        foreach (obj_machinery_door_airlock target_airlock in Dm.each<obj_machinery_door_airlock>(range(airlock_range, user)))
+        foreach (obj_machinery_door_airlock target_airlock in Dm.each<obj_machinery_door_airlock>(range_through_floors(airlock_range, user)))
         {
             if (Dm.truthy(target_airlock.locked))
             {

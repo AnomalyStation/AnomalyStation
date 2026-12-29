@@ -167,7 +167,7 @@ public partial class datum_action_cooldown_mob_cooldown_the_thing_shriek : datum
         REMOVE_TRAIT(caster, TRAIT_IMMOBILIZED, MEGAFAUNA_TRAIT);
         caster.visible_message(span_danger(I18n.T(Tx.shrieks_the_sheer_frequency_of_the_sound, caster)));
         Dm.output_to(caster, sound(Dm.resource("sound/effects/screech.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
-        foreach (mob_living target in Dm.each<mob_living>(range(2, caster)))
+        foreach (mob_living target in Dm.each<mob_living>(range_through_floors(2, caster)))
         {
             if (target == owner)
                 continue;

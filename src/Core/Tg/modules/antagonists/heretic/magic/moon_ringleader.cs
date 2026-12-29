@@ -25,7 +25,7 @@ public partial class datum_action_cooldown_spell_aoe_moon_ringleader : datum_act
     public override DmList get_things_to_cast_on(atom center = null)
     {
         DmList stuff = Dm.list();
-        DmList o_range = orange(aoe_radius, center);
+        DmList o_range = orange_through_floors(aoe_radius, center);
         Dm.remove(o_range, owner);
         Dm.remove(o_range, center);
         foreach (mob_living_carbon nearby_mob in Dm.each<mob_living_carbon>(o_range))
@@ -75,7 +75,7 @@ public partial class datum_action_cooldown_spell_aoe_moon_ringleader : datum_act
         playsound(victim_mob, Dm.resource("sound/items/party_horn.ogg"), 30);
         Dm.@new<obj_effect_decal_cleanable_confetti>(get_turf(victim_mob));
 
-        foreach (mob_living mob in Dm.each<mob_living>(range(3, victim_mob)))
+        foreach (mob_living mob in Dm.each<mob_living>(range_through_floors(3, victim_mob)))
         {
             if (IS_HERETIC_OR_MONSTER(mob))
                 continue;

@@ -18,7 +18,7 @@ public partial class datum_action_cooldown_spell_conjure_cosmic_expansion : datu
     {
         var cast_on = (mob_living)cast_on_atom;
         Dm.@new(expansion_effect, get_turf(cast_on));
-        foreach (mob_living nearby_mob in Dm.each<mob_living>(range(star_mark_range, cast_on)))
+        foreach (mob_living nearby_mob in Dm.each<mob_living>(range_through_floors(star_mark_range, cast_on)))
         {
             if (cast_on == nearby_mob || cast_on.buckled == nearby_mob || IS_HERETIC_OR_MONSTER(nearby_mob) || cast_on == summoner?.resolve())
                 continue;

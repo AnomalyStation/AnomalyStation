@@ -303,7 +303,7 @@ public partial class obj_effect_immovablerod : obj_effect
             return dot;
 
         playsound(this, "sound/effects/meteorimpact.ogg", 100, TRUE);
-        foreach (mob_living nearby_mob in Dm.each<mob_living>(urange(8, this)))
+        foreach (mob_living nearby_mob in Dm.each<mob_living>(urange_through_floors(8, this)))
         {
             if (IS_UNCONSCIOUS_OR_CRIT(nearby_mob))
                 continue;

@@ -34,7 +34,7 @@ public partial class datum_action_cooldown_spell_aoe_fiery_rebirth : datum_actio
     {
         victims_counter = 0;
         DmList things = Dm.list();
-        foreach (mob_living_carbon nearby_mob in Dm.each<mob_living_carbon>(range(aoe_radius, center)))
+        foreach (mob_living_carbon nearby_mob in Dm.each<mob_living_carbon>(range_through_floors(aoe_radius, center)))
         {
             if (nearby_mob == owner || nearby_mob == center)
                 continue;

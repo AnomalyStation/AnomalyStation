@@ -5,10 +5,11 @@ render_mode unshaded, cull_disabled, depth_draw_never, depth_test_disabled, blen
 
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest;
 uniform vec3 eye;
-uniform vec3 reaches; // metres
+uniform vec4 reaches; // metres
 uniform vec3 colour_0 : source_color;
 uniform vec3 colour_1 : source_color;
 uniform vec3 colour_2 : source_color;
+uniform vec3 colour_3 : source_color;
 uniform float width = 1.0; // pixels to each side of the line's middle
 
 void vertex() {
@@ -22,8 +23,8 @@ void fragment() {
     float metres = distance(world, eye);
     // as wide on the screen near and far; where one thing ends before another the distance jumps, and no line is to be drawn along that edge
     float pixel = clamp(fwidth(metres), 0.0005, 0.04);
-    vec3 lines = 1.0 - smoothstep(vec3(width * pixel), vec3((width + 1.0) * pixel), abs(vec3(metres) - reaches));
+    vec4 lines = 1.0 - smoothstep(vec4(width * pixel), vec4((width + 1.0) * pixel), abs(vec4(metres) - reaches));
     lines *= step(0.000001, raw); // the sky
-    ALBEDO = lines.x > 0.0 ? colour_0 : lines.y > 0.0 ? colour_1 : colour_2;
-    ALPHA = max(lines.x, max(lines.y, lines.z));
+    ALBEDO = lines.x > 0.0 ? colour_0 : lines.y > 0.0 ? colour_1 : lines.z > 0.0 ? colour_2 : colour_3;
+    ALPHA = max(max(lines.x, lines.y), max(lines.z, lines.w));
 }

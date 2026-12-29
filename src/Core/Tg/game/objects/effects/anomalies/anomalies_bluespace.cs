@@ -28,7 +28,7 @@ public partial class obj_effect_anomaly_bluespace : obj_effect_anomaly
     public override async DmTask<object> anomalyEffect(object seconds_per_tick = null)
     {
         await base.anomalyEffect(seconds_per_tick);
-        foreach (mob_living M in Dm.each<mob_living>(range(teleport_range, this)))
+        foreach (mob_living M in Dm.each<mob_living>(range_through_floors(teleport_range, this)))
             await do_teleport(M, locate(M.x, M.y, M.z) as atom, teleport_distance, channel: TELEPORT_CHANNEL_BLUESPACE);
         return null;
     }

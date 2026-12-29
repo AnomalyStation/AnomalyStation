@@ -259,7 +259,8 @@ public class AshWalkerTests
         r.In(() =>
         {
             foreach (turf t in Dm.each<turf>(block(5, 5, 1, 9, 9, 1)))
-                Assert.True(t is turf_open_chasm_lavaland, "the ground within two tiles turned to chasm: " + t.x + "," + t.y);
+                if ((t.x is not (5 or 9) || t.y is not (5 or 9)) && t is not turf_open_chasm_lavaland) // (the corners are farther than two tiles)
+                    Assert.Fail("the ground within two tiles turned to chasm: " + t.x + "," + t.y);
             Assert.False(locate(7, 10, 1) is turf_open_chasm, "only within two tiles");
         });
         Assert.Contains(r.Sounds.Heard, h => (h.File ?? "").Contains("explosionfar", StringComparison.Ordinal));

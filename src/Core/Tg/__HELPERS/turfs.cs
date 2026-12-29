@@ -431,7 +431,6 @@ public static partial class GlobalProcs
             return outlist;
 
         DmList turf_list = outlist;
-        turf checked_turf;
         float y;
         float x;
         float c_dist = 1;
@@ -439,43 +438,34 @@ public static partial class GlobalProcs
         if (!Dm.truthy(orange))
             Dm.append(turf_list, t_center);
 
+        // DEVIATION(DV2028): only what is within the circle
+        void add(float east, float north)
+        {
+            if (Distances.IsAround(east - t_center.x, north - t_center.y, Dm.num(dist)) && locate(east, north, t_center.z) is { } near)
+                turf_list.Add(near);
+        }
+
         while (c_dist <= Dm.num(dist))
         {
             y = t_center.y + c_dist;
             x = t_center.x - c_dist + 1;
             for (; x <= t_center.x + c_dist; x++)
-            {
-                checked_turf = locate(x, y, t_center.z);
-                if (checked_turf != null)
-                    Dm.append(turf_list, checked_turf);
-            }
+                add(x, y);
 
             y = t_center.y + c_dist - 1;
             x = t_center.x + c_dist;
             for (float yy = t_center.y - c_dist; yy <= y; yy++)
-            {
-                checked_turf = locate(x, yy, t_center.z);
-                if (checked_turf != null)
-                    Dm.append(turf_list, checked_turf);
-            }
+                add(x, yy);
 
             y = t_center.y - c_dist;
             x = t_center.x + c_dist - 1;
             for (float xx = t_center.x - c_dist; xx <= x; xx++)
-            {
-                checked_turf = locate(xx, y, t_center.z);
-                if (checked_turf != null)
-                    Dm.append(turf_list, checked_turf);
-            }
+                add(xx, y);
 
             y = t_center.y - c_dist + 1;
             x = t_center.x - c_dist;
             for (; y <= t_center.y + c_dist; y++)
-            {
-                checked_turf = locate(x, y, t_center.z);
-                if (checked_turf != null)
-                    Dm.append(turf_list, checked_turf);
-            }
+                add(x, y);
             c_dist++;
             if (Dm.truthy(tick_checked))
                 CHECK_TICK(); // (TICK_CHECK stays false, DV3/DV33)

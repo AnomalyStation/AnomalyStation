@@ -13,14 +13,15 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tests.Tg.MultiZ;
 
 /// <summary>
-/// How far a hand reaches (Reach, docs/ai/specs/real-3d.md, section 5.2): 3 metres from the eye to the nearest point of a thing, whatever the tiles and the floors,
-/// past what tg's hand does not pass. Metres east and north are counted from the corner of the map's first tile: tile x spans 2x - 2 to 2x.
+/// How far a hand reaches (Reach, docs/ai/specs/real-3d.md, section 5.2): so many metres from the eye to the nearest point of a thing, whatever the tiles and the floors,
+/// past what tg's hand does not pass. Metres east and north are counted from the corner of the map's first tile: tile x spans 2x - 2 to 2x. Most tests set 3 metres.
 /// </summary>
 public class ReachInMetresTests
 {
-    private static AudioRoom Room(ulong seed, out mob_living_carbon_human bob)
+    private static AudioRoom Room(ulong seed, out mob_living_carbon_human bob, float hand = 3f)
     {
         var r = new AudioRoom(14, 7, seed: seed);
+        Reach.SetHand(r.World, hand);
         r.Step(20);
         r.In(() => LocomotionSeam.Install(r.World));
         bob = Body(r.World, r.Join(5, 4, "Bob"));
@@ -48,6 +49,52 @@ public class ReachInMetresTests
         using World.Scope _ = world.Enter();
         Put(world, who, east, north);
         return Dm.truthy(Waiting.NoSleep(thing.IsReachableBy(who, tiles)));
+    }
+
+    [Fact]
+    public void AHandReachesTwoMetresFromTheEyeAndAsFarAsItIsSetTo()
+    {
+        AudioRoom r = Room(9200, out mob_living_carbon_human bob, Reach.DefaultHand);
+        Assert.Equal(2f, Reach.HandOf(new World()));
+        obj_item_wrench beside = r.In(() => Dm.@new<obj_item_wrench>(locate(6, 4, 1))), two = r.In(() => Dm.@new<obj_item_wrench>(locate(7, 4, 1)));
+        Assert.True(Reaches(r.World, bob, beside, 9, 7)); // from the middle of one tile to what lies in the middle of the next
+        Assert.False(Reaches(r.World, bob, beside, 8.8, 7));
+        Assert.False(Reaches(r.World, bob, two, 9, 7));
+        Assert.True(Reaches(r.World, bob, two, 9, 7, 2)); // a long weapon reaches 2 m further
+        Assert.False(Reaches(r.World, bob, two, 8.7, 7, 2));
+        Reach.SetHand(r.World, 2.4f);
+        Assert.True(Reaches(r.World, bob, beside, 8.8, 7));
+        Assert.True(Reaches(r.World, bob, two, 8.7, 7, 2));
+        Reach.SetHand(r.World, 1.5f);
+        Assert.False(Reaches(r.World, bob, beside, 9, 7));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Reach.SetHand(r.World, 0.5f));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void TheLampInTheUpperHalfOfATallRoomIsReachedFromATableOnly()
+    {
+        World world = T2Maps.Boot("multiz", out TgTestWorld.Log log);
+        mob_living_carbon_human bob;
+        obj_machinery_light lamp;
+        using (world.Enter())
+        {
+            LocomotionSeam.Install(world);
+            Waiting.NoSleep(((turf)locate(3, 4, 2)).ChangeTurf(typeof(turf_open_openspace)));
+            lamp = Dm.@new<obj_machinery_light_directional_north>(locate(3, 4, 2));
+            bob = Dm.@new<mob_living_carbon_human>(locate(3, 4, 1));
+        }
+        Body(world, bob);
+        Assert.False(Reaches(world, bob, lamp, 5, 7.6)); // right under it
+        using (world.Enter())
+        {
+            Dm.@new<obj_structure_table>(locate(3, 4, 1));
+            Waiting.NoSleep(bob.forceMove(locate(2, 4, 1)));
+            Waiting.NoSleep(bob.forceMove(locate(3, 4, 1)));
+        }
+        world.Step(15);
+        Assert.True(Reaches(world, bob, lamp, 5, 7.6));
+        Assert.True(log.Runtimes.Count == 0, string.Join("\n", log.Runtimes));
     }
 
     [Fact]
@@ -105,6 +152,7 @@ public class ReachInMetresTests
     public void AnAlarmIsReachedThroughAnOpeningUpAndDownAndNotThroughAFloor()
     {
         World world = T2Maps.Boot("multiz", out TgTestWorld.Log log);
+        Reach.SetHand(world, 3f);
         mob_living_carbon_human bob;
         obj_machinery_firealarm above, below, overFloor, underFloor;
         using (world.Enter())
@@ -142,9 +190,9 @@ public class ReachInMetresTests
     }
 
     [Fact]
-    public void AnOpenWindowWorksUpTo3ShowsUpTo5AndClosesPast11Metres()
+    public void AnOpenWindowWorksWhereAHandReachesShows2MetresFurtherAndCloses8MetresFurther()
     {
-        AudioRoom r = Room(9203, out mob_living_carbon_human bob);
+        AudioRoom r = Room(9203, out mob_living_carbon_human bob, 2f);
         obj_machinery_vending_cola machine = r.In(() => Dm.@new<obj_machinery_vending_cola>(locate(12, 4, 1)));
         r.Step(2);
         float From(int x) => r.In(() =>
@@ -154,6 +202,8 @@ public class ReachInMetresTests
         });
         // its near side is about 1.4 m from the middle of its tile's neighbour
         Assert.Equal((UI_INTERACTIVE, UI_UPDATE, UI_DISABLED, UI_DISABLED, UI_CLOSE), (From(11), From(10), From(9), From(7), From(5)));
+        Reach.SetHand(r.World, 4f);
+        Assert.Equal((UI_INTERACTIVE, UI_UPDATE, UI_DISABLED), (From(10), From(9), From(7)));
         r.AssertNoRuntimes();
     }
 

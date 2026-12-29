@@ -278,7 +278,7 @@ public partial class obj_vehicle_sealed_car_clowncar : obj_vehicle_sealed_car
             case 6:
                 visible_message(span_danger(I18n.T(Tx.presses_one_of_the_colorful_buttons_on_6, user, this)));
                 playsound(this, Dm.resource("sound/vehicles/clown_car/clowncar_fart.ogg"), 100);
-                foreach (mob_living L in Dm.each<mob_living>(orange(6, loc)))
+                foreach (mob_living L in Dm.each<mob_living>(orange_through_floors(6, loc)))
                     await L.emote("laugh");
                 foreach (mob_living L in Dm.each<mob_living>(occupants?.Copy()))
                     await L.emote("laugh");

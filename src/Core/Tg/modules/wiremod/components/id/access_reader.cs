@@ -35,7 +35,7 @@ public partial class obj_item_circuit_component_id_access_reader : obj_item_circ
         obj_item_card_id target_item = target.value as obj_item_card_id;
         turf current_turf = get_location() as turf;
         turf target_turf = get_turf(target_item);
-        if (!(target_item is obj_item_card_id) || get_dist(current_turf, target_turf) > max_range || current_turf.z != target_turf.z)
+        if (!(target_item is obj_item_card_id) || get_dist(current_turf, target_turf) > max_range)
         {
             access_port.set_output(null);
             return null;

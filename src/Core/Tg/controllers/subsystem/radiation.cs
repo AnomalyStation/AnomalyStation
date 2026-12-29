@@ -79,8 +79,11 @@ public partial class datum_controller_subsystem_radiation : datum_controller_sub
                     continue;
 
                 float current_insulation = 1;
+                List<turf> way = turfs_to(source, target);
+                if (way == null)
+                    continue;
 
-                foreach (turf turf_in_between in Dm.each<turf>(Dm.sub(get_line(source, target), get_turf(source))))
+                foreach (turf turf_in_between in way)
                 {
                     object insulation = cached_rad_insulations[turf_in_between];
                     if (insulation == null)
@@ -152,6 +155,19 @@ public partial class datum_controller_subsystem_radiation : datum_controller_sub
         }
 
         cached_turfs_to_process.Cut(1, turfs_iterated + 1);
+    }
+
+    // What a pulse goes through to a thing, the thing's own turf included: tg's line; DEVIATION(DV1733): to another level a straight one, null when a floor or a ceiling is in its way.
+    private static List<turf> turfs_to(atom source, atom_movable target)
+    {
+        World world = World.Current;
+        var way = new List<turf>();
+        if (get_turf(source)?.z != get_turf(target)?.z)
+            return Distances.TryPlace(world, source, out Distances.Place from) && Distances.TryPlace(world, target, out Distances.Place to)
+                && Openings.Of(world).IsClear(from, from.Up + Openings.EyeOver(source), to, to.Up + Openings.EyeOver(target), way) ? way : null;
+        foreach (turf on in Dm.each<turf>(Dm.sub(get_line(source, target), get_turf(source))))
+            way.Add(on);
+        return way;
     }
 
     /// Will attempt to irradiate the given target, limited through IC means, such as radiation protected clothing.

@@ -323,19 +323,16 @@ public static partial class GlobalProcs
                 return Dm.list();
         }
 
-        DmList turfs = RANGE_TURFS(dist, center);
-        if (Dm.truthy(orange))
-            Dm.remove(ref turfs, get_turf(center));
-        dot = Dm.list();
-        foreach (turf checked_turf in Dm.each_cast<turf>(turfs))
-        {
-            Dm.append(ref dot, checked_turf);
-            Dm.append(ref dot, checked_turf.contents);
-            if (Dm.truthy(areas))
+        // DEVIATION(DV2028): what is on the turfs by its own place
+        dot = turfs_and_things(Dm.num(dist), center, with_own_tile: !Dm.truthy(orange), through_floors: false);
+        if (Dm.truthy(areas))
+            foreach (turf checked_turf in Dm.each<turf>(dot.Copy()))
                 Dm.combine(ref dot, checked_turf.loc);
-        }
         return dot;
     }
+
+    /// <summary><see cref="urange"/> for what goes through floors as it goes through walls.</summary>
+    public static DmList urange_through_floors(float dist, atom center, bool orange = false) => turfs_and_things(dist, center, with_own_tile: !orange, through_floors: true);
 
     ///similar function to range(), but with no limitations on the distance; will search spiralling outwards from the center
     // tg: code/__HELPERS/atoms.dm:201
@@ -344,116 +341,14 @@ public static partial class GlobalProcs
         dist ??= 0;
         center ??= World.Current.usr;
         orange ??= FALSE;
-        DmList atom_list = Dm.list();
-        turf t_center = get_turf(center as atom);
-        if (t_center == null)
-            return Dm.list();
-
-        if (!Dm.truthy(orange))
-        {
-            Dm.append(atom_list, t_center);
-            Dm.append(atom_list, t_center.contents);
-        }
-
-        if (!Dm.truthy(dist))
-            return atom_list;
-
-        turf checked_turf;
-        float y;
-        float x;
-        float c_dist = 1;
-
-        while (c_dist <= dist)
-        {
-            y = t_center.y + c_dist;
-            x = t_center.x - c_dist + 1;
-            for (; x <= t_center.x + c_dist; x++)
-            {
-                checked_turf = locate(x, y, t_center.z);
-                if (checked_turf != null)
-                {
-                    Dm.append(atom_list, checked_turf);
-                    Dm.append(atom_list, checked_turf.contents);
-                }
-            }
-
-            y = t_center.y + c_dist - 1;
-            x = t_center.x + c_dist;
-            for (float yy = t_center.y - c_dist; yy <= y; yy++)
-            {
-                checked_turf = locate(x, yy, t_center.z);
-                if (checked_turf != null)
-                {
-                    Dm.append(atom_list, checked_turf);
-                    Dm.append(atom_list, checked_turf.contents);
-                }
-            }
-
-            y = t_center.y - c_dist;
-            x = t_center.x + c_dist - 1;
-            for (float xx = t_center.x - c_dist; xx <= x; xx++)
-            {
-                checked_turf = locate(xx, y, t_center.z);
-                if (checked_turf != null)
-                {
-                    Dm.append(atom_list, checked_turf);
-                    Dm.append(atom_list, checked_turf.contents);
-                }
-            }
-
-            y = t_center.y - c_dist + 1;
-            x = t_center.x - c_dist;
-            for (; y <= t_center.y + c_dist; y++)
-            {
-                checked_turf = locate(x, y, t_center.z);
-                if (checked_turf != null)
-                {
-                    Dm.append(atom_list, checked_turf);
-                    Dm.append(atom_list, checked_turf.contents);
-                }
-            }
-            c_dist++;
-        }
-
-        return atom_list;
+        // DEVIATION(DV2028): round, what is on the turfs by its own place, and through floors as through walls (its one user is an electromagnetic pulse)
+        return turfs_and_things(Dm.num(dist), center, with_own_tile: !Dm.truthy(orange), through_floors: true);
     }
 
     // tg: code/__HELPERS/atoms.dm:61
-    public static object can_see(atom source = null, atom target = null, float? length = null) // I couldnt be arsed to do actual raycasting :I This is horribly inaccurate.
-    {
-        length ??= 5;
-        turf current = get_turf(source);
-        turf target_turf = get_turf(target);
-        if (get_dist(source, target) > length)
-            return FALSE;
-        if (current != null && target_turf != null && current.z != target_turf.z)
-        {
-            // DEVIATION(DV1734): tg's line never leaves the source's level. Here it goes through a tall room's open space: the levels'
-            // floors between count as steps, and the rest of the line is checked on the level where it meets the source's or the target's column.
-            float rise = Math.Abs(Dm.num(target_turf.z) - Dm.num(current.z));
-            turf from = LinkedLevels.Column(current, target_turf.z);
-            if (from != null && Dm.truthy(can_see(from, target_turf, length - rise)))
-                return TRUE;
-            turf to = LinkedLevels.Column(target_turf, current.z);
-            return to != null && Dm.truthy(can_see(current, to, length - rise)) ? TRUE : FALSE;
-        }
-        if (current == target_turf)
-            return TRUE;
-        float steps = 1;
-        if (current == target_turf)//they are on the same turf, source can see the target
-            return TRUE;
-        current = get_step_towards(current, target_turf);
-        while (current != target_turf)
-        {
-            if (steps > length)
-                return FALSE;
-            if (current.directional_opacity == ALL_CARDINALS) // IS_OPAQUE_TURF(current)
-                return FALSE;
-            current = get_step_towards(current, target_turf);
-            steps++;
-        }
-        return TRUE;
-    }
+    // DEVIATION(DV2028, DV2029): along a straight line from its eye, between levels through what is open there; tg's line goes tile by tile and never leaves the level.
+    public static object can_see(atom source = null, atom target = null, float? length = null)
+        => get_dist(source, target) <= (length ?? 5) && Openings.Of(World.Current).Sees(source, target) ? TRUE : FALSE;
 }
 
 public static partial class GlobalProcs

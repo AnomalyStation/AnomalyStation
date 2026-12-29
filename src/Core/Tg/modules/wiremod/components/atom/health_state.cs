@@ -44,7 +44,7 @@ public partial class obj_item_circuit_component_compare_health_state : obj_item_
         mob_living organism = input_port.value as mob_living;
         turf current_turf = get_location() as turf;
         turf target_location = get_turf(organism);
-        if (!(organism is mob_living) || current_turf.z != target_location.z || get_dist(current_turf, target_location) > max_range)
+        if (!(organism is mob_living) || get_dist(current_turf, target_location) > max_range)
             return FALSE;
 
         object current_option = state_option.value;

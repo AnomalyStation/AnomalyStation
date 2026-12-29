@@ -354,6 +354,7 @@ public partial class datum_controller_subsystem_explosions : datum_controller_su
 
         //lists are guaranteed to contain at least 1 turf at this point
         //we presuppose that we'll be iterating away from the epicenter
+        float rise_to = z0, rise = 0;
         foreach (turf explode in Dm.each_cast<turf>(affected_turfs))
         {
             float our_x = explode.x;
@@ -361,7 +362,11 @@ public partial class datum_controller_subsystem_explosions : datum_controller_su
             float dist = CHEAP_HYPOTENUSE(our_x, our_y, x0, y0);
             // DEVIATION(DV395): a turf on another level of the stack is as far as its level is besides
             if (explode.z != z0)
-                dist = MathF.Sqrt(dist * dist + (explode.z - z0) * (explode.z - z0));
+            {
+                if (explode.z != rise_to)
+                    (rise_to, rise) = (explode.z, Distances.Rise(World.Current, (int)z0, (int)explode.z));
+                dist = MathF.Sqrt(dist * dist + rise * rise);
+            }
             float block = 0;
             // Using this pattern, block will flow out from blocking turfs, essentially caching the recursion
             // This is safe because if get_step_towards is ever anything but caridnally off, it'll do a diagonal move

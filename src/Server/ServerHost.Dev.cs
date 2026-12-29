@@ -187,6 +187,9 @@ public sealed partial class ServerHost
             case DevVerb.SpeedScale:
                 _locomotion.SetSpeedScale(World, dev.Number); // the host's own seam (DevCommands.SpeedScale is the same call on the real one)
                 return string.Create(CultureInfo.InvariantCulture, $"capsule speed scale is now {dev.Number:0.###}");
+            case DevVerb.HandReach:
+                Reach.SetHand(World, dev.Number);
+                return string.Create(CultureInfo.InvariantCulture, $"a hand now reaches {dev.Number:0.##} m from the eye");
             case DevVerb.ProjectileSpeed:
                 return DevCommands.ProjectileSpeed(dev.Number);
             case DevVerb.Clean:

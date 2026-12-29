@@ -258,7 +258,7 @@ public partial class datum_action_cooldown_alien_transfer : datum_action_cooldow
         if (QDELETED(donation_target) || QDELETED(this) || QDELETED(owner) || !Dm.truthy(await IsAvailable(feedback: TRUE)) || amount == null || Dm.num(amount) <= 0)
             return FALSE;
 
-        if (Dm.num(get_dist(owner, donation_target)) > 1)
+        if (!in_range(owner, donation_target))
         {
             to_chat(owner, span_noticealien(I18n.T(Tx.you_need_to_be_closer)));
             return FALSE;
@@ -305,7 +305,7 @@ public partial class datum_action_cooldown_alien_acid_corrosion : datum_action_c
     // tg: code/modules/mob/living/carbon/alien/adult/alien_powers.dm:222
     public override async DmTask<object> PreActivate(atom target = null)
     {
-        if (Dm.num(get_dist(owner, target)) > 1)
+        if (!in_range(owner, target))
             return FALSE;
         if (ismob(target)) //If it could corrode mobs, it would one-shot them.
         {

@@ -148,7 +148,7 @@ public partial class regex_format_component : regex
         {
             turf location = context.get_location() as turf;
             turf target_location = get_turf(value as atom);
-            if (target_location.z != location.z || get_dist(location, target_location) > context.max_range)
+            if (get_dist(location, target_location) > context.max_range)
                 return @"[OUT OF RANGE]";
         }
 

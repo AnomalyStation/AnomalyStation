@@ -114,7 +114,7 @@ public partial class obj_effect_temp_visual_paperwiz_dying : obj_effect_temp_vis
     [SignalHandler]
     public virtual void on_delete()
     {
-        foreach (mob nearby in Dm.each<mob>(range(7, this)))
+        foreach (mob nearby in Dm.each<mob>(range_through_floors(7, this)))
             shake_camera(nearby, 7 * SECONDS, 1);
         turf current_turf = get_turf(this);
         playsound(current_turf, Dm.resource("sound/effects/magic/summon_magic.ogg"), 50, vary: TRUE);

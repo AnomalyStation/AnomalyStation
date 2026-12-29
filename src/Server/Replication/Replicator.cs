@@ -2399,6 +2399,7 @@ public sealed partial class Replicator : IReplicator
             block.HandsBlocked = inputs.HandsBlocked; // version 89
             block.GuessLimits = inputs.GuessLimits; // version 122
             block.MeleeCooldownMs = inputs.MeleeCooldownMs; // version 95
+            block.HandReachCm = inputs.HandReachCm; // version 136
             block.Things.Clear(); // version 133
             foreach ((long id, MotionState state, MotionParams body) in inputs.Things)
                 if (block.Things.Count < Limits.MaxTakenThings)

@@ -421,7 +421,7 @@ public partial class obj_item_mod_module_active_sonar : obj_item_mod_module
     public virtual object detect_living_creatures()
     {
         float creatures_detected = 0;
-        foreach (mob_living creature in Dm.each<mob_living>(range(world.view, mod.wearer)))
+        foreach (mob_living creature in Dm.each<mob_living>(range_through_floors(world.view, mod.wearer)))
         {
             if (creature == mod.wearer || Dm.eq(creature.stat, DEAD))
                 continue;

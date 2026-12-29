@@ -191,7 +191,7 @@ public partial class obj_structure_mounted_gun : obj_structure
     // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:163
     public virtual async DmTask fire_loop(mob_living user = null)
     {
-        foreach (mob shaken_mob in Dm.each<mob>(urange(3, this)))
+        foreach (mob shaken_mob in Dm.each<mob>(urange_through_floors(3, this)))
         {
             if (!IS_UNCONSCIOUS_OR_CRIT(shaken_mob) && Dm.truthy(firing_shakes_camera)) //is the mob awake to feel the shaking?
                 shake_camera(shaken_mob, 3, 1);

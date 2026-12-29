@@ -127,7 +127,7 @@ public partial class obj_effect_grand_rune : obj_effect
             cheese_sacrificed += sacrificed.len;
             await user.say(magic_words[times_invoked], forced: "grand ritual invocation");
 
-            foreach (var light in Dm.each<obj_machinery_light>(orange(4, loc)))
+            foreach (var light in Dm.each<obj_machinery_light>(orange_through_floors(4, loc)))
                 light.flicker();
 
         }

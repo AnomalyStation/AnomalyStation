@@ -236,7 +236,7 @@ public partial class obj_effect_wizard_magnetism : obj_effect
             Waiting.Detach(stop_orbit());
             return null;
         }
-        var things = Dm.sub(orange(5, wizard), orange(1, wizard));
+        var things = Dm.sub(orange_through_floors(5, wizard), orange(1, wizard));
         foreach (var item in Dm.each<obj>(things))
             if (!Dm.truthy(item.anchored))
                 Waiting.Detach(LocomotionSeam.PullOrStep(item, wizard)); // DEVIATION(DV416)

@@ -27,6 +27,18 @@ public class ServerOptionsContractTests
         Assert.Equal(1f, CommandLog.Parse(text.Replace("spreadscale 0.5\n", ""), out error).ReplayConfig().SpreadScale);
     }
 
+    [Fact]
+    public void TheHandsReachIsASettingAndAReplayKeepsIt()
+    {
+        Assert.Equal(2f, Parse(new[] { "--ticks", "1" }, null, out _).HandReach);
+        Assert.Equal(2.3f, Parse(new[] { "--ticks", "1" }, "HAND_REACH 2.3\n", out _).HandReach);
+        Assert.Null(Parse(new[] { "--ticks", "1", "--hand-reach", "9" }, null, out string error));
+        Assert.Contains("--hand-reach", error);
+        string text = CommandLog.For(new ServerConfig { HandReach = 2.3f }).ToText();
+        Assert.Equal(2.3f, CommandLog.Parse(text, out error).ReplayConfig().HandReach);
+        Assert.DoesNotContain("handreach", CommandLog.For(new ServerConfig()).ToText());
+    }
+
     // DV961, DV962: BOIL_RULE and BOIL_VESSEL lines replace the built-in boil table; the shipped config lists the built-in entries
     [Fact]
     public void TheShippedConfigsBoilLinesAreTheBuiltInTable()

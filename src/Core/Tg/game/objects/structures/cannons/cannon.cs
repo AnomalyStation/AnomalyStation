@@ -44,7 +44,7 @@ public partial class obj_structure_cannon : obj_structure
     // tg: code/game/objects/structures/cannons/cannon.dm:32
     public virtual async DmTask fire()
     {
-        foreach (mob shaken_mob in Dm.each<mob>(urange(10, this)))
+        foreach (mob shaken_mob in Dm.each<mob>(urange_through_floors(10, this)))
         {
             if (!IS_UNCONSCIOUS_OR_CRIT(shaken_mob))
                 shake_camera(shaken_mob, 3, 1);

@@ -290,7 +290,7 @@ public partial class obj_item_rcl : obj_item
         {
             if (last != null)
             {
-                if (get_dist(last, user) == 1) //hacky, but it works
+                if (Distances.Steps(last, user) == 1) //hacky, but it works
                 {
                     turf T = get_turf(user);
                     if (!Dm.truthy(T.can_have_cabling()))

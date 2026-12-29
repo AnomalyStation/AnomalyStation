@@ -31,7 +31,7 @@ public partial class datum_sm_delam : datum
     public virtual async DmTask<object> effect_irradiate(obj_machinery_power_supermatter_crystal sm = null)
     {
         turf sm_turf = get_turf(sm);
-        foreach (mob_living victim in Dm.each<mob_living>(range(DETONATION_RADIATION_RANGE, sm)))
+        foreach (mob_living victim in Dm.each<mob_living>(range_through_floors(DETONATION_RADIATION_RANGE, sm)))
         {
             if (!Dm.truthy(is_valid_z_level(get_turf(victim), sm_turf)))
                 continue;

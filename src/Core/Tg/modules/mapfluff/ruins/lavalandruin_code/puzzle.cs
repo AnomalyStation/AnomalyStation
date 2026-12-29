@@ -117,7 +117,7 @@ public partial class obj_effect_sliding_puzzle : obj_effect
     public virtual void finish()
     {
         finished = TRUE;
-        foreach (mob M in Dm.each<mob>(range(7, this)))
+        foreach (mob M in Dm.each<mob>(range_through_floors(7, this)))
             shake_camera(M, COLLAPSE_DURATION, 1);
         foreach (obj_structure_puzzle_element E in Dm.each<obj_structure_puzzle_element>(elements))
             E.collapse();
@@ -270,7 +270,7 @@ public partial class obj_structure_puzzle_element : obj_structure
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/puzzle.dm:208
     public override async DmTask<object> Move(atom newloc = null, object direct = null, float? glide_size_override = null, float? update_dir = null)
     {
-        if (!isturf(newloc) || Dm.truthy(moving_diagonally) || get_dist(get_step(this, Dm.num(direct)), get_turf(source)) > 1)
+        if (!isturf(newloc) || Dm.truthy(moving_diagonally) || Distances.Steps(get_step(this, Dm.num(direct)), get_turf(source)) > 1)
             return 0;
         return await base.Move(newloc, direct, glide_size_override, update_dir);
     }

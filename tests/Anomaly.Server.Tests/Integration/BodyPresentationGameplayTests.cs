@@ -32,8 +32,8 @@ public class BodyPresentationGameplayTests
     }
 
     private static turf Beside(mob me) => Dm.each(range(1, me)).OfType<turf>()
-        .Where(t => t is turf_open && !Dm.truthy(t.density) && t != me.loc && !Dm.each_cast<atom>(t.contents).Any(a => Dm.truthy(a.density)))
-        .First();
+        .Where(t => t is turf_open && !Dm.truthy(t.density) && t != me.loc && (t.x == me.x || t.y == me.y) && !Dm.each_cast<atom>(t.contents).Any(a => Dm.truthy(a.density)))
+        .First(); // (one on a diagonal tile is out of the hand's reach)
 
     private static ClickTarget On(atom target) => new(TargetKind.Entity, target.dm_id, 0, 0, 0, 16, 16, AimZone.None);
 

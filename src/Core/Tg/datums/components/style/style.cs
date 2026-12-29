@@ -495,7 +495,7 @@ public partial class datum_component_style : datum_component
             change_points(-500, use_multiplier: false);
             return;
         }
-        if (Dm.truthy(mob_parent.faction_check_atom(died)) || !ismining(died) || died.z != mob_parent.z || !Dm.@in(died, view(mob_parent.client?.view, get_turf(mob_parent))))
+        if (Dm.truthy(mob_parent.faction_check_atom(died)) || !ismining(died) || !Dm.@in(died, view(mob_parent.client?.view, get_turf(mob_parent))))
             return;
 
         if (ismegafauna(died))

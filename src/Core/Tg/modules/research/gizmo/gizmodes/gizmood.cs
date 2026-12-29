@@ -27,7 +27,7 @@ public partial class datum_gizpulse_mood_pulser : datum_gizpulse
     public virtual async DmTask mood_pulse(atom_movable holder = null)
     {
         Dm.@new<obj_effect_temp_visual_circle_wave>(get_turf(holder), ring_color);
-        foreach (mob_living_carbon_human human in Dm.each<mob_living_carbon_human>(urange(range, holder)))
+        foreach (mob_living_carbon_human human in Dm.each<mob_living_carbon_human>(urange_through_floors(range ?? 0f, holder)))
             await human.add_mood_event("gizmo_mood_pulse", mood);
     }
 }

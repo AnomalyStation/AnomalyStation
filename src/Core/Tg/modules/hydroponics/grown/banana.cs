@@ -145,7 +145,7 @@ public partial class obj_item_food_grown_banana_bunch : obj_item_food_grown_bana
     public virtual async DmTask explosive_ripening()
     {
         await honkerblast(this, light_range: 3, medium_range: 1);
-        foreach (mob shook_boi in Dm.each<mob>(Builtins.range(6, loc)))
+        foreach (mob shook_boi in Dm.each<mob>(Builtins.range_through_floors(6, loc)))
             shake_camera(shook_boi, 3, 5);
         obj_effect_decal_cleanable_food_plant_smudge banana_smudge = Dm.@new<obj_effect_decal_cleanable_food_plant_smudge>(loc);
         banana_smudge.color = "#ffe02f";

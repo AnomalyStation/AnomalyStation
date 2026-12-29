@@ -489,11 +489,11 @@ public sealed class WorldPicker : IWorldPicker
 
     /// <summary>
     /// The reach mirror of the crosshair (DV2004): whether the nearest point of what was hit (<paramref name="shape"/>; null for a floor, a wall or a ceiling) is
-    /// within a hand's reach of the eye (metres east, north and up from the floor of level <paramref name="z"/>), on whatever level it is. It never stops a click;
+    /// within a hand's reach (<c>OwnState.HandReach</c>) of the eye (metres east, north and up from the floor of level <paramref name="z"/>), on whatever level it is. It never stops a click;
     /// the server decides, and looks for what is in the way too.
     /// </summary>
-    public static bool InReach(double east, double north, double up, int z, in PickHit hit, PickShape shape = null)
-        => Nearest(east, north, up, z, hit, shape, out _) <= Anomaly.Core.Tg.Reach.Metres(1);
+    public static bool InReach(float hand, double east, double north, double up, int z, in PickHit hit, PickShape shape = null)
+        => Nearest(east, north, up, z, hit, shape, out _) <= hand;
 
     /// <summary>
     /// How far off that nearest point is, metres (infinity when nothing was hit), and where: metres east, up from the floor of level <paramref name="z"/>, and south.

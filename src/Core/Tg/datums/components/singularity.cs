@@ -203,13 +203,17 @@ public partial class datum_component_singularity : datum_component
     public virtual void eat()
     {
         Dm.combine(ref turfs_to_consume, spiral_range_turfs(grav_pull, parent));
-        // DEVIATION(DV395): it pulls and eats the linked levels of the stack too, within its pull by get_dist's level distance (each level a tile)
+        // DEVIATION(DV395): it pulls and eats the linked levels of the stack too, a ball around it
         if (get_turf(parent) is turf centre)
         {
-            foreach (int dz in LinkedLevels.Around(centre, (int)Dm.num(grav_pull)))
+            World world = World.Current;
+            float pull = Dm.num(grav_pull);
+            foreach (int z in Distances.LevelsWithin(world, (int)centre.z, pull + Distances.Half))
             {
-                if (locate(centre.x, centre.y, centre.z + dz) is turf level)
-                    Dm.combine(ref turfs_to_consume, spiral_range_turfs(Dm.num(grav_pull), level));
+                float rise = Distances.Rise(world, (int)centre.z, z);
+                foreach (turf near in Dm.each<turf>(spiral_range_turfs(pull, locate(centre.x, centre.y, z))))
+                    if (Distances.IsAround(near.x - centre.x, near.y - centre.y, pull, rise) && !Dm.@in(near, turfs_to_consume))
+                        turfs_to_consume.Add(near);
             }
         }
         // DEVIATION(DV2026): every tick of the second to come digests as many of them, some near and some far

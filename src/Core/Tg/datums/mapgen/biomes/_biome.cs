@@ -167,7 +167,7 @@ public partial class datum_biome : datum
                     bool can_spawn_feature = true;
                     foreach (turf spawn_turf in Dm.each<turf>(spawn_data[CAVE_SPAWN_FEATURE]))
                     {
-                        if (get_dist(spawn_turf, target_turf) <= feature_exclusion_radius)
+                        if (Distances.Steps(spawn_turf, target_turf) <= feature_exclusion_radius)
                         {
                             can_spawn_feature = false;
                             break;
@@ -206,7 +206,7 @@ public partial class datum_biome : datum
             {
                 foreach (turf spawn_turf in Dm.each<turf>(spawn_data[CAVE_SPAWN_TENDRIL]))
                 {
-                    if (get_dist(spawn_turf, target_turf) <= tendril_exclusion_radius)
+                    if (Distances.Steps(spawn_turf, target_turf) <= tendril_exclusion_radius)
                     {
                         can_spawn = false;
                         break;
@@ -219,7 +219,7 @@ public partial class datum_biome : datum
                 // Also avoid spawning them next to megafauna
                 foreach (turf spawn_turf in Dm.each<turf>(spawn_data[CAVE_SPAWN_MEGAFAUNA]))
                 {
-                    if (get_dist(spawn_turf, target_turf) <= megafauna_exclusion_radius)
+                    if (Distances.Steps(spawn_turf, target_turf) <= megafauna_exclusion_radius)
                     {
                         can_spawn = false;
                         break;
@@ -231,7 +231,7 @@ public partial class datum_biome : datum
                 // Megafauna can spawn wherever it wants as long as its not next to another mega
                 foreach (turf spawn_turf in Dm.each<turf>(spawn_data[CAVE_SPAWN_MEGAFAUNA]))
                 {
-                    if (get_dist(spawn_turf, target_turf) <= megafauna_exclusion_radius)
+                    if (Distances.Steps(spawn_turf, target_turf) <= megafauna_exclusion_radius)
                     {
                         can_spawn = false;
                         break;
@@ -242,7 +242,7 @@ public partial class datum_biome : datum
             {
                 foreach (turf spawn_turf in Dm.each<turf>(spawn_data[CAVE_SPAWN_MOB]))
                 {
-                    if (get_dist(spawn_turf, target_turf) <= mob_exclusion_radius)
+                    if (Distances.Steps(spawn_turf, target_turf) <= mob_exclusion_radius)
                     {
                         can_spawn = false;
                         break;

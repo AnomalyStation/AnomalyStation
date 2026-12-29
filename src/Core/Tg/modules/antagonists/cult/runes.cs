@@ -1426,7 +1426,7 @@ public partial class obj_effect_rune_apocalypse : obj_effect_rune
         playsound(T, "sound/effects/magic/enter_blood.ogg", 100, TRUE);
         visible_message(span_warning(I18n.T(Tx.a_colossal_shockwave_of_energy_bursts_fr)));
 
-        foreach (mob_living target in Dm.each<mob_living>(range(3, this)))
+        foreach (mob_living target in Dm.each<mob_living>(range_through_floors(3, this)))
             await target.Paralyze(30);
         await empulse(T, 0.42f * intensity, 1, emp_source: this);
 

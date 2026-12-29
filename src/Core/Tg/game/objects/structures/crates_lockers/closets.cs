@@ -1317,7 +1317,7 @@ public partial class obj_structure_closet : obj_structure
         if (Dm.truthy(dot))
             return dot;
 
-        if (((mob_living)user).body_position == LYING_DOWN && get_dist(this, user) > 0)
+        if (((mob_living)user).body_position == LYING_DOWN && Distances.Steps(this, user) > 0)
             return dot;
 
         if (Dm.truthy(await toggle(user as mob_living)))

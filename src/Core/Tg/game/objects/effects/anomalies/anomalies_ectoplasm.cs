@@ -88,7 +88,7 @@ public partial class obj_effect_anomaly_ectoplasm : obj_effect_anomaly
         if (effect_power >= 10) //Performs something akin to a revenant defile spell.
         {
             float effect_range = ghosts_orbiting + 3;
-            foreach (object impacted_thing in Dm.each(range(effect_range, this)))
+            foreach (object impacted_thing in Dm.each(range_through_floors(effect_range, this)))
             {
                 if (isfloorturf(impacted_thing))
                 {

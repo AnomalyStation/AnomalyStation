@@ -176,7 +176,7 @@ public partial class obj_item_style_meter : obj_item
             return;
         // With an active style meter we're on someone's face: use them to check if the dead megafauna could be credited to them
         var mob_parent = (mob)style_meter.parent;
-        if (Dm.truthy(mob_parent.faction_check_atom(died)) || !ismining(died) || died.z != mob_parent.z || !Dm.@in(died, view(mob_parent.client?.view, get_turf(mob_parent))))
+        if (Dm.truthy(mob_parent.faction_check_atom(died)) || !ismining(died) || !Dm.@in(died, view(mob_parent.client?.view, get_turf(mob_parent))))
             return;
 
         if (ismegafauna(died))

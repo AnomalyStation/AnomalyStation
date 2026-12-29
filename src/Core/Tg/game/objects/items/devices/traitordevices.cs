@@ -49,7 +49,7 @@ public partial class obj_item_batterer : obj_item
 
         log_combat(user, null, "knocked down people in the area", this);
 
-        foreach (mob_living_carbon_human M in Dm.each<mob_living_carbon_human>(urange(10, user, 1)))
+        foreach (mob_living_carbon_human M in Dm.each<mob_living_carbon_human>(urange_through_floors(10, user, orange: true)))
         {
             if (prob(50))
             {

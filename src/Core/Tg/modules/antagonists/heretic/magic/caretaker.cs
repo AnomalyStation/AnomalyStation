@@ -31,7 +31,7 @@ public partial class datum_action_cooldown_spell_caretaker : datum_action_cooldo
         if (Dm.truthy(Dm.bitand(dot, SPELL_CANCEL_CAST)))
             return dot;
 
-        foreach (mob_living alive in Dm.each<mob_living>(orange(5, owner)))
+        foreach (mob_living alive in Dm.each<mob_living>(orange_through_floors(5, owner)))
         {
             if (alive.stat != DEAD && alive.client != null && Dm.@in(owner, view(alive)))
             {

@@ -249,6 +249,9 @@ public class DevCommandTests
         Assert.Equal((DevVerb.Gib, "brain"), (gb.Verb, gb.Mode));
         Assert.True(DevCommandLine.TryParse("speedscale 0.75", out DevCommand sp, out _));
         Assert.Equal((DevVerb.SpeedScale, 0.75f), (sp.Verb, sp.Number));
+        Assert.True(DevCommandLine.TryParse("reach 2.3", out DevCommand hand, out _));
+        Assert.Equal((DevVerb.HandReach, 2.3f), (hand.Verb, hand.Number));
+        Assert.False(DevCommandLine.TryParse("reach 0.5", out _, out _));
         Assert.True(DevCommandLine.TryParse("speed me 2", out DevCommand own, out _));
         Assert.Equal((DevVerb.Speed, "me", 2f), (own.Verb, own.Who, own.Number));
         Assert.True(DevCommandLine.TryParse("projspeed 3", out DevCommand ps, out _));

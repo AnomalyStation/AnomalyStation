@@ -253,6 +253,7 @@ internal sealed class MapGrid
     /// qdel'd it already; object-model.md section 8: every port path that unregisters a datum sets <c>gc_destroyed</c>).
     /// A reference to the old turf does not name the new one, as it would in BYOND: translated code takes the new turf at
     /// each site where tg relies on it (TURF-IDENTITY, docs/ai/specs/object-model.md 7.1, the M3 decision).
+    /// <see cref="TurfReplaced"/> is told of it.
     /// </summary>
     internal void Replace(turf old, turf replacement)
     {
@@ -273,7 +274,11 @@ internal sealed class MapGrid
             old.gc_destroyed ??= _world.Time;
             _world.Objects.Unregister(old.dm_id);
         }
+        TurfReplaced?.Invoke(x, y, z);
     }
+
+    /// <summary>A cell of the map has another turf than before.</summary>
+    internal event Action<int, int, int> TurfReplaced;
 
     /// <summary>BYOND <c>locate(x, y, z)</c>: the turf of that cell; null outside the map or at z 0 (coordinates are floored, scope R5).</summary>
     internal turf TurfAt(float x, float y, float z)

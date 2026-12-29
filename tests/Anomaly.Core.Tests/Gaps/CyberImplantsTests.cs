@@ -458,7 +458,7 @@ public class CyberThrustersTests
         });
         r.Step(Second);
         Assert.Same(tank, r.In(() => bob.@internal));
-        Assert.False(r.Params(bob).CanMove); // nothing to push off from, the thrusters off
+        Assert.True(r.Params(bob).SteersByHandhold); // nothing to push off from, the thrusters off
 
         atom button = r.In(() => Assert.Single(Dm.each_cast<datum_action>(thrusters.actions)).viewers[bob.hud_used] as atom);
         r.Command(() => ClientSeam.Click(bob.client, button, "icon-x=16;icon-y=16;left=1;button=left"));
@@ -473,7 +473,7 @@ public class CyberThrustersTests
             Assert.Equal(TRUE, component.active);
             Assert.NotNull(component.trail);
         });
-        Assert.True(r.Params(bob).CanMove); // the locomotion's preview asks the thrusters (preview_thrust)
+        Assert.True(r.Params(bob) is { CanMove: true, SteersByHandhold: false }); // the locomotion's preview asks the thrusters (preview_thrust)
 
         float moles = r.In(() => Dm.num(tank.air_contents.total_moles()));
         (int X, int Y) start = r.Tile(bob);

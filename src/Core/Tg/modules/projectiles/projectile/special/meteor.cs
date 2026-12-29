@@ -51,7 +51,7 @@ public partial class obj_projectile_meteor : obj_projectile
         if (isturf(hit_target))
             Dm.append(ref SSexplosions.medturf, hit_target);
         playsound(loc, Dm.resource("sound/effects/meteorimpact.ogg"), 40, TRUE);
-        foreach (mob onlookers_in_range in Dm.each<mob>(urange(10, this)))
+        foreach (mob onlookers_in_range in Dm.each<mob>(urange_through_floors(10, this)))
         {
             if (!IS_UNCONSCIOUS_OR_CRIT(onlookers_in_range))
                 shake_camera(onlookers_in_range, 3, 1);

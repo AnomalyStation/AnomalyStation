@@ -24,6 +24,7 @@ namespace Anomaly.Server;
 /// smoke 0
 /// speedscale 1
 /// wallheight 3 (when not 2)
+/// handreach 2.5 (when not 2)
 /// spreadscale 0.5 (when not 1, tg's: a log without it was written before the setting)
 /// ytdlp 1 (when the server had a yt-dlp: Play Internet Sound exists)
 /// boilrule REAGENT_PATH GAS_ID MOL_PER_UNIT KELVIN|ANY [FLOOR] (one a rule, when the config set them)
@@ -81,6 +82,9 @@ public sealed class CommandLog
 
     /// <inheritdoc cref="ServerConfig.WallHeight"/>
     public float WallHeight { get; init; } = Anomaly.Core.Tg.LevelHeight.DefaultMetres;
+
+    /// <inheritdoc cref="ServerConfig.HandReach"/>
+    public float HandReach { get; init; } = Anomaly.Core.Tg.Reach.DefaultHand;
 
     /// <inheritdoc cref="ServerConfig.SpreadScale"/>
     public float SpreadScale { get; init; } = Anomaly.Core.Tg.ShotSpread.TgScale;
@@ -191,6 +195,7 @@ public sealed class CommandLog
         RoomSpace = config.RoomSpace,
         MoveSpeedScale = config.MoveSpeedScale,
         WallHeight = config.WallHeight,
+        HandReach = config.HandReach,
         SpreadScale = config.SpreadScale,
         InventoryKeys = config.InventoryKeys,
         MoveFeel = config.MoveFeel,
@@ -216,6 +221,7 @@ public sealed class CommandLog
         RoomSpace = RoomSpace,
         MoveSpeedScale = MoveSpeedScale,
         WallHeight = WallHeight,
+        HandReach = HandReach,
         SpreadScale = SpreadScale,
         InventoryKeys = InventoryKeys,
         MoveFeel = MoveFeel,
@@ -256,6 +262,8 @@ public sealed class CommandLog
         _writer.WriteLine(Inv($"movedelay {RunDelay:R} {WalkDelay:R}"));
         if (WallHeight != Anomaly.Core.Tg.LevelHeight.DefaultMetres)
             _writer.WriteLine(Inv($"wallheight {WallHeight:R}"));
+        if (HandReach != Anomaly.Core.Tg.Reach.DefaultHand)
+            _writer.WriteLine(Inv($"handreach {HandReach:R}"));
         if (SpreadScale != Anomaly.Core.Tg.ShotSpread.TgScale)
             _writer.WriteLine(Inv($"spreadscale {SpreadScale:R}"));
         if (InventoryKeys == Anomaly.Core.Tg.InventoryKeyMode.SlotKeys)
@@ -316,7 +324,7 @@ public sealed class CommandLog
         var copy = new CommandLog
         {
             Seed = Seed, Empty = Empty, RoomWidth = RoomWidth, RoomHeight = RoomHeight, SmokeActors = SmokeActors,
-            RoomLayout = RoomLayout, RoomSpace = RoomSpace, MoveSpeedScale = MoveSpeedScale, WallHeight = WallHeight, SpreadScale = SpreadScale, InventoryKeys = InventoryKeys, MoveFeel = MoveFeel, RunDelay = RunDelay, WalkDelay = WalkDelay,
+            RoomLayout = RoomLayout, RoomSpace = RoomSpace, MoveSpeedScale = MoveSpeedScale, WallHeight = WallHeight, HandReach = HandReach, SpreadScale = SpreadScale, InventoryKeys = InventoryKeys, MoveFeel = MoveFeel, RunDelay = RunDelay, WalkDelay = WalkDelay,
             Protocol = Protocol, Map = Map, RoundId = RoundId, RealtimeStart = RealtimeStart, RoundLogs = RoundLogs, YtDlp = YtDlp, TgConfig = TgConfig,
             BoilRules = BoilRules, BoilVessels = BoilVessels,
         };
@@ -345,7 +353,7 @@ public sealed class CommandLog
         int width = Anomaly.Core.Tg.TestRoom.DefaultSize, height = Anomaly.Core.Tg.TestRoom.DefaultSize, smoke = 0, space = 0;
         int protocol = ProtocolVersion.Current, format = 0;
         var layout = Anomaly.Core.Tg.TestRoomLayout.Rooms;
-        float speedScale = 1f, wallHeight = Anomaly.Core.Tg.LevelHeight.DefaultMetres, spreadScale = Anomaly.Core.Tg.ShotSpread.TgScale;
+        float speedScale = 1f, wallHeight = Anomaly.Core.Tg.LevelHeight.DefaultMetres, handReach = Anomaly.Core.Tg.Reach.DefaultHand, spreadScale = Anomaly.Core.Tg.ShotSpread.TgScale;
         var inventoryKeys = Anomaly.Core.Tg.InventoryKeyMode.BeltHotbar;
         Anomaly.Core.Motion.MoveFeel feel = default;
         string map = null;
@@ -390,6 +398,10 @@ public sealed class CommandLog
                     case "wallheight":
                         wallHeight = float.Parse(f[1], NumberStyles.Float, CultureInfo.InvariantCulture);
                         if (!Anomaly.Core.Tg.LevelHeight.IsValid(wallHeight)) throw new FormatException("a wall height outside 2 to 4 m");
+                        break;
+                    case "handreach":
+                        handReach = float.Parse(f[1], NumberStyles.Float, CultureInfo.InvariantCulture);
+                        if (!Anomaly.Core.Tg.Reach.IsValidHand(handReach)) throw new FormatException("a hand's reach outside 1 to 6 m");
                         break;
                     case "inventorykeys":
                         inventoryKeys = f[1] == "slot_keys" ? Anomaly.Core.Tg.InventoryKeyMode.SlotKeys : f[1] == "belt_hotbar" ? Anomaly.Core.Tg.InventoryKeyMode.BeltHotbar
@@ -447,7 +459,7 @@ public sealed class CommandLog
         var log = new CommandLog
         {
             Seed = seed, Empty = empty, RoomWidth = width, RoomHeight = height, SmokeActors = smoke, RoomLayout = layout, RoomSpace = space,
-            MoveSpeedScale = speedScale, WallHeight = wallHeight, SpreadScale = spreadScale, InventoryKeys = inventoryKeys, MoveFeel = feel, RunDelay = runDelay, WalkDelay = walkDelay, Protocol = protocol, EndTick = end, FinalHash = hash,
+            MoveSpeedScale = speedScale, WallHeight = wallHeight, HandReach = handReach, SpreadScale = spreadScale, InventoryKeys = inventoryKeys, MoveFeel = feel, RunDelay = runDelay, WalkDelay = walkDelay, Protocol = protocol, EndTick = end, FinalHash = hash,
             Map = map, SoundsDigest = sounds, RoundId = round, RealtimeStart = realtime, RoundLogs = roundLogs, YtDlp = ytDlp, TgConfig = tgConfig.Count > 0 ? tgConfig : null,
             BoilRules = rules.Count > 0 ? rules : null, BoilVessels = vessels.Count > 0 ? vessels : null,
         };

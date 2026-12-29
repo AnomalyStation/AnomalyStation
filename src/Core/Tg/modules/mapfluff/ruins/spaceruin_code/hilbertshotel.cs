@@ -612,7 +612,7 @@ public partial class turf_closed_indestructible_hoteldoor : turf_closed_indestru
         }
         if (Dm.eq(await tgui_alert(user, I18n.T(Tx.hilberts_hotel_would_like_to_remind_you), I18n.T(Tx.exit), Dm.list("Leave", "Stay")), "Leave"))
         {
-            if (HAS_TRAIT(user, TRAIT_IMMOBILIZED) || get_dist(get_turf(this), get_turf(user)) > 1) //no teleporting around if they're dead or moved away during the prompt.
+            if (HAS_TRAIT(user, TRAIT_IMMOBILIZED) || !in_range(this, user)) //no teleporting around if they're dead or moved away during the prompt.
                 return null;
             await user.forceMove(get_turf(parentSphere));
             do_sparks(3, FALSE, get_turf(user));
@@ -674,7 +674,7 @@ public partial class turf_closed_indestructible_hoteldoor : turf_closed_indestru
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:381
     public override async DmTask<object> attack_robot(mob user = null, object modifiers = null)
     {
-        if (get_dist(get_turf(this), get_turf(user)) <= 1)
+        if (in_range(this, user))
             await promptExit(user as mob_living);
         return null;
     }
@@ -703,7 +703,7 @@ public partial class turf_closed_indestructible_hoteldoor : turf_closed_indestru
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:401
     public virtual void check_eye(mob user = null, atom oldloc = null, object direction = null)
     {
-        if (get_dist(get_turf(this), get_turf(user)) < 2)
+        if (in_range(this, user))
             return;
         cancel_peek(user);
         UnregisterSignal(user, COMSIG_QDELETING);

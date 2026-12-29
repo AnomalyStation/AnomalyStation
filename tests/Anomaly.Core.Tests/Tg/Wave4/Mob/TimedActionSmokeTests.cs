@@ -112,7 +112,7 @@ public class TimedActionSmokeTests
         using (t.World.Enter())
         {
             // a real move: the action is cancelled at once, the awaiting proc notices at its next wake (latency 1 tick)
-            o._SendSignal(COMSIG_MOVABLE_MOVED, Dm.list(o, elsewhere, EAST, FALSE, null, TRUE));
+            Waiting.NoSleep(o.forceMove(elsewhere));
             Assert.Equal(0f, SStimed_actions.processing.len);
         }
         Assert.False(task.IsCompleted);

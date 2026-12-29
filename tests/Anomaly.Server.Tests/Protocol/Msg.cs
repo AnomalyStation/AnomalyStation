@@ -139,6 +139,7 @@ internal static class Msg
         Assert.Equal(e.GuessLimits, a.GuessLimits); // version 122
         Assert.Equal(e.Things, a.Things); // version 133
         Assert.Equal(e.MeleeCooldownMs, a.MeleeCooldownMs); // version 95
+        Assert.Equal(e.HandReachCm, a.HandReachCm); // version 136
         Assert.Equal(e.Access, a.Access);
         Assert.Equal(e.Eye, a.Eye); // version 51
         Assert.Equal(e.StaticChunks, a.StaticChunks); // version 78

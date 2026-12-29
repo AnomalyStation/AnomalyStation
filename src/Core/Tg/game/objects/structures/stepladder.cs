@@ -124,7 +124,7 @@ public partial class obj_structure_stepladder : obj_structure
     public bool at_step_side(mob user)
     {
         turf from = get_turf(user);
-        if (from == null || from.z != z || get_dist(this, from) != 1)
+        if (from == null || from.z != z || Distances.Steps(this, from) != 1)
             return false;
         float side = get_dir(this, from);
         return side == dir || side == REVERSE_DIR(dir);

@@ -34,7 +34,7 @@ public partial class obj_item_circuit_component_tostring : obj_item_circuit_comp
         {
             turf location = get_location() as turf;
             turf target_location = get_turf(value as atom);
-            if (target_location.z != location.z || get_dist(location, target_location) > max_range)
+            if (get_dist(location, target_location) > max_range)
             {
                 output.set_output(PORT_TYPE_ATOM);
                 return null;
