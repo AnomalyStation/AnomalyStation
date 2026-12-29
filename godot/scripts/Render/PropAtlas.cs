@@ -40,6 +40,7 @@ public sealed class PropAtlas
     public PropAtlas(AppearanceTextures textures)
     {
         _textures = textures;
+        _builder.RoomForPages = HasRoomForPages;
         // the see-through glass pixels are blended in a pass of their own (prop_glass.gdshader), which takes every parameter this one does
         _glass = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/prop_glass.gdshader") };
         Material = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/prop_atlas.gdshader"), NextPass = _glass };
@@ -86,7 +87,8 @@ public sealed class PropAtlas
         if (!_toldFull)
         {
             _toldFull = true;
-            GD.PushWarning($"PropAtlas: the prop atlas is full ({_builder.Pages.Count} pages, {EntryCount} pictures); things keep the look they have when their new one finds no room.");
+            GD.PushWarning($"PropAtlas: the prop atlas is full ({_builder.Pages.Count} pages, {EntryCount} pictures); things keep the look they have when their new one finds no room."
+                + (_builder.Pages.Count < PageLimit ? " The graphics card had no room for a larger one." : string.Empty));
         }
         return false;
     }
@@ -509,7 +511,8 @@ public sealed class PropAtlas
     /// <summary>
     /// Uploads the atlas and the metrics when entries were added since the last call. With the RenderingDevice (<see cref="Device"/>) only the
     /// rectangles drawn since are uploaded (<see cref="FlushRects"/>); otherwise the pages that changed, as layers of a texture array. Either array
-    /// keeps <see cref="SparePages"/> blank layers beyond the pages, so a new page does not make it again at once.
+    /// keeps up to <see cref="SparePages"/> blank layers beyond the pages, so a new page does not make it again at once
+    /// (<see cref="HasRoomForPages"/>).
     /// </summary>
     public void Flush()
     {
@@ -550,39 +553,82 @@ public sealed class PropAtlas
         UsageBits = usage,
     };
 
+    private const RenderingDevice.TextureUsageBits AtlasUsage = RenderingDevice.TextureUsageBits.SamplingBit | RenderingDevice.TextureUsageBits.CanUpdateBit
+        | RenderingDevice.TextureUsageBits.CanCopyToBit | RenderingDevice.TextureUsageBits.CanCopyFromBit;
+
+    // Not valid when the card has no room for it.
+    private static Rid MakeArray(RenderingDevice device, int layers)
+        => device.TextureCreate(AtlasFormat(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight, layers, AtlasUsage), new RDTextureView());
+
+    // The most pages this client's atlas has: ANOMALY_ATLAS_PAGES=n to see how a card does that has no room for more.
+    private static readonly int PageLimit =
+        int.TryParse(System.Environment.GetEnvironmentVariable("ANOMALY_ATLAS_PAGES"), out int pages) ? Math.Clamp(pages, 1, AtlasBuilder.MaxPages) : AtlasBuilder.MaxPages;
+
+    private const ulong GrowAgainMs = 60_000;
+    private ulong _growAgainAt;
+
+    private static int LayersFor(int pages) => Math.Min(pages + SparePages, AtlasBuilder.MaxPages);
+
+    // Whether the atlas may have so many pages (AtlasBuilder.RoomForPages): asked before a picture gets a place on a new page, so that nothing names a page
+    // the array on the card does not have. The array is made bigger here; when the card has no room for that the one there is stays, and the bigger one is
+    // tried again a minute later at the earliest.
+    private bool HasRoomForPages(int pages)
+    {
+        if (pages > PageLimit)
+            return false;
+        int have = _rdAtlas.IsValid ? _rdLayers : _atlasTexture != null ? _uploadedPages : 0;
+        if (have == 0 || pages <= have)
+            return true; // (nothing on the card yet: the first Flush makes it)
+        if (Time.GetTicksMsec() < _growAgainAt)
+            return false;
+        using var grown = Anomaly.Client.Dev.FrameProbe.Scope("atlas/grow");
+        RenderingDevice device = _rdAtlas.IsValid ? Device() : null;
+        for (int layers = LayersFor(pages); layers >= pages; layers--)
+            if (device != null ? Grow(device, layers) : MakeAll(layers))
+                return true;
+        _growAgainAt = Time.GetTicksMsec() + GrowAgainMs;
+        return false;
+    }
+
+    // A bigger array, the pages the old one had copied over on the GPU. False, and nothing changed, when the card has no room for it: a material whose array
+    // is taken away draws every prop as a white square.
+    private bool Grow(RenderingDevice device, int layers)
+    {
+        Rid bigger = MakeArray(device, layers);
+        if (!bigger.IsValid)
+            return false;
+        var size = new Vector3(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight, 1);
+        for (int layer = 0; layer < _rdLayers; layer++)
+            device.TextureCopy(_rdAtlas, bigger, Vector3.Zero, Vector3.Zero, size, 0, 0, (uint)layer, (uint)layer);
+        // the resource takes the new array first: it frees its own view of the old one, which must still be there
+        _rdTexture.TextureRdRid = bigger;
+        device.FreeRid(_rdAtlas);
+        _rdAtlas = bigger;
+        _rdLayers = layers;
+        return true;
+    }
+
     private void FlushRects(RenderingDevice device)
     {
         List<(int Page, int X, int Y, int Width, int Height)> rects = _builder.TakeDirtyRects();
         IReadOnlyList<Raster> pages = _builder.Pages;
-        const RenderingDevice.TextureUsageBits usage = RenderingDevice.TextureUsageBits.SamplingBit | RenderingDevice.TextureUsageBits.CanUpdateBit
-            | RenderingDevice.TextureUsageBits.CanCopyToBit | RenderingDevice.TextureUsageBits.CanCopyFromBit;
         if (!_rdAtlas.IsValid)
         {
             // the first upload (the world's build): every page whole
             using var made = Anomaly.Client.Dev.FrameProbe.Scope("atlas/all pages");
-            _rdLayers = pages.Count + SparePages;
-            _rdAtlas = device.TextureCreate(AtlasFormat(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight, _rdLayers, usage), new RDTextureView());
+            int layers = LayersFor(pages.Count);
+            do
+                _rdAtlas = MakeArray(device, layers);
+            while (!_rdAtlas.IsValid && --layers >= Math.Max(pages.Count, 2)); // one layer alone is no array
+            _rdLayers = layers;
+            if (!_rdAtlas.IsValid)
+                return; // no room on the card for the pages there are: tried again when a picture comes
             for (int layer = 0; layer < pages.Count; layer++)
                 device.TextureUpdate(_rdAtlas, (uint)layer, pages[layer].Pixels);
             _rdTexture = new Texture2DArrayRD { TextureRdRid = _rdAtlas };
             Set("atlas", _rdTexture);
             Set("atlas_size", new Vector2(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight));
             return;
-        }
-        if (pages.Count > _rdLayers)
-        {
-            // more pages than layers: a bigger array, the pages it had copied over on the GPU
-            using var grown = Anomaly.Client.Dev.FrameProbe.Scope("atlas/grow");
-            int layers = pages.Count + SparePages;
-            Rid bigger = device.TextureCreate(AtlasFormat(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight, layers, usage), new RDTextureView());
-            var size = new Vector3(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight, 1);
-            for (int layer = 0; layer < _rdLayers; layer++)
-                device.TextureCopy(_rdAtlas, bigger, Vector3.Zero, Vector3.Zero, size, 0, 0, (uint)layer, (uint)layer);
-            // the resource takes the new array first: it frees its own view of the old one, which must still be there
-            _rdTexture.TextureRdRid = bigger;
-            device.FreeRid(_rdAtlas);
-            _rdAtlas = bigger;
-            _rdLayers = layers;
         }
         using var changed = Anomaly.Client.Dev.FrameProbe.Scope("atlas/rects");
         foreach ((int page, int x, int y, int width, int height) in rects)
@@ -602,20 +648,11 @@ public sealed class PropAtlas
     {
         List<int> dirty = _builder.TakeDirtyPages();
         IReadOnlyList<Raster> pages = _builder.Pages;
-        if (_atlasTexture == null || pages.Count > _uploadedPages)
+        if (_atlasTexture == null)
         {
-            using var made = Anomaly.Client.Dev.FrameProbe.Scope("atlas/all pages");
-            var images = new Godot.Collections.Array<Image>();
-            foreach (Raster page in pages)
-                images.Add(PageImage(page));
-            Image blank = Image.CreateEmpty(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight, false, Image.Format.Rgba8);
-            for (int i = 0; i < SparePages; i++)
-                images.Add(blank);
-            _atlasTexture ??= new Texture2DArray();
-            _atlasTexture.CreateFromImages(images);
-            _uploadedPages = pages.Count + SparePages;
-            Set("atlas", _atlasTexture);
-            Set("atlas_size", new Vector2(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight));
+            for (int layers = LayersFor(pages.Count); layers >= pages.Count; layers--)
+                if (MakeAll(layers))
+                    break;
         }
         else
         {
@@ -623,6 +660,31 @@ public sealed class PropAtlas
             foreach (int layer in dirty)
                 _atlasTexture.UpdateLayer(PageImage(pages[layer]), layer);
         }
+    }
+
+    // The array with every page whole. False, with the old one kept, when the card has no room for it (the Compatibility renderer does not tell).
+    private bool MakeAll(int layers)
+    {
+        using var made = Anomaly.Client.Dev.FrameProbe.Scope("atlas/all pages");
+        var images = new Godot.Collections.Array<Image>();
+        foreach (Raster page in _builder.Pages)
+            images.Add(PageImage(page));
+        Image blank = Image.CreateEmpty(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight, false, Image.Format.Rgba8);
+        while (images.Count < layers)
+            images.Add(blank);
+        var array = new Texture2DArray();
+        if (array.CreateFromImages(images) != Error.Ok
+            || RenderingServer.GetRenderingDevice() != null && !RenderingServer.TextureGetRdTexture(array.GetRid()).IsValid)
+        {
+            array.Dispose();
+            return false;
+        }
+        Set("atlas", array);
+        Set("atlas_size", new Vector2(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight));
+        _atlasTexture?.Dispose(); // off the card now, not when the garbage collector comes by
+        _atlasTexture = array;
+        _uploadedPages = layers;
+        return true;
     }
 
     private byte[] _metricsBytes;

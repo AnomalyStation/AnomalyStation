@@ -56,6 +56,12 @@ public sealed class AtlasBuilder
     private readonly Dictionary<int, List<(int X, int Y, int Width, int Height)>> _stored = new();
     private readonly int _maxPages;
 
+    /// <summary>
+    /// Asked before a page is added, with the pages there would be then: whether what draws the atlas has room for so many. A picture that needs the page
+    /// is refused as in a full atlas when not. Null: always.
+    /// </summary>
+    public Func<int, bool> RoomForPages { get; set; }
+
     /// <summary>An empty atlas of at most <paramref name="maxPages"/> pages.</summary>
     public AtlasBuilder(int maxPages = MaxPages) => _maxPages = maxPages;
 
@@ -330,7 +336,7 @@ public sealed class AtlasBuilder
         int page = _shelved.FindIndex(rows => rows + h <= PageHeight);
         if (page < 0)
         {
-            if (_pages.Count >= _maxPages)
+            if (_pages.Count >= _maxPages || RoomForPages?.Invoke(_pages.Count + 1) == false)
                 return false;
             page = _pages.Count;
             _dirtyPages.Add(page);

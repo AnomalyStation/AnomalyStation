@@ -1,3 +1,4 @@
+using System.IO;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.World;
 
@@ -82,6 +83,58 @@ public sealed class AtlasBuilderFullTests
         int small = atlas.Add(Raster.Solid(100, 100, 0x0000FFFFu), 0, 0, trim: false);
         Assert.Equal(1, small);
         Assert.Equal(0x0000FFFFu, atlas.Get(atlas.Entries[small].X, atlas.Entries[small].Y));
+    }
+
+    [Fact]
+    public void ACardWithoutRoomForAnotherPageMakesTheAtlasFullAtItsSize()
+    {
+        bool room = false;
+        var asked = new List<int>();
+        var atlas = new AtlasBuilder { RoomForPages = pages => { asked.Add(pages); return room; } };
+        int Add(int width, int height, uint colour) => atlas.Add(Raster.Solid(width, height, colour), 0, 0, trim: false);
+        int first = Add(2000, 1500, 0xFF0000FFu);
+        Assert.Empty(asked); // the first page is there from the start
+
+        Assert.Equal(-1, Add(2000, 1500, 0x00FF00FFu));
+        Assert.Equal(new[] { 2 }, asked);
+        Assert.Single(atlas.Pages);
+        Assert.True(Add(32, 32, 0x0000FFFFu) > first); // there is room for a small one, and no need to ask
+        Assert.Single(asked);
+
+        room = true;
+        int second = Add(2000, 1500, 0x00FF00FFu);
+        Assert.Equal(1, atlas.Entries[second].Y / AtlasBuilder.PageHeight);
+        Assert.Equal(2, atlas.Pages.Count);
+    }
+
+    /// <summary>
+    /// The array on the card is given up only for a bigger one that is there: without an array the shader samples Godot's default, and every prop is a
+    /// white square. (Read from the source: the renderer needs the engine.)
+    /// </summary>
+    [Fact]
+    public void TheArrayOnTheCardIsGivenUpOnlyForOneThatIsThere()
+    {
+        string source = File.ReadAllText(RepoFile("godot", "scripts", "Render", "PropAtlas.cs")).Replace("\r\n", "\n");
+        int start = source.IndexOf("private bool Grow(", StringComparison.Ordinal);
+        string grow = source[start..source.IndexOf("\n    }\n", start, StringComparison.Ordinal)];
+        int check = grow.IndexOf("if (!bigger.IsValid)\n            return false;", StringComparison.Ordinal);
+        Assert.True(check > 0);
+        Assert.True(check < grow.IndexOf("TextureRdRid = bigger", StringComparison.Ordinal));
+        Assert.True(check < grow.IndexOf("FreeRid(_rdAtlas)", StringComparison.Ordinal));
+        Assert.Contains("_builder.RoomForPages = HasRoomForPages;", source);
+    }
+
+    private static string RepoFile(params string[] parts)
+    {
+        string dir = AppContext.BaseDirectory;
+        while (dir != null)
+        {
+            string candidate = Path.Combine(new[] { dir }.Concat(parts).ToArray());
+            if (File.Exists(candidate))
+                return candidate;
+            dir = Path.GetDirectoryName(dir);
+        }
+        throw new FileNotFoundException(string.Join("/", parts));
     }
 
     [Fact]
