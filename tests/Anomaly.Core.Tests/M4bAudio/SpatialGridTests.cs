@@ -102,6 +102,39 @@ public class SpatialGridTests
     }
 
     [Fact]
+    public void HearersAmongPillarsAreThoseWhoseOwnViewHasTheCentre()
+    {
+        var random = new Random(4);
+        var room = new AudioRoom(24, 20, seed: 5306, mapExtras: _ =>
+        {
+            for (int i = 0; i < 70; i++)
+                Dm.@new<turf_closed_indestructible>(locate(random.Next(2, 24), random.Next(2, 20), 1));
+        });
+        var mobs = new List<mob>();
+        for (int i = 0; i < 40; i++)
+            mobs.Add(room.Dummy(random.Next(2, 24), random.Next(2, 20)));
+        room.In(() =>
+        {
+            int heard = 0, unheard = 0;
+            for (int i = 0; i < 30; i++)
+            {
+                turf centre = locate(random.Next(2, 24), random.Next(2, 20), 1);
+                object range = i % 2 == 0 ? 7f : "19x15";
+                DmList hears = hearers(range, centre);
+                foreach (mob m in mobs)
+                {
+                    bool sees = Dm.@in(centre, view(range, m.loc));
+                    Assert.True(sees == Dm.@in(m, hears), $"{m.x},{m.y} to {centre.x},{centre.y}");
+                    (heard, unheard) = sees ? (heard + 1, unheard) : (heard, unheard + 1);
+                }
+            }
+            Assert.InRange(heard, 100, 1100);
+            Assert.InRange(unheard, 100, 1100);
+        });
+        room.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void HearersAreTheMobsThatSeeTheCentre()
     {
         // a wall column at x = 8

@@ -557,6 +557,27 @@ public static partial class Builtins
         if (width <= 0 || height <= 0) // a negative Dist: an empty box (DV524; OpenDream would throw on the negative array)
             return result;
         var seen_from = new Dictionary<turf, bool>();
+        view_tile[,] box = null;
+        var known = new byte[(2 * width + 1) * (2 * height + 1)]; // per tile around: 0 not looked at yet, 1 clear, 2 opaque
+        // Nothing opaque between the two: the view from there reaches the centre whatever stands farther off (it grows from the eye through
+        // clear tiles), so it need not be made. In a crowd that is nearly everybody.
+        bool in_the_open(int x, int y)
+        {
+            for (int tx = Math.Min(x, center_x); tx <= Math.Max(x, center_x); tx++)
+            {
+                for (int ty = Math.Min(y, center_y); ty <= Math.Max(y, center_y); ty++)
+                {
+                    if (tx == x && ty == y || tx == center_x && ty == center_y)
+                        continue;
+                    ref byte tile = ref known[(tx - center_x + width) * (2 * height + 1) + ty - center_y + height];
+                    if (tile == 0)
+                        tile = is_opaque(grid.TurfAt(tx, ty, center_z)) ? (byte)2 : (byte)1;
+                    if (tile == 2)
+                        return false;
+                }
+            }
+            return true;
+        }
         void consider(int x, int y)
         {
             turf eye_turf = grid.TurfAt(x, y, center_z);
@@ -570,9 +591,12 @@ public static partial class Builtins
                 {
                     if (!seen_from.TryGetValue(eye_turf, out hears))
                     {
-                        view_tile[,] tiles = view_box(grid, x, y, center_z, width, height);
-                        view_tile tile = tiles[center_x - x + width / 2, center_y - y + height / 2];
-                        hears = tile != null && tile.Vis != 0;
+                        hears = in_the_open(x, y);
+                        if (!hears)
+                        {
+                            box = view_box(grid, x, y, center_z, width, height, box);
+                            hears = box[center_x - x + width / 2, center_y - y + height / 2] is { Vis: not 0 };
+                        }
                         seen_from[eye_turf] = hears;
                     }
                     computed = true;
@@ -724,9 +748,10 @@ public static partial class Builtins
 
     // OpenDream's CollectViewData and ViewAlgorithm.CalculateVisibility (DreamProcNativeHelpers.cs): the view box of width by
     // height around the eye (eye_x, eye_y, eye_z), a tile opaque when its turf or a movable on it is, with each tile's visibility.
-    private static view_tile[,] view_box(MapGrid grid, int eye_x, int eye_y, int eye_z, int width, int height)
+    // `used`: a box of the same size that is not needed any more, to fill again.
+    private static view_tile[,] view_box(MapGrid grid, int eye_x, int eye_y, int eye_z, int width, int height, view_tile[,] used = null)
     {
-        var tiles = new view_tile[width, height];
+        view_tile[,] tiles = used ?? new view_tile[width, height];
         for (int vx = 0; vx < width; vx++)
         {
             for (int vy = 0; vy < height; vy++)
@@ -734,18 +759,31 @@ public static partial class Builtins
                 int dx = -(width / 2) + vx, dy = -(height / 2) + vy;
                 turf t = grid.TurfAt(eye_x + dx, eye_y + dy, eye_z);
                 if (t == null)
+                {
+                    tiles[vx, vy] = null;
                     continue;
-                var tile = new view_tile { Opaque = Dm.truthy(t.opacity), DeltaX = dx, DeltaY = dy, Turf = t };
-                // the turf's contents as the engine holds them (every caller synced the grid), read without a snapshot and
-                // only until one is opaque: an optimization of the light sources' walk (M7 lumcount), same result
-                IReadOnlyList<atom> held = t.dm_held;
-                for (int i = 0; i < held.Count && !tile.Opaque; i++)
-                    tile.Opaque = held[i] is atom_movable movable && Dm.truthy(movable.opacity);
-                tiles[vx, vy] = tile;
+                }
+                view_tile tile = tiles[vx, vy] ??= new view_tile();
+                (tile.Opaque, tile.DeltaX, tile.DeltaY, tile.Vis, tile.Vis2, tile.Turf) = (is_opaque(t), dx, dy, 0, 0, t);
             }
         }
         calculate_visibility(tiles);
         return tiles;
+    }
+
+    // Whether a turf or a movable on it is opaque: its contents as the engine holds them (every caller synced the grid), read without a
+    // snapshot and only until one is: an optimization of the light sources' walk (M7 lumcount), same result.
+    private static bool is_opaque(turf t)
+    {
+        if (Dm.truthy(t.opacity))
+            return true;
+        IReadOnlyList<atom> held = t.dm_held;
+        for (int i = 0; i < held.Count; i++)
+        {
+            if (held[i] is atom_movable movable && Dm.truthy(movable.opacity))
+                return true;
+        }
+        return false;
     }
 
     // OpenDream's ViewAlgorithm.Tile (OpenDreamShared/Dream/ViewAlgorithm.cs): one cell of a view box.

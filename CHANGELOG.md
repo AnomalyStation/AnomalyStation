@@ -16,6 +16,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - A fire alarm or a light switch reacts only to a click on itself, no longer to one anywhere on the wall it hangs on.
 - The crosshair reaches as far as you see, on every level: anything in view can be examined, pointed at and aimed at.
+- The server runs steadier with many players: it clears its memory between ticks, not in the middle of them.
+- A server on Windows keeps time: its ticks begin when they are due, and clearing the memory slows them far less.
 - Shots and thrown items hit what they visibly touch: they pass between a chair's legs, over a table or beside a locker, and hit its door.
 - Animals, monsters and bots walk smoothly like players, with bodies as wide as they look, and pets step out of your way.
 - You walk past lockers, into doorways and round corners as they look: bodies stop at the things themselves, not at the edge of their tile.
@@ -53,12 +55,14 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - Buttons and signs no longer hang in the gap between two windows that stand back to back.
+- A crowd that is hurt or gasps for air no longer makes the whole server stutter every two seconds.
 - Plastic flaps hang across the passage they are in instead of along it.
 - Walking right behind or into other people and creatures no longer jerks you back and forth, and two who stand in each other slide apart instead of jumping.
 - A black hole that eats the station no longer makes the server halt once a second.
 - A thing thrown over stairs flies over them evenly instead of hopping up, and their back and sides stop it.
 - Open fire doors and airlocks no longer catch or jerk someone who walks straight through them.
 - A short hang of your game or of the server no longer throws you back while you walk.
+- A server closes a second after `quit`, no longer after three quarters of a minute.
 - Every door lets you through the moment it opens, whoever opened it, without a jerk forward.
 - A flashlight on someone who stands on a crate or rides shines from the belt, no longer from the feet.
 - The small steps beside a raised platform face it and lead up to it.

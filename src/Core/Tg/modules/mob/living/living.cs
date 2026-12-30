@@ -3765,7 +3765,7 @@ public partial class mob_living : mob
         if (Dm.num(current_size) >= STAGE_SIX) //your puny magboots/wings/whatever will not save you against supermatter singularity
             await throw_at(singularity, 14, 3, this, TRUE);
         else if (!Dm.truthy(mob_negates_gravity()))
-            await LocomotionSeam.PullOrStep(this, singularity); // DEVIATION(DV357)
+            await LocomotionSeam.PullOrStep(this, singularity, datum_component_singularity.BiteTicks); // DEVIATION(DV357)
         return null;
     }
 }

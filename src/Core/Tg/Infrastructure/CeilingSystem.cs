@@ -361,9 +361,12 @@ public sealed partial class CeilingSystem
             Set((int)t.x, (int)t.y, (int)t.z, start);
     }
 
+    // What hangs together was all held or all loose before the changes, and each change is one of the starts. So where a wall holds it, only what was loose is walked further.
     public void RefreshSupport()
     {
-        var visited = new HashSet<(int X, int Y, int Z)>();
+        if (_supportDirty.Count == 0)
+            return;
+        HashSet<(int X, int Y, int Z)> visited = new(), held = new();
         foreach (var start in _supportDirty.OrderBy(p => p.Z).ThenBy(p => p.Y).ThenBy(p => p.X).ToArray())
         {
             if (!_cells.ContainsKey(start) || !visited.Add(start)) continue;
@@ -373,12 +376,14 @@ public sealed partial class CeilingSystem
             {
                 var p = component[i];
                 supported |= IsAnchor(p);
+                if (supported && _cells[p].Supported) continue;
                 foreach (var n in Neighbors(p.X, p.Y, p.Z))
                 {
-                    supported |= IsAnchor(n);
+                    supported |= IsAnchor(n) || held.Contains(n);
                     if (_cells.ContainsKey(n) && visited.Add(n)) component.Add(n);
                 }
             }
+            if (supported) held.UnionWith(component);
             foreach (var p in component)
             {
                 CeilingState old = _cells[p];

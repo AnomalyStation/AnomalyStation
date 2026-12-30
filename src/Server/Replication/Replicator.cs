@@ -323,6 +323,7 @@ public sealed partial class Replicator : IReplicator
         _delta.Changed.Clear();
         _delta.Despawned.Clear();
         _layerChanged.Clear(); // version 22
+        _layerChangedIds.Clear();
         _tickSpawned.Clear(); // M10 slice C
         _tickMoved.Clear();
         _tickDespawned.Clear();
@@ -1199,7 +1200,10 @@ public sealed partial class Replicator : IReplicator
         if (s.Layer == 0 && _interest == null)
             _delta.Changed.Add(record);
         else
+        {
+            _layerChangedIds.Add(id);
             _layerChanged[id] = record; // version 22: the sessions that see it take it (SessionState.UpdateLayer; M10 slice C: UpdateInterest)
+        }
         return mask;
     }
 
@@ -1627,8 +1631,9 @@ public sealed partial class Replicator : IReplicator
 
     private int CellCount => _width * _height * _levels;
 
-    // rebuild: a later rebuild (UpdateCells, the map's size changed) keeps the table watermarks, so the entries it adds go
-    // out in the Delta of the tick; and drops the cells marked for the old size.
+    // rebuild: a later one (UpdateCells, the first map of a world attached before it had one) drops the cells marked for the old size. No client holds a cell of it
+    // yet, so what it adds to the tables goes out with a joiner's MapGrid, which has them whole, and not in the Delta of the tick: a station has more new shapes than
+    // one Delta may bring.
     private void BuildCells(bool rebuild = false)
     {
         _spaceBuilt = false; // M10 slice C: the interest's indexes are built again from the new cells
@@ -1681,7 +1686,6 @@ public sealed partial class Replicator : IReplicator
                 for (int x = 1; x <= _width; x++, i++)
                     ReadCell(i, x, y, z);
         if (_turfTypePaths.Count == 0) _turfTypePaths.Add(PathOf(typeof(turf)));
-        if (rebuild) return;
         _baseLightsBefore = _baseLights.Count;
         _turfTypesBefore = _turfTypePaths.Count;
         _shapesBefore = _shapes.Count;
@@ -2174,6 +2178,8 @@ public sealed partial class Replicator : IReplicator
         private readonly HashSet<datum_camerachunk> _staticChunks = new(ReferenceEqualityComparer.Instance);
         private long _popupsSerialSent = -1; // version 78 (DV387): the client's popup serial the last block carried
         private IReadOnlyList<CommandVerb> _verbsSent; // version 78: the verbs the last block carried
+        private mob _verbsOf; // whose they are, and its own verb list's entries then: while both stay, so do the verbs
+        private readonly List<object> _verbsFrom = new();
 
         private void UpdateStatic(client player, bool full)
         {
@@ -2344,7 +2350,15 @@ public sealed partial class Replicator : IReplicator
         {
             OwnBlock block = Block;
             block.Verbs = null;
-            IReadOnlyList<CommandVerb> verbs = CommandVerbs.For(player?.mob);
+            mob holder = player?.mob;
+            DmList own = holder?.dm_own_verbs;
+            if (!full && _verbsSent != null && ReferenceEquals(holder, _verbsOf) && Same(own, _verbsFrom))
+                return;
+            _verbsOf = holder;
+            _verbsFrom.Clear();
+            for (int i = 1; i <= (own?.Count ?? 0); i++)
+                _verbsFrom.Add(own[(float)i]);
+            IReadOnlyList<CommandVerb> verbs = CommandVerbs.For(holder);
             // a type's verbs are one cached list; a mob given verbs at run time makes a new list each time, compared by its entries
             if (!full && _verbsSent != null && (ReferenceEquals(verbs, _verbsSent) || verbs.SequenceEqual(_verbsSent)))
                 return;
@@ -2355,6 +2369,14 @@ public sealed partial class Replicator : IReplicator
                 if (block.Verbs.Count >= Limits.MaxVerbs) break;
                 block.Verbs.Add(new VerbEntry(ServerHost.Truncate(verb.Category, Limits.MaxVerbNameBytes), ServerHost.Truncate(verb.Name, Limits.MaxVerbNameBytes), verb.Path));
             }
+        }
+
+        private static bool Same(DmList list, List<object> entries)
+        {
+            if ((list?.Count ?? 0) != entries.Count) return false;
+            for (int i = 0; i < entries.Count; i++)
+                if (!ReferenceEquals(list[i + 1f], entries[i])) return false;
+            return true;
         }
 
         private IReadOnlyList<string> _accessSent; // version 43: the access list the last block carried

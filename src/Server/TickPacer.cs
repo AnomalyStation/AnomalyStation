@@ -43,9 +43,13 @@ public sealed class RealtimePacer : ITickPacer
 {
     private static readonly long TickLength = (long)Math.Round(Stopwatch.Frequency * (World.TickLag / 10.0));
     private static readonly long SpinMargin = Stopwatch.Frequency * 6 / 1000; // 6 ms
+    private static readonly long CollectRoom = Stopwatch.Frequency * 20 / 1000; // 20 ms
 
     private readonly Stopwatch _clock = new();
     private long _nextStart;
+    private long _allocatedAt; // allocated in all when the last young collection was seen or made
+    private int _collections;
+    private long _budget = 64L << 20; // what the runtime allocates between two young collections of its own
 
     /// <summary>How many times the schedule restarted after an overrun (a measure of lag).</summary>
     public long Overruns { get; private set; }
@@ -63,6 +67,7 @@ public sealed class RealtimePacer : ITickPacer
         }
 
         long scheduled = _nextStart;
+        if (_nextStart - _clock.ElapsedTicks > CollectRoom) CollectYoung();
         long now = _clock.ElapsedTicks;
         if (now < _nextStart)
         {
@@ -85,5 +90,24 @@ public sealed class RealtimePacer : ITickPacer
         }
         _nextStart += TickLength;
         LastLatenessMs = Math.Max(0, (_clock.ElapsedTicks - scheduled) * 1000.0 / Stopwatch.Frequency);
+    }
+
+    // With a station loaded a young collection stops the server for about 10 ms. The runtime makes one when its budget is used up, in the
+    // middle of some tick; made here, at half the budget, it takes the time the server waits anyway. It must not be a blocking one: while
+    // the runtime cleans the whole heap in the background, that would wait for the end of it, a second or more. The other kind does
+    // nothing then, and the next tick tries again.
+    private void CollectYoung()
+    {
+        long allocated = GC.GetTotalAllocatedBytes() - _allocatedAt;
+        int own = GC.CollectionCount(0) - _collections;
+        if (own > 0) _budget = allocated / own;
+        else if (allocated < _budget / 2) return;
+        else
+        {
+            GC.Collect(0, GCCollectionMode.Forced, blocking: false);
+            if (GC.CollectionCount(0) == _collections) return;
+        }
+        _allocatedAt += allocated;
+        _collections = GC.CollectionCount(0);
     }
 }

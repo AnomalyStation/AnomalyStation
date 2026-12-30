@@ -69,6 +69,8 @@ summary ticks=400 overruns=0 sessions_served=1 runtimes=1
 summary total p50 ... (one line each for total, step, the mobs tick, replication, poll, send and lateness, then bytes and GC)
 ```
 
+The closing line has its hash in a fast-forward run, a replay and a recorded one: it is a checksum of everything in the world, which takes a station about 45 s, so a live server that records nothing closes without it.
+
 `world.log` lines of the tg world (the boot's "Initialized ... subsystem", the `Dm.Deferred` notes) are interleaved. Runtime errors that reach an isolation boundary go to stderr as `runtime at tick T: Type: message` (DV1). The first time a site fails (the exception type and its top frame), the line is followed by its stack (our code's frames, paths from the repository root, at most 14); after that the same site prints its line only at its 2nd, 4th, 8th, ... time, with a note (the owner's play test, 2026-10-10: a repeating runtime flooded the console without saying where it was); a running server reports a reached `Dm.NotTranslated` once per site and carries on (rules 1.4). The final line's hash is `World.ComputeStateHash()` after the shutdown tick.
 
 ### 1.4 The world

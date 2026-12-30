@@ -1,3 +1,5 @@
+using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
 using Anomaly.Core.Tg;
 using Anomaly.Protocol;
 using Anomaly.Server.Replication;
@@ -41,6 +43,37 @@ public class LateJoinTests
         Assert.Equal(run.Client.Views(), late.Views());
         Assert.Equal(run.Client.Types, late.Types);
         Assert.Empty(world.Runtimes);
+    }
+
+    // Every tile has a shape of its own.
+    private sealed class ManyShapes : ILocomotionView
+    {
+        public bool TryGetCapsule(World world, long mobId, out MotionState state)
+        {
+            state = default;
+            return false;
+        }
+
+        public bool IsSolid(World world, int x, int y, int z) => DenseSolidity.IsSolid(world, x, y, z);
+
+        public WalkTile ShapeAt(World world, int x, int y, int z) => new([new WalkBox { West = (short)-x, South = (short)-y, East = 1, North = 1, Top = 100 }]);
+    }
+
+    [Fact]
+    public void AMapThatComesAfterTheReplicatorReachesAJoinerWithAllItsShapes()
+    {
+        const int size = 40;
+        var world = new World(23);
+        var replicator = new Replicator(new ReplicatorOptions { Locomotion = new ManyShapes() });
+        replicator.Attach(world);
+        TgWorld.Boot(world, _ => ToyRoom.Build(size, size));
+        for (int i = 0; i < 40; i++)
+        {
+            world.Step();
+            replicator.BuildDelta(world.Tick);
+        }
+        MapGrid map = Wire.DecodeMapGrid(replicator.BuildJoin(world.Tick, 0, 0).MapGrid);
+        Assert.Equal((size, size, size * size), (map.Width, map.Height, map.Shapes.Count)); // more than a Delta may bring
     }
 
     [Fact]

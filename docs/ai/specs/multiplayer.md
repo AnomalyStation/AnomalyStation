@@ -550,6 +550,9 @@ its own database per run (`soak.sqlite`) and, on Windows (no SIGTERM for a nativ
   client's `client/Del` in the new world: 100 runtimes an hour), and the first replicator, still referenced from the server's `Main`,
   held round 1's world for the rest of the run. Both let it go now (verified with `dotnet-gcdump`: one `World` after a restart).
 - Server GC was tried (`DOTNET_gcServer=1`): slower at every percentile; the workstation GC with `SustainedLowLatency` stays.
+- 2026-12-28: a young collection in the middle of a tick cost that tick about 15 ms (7% of the ticks, the slowest ones). The pacer
+  now collects them itself in the wait between two ticks, once half of the runtime's young budget is used and more than 20 ms are left
+  (`RealtimePacer`). At 100 bots: p95 32 to 25.7 ms, p99 41.6 to 38.7 ms, the mean 20.1 to 18.6 ms with the two savings in `Replicator`.
 
 **Results** (steady state: from tick 1200 of each round, while players are connected; times in ms):
 

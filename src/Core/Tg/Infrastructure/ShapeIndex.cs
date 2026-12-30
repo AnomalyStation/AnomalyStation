@@ -158,7 +158,7 @@ public sealed class ShapeIndex
     {
         Refresh();
         long[] ids = _stirred.Count == 0 ? [] : _stirred.ToArray();
-        _stirred.Clear();
+        Empty(_stirred);
         return ids;
     }
 
@@ -229,7 +229,7 @@ public sealed class ShapeIndex
     {
         Refresh();
         (int X, int Y, int Z)[] tiles = _reshaped.Count == 0 ? [] : _reshaped.ToArray();
-        _reshaped.Clear();
+        Empty(_reshaped);
         return tiles;
     }
 
@@ -381,8 +381,17 @@ public sealed class ShapeIndex
         foreach (long id in beside)
             if (!_changed.Contains(id))
                 Take(id, probe, null);
-        _changed.Clear();
-        _rebuilt.Clear();
+        Empty(_changed);
+        Empty(_rebuilt);
+    }
+
+    // Empties a set. One that held the whole map (the first question) gives its room back: every later emptying would wipe all of it.
+    private static void Empty<T>(HashSet<T> set)
+    {
+        bool grown = set.Count > 10_000;
+        set.Clear();
+        if (grown)
+            set.TrimExcess();
     }
 
     private void NoteAround(int x, int y, int z, HashSet<long> beside)

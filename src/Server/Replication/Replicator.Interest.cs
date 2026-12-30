@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Runtime.InteropServices;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Tg;
 using Anomaly.Protocol;
@@ -418,8 +419,9 @@ public sealed partial class Replicator
 
             // The held entities' changes (a queued one has none: its spawn carries its state then), the despawns, and the unwanted ones
             // whose hold ran out.
-            foreach (KeyValuePair<long, EntityChange> change in owner._layerChanged)
-                if (_held.Contains(change.Key) && !_spawnedNow.Contains(change.Key)) block.LayerChanged.Add(change.Value);
+            // (By id first: a record is some hundred bytes, and most of the world's changes are not this player's.)
+            foreach (long id in owner._layerChangedIds)
+                if (_held.Contains(id) && !_spawnedNow.Contains(id)) block.LayerChanged.Add(CollectionsMarshal.GetValueRefOrNullRef(owner._layerChanged, id));
             foreach (long id in owner._tickDespawned)
             {
                 if (!_held.Remove(id))
@@ -447,7 +449,6 @@ public sealed partial class Replicator
             }
 
             block.LayerSpawned.Sort(static (a, b) => a.Id.CompareTo(b.Id));
-            block.LayerChanged.Sort(static (a, b) => a.Id.CompareTo(b.Id));
             block.LayerDespawned.Sort();
         }
 

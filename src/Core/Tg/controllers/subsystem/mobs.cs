@@ -32,6 +32,11 @@ public partial class datum_controller_subsystem_mobs : datum_controller_subsyste
 
     // tg: code/controllers/subsystem/mobs.dm:8 (list(): dm_init_vars above)
     public DmList currentrun;
+    // DEVIATION(DV2022): what the Life of a carbon mob is charged to the tick, in percent of it (DmWorldState.ChargeTick): 0.8 ms of AtmosTickCost's 20,
+    // about what one who suffocates costs. So at most 25 of them live in one tick and the others in the next ones, as MC_TICK_CHECK below spreads them in tg.
+    // A creature's Life costs next to nothing and is not charged.
+    private const float CarbonLife = 4f;
+
     ///only contains living players for some reason
     // tg: code/controllers/subsystem/mobs.dm:10  var/static/list/clients_by_zlevel[][]  (rules 10.6: a TgState field, below; empty brackets declare a
     // list reference, null, BYOND ref /list)
@@ -104,6 +109,8 @@ public partial class datum_controller_subsystem_mobs : datum_controller_subsyste
             {
                 try { processing_mob.Life(seconds_per_tick); }
                 catch (Exception e) { World.Current.ReportRuntime(e); } // isolation boundary (translation-rules.md 9.2)
+                if (processing_mob is mob_living_carbon)
+                    DmWorldState.Current.ChargeTick(World.Current, CarbonLife);
             }
             else
                 GLOB.mob_living_list.Remove(processing_mob);

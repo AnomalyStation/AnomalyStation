@@ -1,6 +1,6 @@
 # Real 3D: collision shapes, real distances, free bodies
 
-Status: agreed with the owner on 2026-12-27 with the answers in section 10 (D483). Stages 0 to 7 are built and measured (stage 4: [real-3d-bodies.md](real-3d-bodies.md), stage 5: [real-3d-ways.md](real-3d-ways.md), stage 7: [real-3d-things.md](real-3d-things.md)) and are being play tested. The work is done in the branch `3d-enhancements`, apart from `main` and from the roadmap. The movement part builds on the
+Status: agreed with the owner on 2026-12-27 with the answers in section 10 (D483). Stages 0 to 8 are built and measured (stage 4: [real-3d-bodies.md](real-3d-bodies.md), stage 5: [real-3d-ways.md](real-3d-ways.md), stage 7: [real-3d-things.md](real-3d-things.md), stage 8: [real-3d-distances.md](real-3d-distances.md)) and are being play tested. The work is done in the branch `3d-enhancements`, apart from `main` and from the roadmap. The movement part builds on the
 study [12-full-3d.md](../research/12-full-3d.md). New here: a shape for every object, creatures without a player, and their
 navigation.
 
@@ -86,7 +86,8 @@ Every thing gets up to two shapes:
 | Thing | Hit shape | Walk shape |
 |---|---|---|
 | A 3D model | A few boxes made from the model by a tool, their sides on sprite pixels (6.25 cm) | One or a few boxes around it |
-| Walls, windows, doors, railings, tables | The boxes the client aims at today (`PieceBoxes`), without their extra thickness | The same |
+| Walls, windows, doors, railings | The boxes the client aims at today (`PieceBoxes`), without their extra thickness | The same |
+| Tables | The top and each leg, from the model | One block up to the top, for thrown items too: what lies on a table's tile lies on the table, so a thing thrown between the legs comes down before it |
 | Chairs, stools, beds | Boxes made from the model | Plain boxes that stop things and let creatures through |
 | Items and other flat pictures | The outline of the picture | None; a solid thing without a model fills its tile |
 | People | The drawn body parts, as today (DV95) | A capsule |
@@ -125,25 +126,31 @@ where a chair or a bed would close its only way.
 
 ### 5.2 Distances
 
-A tile is 2 m. A distance of n tiles in tg becomes **2n + 1 metres**, measured to the nearest point of the thing's shape. A
-hand reaches one tile, so 3 m, measured from the eye.
+A tile is 2 m. A distance of n tiles in tg becomes **2n + 1 metres**, measured to the nearest point of the thing's shape. Only
+what a hand does goes by the hand's own reach: **2 m from the eye**, and 2 m more for every further tile. That reach is a
+setting of the server (`HAND_REACH`, 1 to 6 m), and the dev menu's Physics tab or the command `reach` changes it while the
+game runs, for everybody at once. How the rest is measured, from level to level too: [real-3d-distances.md](real-3d-distances.md).
 
 | tg's rule | Tiles | Metres |
 |---|---|---|
-| Touch, press, pick up, use a tool, hit | 1 | 3 m from the eye |
-| Hit with a long weapon | 2 | 5 m |
-| An open window works / only shows / closes | 1 / 2 / 5 | 3 / 5 / 11 m |
+| Touch, press, pick up, use a tool, hit | 1 | 2 m from the eye |
+| Hit with a long weapon | 2 | 4 m |
+| An open window works / only shows / closes | 1 / 2 / 5 | 2 / 4 / 10 m |
+| Telekinesis | 15 | 30 m |
 | Sight and hearing | 7 | 15 m |
 | A long action is cancelled | on leaving the tile | after moving 0.5 m |
 
-These are starting values, to be tuned in play. With the eye at 1.3 m, 3 m of reach means:
+These are starting values, to be tuned in play. With the eye at 1.3 m, 2 m of reach means:
 
 | What one reaches for | In reach |
 |---|---|
-| A thing on the floor | up to 2.7 m away |
-| A button one floor up, through an opening | up to 2.4 m to the side |
-| A button one floor down, through a hole | up to 2 m to the side |
-| A device on the wall behind a table | yes, the wall is about 2.3 m from the eye |
+| A thing on the floor | up to 1.5 m away |
+| A button one floor up, through an opening | up to 0.9 m to the side |
+| A button one floor down, through a hole | no |
+| A lamp in the upper half of a room two levels high | no, it hangs 2.5 m over the eye; from a table, yes |
+| A device on the wall behind a table | no, the wall is about 2.3 m from the eye; one climbs the table |
+
+The eye of one who stands on a table in a room 2 m high would be in the ceiling. It stays 0.15 m under it, as the camera does.
 
 A hand needs a **clear line** from the eye to the point it touches. tg's list of what blocks a hand stays (`ClickCross`),
 so nobody reaches through glass or through a solid floor.
@@ -151,7 +158,11 @@ so nobody reaches through glass or through a solid floor.
 ### 5.3 Shots, blows and throws
 
 - One routine finds the first shape on a 3D line. Bullets, beams, blows, thrown things, hands and creatures all use it.
+- A player's gun that can fire does so on every press and while the trigger is held, along the crosshair, whatever is or is not
+  under it and however far that is (DV2040, DV2041).
 - Turrets and creatures shoot along a 3D line from the muzzle to the target's body.
+- Every shot ends after its range, in open space too, and both its range and its speed count the way along its line (DV2036): most
+  bullets and beams 100 m, a sniper's round 800 m, up and down as well as ahead.
 - A stray shot hits the furniture, machines and fixtures it touches, chairs and beds included. It passes loose items, the
   things one can pick up (tools, guns, clothes, food, papers), unless the crosshair is on them. For items that is tg's own
   rule, and it keeps litter from becoming cover.
@@ -168,7 +179,9 @@ The movement code (`MotionStep`) gets:
 
 - **Collision with walk shapes** instead of whole tiles. Built things face one of four ways, so their boxes stay square to
   the grid and the arithmetic stays simple. Touching a thing while walking into it is tg's `Bump`, at tg's pace.
-- **Height**: gravity, floors and ceilings, slopes for stairs, stepping onto low things without a key.
+- **Height**: gravity, floors and ceilings, slopes for stairs, stepping onto low things without a key. A body is as high as
+  it looks, from a lizard's 0.25 m to 4 m, a person 1.5 m (DV2030, [real-3d-bodies.md](real-3d-bodies.md)); it is smaller
+  where the ceiling is too low for it, larger or smaller when something makes it so, and low when it lies (DV2031).
 - **Levels**: a body that passes the border between two levels makes tg's level move there. Falling is no special case any
   more. The damage is tg's, by the height fallen; a level is 2 m.
 - **Pushes**: a shove gives a speed that carries a body tg's one tile (2 m) over a free floor. Walls and people in the way
@@ -195,7 +208,7 @@ The movement code (`MotionStep`) gets:
   0.9 m). Nothing gets wider than that, so whatever passes a one-tile door in tg still does.
 - **Who blocks whom** stays tg's `density`: mice and cockroaches block nobody. A friendly creature steps aside for a player,
   where tg swaps their places.
-- **Attacks** reach the same 3 m as a player's hand. A creature wider than a person reaches further by the difference, so
+- **Attacks** reach as far as a player's hand. A creature wider than a person reaches further by the difference, so
   neither side gains. A creature still closes in to about 1 m, which looks right.
 - **Sleep** stays tg's: away from the station a creature with no player near does nothing. A body that stands still costs
   almost nothing.
@@ -246,19 +259,31 @@ room. This holds for the admins' flight, jetpacks, weightless drift, ghosts, the
   ceiling goes up. Space pushes straight up, Ctrl straight down. No key changes the level any more (DV422): Page Up and Page
   Down go too, and a floor or a ceiling stops only those who cannot pass it. At a ladder and in the pipes a press of Space or
   Ctrl climbs, as before.
-- In the third person the camera hangs above and looks down, so there the forward key flies level and climbs only with the
-  camera turned up; ghosts and the AI start in that view. Space and Ctrl go up and down in both.
+- In the third person the camera hangs above and looks 40 degrees down by itself, so there the forward key flies level until it
+  looks down more steeply than 49 degrees: from there on it dives, straight down with the camera right above. Turned up it climbs.
+  The eyes that are looked at from far above (the AI's, a camera console's, the blob's) never dive. Space and Ctrl go up and down
+  in both views.
 - The head stays up; the body does not roll over (section 10).
-- tg's numbers stay: thrust, gas use, drift. Pushing off needs something within reach, a wall, a machine or a lattice, and sends
-  one to where one looks. A floor or a ceiling without gravity is no handhold, as in tg (the owner, 2026-11-18). Whoever
-  shoots, throws or sprays is pushed straight back from where they aim.
+- Pushing off needs something within reach, a wall, a machine or a lattice, and sends one to where one looks, at tg's speed. A
+  floor or a ceiling without gravity is no handhold, as in tg (the owner, 2026-11-18). Whoever shoots, throws or sprays is
+  pushed straight back from where they aim.
+- Forces add up (DV2045; the owner, 2026-12-30). Every push, on a person or a thing, adds to the speed it has: many weak ones
+  make it fast, and it takes as much the other way to stop it. A shot is a weak push, 0.2 m/s from an energy gun and 0.5 from a
+  shotgun. What one throws and a launcher's shot are there to brake and to turn with: a small item gives 4 m/s, as much as a push
+  off a wall, a rocket 8.5, a little more than a jetpack's full speed.
+- The player's client shows the push of their own shot or throw at once, not a round trip later: the server tells it ahead how
+  fast it is, as it tells what the next pull of the trigger does (DV2044), and lets it act two steps after the shot, because the
+  step after the shot is on the screen already. So the view neither flies on and jerks back nor is corrected.
+- A jetpack is such a force as well (DV2046): it makes one faster from moment to moment, up to full speed in about a second, and
+  needs as long to stop or to turn round. With the stabilizers on it brakes by itself when the keys are let go, without them one
+  drifts on. Boots, wings and a cyborg's ion thrusters fly the same way. The top speed and the gas it takes are tg's.
 - Ghosts and eyes fly the same way through everything, stairs too: a flight does not carry them up any more (DV1441).
 - A singularity pulls straight toward itself, by the real distance, whatever level one is on: from the third floor to one on
   the first. A floor in between holds one until it is eaten.
 - Wind also blows up and down through the openings between levels and carries what it finds there.
 - MetaStation has one level, so flight over it is 2 m high; MetaStation Tall has two. More room needs empty levels above and
-  below. They are not free: a space level with its ruins takes about 190 MB on the server (`13-memory.md`). Not part of
-  this plan unless the owner asks for it.
+  below. They are not free: an empty one takes 114 MB on the server. The owner asked for room without limits on 2026-12-30:
+  [endless-space.md](endless-space.md) is the proposal.
 
 ### 5.8 Loose things
 
@@ -383,16 +408,27 @@ level and across an opening.
 ### Stage 9. Jumping and sprinting
 
 - A jump is a starting speed upwards; a sprint is a speed with a cost. Both need numbers from the owner.
-- A level is 2 m high and a person 1.8 m tall, so there is almost no room to jump indoors. The server's setting allows
+- A level is 2 m high and a person 1.5 m tall, so there is little room to jump indoors: half a metre. The server's setting allows
   levels up to 4 m; higher ones change how every map looks. To be decided when this stage starts.
+
+Proposed numbers, not decided yet. tg has neither for people: only jump boots, a MOD suit's jump jet and the sprint of the AI's camera.
+
+| | Jump | Sprint |
+|---|---|---|
+| What it does | 3.1 m/s upwards: the feet rise 0.5 m, 0.63 s in the air, the head just touches a 2 m room's ceiling | 1.35 times the run: 9 m/s instead of 6.7 |
+| What it is good for | With the step of 0.36 m one gets onto whatever is up to 0.86 m high (a bed 0.56, a crate 0.63, a table 0.75) without tg's climbing time; at a run it goes 4 m far, over a hole of one tile, a trap or somebody who lies | Getting away, catching up |
+| What it costs | 10 stamina | 8 stamina a second, down to a loss of 60 (tg knocks one out at 100): about 7 s |
+| How it comes back | tg's rule: all at once, 10 s after the last loss | The same |
+
+Both as sliders in the Physics tab and as keys of the server's config, like the hand's reach.
 
 ## 7. Limits
 
 | What | Now | Limit |
 |---|---|---|
-| Server time per tick, the worst 1 % of ticks, 100 players | 26 to 30 ms in each ordinary stretch of ten seconds, 39 ms with a stretch where much breaks at once (2026-12-28; 42 ms the day before, 24.5 to 27.1 on 2026-10-27) | 30 ms (`PLAN.md`) |
-| Server time per tick, the mean and the worst 5 % | 18.6 and 25.7 ms (2026-12-28) | none |
-| Traffic per player, on average | 19.7 KB/s (2026-12-28) | 20 KB/s (`PLAN.md`) |
+| Server time per tick, the worst 1 % of ticks, 100 players | 30 ms, 32 with the one tick a second in which all bots of the load tool click at once; `main` 52 (2026-12-30, after stage 8, one run each on the same day) | 30 ms (`PLAN.md`) |
+| Server time per tick, the mean and the worst 5 % | 18.6 and 26.2 ms, `main` 25.1 and 41.2 | none |
+| Traffic per player, on average | 18.3 KB/s, `main` 22.0 | 20 KB/s (`PLAN.md`) |
 | New corrections of the client's own movement during a tested move (a climb, stairs, a ride) | 0 | 0 |
 
 All stages together have about 3 ms to spend, and no extra traffic: bodies of creatures 1.5 ms, navigation 0.8 ms, shots and
@@ -410,7 +446,8 @@ level 212 to 214, all asleep until a player comes (one player there wakes 4 on a
 **Shots, blows, throws and reach by shape** (stage 2, the same run with 100 bots): the lists of what reaches into which tile cost
 0.03 ms a tick, the players' clicks 0.1 ms more than before; the worst 1 % of ticks took 31 ms, the traffic stayed at 19.5 KB/s.
 Every device on the walls of MetaStation (1,267) and MetaStation Tall (1,269) that tg's hand reaches is in reach at 3 m; at
-2.3 m 41 and 37 of them were not, at 2 m 301 and 212.
+2.3 m 41 and 37 of them were not, at 2 m 301 and 212. (Those are used from the top of the table before them since a hand
+reaches 2 m, section 5.2.)
 
 **A body for every creature** (stage 3, the same run with 100 bots on the station's 50 creatures): the bodies cost **0.9 ms a tick**
 of their 1.5 (the walks 0.6, the rest places and the rewind of shots 0.3), the traffic is 19.4 KB/s: a creature more than 16 m away is sent
@@ -439,6 +476,29 @@ before it acts there is no correction up to a round trip of 200 ms, and from fra
 
 **Loose things** (stage 7, 100 crates in an empty hall, 2026-12-29): nothing while they stand where the map put them, 0.02 ms a tick once they stand anywhere else, **0.5 ms while all hundred slide in one gust**. No traffic
 at rest; one that slides costs each viewer 20 to 40 bytes a second.
+
+**Distances, sight and hearing** (stage 8, 100 bots on MetaStation, all 50 awake creatures hunting for every other half minute, 2026-12-29): everything that asks who hears, what is seen and what is in range took
+0.54 ms a tick before the stage and 0.72 after it. The mean tick was 25.8 and 25.0 ms while the two worlds were still alike, 24.8 and 26.8 ms over two and a half minutes, the traffic 22.5 and 21.7 KB/s: after the first
+minute the two worlds are different ones. ([real-3d-distances.md](real-3d-distances.md), section 5.)
+
+**The size of a body in every case** (2026-12-30, the builds before and after it one after the other, the creatures hunting as above): nothing that shows. The steps of all bodies took 5.2 and 5.3 ms a tick,
+the mean tick 22.4 and 21.9.
+
+**The traffic at its limit** (2026-12-30): a full server sent each player about 22 KB/s. 3.1 of them were the places of people's eyelids: tg draws those as two things of their own on every person, and each
+told its new tile with every step, in `main` too. What is drawn on somebody is where that one is now, and nothing is sent for it ([protocol.md](protocol.md), section 144). Two runs of the same build differ
+by up to 3 KB/s: how much burns, who dies and how often the bots turn makes the difference. So compare only builds that ran on the same day, and look at the parts, not at the sum.
+
+**The slowest ticks** (2026-12-30) have three causes. All bots of the load tool join together and so click in the same tick, once a second: 12 to 20 ms, which real players, who click when they like, do not
+cost. Once a second nearly all awake creatures look for a target in the same tick: 5 to 15 ms. And while the runtime cleans the whole heap in the background, about every 100 seconds, some 20 ticks took three
+times as long: on Windows, see the next paragraph. The creatures' minds can be spread over the ticks as the mobs' lives are (DV2022); that gives every round another random sequence, so it is due together with the next complete run of the tests.
+
+**The timer of Windows** (2026-12-30): Windows wakes a thread that waits for a time only every 15.6 ms unless the process asks for more. So the ticks of a server on Windows began 3 ms late on the average
+and 10 ms in the worst 1 %, and during a clean-up in the background each short wait of the runtime itself cost up to 15.6 ms. The server asks for 1 ms now. Three runs without it and one with it, 100 bots on
+MetaStation, a Release build: 61 ticks round a full clean-up took 36 to 39 ms on the average and take 25 to 27, the worst 1 % of all ticks went from 47 to 49 down to 34 ms, those over 50 ms from 26 to 31 down to
+8 in 155 seconds, and ticks begin 0.1 ms late. Linux has no such step.
+
+**Halts of a second** (2026-12-29): the collection between two ticks (below) waited for the end of the runtime's own clean-up when one ran in the background: with one player on the server every 98 seconds no tick
+began for 1 to 1.8 s, and that player was put back by up to 4 m. It does not wait any more.
 
 **Many hurt at once**: tg lets all mobs live in one tick, every two seconds. With a hundred players in a room without air that tick took up to 246 ms. The mobs' subsystem now counts what a
 life costs (DV2022), and tg's own check of the tick spreads them: the worst 1 % of ticks went from 81 to 53 ms with as many dying. What is left there are the deaths themselves.
@@ -486,7 +546,7 @@ Not in this plan: ships that move and turn as bodies, walking on walls and ceili
 
 ## 10. The owner's answers
 
-Given on 2026-12-27, lines 8 and 9 on 2026-12-28 after the first play tests. Lines 1, 2, 3 and 5 are this plan's proposals that
+Given on 2026-12-27, lines 8 and 9 on 2026-12-28 after the first play tests, line 4 anew on 2026-12-29. Lines 1, 2, 3 and 5 are this plan's proposals that
 the owner did not change. All of them can still be changed.
 
 | # | Question | Answer |
@@ -494,17 +554,17 @@ the owner did not change. All of them can still be changed.
 | 1 | Do "all radii" include hearing, sight and explosions? | Yes, after hands and weapons (stage 8) |
 | 2 | Can a weightless body turn upside down? | No: harder to control, and characters are flat pictures |
 | 3 | Do crates and items tumble? | No: they slide, fall and stop |
-| 4 | How far does a hand reach? | 3 m from the eye |
+| 4 | How far does a hand reach? | 2 m from the eye, and a slider in the debug panel changes it (first 3 m; with that one unscrewed the lamps of a room's upper half from its floor) |
 | 5 | What does a stray shot hit? | Furniture, machines and fixtures it touches; loose items, the things one can pick up, only when aimed at |
 | 6 | Do chairs and beds, which tg lets one walk through, block the way? | Not for creatures, for now. For shots and other things they are solid |
 | 7 | Where does this go on the roadmap? | Nowhere for now: separate work in its own branch |
 | 8 | Do levels still count for one who flies? | No: admins' flight, jetpacks, weightless people, wind, ghosts and the AI's eye go in any direction like a free camera, a singularity pulls through the levels, a push off a wall sends one where the camera looks, and Page Up and Page Down go (stage 6) |
 | 9 | May a crate be pushed onto a chair's tile? | No: things stop at furniture, also at what people walk through (built with stage 5) |
 
-**Why not 2 m.** A table is 2 m deep, so the wall behind it is about 2.3 m from the eye of a person who stands at the table.
-With 2 m of reach about 300 of MetaStation's 1,267 wall devices (alarms, buttons, power controllers, intercoms) could no
-longer be used from the floor, though all of them are in reach by tg's rule. With 3 m distance costs none, on either station
-map. For 11 devices on each map the count found no free line at all, since it lets every solid thing fill its tile; the check
+**What 2 m costs.** A table is 2 m deep, so the wall behind it is about 2.3 m from the eye of a person who stands at the table.
+With 2 m of reach 301 of MetaStation's 1,267 wall devices (alarms, buttons, power controllers, intercoms) and 212 of MetaStation
+Tall's 1,269 cannot be used from the floor, though all of them are in reach by tg's rule: one climbs the table. With 2.3 m it is
+41 and 37 of them, with 3 m none. For 11 devices on each map the count found no free line at all, since it lets every solid thing fill its tile; the check
 of stage 2 looks at them with the real shapes.
 
 ## 11. Where the numbers come from

@@ -42,15 +42,14 @@ public sealed class SoundView
     internal long HeartbeatOwner;
     internal readonly Dictionary<string, uint> Paths = new(StringComparer.Ordinal);
 
-    // The occlusion search (a Dijkstra over the station graph from the listener's tile, grown on demand): the settled costs by
-    // tile key, the best tentative ones, the frontier. It is kept while the listener stays on its tile, for at most
+    // The occlusion search (a Dijkstra over the station graph from the listener's tile, grown on demand): what it knows of the tiles
+    // around, by level, and the frontier. It is kept while the listener stays on its tile, for at most
     // SoundFeed.SearchReuseTicks (M10 slice J: rebuilt every tick it cost 100 sessions a quarter of the tick), so a door that opened
-    // or closed reaches the occlusion within half a second; a turf replaced meanwhile only ends the search early there.
+    // or closed reaches the occlusion within half a second.
     internal long SearchTick = -1;
-    internal int SearchOrigin = -1;
-    internal readonly Dictionary<int, float> Settled = new();
-    internal readonly Dictionary<int, float> Best = new();
-    internal readonly PriorityQueue<turf, float> Frontier = new();
+    internal (int X, int Y, int Z) SearchFrom;
+    internal readonly SearchedLevel[] Searched = new SearchedLevel[Limits.MaxMapLevels + 1];
+    internal readonly PriorityQueue<(int X, int Y, int Z), float> Frontier = new();
 
     /// <summary>Entries of the session's path table (what its client was sent).</summary>
     public int PathCount => Paths.Count;
@@ -71,10 +70,28 @@ public sealed class SoundView
     internal void ClearSearch()
     {
         SearchTick = -1;
-        SearchOrigin = -1;
-        Settled.Clear();
-        Best.Clear();
         Frontier.Clear();
+        foreach (SearchedLevel level in Searched)
+            level?.Clear();
+    }
+}
+
+/// <summary>What an occlusion search knows of one level: the tiles no farther from the listener than a path may be long.</summary>
+internal sealed class SearchedLevel
+{
+    internal const int Reach = (int)SoundFeed.OcclusionDepth + 1, Side = 2 * Reach + 1;
+
+    internal readonly float[] Cost = new float[Side * Side]; // the cheapest path found so far, infinite for none
+    internal readonly byte[] Links = new byte[Side * Side]; // where air passes to (SoundFeed.LinksOf), 0 while not looked at
+    internal readonly bool[] Settled = new bool[Side * Side];
+
+    internal SearchedLevel() => Clear();
+
+    internal void Clear()
+    {
+        Array.Fill(Cost, float.PositiveInfinity);
+        Array.Clear(Links);
+        Array.Clear(Settled);
     }
 }
 
@@ -324,8 +341,6 @@ public sealed class SoundFeed : ISoundSink
 
     private static float Sq(float v) => v * v;
 
-    private static int Key(turf t) => ((int)t.z << 16) | ((int)t.y << 8) | (int)t.x;
-
     private static bool HasLinks(turf t) => t.atmos_adjacent_turfs is { Count: > 0 };
 
     // The tiles beside an airtight one: the four cardinals and the levels above and below that exist.
@@ -341,75 +356,86 @@ public sealed class SoundFeed : ISoundSink
 
     // The cost of the cheapest path of air from the listener's tile to the target (infinity past the depth), the tick's search
     // grown until the target is settled or the frontier passes the depth.
-    private float PathCost(SoundView view, turf listener, turf target)
+    private static float PathCost(SoundView view, turf listener, turf target)
     {
-        long tick = World.CurrentOrNull?.Tick ?? -1;
-        int origin = Key(listener);
-        if (view.SearchOrigin != origin || tick < view.SearchTick || tick - view.SearchTick >= SearchReuseTicks)
+        World world = World.Current;
+        long tick = world.Tick;
+        (int X, int Y, int Z) from = ((int)listener.x, (int)listener.y, (int)listener.z), goal = ((int)target.x, (int)target.y, (int)target.z);
+        if (view.SearchTick < 0 || view.SearchFrom != from || tick < view.SearchTick || tick - view.SearchTick >= SearchReuseTicks)
         {
             view.ClearSearch();
-            view.SearchTick = tick;
-            view.SearchOrigin = origin;
-            view.Best[origin] = 0f;
-            view.Frontier.Enqueue(listener, 0f);
+            (view.SearchTick, view.SearchFrom) = (tick, from);
+            Relax(view, from, 0f);
         }
-
-        int goal = Key(target);
-        if (view.Settled.TryGetValue(goal, out float known)) return known;
-        while (view.Frontier.TryDequeue(out turf t, out float cost))
+        if (Math.Abs(goal.X - from.X) > SearchedLevel.Reach || Math.Abs(goal.Y - from.Y) > SearchedLevel.Reach)
+            return float.PositiveInfinity;
+        SearchedLevel there = LevelOf(view, goal.Z);
+        int end = Index(view, goal);
+        while (!there.Settled[end])
         {
-            int key = Key(t);
-            if (view.Settled.ContainsKey(key)) continue;
-            if (cost > OcclusionDepth)
-            {
-                view.Frontier.Enqueue(t, cost); // keep it: a later query finds the frontier as it was
-                break;
-            }
-            view.Settled[key] = cost;
-            Expand(view, t, cost);
-            if (key == goal) return cost;
+            if (!view.Frontier.TryPeek(out (int X, int Y, int Z) at, out float cost) || cost > OcclusionDepth)
+                return float.PositiveInfinity;
+            view.Frontier.Dequeue();
+            ref bool settled = ref LevelOf(view, at.Z).Settled[Index(view, at)];
+            if (!settled)
+                Expand(view, world, at, cost);
+            settled = true;
         }
-        return float.PositiveInfinity;
+        return there.Cost[end];
     }
 
-    private static void Expand(SoundView view, turf t, float cost)
+    private static SearchedLevel LevelOf(SoundView view, int z) => view.Searched[z] ??= new SearchedLevel();
+
+    private static int Index(SoundView view, (int X, int Y, int Z) at)
+        => (at.Y - view.SearchFrom.Y + SearchedLevel.Reach) * SearchedLevel.Side + at.X - view.SearchFrom.X + SearchedLevel.Reach;
+
+    private const byte North = 1, South = 2, East = 4, West = 8, Up = 16, Down = 32, LookedAt = 64;
+
+    private static void Expand(SoundView view, World world, (int X, int Y, int Z) at, float cost)
     {
-        DmList links = t.atmos_adjacent_turfs;
-        if (links == null) return;
+        (int x, int y, int z) = at;
+        byte links = LinksOf(view, world, at);
+        if ((links & Up) != 0) Relax(view, (x, y, z + 1), cost + 1f);
+        if ((links & Down) != 0) Relax(view, (x, y, z - 1), cost + 1f);
+        if ((links & North) != 0) Relax(view, (x, y + 1, z), cost + 1f);
+        if ((links & South) != 0) Relax(view, (x, y - 1, z), cost + 1f);
+        Sideways(East, 1);
+        Sideways(West, -1);
+
+        void Sideways(byte side, int dx)
+        {
+            if ((links & side) == 0) return;
+            Relax(view, (x + dx, y, z), cost + 1f);
+            // a diagonal step where both cardinal ways round the corner are open
+            byte beside = LinksOf(view, world, (x + dx, y, z));
+            if ((links & beside & North) != 0 && (LinksOf(view, world, (x, y + 1, z)) & side) != 0) Relax(view, (x + dx, y + 1, z), cost + Diagonal);
+            if ((links & beside & South) != 0 && (LinksOf(view, world, (x, y - 1, z)) & side) != 0) Relax(view, (x + dx, y - 1, z), cost + Diagonal);
+        }
+    }
+
+    // The tiles next to one that air passes to.
+    private static byte LinksOf(SoundView view, World world, (int X, int Y, int Z) at)
+    {
+        ref byte known = ref LevelOf(view, at.Z).Links[Index(view, at)];
+        if (known != 0) return known;
+        known = LookedAt;
+        if (MapView.TurfAt(world, at.X, at.Y, at.Z)?.atmos_adjacent_turfs is not { } links) return known;
         for (int i = 1; i <= links.Count; i++)
         {
-            if (links[(float)i] is not turf a) continue;
-            Relax(view, a, cost + 1f);
-            // a diagonal step where both cardinal ways round the corner are open (a -> d and b -> d with t -> b)
-            if (a.z != t.z || a.x == t.x) continue;
-            for (int j = 1; j <= links.Count; j++)
-            {
-                if (links[(float)j] is not turf b || b.z != t.z || b.y == t.y) continue;
-                turf d = LinkAt(a, (int)a.x, (int)b.y, (int)t.z);
-                if (d != null && LinkAt(b, (int)a.x, (int)b.y, (int)t.z) != null)
-                    Relax(view, d, cost + Diagonal);
-            }
+            if (links[(float)i] is turf a)
+                known |= ((int)a.x - at.X, (int)a.y - at.Y, (int)a.z - at.Z) switch
+                {
+                    (0, 1, 0) => North, (0, -1, 0) => South, (1, 0, 0) => East, (-1, 0, 0) => West, (0, 0, 1) => Up, (0, 0, -1) => Down, _ => 0,
+                };
         }
+        return known;
     }
 
-    // The link of a tile to the tile at (x, y, z), or null when air does not pass between them.
-    private static turf LinkAt(turf from, int x, int y, int z)
+    private static void Relax(SoundView view, (int X, int Y, int Z) next, float cost)
     {
-        DmList links = from.atmos_adjacent_turfs;
-        if (links == null) return null;
-        for (int i = 1; i <= links.Count; i++)
-        {
-            if (links[(float)i] is turf n && (int)n.x == x && (int)n.y == y && (int)n.z == z) return n;
-        }
-        return null;
-    }
-
-    private static void Relax(SoundView view, turf next, float cost)
-    {
-        int key = Key(next);
-        if (view.Settled.ContainsKey(key)) return;
-        if (view.Best.TryGetValue(key, out float best) && best <= cost) return;
-        view.Best[key] = cost;
+        ref float best = ref LevelOf(view, next.Z).Cost[Index(view, next)];
+        if (best <= cost) return;
+        best = cost;
         view.Frontier.Enqueue(next, cost);
     }
 

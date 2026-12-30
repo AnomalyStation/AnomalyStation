@@ -306,6 +306,49 @@ public class CeilingTests
     }
 
     [Fact]
+    public void WhatHangsTogetherIsHeldWhenAWallTouchesIt()
+    {
+        var r = new T2Room();
+        r.In(() =>
+        {
+            var s = CeilingSystem.Of(r.World); s.Initialize();
+            foreach (var p in s.Cells.Keys.ToArray()) s.Set(p.X, p.Y, p.Z, default);
+            var random = new Random(5);
+            int held = 0, loose = 0;
+            for (int round = 0; round < 200; round++)
+            {
+                for (int i = random.Next(1, 8); i > 0; i--)
+                {
+                    (int x, int y) = (random.Next(4, 13), random.Next(4, 13));
+                    if (random.Next(3) == 0)
+                        Waiting.NoSleep(locate(x, y, 1).ChangeTurf(random.Next(4) == 0 ? typeof(turf_closed_wall) : typeof(turf_open_floor_plating)));
+                    else
+                        s.Set(x, y, 1, random.Next(5) < 3 ? CeilingState.Of(CeilingState.Plating) : default);
+                }
+                s.RefreshSupport();
+                var left = s.Cells.Keys.ToHashSet();
+                while (left.Count > 0)
+                {
+                    var part = new List<(int X, int Y, int Z)> { left.First() };
+                    left.Remove(part[0]);
+                    bool wall = false;
+                    for (int i = 0; i < part.Count; i++)
+                        foreach ((int dx, int dy) in ((int, int)[])[(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)])
+                        {
+                            (int X, int Y, int Z) next = (part[i].X + dx, part[i].Y + dy, part[i].Z);
+                            wall |= locate(next.X, next.Y, next.Z) is turf_closed_wall;
+                            if (left.Remove(next))
+                                part.Add(next);
+                        }
+                    Assert.All(part, p => Assert.True(s.Cells[p].Supported == wall, $"round {round}: {p} of {part.Count} is {(wall ? "not held" : "held by nothing")}"));
+                    (held, loose) = wall ? (held + 1, loose) : (held, loose + 1);
+                }
+            }
+            Assert.True(held > 200 && loose > 200, $"{held} pieces held, {loose} loose");
+        });
+    }
+
+    [Fact]
     public void A_shuttle_docked_before_the_ceilings_are_made_keeps_its_maps_ceiling()
     {
         const string White = "/turf/open/floor/mineral/titanium/white";

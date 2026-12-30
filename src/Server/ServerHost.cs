@@ -873,11 +873,14 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             _transport.Flush();
             _transport.Stop();
         }
-        FinalHash = World.ComputeStateHash();
+        // (a checksum of everything in the world takes a station three quarters of a minute, and only a replay asks for it)
+        bool hashed = !_config.Realtime || Log.IsRecording;
+        if (hashed)
+            FinalHash = World.ComputeStateHash();
         Log.Finish(World.Tick, FinalHash, SoundLengths.Digest(World));
         if (Stopped)
             _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"stop requested: stopped at tick {World.Tick}"));
-        _out.WriteLine("final " + StatusLine(World, FinalHash)
+        _out.WriteLine("final " + TimeLine(World) + (hashed ? " hash=" + FormatHash(FinalHash) : "")
             + string.Create(CultureInfo.InvariantCulture, $" runtimes={World.RuntimeErrorCount}"));
     }
 
@@ -889,8 +892,9 @@ public sealed partial class ServerHost : IClientHost, IDisposable
     }
 
     /// <summary><c>tick=40 time=20 hash=0123456789ABCDEF</c>; time is <c>world.time</c> in deciseconds.</summary>
-    public static string StatusLine(World world, ulong hash) =>
-        string.Create(CultureInfo.InvariantCulture, $"tick={world.Tick} time={world.Time:0.0#} hash={FormatHash(hash)}");
+    public static string StatusLine(World world, ulong hash) => TimeLine(world) + " hash=" + FormatHash(hash);
+
+    private static string TimeLine(World world) => string.Create(CultureInfo.InvariantCulture, $"tick={world.Tick} time={world.Time:0.0#}");
 
     public static string FormatHash(ulong hash) => hash.ToString("X16", CultureInfo.InvariantCulture);
 

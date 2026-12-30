@@ -6,8 +6,8 @@ namespace Anomaly.Core.DmShim;
 // proc charges with ChargeTick (a fixed cost per unit of work, never a wall clock, so a replay and every machine run the
 // same), counted from 0 at the start of each world tick. tg's MC reads it as it reads BYOND's (TICK_CHECK, MC_TICK_CHECK,
 // the Master's share of the tick per subsystem), so a subsystem that charges is paused past its share and resumed the
-// next tick, as tg spreads its heavy subsystems. Only SSair charges for now (air.cs, AtmosTickCost); everything else
-// costs 0, as under DV3.
+// next tick, as tg spreads its heavy subsystems. Only SSair (air.cs, AtmosTickCost) and SSmobs (mobs.cs, the Life of
+// carbon mobs) charge; everything else costs 0, as under DV3.
 public sealed partial class DmWorldState
 {
     private World _usageWorld;

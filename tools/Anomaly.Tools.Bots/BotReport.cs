@@ -40,6 +40,8 @@ public sealed class BotAggregate
     public long DespawnsSeen { get; init; }
     public long ServerTexts { get; init; }
     public long BytesIn { get; init; }
+    /// <summary>The same by message, by the name of its <see cref="MessageId"/>.</summary>
+    public SortedDictionary<string, long> BytesInByMessage { get; init; } = new(StringComparer.Ordinal);
     public long BytesOut { get; init; }
 
     /// <summary>Payload bytes received per connected bot per second (the "bytes per player" the soak reports).</summary>
@@ -163,6 +165,7 @@ public sealed class BotReport
         double maxError = 0;
         int predicting = 0;
         var actionKinds = new SortedDictionary<string, long>(StringComparer.Ordinal);
+        var messages = new SortedDictionary<string, long>(StringComparer.Ordinal);
         var behaviours = new SortedDictionary<string, int>(StringComparer.Ordinal);
         long texts = 0, bytesIn = 0, bytesOut = 0, desyncs = 0, decodeErrors = 0, exceptions = 0, disconnects = 0, rttSamples = 0, rttSum = 0;
         string firstException = null;
@@ -213,6 +216,13 @@ public sealed class BotReport
             despawns += s.DespawnsSeen;
             texts += s.ServerTexts;
             bytesIn += s.BytesIn;
+            for (int id = 0; id < s.BytesInById.Length; id++)
+            {
+                if (s.BytesInById[id] == 0) continue;
+                string message = ((MessageId)id).ToString();
+                messages.TryGetValue(message, out long received);
+                messages[message] = received + s.BytesInById[id];
+            }
             bytesOut += s.BytesOut;
             desyncs += s.Desyncs;
             decodeErrors += s.DecodeErrors;
@@ -284,6 +294,7 @@ public sealed class BotReport
             DespawnsSeen = despawns,
             ServerTexts = texts,
             BytesIn = bytesIn,
+            BytesInByMessage = messages,
             BytesOut = bytesOut,
             BytesInPerBotPerSecond = connectedSeconds <= 0 ? 0 : bytesIn / connectedSeconds,
             BytesOutPerBotPerSecond = connectedSeconds <= 0 ? 0 : bytesOut / connectedSeconds,
@@ -390,6 +401,9 @@ public sealed class BotReport
             w.WriteNumber("despawns_seen", a.DespawnsSeen);
             w.WriteNumber("server_texts", a.ServerTexts);
             w.WriteNumber("bytes_in", a.BytesIn);
+            w.WriteStartObject("bytes_in_by_message");
+            foreach (KeyValuePair<string, long> message in a.BytesInByMessage) w.WriteNumber(message.Key, message.Value);
+            w.WriteEndObject();
             w.WriteNumber("bytes_out", a.BytesOut);
             w.WriteNumber("bytes_in_per_bot_per_second", Math.Round(a.BytesInPerBotPerSecond, 1));
             w.WriteNumber("bytes_out_per_bot_per_second", Math.Round(a.BytesOutPerBotPerSecond, 1));

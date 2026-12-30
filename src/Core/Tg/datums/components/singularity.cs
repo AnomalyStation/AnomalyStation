@@ -212,7 +212,19 @@ public partial class datum_component_singularity : datum_component
                     Dm.combine(ref turfs_to_consume, spiral_range_turfs(Dm.num(grav_pull), level));
             }
         }
+        // DEVIATION(DV2026): every tick of the second to come digests as many of them, some near and some far
+        DmList bite = turfs_to_consume;
+        turfs_to_consume = Dm.list();
+        for (int first = 1; first <= BiteTicks; first++)
+            for (int i = first; i <= length(bite); i += BiteTicks)
+                turfs_to_consume.Add(bite[i]);
+        a_tick = (int)Math.Ceiling(length(bite) / BiteTicks);
     }
+
+    // DEVIATION(DV2026): tg digests what the tick has time for and the rest in the next ones (TICK_CHECK). In the port that was the whole bite in one tick, hundreds of tiles with all
+    // that is on them: the world stood still for up to half a second, every second.
+    internal const int BiteTicks = 20; // the ticks from one bite to the next
+    private int a_tick;
 
     // We use a static index for this to prevent infinite runtimes (tg's `var/static/cached_index`: one for every singularity).
     // tg: code/datums/components/singularity.dm:202
@@ -235,9 +247,10 @@ public partial class datum_component_singularity : datum_component
         }
 
         turfs_to_consume ??= Dm.list();
-        for (cached_index__static = 1; cached_index__static <= length(turfs_to_consume); cached_index__static++)
+        for (cached_index__static = 1; cached_index__static <= Math.Min(a_tick, length(turfs_to_consume)); cached_index__static++)
         {
-            turf tile = turfs_to_consume[cached_index__static] as turf;
+            // (TURF-IDENTITY: the list holds the tile, whatever it has become since the bite began)
+            turf tile = turf.dm_identity(turfs_to_consume[cached_index__static] as turf) as turf;
             float dist_to_tile = get_dist(tile, parent);
 
             if (Dm.num(grav_pull) < dist_to_tile) //If we've exited the singulo's range already, just skip us
@@ -263,16 +276,9 @@ public partial class datum_component_singularity : datum_component
                 else if (!InertSeam.MissingOverride(thing, "singularity_pull")) // DEVIATION(DV27)
                     await thing.singularity_pull(atom_parent, singularity_size);
             }
-
-            if (TICK_CHECK()) //Yes this means the singulo can eat all of its host subsystem's cpu, but like it's the singulo, and it was gonna do that anyway
-            {
-                turfs_to_consume.Cut(1, cached_index__static + 1);
-                cached_index__static = 0;
-                return;
-            }
         }
 
-        turfs_to_consume.Cut();
+        turfs_to_consume.Cut(1, cached_index__static);
         cached_index__static = 0;
     }
 

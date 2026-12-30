@@ -401,6 +401,7 @@ public sealed partial class Bot : IDisposable
             Stats.DecodeErrors++;
             return;
         }
+        Stats.BytesInById[(byte)id] += message.Length;
 
         if (_betweenRounds && id != MessageId.Welcome && id != MessageId.ServerText) return; // D306: the old world's last messages
 

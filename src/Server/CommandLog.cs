@@ -176,6 +176,9 @@ public sealed class CommandLog
     /// <summary>The state hash at <see cref="EndTick"/> (null until the run ended).</summary>
     public ulong? FinalHash { get; private set; }
 
+    /// <summary>Whether it is written to a file as it goes.</summary>
+    public bool IsRecording => _writer != null;
+
     /// <summary>The log of a run of <paramref name="config"/>.</summary>
     public static CommandLog For(ServerConfig config) => new()
     {

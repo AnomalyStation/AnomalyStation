@@ -53,7 +53,13 @@ public static class Program
 
         // scope risk 2: fewer blocking gen2 collections in a paced run (the young ones: RealtimePacer).
         if (config.Realtime)
+        {
             GCSettings.LatencyMode = GCLatencyMode.SustainedLowLatency;
+            // Unless a process asks for more, Windows wakes what waits for a time only every 15.6 ms: ticks began 3 ms late on the average and
+            // 10 in the worst hundredth of them, and while the runtime cleaned the whole heap in the background, its own short waits made the ticks half as long again.
+            if (OperatingSystem.IsWindows())
+                TimeBeginPeriod(1);
+        }
 
         using var stop = new CancellationTokenSource();
         ConsoleCancelEventHandler onCancelKey = (_, e) =>
@@ -111,6 +117,9 @@ public static class Program
     }
 
     private static string ReadFileOrNull(string path) => File.Exists(path) ? File.ReadAllText(path) : null;
+
+    [DllImport("winmm.dll", EntryPoint = "timeBeginPeriod"), DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    private static extern uint TimeBeginPeriod(uint milliseconds);
 }
 
 /// <summary>The console's reader thread: it only hands lines to the host (scope 2e), which parses them between ticks.</summary>

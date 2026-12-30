@@ -143,7 +143,7 @@ public partial class datum_pipeline : datum
                         continue;
                     }
                     obj_machinery_atmospherics_pipe item = considered_device as obj_machinery_atmospherics_pipe;
-                    if (Dm.truthy(members.Find(item)))
+                    if (Dm.@in(item, members))
                         continue;
                     if (item.parent != null)
                     {
@@ -219,7 +219,7 @@ public partial class datum_pipeline : datum
                 datum_pipeline parent_pipeline = adjacent_pipe.parent;
                 merge(parent_pipeline);
             }
-            if (!Dm.truthy(members.Find(reference_pipe)))
+            if (!Dm.@in(reference_pipe, members))
             {
                 Dm.append(ref members, reference_pipe);
                 air.volume += Dm.num(reference_pipe.volume);

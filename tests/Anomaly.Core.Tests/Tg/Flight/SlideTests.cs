@@ -273,6 +273,33 @@ public class SlideTests
         r.AssertNoRuntimes();
     }
 
+    [Theory]
+    [InlineData("item")]
+    [InlineData("locker")]
+    [InlineData("person")]
+    public void A_black_hole_draws_in_what_is_near_it_without_a_pause_or_a_jerk(string what)
+    {
+        var r = new T2Room(4531);
+        mob_living_carbon_human bob = what == "person" ? r.Dummy(4, 6) : null;
+        atom_movable thing = bob != null ? bob : what == "item" ? HandsTests.Item(r, 4, 6, "paper") : r.In(() => Dm.@new<obj_structure_closet>(locate(4, 6, 1)));
+        r.In(() =>
+        {
+            var hole = (obj_singularity)Dm.@new(typeof(obj_singularity), locate(11, 8, 1), 600f); // a stage three pulls within 8 tiles, once a second, and eats within 2
+            ((datum_component_singularity)hole.GetComponent(typeof(datum_component_singularity))).roaming = FALSE;
+        });
+        var way = new List<(double X, double Y)>();
+        while (way.Count < 400 && !r.In(() => QDELETED(thing)))
+        {
+            way.Add(r.In(() => bob == null ? Drawn(r.World, thing) : (MotionMath.ToTiles(r.State(bob).X), MotionMath.ToTiles(r.State(bob).Y))));
+            r.Step();
+        }
+        Assert.True(way.Count < 400, "it was not eaten");
+        List<double> paces = AssertSmooth(way);
+        Assert.InRange(paces.Skip(12).SkipLast(1).Min(), 0.045, 0.055); // a tile a bite, though the thing comes from tile to tile and each has its own tick in a bite
+        Assert.InRange(paces.Max(), 0, 0.055);
+        r.AssertNoRuntimes();
+    }
+
     [Fact]
     public void What_somebody_takes_hold_of_or_picks_up_is_theirs_at_once()
     {

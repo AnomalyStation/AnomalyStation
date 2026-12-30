@@ -19,6 +19,9 @@ public sealed partial class Replicator
     // The change records of the layer entities this tick (Examine), by id; read by every session's block.
     private readonly Dictionary<long, EntityChange> _layerChanged = new();
 
+    // Their ids, in id order (Examine goes through the tick's candidates in that order).
+    private readonly List<long> _layerChangedIds = new();
+
     /// <summary>The number of observer-layer entities (version 22).</summary>
     public int LayerEntityCount => _layerIds.Count;
 

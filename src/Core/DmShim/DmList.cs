@@ -281,13 +281,7 @@ public sealed partial class DmList
         int end = Position(End);
         if (start < 1) start = 1;
         if (end == 0 || end > _count) end = _count + 1;
-        if (start >= end || !Contains(Elem)) return 0f;
-        object[] items = _items;
-        for (int i = start; i < end; i++)
-        {
-            if (Dm.eq(items[i - 1], Elem)) return i;
-        }
-        return 0f;
+        return start >= end || !Contains(Elem) ? 0f : FirstOf(Elem, start - 1, end - 1) + 1;
     }
 
     /// <summary>
@@ -396,13 +390,7 @@ public sealed partial class DmList
     internal int IndexOfItem(object item)
     {
         item = Conv(item);
-        if (_index != null && !IndexContains(item)) return -1;
-        object[] items = _items;
-        for (int i = 0; i < _count; i++)
-        {
-            if (Dm.eq(items[i], item)) return i;
-        }
-        return -1;
+        return _index != null && !IndexContains(item) ? -1 : FirstOf(item, 0, _count);
     }
 
     /// <summary>
@@ -743,6 +731,17 @@ public sealed partial class DmList
         item = Conv(item);
         if (!Contains(item)) return false;
         object[] items = _items;
+        if (EqualsOnlyItself(item))
+        {
+            int at = -1;
+            if (_index != null && _index.TryGetValue(KeyOf(item), out int times) && times == 1)
+                for (int lo = 0, hi = _count - 1; at < 0 && lo <= hi; lo++, hi--)
+                    at = ReferenceEquals(items[hi], item) ? hi : ReferenceEquals(items[lo], item) ? lo : -1;
+            else
+                for (at = _count - 1; at >= 0 && !ReferenceEquals(items[at], item);) at--;
+            if (at >= 0) RemoveRange(at, 1);
+            return at >= 0;
+        }
         if (_index != null && _index.TryGetValue(KeyOf(item), out int occurrences) && occurrences == 1)
         {
             for (int lo = 0, hi = _count - 1; lo <= hi; lo++, hi--)
@@ -786,16 +785,21 @@ public sealed partial class DmList
         return removed;
     }
 
-    private int LinearIndexOf(object item)
+    private int LinearIndexOf(object item) => FirstOf(Conv(item), 0, _count);
+
+    // The first 0-based position of an item from `from` on and before `to`, or -1.
+    private int FirstOf(object item, int from, int to)
     {
-        item = Conv(item);
-        object[] items = _items;
-        for (int i = 0; i < _count; i++)
-        {
-            if (Dm.eq(items[i], item)) return i;
-        }
+        ReadOnlySpan<object> items = _items.AsSpan(from, to - from);
+        bool onlyItself = EqualsOnlyItself(item);
+        for (int i = 0; i < items.Length; i++)
+            if (onlyItself ? ReferenceEquals(items[i], item) : Dm.eq(items[i], item)) return from + i;
         return -1;
     }
+
+    // What is neither text, a number nor a file equals only itself (Dm.eq): a search for it compares references and never looks into the items, which in a list of
+    // thousands (the station's floors, its machines) are a cache miss each.
+    private static bool EqualsOnlyItself(object item) => item is not (string or DmResource) && !Dm.TryGetNumber(item, out _);
 
     private void SetLength(float value)
     {

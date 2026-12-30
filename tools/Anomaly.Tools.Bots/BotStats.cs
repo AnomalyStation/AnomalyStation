@@ -116,6 +116,9 @@ public sealed class BotStats
     /// <summary>Protocol payload bytes received.</summary>
     public long BytesIn { get; set; }
 
+    /// <summary>The same by <see cref="MessageId"/> (the index is the id's value).</summary>
+    public long[] BytesInById { get; } = new long[256];
+
     /// <summary>Messages sent.</summary>
     public long MessagesOut { get; set; }
 

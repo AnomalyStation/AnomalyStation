@@ -608,7 +608,7 @@ public partial class datum_controller_subsystem_air : datum_controller_subsystem
                     continue;
                 }
                 obj_machinery_atmospherics_pipe item = considered_device as obj_machinery_atmospherics_pipe;
-                if (Dm.truthy(net.members.Find(item)))
+                if (Dm.@in(item, net.members))
                     continue;
                 if (item.parent != null)
                 {

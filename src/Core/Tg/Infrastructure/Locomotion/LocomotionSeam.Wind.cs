@@ -33,9 +33,8 @@ public static partial class LocomotionSeam
         internal float WindSpeed;
         internal long WindCycle;
 
-        // The pull: what it goes out from, the tile and level of that, its speed (subunits a tick), the tick of its last step and the tick it ends.
+        // The pull: what it goes out from, its speed (subunits a tick), the tick of its last step and the tick it ends.
         internal long PullBy;
-        internal int PullX, PullY, PullZ;
         internal float PullSpeed;
         internal long PullTick, PullUntil;
 
@@ -50,14 +49,15 @@ public static partial class LocomotionSeam
             h.Add(WindSpeed);
             h.Add(WindCycle);
             h.Add(PullBy);
-            h.Add(PullX);
-            h.Add(PullY);
-            h.Add(PullZ);
             h.Add(PullSpeed);
             h.Add(PullTick);
             h.Add(PullUntil);
         }
     }
+
+    // The tile a pull goes to now: its centre's, wherever that has moved since it took hold. Null when the pull is over or its centre gone.
+    private static turf PullsTo(World world, Force force)
+        => force.PullSpeed > 0f && world.Tick <= force.PullUntil && world.Objects.TryGet(force.PullBy, out object by) && by is atom centre && !QDELETED(centre) ? get_turf(centre) : null;
 
     private static long WindKey(int x, int y, int z) => ((long)z << 40) | ((long)y << 20) | (uint)x;
 
@@ -123,28 +123,29 @@ public static partial class LocomotionSeam
     /// it is carried toward the centre at the pace the pull's steps come, and tg's step is not taken. The centre may be on another level: a body goes straight to it as far as it gets
     /// off its floor (<see cref="SpeedOf(World, Seam, atom_movable, Force, in MotionState, double, bool)"/>), a thing to the point over or under it.
     /// </summary>
-    public static bool Pull(atom_movable moving, atom center)
+    /// <param name="every">The ticks from pull to pull, where they are known and the pulls do not come evenly: a singularity takes hold of a thing once in every bite, sooner or
+    /// later in it as the thing comes nearer (up to two bites may lie between two pulls).</param>
+    public static bool Pull(atom_movable moving, atom center, int every = 0)
     {
-        if (get_turf(center) is not turf t || !TryBody(moving, out World world, out _, out Force force, out float scale))
+        if (get_turf(center) == null || !TryBody(moving, out World world, out _, out Force force, out float scale))
             return false;
         if (force == null)
             return true;
         long now = world.Tick, since = now - force.PullTick;
         if (force.PullSpeed == 0f || since != 0) // two pulls in one tick keep the pace
         {
-            long pace = force.PullBy == center.dm_id && since > 0 && since <= MaxPullTicks ? since : DefaultPullTicks;
+            long pace = every > 0 ? every : force.PullBy == center.dm_id && since > 0 && since <= MaxPullTicks ? since : DefaultPullTicks;
             force.PullSpeed = MotionMath.SubunitsPerTile / (float)pace * scale;
-            force.PullUntil = now + pace + (pace + 1) / 2;
+            force.PullUntil = now + pace + (every > 0 ? pace : (pace + 1) / 2);
             force.PullTick = now;
-            force.PullBy = center.dm_id;
         }
-        (force.PullX, force.PullY, force.PullZ) = ((int)t.x, (int)t.y, (int)t.z);
+        force.PullBy = center.dm_id;
         return true;
     }
 
     /// <summary><see cref="Pull"/>, else tg's own <c>step_towards</c>.</summary>
-    public static async DmTask<object> PullOrStep(atom_movable moving, atom center)
-        => Pull(moving, center) ? Dm.TRUE : await Builtins.step_towards(moving, center);
+    public static async DmTask<object> PullOrStep(atom_movable moving, atom center, int every = 0)
+        => Pull(moving, center, every) ? Dm.TRUE : await Builtins.step_towards(moving, center);
 
     /// <summary>
     /// DEVIATION(DV416): tg's newtonian_move of a thing with no body of its own: it floats off in one motion (<see cref="FlightSeam.Float"/>), at the speed tg's drift loop steps it at.
@@ -262,10 +263,10 @@ public static partial class LocomotionSeam
         (int tileX, int tileY) = body.loc is turf on ? ((int)on.x, (int)on.y) : (state.TileX, state.TileY);
         (double x, double y, double z) = WindOn(seam, body, force, tileX, tileY, state.Z, least, out bool sure);
         bool lifts = z > 0 && sure;
-        if (force.PullSpeed > 0f && world.Tick <= force.PullUntil)
+        if (PullsTo(world, force) is { } centre)
         {
-            double east = force.PullX * MotionMath.SubunitsPerTile - state.X, north = force.PullY * MotionMath.SubunitsPerTile - state.Y;
-            double up = (force.PullZ - state.Z) * seam.View.LevelHeight - state.Height, way = Math.Sqrt(east * east + north * north + up * up);
+            double east = centre.x * MotionMath.SubunitsPerTile - state.X, north = centre.y * MotionMath.SubunitsPerTile - state.Y;
+            double up = (centre.z - state.Z) * seam.View.LevelHeight - state.Height, way = Math.Sqrt(east * east + north * north + up * up);
             if (way > 0)
             {
                 double speed = Math.Min(Math.Max(force.PullSpeed, least), way / (2 * Flow.Period)); // (what is set now acts up to two periods later: it comes to rest in the middle)
@@ -284,12 +285,12 @@ public static partial class LocomotionSeam
     internal static (double X, double Y) SpeedOf(World world, Seam seam, atom_movable thing, Force force, int atX, int atY, int z, double least, bool steps)
     {
         (double x, double y, _) = WindOn(seam, thing, force, MotionMath.TileOf(atX), MotionMath.TileOf(atY), z, least, out _);
-        if (!(force.PullSpeed > 0f) || world.Tick > force.PullUntil)
+        if (PullsTo(world, force) is not { } centre)
             return (x, y);
         double speed = Math.Max(force.PullSpeed, least);
         if (steps)
-            return (x + Math.Sign(force.PullX - thing.x) * speed, y + Math.Sign(force.PullY - thing.y) * speed);
-        double east = force.PullX * MotionMath.SubunitsPerTile - atX, north = force.PullY * MotionMath.SubunitsPerTile - atY, way = Math.Sqrt(east * east + north * north);
+            return (x + Math.Sign(centre.x - thing.x) * speed, y + Math.Sign(centre.y - thing.y) * speed);
+        double east = centre.x * MotionMath.SubunitsPerTile - atX, north = centre.y * MotionMath.SubunitsPerTile - atY, way = Math.Sqrt(east * east + north * north);
         speed = Math.Min(speed, way / (2 * Flow.Period));
         return way > 0 ? (x + east / way * speed, y + north / way * speed) : (x, y);
     }

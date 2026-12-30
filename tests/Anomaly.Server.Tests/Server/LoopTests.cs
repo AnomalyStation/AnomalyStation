@@ -141,6 +141,18 @@ public class LoopTests
         Assert.EndsWith(" runtimes=1", Lines(output.ToString()).Single(l => l.StartsWith("final ")));
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ALiveServerEndsWithAChecksumOfItsWorldOnlyWhenItIsRecorded(bool recorded)
+    {
+        var output = new StringWriter();
+        using var host = new ServerHost(new ServerConfig { Empty = true, Realtime = true, Ticks = 20, Seed = 1, SmokeActors = 4, Console = false }, output: output, recordTo: recorded ? new StringWriter() : null);
+        host.Run(new CountingPacer());
+        Assert.Equal(recorded, host.FinalHash != 0);
+        Assert.Equal("final tick=20 time=10.0" + (recorded ? " hash=" + ServerHost.FormatHash(host.FinalHash) : "") + " runtimes=0", Lines(output.ToString()).Single(l => l.StartsWith("final ")));
+    }
+
     [Fact]
     public void ARealtimePacerKeepsTheTickRateOfTg()
     {
@@ -168,20 +180,31 @@ public class LoopTests
     }
 
     [Fact]
-    public void TheHostNeverForcesACollection()
+    public void TheHostNeverWaitsForACollection()
     {
-        // scope risk 2: the loop never calls GC.Collect (the state hash forces full GCs, which is why it is off by default).
+        // The pacer asks for a young collection between two ticks. A blocking one would last until the runtime's own clean-up of the whole heap is through, if one runs in the
+        // background: a second or more. So each call in the server is GC.Collect(0, GCCollectionMode.Forced, blocking: false). (The state hash forces full ones: it is off by default.)
         string path = typeof(ServerHost).Assembly.Location;
         using var stream = File.OpenRead(path);
         using var pe = new System.Reflection.PortableExecutable.PEReader(stream);
         var md = System.Reflection.Metadata.PEReaderExtensions.GetMetadataReader(pe);
+        var calls = new List<byte[]>();
         foreach (var handle in md.MemberReferences)
         {
             var member = md.GetMemberReference(handle);
             if (member.Parent.Kind != System.Reflection.Metadata.HandleKind.TypeReference) continue;
             var type = md.GetTypeReference((System.Reflection.Metadata.TypeReferenceHandle)member.Parent);
             string name = md.GetString(type.Namespace) + "." + md.GetString(type.Name) + "." + md.GetString(member.Name);
-            Assert.NotEqual("System.GC.Collect", name);
+            if (name == "System.GC.Collect")
+                calls.Add([0x28, .. BitConverter.GetBytes(System.Reflection.Metadata.Ecma335.MetadataTokens.GetToken(handle))]); // call
+        }
+        foreach (var handle in md.MethodDefinitions)
+        {
+            if (md.GetMethodDefinition(handle).RelativeVirtualAddress is not (not 0 and int at)) continue;
+            byte[] il = System.Reflection.Metadata.PEReaderExtensions.GetMethodBody(pe, at).GetILBytes();
+            for (int i = 0; i + 5 <= il.Length; i++)
+                if (calls.Any(call => il.AsSpan(i, 5).SequenceEqual(call)))
+                    Assert.Equal(new byte[] { 0x16, 0x17, 0x16 }, il[(i - 3)..i]); // ldc.i4 0, 1 (Forced), 0 (false)
         }
     }
 

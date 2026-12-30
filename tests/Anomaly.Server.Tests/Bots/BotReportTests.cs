@@ -32,7 +32,10 @@ public class BotReportTests
         a.DespawnsSeen = 1;
         a.ServerTexts = 2;
         a.DecodeErrors = 1;
+        a.BytesInById[(byte)MessageId.Motion] = 600;
         BotStats b = Stats("B", 300, 3000, 300);
+        b.BytesInById[(byte)MessageId.Motion] = 1400;
+        b.BytesInById[(byte)MessageId.Delta] = 1600;
         b.InputsSent = 7;
         b.OwnMoves = 20;
         b.OtherMoves = 200;
@@ -54,6 +57,7 @@ public class BotReportTests
         Assert.Equal(1, g.DespawnsSeen);
         Assert.Equal(2, g.ServerTexts);
         Assert.Equal(4000, g.BytesIn);
+        Assert.Equal(new Dictionary<string, long> { ["Delta"] = 1600, ["Motion"] = 2000 }, g.BytesInByMessage);
         Assert.Equal(400, g.BytesOut);
         Assert.Equal(2, g.Desyncs);
         Assert.Equal(1, g.DecodeErrors);

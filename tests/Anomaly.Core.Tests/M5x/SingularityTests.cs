@@ -89,8 +89,36 @@ public class SingularityTests
             // the floors in its consume range were scraped (iron -> plating -> space; 2 energy a turf, minus the dissipation)
             int eaten = Enumerable.Range(2, W - 2).SelectMany(x => Enumerable.Range(2, H - 2).Select(y => At(x, y))).Count(t => t is turf_open_space);
             Assert.True(eaten > 0, "it ate the floor");
-            Assert.True(QDELETED(wrench) || Math.Abs(wrench.x - singulo.x) < Math.Abs(wrenchStart - 20), "the wrench was pulled toward it (or eaten)");
+            Assert.True(QDELETED(wrench) || wrench.x < wrenchStart, "the wrench was pulled toward it (or eaten)");
         });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void ABiteIsSpreadEvenlyOverTheSecondToTheNextOne()
+    {
+        // a stage four pulls at 21 x 21 tiles once a second and eats the 7 x 7 in the middle: about 22 of them in each of twenty ticks
+        var r = Room(6612);
+        obj_singularity singulo = Spawn(r, 20, 15, 1500);
+        r.In(() => ((datum_component_singularity)singulo.GetComponent(typeof(datum_component_singularity))).roaming = FALSE);
+        (int X, int Y)[] near = Enumerable.Range(-10, 21).SelectMany(x => Enumerable.Range(-10, 21).Select(y => (20 + x, 15 + y))).ToArray();
+        turf[] Now() => r.In(() => near.Select(t => At(t.X, t.Y)).ToArray());
+        turf[] whole = Now(), before = whole;
+        var changed = new List<int>();
+        for (int tick = 0; tick < 42 && changed.Count < 20; tick++)
+        {
+            r.Step(1);
+            turf[] now = Now();
+            int torn = now.Where((t, i) => t != before[i]).Count();
+            if (torn > 0 || changed.Count > 0)
+                changed.Add(torn);
+            before = now;
+        }
+        Assert.Equal(20, changed.Count);
+        Assert.All(changed, torn => Assert.InRange(torn, 1, 23));
+        for (int i = 0; i < near.Length; i++)
+            if (Math.Max(Math.Abs(near[i].X - 20), Math.Abs(near[i].Y - 15)) <= 3)
+                Assert.True(before[i] != whole[i], $"the tile at {near[i]} was eaten in the first bite");
         r.AssertNoRuntimes();
     }
 
