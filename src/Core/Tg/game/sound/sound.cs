@@ -227,7 +227,8 @@ public partial class mob : atom_movable
             turf turf_loc = get_turf(this);
 
             //sound volume falloff with distance
-            distance = Dm.num(get_dist_euclidean(this, turf_source)) * Dm.num(distance_multiplier);
+            // DEVIATION(DV2028): by where one stands; a sound of one's own tile is right here, as in tg, wherever on the tile one is (it may be one's own)
+            distance = turf_loc == turf_source ? 0 : Dm.num(get_dist_euclidean(this, turf_source)) * Dm.num(distance_multiplier);
 
             if (Dm.truthy(max_distance)) //If theres no max_distance we're not a 3D sound, so no falloff.
                 sound_to_use.volume -= CALCULATE_SOUND_VOLUME_RATIO(vol, distance, max_distance, falloff_distance, falloff_exponent) * (Dm.num(vol) - Dm.num(min_volume));

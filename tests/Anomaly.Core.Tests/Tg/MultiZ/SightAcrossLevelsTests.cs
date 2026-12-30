@@ -25,9 +25,16 @@ public class SightAcrossLevelsTests
             Assert.True(Sees(3, 3, 1, 4, 4, 2)); // up through the hole over the source
             Assert.True(Sees(2, 3, 2, 4, 3, 1)); // down through the hole beside the source
             Assert.False(Sees(2, 2, 2, 2, 3, 1)); // past the hole
+            // so a creature finds the turret below it as an enemy
+            var turret = Dm.@new<obj_machinery_porta_turret>(locate(4, 3, 1));
+            var carp = Dm.@new<mob_living_basic_carp>(locate(2, 3, 2));
+            var enemies = Dm.@new<datum_target_source_hearers>();
+            bool Finds() => Dm.@in(turret, enemies.collect_candidates(carp, range: 9f));
+            Assert.True(Finds());
             Waiting.NoSleep(((turf)locate(3, 3, 2)).ChangeTurf(typeof(turf_open_floor_iron)));
             Assert.False(Sees(3, 3, 1, 4, 4, 2));
             Assert.False(Sees(2, 3, 2, 4, 3, 1));
+            Assert.False(Finds());
             Assert.True(log.Runtimes.Count == 0, string.Join("\n", log.Runtimes));
         }
     }

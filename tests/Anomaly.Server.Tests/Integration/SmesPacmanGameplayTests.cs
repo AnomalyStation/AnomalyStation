@@ -86,6 +86,7 @@ public class SmesPacmanGameplayTests(ITestOutputHelper output)
         using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 83, TimeoutSteps = 8000 },
             MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
         RealHeadlessWorld.Player p = w.Join("Engineer");
+        MetaServer.NoMice(w);
         var me = (mob_living_carbon_human)w.MobOf(p);
         ReplicaWorld replica = p.Session.Replica;
         var windows = new TguiWindows

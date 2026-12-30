@@ -112,6 +112,7 @@ public class EngineeringShiftGameplayTests(ITestOutputHelper output)
         w.Run(5 * Second);
         mob_living_carbon_human worker = HeadsGameplayTests.LateJoin(w, me, job);
         mob_living_carbon_human other = bobsJob != null ? HeadsGameplayTests.LateJoin(w, bob, bobsJob) : null;
+        Reach.SetHand(w.World, 3f); // (they work tile by tile: what lies on the next tile's floor or hangs on its far wall is just past a hand's 2 m)
         return (w, me, worker, texts, bob, other);
     }
 
@@ -133,7 +134,7 @@ public class EngineeringShiftGameplayTests(ITestOutputHelper output)
             Assert.NotNull(sm);
             Assert.Equal(0f, In(w, () => sm.internal_energy));
             List<obj_machinery_power_emitter> emitters = In(w, () => Dm.each<obj_machinery_power_emitter>(Dm.world)
-                .Where(e => Dm.truthy(e.welded) && e.powernet != null && get_dist(e, sm) <= 8).OrderBy(e => e.dm_id).ToList());
+                .Where(e => Dm.truthy(e.welded) && e.powernet != null && e.z == sm.z && Math.Abs(e.x - sm.x) <= 8 && Math.Abs(e.y - sm.y) <= 8).OrderBy(e => e.dm_id).ToList());
             Assert.NotEmpty(emitters);
             foreach (var emitter in emitters)
             {

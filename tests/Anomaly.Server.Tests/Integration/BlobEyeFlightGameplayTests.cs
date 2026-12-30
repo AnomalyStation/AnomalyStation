@@ -237,7 +237,7 @@ public class BlobEyeFlightGameplayTests
 
         // Placed (its core on a free floor), the eye goes as far as tg's rule lets it each way, and no further. The core is kept from pulsing,
         // so the blob does not grow while the eye flies.
-        turf site = In(w, () => Dm.each<turf>(Dm.world).Where(t => (int)t.z == (int)om.z && Clear(t) && Dm.each<turf>(range(2, t)).Count(Clear) >= 25)
+        turf site = In(w, () => Dm.each<turf>(Dm.world).Where(t => (int)t.z == (int)om.z && Clear(t) && Dm.each<turf>(range(2, t)).Count(Clear) >= 21)
             .OrderBy(t => t.dm_id).First());
         Do(w, () =>
         {

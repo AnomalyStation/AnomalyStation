@@ -313,6 +313,8 @@ public class PuddleAirHeatGameplayTests
             Waiting.NoSleep(me.put_in_active_hand(Dm.@new<obj_item_reagent_containers_cup_bottle_water>(me.loc)));
             tile = locate(X, Y, 1);
             vapourBefore = Vapour();
+            foreach (mob_living_basic_bot_cleanbot bot in Dm.each<mob_living_basic_bot_cleanbot>(GLOB.bots_list).ToList())
+                qdel(bot); // the station's own comes by on its patrol and wipes the puddle up
         }
         world.Run(Second);
         Assert.True(player.Session.Click(new ClickTarget(TargetKind.Turf, 0, X, Y, 1), ClickButton.Right, ClickModifiers.None));

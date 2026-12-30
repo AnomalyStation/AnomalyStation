@@ -260,6 +260,7 @@ public class ExplosionGameplayTests
         {
             Waiting.NoSleep(w.MobOf(engineer).forceMove(At(RoomX, RoomY)));
             Waiting.NoSleep(victim.forceMove(At(LightX + 2, LightY)));
+            ADD_TRAIT(victim, Defines.TRAIT_NODISMEMBER, "test"); // (a limb torn off, by chance, costs 15 to 50 more and flies at its owner)
         }
         w.Run(2 * Second);
         Assert.Equal(0f, In(w, () => Dm.num(victim.get_brute_loss())));

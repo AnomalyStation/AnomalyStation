@@ -103,9 +103,9 @@ public class C4GameplayTests
         // DV63: the sticker faces the planter, who stood east of the wall (the 3D client draws it on that face only)
         Assert.Equal(ByondDir.East, StickerDir(replica, WallX, WallY));
 
-        // Out of the zone through its airlock, then the blast.
+        // Out of the zone through its airlock, but near enough to hear the blast (8 tiles), then the blast.
         using (w.World.Enter())
-            Waiting.NoSleep(me.forceMove(At(48, 148)));
+            Waiting.NoSleep(me.forceMove(At(46, 149)));
         w.Run(8 * Second);
         Assert.Equal("/turf/closed/wall", In(w, () => DmTypes.PathOf(At(WallX, WallY).GetType()))); // 12 s are not up yet
         w.Run(5 * Second);

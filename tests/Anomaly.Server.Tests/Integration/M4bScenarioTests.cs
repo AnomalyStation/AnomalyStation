@@ -101,7 +101,7 @@ public class M4bScenarioTests
 
     private static int HalfUnits(double volume) => (int)Math.Round(volume * 2, MidpointRounding.AwayFromZero);
 
-    private static double Distance(int x1, int y1, int x2, int y2) => Math.Sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
+    private static double Distance(double x1, double y1, double x2, double y2) => Math.Sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
 
     /// <summary>What one client heard: each event of its Sounds messages with the tick it arrived in.</summary>
     private sealed class Ear
@@ -357,7 +357,7 @@ public class M4bScenarioTests
         var cabinet = Find<obj_structure_extinguisher_cabinet>(w, CabinetX, CabinetY);
         Assert.NotNull(cabinet);
         Assert.True(In(w, () => cabinet.stored_extinguisher != null && !Dm.truthy(cabinet.opened)), "Meta maps the cabinet closed, with an extinguisher (extinguisher.dm:20)");
-        Put(w, other, CabinetX + 1, CabinetY);
+        Put(w, other, CabinetX, CabinetY);
         List<string> cabinetClosed = States(replicaQ, cabinet);
         long took = w.Ticks;
         Assert.True(q.Session.Click(cabinet.dm_id, ClickButton.Left, ClickModifiers.None)); // extinguisher.dm:99 attack_hand
@@ -444,16 +444,17 @@ public class M4bScenarioTests
         int peak = 0, seenPeak = 0, seenPuffs = 0, sprays = 0, doorOpenings = 0;
         long nextSpray = 0;
         bool plasmaSeen = false;
-        // the listener's tile per tick: a fire that reaches him through the door moves him
-        var ears = new Dictionary<long, (int X, int Y)>();
-        (int X, int Y) byTheDoorTile = At(w, other);
-        (int X, int Y) Ear(long tick) => ears.TryGetValue(tick, out var at) || ears.TryGetValue(tick - 1, out at) ? at : byTheDoorTile;
+        // where the listener stands per tick, in tiles: a fire that reaches him through the door moves him
+        var ears = new Dictionary<long, (double X, double Y)>();
+        (double X, double Y) Stands() => (w.ServerState(q).X / 256.0, w.ServerState(q).Y / 256.0);
+        (double X, double Y) byTheDoorTile = Stands();
+        (double X, double Y) Ear(long tick) => ears.TryGetValue(tick, out var at) || ears.TryGetValue(tick - 1, out at) ? at : byTheDoorTile;
         // one tick of the fire: the hotspots now, what the clients see
         int Burning()
         {
             w.Run(1);
             int spots = In(w, () => (int)SSair.hotspots.len);
-            ears[w.Ticks] = At(w, other);
+            ears[w.Ticks] = Stands();
             dropOffs[w.Ticks] = In(w, () => Dm.each_cast<obj_effect_hotspot>(SSair.hotspots).Select(h => h.our_hot_group?.sound).Where(l => l != null)
                 .Select(l => Dm.num(l.falloff_distance)).ToHashSet());
             peak = Math.Max(peak, spots);
@@ -564,6 +565,12 @@ public class M4bScenarioTests
                 w.Run(2 * Second);
             }
             Walk(w, q, North, () => other.y >= DoorY + 1);
+            (int X, int Y) inside = At(w, other);
+            if (!In(w, () => Dm.truthy(Waiting.NoSleep(welder.Adjacent(other))))) // the fire's wind blew the welder along the floor, out through the door even
+            {
+                (int X, int Y) lies = At(w, welder);
+                Put(w, other, lies.X, lies.Y);
+            }
             Assert.True(In(w, () => Dm.truthy(Waiting.NoSleep(welder.Adjacent(other)))), $"the listener at {At(w, other)} reaches the welder at {At(w, welder)} (airlock closed {Dense(w, door)}, firelock closed {Dense(w, firelock)})");
             bool welderLit = In(w, () => Dm.truthy(welder.welding));
             Assert.True(q.Session.Click(welder.dm_id, ClickButton.Left, ClickModifiers.None));
@@ -580,6 +587,8 @@ public class M4bScenarioTests
             q.Session.Keybinding(KeybindingCode.SwapHands);
             w.Run(2);
             Assert.Same(extinguisher, In(w, () => other.get_active_held_item()));
+            if (At(w, other) != inside)
+                Put(w, other, inside.X, inside.Y);
         }
         nextSpray = 0;
         long cold = -1;

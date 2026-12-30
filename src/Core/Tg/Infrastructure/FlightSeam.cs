@@ -193,9 +193,13 @@ public sealed partial class FlightSeam
         World world = World.Current;
         FlightSeam seam = Of(world);
         atom_movable am = tt.thrownthing;
-        if (!seam._bodies.TryGetValue(am.dm_id, out Body body) || body.Throw != tt)
-            body = seam.Launch(tt, world);
         tt.last_move = world.Time;
+        // What a seam's own move of it throws (hyperspace throws back what the wind blows out) flies from the next tick on. Flown at once it could come down where the wind blows it out
+        // again, and so on without an end: what tg's throw_at keeps its own mover from ("stack overflow edgecases").
+        if (seam._bodies.TryGetValue(am.dm_id, out Body body) && body.Bridging || Dm.truthy(am.inertia_moving))
+            return;
+        if (body?.Throw != tt)
+            body = seam.Launch(tt, world);
 
         // tg: to catch sneaky things moving on our tile while we slept (throwing.dm:150-158); a thrown item's own way meets them (ThrowLine)
         if (Dm.truthy(tt.dist_travelled) && !ThrowLine.Decides(am) && await seam.HitOnTile(tt))
@@ -371,6 +375,8 @@ public sealed partial class FlightSeam
             // the thing is; a throw still going on launches again from there on its next tick
             if (!_bodies.TryGetValue(am.dm_id, out Body live) || !ReferenceEquals(live, body))
                 return;
+            if (body.Throw == null && Dm.truthy(am.throwing))
+                return; // (what it came to threw it: SSthrowing launches that from here)
             if (body.Kind == Kind.Slide)
             {
                 await Slide(body, until);
@@ -991,7 +997,7 @@ public sealed partial class FlightSeam
         _announced[am.dm_id] = am;
     }
 
-    // The point of a thing now: its body's, where it lies; without weight it rose to the height of a hand
+    // The point of a thing now: its body's, where it lies; without weight it rose from the floor to the height of a hand
     private (double X, double Y, double Lift) PointNow(atom_movable am, double tick)
     {
         bool flies = _bodies.TryGetValue(am.dm_id, out Body b);
@@ -999,7 +1005,7 @@ public sealed partial class FlightSeam
             return b.Arc.At(tick);
         (double x, double y, double lift) = flies ? b.Arc.At(tick) : LiesAt(World.Current, am);
         if (!(am.loc is turf here && Dm.truthy(am.has_gravity(here))))
-            return (x, y, lift == 0 && !flies && am is not mob_living && am.dm_flight.IsNone ? HandPixels : lift);
+            return (x, y, lift == 0 && am is not mob_living && (am.dm_flight.IsNone || am.dm_flight.IsMoving) ? HandPixels : lift);
         bool own = !flies && LocomotionSeam.TryGetState(World.Current, am.dm_id, out _, out _); // (its height is over the level's floor already)
         return (x, y, own ? lift : lift + StairsLift(here, x, y));
     }

@@ -559,7 +559,8 @@ public partial class atom : datum, IDmAtom, IDmListOwner, IDmAppearance
 
     string IDmAtom.gender => gender;
 
-    int IDmAtom.dm_world_order => this is mob ? 0 : this is area ? 2 : this is turf ? 3 : 1;
+    // (a turf that nothing put on the map is in no world. BYOND has none; here it is found until the collector takes it, and a walk over the world must not hang on that)
+    int IDmAtom.dm_world_order => this is mob ? 0 : this is area ? 2 : this is turf tile ? tile.dm_on_grid ? 3 : -1 : 1;
 
     // ---- IDmAppearance (M2 contracts): the appearance vars above, read-only, for the server's appearance interning ----
 

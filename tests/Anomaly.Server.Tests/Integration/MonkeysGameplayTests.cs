@@ -106,11 +106,11 @@ public class MonkeysGameplayTests(ITestOutputHelper output)
         Assert.Contains("m_tail_monkey_default_BEHIND", icons);
         Assert.Contains("waiter", icons);
 
-        // the owner's report: he stayed the same picture from every side; an AI's mob has no capsule, it turns by its dir
+        // he shows another picture from each side: his body looks where it last walked, its dir is the nearest of the four
         p.Session.Poses.BeginFrame(replica.Tick, 0.05);
         ReplicaEntity punSeen = replica.Entities.Single(e => e.Id == pun.dm_id);
         Assert.True(p.Session.Poses.TryGetPose(punSeen, out RenderPose punPose));
-        Assert.Equal(Anomaly.Client.Shared.Icons.BillboardMath.YawOfDir(punPose.Dir), punPose.Yaw);
+        Assert.InRange((int)(sbyte)(byte)(punPose.Yaw - Anomaly.Client.Shared.Icons.BillboardMath.YawOfDir(punPose.Dir)), -32, 32);
         Assert.Equal(Anomaly.Client.Shared.Icons.ByondDir.South, Anomaly.Client.Shared.Icons.BillboardMath.ChooseDir(Anomaly.Client.Shared.Icons.BillboardMath.YawOfDir(Anomaly.Client.Shared.Icons.ByondDir.South), 10, 10, 10, 5, 4));
         Assert.Equal(Anomaly.Client.Shared.Icons.ByondDir.North, Anomaly.Client.Shared.Icons.BillboardMath.ChooseDir(Anomaly.Client.Shared.Icons.BillboardMath.YawOfDir(Anomaly.Client.Shared.Icons.ByondDir.South), 10, 10, 10, 15, 4));
 

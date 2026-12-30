@@ -90,6 +90,7 @@ public class PortableAtmosGameplayTests(ITestOutputHelper output)
             BootRuntimes = W.World.RuntimeErrorCount; // Meta's boot reaches code of later milestones (strict: false)
             W.World.RuntimeErrorSink = e => output.WriteLine("RUNTIME: " + e.Message.Split('\n')[0]);
             Z = In(W, () => (int)Me.z);
+            Reach.SetHand(W.World, 3f); // the machines' wind leaves him off the middle of his tile, up to a metre farther from the next machine
             using (W.World.Enter())
                 Waiting.NoSleep(Me.forceMove(locate(StandX, StandY, Z)));
         }
@@ -114,6 +115,7 @@ public class PortableAtmosGameplayTests(ITestOutputHelper output)
         {
             DropHeld(); // an empty hand opens the window, a tank in it would go into the machine
             Stand(); // the pump's suction pushes a man about the room
+            W.Run(5); // (his body slides back to where he was put)
             Assert.True(P.Session.Click(new ClickTarget(TargetKind.Entity, target.dm_id, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None));
             W.Run(Second);
             return Assert.Single(Replica.UiWindows.Tgui(), v => v.Interface == @interface);

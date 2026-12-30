@@ -101,9 +101,10 @@ public class M8xScenarioTests(ITestOutputHelper output)
         s.Key(KeybindingCode.DropItem);
 
         // --- 2. A cryoxadone beaker from the table into the cell
-        s.Place(alice, s.In(() => locate(80, 110, 1)));
+        s.Place(alice, s.In(() => locate(79, 110, 1)));
         s.Click(beaker);
         Assert.Same(beaker, s.Held());
+        s.Place(alice, s.In(() => locate(80, 110, 1)));
         s.Click(cell);
         Assert.Same(beaker, s.In(() => cell.beaker));
 

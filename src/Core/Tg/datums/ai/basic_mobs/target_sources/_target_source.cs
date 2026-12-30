@@ -65,6 +65,7 @@ public partial class datum_target_source_oview_typed_from_bb_key : datum_target_
 }
 
 /// Gathers nearby atoms via hearers() plus any hostile machines on the same z-level. (I should probably split out the hostile machine part but oh well)
+// DEVIATION(DV2029): and on the levels linked to it, where it sees them through an opening
 // tg: code/datums/ai/basic_mobs/target_sources/_target_source.dm:44
 public partial class datum_target_source_hearers : datum_target_source
 {
@@ -72,10 +73,9 @@ public partial class datum_target_source_hearers : datum_target_source
     public override object collect_candidates(mob_living pawn = null, datum_ai_controller controller = null, object range = null)
     {
         DmList candidates = Dm.sub(hearers(range, get_turf(pawn)), pawn) as DmList;
-        turf mob_turf = get_turf(pawn);
-        if (Dm.truthy(mob_turf?.z))
+        foreach (object level in Dm.each(SSmapping.get_connected_levels(get_turf(pawn))))
         {
-            foreach (atom hostile_machine in Dm.each_cast<atom>(GLOB.hostile_machines_by_z[mob_turf.z]))
+            foreach (atom hostile_machine in Dm.each_cast<atom>(GLOB.hostile_machines_by_z[level]))
             {
                 if (Dm.truthy(can_see(pawn, hostile_machine, range)))
                     Dm.append(ref candidates, hostile_machine);

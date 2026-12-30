@@ -120,6 +120,7 @@ public class AirlockCycleGameplayTests
         Assert.True(distro >= 50f, "the distro filled: " + distro);
 
         // Into the chamber. The client sees the outer doors' bolt lights and the pump off.
+        In(w, () => me.pressure_resistance = 1000); // (else the air that rushes out later slides him to the outer door, out of the inner one's reach)
         Put(w, me, 38, 119);
         List<string> outerSeen = States(replica, outer[0]);
         _output.WriteLine("the bolted outer door as the client sees it: " + string.Join(", ", outerSeen));

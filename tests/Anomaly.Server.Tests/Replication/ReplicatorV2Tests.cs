@@ -653,6 +653,23 @@ public class ReplicatorV2Tests
     }
 
     [Fact]
+    public void AVisualOnAnEntityGoesWithItAndSendsNoPlaceOfItsOwn()
+    {
+        V2Run run = V2Run.Quiet();
+        SessionView me = run.Connect("Me", NewMob(run, 4, 4));
+        mob_living_carbon_human h = run.In(() => Dm.@new<mob_living_carbon_human>(run.Turf(6, 6)));
+        run.Step();
+        ReplicaEntity[] eyelids = me.Replica.Entities.Where(e => e.VisHost == h.dm_id).ToArray();
+        Assert.Equal(2, eyelids.Length);
+        run.In(() => Waiting.NoSleep(h.forceMove(run.Turf(9, 7))));
+        run.Step();
+        List<EntityChange> sent = Wire.DecodeDelta(run.LastFrame).Changed;
+        Assert.Contains(sent, c => c.Id == h.dm_id && (c.Mask & NetField.X) != 0);
+        Assert.DoesNotContain(sent, c => eyelids.Any(e => e.Id == c.Id));
+        Assert.All(eyelids, e => Assert.Equal((9, 7, 1), (e.State.X, e.State.Y, e.State.Z)));
+    }
+
+    [Fact]
     public void TheFieldStampsTellWhenPosPostureAndAppearanceLastChanged()
     {
         V2Run run = V2Run.Quiet(sweepDivisor: 1, minSweep: 0);

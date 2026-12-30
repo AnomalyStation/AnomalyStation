@@ -71,6 +71,7 @@ public class BlobOvermindGameplayTests
         Do(w, () => Waiting.Detach(ruleset.prepare_for_role(ruleset.get_candidate_mind(ghost) as datum_mind)));
         w.Run(2 * Second);
         mob_eye_blob om = In(w, () => Dm.each<mob_eye_blob>(GLOB.overminds).Single());
+        Do(w, () => Waiting.NoSleep(om.set_strain(typeof(datum_blobstrain_reagent_cryogenic_poison)))); // (one whose tiles do not change places as they grow)
         Assert.True(In(w, () => Dm.@in(get_turf(om), GLOB.blobstart)), "the overmind starts at a blobstart");
         Assert.Equal(om.dm_id, blob.Session.Replica.OwnEntity);
         Assert.True(In(w, () => om.mind.has_antag_datum(typeof(datum_antagonist_blob)) != null));

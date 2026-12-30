@@ -89,6 +89,7 @@ public class MedicalShiftGameplayTests(ITestOutputHelper output)
         w.Run(5 * Second);
         mob_living_carbon_human worker = HeadsGameplayTests.LateJoin(w, me, job);
         mob_living_carbon_human patient = HeadsGameplayTests.LateJoin(w, bob, JOB_ASSISTANT);
+        Reach.SetHand(w.World, 3f); // (they work tile by tile: what lies on the next tile's floor or hangs on its far wall is just past a hand's 2 m)
         return (w, me, bob, worker, patient, texts);
     }
 

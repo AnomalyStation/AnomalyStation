@@ -56,7 +56,7 @@ public interface IDmAtom : IDmObject
 
     /// <summary>
     /// The atom's place in the world's order (<c>world.contents</c>, <c>for (x in world)</c>): 0 a mob, 1 another movable,
-    /// 2 an area, 3 a turf. OpenDream <c>AtomManager.EnumerateAtoms</c>: "Mobs + Other Movables + Areas + Turfs"; tg's
+    /// 2 an area, 3 a turf, -1 what is in no world (a turf that is not on the map). OpenDream <c>AtomManager.EnumerateAtoms</c>: "Mobs + Other Movables + Areas + Turfs"; tg's
     /// <c>SSatoms.InitializeAtoms</c> relies on it (objects are initialized before the turf whose <c>levelupdate</c> hides them).
     /// tg's <c>atom</c> implements it by its builtin type; another atom (a test fixture) counts as a movable.
     /// </summary>

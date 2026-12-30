@@ -472,7 +472,7 @@ public class HereticGameplayTests
         var cleaver = In(w, () =>
         {
             turf stand = get_turf(heretic);
-            turf spot = Dm.each<turf>(range(1, stand)).OrderBy(t => t.dm_id).First(t => t != stand && t is turf_open_floor && !Dm.truthy(t.density) && !Dm.each<mob>(t.contents).Any());
+            turf spot = Dm.each<turf>(range(1, stand)).OrderBy(t => t.dm_id).First(t => t != stand && (t.x == stand.x || t.y == stand.y) && t is turf_open_floor && !Dm.truthy(t.density) && !Dm.each<mob>(t.contents).Any());
             Waiting.NoSleep(crewman.forceMove(spot));
             Waiting.NoSleep(heretic.apply_damage(30, BRUTE, BODY_ZONE_CHEST));
             var made = Dm.@new<obj_item_knife_butcher_heretic>(stand);

@@ -339,6 +339,7 @@ public class M5ScenarioTests
         /// electronics' access set in its window; all into the backpack.</summary>
         public void TakeMaterials()
         {
+            Reach.SetHand(_w.World, 3f); // (the iron lies on the diagonal tile)
             Put(TableX - 1, TableY - 1);
             foreach (obj_item stack in new obj_item[]
             {
@@ -362,6 +363,7 @@ public class M5ScenarioTests
             Assert.Equal(new object[] { Defines.ACCESS_AUX_BASE }, In(() => Dm.each(_electronics.accesses).ToArray()));
             CloseWindow(window.Window);
             Stow(_pack);
+            Reach.SetHand(_w.World, Reach.DefaultHand);
             _out.WriteLine("the backpack: " + In(() => string.Join(", ", Dm.each_cast<obj_item>(_pack.contents).Select(i => (string)i.name))));
         }
 

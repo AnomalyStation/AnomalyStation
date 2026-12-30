@@ -121,6 +121,7 @@ public class ShieldGeneratorGameplayTests(ITestOutputHelper output)
         var w = new RealHeadlessWorld(new LoopbackOptions { Seed = seed, TimeoutSteps = 40000 },
             MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
         RealHeadlessWorld.Player p = w.Join("Engineer");
+        MetaServer.NoMice(w);
         var me = (mob_living_carbon_human)w.MobOf(p);
         var windows = new TguiWindows
         {
@@ -272,7 +273,8 @@ public class ShieldGeneratorGameplayTests(ITestOutputHelper output)
                 }
                 return found;
             });
-            Assert.Equal(3, walls.Count);
+            if (walls.Count != 3)
+                Assert.Fail(In(w, () => $"{walls.Count} walls between {a.x},{a.y} (active {a.active}, surplus {a.surplus()}) and {b.x},{b.y} (active {b.active}, surplus {b.surplus()})"));
             Assert.Equal((2f, 2f), In(w, () => (Dm.num(a.active), Dm.num(b.active))));
             Assert.Equal(("shield_wall_gen_on", "shield_wall_gen_on"), (IconOf(replica, a), IconOf(replica, b)));
             Assert.All(walls, wall => Assert.Equal("shieldwall", IconOf(replica, wall)));

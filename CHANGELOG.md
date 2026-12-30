@@ -19,6 +19,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The crosshair reaches as far as you see, on every level: anything in view can be examined, pointed at and aimed at.
 - The server runs steadier with many players: it clears its memory between ticks, not in the middle of them.
 - A server on Windows keeps time: its ticks begin when they are due, and clearing the memory slows them far less.
+- A full server sends each player about 3 KB a second less: people's eyelids no longer report every step.
 - Shots and thrown items hit what they visibly touch: they pass between a chair's legs, over a table or beside a locker, and hit its door.
 - Hands and weapons reach by real distance: 2 metres from the eye, 4 with a long weapon, through a hole in the floor too, never through glass.
 - Animals, monsters and bots walk smoothly like players, with bodies as wide as they look, and pets step out of your way.
@@ -73,6 +74,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - A flipped table is solid where you see its board: it stops shots, bodies and thrown items there, and the crosshair finds it there.
+- Mice gnaw through the power cables they sit on, as in the original, and most of them die of the shock.
 - Carps, ponies and other recoloured animals are hit where they are drawn, not in a box the size of a person around them.
 - Buttons and signs no longer hang in the gap between two windows that stand back to back.
 - A crowd that is hurt or gasps for air no longer makes the whole server stutter every two seconds.
@@ -85,6 +87,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - A server closes a second after `quit`, no longer after three quarters of a minute.
 - Every door lets you through the moment it opens, whoever opened it, without a jerk forward.
 - A flashlight on someone who stands on a crate or rides shines from the belt, no longer from the feet.
+- A blob's node keeps growing when it breaks a pipe that carries a gas meter, instead of stopping there for that moment.
 - The small steps beside a raised platform face it and lead up to it.
 - Creatures and bots notice what is right under them: a cleanbot cleans the spot it stands on.
 - Floating without gravity past a lattice, a wall or a floor's edge, with a jetpack or with a crate in tow, no longer jerks you back.

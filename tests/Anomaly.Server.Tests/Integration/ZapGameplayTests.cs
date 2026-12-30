@@ -165,7 +165,7 @@ public class ZapGameplayTests(ITestOutputHelper output)
         output.WriteLine($"{emitters.Count} emitters, {emitters.Count(e => In(w, () => Dm.truthy(e.welded)))} welded");
         obj_machinery_power_emitter emitter = emitters.First(e => In(w, () => Dm.truthy(e.welded) && e.powernet != null));
         datum_powernet net = In(w, () => (datum_powernet)emitter.powernet);
-        turf beside = In(w, () => Dm.each<turf>(orange(1, emitter)).First(t => Clear(t)));
+        turf beside = In(w, () => Dm.each<turf>(orange(1, emitter)).OrderBy(t => t.x != emitter.x && t.y != emitter.y).First(t => Clear(t)));
         obj_item_card_id card = null;
         In(w, () =>
         {

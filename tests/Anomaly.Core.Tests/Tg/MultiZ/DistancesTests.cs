@@ -204,6 +204,24 @@ public class DistancesTests(ITestOutputHelper output)
         r.AssertNoRuntimes();
     }
 
+    // tg's loudness falls steeply at the start (a third in the first tile), so where on the tile one stands must not count for the sounds one makes oneself.
+    [Fact]
+    public void OnesOwnSoundsAreAsLoudAnywhereOnTheTile()
+    {
+        const string bang = "sound/machines/airlock/airlock.ogg";
+        AudioRoom r = Room(20, 12, 1);
+        mob_living_carbon_human man = r.Join(6, 6, "Man");
+        foreach ((double x, double from, double loud) in new[] { (6.0, 6, 60), (6.4, 6, 60), (6.4, 9, 60 - Math.Pow(2.6 / 15, 1 / 2.5) * 55) })
+            r.In(() =>
+            {
+                Put(r.World, man, x, 6, 1);
+                r.Sounds.Heard.Clear();
+                playsound(locate((float)from, 6, 1), Dm.resource(bang), 60, FALSE);
+                Assert.Equal(loud, Assert.Single(r.Sounds.Of(man, bang)).Volume, 0.2);
+            });
+        r.AssertNoRuntimes();
+    }
+
     [Fact]
     public void SoundsThatGoThroughWallsGoThroughFloorsAndTheOthersThroughWhatIsOpen()
     {

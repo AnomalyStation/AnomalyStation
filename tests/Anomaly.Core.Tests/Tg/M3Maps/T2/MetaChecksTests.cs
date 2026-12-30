@@ -51,11 +51,13 @@ public class MetaChecksTests : IClassFixture<MetaWorldFixture>
     }
 
     // What the checked-in MetaStation has not of tg's map file, on purpose (D337: the owner's map patches, folded into the map on 2026-11-17): the
-    // table under the power monitoring console (DV365) and two start landmarks no one could walk out of (DV353). The map is edited in the map
-    // editor now: a thing of tg's that an edit takes away goes here, or these checks against tg's own file say so.
+    // table under the power monitoring console (DV365), two start landmarks no one could walk out of (DV353) and the second of two morgue trays
+    // on one tile. The map is edited in the map editor now: a thing of tg's that an edit takes away goes here, or these checks against tg's own
+    // file say so.
     private static readonly (string Type, int X, int Y)[] TakenAway =
     {
         ("/obj/structure/table", 220, 135), ("/obj/effect/landmark/start/hangover", 74, 139), ("/obj/effect/landmark/start/assistant", 75, 139),
+        ("/obj/structure/bodycontainer/morgue/beeper_off", 104, 83),
     };
 
     // ---- the cell-by-cell comparison with tg's own map file

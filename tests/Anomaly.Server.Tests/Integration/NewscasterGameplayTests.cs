@@ -30,8 +30,7 @@ public class NewscasterGameplayTests
         var caster = In(w, () =>
         {
             var c = Dm.each<obj_machinery_newscaster>(Dm.world).First(n => !Dm.truthy(Dm.bitand(n.machine_stat, Dm.bitor(NOPOWER, BROKEN))) && Dm.each<turf>(orange(1, n)).OfType<turf_open>().Any(t => !Dm.truthy(t.density)));
-            turf_open front = Dm.each<turf>(orange(1, c)).OfType<turf_open>().First(t => !Dm.truthy(t.density) && !Dm.truthy(Waiting.NoSleep(t.is_blocked_turf())));
-            Waiting.NoSleep(me.forceMove(front));
+            SecurityShiftGameplayTests.Put(me, c);
             return c;
         });
         Assert.True(In(w, () => GLOB.allCasters.len) > 50, "Meta's newscasters are live");

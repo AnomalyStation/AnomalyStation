@@ -60,6 +60,16 @@ internal static class MetaServer
                     select thing).ToList();
     }
 
+    /// <summary>Takes the mice off a station whose power a test measures: they gnaw at the cables they sit on, and a cut one splits the network.</summary>
+    internal static void NoMice(Anomaly.Server.Tests.Integration.RealHeadlessWorld w)
+    {
+        using (w.World.Enter())
+        {
+            foreach (var mouse in Anomaly.Core.DmShim.Dm.each<Anomaly.Core.Tg.mob_living_basic_mouse>(Anomaly.Core.DmShim.Dm.world).ToList())
+                Anomaly.Core.Tg.GlobalProcs.qdel(mouse);
+        }
+    }
+
     internal static void ClearAuxBase(Anomaly.Core.Kernel.World world)
     {
         using (world.Enter())

@@ -88,7 +88,7 @@ public class M5xScenarioTests
         // out through the zone's airlock (47,150) to the room south of it; the victim steps up beside the wall
         using (w.World.Enter())
         {
-            Waiting.NoSleep(me.forceMove(At(48, 148)));
+            Waiting.NoSleep(me.forceMove(At(46, 149))); // (the blast shakes who is within 8 tiles of it)
             Waiting.NoSleep(w.MobOf(victim).forceMove(At(WallX + 2, WallY)));
         }
         w.Run(12 * Second); // the 10 s fuse from the plant, the inputs of two players arriving a few ticks late

@@ -245,7 +245,8 @@ public partial class atom
     // tg: code/modules/antagonists/blob/blob_antag.dm:176
     public virtual object can_blob_attack()
     {
-        return Dm.num(!(HAS_TRAIT(this, TRAIT_MAGICALLY_PHASED)));
+        // (nor what went with the thing struck before it, a meter with its pipe: the error for striking it again would end the node's whole pulse, in tg only that blow)
+        return Dm.num(!(QDELETED(this) || HAS_TRAIT(this, TRAIT_MAGICALLY_PHASED)));
     }
 }
 

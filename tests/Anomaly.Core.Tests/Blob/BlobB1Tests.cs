@@ -622,6 +622,24 @@ public class BlobB1Tests
     }
 
     [Fact]
+    public void TheBlobGrowsOverAPipeThatTakesItsMeterAlong()
+    {
+        var (r, _) = Room(9120);
+        mob_eye_blob om = Overmind(r, 1, 1, typeof(datum_blobstrain_reagent_networked_fibers));
+        var b = Blob<obj_structure_blob_normal>(r, 8, 8, om);
+        var (pipe, meter) = r.In(() =>
+        {
+            var p = Dm.@new<obj_machinery_atmospherics_pipe_smart>(locate(9, 8, 1));
+            SSair.setup_template_machinery(Dm.list(p));
+            return (p, Dm.@new<obj_machinery_meter>(locate(9, 8, 1)));
+        });
+        r.In(() => Waiting.NoSleep(b.expand((turf)locate(9, 8, 1))));
+        Assert.True(r.In(() => QDELETED(pipe)), "the pipe");
+        Assert.True(r.In(() => QDELETED(meter)), "the meter");
+        AssertOnlyTheHolderlessReagentRuntime(r);
+    }
+
+    [Fact]
     public void TheRerollMenuOffersSixOfTheOtherStrains()
     {
         var (r, _) = Room(9121);

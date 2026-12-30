@@ -238,7 +238,7 @@ public class MedicineDeliveryGameplayTests(ITestOutputHelper output)
         w.Run(5);
         Assert.Same(pack, In(w, () => drip.reagent_container));
         // Bob beside both the drip and Alice (the needle comes out past one tile, iv_drip.dm:226)
-        Do(w, () => Waiting.NoSleep(bobMob.forceMove(Dm.each(orange(1, drip)).OfType<turf>().First(t => t != aliceMob.loc && Clear(t) && Dm.num(get_dist(t, aliceMob)) <= 1))));
+        Do(w, () => Waiting.NoSleep(bobMob.forceMove(Dm.each(orange(1, drip)).OfType<turf>().First(t => t != aliceMob.loc && Clear(t) && (t.x == aliceMob.x || t.y == aliceMob.y) && Dm.num(get_dist(t, aliceMob)) <= 1))));
         w.Run(Second);
         texts.Clear();
         Assert.True(alice.Session.Drop(new DragRelease(On(drip), On(bobMob), ClickButton.Left, ClickModifiers.None, 4)));

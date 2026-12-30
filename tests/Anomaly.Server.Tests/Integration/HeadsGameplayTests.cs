@@ -107,8 +107,7 @@ public class HeadsGameplayTests(ITestOutputHelper output)
             Assert.Contains(In(w, () => Dm.each_cast<atom>(safe.contents).ToList()), a => a is obj_item_card_id_advanced_gold_captains_spare);
             using (w.World.Enter())
             {
-                turf beside = Dm.each<turf>(orange(1, safe)).First(t => t is turf_open && !Dm.truthy(t.density) && !Dm.each_cast<atom>(t.contents).Any(a => Dm.truthy(a.density)));
-                Waiting.NoSleep(captain.forceMove(beside));
+                SecurityShiftGameplayTests.Put(captain, safe);
             }
             w.Run(Second);
             TguiWindows windows = WindowsOf(alice);

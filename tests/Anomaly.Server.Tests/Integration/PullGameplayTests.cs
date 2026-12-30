@@ -131,6 +131,7 @@ public class PullGameplayTests
         }
         w.Run(Second);
         float walk = In(w, () => Dm.num(me.cached_multiplicative_slowdown));
+        Reach.SetHand(w.World, 3f); // (the puller has stopped near the far side of his tile)
         Assert.True(p.Session.Click(them.dm_id, ClickButton.Left, ClickModifiers.Ctrl));
         w.Run(5);
         Assert.Same(them, In(w, () => me.pulling));

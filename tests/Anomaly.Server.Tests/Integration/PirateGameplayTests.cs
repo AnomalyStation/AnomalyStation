@@ -112,7 +112,7 @@ public class PirateGameplayTests
         Assert.NotNull(pad);
         Do(w, () => terminal.load_holding_facility = Dm.FALSE); // no hostage here: the test does not load the holding facility
         Do(w, () => Dm.@new<obj_item_holochip>(get_turf(pad), 250));
-        Do(w, () => Waiting.NoSleep(crewman.forceMove(Dm.each<turf>(orange(1, terminal)).OfType<turf_open>().First(t => !Dm.truthy(t.density) && t != pad.loc))));
+        Do(w, () => Waiting.NoSleep(crewman.forceMove(Dm.each<turf>(orange(1, terminal)).OfType<turf_open>().OrderBy(t => t.x != terminal.x && t.y != terminal.y).First(t => !Dm.truthy(t.density) && t != pad.loc))));
         w.Run(10);
         Assert.True(crew.Session.Click(CryoGameplayTests.On(terminal), ClickButton.Left, ClickModifiers.None));
         var windows = new TguiWindows { SendAct = (window, action, parameters) => crew.Session.UiAct(window, action, parameters), SendClose = window => crew.Session.UiClose(window) };
@@ -156,7 +156,7 @@ public class PirateGameplayTests
         var cannon = In(w, () =>
         {
             turf here = get_turf(me);
-            turf_open spot = Dm.each<turf>(orange(1, me)).OfType<turf_open>().First(t => !Dm.truthy(t.density) && !Dm.each<atom_movable>(t).Any(a => Dm.truthy(a.density)));
+            turf_open spot = Dm.each<turf>(orange(1, me)).OfType<turf_open>().OrderBy(t => t.x != me.x && t.y != me.y).First(t => !Dm.truthy(t.density) && !Dm.each<atom_movable>(t).Any(a => Dm.truthy(a.density)));
             var c = Dm.@new<obj_structure_cannon>(spot);
             Waiting.NoSleep(c.setDir(Dm.EAST));
             return c;

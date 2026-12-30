@@ -59,6 +59,7 @@ public class StackGameplayTests
         var me = (mob_living_carbon_human)w.MobOf(p);
         ReplicaWorld replica = p.Session.Replica;
         int z = In(w, () => (int)me.z);
+        Reach.SetHand(w.World, 3f); // (the iron lies on the diagonal tile)
         int bootRuntimes = w.World.RuntimeErrorCount;
         var heard = new List<SoundEvent>();
         replica.SoundsReceived += events => heard.AddRange(events);

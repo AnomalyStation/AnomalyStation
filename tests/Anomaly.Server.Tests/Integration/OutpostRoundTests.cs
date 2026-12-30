@@ -354,6 +354,7 @@ public class OutpostRoundTests(ITestOutputHelper output)
         WalkTo(w, player, 18, 37);
         WalkTo(w, player, 19, 37);
         Assert.Equal((19, 37, 3), Tile(w, rider));
+        Reach.SetHand(w.World, 3f); // (the panel hangs on the far wall of the cabin's other half)
         Assert.True(Click(w, player, panel));
         TguiWindow cabin = Window(WindowsOf(player), player.Session.Replica, "ElevatorPanel");
         Assert.NotNull(cabin);
@@ -581,6 +582,7 @@ public class OutpostRoundTests(ITestOutputHelper output)
         WalkTo(w, carol, 18, 37);
         WalkTo(w, carol, 19, 37);
         Assert.Equal((19, 37, 3), Tile(w, carolMob));
+        Reach.SetHand(w.World, 3f); // (the panel hangs on the far wall of the cabin's other half)
         Click(w, carol, panel);
         TguiWindow cabin = Window(WindowsOf(carol), carol.Session.Replica, "ElevatorPanel");
         Assert.NotNull(cabin);

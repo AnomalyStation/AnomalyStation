@@ -30,7 +30,7 @@ public class MarketGameplayTests
 
     private static void StandBy(RealHeadlessWorld w, mob_living_carbon_human me, atom target) => In(w, () =>
     {
-        turf_open front = Dm.each<turf>(orange(1, target)).OfType<turf_open>().First(x => !Dm.truthy(x.density) && !Dm.truthy(Waiting.NoSleep(x.is_blocked_turf())));
+        turf_open front = Dm.each<turf>(orange(1, target)).OfType<turf_open>().OrderBy(x => x.x != target.x && x.y != target.y).First(x => !Dm.truthy(x.density) && !Dm.truthy(Waiting.NoSleep(x.is_blocked_turf())));
         Waiting.NoSleep(me.forceMove(front));
         return 0;
     });

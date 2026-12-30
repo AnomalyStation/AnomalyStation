@@ -67,8 +67,9 @@ public class ExtinguisherCabinetGameplayTests
         Assert.Same(stored, In(w, () => cabinet.stored_extinguisher));
         Assert.Null(In(w, () => me.get_active_held_item()));
 
-        // Again from the tile beside, with the safety off (Z, attack_self): the cabinet's item_interaction still comes before the spray.
-        turf beside = In(w, () => Dm.each_cast<turf>(Builtins.orange(1, cabinet.loc)).OfType<turf_open>().First(t => !Dm.truthy(t.density) && Dm.each_cast<atom>(t.contents).All(a => !Dm.truthy(a.density))));
+        // Again from the next tile along the wall, with the safety off (Z, attack_self): the cabinet's item_interaction still comes before the spray.
+        turf beside = In(w, () => (turf)Builtins.get_step(cabinet, Dm.turn(cabinet.dir, 90)));
+        Assert.True(In(w, () => SecurityShiftGameplayTests.Clear(beside)));
         In(w, () => Waiting.NoSleep(me.forceMove(beside)));
         w.Run(Second);
         Assert.True(p.Session.Click(cabinet.dm_id, ClickButton.Left, ClickModifiers.None));

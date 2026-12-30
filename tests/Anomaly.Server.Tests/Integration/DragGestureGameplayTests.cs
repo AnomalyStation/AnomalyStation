@@ -98,6 +98,7 @@ public class DragGestureGameplayTests(ITestOutputHelper output)
         RealHeadlessWorld.Player p = w.Join("Medic");
         var me = (mob_living_carbon_human)w.MobOf(p);
         int z = In(w, () => (int)me.z);
+        Reach.SetHand(w.World, 3f); // (the chair stands on the diagonal tile)
         int bootRuntimes = w.World.RuntimeErrorCount; // Meta's boot reaches code of later milestones (strict: false)
         var texts = new List<ServerText>();
         p.Client.ServerTextReceived += texts.Add;

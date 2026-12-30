@@ -56,6 +56,7 @@ public class WaterRoundTripGameplayTests(ITestOutputHelper output)
             W = new RealHeadlessWorld(new LoopbackOptions { Seed = seed, TimeoutSteps = 60000 },
                 MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
             P = W.Join("Janitor");
+            Reach.SetHand(W.World, 3f); // (he works on puddles and machines of the tiles around him)
             Windows = new TguiWindows
             {
                 SendAct = (window, action, parameters) => P.Session.UiAct(window, action, parameters),

@@ -210,6 +210,13 @@ public class BlobGameplayTests
 
         // A lit welder: burn damage and the welder sound.
         (obj_structure_blob burnt, turf burnSpot) = Reachable(w, replica, om, me, hit);
+        if (burnt == null)
+            In(w, () => Waiting.NoSleep(me.forceMove(watch))); // (out of its growth's way until there is one)
+        for (int i = 0; i < 120 && burnt == null; i++)
+        {
+            w.Run(Second);
+            (burnt, burnSpot) = Reachable(w, replica, om, me, hit);
+        }
         Assert.NotNull(burnt);
         In(w, () => Waiting.NoSleep(me.forceMove(burnSpot)));
         var welder = (obj_item_weldingtool)Hand(w, me, "/obj/item/weldingtool");

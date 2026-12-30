@@ -81,7 +81,7 @@ public class UrcRotGameplayTests(ITestOutputHelper output)
                 ?? Dm.@new<obj_structure_closet>(locate(150, 106, 1));
             output.WriteLine($"scrubbers and vents in the closet: {Closet().Sum(t => Dm.each<obj_machinery_atmospherics_components_unary>(t.contents).Count())}");
             // the player stands on an open floor beside the locker, the monkey dies at the player's feet
-            turf stand = Dm.each<turf>(orange(1, locker.loc)).OfType<turf_open_floor>().First(t => Closet().Contains(t) && !Dm.truthy(Waiting.NoSleep(t.is_blocked_turf(Dm.TRUE))));
+            turf stand = Dm.each<turf>(orange(1, locker.loc)).OfType<turf_open_floor>().OrderBy(t => t.x != locker.x && t.y != locker.y).First(t => Closet().Contains(t) && !Dm.truthy(Waiting.NoSleep(t.is_blocked_turf(Dm.TRUE))));
             Waiting.NoSleep(me.forceMove(stand));
             monkey = Dm.@new<mob_living_carbon_human_species_monkey>(stand);
             Waiting.NoSleep(monkey.death());

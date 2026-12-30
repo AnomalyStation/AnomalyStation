@@ -136,7 +136,7 @@ public class SiliconShiftGameplayTests(ITestOutputHelper output)
         // Bob, hurt, scanned: the analyzer's report in Alice's chat
         Do(w, () =>
         {
-            Put(borg, Next(customer));
+            Put(borg, Dm.each<turf>(orange(1, customer)).First(t => (t.x == customer.x || t.y == customer.y) && Clear(t) && Dm.truthy(Waiting.NoSleep(customer.Adjacent(t))))); // (aslant he is out of its reach)
             Waiting.NoSleep(customer.take_bodypart_damage(20));
         });
         w.Run(Second / 2);

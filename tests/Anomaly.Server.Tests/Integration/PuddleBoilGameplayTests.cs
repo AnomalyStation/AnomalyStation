@@ -196,6 +196,7 @@ public class PuddleBoilGameplayTests
             Waiting.NoSleep(Holder(glass).add_reagent(typeof(datum_reagent_water), 15));
             Waiting.NoSleep(Holder(glass).add_reagent(typeof(datum_reagent_consumable_ethanol_vodka), 15));
             beaker = Dm.@new<obj_item_reagent_containers_cup_beaker>(Assert.IsAssignableFrom<turf_open_floor>(locate(148, 108, 1))); // no solid thing stands there
+            Reach.SetHand(c.World.World, 3f); // (on the floor of the diagonal tile)
             Waiting.NoSleep(Holder(beaker).add_reagent(typeof(datum_reagent_water), 30));
         }
         c.LitWelder();

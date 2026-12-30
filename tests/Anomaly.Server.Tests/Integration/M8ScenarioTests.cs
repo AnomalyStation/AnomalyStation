@@ -145,6 +145,7 @@ public class M8ScenarioTests(ITestOutputHelper output)
         s.Alice = s.Join("Alice");
         s.Bob = s.Join("Bob");
         s.Carol = s.Join("Carol");
+        Reach.SetHand(s.W.World, 3f); // (they work tile by tile, over counters and on people on the diagonal tiles, which are just past a hand's 2 m)
         s.Run(1);
         s.BootRuntimes = s.W.World.RuntimeErrorCount; // Meta's boot reaches code of later milestones (strict: false)
         Action<Exception> previous = s.W.World.RuntimeErrorSink;
@@ -202,17 +203,33 @@ public class M8ScenarioTests(ITestOutputHelper output)
                     s.Place(alice, s.In(() => get_step(windoor, windoor.dir) as turf));
                     s.Click(windoor, seconds: 1.5f);
                     Assert.False(s.In(() => Dm.truthy(windoor.density)), "the windoor opens for the paramedic");
-                    if (reached = s.In(() => Dm.truthy(Waiting.NoSleep(alice.Mob.Adjacent(thing)))))
+                    StepUp(windoor.x - alice.Mob.x, windoor.y - alice.Mob.y);
+                    if (reached = Reaches())
                         break;
                 }
                 Assert.True(reached, "she reaches over the counter");
             }
             else
+            {
                 s.Place(alice, stand);
+                if (!Reaches())
+                    StepUp(0, thing.y - stand.y);
+            }
             s.Run(1);
             s.Click(thing);
             Assert.Same(thing, s.Held());
             s.Place(alice, s.Station);
+
+            bool Reaches() => s.In(() => Dm.truthy(Waiting.NoSleep(alice.Mob.Adjacent(thing))));
+
+            // up to the counter: past the end of the next pane, which is in a hand's way from the middle of the tile
+            void StepUp(double east, double north)
+            {
+                (alice.P.Yaw, alice.P.Keys) = (Math.Atan2(-east, north), MoveKeys.Forward);
+                s.W.Run(4);
+                alice.P.Keys = MoveKeys.None;
+                s.W.Run(1);
+            }
         }
 
         Fetch(s.Defib);
@@ -245,6 +262,7 @@ public class M8ScenarioTests(ITestOutputHelper output)
         if (!s.In(() => Dm.truthy(Dm.@in(s.Alice.Mob, kit.atom_storage.is_using))))
             s.ClickScreen(kit);
         T item = s.In(() => Dm.each(kit.contents).OfType<T>().Where(i => i.GetType() == typeof(T)).OrderBy(i => i.dm_id).First());
+        s.Run(0.2f); // (a treatment's cooldown of 0.8 s may just have a tick left)
         s.ClickScreen(item);
         Assert.Same(item, s.Held());
         return item;

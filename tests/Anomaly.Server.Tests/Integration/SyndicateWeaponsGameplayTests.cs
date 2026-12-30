@@ -60,10 +60,7 @@ public class SyndicateWeaponsGameplayTests(ITestOutputHelper output)
         Action<Exception> previous = w.World.RuntimeErrorSink;
         w.World.RuntimeErrorSink = e =>
         {
-            // tg's own runtime of a loose item that drifts off the arrivals shuttle into hyperspace: shuttle_cling's launch_very_hard throws it
-            // off inside Initialize (shuttle_cling.dm:48, :80), and the component, deleted by the throw's first step, is updated once more (:50)
-            if (!e.ToString().Contains("datum_component_shuttle_cling", StringComparison.Ordinal))
-                runtimes.Add(e.ToString());
+            runtimes.Add(e.ToString());
             previous?.Invoke(e);
         };
 

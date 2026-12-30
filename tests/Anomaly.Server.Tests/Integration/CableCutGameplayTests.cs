@@ -97,6 +97,7 @@ public class CableCutGameplayTests(ITestOutputHelper output)
         obj_structure_cable west = In(w, () => Dm.locate<obj_structure_cable>(locate(x - 1, y, z)));
         obj_structure_cable east = In(w, () => Dm.locate<obj_structure_cable>(locate(x + 1, y, z)));
         datum_powernet grid = In(w, () => cable.powernet);
+        Reach.SetHand(w.World, 3f); // (the piece that the cut leaves lies on the floor of the next tile)
         output.WriteLine($"the cable at {x},{y} in {In(w, () => Dm.str(((area)get_area(cable)).name))}: its network has {In(w, () => grid.cables.len)} cables and {In(w, () => grid.nodes.len)} machines");
         In(w, () => Waiting.NoSleep(me.forceMove(locate(x, y + 1, z))));
         var cutters = In(w, () => Dm.@new<obj_item_wirecutters>(me.loc));

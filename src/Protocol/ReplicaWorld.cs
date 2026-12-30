@@ -565,8 +565,21 @@ public sealed partial class ReplicaEntity
     /// <summary>The DM type path (from the type table).</summary>
     public string TypePath => _typePath;
 
-    /// <summary>The newest values of every field.</summary>
-    public EntityState State => _state;
+    /// <summary>The newest values of every field. A visual on an entity (<see cref="VisHost"/>) is where that entity is.</summary>
+    public EntityState State => _state.VisHost == 0 ? _state : OnHost();
+
+    // Version 140: a change never tells the place of a visual on an entity, only that of the entity.
+    private EntityState OnHost()
+    {
+        if (!_world.TryGet(_state.VisHost, out ReplicaEntity host))
+            return _state;
+        ref readonly EntityState at = ref host._state;
+        return _state with
+        {
+            X = at.X, Y = at.Y, Z = at.Z, LastMoveTick = at.LastMoveTick,
+            PosX = at.X * MotionMath.SubunitsPerTile, PosY = at.Y * MotionMath.SubunitsPerTile,
+        };
+    }
 
     /// <summary>True for the connection's own mob (<see cref="NetField.OwnMob"/>).</summary>
     public bool IsOwn => _world.OwnEntity == _state.Id;

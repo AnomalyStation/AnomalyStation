@@ -150,7 +150,7 @@ public class SupermatterGameplayTests(ITestOutputHelper output)
 
         // the engine's emitters: the welded ones on the grid aim at the crystal; the engineer's hand turns each on
         List<obj_machinery_power_emitter> emitters = In(w, () => Dm.each<obj_machinery_power_emitter>(Dm.world)
-            .Where(e => Dm.truthy(e.welded) && e.powernet != null && get_dist(e, sm) <= 8).ToList());
+            .Where(e => Dm.truthy(e.welded) && e.powernet != null && e.z == sm.z && Math.Abs(e.x - sm.x) <= 8 && Math.Abs(e.y - sm.y) <= 8).ToList());
         output.WriteLine($"{emitters.Count} welded emitters by the crystal: {string.Join(", ", emitters.Select(e => In(w, () => $"{e.x},{e.y} facing {e.dir}")))}");
         Assert.NotEmpty(emitters);
         foreach (var emitter in emitters)

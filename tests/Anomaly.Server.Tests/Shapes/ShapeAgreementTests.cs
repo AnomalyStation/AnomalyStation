@@ -75,6 +75,8 @@ public class ShapeAgreementTests(ITestOutputHelper output)
         w.Run(100); // (airlocks shut again, the round goes on)
         Assert.Equal([], Stale(w.World));
         List<string> others = BoxCollisionGameplayTests.Different(w, replica); // and the client's body collides with the same boxes
+        w.Run(5);
+        others = others.Intersect(BoxCollisionGameplayTests.Different(w, replica)).ToList(); // (the client is a tick behind: a rock that was dug through just now is no difference)
         Assert.True(others.Count == 0, string.Join(Environment.NewLine, others));
     }
 

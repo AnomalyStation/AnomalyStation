@@ -122,6 +122,7 @@ public class StripGameplayTests(ITestOutputHelper output)
         var aliceMob = (mob_living_carbon_human)w.MobOf(alice);
         var bobMob = (mob_living_carbon_human)w.MobOf(bob);
         var carolMob = (mob_living_carbon_human)w.MobOf(carol);
+        Reach.SetHand(w.World, 3f); // (his shoes come to lie on the next tile's floor)
         ReplicaWorld seenByAlice = alice.Session.Replica;
         var aliceTexts = new List<ServerText>();
         var bobTexts = new List<ServerText>();
@@ -142,13 +143,14 @@ public class StripGameplayTests(ITestOutputHelper output)
         string aliceName = In(w, () => aliceMob.name), bobName = In(w, () => bobMob.name); // the round names the mobs, not the players
 
         // the three stand in the medbay lobby (the chairs' room): Alice and Bob side by side, Carol next to them
-        List<turf> tiles = OpenTiles(w, 94, 104, z, 4);
+        List<turf> tiles = OpenTiles(w, 94, 104, z, 9);
         Assert.True(tiles.Count >= 3);
         Do(w, () =>
         {
-            Waiting.NoSleep(aliceMob.forceMove(tiles[0]));
-            Waiting.NoSleep(bobMob.forceMove(tiles[1]));
-            Waiting.NoSleep(carolMob.forceMove(tiles[2]));
+            turf hers = tiles[0], his = tiles.First(t => Math.Abs(t.x - hers.x) + Math.Abs(t.y - hers.y) == 1); // (aslant he is out of a hand's reach)
+            Waiting.NoSleep(aliceMob.forceMove(hers));
+            Waiting.NoSleep(bobMob.forceMove(his));
+            Waiting.NoSleep(carolMob.forceMove(tiles.First(t => t != hers && t != his)));
         });
         w.Run(Second);
 

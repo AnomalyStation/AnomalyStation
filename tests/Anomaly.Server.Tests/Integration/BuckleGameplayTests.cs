@@ -81,6 +81,7 @@ public class BuckleGameplayTests(ITestOutputHelper output)
         var me = (mob_living_carbon_human)w.MobOf(medic);
         var him = (mob_living_carbon_human)w.MobOf(friend);
         int z = In(w, () => (int)me.z);
+        Reach.SetHand(w.World, 3f); // (chair and bed stand on the medic's diagonal tile)
         int bootRuntimes = w.World.RuntimeErrorCount; // Meta's boot reaches code of later milestones (strict: false)
         var told = new List<string>();
         friend.Client.ServerTextReceived += t => told.Add(t.Html);

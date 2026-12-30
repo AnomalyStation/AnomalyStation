@@ -370,8 +370,8 @@ public sealed partial class FlightSeam
                 (body.Bridging, am.inertia_moving) = (false, inertia);
             }
         }
-        if (!Drives(body))
-            return false; // (it was thrown by what it met)
+        if (!Drives(body) || Dm.truthy(am.throwing))
+            return false; // (what it came to threw it)
         if (QDELETED(am) || am.loc is not turf now)
         {
             Drop(body);

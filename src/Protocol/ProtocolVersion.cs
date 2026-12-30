@@ -323,7 +323,9 @@ public static class ProtocolVersion
     /// client shows its own shots at the press; and the own drift is told in 1/16 subunit a tick (<see cref="Anomaly.Core.Motion.MotionState.Fraction"/>).
     /// Version 139 (docs/ai/specs/protocol.md section 143; no new messages): that height by nature and in whole subunits up to 8 m, two bytes; both sides work out how much smaller
     /// the body is under a low ceiling (<see cref="Anomaly.Core.Motion.MotionStep.SizeAt"/>).
-    public const ushort Current = 139;
+    /// Version 140 (docs/ai/specs/protocol.md section 144; no new bytes): a visual on an entity (<see cref="NetField.VisHost"/>) is where that entity is, and a change no longer tells its place.
+    /// Version 141 (docs/ai/specs/protocol.md section 145; no new bytes): the first number with both 138 and 139 to 140, which were made side by side.
+    public const ushort Current = 141;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

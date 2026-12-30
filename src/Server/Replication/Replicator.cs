@@ -895,6 +895,7 @@ public sealed partial class Replicator : IReplicator
         {
             s.VisHost = visHost;
             mask |= NetField.VisHost;
+            if (visHost == 0) mask |= Position | NetField.LastMoveTick; // version 140: on an entity it was where that one is
         }
         int oldX = s.X, oldY = s.Y, oldZ = s.Z;
         int x = (int)on.x, y = (int)on.y, z = (int)on.z;
@@ -1162,8 +1163,9 @@ public sealed partial class Replicator : IReplicator
 
         for (int i = 0; i < StampCount; i++)
             if ((stamped & ChangeableOrder[i]) != 0) s.ChangedAt[i] = tick;
-        if (mask == NetField.None) return stamped; // version 42: only the position or yaw changed, which the Motion carries
         if ((mask & Position) != 0) NoteMoved(ref s); // M10 slice C
+        if (s.VisHost != 0) mask &= ~(Position | NetField.LastMoveTick); // version 140: a visual on an entity is where that one is, whose own change says so
+        if (mask == NetField.None) return stamped; // version 42: only the position or yaw changed, which the Motion carries
         EntityChange record = new EntityChange
         {
             Id = id,

@@ -1178,7 +1178,7 @@ tg shows a brief image over an atom with `/atom/proc/flick_overlay_view` (`__HEL
 `/atom/movable/flick_visual` takes the image's appearance (its icon, state, layer, plane, pixel offsets, transform, flags), joins
 the atom's `vis_contents` and is deleted after the duration (`QDEL_IN_CLIENT_TIME`); the callers often `animate()` it. BYOND draws a
 `vis_contents` object at its holder, for every viewer of the holder. Such a visual is an **entity** of the wire: its record and changes
-carry the ordinary fields (its Type is `/atom/movable/flick_visual`; X, Y, Z are its host's turf; Appearance, Flick and Animation its own)
+carry the ordinary fields (its Type is `/atom/movable/flick_visual`; X, Y, Z are its host's turf, in changes only on a turf since version 140; Appearance, Flick and Animation its own)
 and the new field VisHost: the id of the entity it is drawn on, or 0 for the turf at its X, Y, Z.
 
 ```
@@ -4418,6 +4418,15 @@ No new messages. The height of version 137 is the one by nature now, under an op
 
 Tests: `Protocol/ProtocolV137Tests`, `Integration/BodySizeGameplayTests`, `Motion/BodySizeTests` (core), `Tg/M2Locomotion/Creatures/CreatureSizeTests` (core).
 
+## 144. Version 140 (a visual on an entity is where that entity is)
+
+No new messages and no new bytes. A person's two eyelids are visuals on that person (section 19) for as long as they live, and each sent its new tile with every step: about 3 of the 22 KB a second that
+a player of a full server got.
+
+- **A change of a visual whose host is an entity** never has X, Y, Z or LastMoveTick: the reader takes those of the host (`ReplicaEntity.State`). A record (a spawn, a Snapshot) still has them.
+- **A change that puts a visual onto a turf** (`VisHost` 0) has all four.
+
+Tests: `Protocol/VisHostCodecTests`, `Integration/FlickVisualReplicationTests`.
 
 
 
@@ -4459,7 +4468,7 @@ Tests: `Protocol/ProtocolV137Tests`, `Integration/BodySizeGameplayTests`, `Motio
 
 
 
+## 145. Version 141 (138 and 140 in one build)
 
-
-
-
+No new messages and no new bytes. Version 138 was made on a branch of its own beside 136 to 140, so builds of those numbers without `GunReady` and the drift in 1/16 subunit went out for play tests. 141 is the
+first number that always has everything above.

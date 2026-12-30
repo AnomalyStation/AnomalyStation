@@ -56,7 +56,7 @@ public class ProjectileGameplayTests(ITestOutputHelper output)
             && Clear(get_step(e, e.dir)) && Clear(get_step(get_step(e, e.dir), e.dir))));
         datum_powernet net = In(w, () => (datum_powernet)emitter.powernet);
         turf front = In(w, () => get_step(get_step(emitter, emitter.dir), emitter.dir));
-        turf beside = In(w, () => Dm.each<turf>(orange(1, emitter)).First(t => Clear(t) && get_dist(t, front) > 1 && t != get_step(emitter, emitter.dir)));
+        turf beside = In(w, () => Dm.each<turf>(orange(1, emitter)).OrderBy(t => t.x != emitter.x && t.y != emitter.y).First(t => Clear(t) && get_dist(t, front) > 1 && t != get_step(emitter, emitter.dir)));
         mob_living_carbon_human victim = null;
         In(w, () =>
         {

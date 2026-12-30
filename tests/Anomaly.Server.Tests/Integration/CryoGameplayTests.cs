@@ -155,6 +155,8 @@ public class CryoGameplayTests(ITestOutputHelper output)
         Assert.Equal("mask_bg", StateOf(seenByAlice, occupantSeen.Id));
         Assert.DoesNotContain("mask_bg", States(seenByAlice, seenByAlice.Entities.First(e => e.Id == cell.dm_id).State.Appearance)); // not twice in the cell's picture
 
+        Reach.SetHand(w.World, 3f); // (the canister and the freezer stand on the doctor's diagonal tiles)
+
         // 1. the doctor wrenches the canister at 81,107 onto its port (portable_atmospherics.dm:280)
         Do(w, () => Waiting.NoSleep(aliceMob.forceMove(locate(80, 108, 1))));
         w.Run(Second / 2);
@@ -184,11 +186,13 @@ public class CryoGameplayTests(ITestOutputHelper output)
         w.Run(5);
 
         // 3. a cryoxadone beaker from the table at 79,111 into the cell by a click
-        Do(w, () => Waiting.NoSleep(aliceMob.forceMove(locate(80, 110, 1))));
+        Do(w, () => Waiting.NoSleep(aliceMob.forceMove(locate(79, 110, 1))));
         w.Run(Second / 2);
         Assert.True(alice.Session.Click(On(beaker), ClickButton.Left, ClickModifiers.None));
         w.Run(5);
         Assert.Same(aliceMob, In(w, () => beaker.loc));
+        Do(w, () => Waiting.NoSleep(aliceMob.forceMove(locate(80, 110, 1))));
+        w.Run(Second / 2);
         Assert.True(alice.Session.Click(On(cell), ClickButton.Left, ClickModifiers.None));
         w.Run(5);
         Assert.Same(beaker, In(w, () => cell.beaker));
@@ -317,6 +321,7 @@ public class CryoGameplayTests(ITestOutputHelper output)
 
         // 10. Bob opens the cell by an alt-click (she steps out onto its tile) and shuts it again: it takes the one standing in it (close_machine)
         Do(w, () => Waiting.NoSleep(bobMob.forceMove(locate(81, 110, 1))));
+        w.Run(5); // (his body slides over from the tile beside)
         Do(w, () => bobMob.next_click = -1);
         Assert.True(bob.Session.Click(On(cell), ClickButton.Left, ClickModifiers.Alt));
         // The tick Bob's alt-click takes effect on depends on where the subsystems' fires fall (it has been seen 11 ticks

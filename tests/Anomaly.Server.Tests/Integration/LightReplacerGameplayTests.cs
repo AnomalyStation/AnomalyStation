@@ -100,12 +100,14 @@ public class LightReplacerGameplayTests(ITestOutputHelper output)
         for (int i = 0; i < 2; i++)
         {
             var shard = In(w, () => Dm.@new<obj_item_shard>(me.loc));
+            w.Run(2); // (one clicks on what one sees)
             Assert.True(p.Session.Click(shard.dm_id, ClickButton.Left, ClickModifiers.None));
             w.Run(Second);
         }
         In(w, () => Assert.Equal((7f, 3f), (lr.uses, lr.bulb_shards)));
         Assert.DoesNotContain(heard, e => e.File == "sound/machines/ding.ogg");
         var last = In(w, () => Dm.@new<obj_item_shard>(me.loc));
+        w.Run(2);
         Assert.True(p.Session.Click(last.dm_id, ClickButton.Left, ClickModifiers.None));
         w.Run(Second);
         In(w, () => Assert.Equal((8f, 0f), (lr.uses, lr.bulb_shards)));

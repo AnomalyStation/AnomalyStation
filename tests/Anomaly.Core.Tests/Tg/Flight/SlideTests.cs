@@ -255,6 +255,32 @@ public class SlideTests
     [InlineData("item")]
     [InlineData("locker")]
     [InlineData("girder")]
+    public void What_the_wind_blows_into_hyperspace_flies_back_in_an_arc_time_and_again(string what)
+    {
+        var r = new T2Room(4541);
+        r.In(() => Waiting.NoSleep(((turf)locate(4, 8, 1)).ChangeTurf(typeof(turf_open_space_transit_west)))); // it throws things east
+        atom_movable thing = what == "item" ? HandsTests.Item(r, 7, 8, "paper")
+            : r.In(() => what == "locker" ? (atom_movable)Dm.@new<obj_structure_closet>(locate(7, 8, 1)) : Dm.@new<obj_structure_girder>(locate(7, 8, 1)));
+        r.In(() => thing.anchored = FALSE);
+        int back = 0;
+        bool flew = false;
+        List<(double X, double Y)> way = Track(r, thing, 300, _ =>
+        {
+            Blow(r.World, WEST, Row);
+            back += thing.throwing != null && !flew ? 1 : 0;
+            flew = thing.throwing != null;
+        });
+        string all = string.Join(" ", way.Select(p => $"{p.X:0.00},{p.Y:0.00}"));
+        Assert.True(way.Skip(60).All(p => p.X is > 4.3 and < 7 && Math.Abs(p.Y - 8) < 0.1), all); // never out there, nor far in
+        Assert.True(way.Zip(way.Skip(1), Pace).Max() < 0.25, all);
+        Assert.InRange(back, 7, 12); // (each time it flies for nine ticks, and the wind takes twenty to bring it to the edge again)
+        r.AssertNoRuntimes();
+    }
+
+    [Theory]
+    [InlineData("item")]
+    [InlineData("locker")]
+    [InlineData("girder")]
     public void A_pull_carries_a_thing_without_a_pause_between_its_steps(string what)
     {
         var r = new T2Room(4505);

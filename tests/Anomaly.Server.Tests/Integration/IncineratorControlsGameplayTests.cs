@@ -129,6 +129,7 @@ public class IncineratorControlsGameplayTests(ITestOutputHelper output)
         Assert.Equal(("Interior Airlock Open", "Open"), (ByKey(content, "status").Text, ByKey(content, "interior").Text));
 
         // into the chamber, and from inside: "Cycle to Exterior Airlock"
+        Reach.SetHand(w.World, 4f); // (the console hangs on the room's side of the wall, further from the chamber's middle than a hand's 2 m; in there one presses the sensor)
         Put(w, me, chamber);
         content = Shown(windows, replica, window.Window);
         Assert.NotNull(content); // the window stays open beside the console

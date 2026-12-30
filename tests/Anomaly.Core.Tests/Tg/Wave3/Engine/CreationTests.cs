@@ -322,6 +322,9 @@ public class CreationTests
             Assert.Equal("loc=null xyz=0,0,0", EngineTrace.Where(in_box));
             Assert.IsType<turf_test_engine_floor>(locate(1, 1, 1));
             Assert.Null(get_turf(loose));
+            // Nor is it in the world: whether a walk over the world (SSatoms sets up what it finds) met it would hang on when the collector ran.
+            Assert.Equal(new[] { locate(1, 1, 1) }, Dm.each<turf>(Dm.world).ToArray());
+            Assert.DoesNotContain(loose, Items(Dm.world.contents));
         }
     }
 }

@@ -1,6 +1,8 @@
+using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Tgui;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
 using Anomaly.Core.Tg;
 using Anomaly.Net;
 using Anomaly.Protocol;
@@ -99,6 +101,7 @@ public class TguiGameplayTests
         Assert.Equal(1000f, In(w, () => canister.release_pressure));
         Assert.Equal(1000, replica.UiWindows[window.Window].Merged.Num("releasePressure"));
 
+        In(w, () => canister.pressure_resistance = 1e6f); // (its own gale would blow it in between the other canisters)
         float roomBefore = TurfPressure(w, 156, 125, z);
         Shown(windows, replica, window.Window).Walk().Single(n => n.Key == "valve").OnClick();
         w.Run(5 * Second);
@@ -111,20 +114,29 @@ public class TguiGameplayTests
         Assert.True(roomAfter > roomBefore + 1, $"the gas rises: {roomBefore} -> {roomAfter}");
         Assert.True(data.Num("tankPressure") < tankStart, "SStgui sends the falling tank pressure");
 
-        // The released gas pushes the player off (tg's pressure difference movement): they step back beside the canister and press
-        // the valve button as soon as the window takes input again, as a player fighting the wind would.
+        // The released gas pushes the player off (tg's pressure difference movement): they come back beside the canister, walk against the wind and press
+        // the valve button as soon as the window takes input again.
         _output.WriteLine($"the player after the release: {In(w, () => me.x)},{In(w, () => me.y)}");
+        void Hold()
+        {
+            MotionState at = p.Session.Prediction.Predicted;
+            (double dx, double dy) = (156 - at.X / 256.0, 126 - at.Y / 256.0);
+            (p.Yaw, p.Keys) = (Math.Atan2(-dx, dy), dx * dx + dy * dy > 0.15 * 0.15 ? MoveKeys.Forward : MoveKeys.None);
+            w.Run(1);
+        }
         for (int attempt = 0; attempt < 10 && In(w, () => Dm.truthy(canister.valve_open)); attempt++)
         {
             using (w.World.Enter())
                 Waiting.NoSleep(me.forceMove(Builtins.locate(156, 126, z)));
             for (int t = 0; t < 2 * Second && replica.UiWindows[window.Window].Status != 2; t++)
-                w.Run(1);
+                Hold();
             Shown(windows, replica, window.Window).Walk().Single(n => n.Key == "valve").OnClick();
-            w.Run(4);
+            for (int t = 0; t < 4; t++)
+                Hold();
         }
+        p.Keys = MoveKeys.None;
         w.Run(Second);
-        Assert.False(In(w, () => Dm.truthy(canister.valve_open)), "closed again from the window");
+        Assert.False(In(w, () => Dm.truthy(canister.valve_open)), $"closed again from the window (status {replica.UiWindows[window.Window].Status}, the player at {w.ServerState(p).X / 256.0:0.00},{w.ServerState(p).Y / 256.0:0.00})");
         Assert.Equal(0, replica.UiWindows[window.Window].Merged.Num("valveOpen"));
 
         // Walking away: two tiles leave it updating only, three disable it, further than five closes it (tg's physical_state).

@@ -49,6 +49,7 @@ public class BlobStrainGameplayTests(ITestOutputHelper output)
             var eye = Dm.@new<mob_eye_blob>(locate(x + 4, y, z));
             Waiting.NoSleep(eye.set_strain(typeof(datum_blobstrain_reagent_replicating_foam)));
             Waiting.NoSleep(eye.place_blob_core(Defines.BLOB_FORCE_PLACEMENT, Dm.TRUE));
+            eye.blob_core.strong_reinforce_range = 0; // (else it makes the tile beside it a strong blob, sooner or later)
             return eye;
         });
         var tiles = In(w, () => new[] { x + 2, x + 3 }.Select(tx => Dm.@new<obj_structure_blob_normal>(locate(tx, y, z), om)).ToArray());

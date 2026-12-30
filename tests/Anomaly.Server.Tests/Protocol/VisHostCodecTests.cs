@@ -47,6 +47,23 @@ public class VisHostCodecTests
     }
 
     [Fact]
+    public void A_visual_on_an_entity_is_where_that_entity_is_and_one_put_onto_a_turf_stays_there()
+    {
+        var replica = new ReplicaWorld();
+        replica.Apply(Msg.FlatMap(8, 8));
+        EntityState host = Msg.State(5, 0, 3, 3, 1, 0, null, 0f, 10);
+        EntityState on = Msg.State(7, 0, 3, 3, 1, 0, null, 0f, 10) with { IsVisual = true, VisHost = 5 };
+        replica.Apply(Msg.Snapshot(100, 5, 0, new[] { "/obj" }, host, on));
+        ReplicaEntity visual = replica.Entities.Single(e => e.Id == 7);
+        replica.Apply(Msg.Delta(101, changed: new[] { Msg.Move(5, 4, 3, 101) }));
+        Assert.Equal((4, 3, 1, 101L), (visual.State.X, visual.State.Y, visual.State.Z, visual.State.LastMoveTick));
+        const NetField place = NetField.X | NetField.Y | NetField.Z | NetField.LastMoveTick;
+        replica.Apply(Msg.Delta(102, changed: new[] { new EntityChange { Id = 7, Mask = NetField.VisHost | place, X = 2, Y = 6, Z = 1, LastMoveTick = 102 } }));
+        replica.Apply(Msg.Delta(103, changed: new[] { Msg.Move(5, 5, 3, 103) }));
+        Assert.Equal((2, 6, 1, 102L), (visual.State.X, visual.State.Y, visual.State.Z, visual.State.LastMoveTick));
+    }
+
+    [Fact]
     public void The_codec_refuses_a_visual_on_itself_an_undefined_record_flag_and_a_host_on_an_ordinary_entity()
     {
         EntityState self = Msg.State(7, 0, 3, 3, 1, 0, null, 0f, 10) with { IsVisual = true, VisHost = 7 };

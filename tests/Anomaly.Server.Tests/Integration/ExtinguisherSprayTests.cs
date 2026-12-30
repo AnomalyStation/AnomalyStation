@@ -165,7 +165,7 @@ public class ExtinguisherSprayTests
         Assert.Single(heard, h => h.Kind == SoundKind.Play && h.File != null && (h.File ?? "").StartsWith(Spray, StringComparison.Ordinal));
         Assert.NotNull(In(w, () => me.drift_handler)); // newtonian_move(dir2angle(WEST)): the push the other way
         Assert.Equal(270f, In(w, () => Dm.num(me.drift_handler.drifting_loop.angle)));
-        w.Run(2 * Second);
+        w.Run(3 * Second); // (one spray pushes a body to 1.2 m/s)
         (int X, int Y) at = In(w, () => ((int)me.x, (int)me.y));
         (float drawnX, float drawnY, _) = p.Session.Prediction.RenderPosition();
         _output.WriteLine($"sprayed east from (39,116): drifted to {at}, drawn at ({drawnX:0.00},{drawnY:0.00}), {In(w, () => ((datum_reagents)extinguisher.reagents).total_volume)} units left");
