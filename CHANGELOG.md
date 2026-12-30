@@ -51,6 +51,9 @@ client's top-right corner, in its window title and in the first line of the serv
 - Without gravity, on a jetpack, on wings, as a ghost or as the AI you fly where you look, from floor to floor like a free camera.
 - Space flies straight up and Ctrl straight down; the separate keys for changing the level are gone.
 - Pushing off without gravity sends you where you look, and throwing, shooting or spraying pushes you straight back, up and down too.
+- Without gravity you hold on only to what is within an arm's reach, and pull yourself along by hand at half speed; magboots walk as before.
+- Without gravity you fly on until you touch something, no longer stopping short of it or high above a lattice, and a held key goes on at once.
+- Without gravity you kick off a floor or a ceiling you touch, so you are no longer stuck in the middle of a large room.
 - Without gravity pushes add up, for things too: each shot makes you drift a little faster, and it takes as much to stop you.
 - Rocket and grenade launchers kick far harder than other guns; without gravity a shot of one or a thrown item stops you or turns you round.
 - Without gravity your own shots and throws push you at once, however far off the server is, without a jerk back.

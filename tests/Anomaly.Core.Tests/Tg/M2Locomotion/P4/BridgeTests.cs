@@ -298,14 +298,14 @@ public class BridgeTests
     {
         MotionState before = room.State(who), there = before;
         var frame = new MotionInput(1, 127, 0, before.Yaw, MotionInputFlags.None);
-        Assert.False(new MotionPredictor(before).ParamsOf(ref there, in frame, room.Params(who), LocomotionSeam.CollisionView(room.World)).CanMove);
+        Assert.False(new MotionPredictor(before).ParamsOf(ref there, ref frame, room.Params(who), LocomotionSeam.CollisionView(room.World)).CanMove);
         room.Walk(who, 127, 0, 4, yaw: before.Yaw);
         room.Walk(who, 0, 0, 1, yaw: before.Yaw);
         Assert.Equal((before.X, before.Y, before.Height), (room.State(who).X, room.State(who).Y, room.State(who).Height));
     }
 
-    // The owner (2026-11-18, retiring DV178): a floor without gravity is no handhold, as in tg (get_spacemove_backup: dense things only),
-    // so in mid-room a mob cannot walk.
+    // A floor without gravity is no handhold, as in tg (get_spacemove_backup: dense things only), so in mid-room a mob cannot walk: whoever touches it only kicks off it
+    // (DV2051), and over it, in the air, nothing moves them.
     [Fact]
     public void AFloorWithoutGravityIsNoHandhold()
     {
@@ -315,7 +315,13 @@ public class BridgeTests
         room.Step();
         Assert.IsAssignableFrom<turf_open_indestructible>(a.loc); // a walking surface, not space
         Assert.True(room.Params(a).SteersByHandhold);
-        AssertStays(room, a);
+        MotionState kicked = room.State(a);
+        var wish = new MotionInput(1, 127, 0, kicked.Yaw, MotionInputFlags.None);
+        Assert.True(new MotionPredictor(kicked).ParamsOf(ref kicked, ref wish, room.Params(a), LocomotionSeam.CollisionView(room.World)).CanMove);
+        Assert.True(wish is { MoveX: > 100, MoveY: 0, MoveZ: > 20 }, $"{wish}");
+        kicked.Height = 32;
+        wish = new MotionInput(1, 127, 0, kicked.Yaw, MotionInputFlags.None);
+        Assert.False(new MotionPredictor(kicked).ParamsOf(ref kicked, ref wish, room.Params(a), LocomotionSeam.CollisionView(room.World)).CanMove);
         room.In(() => ((turf)a.loc).force_no_gravity = FALSE);
         room.AssertNoRuntimes();
     }

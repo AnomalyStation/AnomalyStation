@@ -438,9 +438,8 @@ public partial class mob : atom_movable
                 continue;
             if (isarea(pushover))
                 continue;
-            // DEVIATION(DV534): a weightless capsule holds on only to what its hand reaches, a metre from its centre (tg: anything in range 1);
-            // a step (not a drift's halt check) reaches its diagonal tiles farther, as tg's whole 3x3 block does
-            if (!LocomotionSeam.InHandReach(this, pushover, steering: !Dm.truthy(continuous_move)))
+            // DEVIATION(DV534): a weightless capsule holds on only to what its arm reaches (tg: anything in range 1)
+            if (!LocomotionSeam.CanHold(this, pushover))
                 continue;
             bool is_priority = pushover.loc == loc || Dm.@in(get_dir(this, pushover), priority_dirs);
             if (isturf(pushover))
@@ -500,6 +499,9 @@ public partial class mob : atom_movable
                 return rebound;
             secondary_backup = rebound;
         }
+        // DEVIATION(DV2051): a floor or a ceiling is no handhold, but something to kick off
+        if (secondary_backup == null && !Dm.truthy(continuous_move) && LocomotionSeam.Kicks(this))
+            return get_turf(this);
         return secondary_backup;
     }
 

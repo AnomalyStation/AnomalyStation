@@ -61,6 +61,9 @@ public interface ICollisionView
     /// </summary>
     bool IsCovered(int x, int y, int z) => !ShapeAt(x, y, z + 1).Through;
 
+    /// <summary>Whether the tile (x, y) of level z has a floor to touch: its own, or the roof of the level below. Open space has none, not even where the map ends under it.</summary>
+    bool IsFloored(int x, int y, int z) => !ShapeAt(x, y, z).Through;
+
     /// <summary>
     /// Whether a thing of the tile (<see cref="WalkBox.Thing"/>) lets the mover through though its box is in the way, by a rule of its own (a web and a spider). Only the
     /// server knows, and it says so for creatures only, which nobody predicts: a player's press asks tg.
@@ -72,6 +75,9 @@ public interface ICollisionView
     /// knows them.
     /// </summary>
     bool IsHandhold(int x, int y, int z) => IsSolid(x, y, z);
+
+    /// <summary>Whether that handhold is, or has besides, a lattice or a catwalk, which is flat (<see cref="MotionStep.CanHold"/>).</summary>
+    bool IsLattice(int x, int y, int z) => false;
 
     /// <summary>Whether that handhold is one also for who moves straight into its tile: a wall or a lattice is, any other thing is not (tg: nobody pushes off what they walk into).</summary>
     bool HoldsAhead(int x, int y, int z) => true;

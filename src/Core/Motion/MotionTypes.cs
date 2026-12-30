@@ -390,9 +390,9 @@ public struct MotionState
 /// <param name="UnblockTicks">Protocol version 50, with <see cref="CanMove"/> false: the first of the next ticks (1 the next one) on which tg's drift input block (<c>drift_handler</c>'s <c>block_inputs_until</c> after a drift glides to a halt on a floor) no longer holds the mob and the gate lets the held wish move; 0 when that block is not what stops it.</param>
 /// <param name="Feel">DV263 (protocol version 66): the walking capsule's speed ramp and its slower backward and sideways speeds; the default is tg's (none).</param>
 /// <param name="Belt">DV347 (protocol version 69): the running conveyor belts around the mob that carry it; the default is none.</param>
-/// <param name="HaltsAtHandhold">Protocol version 89: tg's drift of the mob, or the one its next push starts, halts where the mob can grab something (<c>after_move</c>'s <c>Process_Spacemove</c>: a player's mob without a lit jetpack's <c>TRAIT_NOGRAV_ALWAYS_DRIFT</c> or DV412's blow), so the predictor halts it once a handhold is within <see cref="MotionMath.HandReach"/> (DV534).</param>
+/// <param name="HaltsAtHandhold">Protocol version 89: tg's drift of the mob, or the one its next push starts, halts where the mob can grab something (<c>after_move</c>'s <c>Process_Spacemove</c>: a player's mob without a lit jetpack's <c>TRAIT_NOGRAV_ALWAYS_DRIFT</c> or DV412's blow), so the predictor halts it once it touches a handhold (<see cref="MotionStep.CanHold"/>, DV534).</param>
 /// <param name="SteersByHandhold">Protocol version 89 (DV534): the weightless mob steers only by something to push off (no jetpack's stabilizer, no pull, no
-/// <c>TRAIT_NOGRAV_ALWAYS_DRIFT</c>), so the predictor lets the wish move it only while a handhold is within <see cref="MotionMath.HandReach"/>, and a step
+/// <c>TRAIT_NOGRAV_ALWAYS_DRIFT</c>), so the predictor lets the wish move it only while a handhold is in reach (<see cref="MotionStep.CanHold"/>), and a step
 /// that leaves the last one behind starts the drift of <see cref="InertiaTilesPerTick"/>.</param>
 /// <param name="Pulling">Protocol version 101: the world id of what the mob pulls (tg's <c>pulling</c>), 0 for nothing; the client draws it trailing the
 /// own body (DV533) while the server says it is pulled.</param>
@@ -542,29 +542,6 @@ public static class MotionMath
 
     /// <summary>The height of a level of so many millimetres in subunits (a tile is 2 m), rounded down: one number for the server and its clients.</summary>
     public static int LevelHeight(int millimetres) => millimetres * SubunitsPerTile / 2000;
-
-    /// <summary>DEVIATION(DV534): how far a weightless capsule's hand reaches, from its centre: half a tile (1 m at 2 m tiles).</summary>
-    public const int HandReach = SubunitsPerTile / 2;
-
-    /// <summary>
-    /// DV534: whether tile (<paramref name="tileX"/>, <paramref name="tileY"/>) is within <see cref="HandReach"/> of the centre
-    /// (<paramref name="x"/>, <paramref name="y"/>, subunits): the distance from the centre to the tile's square, so the tile the centre
-    /// is on is always in reach and a wall beside a tile's centre just is. A mob that <paramref name="steering"/> (a key press, tg's
-    /// <c>continuous_move</c> false) also reaches a tile on its diagonal when it is within a metre of that tile on each axis (as tg's whole
-    /// 3x3 block is in range), so the walls on either side of a door it faces from the middle of a tile are holds, though their corner is
-    /// 1.41 m away. A drift's halt check keeps the metre, so a mob still stops a metre from a wall.
-    /// </summary>
-    public static bool InHandReach(int x, int y, int tileX, int tileY, bool steering = false)
-    {
-        long dx = Math.Max(0, Math.Abs(x - tileX * SubunitsPerTile) - SubunitsPerTile / 2);
-        long dy = Math.Max(0, Math.Abs(y - tileY * SubunitsPerTile) - SubunitsPerTile / 2);
-        bool diagonalCorner = steering && dx <= HandReach && dy <= HandReach && IsDiagonalTile(x, y, tileX, tileY);
-        return diagonalCorner || dx * dx + dy * dy <= (long)HandReach * HandReach;
-    }
-
-    // Whether the tile is neither in the column nor in the row of the tile the centre is on.
-    private static bool IsDiagonalTile(int x, int y, int tileX, int tileY)
-        => tileX != TileOf(x) && tileY != TileOf(y);
 
     /// <summary>DV263: a velocity's unit, 1/65536 tile a tick (a subunit is 256 of them), fine enough that a ramp's steps keep their speed.</summary>
     public const int VelocityPerTile = 65536;

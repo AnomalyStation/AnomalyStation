@@ -317,12 +317,13 @@ public sealed class MotionPredictor
     {
         view.SteppingFrame = frame.Seq;
         ApplyTramCarry(ref state, view);
-        MotionParams known = UnblockedAt(frame.Seq, PushedAt(in state, frame.Seq, in parameters, view)), now = ParamsOf(ref state, in frame, in known, view);
+        MotionInput wish = frame;
+        MotionParams known = UnblockedAt(frame.Seq, PushedAt(in state, frame.Seq, in parameters, view)), now = ParamsOf(ref state, ref wish, in known, view);
         MotionState before = state;
         int first = events.Count;
         bool driftedBefore = events.Drifting; // a caller's events may hold earlier frames: this frame's drift alone decides its halt
         events.Drifting = false;
-        MotionStep.StepWithThings(ref state, in frame, in now, view, events);
+        MotionStep.StepWithThings(ref state, in wish, in now, view, events);
         bool drifted = events.Drifting;
         events.Drifting |= driftedBefore;
         if (now.NoClip || before.Slide.Active || state.Slide.Active)
@@ -331,17 +332,20 @@ public sealed class MotionPredictor
         if (jets || known.Jet.Thrust > 0 && before is { Driver: MotionDriver.Grounded, Flow.Active: false } && Weighs(in known, in state, view) == false)
         {
             bool halts = jets && (Weighs(in known, in state, view) == true
-                || known.HaltsAtHandhold && !known.Jet.Steadies && frame is { MoveX: 0, MoveY: 0, MoveZ: 0 } && InReach(in state, view));
+                || known.HaltsAtHandhold && !known.Jet.Steadies && frame is { MoveX: 0, MoveY: 0, MoveZ: 0 } && InReach(in state, in known, view, drifts: true));
             (short x, short y, short z) = halts ? default : jets ? MotionStep.DriftAfter(in before, in state, in now, view.LevelHeight) : MotionStep.DriftOnFrom(in before, in state, view.LevelHeight);
             return known with { DriftX = x, DriftY = y, DriftZ = z };
         }
-        return drifted ? AfterDrift(in before, in state, in known, events, first, frame.Seq, view) : AfterPush(in before, in state, in frame, in known, in now, view);
+        return drifted ? AfterDrift(in before, in state, in known, events, first, view) : AfterPush(in before, in state, in wish, in known, in now, view);
     }
 
-    /// <summary>What <paramref name="frame"/> steps by where the capsule is: <paramref name="parameters"/>, the newest known, with all that the client can tell itself.</summary>
-    public MotionParams ParamsOf(ref MotionState state, in MotionInput frame, in MotionParams parameters, ICollisionView view)
+    /// <summary>
+    /// What <paramref name="frame"/> steps by where the capsule is: <paramref name="parameters"/>, the newest known, with all that the client can tell itself. A kick off a floor
+    /// turns the frame's wish (<see cref="MotionStep.Kicks"/>).
+    /// </summary>
+    public MotionParams ParamsOf(ref MotionState state, ref MotionInput frame, in MotionParams parameters, ICollisionView view)
     {
-        MotionParams here = SpaceGateOf(in state, in frame, InGravityOf(ref state, IntentAt(frame.Seq, UnblockedAt(frame.Seq, in parameters)), view), view);
+        MotionParams here = SpaceGateOf(in state, ref frame, InGravityOf(ref state, IntentAt(frame.Seq, UnblockedAt(frame.Seq, in parameters)), view), view);
         return MotionStep.Jets(in state, in here) ? MotionStep.Jetting(in frame, in here) : here;
     }
 
@@ -374,7 +378,7 @@ public sealed class MotionPredictor
     {
         MotionParams pushed = parameters;
         foreach ((_, uint at, short x, short y, short z) in _pushes)
-            if (at == seq && !(Weighs(in parameters, in state, view) ?? state.Driver != MotionDriver.ZeroG) && !(parameters.HaltsAtHandhold && InReach(in state, view)))
+            if (at == seq && !(Weighs(in parameters, in state, view) ?? state.Driver != MotionDriver.ZeroG) && !(parameters.HaltsAtHandhold && InReach(in state, in parameters, view)))
                 pushed = pushed with { DriftX = Sum(pushed.DriftX, x), DriftY = Sum(pushed.DriftY, y), DriftZ = Sum(pushed.DriftZ, z) };
         return pushed;
 
@@ -438,10 +442,11 @@ public sealed class MotionPredictor
     /// <summary>
     /// On a weightless tile tg's gate refuses a step with nothing to push off (<c>get_spacemove_backup</c>: a dense tile around), unless the mob may
     /// steer without. A thing straight ahead of the wish is no handhold: tg does not push off a dense
-    /// thing the mob moves into (mob_movement.dm:347), so a step into a door with nothing else in reach is refused and never bumps it.
+    /// thing the mob moves into (mob_movement.dm:347), so a step into a door with nothing else in reach is refused and never bumps it. With no handhold a floor or a ceiling that
+    /// it touches is something to kick off (DV2051).
     /// shortcut: other people, whom tg takes for a handhold too, are not looked at, until a play test shows them missed.
     /// </summary>
-    private static MotionParams SpaceGateOf(in MotionState state, in MotionInput input, MotionParams parameters, ICollisionView view)
+    private static MotionParams SpaceGateOf(in MotionState state, ref MotionInput input, MotionParams parameters, ICollisionView view)
     {
         if (state.Driver != MotionDriver.ZeroG || parameters.NoClip || !parameters.CanMove)
             return parameters;
@@ -449,13 +454,13 @@ public sealed class MotionPredictor
         bool fromGround = parameters.GravityMask != 0 && ((parameters.GravityMask >> 24) & 1) == 0;
         if (fromGround ? parameters.OtherCanMove : !parameters.SteersByHandhold)
             return parameters;
-        return InReach(in state, view, steering: true, MotionFacing.FlightDir(in input)) ? parameters : parameters with { CanMove = false };
+        return InReach(in state, in parameters, view, moving: MotionFacing.FlightDir(in input)) || MotionStep.Kicks(in state, in parameters, view, ref input)
+            ? parameters : parameters with { CanMove = false };
     }
 
-    // tg's get_spacemove_backup (mob_movement.dm:306) as the view knows it: DV534's handhold (a solid cell, a pane, a lattice) within the hand's reach of the centre,
-    // but not a thing in the cell the mob moves into (moving, the BYOND direction of the gate's step). A drift's halt reaches its diagonal tiles no farther than the metre,
-    // a step by the keys (steering) does.
-    private static bool InReach(in MotionState state, ICollisionView view, bool steering = false, byte moving = MotionDir.None)
+    // tg's get_spacemove_backup (mob_movement.dm:306) as the view knows it: DV534's handhold (a solid cell, a pane, a lattice) within an arm's reach, or for one who drifts
+    // within touch, but not a thing in the cell the mob moves into (moving, the BYOND direction of the gate's step).
+    private static bool InReach(in MotionState state, in MotionParams parameters, ICollisionView view, bool drifts = false, byte moving = MotionDir.None)
     {
         int aheadX = (moving & MotionDir.East) != 0 ? 1 : (moving & MotionDir.West) != 0 ? -1 : 0;
         int aheadY = (moving & MotionDir.North) != 0 ? 1 : (moving & MotionDir.South) != 0 ? -1 : 0;
@@ -464,28 +469,24 @@ public sealed class MotionPredictor
             for (int dx = -1; dx <= 1; dx++)
             {
                 int x = state.TileX + dx, y = state.TileY + dy;
-                if (MotionMath.InHandReach(state.X, state.Y, x, y, steering) && view.IsHandhold(x, y, state.Z)
-                    && !((dx != 0 || dy != 0) && dx == aheadX && dy == aheadY && !view.HoldsAhead(x, y, state.Z)))
+                if (view.IsHandhold(x, y, state.Z) && !((dx != 0 || dy != 0) && dx == aheadX && dy == aheadY && !view.HoldsAhead(x, y, state.Z))
+                    && MotionStep.CanHold(in state, in parameters, view.ShapeAt(x, y, state.Z), view.IsLattice(x, y, state.Z), x, y, drifts))
                     return true;
             }
         }
         return false;
     }
 
-    // The drift after a tick of it. What it runs into ends it (tg's after_move of a move that failed, drift_handler.dm:144); a floor with weight, or a handhold within the
-    // hand's reach (DV534), halts it, and holds the input until tg's block_inputs_until: the loop's delay and 1 ds more.
-    private MotionParams AfterDrift(in MotionState before, in MotionState after, in MotionParams known, MotionEvents events, int first, uint seq, ICollisionView view)
+    // The drift after a tick of it. What it runs into ends it (tg's after_move of a move that failed, drift_handler.dm:144); so does a floor with weight, or a handhold that it
+    // touches (DV534), and the keys work from the next step on.
+    private static MotionParams AfterDrift(in MotionState before, in MotionState after, in MotionParams known, MotionEvents events, int first, ICollisionView view)
     {
         for (int i = first; i < events.Count; i++)
             if (events[i].Kind == MotionEventKind.Pressing)
                 return known with { DriftX = 0, DriftY = 0, DriftZ = 0 };
-        if (before.Flow.Active || !(Weighs(in known, in after, view) == true || known.HaltsAtHandhold && InReach(in after, view)))
+        if (before.Flow.Active || !(Weighs(in known, in after, view) == true || known.HaltsAtHandhold && InReach(in after, in known, view, drifts: true)))
             return known;
-        double speed = Length(known.DriftX, known.DriftY, known.DriftZ) / Flow.Unit, push = known.InertiaTilesPerTick * MotionMath.SubunitsPerTile;
-        if (speed < push + 1)
-            speed = push; // (a slower drift holds one up no longer than a step's; its parts are rounded)
-        long block = (long)Math.Ceiling(MotionMath.SubunitsPerTile / speed - 1e-6) + (long)Math.Round(1 / MotionMath.TickDeciseconds);
-        return known with { DriftX = 0, DriftY = 0, DriftZ = 0, CanMove = false, UnblockTicks = (short)Math.Clamp(seq - _ackedSeq + block, 1, short.MaxValue) };
+        return known with { DriftX = 0, DriftY = 0, DriftZ = 0 };
     }
 
     // Whether something stands in the middle of the tile that the middle of a body is over: the niche before a shut door, the rim of a machine's tile. The server leaves its mob on
@@ -514,7 +515,7 @@ public sealed class MotionPredictor
         double length = Length(dx, dy, dz);
         if (!pushes || length == 0)
             return known;
-        double speed = known.HaltsAtHandhold && InReach(in after, view) ? 0 : known.InertiaTilesPerTick * MotionMath.SubunitsPerTile * Flow.Unit / length;
+        double speed = known.HaltsAtHandhold && InReach(in after, in known, view) ? 0 : known.InertiaTilesPerTick * MotionMath.SubunitsPerTile * Flow.Unit / length;
         return known with { DriftX = (short)Math.Round(dx * speed), DriftY = (short)Math.Round(dy * speed), DriftZ = (short)Math.Round(dz * speed) };
     }
 

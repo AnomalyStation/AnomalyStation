@@ -266,9 +266,14 @@ room. This holds for the admins' flight, jetpacks, weightless drift, ghosts, the
   The eyes that are looked at from far above (the AI's, a camera console's, the blob's) never dive. Space and Ctrl go up and down
   in both views.
 - The head stays up; the body does not roll over (section 10).
+- Holding on goes by the real distance to a thing's shape (DV534): 1 m from the middle of the body, half a metre over the head and
+  under the feet, a lattice as a sheet at the floor's height. Who holds on pulls themself along by hand at half the walking speed
+  (DV2048); only magboots walk. A drift ends where the body touches something, not before, and whoever still holds the key goes on
+  from there at once. In mid-air, with nothing in reach, no key moves anybody, up and down neither.
 - Pushing off needs something within reach, a wall, a machine or a lattice, and sends one to where one looks, at tg's speed. A
-  floor or a ceiling without gravity is no handhold, as in tg (the owner, 2026-11-18). Whoever shoots, throws or sprays is
-  pushed straight back from where they aim.
+  floor or a ceiling without gravity is no handhold, as in tg, but whoever touches it can kick off it (DV2051; the owner,
+  2026-12-31): one push the way they look, a little off the surface when they look level. So nobody is stuck in the middle of a
+  hall, and nobody walks there either. Whoever shoots, throws or sprays is pushed straight back from where they aim.
 - Forces add up (DV2045; the owner, 2026-12-30). Every push, on a person or a thing, adds to the speed it has: many weak ones
   make it fast, and it takes as much the other way to stop it. A shot is a weak push, 0.2 m/s from an energy gun and 0.5 from a
   shotgun. What one throws and a launcher's shot are there to brake and to turn with: a small item gives 4 m/s, as much as a push
@@ -562,12 +567,12 @@ the owner did not change. All of them can still be changed.
 | 7 | Where does this go on the roadmap? | Nowhere for now: separate work in its own branch |
 | 8 | Do levels still count for one who flies? | No: admins' flight, jetpacks, weightless people, wind, ghosts and the AI's eye go in any direction like a free camera, a singularity pulls through the levels, a push off a wall sends one where the camera looks, and Page Up and Page Down go (stage 6) |
 | 9 | May a crate be pushed onto a chair's tile? | No: things stop at furniture, also at what people walk through (built with stage 5) |
+| 10 | Are floors and ceilings something to push off from without gravity? | Yes, whoever touches one kicks off it (2026-12-31); it is still nothing to hold on to |
 
 Still open (asked on 2026-12-30):
 
 - Without gravity a wall within reach holds whoever fires, as in tg. Shall a shot push one in a narrow corridor too?
 - The hand's reach is 2 m by default. 2.3 m is recommended: nearly everything on the four straight tiles comes into reach then.
-- Shall floors and ceilings count as something to push off from without gravity? Only walls and solid things do.
 - Shall the wind carry people out into space through a hole in the roof? It is only drawn there.
 
 **What 2 m costs.** A table is 2 m deep, so the wall behind it is about 2.3 m from the eye of a person who stands at the table.

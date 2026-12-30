@@ -30,10 +30,13 @@ public sealed class OwnExcludingView : ICollisionView
     public bool IsLinkedBelow(int z) => _inner.IsLinkedBelow(z);
 
     public bool IsCovered(int x, int y, int z) => _inner.IsCovered(x, y, z);
+    public bool IsFloored(int x, int y, int z) => _inner.IsFloored(x, y, z);
 
     public WalkTile ShapeAt(int x, int y, int z) => _inner.ShapeAt(x, y, z);
 
     public bool IsHandhold(int x, int y, int z) => _inner.IsHandhold(x, y, z);
+
+    public bool IsLattice(int x, int y, int z) => _inner.IsLattice(x, y, z);
 
     public bool OnLift(int x, int y, int z) => _inner.OnLift(x, y, z);
 
@@ -271,6 +274,9 @@ public sealed class OwnPrediction
     /// </summary>
     public bool Weightless => _predictor != null && !TileDriven && _predictor.Predicted.Driver == MotionDriver.ZeroG;
 
+    // Whether the own body holds on to a lattice under its feet.
+    private bool OnLattice => Weightless && !FliesEye && _params.SteersByHandhold && _predictor.Predicted is var own && own.Height <= MotionStep.ArmLift && _view.IsLattice(own.TileX, own.TileY, own.Z);
+
     /// <summary>The keys fly another thing than the own body: a camera eye it looks through.</summary>
     public bool FliesEye { get; set; }
 
@@ -298,7 +304,7 @@ public sealed class OwnPrediction
         _drawn = false;
         _yaw = MoveWish.CompassYaw(godotYaw);
         (float east, float north) = MoveWish.FromKeys(keys, godotYaw);
-        _wishNow = Flies && flight is { } flown ? MoveWish.Fly(in flown) : (east, north, 0f);
+        _wishNow = Flies && flight is { } flown ? MoveWish.Fly(OnLattice ? flown with { Pitch = MoveWish.LatticePitch(flown.Pitch) } : flown) : (east, north, 0f);
         _predictor.Decay((float)dtSeconds);
         double tick = TickSeconds;
         int due = _clock.Advance(dtSeconds);
@@ -453,7 +459,7 @@ public sealed class OwnPrediction
         float left = (float)(1.0 - phase);
         var whole = new MotionInput(NewestSeq + 1, MoveWish.ToWire(soFarE + _wishNow.East * left), MoveWish.ToWire(soFarN + _wishNow.North * left), _yaw,
             MotionInputFlags.None, MoveWish.ToWire(soFarU + _wishNow.Up * left));
-        MotionParams here = _predictor.ParamsOf(ref state, in whole, _predictor.PushedAt(in state, whole.Seq, in _params, _view), _view);
+        MotionParams here = _predictor.ParamsOf(ref state, ref whole, _predictor.PushedAt(in state, whole.Seq, in _params, _view), _view);
         if (state.Flow.Active || state.Driver == MotionDriver.ZeroG
             || state.Driver is MotionDriver.Grounded or MotionDriver.Prone && (state.VelH != 0 || here.Feel.Ramps && here.CanMove)) // (who cannot move is blown along and falls all the same)
         {

@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tests.M7;
 public class BugBatchTests
 {
     [Fact]
-    public void AContinuousDriftRetainsTgsFinalGlideAndInputLockWhenHalting()
+    public void ACapsulesDriftEndsAtOnceAndHoldsNoKeys()
     {
         var r = new AudioRoom(9, 9, seed: 8190);
         LocomotionSeam.Install(r.World);
@@ -26,14 +26,10 @@ public class BugBatchTests
             Waiting.NoSleep(bob.newtonian_move(dir2angle(EAST)));
             var drift = Assert.IsType<datum_drift_handler>(bob.drift_handler);
             drift.glide_to_halt(3);
-            Assert.False(QDELETED(drift));
-            Assert.Same(drift, bob.drift_handler);
-            Assert.Equal(world.time + 4, Dm.num(drift.block_inputs_until));
-            Assert.True(QDELETED(drift.drifting_loop));
-            Assert.Equal(COMSIG_MOB_CLIENT_BLOCK_PRE_MOVE, drift.allow_final_movement());
+            Assert.True(QDELETED(drift));
+            Assert.Null(bob.drift_handler);
         });
         r.Step(12);
-        Assert.Null(r.In(() => bob.drift_handler));
         r.AssertNoRuntimes();
     }
 

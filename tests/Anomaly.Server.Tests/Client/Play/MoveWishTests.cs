@@ -22,6 +22,15 @@ public class MoveWishTests
         Near(MoveWish.FromKeys(MoveKeys.Forward, -Quarter), 1, 0);     // east
     }
 
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(29, 0)]
+    [InlineData(-29, 0)]
+    [InlineData(31, 31)]
+    [InlineData(-31, -31)]
+    public void OnALatticeAGlanceUpOrDownKeepsOneOnIt(double looks, double goes)
+        => Assert.Equal(goes * Math.PI / 180, MoveWish.LatticePitch(looks * Math.PI / 180), 6);
+
     [Fact]
     public void LeftRightAndBackAreRelativeToTheView()
     {

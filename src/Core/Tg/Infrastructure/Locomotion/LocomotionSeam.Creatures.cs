@@ -640,6 +640,7 @@ public static partial class LocomotionSeam
         }
 
         public bool IsCovered(int x, int y, int z) => all.IsCovered(x, y, z);
+        public bool IsFloored(int x, int y, int z) => all.IsFloored(x, y, z);
 
         public WalkTile ShapeAt(int x, int y, int z) => all.ShapeAt(x, y, z);
 

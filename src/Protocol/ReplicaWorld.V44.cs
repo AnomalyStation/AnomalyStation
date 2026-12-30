@@ -20,8 +20,12 @@ public sealed partial class ReplicaWorld
     /// what is not open space, or has a lattice or a catwalk over it. The server's <c>LocomotionSeam.IsCovered</c>.
     /// </summary>
     public bool IsCovered(int x, int y, int z)
-        => CeilingAt(x, y, z).Exists || IsLinkedBelow(z + 1) && TurfTypeAt(x, y, z + 1) is { } above
-            && (!above.StartsWith("/turf/open/openspace", StringComparison.Ordinal) && !above.StartsWith("/turf/open/space", StringComparison.Ordinal) || IsLattice(x, y, z + 1));
+        => CeilingAt(x, y, z).Exists || IsLinkedBelow(z + 1) && TurfTypeAt(x, y, z + 1) is { } above && (!IsBottomless(above) || IsLattice(x, y, z + 1));
+
+    /// <summary>Whether the tile has a floor to touch: its own, or the roof of the level below. The server's <c>LocomotionSeam.IsFloored</c>.</summary>
+    public bool IsFloored(int x, int y, int z) => TurfTypeAt(x, y, z) is { } turf && !IsBottomless(turf) || CeilingAt(x, y, z - 1).Exists && IsLinkedBelow(z);
+
+    private static bool IsBottomless(string turf) => turf.StartsWith("/turf/open/openspace", StringComparison.Ordinal) || turf.StartsWith("/turf/open/space", StringComparison.Ordinal);
 
     /// <summary>Version 76 (D325): whether two levels are one multi-z stack (the same level is).</summary>
     public bool SameStack(int a, int b)

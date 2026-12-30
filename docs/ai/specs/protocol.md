@@ -3178,12 +3178,12 @@ Tests: `Protocol/ProtocolV88Tests`, `Protocol/ProtocolV34Tests`, `Integration/Ai
 ## 86. Version 89 (DV534: handholds within reach)
 
 The own motion parameters (the private block, after version 73's `PassesFlaps` byte) end with `[u8 handhold]`, bits 1 and 2 only:
-bit 1 `MotionParams.HaltsAtHandhold`, with a drift: tg's drift handler halts it where the mob can grab something (`after_move`'s
+bit 1 `MotionParams.HaltsAtHandhold`, with a drift: tg's drift handler halts it where the mob touches something (`after_move`'s
 `Process_Spacemove(continuous)`: a player's mob without a lit jetpack's `TRAIT_NOGRAV_ALWAYS_DRIFT` or DV412's blow); bit 2
-`MotionParams.SteersByHandhold`: the weightless mob steers only by something to push off (no jetpack stabilizer, no pull). A handhold
-counts within `MotionMath.HandReach` of the capsule's centre (half a tile, 1 m; DV534): a solid cell or a lattice. The client's predictor
-then lets the wish move the capsule only with a handhold in reach, starts the drift of `ImpulseSpeed` on a step that leaves the last one
-behind, and halts a drift once one comes in reach, with input blocked until about tg's `block_inputs_until`.
+`MotionParams.SteersByHandhold`: the weightless mob steers only by something to push off (no jetpack stabilizer, no pull). What counts as
+a handhold is `MotionStep.CanHold` (DV534): the boxes of what is solid within an arm's reach, or a lattice. The client's predictor then
+lets the wish move the capsule only with a handhold in reach or a floor or a ceiling to kick off (`MotionStep.Kicks`, DV2051), starts the drift of `ImpulseSpeed` on a step that leaves the last one
+behind, and ends a drift where the capsule touches one; the keys work from the next frame on (DV2048).
 
 ## 87. Version 89, also (DV179: blocked hands)
 

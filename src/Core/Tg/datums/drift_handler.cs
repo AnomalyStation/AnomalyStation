@@ -219,7 +219,7 @@ public partial class datum_drift_handler : datum
         Waiting.NoSleep(parent.setDir(old_dir));
         parent.inertia_moving = FALSE;
         // DEVIATION(DV2046): the stabilizers of a jet brake the body; they do not stop it dead
-        if (!LocomotionSeam.Jets(parent) && Dm.truthy(Waiting.NoSleep(parent.Process_Spacemove(Dm.num(angle2dir(Dm.num(drifting_loop.angle))), continuous_move: TRUE))))
+        if (!LocomotionSeam.Jets(parent) && LocomotionSeam.EndsDrift(parent, Dm.num(angle2dir(Dm.num(drifting_loop.angle)))))
         {
             glide_to_halt(visual_delay);
             return;
@@ -295,13 +295,13 @@ public partial class datum_drift_handler : datum
         mob mob_parent = parent as mob;
         client our_client = mob_parent.client;
         // If we're not active, don't do the glide because it'll look dumb as fuck
-        if (our_client == null || Dm.truthy(delayed))
+        // DEVIATION(DV2048): a capsule has no tile to glide into, so its player's keys work at once
+        if (our_client == null || Dm.truthy(delayed) || LocomotionSeam.IsRegistered(mob_parent))
         {
             qdel(this);
             return;
         }
 
-        glide_for = min(Dm.num(glide_for), LocomotionSeam.InertiaDelayFromRest(parent)); // DEVIATION(DV2045): a slow drift holds one up no longer than a step's
         block_inputs_until = world.time + Dm.num(glide_for) + 1;
         // QDEL_IN(src, glide_for + 1) (__DEFINES/qdel.dm:59), expanded inline (rules 11.1 (f))
         float time__1 = Dm.num(glide_for) + 1;

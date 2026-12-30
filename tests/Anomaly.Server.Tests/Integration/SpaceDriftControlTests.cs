@@ -152,13 +152,13 @@ public class SpaceDriftControlTests(ITestOutputHelper output)
     }
 
     // The owner's play test (2026-11-18): a drift halted beside a wall stopped a whole tile (2 m) short of it, where the capsule crossed
-    // into the tile, and the client mispredicted the stop. The hand's reach (DV534) halts it a metre from the wall; the client predicts it.
+    // into the tile, and the client mispredicted the stop. It goes on until it all but touches the wall (DV534), and the client predicts it.
     [Theory]
     [InlineData(0, false)]
     [InlineData(2, false)]
     [InlineData(4, false)]
     [InlineData(2, true)]
-    public void ADriftHaltsHalfATileFromTheWallWithoutAMispredict(int latency, bool adverse)
+    public void ADriftEndsAtTheWallWithoutAMispredict(int latency, bool adverse)
     {
         var (w, p, me) = Prepare(latency, false, adverse: adverse);
         using (w)
@@ -172,9 +172,8 @@ public class SpaceDriftControlTests(ITestOutputHelper output)
             var before = p.Counters;
             w.Run(100);
             var stopped = w.ServerState(p);
-            // DV534: it halts on the tick the wall comes within the hand's reach, a metre from the wall (the tile's centre), at most a tick's drift on
-            Assert.Equal(15, stopped.TileX);
-            Assert.InRange(stopped.X, 15 * MotionMath.SubunitsPerTile, 15 * MotionMath.SubunitsPerTile + 40);
+            int wall = 16 * MotionMath.SubunitsPerTile - MotionMath.SubunitsPerTile / 2 - MotionMath.Quantize(MotionParams.DefaultRun.Radius);
+            Assert.InRange(stopped.X, wall - MotionStep.DriftTouch, wall);
             Assert.Null(In(w, () => me.drift_handler));
             Assert.Equal((stopped.X, stopped.Y), (p.Session.Prediction.Predicted.X, p.Session.Prediction.Predicted.Y));
             if (!adverse)
@@ -226,7 +225,7 @@ public class SpaceDriftControlTests(ITestOutputHelper output)
             w.Run(2 * latency + 4);
             Assert.NotNull(In(w, () => me.drift_handler));
             var off = w.ServerState(p);
-            Assert.True(off.X < start.X - MotionMath.HandReach / 2);
+            Assert.True(off.X < start.X - MotionMath.SubunitsPerTile / 4);
             w.Run(40);
             var drifted = w.ServerState(p);
             Assert.True(drifted.X < off.X - MotionMath.SubunitsPerTile, $"drifted on west from {off.X} to {drifted.X}");

@@ -51,6 +51,9 @@ public static class MoveWish
     public static double ThirdPersonPitch(double pitch)
         => pitch >= 0 ? pitch : -Math.PI / 2 * Math.Clamp((-pitch - LevelDown) / (OrbitFraming.MaxDown - LevelDown), 0, 1);
 
+    /// <summary>How steeply one goes who holds on to a lattice under their feet: along it, unless they look well up or down (30 degrees), so that a glance over the horizon does not send them off.</summary>
+    public static double LatticePitch(double pitch) => Math.Abs(pitch) < Math.PI / 6 ? 0 : pitch;
+
     /// <summary>A wish no longer than 1.</summary>
     internal static (float East, float North, float Up) AtMostOne(double east, double north, double up)
     {

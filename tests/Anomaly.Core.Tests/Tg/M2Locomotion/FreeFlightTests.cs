@@ -176,13 +176,15 @@ public partial class FreeFlightTests
     }
 
     [Fact]
-    public void FarFromTheWallsThereIsNothingToPushOffFrom()
+    public void FarFromTheWallsOneOnlyKicksOneselfOffTheFloor()
     {
         T2Room r = Station(gravity: false, hall: true);
         mob_living_carbon_human bob = Bob(r);
         Assert.True(r.Params(bob).SteersByHandhold);
         List<MotionState> way = Fly(r, bob, 80, 0, 80, 5);
-        Assert.Equal(way[0], way[^1] with { Yaw = way[0].Yaw });
+        Assert.True(way[^1].X > way[0].X && High(way[^1]) > High(way[0]) + MotionStep.DriftTouch, $"{way[0]} {way[^1]}");
+        way = Fly(r, bob, -127, 0, 0, 5); // in the air there is nothing to turn round with
+        Assert.True(way[^1].X > way[0].X && High(way[^1]) > High(way[0]), $"{way[0]} {way[^1]}");
         r.AssertNoRuntimes();
     }
 

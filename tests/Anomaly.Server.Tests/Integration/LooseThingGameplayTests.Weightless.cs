@@ -38,7 +38,14 @@ public partial class LooseThingGameplayTests
             w.Run(2 * latency + 10);
             Assert.Equal(crate.dm_id, p.Session.Prediction.Params.Pulling);
 
-            // in the middle of the room, with the crate alone in reach, the keys get one nowhere
+            // in mid-air, with the crate alone in reach, the keys get one nowhere (off the floor one could kick oneself)
+            p.Keys = MoveKeys.Up;
+            for (int i = 0; i < 20 && w.ServerState(p).Height <= MotionStep.DriftTouch; i++)
+                w.Run(1);
+            p.Keys = MoveKeys.None;
+            In(w, () => { me.drift_handler.glide_to_halt(0); return 0; });
+            w.Run(2 * latency + 10);
+            Assert.InRange(w.ServerState(p).Height, MotionStep.DriftTouch + 1, MotionMath.SubunitsPerTile - MotionStep.BodyHeight - MotionStep.DriftTouch - 1);
             var before = (p.Counters.Corrections, p.Counters.Mismatches, p.Counters.Snaps);
             MotionState at = w.ServerState(p);
             foreach (double yaw in new[] { -Math.PI / 2, Math.PI / 2, 0 }) // away from it, toward it, past it

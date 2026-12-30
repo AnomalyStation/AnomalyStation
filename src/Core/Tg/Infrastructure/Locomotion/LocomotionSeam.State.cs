@@ -209,6 +209,9 @@ public static partial class LocomotionSeam
         // A step that slept is still running: the next phase skips this capsule until it returns.
         internal bool Busy;
 
+        // While tg asks whether its drift ends here: it holds on only to what it touches (MotionStep.CanHold).
+        internal bool Drifts;
+
         // The way its body lies while it is down, as every client draws it (LyingFacing), and whether on its back.
         private readonly LyingFacing _lying = new();
         internal byte LiesTo;
@@ -235,6 +238,9 @@ public static partial class LocomotionSeam
 
         /// <summary>DV2046: a lit jet flies it in this step (LocomotionSeam.Inertia.cs), or takes it over at the end of it.</summary>
         internal bool Jets;
+
+        /// <summary>DV2051: it kicks itself off the floor or the ceiling in this tick's step.</summary>
+        internal bool Kicks;
 
         // DV233: the walked distance (subunits) since the last stride.
         internal int StrideTravel;
@@ -503,6 +509,7 @@ public static partial class LocomotionSeam
         public bool IsLinkedBelow(int z) => MapView.LinkedBelow(_world, z);
 
         public bool IsCovered(int x, int y, int z) => LocomotionSeam.IsCovered(_world, x, y, z);
+        public bool IsFloored(int x, int y, int z) => LocomotionSeam.IsFloored(_world, x, y, z);
 
         public WalkTile ShapeAt(int x, int y, int z)
         {
