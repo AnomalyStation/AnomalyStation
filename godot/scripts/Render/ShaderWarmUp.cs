@@ -85,6 +85,7 @@ public sealed class ShaderWarmUp
         foreach (ShotKind kind in Enum.GetValues<ShotKind>().Where(k => k != ShotKind.None))
             ShotVisual.Create(_root, kind);
         ShotFlash.Spawn(_root, _root.GlobalPosition, Colors.Orange, 0.3f, 2f, 1f, 1.0);
+        ShotFlash.Flame(_root, () => _root.GlobalTransform, Colors.Orange, 0.3f, 0.05f);
         FireVolume.Create(_root).Set(FireVolume.Stage.Medium, FireVolume.DefaultTint, 1f);
         SmokeVolume.Create(_root).Set(Colors.Gray, 0.8f, false);
         BlastVolume.Create(_root);

@@ -367,7 +367,7 @@ public static class Reach
     }
 
     // One through the corner of a tile may pass on either side of it, as tg's diagonal step may.
-    private static bool Straight(World world, atom_movable reacher, atom target, int z, Vector3 eye, Vector3 to)
+    internal static bool Straight(World world, atom_movable reacher, atom target, int z, Vector3 eye, Vector3 to)
     {
         var aside = new Vector3(eye.Z - to.Z, 0f, to.X - eye.X);
         if (aside.Length() < 0.01f)

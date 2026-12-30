@@ -228,6 +228,9 @@ public partial class mob : atom_movable
         if (!Dm.truthy(LAZYACCESS(modifiers, "catcher")) && !(get_active_held_item() is obj_item_gun && ClientSeam.HasAim(modifiers)) && Dm.truthy(A.IsObscured()))
             return;
 
+        if (!Dm.truthy(throw_mode) && ClientSeam.HoldsFist(this, A, modifiers)) // DEVIATION(DV2049)
+            return;
+
         if (HAS_TRAIT(this, TRAIT_HANDS_BLOCKED))
         {
             changeNext_move(CLICK_CD_HANDCUFFED); //Doing shit in cuffs shall be vey slow

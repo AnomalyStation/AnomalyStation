@@ -24,7 +24,7 @@ void vertex() {
 	vec3 side = cross(along, axis);
 	float sl = length(side);
 	side = sl > 1e-5 ? side / sl : vec3(1.0, 0.0, 0.0);
-	float pixel = 2.0 / (PROJECTION_MATRIX[1][1] * VIEWPORT_SIZE.y);
+	float pixel = 2.0 / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y); // (the renderer turns the picture upside down: it is negative)
 	float wide = max(width, -axis.z * pixel * MIN_PIXELS);
 	VERTEX = axis + side * VERTEX.x * wide;
 	NORMAL = -normalize(axis);

@@ -26,6 +26,7 @@ public static partial class Codec
         w.WriteUInt16(aim.Yaw);
         w.WriteUInt16(unchecked((ushort)aim.Pitch));
         w.WriteVarUInt((ulong)aim.Seen); // version 88 (DV527)
+        w.WriteUInt16(aim.Far); // version 144 (DV2047)
     }
 
     private static ShotAim ReadAim(ref WireReader r)
@@ -38,7 +39,7 @@ public static partial class Codec
         ulong seen = r.ReadVarUInt();
         if (seen > long.MaxValue)
             throw Bad("an aim's seen tick out of range");
-        return new ShotAim((int)east, (int)north, up, yaw, pitch, (long)seen);
+        return new ShotAim((int)east, (int)north, up, yaw, pitch, (long)seen, r.ReadUInt16());
     }
 
     private static void WriteMouseAction(ref WireWriter w, in ActionMessage message, TargetKind targetKind)

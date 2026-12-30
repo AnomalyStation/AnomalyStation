@@ -95,6 +95,21 @@ public class ThrowLineTests
         r.AssertNoRuntimes();
     }
 
+    // What lies on a table's tile lies on the table, so nothing thrown comes to lie under it.
+    [Fact]
+    public void WhatIsThrownBetweenTheLegsOfATableComesDownBeforeIt()
+    {
+        T2Room r = Room(4465, out mob_living_carbon_human bob);
+        var table = r.In(() => Dm.@new<obj_structure_table>(locate(6, 8, 1)));
+        r.Step(2);
+        obj_item under = Throw(r, bob, r.In(() => locate(6, 8, 1)), 6, 8, 0.2);
+        r.In(() => Assert.Same(locate(5, 8, 1), under.loc));
+        obj_item onto = Throw(r, bob, table, 6, 8, 0.75);
+        r.In(() => Assert.Same(table.loc, onto.loc));
+        Assert.Equal(FlightSeam.TableTopPixels, r.In(() => FlightSeam.LiesAt(r.World, onto).Lift));
+        r.AssertNoRuntimes();
+    }
+
     // The top of a flipped table is a board across its tile: an item thrown at it from behind comes down behind it, one from the other side before the tile.
     [Fact]
     public void AFlippedTableIsInTheWayFromBothSides()

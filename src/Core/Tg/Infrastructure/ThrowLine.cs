@@ -42,7 +42,7 @@ internal static class ThrowLine
         var met = new List<ShotLine.Met>();
         foreach (ShapeIndex.Solid solid in ShapeIndex.Of(world).At((int)cell.x, (int)cell.y, (int)cell.z))
             if (solid.Thing != tt.thrownthing && (!ahead || Dm.truthy(solid.Thing.density) && !IsOpenTo(solid.Thing, cell, tt.thrownthing)))
-                ShotLine.Test(solid, line, ahead && IsPane(solid.Thing) ? Math.Min(most, 2 * PaneDepth) : most, met);
+                ShotLine.Test(solid, line, ahead && IsPane(solid.Thing) ? Math.Min(most, 2 * PaneDepth) : most, met, thrown: true);
         (int lowest, int highest) = ahead ? (0, -1) : Bodies.LevelsAround(world, (int)cell.z);
         for (int level = lowest; level <= highest; level++)
             foreach (Bodies.Body body in Bodies.Of(world).On(level))

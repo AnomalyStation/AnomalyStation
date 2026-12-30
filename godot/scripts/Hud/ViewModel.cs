@@ -41,7 +41,7 @@ public partial class ViewModel : Node3D
     /// <summary>The dev panel's tuning of every held thing: the view model's field of view, its size and a shift of every pose (metres), saved with the turns.</summary>
     public static float Fov = Turns.All.Fov, Size = Turns.All.Size;
 
-    private const float FlashStarMetres = 0.56f; // the own muzzle flash's star at the gun's size 1
+    private const float FlashMetres = 0.5f; // the own muzzle flash at the gun's size 1
 
     public static Vector3 Shift = new(Turns.All.X, Turns.All.Y, Turns.All.Z);
 
@@ -168,13 +168,12 @@ public partial class ViewModel : Node3D
     public ShotFlash Fire(Color colour)
     {
         _firedAt = _now;
-        // the star only: the flash's light is the world's (EntityLayer's own firing light), not one carried with the camera; it is as big as the
-        // gun is drawn (the tools' size for all and for this gun)
-        if (!TryMuzzle(out Vector3 at))
+        if (!TryMuzzle(out _))
             return null;
+        // the flame only: the flash's light is the world's (EntityLayer's own firing light), not one carried with the camera. The barrel is the mesh's +X
         Hand hand = GunHand();
-        float scale = Size * Turns.Find(hand.Icon, hand.State).Size;
-        return ShotFlash.Spawn(_camera, at, colour, FlashStarMetres * scale, 0f, 0f, ShotLook.FlashSeconds);
+        var muzzle = new Transform3D(new Basis(Vector3.Back, Vector3.Up, Vector3.Left), hand.Built.Muzzle);
+        return ShotFlash.OnHeld(hand.Node, muzzle, colour, FlashMetres, HeldPose.PixelMetres(HeldKind.Gun), Fov);
     }
 
     // Protocol version 54 (DV213): the own gun was loaded or unloaded (it dips and turns) or racked (it jerks back)
@@ -211,6 +210,9 @@ public partial class ViewModel : Node3D
             return hand == null ? 1f : Turns.Find(hand.Icon, hand.State).Kick;
         }
     }
+
+    /// <summary>Whether the own active hand is the left one; null in an exosuit, whose arms hold its guns.</summary>
+    public bool? LeftHand => _hands.Mech ? null : _hands.LeftActive;
 
     private Hand GunHand()
     {

@@ -741,6 +741,9 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
             selected = equip_by_category[MECHA_R_ARM] as obj_item_mecha_parts_mecha_equipment;
         else
             selected = equip_by_category[MECHA_L_ARM] as obj_item_mecha_parts_mecha_equipment;
+        // DEVIATION(DV2049): its drill and its clamp work on things as ever
+        if ((selected == null || selected is obj_item_mecha_parts_mecha_equipment_weapon || isliving(target)) && ClientSeam.HoldsFire(user))
+            return;
         bool adjacent = Dm.truthy(await Adjacent(target));
         if (selected != null)
         {

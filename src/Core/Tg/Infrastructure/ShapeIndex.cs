@@ -56,6 +56,9 @@ public sealed class ShapeIndex
             => Rise == (other?.Rise ?? 0) && Counts == (other?.Counts ?? false)
                 && (!Counts || Stops == other.Stops && Passes == other.Passes && Boxes == other.Boxes && Walk.SequenceEqual(other.Walk));
 
+        /// <summary>Its hit shape as bodies and thrown things meet it: of a table on its feet the room between the legs too (<see cref="ThingShapes.TableBlock"/>).</summary>
+        internal IReadOnlyList<ShapePart> Filled => Kind == RenderKind.Table && Drawn == DrawnAs.Piece ? _filled ??= [ThingShapes.TableBlock((int)On.x, (int)On.y)] : Hit;
+
         /// <summary>The model it is drawn as, else null.</summary>
         internal ModelEntry Model => Drawn != DrawnAs.Model ? null : _model ??= ThingShapes.ModelOf(AtomShapes.LookOf(Thing));
 
@@ -63,8 +66,9 @@ public sealed class ShapeIndex
         internal bool Hangs => Model?.Rule == ModelRule.Wall && Dm.truthy(Thing.anchored);
 
         /// <summary>The drawn pixels of a furniture or a machine drawn as a flat picture, as large as the client draws it; null for any other thing.</summary>
-        internal BodyPicture Picture => _picture ??= Drawn == DrawnAs.Picture && Thing is obj_structure or obj_machinery ? AtomShapes.PictureOf(Thing, (byte)Dm.num(Thing.dir), fitted: true) : null;
+        internal BodyPicture Picture => _picture ??= Drawn == DrawnAs.Picture && Thing is obj_structure or obj_machinery ? AtomShapes.PictureOf(Thing, (byte)Dm.num(Thing.dir)) : null;
 
+        private ShapePart[] _filled;
         private ModelEntry _model;
         private BodyPicture _picture;
         internal RenderKind Kind;

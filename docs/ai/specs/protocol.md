@@ -3762,6 +3762,9 @@ keyDown loop body for the datum `GLOB.keybindings_by_name[name]` (`can_use`, the
 `up`; a name no datum has does nothing. The turf is passed only when the player may see it (a click's target checks), else none. It takes the
 keybinding bucket, as the version 4 keybinding does, and is logged as any action (its name as the text).
 
+One name is no datum of tg's: `cursor_free` (`KeybindingNames.CursorFree`, DV2049), pressed when the player's pointer is freed and released when
+the view catches it again. The server lets no weapon of the player's act in between (`ClientSeam.SetCursorFree`). It takes only the overall
+bucket. A server that does not know the name ignores it, so the version stays.
 
 **KeyCombo** (client to server, Control channel, action kind 33, DV1324): `[str(32) key]`, a key pressed with its modifiers in tg's `full_key` form
 ("ShiftF", "CtrlNumpad1", "North", "`": `KeybindingNames.IsValidKeyCombo`, ASCII letters, digits and the punctuation keys BYOND names by their
@@ -4459,9 +4462,19 @@ them again. The client has the box of a loose thing from the thing itself (versi
 
 Tests: `LooseThingGameplayTests.A_loose_crate_changes_no_tile_of_the_map_wherever_it_goes`.
 
+## 148. Version 144 (shots from the gun)
 
+No new messages. The shot of a gun held in a hand starts at the gun and flies to the point under the crosshair (DV2047), so the server has to know how far that point is.
 
+- **A click's and a mouse action's aim** (section 43) ends with `[u16 far]` after the seen tick: how far along the direction the point under the crosshair is from the eye, in centimetres; the end of the pick's range
+  when nothing is there, 0 when it is not said (the shot then starts at the eye, as before). In third person it is the way from the own eye to what the camera's crosshair is on. The server writes it into the click's
+  params as `anomaly-far=METRES`. It only says where the shot turns to, along a line that the player chooses anyway, so nothing has to be checked.
+- **`GunSight`** (section 89): the gun flag is 2 for a gun whose next shot flies through glass. The client then takes what is behind a window, a windoor or a grille for the point under the crosshair, and for what
+  stands in the gun's way.
+- **Both sides** work out the gun's place with `Anomaly.Core.Motion.GunStart`: 0.2 m to the side of the hand, 0.25 m below and 0.5 m ahead of the eye, less at targets under 2.1 m, none under 0.6 m.
+  The client marks where the shot will end when something is before that place and the point.
 
+Tests: `Protocol/ProtocolV144Tests`, `Client/Interaction/GunWayTests`, `Integration/LaserGunAimGameplayTests`; Core `M7x/HeldGunTests`.
 
 
 

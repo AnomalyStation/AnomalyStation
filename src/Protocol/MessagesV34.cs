@@ -18,7 +18,8 @@ namespace Anomaly.Protocol;
 /// <param name="Yaw">The direction's compass bearing, 65536 per turn clockwise from north (as <see cref="MotionInput.Yaw"/>).</param>
 /// <param name="Pitch">The direction's elevation, 65536 per turn, positive up, -16384 to 16384 (straight down to straight up).</param>
 /// <param name="Seen">Version 88 (DV527): the render tick the client drew the world at when it aimed, in 1/16 tick (the replica's tick numbers); 0: not said.</param>
-public readonly record struct ShotAim(int East, int North, ushort Up, ushort Yaw, short Pitch, long Seen = 0)
+/// <param name="Far">Version 144 (DV2047): how far along the direction the point under the crosshair is from the eye, centimetres; 0: not said, and the shot of a held gun starts at the eye.</param>
+public readonly record struct ShotAim(int East, int North, ushort Up, ushort Yaw, short Pitch, long Seen = 0, ushort Far = 0)
 {
     /// <summary>The largest pitch either way: a quarter turn.</summary>
     public const short MaxPitch = 16384;
@@ -28,6 +29,9 @@ public readonly record struct ShotAim(int East, int North, ushort Up, ushort Yaw
 
     /// <summary>Version 88: <see cref="Seen"/> in ticks.</summary>
     public double SeenTicks => Seen / 16.0;
+
+    /// <summary>Version 144: <see cref="Far"/> in metres.</summary>
+    public double FarMetres => Far / 100.0;
 }
 
 /// <summary>

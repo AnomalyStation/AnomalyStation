@@ -424,7 +424,8 @@ default /turf/open/space/basic | /area/space
         foreach (FakeMapEntity e in world.Map.Entities)
         {
             Assert.True(world.Placed.TryGetValue(e.Id, out Placed p), e.TypePath);
-            bool shouldBeFlat = FloorLayers.Rank(e.Plane, e.Layer, e.TypePath) >= 0f;
+            WorldLookMode tuned = WorldLooks.Active.Find(e.TypePath).Mode; // (a type that is tuned to lie or to stand does so whatever its layer)
+            bool shouldBeFlat = tuned == WorldLookMode.Auto ? FloorLayers.Rank(e.Plane, e.Layer, e.TypePath) >= 0f : tuned == WorldLookMode.Floor;
             // A thing that is a piece (a door, a table) is never flat: tg's tables are on the game plane at TABLE_LAYER anyway, and the stairs are the planner's pieces.
             Assert.Equal(shouldBeFlat && p.Kind != PlacedKind.Piece, p.Kind == PlacedKind.FloorDecal);
             if (p.Kind == PlacedKind.FloorDecal)

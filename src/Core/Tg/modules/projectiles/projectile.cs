@@ -793,7 +793,7 @@ public partial class obj_projectile : obj
             START_PROCESSING(SSprojectiles, this);
         // move it now to avoid potentially hitting yourself with firer-hitting projectiles
         if (!Dm.truthy(deletion_queued) && !Dm.truthy(hitscan))
-            await process_movement(max(floor(speed)), tile_limit: TRUE);
+            await process_movement(max(floor(speed)) / ShotGeometry.WayPerPixel(this), tile_limit: TRUE);
     }
 
     /// Makes projectile home onto the passed target with minor inaccuracy
@@ -911,7 +911,7 @@ public partial class obj_projectile : obj
 
         // Calculates how many pixels should be moved this tick, including overrun debt from the previous tick
         float elapsed_time = world.time - last_projectile_move;
-        float pixels_to_move = elapsed_time * SSprojectiles.pixels_per_decisecond * speed + overrun;
+        float pixels_to_move = elapsed_time * SSprojectiles.pixels_per_decisecond * speed / ShotGeometry.WayPerPixel(this) + overrun; // DEVIATION(DV2036)
         overrun = 0;
 
         if (pixels_to_move > SSprojectiles.max_pixels_per_tick)
@@ -996,6 +996,10 @@ public partial class obj_projectile : obj
             // For homing we cap the maximum distance to move every loop
             if (Dm.truthy(homing) && distance_to_move > SSprojectiles.pixels_per_decisecond)
                 distance_to_move = SSprojectiles.pixels_per_decisecond;
+            // DEVIATION(DV2036): height counts as the third direction: a tile of it ends a step, as a tile's border does, and the way along the line uses up the range
+            float way = ShotGeometry.WayPerPixel(this);
+            if (dm_slope != 0f)
+                distance_to_move = min(distance_to_move, ICON_SIZE_ALL / abs(dm_slope));
 
             // DEVIATION(DV97): a shot whose 3D line reaches the floor or the ceiling within this step stops there and hits the turf it is over
             bool floor_hit = false;
@@ -1088,21 +1092,18 @@ public partial class obj_projectile : obj
                 pixel_x = Dm.num(entry_x); // the crossing point, where the turf's impact is made
                 pixel_y = Dm.num(entry_y);
                 // DEVIATION(DV394): over open space the shot flies on into the level under (or over) it
-                if (!flight_hit && await ShotGeometry.PassLevel(this))
+                // DEVIATION(DV414): a bullet bounces off the floor or the ceiling as off a wall
+                if (!flight_hit && (await ShotGeometry.PassLevel(this) || !QDELETED(this) && ShotGeometry.Bounce(this)))
                 {
                     movements_done += 1;
                     Dm.remove(ref pixels_to_move, distance_to_move);
+                    pixels_moved_last_tile += distance_to_move * way;
+                    if (pixels_moved_last_tile >= ICON_SIZE_ALL)
+                        await reduce_range();
                     continue;
                 }
                 if (QDELETED(this))
                     return movements_done;
-                // DEVIATION(DV414): a bullet bounces off the floor or the ceiling as off a wall
-                if (!flight_hit && ShotGeometry.Bounce(this))
-                {
-                    movements_done += 1;
-                    Dm.remove(ref pixels_to_move, distance_to_move);
-                    continue;
-                }
                 atom hit_surface = loc as atom;
                 turf top_of = null; // DEVIATION(DV578): the cell whose top the shot hit, where a blast it sets off goes off
                 if (!flight_hit && dm_slope > 0)
@@ -1146,7 +1147,7 @@ public partial class obj_projectile : obj
 
             movements_done += 1;
             // We cannot move more than one turf worth of distance per loop, so this is a safe solution
-            pixels_moved_last_tile += distance_to_move;
+            pixels_moved_last_tile += distance_to_move * way;
             // (a thing it went on through at the border is passed first: the range is counted in the tile behind it, as tg's is)
             if (!Dm.truthy(deletion_queued) && met == null && pixels_moved_last_tile >= ICON_SIZE_ALL)
             {
@@ -1155,7 +1156,7 @@ public partial class obj_projectile : obj
                     return movements_done;
                 // Similarly with range out deletion, need to calculate how many pixels we can actually move before deleting
                 if (Dm.truthy(deletion_queued))
-                    delete_distance = distance_to_move - (ICON_SIZE_ALL - pixels_moved_last_tile);
+                    delete_distance = max(0, distance_to_move - pixels_moved_last_tile / way); // (tg's sum lets the picture of a diagonal shot leap on by many tiles)
             }
 
             if (Dm.truthy(deletion_queued))
@@ -1513,6 +1514,8 @@ public partial class obj_projectile : obj
         bool aimed = ClientSeam.TryReadAim(modifiers, out double aim_east, out double aim_north, out double aim_up, out double aim_yaw, out double aim_pitch);
         if (aimed)
         {
+            // DEVIATION(DV2047): the shot of a gun in a hand starts at the gun and flies to the point under the crosshair
+            HeldGun.Aim(this, source, ClientSeam.ReadFar(modifiers), ref aim_east, ref aim_north, ref aim_up, ref aim_yaw, ref aim_pitch);
             turf eye_turf = locate((float)Math.Floor(aim_east / ICON_SIZE_X + 0.5), (float)Math.Floor(aim_north / ICON_SIZE_Y + 0.5), source_loc.z);
             if (eye_turf == null || (eye_turf != source_loc && (get_dist(eye_turf, source_loc) > 1 || Dm.truthy(eye_turf.density))))
                 eye_turf = source_loc;
@@ -1541,7 +1544,7 @@ public partial class obj_projectile : obj
             if (aimed)
             {
                 // DEVIATION(DV96): tg's deviation turns the 3D aim by its size about a drawn direction (a cone, not a fan)
-                (double yaw, double pitch) = ShotGeometry.Scatter(Dm.num(calculated[1]), aim_pitch, deviation.Value);
+                (double yaw, double pitch) = ShotGeometry.Scatter((float)aim_yaw, aim_pitch, deviation.Value);
                 dm_slope = ShotGeometry.SlopeOf(pitch);
                 set_angle((float)yaw);
                 return TRUE;

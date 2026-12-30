@@ -488,6 +488,25 @@ public sealed class WorldPicker : IWorldPicker
     }
 
     /// <summary>
+    /// <see cref="PickOrCell"/> for what is fired or thrown at the third person's crosshair: what the ray meets nearer than <paramref name="lead"/> stands between the camera
+    /// and the shooter, who would fire backwards at it, so it is passed over.
+    /// </summary>
+    public PickHit PickAhead(in PickRay ray, long exclude, double lead)
+    {
+        PickHit hit = PickOrCell(ray, exclude, lead);
+        if (!hit.IsHit || hit.Distance >= lead)
+            return hit;
+        hit = PickOrCell(ray with
+        {
+            OriginEast = ray.OriginEast + ray.DirEast * lead,
+            OriginNorth = ray.OriginNorth + ray.DirNorth * lead,
+            OriginUp = ray.OriginUp + ray.DirUp * lead,
+            MaxMetres = ray.MaxMetres - lead,
+        }, exclude);
+        return hit.IsHit ? hit with { Distance = hit.Distance + lead } : hit;
+    }
+
+    /// <summary>
     /// The reach mirror of the crosshair (DV2004): whether the nearest point of what was hit (<paramref name="shape"/>; null for a floor, a wall or a ceiling) is
     /// within a hand's reach (<c>OwnState.HandReach</c>) of the eye (metres east, north and up from the floor of level <paramref name="z"/>), on whatever level it is. It never stops a click;
     /// the server decides, and looks for what is in the way too.

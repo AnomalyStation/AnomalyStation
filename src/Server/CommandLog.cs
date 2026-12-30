@@ -476,7 +476,7 @@ public sealed class CommandLog
     {
         CommandKind.Motion => Inv($"m{c.Motion.MoveX},{c.Motion.MoveY},{c.Motion.Yaw},{(byte)c.Motion.Flags}") + (c.Motion.MoveZ != 0 ? Inv($",{c.Motion.MoveZ}") : ""),
         CommandKind.Action when c.Action == ActionKind.Say => "s" + Hex(c.SayType) + "," + Hex(c.SayChannel) + "," + (c.SayVisible ? "1" : "0"),
-        CommandKind.Action => Inv($"a{(byte)c.Action},{c.Target},{(byte)c.Button},{(byte)c.Modifiers},{(byte)c.TargetKind},{c.TurfX},{c.TurfY},{c.TurfZ},{c.IconX},{c.IconY},{(byte)c.Keybinding},{(c.KeyUp ? 1 : 0)}{(c.AimZone != AimZone.None || c.RadialMenu != 0 || c.UiWindow != 0 || IsDrop(c) || c.Aim.HasValue ? "," + (byte)c.AimZone : "")}{(c.RadialMenu != 0 || c.UiWindow != 0 || IsDrop(c) || c.Aim.HasValue ? "," + c.RadialMenu + "," + c.RadialElement : "")}{(c.UiWindow != 0 || IsDrop(c) || c.Aim.HasValue ? "," + c.UiWindow + "," + (c.UiParams == null ? "-" : Convert.ToHexString(Encoding.UTF8.GetBytes(c.UiParams))) : "")}{(IsDrop(c) || c.Aim.HasValue ? "," + (byte)c.OverKind + "," + c.OverTarget + "," + c.OverX + "," + c.OverY + "," + c.OverZ + "," + c.DragTime : "")}{(c.Aim is ShotAim aim ? "," + aim.East + "," + aim.North + "," + aim.Up + "," + aim.Yaw + "," + aim.Pitch + (aim.Seen != 0 ? "," + aim.Seen : "") : "")}"),
+        CommandKind.Action => Inv($"a{(byte)c.Action},{c.Target},{(byte)c.Button},{(byte)c.Modifiers},{(byte)c.TargetKind},{c.TurfX},{c.TurfY},{c.TurfZ},{c.IconX},{c.IconY},{(byte)c.Keybinding},{(c.KeyUp ? 1 : 0)}{(c.AimZone != AimZone.None || c.RadialMenu != 0 || c.UiWindow != 0 || IsDrop(c) || c.Aim.HasValue ? "," + (byte)c.AimZone : "")}{(c.RadialMenu != 0 || c.UiWindow != 0 || IsDrop(c) || c.Aim.HasValue ? "," + c.RadialMenu + "," + c.RadialElement : "")}{(c.UiWindow != 0 || IsDrop(c) || c.Aim.HasValue ? "," + c.UiWindow + "," + (c.UiParams == null ? "-" : Convert.ToHexString(Encoding.UTF8.GetBytes(c.UiParams))) : "")}{(IsDrop(c) || c.Aim.HasValue ? "," + (byte)c.OverKind + "," + c.OverTarget + "," + c.OverX + "," + c.OverY + "," + c.OverZ + "," + c.DragTime : "")}{(c.Aim is ShotAim aim ? "," + aim.East + "," + aim.North + "," + aim.Up + "," + aim.Yaw + "," + aim.Pitch + (aim.Seen != 0 || aim.Far != 0 ? "," + aim.Seen : "") + (aim.Far != 0 ? "," + aim.Far : "") : "")}"),
         CommandKind.Join when c.WaitsForLoad || c.Localized => (c.WaitsForLoad ? "w" : "") + (c.Localized ? "l" : ""), // versions 97 (DV597) and 125
         CommandKind.FileAnswer => "f" + c.Target.ToString(CultureInfo.InvariantCulture) + "," + (c.FileBytes == null ? "-" : Convert.ToBase64String(c.FileBytes)), // version 107
         _ => c.Dirs != HeldDirs.None ? Inv($"d{(byte)c.Dirs}") : "-",
@@ -535,7 +535,7 @@ public sealed class CommandLog
                     DragTime: v.Length > 22 ? byte.Parse(v[22], CultureInfo.InvariantCulture) : (byte)0,
                     Aim: v.Length > 27 ? new ShotAim(int.Parse(v[23], CultureInfo.InvariantCulture), int.Parse(v[24], CultureInfo.InvariantCulture),
                         ushort.Parse(v[25], CultureInfo.InvariantCulture), ushort.Parse(v[26], CultureInfo.InvariantCulture), short.Parse(v[27], CultureInfo.InvariantCulture),
-                        v.Length > 28 ? long.Parse(v[28], CultureInfo.InvariantCulture) : 0) : null);
+                        v.Length > 28 ? long.Parse(v[28], CultureInfo.InvariantCulture) : 0, v.Length > 29 ? ushort.Parse(v[29], CultureInfo.InvariantCulture) : (ushort)0) : null);
             default:
                 throw new FormatException("unknown command extra '" + extra + "'");
         }

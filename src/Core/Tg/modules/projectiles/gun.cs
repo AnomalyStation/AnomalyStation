@@ -475,6 +475,8 @@ public partial class obj_item_gun : obj_item
             return NONE;
         if (Dm.truthy(firing_burst))
             return NONE;
+        if (ClientSeam.HoldsFire(shooter)) // DEVIATION(DV2049)
+            return NONE;
 
         datum user_datum = user as datum;
         if (Dm.truthy(Dm.bitand(!Dm.truthy(user_datum._listen_lookup?[COMSIG_MOB_TRYING_TO_FIRE_GUN]) ? (object)NONE : user_datum._SendSignal(COMSIG_MOB_TRYING_TO_FIRE_GUN, Dm.list(user_datum, this, target, flag, @params)), COMPONENT_CANCEL_GUN_FIRE)))
@@ -579,7 +581,7 @@ public partial class obj_item_gun : obj_item
     [SignalHandler]
     public virtual object do_autofire(datum source = null, atom target = null, mob_living shooter = null, object allow_akimbo = null, object @params = null)
     {
-        if (Dm.truthy(fire_cd) || Dm.truthy(shooter.incapacitated))
+        if (Dm.truthy(fire_cd) || Dm.truthy(shooter.incapacitated) || ClientSeam.HoldsFire(shooter, quiet: true)) // DEVIATION(DV2049)
             return NONE;
         if (!Dm.truthy(can_shoot()))
         {

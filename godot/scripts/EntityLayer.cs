@@ -128,8 +128,17 @@ public partial class EntityLayer : Node3D
     /// <summary>D285: where the own first-person gun's muzzle looks to be (ViewModel.TryMuzzle), false without one.</summary>
     public delegate bool MuzzleQuery(out Vector3 world);
 
-    /// <summary>D285: the own bolts start at this muzzle and join their true line (from the eye, DV94) over <see cref="BoltBlendMetres"/>.</summary>
+    /// <summary>D285: the own bolts start at this muzzle and join their true line (from the gun, DV2047, or the eye, DV94) where that meets something.</summary>
     public MuzzleQuery OwnMuzzle { get; set; }
+
+    /// <summary>DV2047: where from the eye, in the camera's space, the own shot was fired whose line starts at a point of the world; null when it is none of the own ones.</summary>
+    public Func<Vector3, Vector3?> OwnGunAt { get; set; }
+
+    /// <summary>How far (metres) the line of <paramref name="shot"/>, fired by <paramref name="shooter"/>, goes from a point along a unit way before it meets something.</summary>
+    public delegate float ReachQuery(ReplicaEntity shot, Vector3 from, Vector3 way, long shooter);
+
+    /// <summary>Where a shot meets something, for the way it is drawn from its gun.</summary>
+    public ReachQuery ShotReach { get; set; }
 
     /// <summary>
     /// D285: how far a bolt flies from the gun to its line, how near the muzzle its line must start to be the own (metres), and how near a mob's
@@ -137,7 +146,7 @@ public partial class EntityLayer : Node3D
     /// </summary>
     // ShooterReach: the server trusts a shooter's eye up to 0.75 tile (1.5 m) from the mob, and a moving shooter is drawn a little behind
     // where it fired; a nearer reach missed him and drew the shot from his eye's height instead of his gun
-    private const float MuzzleBlendMetres = 6f, OwnShotReach = 3f, ShooterReach = 2f;
+    private const float OwnShotReach = 3f, ShooterReach = 2f;
     private static readonly Vector3 OwnMuzzleFallback = new(0.2f, -0.25f, -0.5f); // in the camera's space
 
     /// <summary>D285: a shot and a flash of one firing: the flash takes the shot's colour (the owner, 2026-10-28: a laser's flash was not the laser's colour).</summary>
@@ -1110,9 +1119,12 @@ public partial class EntityLayer : Node3D
             return true;
         }
         ShotKind shotKind = ShotLook.KindOf(e.Entity.TypePath);
+        bool beam = shotKind == ShotKind.None && BeamSegment.Applies(e.Entity.TypePath);
+        if (shotKind != ShotKind.None || beam)
+            e.NodePosition = position; // the shot's line is read from the node (LineStart, ShotPlacement); a new node is still at the origin, a level or more under it
         if (shotKind != ShotKind.None)
-            return UpdateShot(e, shotKind, position, now);
-        if (BeamSegment.Applies(e.Entity.TypePath))
+            return UpdateShot(e, shotKind, now);
+        if (beam)
             return UpdateBeam(e, now);
         if (Textures == null || e.Billboard == null && !EnsureBillboard(e))
             return false;
@@ -1269,9 +1281,9 @@ public partial class EntityLayer : Node3D
         // tg turns a lying body's appearance (living_update_icons.dm): what slides into a morgue turned is a body, unturned, a bag
         float turn = e.Ground.Bulky && ownEntry?.Transform is { Length: >= 6 } m6 && MathF.Abs(m6[1]) > 0.5f ? MathF.Atan2(m6[1], m6[4]) : 0f;
         float scale = item ? PropKinds.ItemPictureScale(e.Entity.TypePath) : e.Entity.IsMob() ? e.MobScale = MobScaleOf(e, pose, now) : e.Ground.Bulky ? WorldScale.MobScale : 1f; // (a bag is as long as the body in it)
-        if (groundDepth == 0f && !item && !lying && !e.Entity.IsMob() && !e.IsVisual)
+        if (groundDepth == 0f && !item && !lying && !e.Entity.IsMob() && !e.IsVisual && !PropKinds.Is(e.Entity.TypePath, "/obj/structure") && !PropKinds.Is(e.Entity.TypePath, "/obj/machinery"))
         {
-            scale = TallFit(e, raster, own);
+            scale = TallFit(e, raster, own); // (furniture and machines keep the size the batch drew them at before they were moved)
             item = scale != 1f; // drawn about the bottom centre of its drawn pixels, as an item
         }
         if (e.IsVisual)
@@ -1533,7 +1545,7 @@ public partial class EntityLayer : Node3D
             (_map ??= GetParent()?.GetNodeOrNull<MapRenderer>("Map")) is { } map ? map.CeilingOver : null);
     }
 
-    // DV122: a standing picture taller than the walls (tg's 32 x 64 cryo cell) is drawn at the scale that ends its drawn pixels under the ceiling;
+    // DV122: an effect's standing picture taller than the walls is drawn at the scale that ends its drawn pixels under the ceiling;
     // a big icon tg centres on its tile (DV49) keeps its size. Found once per picture.
     private float TallFit(Entry e, ComposedRaster raster, TableRef own)
     {
@@ -2089,14 +2101,13 @@ public partial class EntityLayer : Node3D
     private const float OwnFlashAhead = 1f, OwnFlashBelow = 0.5f, OwnFlashRange = 3f, OwnFlashEnergy = 2.5f;
     private const double OwnFlashSeconds = 0.12;
 
-    /// <summary>D176: a muzzle flash's star (metres across) and its light's reach (tiles) and energy; the hand's height of another shooter's flash
-    /// (the muzzle star: the owner, 2026-11-21, twice the first 0.45 m).</summary>
-    private const float FlashStarMetres = 0.9f, FlashLightTiles = 1.5f, FlashEnergy = 1.5f, ImpactLightTiles = 1.5f, ImpactEnergy = 3f, ImpactStarMetres = 0.35f, HandHeight = 0.75f, HandReach = 0.45f, HandSide = 0.22f;
+    /// <summary>D176: a muzzle flash's size and its pixels' (metres, as those of a drawn body) and its light's reach (tiles) and energy; the hand's height of a shooter's flash.</summary>
+    private const float FlashMetres = 0.7f, FlashPixel = 0.05f, FlashLightTiles = 1.5f, FlashEnergy = 1.5f, ImpactLightTiles = 1.5f, ImpactEnergy = 3f, ImpactStarMetres = 0.35f, HandHeight = 0.9f, HandReach = 0.45f, HandSide = 0.22f;
 
     // D176: tg's projectiles and their effects are the client's own 3D shots (ShotLook's kinds): a projectile or a tracer is a ShotVisual on the
     // shot's 3D line (ShotPlacement, DV78), a muzzle flash, a firing effect or an impact a ShotFlash (and an impact's HitBurst) once where it
     // appears; the own gun's firing effect kicks and flashes the first-person gun instead (OwnFired). tg's sprite of them is not drawn.
-    private bool UpdateShot(Entry e, ShotKind kind, Vector3 position, double now)
+    private bool UpdateShot(Entry e, ShotKind kind, double now)
     {
         if (Textures == null)
             return false;
@@ -2117,7 +2128,6 @@ public partial class EntityLayer : Node3D
             if (kind is not (ShotKind.Muzzle or ShotKind.Impact or ShotKind.Firing) && e.Entity.Shot is ShotState fired)
                 ShotColoured(LineStart(e, fired), e.ShotColour);
         }
-        e.NodePosition = position; // the shot's line is read from the node (ShotPlacement); a new node is still at the origin
         float m = TileSpace.TileSize / 32f;
         bool projectile = ShotLook.IsProjectile(kind);
         var middle = projectile ? new Vector3(0f, 16 * m, 0f) : new Vector3(root.PixelX * m, 16 * m, -root.PixelY * m);
@@ -2208,11 +2218,7 @@ public partial class EntityLayer : Node3D
             }
         }
         e.ShotLine = shot;
-        if (!e.ShotMuzzleKnown)
-        {
-            e.ShotFromMuzzle = GunPoint(shot.AngleDegrees, start, out Vector3 gun) ? gun - start : Vector3.Zero;
-            e.ShotMuzzleKnown = true;
-        }
+        FindGun(e, shot, start);
         double slope = shot.SlopeValue, a = shot.AngleDegrees * Math.PI / 180.0, ux = Math.Sin(a), uy = Math.Cos(a);
         float perPixel = (float)(TileSpace.TileSize / 32.0 * Math.Sqrt(1 + slope * slope)); // metres along the 3D line per pixel along the map
         int count = 0;
@@ -2231,8 +2237,8 @@ public partial class EntityLayer : Node3D
         newest = count > 0 ? (float)ShotLook.ClampAlong(samples[count - 1].Item2, shot.HeightPixels, slope) * perPixel : 0f;
         float flown = e.ShotFlownBefore + drawn;
         body = start + ahead * drawn + MuzzleOffset(e, flown);
-        if (flown < BoltBlendMetres) // still on its way from the muzzle to its line
-            way = (ahead - e.ShotFromMuzzle / BoltBlendMetres).Normalized();
+        if (flown < e.ShotJoin) // still on its way from the muzzle to its line
+            way = (ahead - e.ShotFromMuzzle / e.ShotJoin).Normalized();
         if (count > 0)
             RememberShotPoint(e, samples[count - 1].Item1, start + ahead * newest + MuzzleOffset(e, e.ShotFlownBefore + newest));
         if (e.ShotHoming && ShotPathAt(e.ShotPath, _renderTick, out Vector3 onPath, out Vector3 pathWay))
@@ -2255,11 +2261,7 @@ public partial class EntityLayer : Node3D
         (Vector3 tail, Vector3 head) = a.DistanceSquaredTo(start) <= b.DistanceSquaredTo(start) ? (a, b) : (b, a);
         if (tail.DistanceTo(start) > TracerAtEyeMetres)
             return (middle, way, metres);
-        if (!e.ShotMuzzleKnown)
-        {
-            e.ShotFromMuzzle = GunPoint(shot.AngleDegrees, start, out Vector3 gun) ? gun - start : Vector3.Zero;
-            e.ShotMuzzleKnown = true;
-        }
+        FindGun(e, shot, start);
         tail = start + e.ShotFromMuzzle;
         Vector3 span = head - tail;
         float length = span.Length();
@@ -2268,9 +2270,22 @@ public partial class EntityLayer : Node3D
 
     private const float TracerAtEyeMetres = 1f;
 
-    // D285: a bolt's line starts at its shooter's eye (DV94); it is drawn coming out of the gun (GunPoint: the own first-person muzzle, else the
-    // hand that holds the shooter's gun), on a straight way from the muzzle to its true line BoltBlendMetres out, then on that line (the owner,
-    // 2026-11-20: joining it over 6 m bent the shot visibly).
+    // D285: a bolt's line starts at its shooter's gun (DV2047) or eye (DV94); it is drawn coming out of the gun (GunPoint: the own first-person muzzle, else the
+    // hand that holds the shooter's gun), on a straight way from the muzzle to where its true line meets the first thing (ShotReach), so it lands
+    // where the crosshair was; one that meets nothing sooner joins its line BoltBlendMetres out (over 6 m the bend was visible).
+    // Found once, as the shot is first drawn.
+    private void FindGun(Entry e, ShotState shot, Vector3 start)
+    {
+        if (e.ShotMuzzleKnown)
+            return;
+        e.ShotMuzzleKnown = true;
+        if (!GunPoint(shot.AngleDegrees, start, out Vector3 gun, out long shooter))
+            return;
+        e.ShotFromMuzzle = gun - start;
+        if (ShotReach != null)
+            e.ShotJoin = Mathf.Clamp(ShotReach(e.Entity, start, Ahead(shot), shooter), 0.1f, BoltBlendMetres);
+    }
+
     // A shot's place at its newest tick, on the line it had then (a homing shot's line changes every tick: ShotPathAt draws it between them).
     private static void RememberShotPoint(Entry e, double tick, Vector3 at)
     {
@@ -2304,9 +2319,10 @@ public partial class EntityLayer : Node3D
         return true;
     }
 
-    private static Vector3 MuzzleOffset(Entry e, float flown) => e.ShotFromMuzzle * Mathf.Clamp(1f - flown / BoltBlendMetres, 0f, 1f);
+    private static Vector3 MuzzleOffset(Entry e, float flown) => e.ShotFromMuzzle * Mathf.Clamp(1f - flown / e.ShotJoin, 0f, 1f);
 
-    private const float BoltBlendMetres = 20f;
+    /// <summary>The farthest from the gun that a shot joins its line, metres.</summary>
+    public const float BoltBlendMetres = 20f;
 
     // A shot's way ahead in 3D (its heading and its slope).
     private static Vector3 Ahead(ShotState shot)
@@ -2315,7 +2331,7 @@ public partial class EntityLayer : Node3D
         return new Vector3(Mathf.Sin(a), (float)shot.SlopeValue, -Mathf.Cos(a)).Normalized();
     }
 
-    // Where a shot's line starts in the world (its shooter's eye for an aimed shot, DV94).
+    // Where a shot's line starts in the world (its shooter's gun or eye for an aimed shot).
     private static Vector3 LineStart(Entry e, ShotState shot)
     {
         const float m = TileSpace.TileSize / 32f;
@@ -2332,7 +2348,7 @@ public partial class EntityLayer : Node3D
         foreach ((ShotFlash flash, Vector3 at, _) in _recentFlashes)
         {
             if (at.DistanceTo(origin) < SameFiringMetres)
-                flash.Recolour(colour);
+                flash.Recolour(FlashColour(colour));
         }
     }
 
@@ -2343,9 +2359,15 @@ public partial class EntityLayer : Node3D
         for (int i = _recentShots.Count - 1; i >= 0; i--)
         {
             if (now - _recentShots[i].Time <= SameFiringSeconds && _recentShots[i].Origin.DistanceTo(at) < SameFiringMetres)
-                return _recentShots[i].Colour;
+                return FlashColour(_recentShots[i].Colour);
         }
-        return own;
+        return FlashColour(own);
+    }
+
+    private static Color FlashColour(Color shot)
+    {
+        (float r, float g, float b) = ShotLook.FlashColour(shot.R, shot.G, shot.B);
+        return new Color(r, g, b);
     }
 
     private void Remember(ShotFlash flash, Vector3 at)
@@ -2354,9 +2376,13 @@ public partial class EntityLayer : Node3D
             _recentFlashes.Add((flash, at, _lastUpdateAt));
     }
 
-    // Where a bolt from the line's start comes out of a gun: the own first-person muzzle, else the gun hand of the mob whose eye it starts at.
-    private bool GunPoint(double angleDegrees, Vector3 start, out Vector3 gun)
+    // Where a bolt from the line's start comes out of a gun: the own first-person muzzle, else the gun hand of the mob whose eye or gun it starts at.
+    private bool GunPoint(double angleDegrees, Vector3 start, out Vector3 gun, out long shooterId)
     {
+        shooterId = _ownId;
+        float a = (float)(angleDegrees * Math.PI / 180.0);
+        var forward = new Vector3(Mathf.Sin(a), 0f, -Mathf.Cos(a));
+        Vector3 behind = start - forward * (float)GunStart.Ahead; // the shooter's eye, when it starts at the gun
         Entry shooter = null;
         float best = ShooterReach;
         foreach (Entry m in _entries.Values)
@@ -2364,31 +2390,31 @@ public partial class EntityLayer : Node3D
             if (!m.HasPose || !m.Entity.IsMob() || m.Entity.Id == _ownId && _hideOwn)
                 continue;
             Vector3 p = m.Node.GlobalPosition;
-            float d = new Vector2(p.X - start.X, p.Z - start.Z).Length();
+            float d = Math.Min(new Vector2(p.X - start.X, p.Z - start.Z).Length(), new Vector2(p.X - behind.X, p.Z - behind.Z).Length());
             if (d < best)
                 (best, shooter) = (d, m);
         }
-        // The line of the own shot starts at the eye of the click (DV94), which a runner has left by the time the shot is seen: the muzzle
-        // is taken as it stands beside the eye now and put beside the start of the line, so the shot leaves along its line, not at an angle
-        // from where the gun has got to (the owner, 2026-11-12). It is the own shot when the eye is nearer the start than any other mob.
+        // The line of the own shot starts at the eye of the click (DV94) or at the gun beside it (DV2047), which a runner has left by the time the shot is seen: the muzzle
+        // is taken as it stands beside the eye now and put beside the start of the line, so the shot leaves along its line, not at an angle from where the gun has got to.
+        // It is the own shot when an aim was sent from there, or when the eye is nearer the start than any other mob.
         if (_hideOwn && GetViewport()?.GetCamera3D() is Camera3D eye)
         {
             Vector3 from = eye.GlobalPosition;
             float d = new Vector2(from.X - start.X, from.Z - start.Z).Length();
-            if (d < OwnShotReach && (shooter == null || d < best))
+            Vector3? fired = OwnGunAt?.Invoke(start);
+            if (fired != null || d < OwnShotReach && (shooter == null || d < best))
             {
                 // no first-person gun with a muzzle shown (none found in its picture, a mech's): below and right of the eye, not from its middle
                 if (OwnMuzzle == null || !OwnMuzzle(out gun))
                     gun = from + eye.GlobalBasis * OwnMuzzleFallback;
-                gun = start + (gun - from);
+                gun = start + (gun - from) - eye.GlobalBasis * (fired ?? Vector3.Zero);
                 return true;
             }
         }
         gun = default;
         if (shooter == null)
             return false;
-        float a = (float)(angleDegrees * Math.PI / 180.0);
-        var forward = new Vector3(Mathf.Sin(a), 0f, -Mathf.Cos(a));
+        shooterId = shooter.Entity.Id;
         gun = shooter.Entity.IsExosuit() ? ExosuitArm(shooter, forward) : GunHand(shooter, forward);
         return true;
     }
@@ -2448,12 +2474,26 @@ public partial class EntityLayer : Node3D
     {
         if (GetViewport()?.GetCamera3D() is not Camera3D camera)
             return;
+        colour = FlashColour(colour);
         Vector3 eye = camera.GlobalPosition;
-        Remember(OwnFired?.Invoke(colour), eye);
         (double aheadX, double aheadZ) = LookDown.Ahead(camera.GlobalBasis.X.X, camera.GlobalBasis.X.Z); // (the yaw's: T5a)
-        Vector3 lit = eye + new Vector3((float)aheadX, 0f, (float)aheadZ) * OwnFlashAhead + Vector3.Down * OwnFlashBelow;
+        var ahead = new Vector3((float)aheadX, 0f, (float)aheadZ);
+        ShotFlash flame = OwnFired?.Invoke(colour);
+        if (!_hideOwn && _entries.TryGetValue(_ownId, out Entry body) && body.HasPose) // in third person at the hand of the body
+        {
+            eye = body.Node.GlobalPosition + Vector3.Up * WorldScale.DefaultEyeHeight;
+            flame ??= ShotFlash.Flame(this, () => FlashAt(body, -camera.GlobalBasis.Z, ahead), colour, FlashMetres, FlashPixel);
+        }
+        Remember(flame, eye);
+        Vector3 lit = eye + ahead * OwnFlashAhead + Vector3.Down * OwnFlashBelow;
         Remember(ShotFlash.Spawn(this, lit, colour, 0f, OwnFlashRange, OwnFlashEnergy, OwnFlashSeconds), eye);
     }
+
+    // Where a shooter's flash burns now and which way: at the gun in their hand or on their exosuit's arm; null when they are gone.
+    private Transform3D? FlashAt(Entry shooter, Vector3 way, Vector3 forward)
+        => !IsInstanceValid(shooter.Node) || !shooter.HasPose ? null : Along(shooter.Entity.IsExosuit() ? ExosuitArm(shooter, forward) : GunHand(shooter, forward), way);
+
+    private static Transform3D Along(Vector3 at, Vector3 way) => new(Basis.LookingAt(way, Math.Abs(way.Normalized().Y) > 0.99f ? Vector3.Forward : Vector3.Up), at);
 
     // D176: the flash of a muzzle, a firing effect or an impact where it appears, if the viewer can see that tile.
     private void Flash(Entry e, ShotKind kind, AppearanceEntry root, Vector3 middle, Vector3 way, float length)
@@ -2478,14 +2518,13 @@ public partial class EntityLayer : Node3D
                 Vector3 forward = e.Entity.Shot is ShotState aim
                     ? new Vector3(Mathf.Sin((float)(aim.AngleDegrees * Math.PI / 180)), 0f, -Mathf.Cos((float)(aim.AngleDegrees * Math.PI / 180)))
                     : Vector3.Forward.Rotated(Vector3.Up, TileSpace.DirYaw(state.Dir == 0 ? ByondDir.South : state.Dir));
+                Vector3 barrel = forward + Vector3.Up * (float)(e.Entity.Shot?.SlopeValue ?? 0.0);
                 Entry holder = host != 0 && _entries.TryGetValue(host, out Entry hostEntry) ? hostEntry : null;
-                if (holder != null && holder.HasPose && holder.Entity.IsExosuit())
-                    at = ExosuitArm(holder, forward); // DV361: a mech's gun arm
-                else if (holder != null && holder.HasPose)
-                    at = GunHand(holder, forward);
-                else
-                    at = e.Node.GlobalPosition + new Vector3(0f, HandHeight, 0f) + forward * HandReach + forward.Cross(Vector3.Up) * HandSide;
-                flash = ShotFlash.Spawn(this, at, FiringColour(at, colour), FlashStarMetres, FlashLightTiles * TileSpace.TileSize, FlashEnergy, ShotLook.FlashSeconds);
+                Transform3D hand = holder != null && FlashAt(holder, barrel, forward) is Transform3D held ? held
+                    : Along(e.Node.GlobalPosition + new Vector3(0f, HandHeight, 0f) + forward * HandReach + forward.Cross(Vector3.Up) * HandSide, barrel);
+                at = hand.Origin;
+                flash = ShotFlash.Flame(this, holder == null ? () => hand : () => FlashAt(holder, barrel, forward) ?? hand, FiringColour(at, colour), FlashMetres, FlashPixel,
+                    FlashLightTiles * TileSpace.TileSize, FlashEnergy);
                 Remember(flash, at);
                 return;
             case ShotKind.Muzzle:
@@ -2493,8 +2532,12 @@ public partial class EntityLayer : Node3D
                     (middle, _, _) = ShotPlacement(e, line, middle, way, length, false);
                 at = e.Node.GlobalPosition + middle;
                 LightState light = state.Light;
-                flash = ShotFlash.Spawn(this, at, FiringColour(at, colour), FlashStarMetres, (light.IsNone ? FlashLightTiles : Mathf.Max(light.Range, 1f)) * TileSpace.TileSize,
-                    light.IsNone ? FlashEnergy : light.Power, ShotLook.FlashSeconds);
+                float reach = (light.IsNone ? FlashLightTiles : Mathf.Max(light.Range, 1f)) * TileSpace.TileSize, energy = light.IsNone ? FlashEnergy : light.Power;
+                Transform3D mouth = Along(at, way);
+                // the gun that fired it burns already: only the light is new
+                flash = _recentFlashes.Exists(f => _lastUpdateAt - f.Time <= SameFiringSeconds && f.At.DistanceTo(at) < SameFiringMetres)
+                    ? ShotFlash.Spawn(this, at, FiringColour(at, colour), 0f, reach, energy, ShotLook.FlashSeconds)
+                    : ShotFlash.Flame(this, () => mouth, FiringColour(at, colour), FlashMetres, FlashPixel, reach, energy);
                 Remember(flash, at);
                 return;
             default:
@@ -3492,6 +3535,7 @@ public partial class EntityLayer : Node3D
         public double LandsAt; // a deleted flying thing's last tick: it is drawn flying until the render tick reaches it
         public Vector3 ShotFromMuzzle; // D285: an own bolt's start, from its line's start to the first-person muzzle
         public bool ShotMuzzleKnown; // ShotFromMuzzle was found (once, when the shot is first drawn)
+        public float ShotJoin = BoltBlendMetres; // how far along its line the drawn shot has come from the muzzle onto it, metres
         public bool ShotTurned; // the shot's line turned in flight (ShotFlight)
         public bool ShotHoming; // its line turns a little every tick (a homing shot, DV96): drawn along ShotPath
         public List<(double Tick, Vector3 At)> ShotPath; // the shot's places at its last ticks, each on the line it had then (ShotPathAt)

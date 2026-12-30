@@ -75,6 +75,19 @@ public class StandingTests
         r.AssertNoRuntimes();
     }
 
+    /// <summary>A shot, a blow or a throw meets a flat picture as large as it is drawn: a palm higher than a room, the Christmas tree at 0.66 of its picture and half a metre lower.</summary>
+    [Theory]
+    [InlineData(typeof(obj_structure_flora_tree_palm), 3.375f, 1.9375f, 0f)]
+    [InlineData(typeof(obj_structure_flora_tree_pine_xmas), 0.66f * 6f, 0.66f * 3.6875f, -0.511f)]
+    public void A_flat_picture_is_as_large_as_it_is_drawn(Type type, float height, float width, float foot)
+    {
+        var r = new T2Room(3);
+        var tree = r.In(() => (atom_movable)Dm.@new(type, locate(8, 8, 1)));
+        r.Step(2);
+        BodyPicture seen = r.In(() => ShapeIndex.Of(r.World).Find(tree).Picture);
+        Assert.Equal((height, width, foot), (seen.Height, seen.Width, seen.Foot));
+    }
+
     [Fact]
     public void A_crate_that_opens_lets_down_who_stands_on_it_and_lifts_him_when_it_shuts()
     {

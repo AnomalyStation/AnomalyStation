@@ -109,6 +109,22 @@ public static class ShotLook
         => path.StartsWith(type, StringComparison.Ordinal) && (path.Length == type.Length || path[type.Length] == '/');
 
     /// <summary>
+    /// Whether a shot of type <paramref name="shot"/> flies past a thing of type <paramref name="thing"/> that its line meets: a loose item, another shot,
+    /// and for tg's beams (PASSGLASS and PASSGRILLE) a window, a windoor and a grille.
+    /// </summary>
+    // shortcut: by type, as pass_flags are not sent; a door with a glass pane counts as solid for a beam, send the flags if its drawn way must be exact there too
+    public static bool Passes(string shot, string thing)
+        => thing != null && (Is(thing, "/obj/item") || Is(thing, "/obj/projectile")
+            || shot != null && Is(shot, BeamPath) && IsGlass(thing));
+
+    /// <summary>The type of the shots that fly through glass.</summary>
+    public const string BeamPath = "/obj/projectile/beam";
+
+    /// <summary>Whether a thing of this type lets such a shot through: a window, a windoor or a grille.</summary>
+    public static bool IsGlass(string thing)
+        => thing != null && (Is(thing, "/obj/structure/window") || Is(thing, "/obj/structure/grille") || Is(thing, "/obj/machinery/door/window"));
+
+    /// <summary>
     /// The shot's colour (0..1): tg's <c>light_color</c> when it has a light, else its <c>color</c> (<paramref name="appearanceRgba"/>,
     /// 0xRRGGBBAA, white for none), else the mean colour of its own picture's drawn pixels (<paramref name="picture"/>, R, G, B, A).
     /// </summary>
@@ -247,8 +263,18 @@ public static class ShotLook
     /// <summary>The mark a shot leaves where it hit (Render/ShotMark.cs): its radius in metres, a bullet's hole or an energy shot's scorch.</summary>
     public static float MarkRadius(bool bullet) => bullet ? 0.07f : 0.13f;
 
-    /// <summary>tg's firing effect's <c>duration</c> (3 deciseconds, miscellaneous.dm:62): the muzzle flash's life.</summary>
-    public const double FlashSeconds = 0.3;
+    /// <summary>The muzzle flash's life: one blink, over before an automatic gun's next round (tg shows its firing effect for 3 deciseconds).</summary>
+    public const double FlashSeconds = 0.12;
+
+    /// <summary>The colour of the flash that a shot of this colour (0..1) makes: burning powder's for the dull metal of a bullet, else the shot's own, richer and as bright as can be.</summary>
+    public static (float R, float G, float B) FlashColour(float r, float g, float b)
+    {
+        float most = Math.Max(r, Math.Max(g, b)), least = Math.Min(r, Math.Min(g, b));
+        if (r >= b && most - least < 0.4f * most)
+            return (1f, 0.42f, 0.1f);
+        float pale = 0.7f * least, full = most - pale;
+        return ((r - pale) / full, (g - pale) / full, (b - pale) / full);
+    }
 
     /// <summary>An impact's star and light.</summary>
     public const double ImpactLightSeconds = 0.25;

@@ -34,6 +34,10 @@ public static class GunSight
         return Math.Clamp(rolled * ShotSpread.ScaleOf(World.CurrentOrNull), 0f, 90f);
     }
 
+    /// <summary>Whether the next shot of the gun in the active hand flies through glass, so that its way ends at what is behind a window (DV2047).</summary>
+    public static bool PassesGlass(mob user)
+        => user?.get_active_held_item() is obj_item_gun { gc_destroyed: null, chambered: obj_item_ammo_casing { loaded_projectile: obj_projectile shot } } && Dm.truthy(Dm.bitand(shot.pass_flags, PASSGLASS));
+
     // tg: gun.dm:426-433, without can_trigger_gun's checks (a pin, a hand that can pull), which the shot itself makes
     private static float DualWieldBonus(mob user, obj_item_gun gun)
     {

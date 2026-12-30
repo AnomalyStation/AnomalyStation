@@ -272,7 +272,7 @@ public partial class obj_item_pneumatic_cannon : obj_item
         if (user == null && target == null)
             return;
         float discharge = 0;
-        if (!Dm.truthy(await can_trigger_gun(user)))
+        if (!Dm.truthy(await can_trigger_gun(user)) || ClientSeam.HoldsFire(user)) // DEVIATION(DV2049)
             return;
         if (loadedItems == null || !Dm.truthy(loadedWeightClass))
         {

@@ -101,6 +101,9 @@ public interface IClientEntryPoints
     /// <summary>Version 109: a tg keybinding datum pressed or released by its name (<see cref="ClientSeam.NamedKeybinding"/>: tg's keyDown or keyUp for that datum).</summary>
     void NamedKeybinding(client player, string name, bool down, turf target) => ClientSeam.NamedKeybinding(player, name, down, target);
 
+    /// <summary>The player's pointer was freed or caught by the view again (<see cref="ClientSeam.SetCursorFree"/>).</summary>
+    void CursorFree(client player, bool free) => ClientSeam.SetCursorFree(player, free);
+
     /// <summary>Version 109: a key pressed with its modifiers in tg's form (<see cref="ClientSeam.KeyCombo"/>: the mob's key_down).</summary>
     void KeyCombo(client player, string fullKey) => ClientSeam.KeyCombo(player, fullKey);
 

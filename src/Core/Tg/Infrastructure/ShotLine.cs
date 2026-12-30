@@ -152,12 +152,12 @@ public static class ShotLine
         return await Nearest(p, met) is { } first ? first with { At = Math.Min(first.At, most) } : null;
     }
 
-    /// <summary>Where a line meets a thing that stands on a tile, if it does.</summary>
-    internal static void Test(ShapeIndex.Solid solid, in Line line, double most, List<Met> met)
+    /// <summary>Where a line meets a thing that stands on a tile, if it does. <paramref name="thrown"/>: the way of a thrown item, which does not go between a table's legs.</summary>
+    internal static void Test(ShapeIndex.Solid solid, in Line line, double most, List<Met> met, bool thrown = false)
     {
         atom_movable thing = solid.Thing;
         if (solid.Hit.Count > 0)
-            Test(thing, solid.Hit, line, most, met, solid);
+            Test(thing, thrown ? solid.Filled : solid.Hit, line, most, met, solid);
         else if (!Dm.truthy(thing.density))
             return;
         else if (solid.Picture is { } picture)

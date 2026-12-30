@@ -264,6 +264,23 @@ public class MotionPredictorTests
         Assert.Equal(CorrectionKind.None, predictor.Reconcile(server.State, 12, floor, view).Kind);
     }
 
+    // The niche before a shut door, whose tile has weight, beside a tile that has none: the server leaves the mob on that one, until the door opens
+    [Fact]
+    public void ABodyThatLeansOverATileKeepsTheWeightItCameWith()
+    {
+        ulong west = 0;
+        for (int dy = -3; dy <= 3; dy++)
+            for (int dx = 0; dx <= 3; dx++)
+                west |= 1UL << ((dy + 3) * 7 + dx + 3); // weightless from x 6 on
+        MotionParams space = Run with { GravityMask = west, GravityX = 6, GravityY = 5, OtherTilesPerTick = 0.5f };
+        GridView door = new GridView().Box(5, 5, -30, -128, 30, 128);
+        MotionState s = MotionState.AtTile(5, 5, 1) with { X = 5 * 256 + 60, Driver = MotionDriver.ZeroG };
+        Assert.Equal(Run.TilesPerTick, MotionPredictor.InGravityOf(ref s, space, door).TilesPerTick);
+        Assert.Equal(MotionDriver.ZeroG, s.Driver);
+        Assert.Equal(0.5f, MotionPredictor.InGravityOf(ref s, space, new GridView()).TilesPerTick);
+        Assert.Equal(MotionDriver.Grounded, s.Driver);
+    }
+
     [Fact]
     public void AnOlderAcknowledgementIsIgnoredAndTheSameOneIsReconciledAgain()
     {

@@ -2,6 +2,7 @@ using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.World;
 using Anomaly.Protocol;
+using Anomaly.Shapes;
 
 namespace Anomaly.Server.Tests.Client.Interaction;
 
@@ -80,6 +81,15 @@ internal sealed class PickFixture : IPickWorld
             Static[(tx, ty, 1)] = list = new List<PickShape>();
         foreach (PieceBox box in PieceBoxes.For(placed, WallHeight, open))
             list.Add(PickShape.BoxOf(id, PickSurface.Piece, tx, ty, 1, CentreOf(tx) + box.MinEast, CentreOf(ty) + box.MinNorth, box.MinUp, CentreOf(tx) + box.MaxEast, CentreOf(ty) + box.MaxNorth, box.MaxUp, WallHeight));
+    }
+
+    /// <summary>A table on its feet as its model draws it: a top and four legs, which yield the click to what stands on it (MapRenderer.AddModelParts).</summary>
+    public void AddTable(long id, int tx, int ty)
+    {
+        var at = System.Numerics.Matrix4x4.CreateTranslation((float)CentreOf(tx), 0f, -(float)CentreOf(ty));
+        PickShape table = PickShape.PartsOf(id, PickSurface.Piece, tx, ty, 1, [new ShapePart(ShapeTable.Default.Find("metal_table", "single"), at)], WallHeight);
+        table.Yields = true;
+        AddStatic(table);
     }
 
     public void AddStatic(PickShape shape)

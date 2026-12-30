@@ -14,9 +14,10 @@ public sealed partial class ServerHost
         if (s.Client?.mob is mob m && m.gc_destroyed == null)
         {
             float? cone;
+            bool glass;
             using (World.Enter()) // after the tick: tg's procs read the ambient world
-                cone = GunSight.ConeOf(m);
-            now = new GunSightMessage(cone != null, cone ?? 0f, (byte)m.dm_shots_landed);
+                (cone, glass) = (GunSight.ConeOf(m), GunSight.PassesGlass(m));
+            now = new GunSightMessage(cone != null, cone ?? 0f, (byte)m.dm_shots_landed, cone != null && glass);
         }
         if (now == s.GunSight)
             return;

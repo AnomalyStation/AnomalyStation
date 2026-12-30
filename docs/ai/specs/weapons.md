@@ -154,6 +154,7 @@ belts `belt.dm:266`, `holsters.dm:62`.
 ### 2.6 Deviation entries (DEVIATIONS.md)
 - DV94 The shot's 3D aim: the client's eye origin (validated) and direction ride the click params (`anomaly-aim`); tg's angle from icon-x/screen-loc
   is replaced by the aim yaw; the start pixel offsets come from the continuous position; the vertical slope is port-only.
+  A held gun's shot starts at the gun and flies to the point under the crosshair (DV2047, `GunStart`, `HeldGun`); the eye's start of 2.2 is that of everything else that is aimed.
 - DV95 The 3D crossing: for aimed shots `can_hit_target` tests the mob's drawn body parts; tg's direct-target hit, prone auto-aim, lying skip,
   `pick` among mobs and `impact`'s `ran_zone` are replaced; a miss marks `impacted` and flies on.
 - DV96 Spread as a 3D cone (one extra RNG draw) and recoil as a camera rotation (CameraShake `Kind = Recoil`).
@@ -265,12 +266,14 @@ beside A/B (one Opus + one Sonnet at a time). F can start after A and run beside
   star quad + a short light (yellow-white, blue, red by state). For the own mob the flash and a recoil kick play on the `ViewModel` gun at its
   muzzle point (the gun picture's rightmost opaque pixel row centre); for others at the shooter's hand height along the shot.
   `/obj/effect/projectile/muzzle/*` (hitscan) the same.
+  Now a flame in square pixels (`muzzle_flash.gdshader`: a ragged star across the barrel and a tongue ahead of it, another shape every shot, 0.12 s), orange for bullets and in the shot's colour for beams (`ShotLook.FlashColour`). It stays on the gun while it burns: in first person it is a part of the held gun's node and kicks with it, else it follows the shooter's hand, the own body's in third person too.
 - Impacts: tg's impact effects (`temp_visual/impact_effect/*` from `on_hit`, `/obj/effect/projectile/impact/*`) -> `HitBurst` in the colour
   plus a 0.15 s light at the Shot height; on a mob the existing blood burst. Wall dents: check the existing client draws tg's dent overlay on
   the wall face; if not, a small dark decal at the impact height on the 3D wall face.
 - Held gun: `ViewModel` already shows the hand slot's picture with tg's overlays (ammo count, mode, empty states) once B/C translate
   `update_overlays`; add the fire kick (a short back/up offset on the own firing effect) and the muzzle flash anchor. No 3D gun model (D104,
   D126); the owner may add models later (D176).
+- The way from the gun: a shot is drawn on a straight way from the muzzle to where its true line (from the gun's place on the server, DV2047, or from the eye, DV94) meets the first thing in its way (`EntityLayer.ShotReach`, a pick along the line once per shot; loose items are passed, and glass by beams, `ShotLook.Passes`), so it lands where the crosshair was; with nothing within 20 m it joins its line there.
 - Trails and marks (the owner, 2026-11-11): every projectile draws a trail from the gun to its head that ends where it hit and fades after it
 - Flight and calibre (the owner, 2026-11-12): a projectile is drawn moving at its mean speed along its line (`ShotLook.Fly`), not standing and jumping with the tiles the server names; the own muzzle is put beside the start of the line (the eye of the click) as it stands beside the eye now (`EntityLayer.GunPoint`); a bullet and its trail are scaled by `ShotLook.Calibre` (0.7 pistol and SMG, 1.4 rifle, 1.7 slug, 2.2 heavy).
   (`ShotTrace`, `ShotLook.Trail`); an impact is a star, sparks, a light and a dark mark on the surface for some seconds (`ShotMark`, DV399).

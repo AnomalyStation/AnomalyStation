@@ -142,7 +142,7 @@ public sealed class WalkFix2ItemTests : WalkFixBase
     }
 
     [Fact]
-    public void OnlyThePlantUsesItsCatalogSizeAndLiftForPickingOnAShelf()
+    public void WhatStandsOnAShelfIsPickedAtItsOwnSizeAndHeight()
     {
         var raster = new ComposedRaster { Image = Raster.Solid(32, 32, 0xFFFFFFFF) };
         var look = new WorldLook(Scale: 1.25f, Y: 0.125f);
@@ -152,14 +152,12 @@ public sealed class WalkFix2ItemTests : WalkFixBase
         Assert.Equal(0.625, plant.Up);
         Assert.Equal(frame.Times(1.25), plant.Rect);
         Assert.True(plant.OnTop);
-        Assert.False(plant.FacesEye);
 
         SpriteRect small = frame.AsItem(0.5, 0);
         PickShape item = PickShape.ShelfPicture(placed with { Kind = PlacedKind.Item }, 5, 5, 0.5, look, small, raster);
-        Assert.Equal(0.5, item.Up);
-        Assert.Equal(small, item.Rect);
+        Assert.Equal(0.625, item.Up);
+        Assert.Equal(small.Times(1.25), item.Rect);
         Assert.True(item.OnTop);
-        Assert.True(item.FacesEye);
     }
 
     [Fact]

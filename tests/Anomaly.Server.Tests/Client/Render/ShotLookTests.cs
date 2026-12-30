@@ -99,6 +99,16 @@ public class ShotLookTests
         Assert.Equal(2 * ShotLook.Size(ShotKind.Spark).Radius, ShotLook.Size(ShotKind.Spark).Length);
     }
 
+    [Theory]
+    [InlineData("/obj/projectile/bullet/c9mm", "/obj/item/crowbar", true)] // loose things lie in the way of no shot
+    [InlineData("/obj/projectile/bullet/c9mm", "/obj/projectile/bullet/c9mm", true)]
+    [InlineData("/obj/projectile/bullet/c9mm", "/obj/structure/window/reinforced", false)]
+    [InlineData("/obj/projectile/beam/laser", "/obj/structure/window/reinforced", true)]
+    [InlineData("/obj/projectile/beam/laser", "/obj/machinery/door/window/left", true)]
+    [InlineData("/obj/projectile/beam/laser", "/obj/machinery/door/airlock", false)]
+    [InlineData("/obj/projectile/beam/laser", "/obj/structure/chair", false)]
+    public void A_shot_is_drawn_past_what_it_flies_through(string shot, string thing, bool passes) => Assert.Equal(passes, ShotLook.Passes(shot, thing));
+
     [Fact]
     public void A_projectile_is_kept_ahead_of_its_lines_start_and_under_the_ceiling()
     {
@@ -116,6 +126,24 @@ public class ShotLookTests
         Assert.True(ShotLook.SameFlight(355, 10));
         Assert.False(ShotLook.SameFlight(90, 270));
         Assert.False(ShotLook.SameFlight(0, 45));
+    }
+
+    [Theory]
+    [InlineData(0x88, 0x72, 0x5A, true)] // a bullet's metal
+    [InlineData(0xFF, 0xFF, 0xFF, true)]
+    [InlineData(0xFA, 0x82, 0x82, false)] // a laser's soft red
+    [InlineData(0x40, 0x90, 0xFF, false)] // a disabler
+    [InlineData(0xC0, 0xD0, 0xFF, false)] // an ion shot
+    public void ABulletBurnsLikePowderAndABeamInItsOwnColour(int r, int g, int b, bool powder)
+    {
+        (float red, float green, float blue) = ShotLook.FlashColour(r / 255f, g / 255f, b / 255f);
+        Assert.Equal(powder, (red, green, blue) == (1f, 0.42f, 0.1f));
+        if (!powder)
+        {
+            Assert.Equal(1f, Math.Max(red, Math.Max(green, blue)), 3);
+            Assert.Equal((r > g, g > b), (red > green, green > blue));
+            Assert.True(Math.Min(red, Math.Min(green, blue)) < 0.5f); // richer than the shot
+        }
     }
 
     [Fact]

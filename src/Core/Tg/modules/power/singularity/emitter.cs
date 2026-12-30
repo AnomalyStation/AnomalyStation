@@ -749,6 +749,8 @@ public partial class obj_item_turret_control : obj_item
     // tg: code/modules/power/singularity/emitter.dm:580
     public override async DmTask<object> ranged_interact_with_atom(atom interacting_with = null, mob_living user = null, DmList modifiers = null)
     {
+        if (ClientSeam.HoldsFire(user)) // DEVIATION(DV2049)
+            return ITEM_INTERACT_BLOCKING;
         obj_machinery_power_emitter emitter = user.buckled as obj_machinery_power_emitter;
         await emitter.setDir(get_dir(emitter, interacting_with));
         await user.setDir(emitter.dir);

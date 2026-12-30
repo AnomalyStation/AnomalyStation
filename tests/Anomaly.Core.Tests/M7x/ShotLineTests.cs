@@ -114,8 +114,8 @@ public class ShotLineTests
         var table = Make<obj_structure_table>(r, Mid, LineY);
         Beam(r, 0.8);
         Assert.False(Hurt(r, table), "over the top");
-        Beam(r, 0.5);
-        Assert.True(Hurt(r, table), "under the top's edge");
+        Beam(r, 0.7);
+        Assert.True(Hurt(r, table), "the top's edge");
         r.In(() => qdel(table));
         var south = Make<obj_structure_closet>(r, Mid, LineY);
         var north = Make<obj_structure_closet>(r, Mid, LineY + 1);
@@ -124,6 +124,25 @@ public class ShotLineTests
         Beam(r, 0.8);
         Assert.True(Hurt(r, south));
         Assert.False(Hurt(r, north));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void AShotFliesBetweenTheLegsOfATable()
+    {
+        AudioRoom r = Room(9121);
+        var table = Make<obj_structure_table>(r, Mid, LineY);
+        var locker = Make<obj_structure_closet>(r, Mid + 2, LineY);
+        var mouse = Make<mob_living_basic_mouse>(r, From, LineY);
+        r.Step(2); // (its first picture)
+        Beam(r, 0.4);
+        Assert.False(Hurt(r, table), "between the legs");
+        Assert.True(Hurt(r, locker), "what is behind it");
+        Beam(r, 0.4, aside: 0.6875);
+        Assert.True(Hurt(r, table), "a leg");
+        r.In(() => Waiting.Detach(mouse.fire_projectile(typeof(obj_projectile_bullet), table))); // aimed by nobody's eye: there is nothing in the middle of it
+        r.Step(30);
+        Assert.True(Hurt(r, table), "what is fired at it");
         r.AssertNoRuntimes();
     }
 

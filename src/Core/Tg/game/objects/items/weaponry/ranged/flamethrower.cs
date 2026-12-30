@@ -96,6 +96,8 @@ public partial class obj_item_flamethrower : obj_item
     {
         if (!Dm.truthy(ptank))
             return NONE;
+        if (ClientSeam.HoldsFire(user)) // DEVIATION(DV2049)
+            return ITEM_INTERACT_BLOCKING;
         if (Dm.truthy(HAS_TRAIT(user, TRAIT_PACIFISM)))
         {
             to_chat(user, span_warning(I18n.T(Tx.you_cant_bring_yourself_to_fire_you, this)));

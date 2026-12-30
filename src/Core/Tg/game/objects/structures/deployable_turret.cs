@@ -332,6 +332,8 @@ public partial class obj_item_gun_control : obj_item
         obj_machinery_deployable_turret buckled_turret = user.buckled as obj_machinery_deployable_turret;
         if (!istype(buckled_turret, typeof(obj_machinery_deployable_turret)))
             return NONE;
+        if (ClientSeam.HoldsFire(user)) // DEVIATION(DV2049)
+            return ITEM_INTERACT_BLOCKING;
         buckled_turret.calculated_projectile_vars = calculate_projectile_angle_and_pixel_offsets(user, interacting_with, modifiers) as DmList;
         buckled_turret.direction_track(user, interacting_with);
         await buckled_turret.checkfire(interacting_with, user);

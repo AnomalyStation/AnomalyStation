@@ -100,7 +100,7 @@ public static class PieceBoxes
                 JoinedSlab(boxes, placed.Joints, top - (placed.Shape == RenderKind.Grille ? 0.05 : 0.0));
                 break;
             case RenderKind.Table:
-                // The whole body down to the floor, not the top alone: a ray aimed at the side of a table is a click on the table (tg's table fills its tile), never on the floor under it.
+                // The whole body down to the floor (ThingShapes.TableBlock); one that a model draws is aimed at and hit by its top and its legs.
                 boxes.Add(new PieceBox(-0.97, -0.97, 0, 0.97, 0.97, WorldGeometry.TableTop));
                 break;
             case RenderKind.Curtain:

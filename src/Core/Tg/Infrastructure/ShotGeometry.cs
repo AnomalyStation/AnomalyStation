@@ -601,7 +601,8 @@ public static class ShotGeometry
         if (target is atom_movable thing && ShapeIndex.Of(world).Find(thing) is { Hit.Count: > 0 } solid)
         {
             (Vector3 low, Vector3 high) = ShapePart.BoundsOf(solid.Hit);
-            Vector3 centre = (low + high) / 2;
+            Vector3 middle = (low + high) / 2;
+            Vector3 centre = solid.Hit.Select(p => p.Nearest(middle)).MinBy(p => Vector3.DistanceSquared(p, middle)); // (there may be nothing in the middle, as between a table's legs)
             return ((centre.X + 1) * 16, (1 - centre.Z) * 16, centre.Y * 16);
         }
         return (x + target.pixel_x, y + target.pixel_y, target is obj_item ? LyingMiddlePixels : UnaimedHeightPixels);
@@ -637,6 +638,9 @@ public static class ShotGeometry
 
     /// <summary>The slope (height pixels per horizontal pixel) of a pitch in degrees.</summary>
     public static float SlopeOf(double pitchDegrees) => (float)Math.Tan(Math.Clamp(pitchDegrees, -89.0, 89.0) * Math.PI / 180.0);
+
+    /// <summary>DEVIATION(DV2036): how far a shot flies along its line for each pixel that it goes across the map: 1 on a level line, 2 at 60 degrees. Its speed and its range count that way.</summary>
+    public static float WayPerPixel(obj_projectile p) => MathF.Sqrt(1 + p.dm_slope * p.dm_slope);
 
     // ---- the effects ----
 

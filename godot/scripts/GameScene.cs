@@ -1241,6 +1241,7 @@ public partial class GameScene : Node3D
         if (_mouse.Windows(WindowsOpen || _hudLayer?.CompactStorage > 0 || InLobby, reopened: InLobby))
             CursorModeChanged();
         SyncMouse();
+        _session.CursorFree(_mouse.CursorMode);
         _cursorHint.Visible = _mouse.CursorMode && !PointerPanelsOpen && !InLobby;
         _cursorFrame.Visible = _mouse.CursorMode && !InLobby;
         _lobbyCorner.Visible = InLobby && !PointerPanelsOpen;

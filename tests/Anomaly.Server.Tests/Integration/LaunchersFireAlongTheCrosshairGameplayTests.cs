@@ -100,7 +100,7 @@ public class LaunchersFireAlongTheCrosshairGameplayTests(ITestOutputHelper outpu
                 }
                 before = left?.Invoke() ?? 0;
             });
-            var aims = new List<(long Tick, double Yaw, double Pitch)> { (_w.World.Tick, Look(0).Yaw, Look(0).Pitch) };
+            var aims = new List<(long Tick, double Yaw, double Pitch, double Far)> { (_w.World.Tick, Look(0).Yaw, Look(0).Pitch, 0) };
             if (press == null)
                 aims = Pull(button, 1);
             else

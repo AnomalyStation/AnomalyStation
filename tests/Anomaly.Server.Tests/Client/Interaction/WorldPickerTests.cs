@@ -111,6 +111,24 @@ public class WorldPickerTests
         Assert.NotEqual(20, picker.PickOrCell(ray, 1, lead).Id);
     }
 
+    [Fact]
+    public void AShotInThirdPersonIsNotAimedAtWhatStandsBetweenTheCameraAndTheShooter()
+    {
+        var world = new PickFixture { Width = 20, Height = 20 };
+        world.Moving.Add(PickFixture.Mob(1, 6, 5));
+        world.Moving.Add(PickFixture.Mob(2, 4, 5)); // behind the shooter's back
+        world.Moving.Add(PickFixture.Mob(20, 10, 5));
+        var picker = new WorldPicker(world);
+        PickRay ray = PickFixture.RayTo(2, 5, PickFixture.CentreOf(10), PickFixture.CentreOf(5), Eye, eye: 1.4);
+        double lead = WorldPicker.CameraLead(ray, PickFixture.CentreOf(6), PickFixture.CentreOf(5), Eye);
+        Assert.Equal(2, picker.PickOrCell(ray, 1, lead).Id); // a click is on what is seen
+        PickHit ahead = picker.PickAhead(ray, 1, lead);
+        Assert.Equal(20, ahead.Id);
+        world.Moving.RemoveAt(1);
+        PickHit clear = picker.PickOrCell(ray, 1, lead);
+        Assert.Equal((clear.Id, clear.HitEast, clear.Distance), (ahead.Id, ahead.HitEast, ahead.Distance));
+    }
+
     // The map editor's camera stands beside a small map: a ray from outside the map's rectangle meets the walls and the things of the map as one from
     // inside does (it left the walk of the cells at its own cell, and passed through them to the floor behind).
     [Theory]
@@ -376,9 +394,7 @@ public class WorldPickerTests
         world.AddPiece(20, RenderKind.Windoor, 6, 3, ByondDir.South);
         world.AddPiece(21, RenderKind.Firelock, 6, 3, ByondDir.North, open: true);
         world.AddPiece(22, RenderKind.PodDoor, 6, 3, ByondDir.North, open: true);
-        world.AddPiece(23, RenderKind.Table, 6, 3, 0);
-        foreach (PickShape piece in world.Static[(6, 3, 1)].Where(s => s.EntityId == 23))
-            piece.Yields = true; // as MapRenderer.CollectStatic makes a table's
+        world.AddTable(23, 6, 3);
         PickShape bell = PickShape.BoxOf(30, PickSurface.StaticProp, 6, 3, 1, east + 0.14, north - 0.3, WorldGeometry.TableTop - 0.04, east + 0.74, north + 0.3, WorldGeometry.TableTop + 0.3, 2.0);
         bell.Yields = true;
         world.AddStatic(bell);
@@ -397,14 +413,14 @@ public class WorldPickerTests
     {
         var world = new PickFixture();
         world.AddPiece(21, RenderKind.FullWindow, 5, 3, 0, Joints.East | Joints.West);
-        world.AddPiece(30, RenderKind.Table, 4, 5, 0);
+        world.AddTable(30, 4, 5);
         var picker = new WorldPicker(world);
         // The window runs east-west through its tile: looking north along x = tile 5's middle meets it; looking east along its row runs along the slab.
         PickHit window = picker.Pick(PickFixture.Look(5, 1, 0, 1), exclude: 1);
         Assert.Equal(21, window.Id);
         Assert.Equal(PickSurface.Piece, window.Surface);
-        // A table: aimed at the middle of its top from above-front, the top face gives the tile-relative middle (16, 16).
-        PickRay down = PickFixture.RayTo(4, 3, PickFixture.CentreOf(4), PickFixture.CentreOf(5), WorldGeometry.TableTop);
+        // A table: aimed at the middle of its top from above-front, the top face gives the tile-relative middle (16, 16): the pixel south-west of the middle itself.
+        PickRay down = PickFixture.RayTo(4, 3, PickFixture.CentreOf(4) - 0.03, PickFixture.CentreOf(5) - 0.03, WorldGeometry.TableTop);
         PickHit top = picker.Pick(down, exclude: 1);
         Assert.Equal((PickSurface.Piece, 30L), (top.Surface, top.Id));
         Assert.Equal((16, 16), (top.IconX, top.IconY));
@@ -414,16 +430,27 @@ public class WorldPickerTests
     public void ATableInFrontOfItsFloorWinsOverTheFloor()
     {
         var world = new PickFixture();
-        world.AddPiece(30, RenderKind.Table, 4, 3, 0);
+        world.AddTable(30, 4, 3);
         var picker = new WorldPicker(world);
         // The ray comes down onto the table top before the floor behind it.
-        PickRay onto = PickFixture.RayTo(2, 3, PickFixture.CentreOf(4) + 0.4, PickFixture.CentreOf(3), 0.0);
+        PickRay onto = PickFixture.RayTo(2, 3, PickFixture.CentreOf(6), PickFixture.CentreOf(3), 0.0);
         PickHit hit = picker.Pick(onto, exclude: 1);
         Assert.Equal(PickSurface.Piece, hit.Surface);
         // The same ray without the table is a floor hit on the cell it ends in.
         PickHit bare = new WorldPicker(new PickFixture()).Pick(onto, exclude: 1);
         Assert.Equal(PickSurface.Floor, bare.Surface);
-        Assert.Equal((4, 3), (bare.X, bare.Y));
+        Assert.Equal((6, 3), (bare.X, bare.Y));
+    }
+
+    [Fact]
+    public void AClickBetweenTheLegsOfATableGoesToWhatIsBehindIt()
+    {
+        var world = new PickFixture();
+        world.AddTable(30, 4, 3);
+        world.AddStatic(PickFixture.Item(40, 4, 4));
+        PickRay Low(double aside) => PickFixture.RayTo(4, 2, PickFixture.CentreOf(4) + aside, PickFixture.CentreOf(4), 0.2, eye: 0.5);
+        Assert.Equal(40, new WorldPicker(world).Pick(Low(0), exclude: 1).Id);
+        Assert.Equal(30, new WorldPicker(world).Pick(Low(1.0), exclude: 1).Id); // (a leg)
     }
 
     [Fact]
@@ -1115,9 +1142,7 @@ public class WorldPickerTests
             item.FacesEye = !plant;
         }
         var world = new PickFixture();
-        world.AddPiece(30, RenderKind.Table, 4, 3, 0);
-        foreach (PickShape piece in world.Static[(4, 3, 1)].Where(s => s.EntityId == 30))
-            piece.Yields = true; // as MapRenderer.CollectStatic makes a table's
+        world.AddTable(30, 4, 3);
         world.AddStatic(item);
         var picker = new WorldPicker(world);
         int hits = 0;

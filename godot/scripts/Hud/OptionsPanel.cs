@@ -725,6 +725,17 @@ public partial class Crosshair : Control
         QueueRedraw();
     }
 
+    private Vector2? _blocked;
+
+    /// <summary>DV2047: where on the screen the next shot ends because something is before the gun but not before the eye; null when its way is free.</summary>
+    public void SetBlocked(Vector2? at)
+    {
+        if (at == _blocked)
+            return;
+        _blocked = at;
+        QueueRedraw();
+    }
+
     /// <summary>DV96: the own gun fired: the lines open and close again.</summary>
     public void Fired(double now)
     {
@@ -808,6 +819,15 @@ public partial class Crosshair : Control
         }
         DrawCircle(Vector2.Zero, 2f, shadow);
         DrawCircle(Vector2.Zero, 1f, color);
+        if (_blocked is Vector2 blocked)
+        {
+            Vector2 at = (blocked - GetViewportRect().Size / 2f) / _scale;
+            foreach ((float width, Color ink) in new[] { (5f, shadow), (2.5f, new Color(1f, 0.45f, 0.2f)) })
+            {
+                DrawLine(at - new Vector2(5f, 5f), at + new Vector2(5f, 5f), ink, width);
+                DrawLine(at - new Vector2(5f, -5f), at + new Vector2(5f, -5f), ink, width);
+            }
+        }
         double since = _now - _hitAt;
         if (since < 0 || since >= HitSeconds)
             return;

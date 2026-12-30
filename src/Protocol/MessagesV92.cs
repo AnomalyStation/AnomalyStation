@@ -5,8 +5,8 @@ namespace Anomaly.Protocol;
 //   how wide that gun's shots scatter (the half angle of the 3D cone, the server's share of tg's spread included), and how many of the
 //   mob's shots have hit a living thing (a counter that wraps), for the crosshair's gap and its hit marker.
 
-/// <summary>Version 92: the own gun's sight.</summary>
-public sealed record GunSightMessage(bool Gun, float ConeDegrees, byte Hits)
+/// <summary>Version 92: the own gun's sight. Version 144: <paramref name="Glass"/>, its next shot flies through glass (DV2047).</summary>
+public sealed record GunSightMessage(bool Gun, float ConeDegrees, byte Hits, bool Glass = false)
 {
     /// <summary>No gun in hand and no hit yet: what a client starts from.</summary>
     public static readonly GunSightMessage None = new(false, 0f, 0);

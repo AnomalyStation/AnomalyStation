@@ -306,6 +306,8 @@ public partial class mob_living : mob
     {
         if (Dm.truthy(await base.attackby(attacking_item, user, modifiers, attack_modifiers)))
             return TRUE;
+        if (ClientSeam.HoldsBlow(user, this, attacking_item)) // DEVIATION(DV2049)
+            return TRUE;
         user.changeNext_move(attacking_item.attack_speed);
         return await attacking_item.attack__proc(this, user as mob_living, modifiers, attack_modifiers);
     }
@@ -313,6 +315,8 @@ public partial class mob_living : mob
     // tg: code/_onclick/item_attack.dm:205
     public override async DmTask<object> attackby_secondary(obj_item weapon = null, mob user = null, DmList modifiers = null, DmList attack_modifiers = null)
     {
+        if (ClientSeam.HoldsBlow(user, this, weapon)) // DEVIATION(DV2049)
+            return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         object result = await weapon.attack_secondary(this, user as mob_living, modifiers, attack_modifiers);
 
         // Normal attackby updates click cooldown, so we have to make up for it
@@ -425,6 +429,8 @@ public partial class obj_item : obj
             return FALSE;
         if (Dm.truthy(Dm.bitand(item_flags, NOBLUDGEON)))
             return FALSE;
+        if (force > 0 && ClientSeam.HoldsFire(user)) // DEVIATION(DV2049)
+            return TRUE;
         user.changeNext_move(attack_speed);
         if (get(this, typeof(mob_living)) == user) // telekinesis.
             await user.do_attack_animation(attacked_atom);

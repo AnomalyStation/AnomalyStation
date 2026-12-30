@@ -43,7 +43,7 @@ public static class ThingShapes
         if (!ChunkPlanner.TryPlace(e, probe, out Placed placed))
             return DrawnAs.Picture;
         ModelEntry model = ModelOf(look);
-        if (placed.Kind == PlacedKind.Piece && !(model != null && ByModel(placed, e.Flipped)))
+        if (placed.Kind == PlacedKind.Piece && !(model != null && ByModel(placed)))
         {
             bool windowed = probe.IsFullWindow?.Invoke(e.X, e.Y, e.Z) == true;
             PartBoxes boxes = Pieces.GetOrAdd((placed with { EntityId = 0, X = 0, Y = 0, Z = 0, Dir = PieceBoxes.IsCorner(placed) ? placed.Dir : (byte)0, Appearance = default, Light = default, IconState = null, Joints = 0 },
@@ -55,14 +55,22 @@ public static class ThingShapes
         if (model == null || !ModelPose.Drawn(model, placed, around.LevelAbove(e.Z)))
             return DrawnAs.Picture;
         ModelPose.Parts(model, e, placed, look, ModelPose.BaseOf(placed), around, ShapeTable.Default, into);
-        return DrawnAs.Model;
+        return placed.Kind == PlacedKind.Piece && placed.Shape == RenderKind.Table && !e.Flipped ? DrawnAs.Piece : DrawnAs.Model;
     }
 
     /// <summary>
     /// Whether a thing with a model is met where its model is: every one but the shaped pieces, whose boxes know what is open and what is glass. Of those a lamp is, and a
-    /// table that is flipped over, no block any more but a board that stands on its edge.
+    /// table: its top and each of its legs, or the board on its edge once it is flipped over.
     /// </summary>
-    public static bool ByModel(in Placed placed, bool flipped) => placed.Kind != PlacedKind.Piece || placed.Shape == RenderKind.LightFixture || flipped;
+    public static bool ByModel(in Placed placed) => placed.Kind != PlacedKind.Piece || placed.Shape is RenderKind.LightFixture or RenderKind.Table;
+
+    private static readonly PartBoxes TableBoxes = PieceOf((new Placed { Kind = PlacedKind.Piece, Shape = RenderKind.Table }, false, false, null));
+
+    /// <summary>
+    /// A standing table with the room under its top: bodies walk against it and stand on it, and what is thrown comes down on it or before it, since whatever lies on a table's
+    /// tile lies on the table.
+    /// </summary>
+    public static ShapePart TableBlock(int x, int y) => new(TableBoxes, Matrix4x4.CreateTranslation((x - 0.5f) * TileSpace.TileSize, 0f, -(y - 0.5f) * TileSpace.TileSize));
 
     private static readonly ConcurrentDictionary<(string Icon, string State), ModelEntry[]> Drawing = new();
 
@@ -98,7 +106,7 @@ public static class ThingShapes
 
     private static int Units(double metres) => (int)Math.Round(metres * ShapeBox.UnitsPerMetre);
 
-    private static string Read(string resource)
+    internal static string Read(string resource)
     {
         using Stream stream = typeof(ThingShapes).Assembly.GetManifestResourceStream(resource);
         using var reader = new StreamReader(stream);

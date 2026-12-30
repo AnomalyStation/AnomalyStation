@@ -467,6 +467,8 @@ public sealed class PlaySession : IDisposable
 
     private ActionMessage MakeTargeted(ActionKind kind, in ClickTarget target, ClickButton button, ClickModifiers modifiers, ShotAim? aim = null)
     {
+        if (aim is { } sent && (kind == ActionKind.Click || IsMouse(kind)))
+            _sentAims[_sentAim++ % _sentAims.Length] = (sent, TileSpace.WorldY(OwnTile().Z));
         bool pixel = kind is ActionKind.Click or ActionKind.Throw or ActionKind.PutDown or ActionKind.DblClick || IsMouse(kind); // the codec takes a pixel on a click, a throw, a put-down, a double click and a mouse action only
         return new(Prediction.NewestSeq, kind, target.Kind is TargetKind.Turf or TargetKind.Ceiling ? 0 : target.Id, button, modifiers, null)
         {
@@ -496,9 +498,9 @@ public sealed class PlaySession : IDisposable
 
     /// <summary>
     /// Version 34 (DV94): the aim of a camera ray: its eye in 1/256 tile (a tile's centre at 256 times its x) and millimetres above the level's
-    /// floor, its direction as a compass yaw and a pitch, 65536 per turn.
+    /// floor, its direction as a compass yaw and a pitch, 65536 per turn. Version 144: <paramref name="far"/> is how far along it the point under the crosshair is (metres, 0: not said).
     /// </summary>
-    public static ShotAim AimOf(in PickRay ray)
+    public static ShotAim AimOf(in PickRay ray, double far = 0)
     {
         static int Coordinate(double metres) => (int)Math.Clamp(Math.Round((metres / TileSpace.TileSize + 0.5) * 256.0), 0, Limits.MaxAimCoordinate);
         double length = Math.Sqrt(ray.DirEast * ray.DirEast + ray.DirNorth * ray.DirNorth + ray.DirUp * ray.DirUp);
@@ -508,7 +510,41 @@ public sealed class PlaySession : IDisposable
             yaw += 1;
         double pitch = Math.Asin(Math.Clamp(up, -1, 1)) / (2 * Math.PI);
         return new ShotAim(Coordinate(ray.OriginEast), Coordinate(ray.OriginNorth), (ushort)Math.Clamp(Math.Round(ray.OriginUp * 1000.0), 0, ushort.MaxValue),
-            (ushort)((int)Math.Round(yaw * 65536.0) & 0xFFFF), (short)Math.Clamp(Math.Round(pitch * 65536.0), -ShotAim.MaxPitch, ShotAim.MaxPitch));
+            (ushort)((int)Math.Round(yaw * 65536.0) & 0xFFFF), (short)Math.Clamp(Math.Round(pitch * 65536.0), -ShotAim.MaxPitch, ShotAim.MaxPitch),
+            Far: (ushort)Math.Clamp(Math.Round(far * 100), 0, ushort.MaxValue));
+    }
+
+    // The last aims sent and the floor (metres) of the level that they were made on.
+    private readonly (ShotAim Aim, float Floor)[] _sentAims = new (ShotAim, float)[32];
+    private int _sentAim;
+
+    /// <summary>
+    /// DEVIATION(DV2047): where from the eye the own shot whose line starts at a point of the world (metres east, up and south) was fired, in the camera's space (right, up, back):
+    /// zero when it left the eye itself; null when no aim sent lately was made there.
+    /// </summary>
+    public Vector3? GunAt(Vector3 start)
+    {
+        float best = 0.12f * 0.12f; // (the line's start comes in whole tile pixels, 6 cm)
+        Vector3? found = null;
+        void Try(Vector3 at, Vector3 gun)
+        {
+            if (Vector3.DistanceSquared(at, start) is var d && d < best)
+                (best, found) = (d, gun);
+        }
+        foreach ((ShotAim aim, float floor) in _sentAims)
+        {
+            if (aim == default)
+                continue;
+            Vector3 eye = EyeOf(aim) + new Vector3(0f, floor, 0f);
+            Try(eye, Vector3.Zero);
+            for (int hand = 0; aim.Far > 0 && hand < 2; hand++)
+            {
+                (double east, double north, double up) = GunStart.FromEye(aim.Yaw * 360.0 / 65536, aim.Pitch * 360.0 / 65536, aim.FarMetres, aim.Up / 1000.0, left: hand == 0);
+                (double right, double ahead, double over) = GunStart.FromEye(0, 0, aim.FarMetres, aim.Up / 1000.0, left: hand == 0);
+                Try(eye + new Vector3((float)east, (float)up, -(float)north), new Vector3((float)right, (float)over, -(float)ahead));
+            }
+        }
+        return found;
     }
 
     /// <summary>
@@ -597,6 +633,18 @@ public sealed class PlaySession : IDisposable
             TurfY = turf ? tile.Value.Y : 0,
             TurfZ = turf ? tile.Value.Z : 0,
         });
+    }
+
+    private (bool Free, long Own) _cursorTold;
+
+    /// <summary>Tells the server whether the pointer is free, when that changes and for another body: no weapon of the player's acts meanwhile.</summary>
+    public void CursorFree(bool free)
+    {
+        long own = _feed.OwnEntity;
+        if (own == 0 || free == _cursorTold.Free && (!free || own == _cursorTold.Own))
+            return;
+        _cursorTold = (free, own);
+        NamedKeybinding(KeybindingNames.CursorFree, up: !free);
     }
 
     /// <summary>

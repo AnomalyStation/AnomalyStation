@@ -52,9 +52,9 @@ public class ProtocolV34Tests
             Aim = new ShotAim(256, 512, 1300, 16384, -2),
         };
         // id 10, seq 3, kind 4, entity 9, left, modifiers: head (1) << 4 | aim 0x80, icon 16 27, east 256 (zigzag 512: 0x80 0x04),
-        // north 512 (zigzag 1024: 0x80 0x08), up 1300 (0x14 0x05 little end), yaw 16384 (0x00 0x40), pitch -2 (0xFE 0xFF), version 88's seen 0
+        // north 512 (zigzag 1024: 0x80 0x08), up 1300 (0x14 0x05 little end), yaw 16384 (0x00 0x40), pitch -2 (0xFE 0xFF), version 88's seen 0, version 144's far 0 0
         byte[] bytes = Codec.Encode(click);
-        Assert.Equal(new byte[] { 10, 3, 4, 1, 9, 1, 0x90, 16, 27, 0x80, 0x04, 0x80, 0x08, 0x14, 0x05, 0x00, 0x40, 0xFE, 0xFF, 0x00 }, bytes);
+        Assert.Equal(new byte[] { 10, 3, 4, 1, 9, 1, 0x90, 16, 27, 0x80, 0x04, 0x80, 0x08, 0x14, 0x05, 0x00, 0x40, 0xFE, 0xFF, 0x00, 0x00, 0x00 }, bytes);
         Assert.True(Codec.TryDecode(bytes, out ActionMessage back, out ProtocolError error), error.ToString());
         Assert.Equal(click.Aim, back.Aim);
         Assert.Equal(AimZone.Head, back.AimZone);

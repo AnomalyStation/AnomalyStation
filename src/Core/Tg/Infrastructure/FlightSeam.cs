@@ -584,7 +584,8 @@ public sealed partial class FlightSeam
         if (tt != null && (beside || ThrowLine.Decides(am)))
         {
             double leaves = Math.Min(EdgeTime(body.Clock, x, vx, (int)Dm.num(to.x)), EdgeTime(body.Clock, y, vy, (int)Dm.num(to.y)));
-            double lands = LiftTime(body.Arc, body.Clock, lift, FloorLift(to), down: true);
+            double top = FloorLift(to);
+            double lands = LiftTime(body.Arc, body.Clock, lift, lift < top - Epsilon ? 0 : top, down: true); // (what comes in lower than a table's top is not on it: the table's side is in its way)
             atom before = beside ? null : (await ThrowLine.First(tt, to, WayAt(body, body.Clock), WayAt(body, Math.Min(leaves, lands)), body.Aimed != null, 0, ahead: true))?.Thing;
             if (beside || before != null || lands < leaves && Dm.each<atom_movable>(to).Any(a => KeepsOff(a, (obj_item)am)))
             {

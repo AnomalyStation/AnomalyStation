@@ -145,7 +145,7 @@ public sealed class Bodies
             if (!isBed && solid.Kind != RenderKind.Table
                 && (lying || !Dm.truthy(solid.Thing.density) || solid.Model is not { FitHeight: not "wall", Rule: not ModelRule.Wall }))
                 continue;
-            foreach (ShapePart part in solid.Hit)
+            foreach (ShapePart part in solid.Filled)
                 if (part.Hit(over, -Vector3.UnitY, 100f - top, out float down, out _))
                     top = 100f - down;
         }

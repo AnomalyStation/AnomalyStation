@@ -55,6 +55,12 @@ public partial class GameScene
     private ShotAim? _aim;
     private PickShape _hitShape;
     private PickHit _spillSurface;
+
+    // DV2047: a pick of what stops a shot of a type (null: any that no glass lets through), and where the next shot of the own gun ends short of the crosshair's point.
+    private WorldPickAdapter _shotWorld;
+    private WorldPicker _shotPicker;
+    private string _shotType;
+    private Vector2? _gunBlocked;
     private ClickTarget _target;
     private ClickTarget _darkCell; // third person: the cell under the crosshair that the mob cannot see, for a shot only (nothing names it to the player)
     private readonly MouseOwner _mouse = new(); // D282: cursor mode and the pointer
@@ -143,6 +149,18 @@ public partial class GameScene
             return _viewModel.Fire(colour); // D176: the own gun's kick and muzzle flash
         };
         _entities.OwnMuzzle = _viewModel.TryMuzzle; // D285: the own bolts start at the gun's muzzle
+        _entities.OwnGunAt = start => _session.GunAt(new System.Numerics.Vector3(start.X, start.Y, start.Z)) is { } at ? new Vector3(at.X, at.Y, at.Z) : null;
+        _shotWorld = new WorldPickAdapter(_map, _entities) { PickSkips = id => replica.TryGet(id, out ReplicaEntity thing) && ShotLook.Passes(_shotType, thing.TypePath) };
+        _shotPicker = new WorldPicker(_shotWorld);
+        _entities.ShotReach = (shot, from, way, shooter) =>
+        {
+            const float gun = 0.5f; // what is nearer than the gun reaches is the shooter's own seat, exosuit or shield
+            int z = shot.State.Z;
+            Vector3 at = from + way * gun;
+            (_shotType, _shotWorld.PickExclude) = (shot.TypePath, shooter);
+            PickHit hit = _shotPicker.Pick(new PickRay(at.X, -at.Z, at.Y - TileSpace.WorldY(z), z, way.X, -way.Z, way.Y, EntityLayer.BoltBlendMetres), shooter);
+            return hit.IsHit ? gun + (float)hit.Distance : EntityLayer.BoltBlendMetres;
+        };
         _entities.OwnFlashShown = () => ShotShown(ShotSign.Flash);
         _session.Shots.Fired += OnOwnShot;
         _storageWindow = new ContainerWindow();
@@ -570,6 +588,7 @@ public partial class GameScene
         _spillSurface = default;
         _hitShape = null;
         _aimed = null;
+        _gunBlocked = null;
         bool reach = false;
         if (aiming)
         {
@@ -584,7 +603,9 @@ public partial class GameScene
             _picker.SeeIntoWalls = _entities.TRayShown; // DV356
             _picker.SeatTile = _feed.Replica != null && _feed.Replica.TryGet(_feed.OwnEntity, out ReplicaEntity me) && PostureBits.IsBuckled(me.State.Posture)
                 ? (me.State.X, me.State.Y, me.State.Z) : default;
-            _hit = _picker.PickOrCell(ray, exclude, lead);
+            // with a gun in hand, or about to throw, the third person's crosshair is ahead of the own mob
+            bool ahead = thirdPerson && !pointerAim && (_feed.GunSight.Gun || _throwModeOn);
+            _hit = ahead ? _picker.PickAhead(ray, exclude, lead) : _picker.PickOrCell(ray, exclude, lead);
             // third person: what the mob cannot see is not clicked (it is in the dark)
             _darkCell = default;
             if (thirdPerson && _fovOn && _hit.IsHit && !_fov.CellVisible(_hit.X, _hit.Y, _fov.Z))
@@ -602,7 +623,16 @@ public partial class GameScene
             // D320: the held tool's next build on the aimed tile; the server names the tile, none where a click would not build
             BuildPreviewMessage preview = _feed.BuildPreview;
             _buildGhost?.Show(preview, BuildGhostPlacement.Shows(preview, _hit), preview.X, preview.Y, preview.Z, _ghostIcons);
-            _aim = PlaySession.AimOf(thirdPerson ? EyeRay(ray, ox, oy, z) : ray);
+            GunSightMessage gun = _feed.GunSight;
+            PickHit point = _spillSurface;
+            (_shotType, _shotWorld.PickExclude) = (gun.Glass ? ShotLook.BeamPath : null, exclude);
+            if (gun.Glass && point.Id != 0 && _feed.Replica?.TryGet(point.Id, out ReplicaEntity pane) == true && ShotLook.IsGlass(pane.TypePath)) // a beam goes on to what is behind it
+                point = ahead ? _shotPicker.PickAhead(ray, exclude, lead) : _shotPicker.PickOrCell(ray, exclude, lead);
+            PickRay eye = thirdPerson ? EyeRay(ray, ox, oy, z, point) : ray;
+            double far = GunWay.Far(eye, point);
+            _aim = PlaySession.AimOf(eye, far);
+            if (gun.Gun && !pointerAim && _viewModel.LeftHand is bool left && GunWay.Blocked(_shotPicker, eye, far, point, exclude, left) is { IsHit: true } met)
+                _gunBlocked = camera.UnprojectPosition(new Vector3((float)met.HitEast, (float)met.HitUp + TileSpace.WorldY(met.Z), -(float)met.HitNorth));
         }
         else
         {
@@ -647,6 +677,7 @@ public partial class GameScene
         _crosshair.Set(_hit.Kind == TargetKind.Entity, reach);
         GunSightMessage sight = _shotGunSight ?? _feed.GunSight; // DV96: the shooter's crosshair while a gun is held (a shot scenario's own, below)
         _crosshair.SetGun(sight.Gun, sight.ConeDegrees, _rig.FovDegrees);
+        _crosshair.SetBlocked(_gunBlocked);
         if (_feed.GunSightHits != _gunSightHits)
         {
             _gunSightHits = _feed.GunSightHits;
@@ -854,16 +885,22 @@ public partial class GameScene
     {
         if (_throwRay is not PickRay ray)
             return;
-        PickHit hit = _throwModeOn ? _hit : _picker.PickOrCell(ray, _throwExclude, _throwLead);
-        SendThrow(ClickTarget.Of(hit));
+        if (_rig.Mode != CameraMode.Orbit || _mouse.CursorMode)
+        {
+            SendThrow(ClickTarget.Of(_throwModeOn ? _hit : _picker.PickOrCell(ray, _throwExclude, _throwLead)));
+            return;
+        }
+        PickHit ahead = _picker.PickAhead(ray, _throwExclude, _throwLead);
+        (float x, float y, int z) = ViewerPosition();
+        SendThrow(ClickTarget.Of(ahead), PlaySession.AimOf(EyeRay(ray, x, y, z, ahead)));
     }
 
     // D328: the Throw action at a target; DV30: at a mob, aimed at the body part under the crosshair (tg's zone_selected)
-    private void SendThrow(ClickTarget target)
+    private void SendThrow(ClickTarget target, ShotAim? aim = null)
     {
         if (target.Kind == TargetKind.Entity && target.IconX != 0)
             target = target with { Aim = _entities.AimZoneAt(target.Id, target.IconX, target.IconY, target.Picture) };
-        if (!_session.Throw(target, _aim))
+        if (!_session.Throw(target, aim ?? _aim))
             return;
         AimedAtWorld();
         _viewModel?.LetGo(); // D285: a thrown thing is gone from the hand at once
@@ -1202,6 +1239,8 @@ public partial class GameScene
     // mouth the shot is a slow one. The server measures the reach from a place that may be a little off.
     private bool ShootsAt(in ClickTarget target)
     {
+        if (_mouse.CursorMode)
+            return false; // (the server fires no gun then)
         if (target.Kind != TargetKind.Entity)
             return target.Kind is TargetKind.Turf or TargetKind.Ceiling || !target.IsSet && _darkCell.IsSet;
         if (_aimed is (_, double metres) && metres > _feed.Replica.Own.HandReach + 0.3)
@@ -2482,6 +2521,8 @@ public partial class GameScene
         if (!_mouse.CursorMode)
             _inventoryOpen = false; // DV694: the inventory overlay is never shown with the view captured
         _drag.Cancel(); // version 17: a cursor-mode drag ends with cursor mode
+        if (_mouse.CursorMode && _session.MouseHeld != ClickButton.None)
+            _session.MouseUp(_target, HeldModifiers(), _aim); // (no gun goes on firing with the cursor free)
         if (!_mouse.CursorMode)
             _actionsView?.SetOpen(false); // section 15: the actions menu needs the pointer: it closes with cursor mode (Tab)
         (_dragFrom, _pressQuick) = (default, false);

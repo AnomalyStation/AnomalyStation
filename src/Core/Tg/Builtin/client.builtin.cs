@@ -212,6 +212,10 @@ public partial class client : datum
     /// <summary>True while the engine counts this client as a connected player (from <c>ClientSeam.Connect</c> until a disconnect or a deletion starts).</summary>
     public bool dm_connected => _dm_connection == ConnectionConnected;
 
+    /// <summary>The player's pointer is free (<see cref="ClientSeam.HoldsFire"/>), and when they were last told that no weapon acts meanwhile.</summary>
+    internal bool dm_cursor_free;
+    internal long dm_cursor_told = -1;
+
     /// <summary>True once BYOND's <c>/client/Del</c> finished: the player is gone and the client is deleted.</summary>
     public bool dm_gone => _dm_connection == ConnectionGone;
 

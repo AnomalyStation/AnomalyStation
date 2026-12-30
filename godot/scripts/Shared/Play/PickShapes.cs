@@ -166,18 +166,12 @@ public sealed class PickShape
         return shape;
     }
 
-    /// <summary>A hand-held item faces the eye on its shelf. A potted plant stands upright at the size and height of its foliage.</summary>
+    /// <summary>An item or a potted plant on a shelf, at the size and height it is drawn with there.</summary>
     public static PickShape ShelfPicture(in Placed placed, double east, double north, double shelfUp, WorldLook look, SpriteRect rect, ComposedRaster raster)
     {
-        if (placed.Kind == PlacedKind.Resting)
-        {
-            shelfUp += look.Y;
-            rect = rect.Times(placed.Scale);
-        }
-        var shape = StandingPicture(placed.EntityId, PickSurface.StaticProp, placed.X, placed.Y, placed.Z, east, north, shelfUp,
-            rect, raster.Image, raster.OriginX, raster.OriginY);
+        var shape = StandingPicture(placed.EntityId, PickSurface.StaticProp, placed.X, placed.Y, placed.Z, east, north, shelfUp + look.Y,
+            rect.Times(placed.Scale), raster.Image, raster.OriginX, raster.OriginY);
         shape.OnTop = true;
-        shape.FacesEye = placed.Kind == PlacedKind.Item;
         return shape;
     }
 

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Immutable;
 using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -30,8 +31,8 @@ public static class GunReady
     /// <param name="Push">How fast a round pushes the shooter back (<see cref="LocomotionSeam.PushOf"/>).</param>
     public readonly record struct Pull(long Ready, int Rounds, int Burst, int Gap, int Again, bool Repeats, bool Waits, float Kick, int Push);
 
-    private static readonly Type[] PlainClickIgnored = [typeof(datum_component_callouts), typeof(datum_component_tackler), typeof(obj_item_mod_control)];
-    private static readonly Type[] ShotIgnored = [typeof(datum_component_scope)]; // it moves the shot to the cursor's tile, which a camera's aim does not have
+    private static readonly ImmutableArray<Type> PlainClickIgnored = [typeof(datum_component_callouts), typeof(datum_component_tackler), typeof(obj_item_mod_control)];
+    private static readonly ImmutableArray<Type> ShotIgnored = [typeof(datum_component_scope)]; // it moves the shot to the cursor's tile, which a camera's aim does not have
 
     /// <summary>
     /// What a press with the left button on something out of the mob's reach fires next out of <paramref name="gun"/>, the gun in its active hand, and the casing of that round;
@@ -160,12 +161,17 @@ public static class GunReady
     };
 
     // Whether anything but the kinds that let a plain shot pass listens to a signal, and may stop what it is sent before.
-    private static bool IsHeard(datum sender, string signal, Type[] ignored = null) => sender._listen_lookup?[signal] switch
+    private static bool IsHeard(datum sender, string signal, ImmutableArray<Type> ignored = default)
     {
-        null => false,
-        DmList many => Dm.each(many).Any(one => ignored?.Any(kind => kind.IsInstanceOfType(one)) != true),
-        object one => ignored?.Any(kind => kind.IsInstanceOfType(one)) != true,
-    };
+        return sender._listen_lookup?[signal] switch
+        {
+            null => false,
+            DmList many => Dm.each(many).Any(Counts),
+            object one => Counts(one),
+        };
+
+        bool Counts(object one) => ignored.IsDefault || !ignored.Any(kind => kind.IsInstanceOfType(one));
+    }
 }
 
 public partial class obj_item_gun

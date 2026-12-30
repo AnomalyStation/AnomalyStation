@@ -1820,8 +1820,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             float across = AcrossOf(record) * p.Scale;
             WorldLook look = WorldLooks.Active.Find(record.Entity.TypePath);
             Vector3 rest = (p.Kind == PlacedKind.Item || PropKinds.IsPottedPlant(record.Entity.TypePath)) && TryShelf(record, out Vector3 shelf) ? shelf
-                : center + new Vector3(across == 0f ? p.OffsetX : look.X, p.Height > 0f && p.Height == WorldGeometry.TableTop ? TableTopAt(p.X, p.Y, p.Z)
-                    : p.Kind == PlacedKind.Item && TryLieOn(p.X, p.Y, p.Z, out float bedTop) ? bedTop : p.Height, -p.OffsetY);
+                : center + new Vector3(across == 0f ? p.OffsetX : look.X, RestHeight(p), -p.OffsetY);
             rest.Y += look.Y;
             instance = new PropInstance
             {
@@ -3778,7 +3777,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             double cx = (p.X - 0.5) * TileSpace.TileSize + record.CarryOffset.X, cy = (p.Y - 0.5) * TileSpace.TileSize - record.CarryOffset.Z;
             double wall = WorldScale.WallHeight;
             // Anything a 3D model draws is picked on its model, but the shaped pieces (ThingShapes.ByModel). Its picture is no guide: a model's PictureId is the whole tg sheet it samples.
-            if ((record.Model != null || record.ModelOverride != null) && ThingShapes.ByModel(p, IsTable(record) && ToPlan(record.Entity).Flipped) && AddModelParts(record, z, into))
+            if ((record.Model != null || record.ModelOverride != null) && ThingShapes.ByModel(p) && AddModelParts(record, z, into))
                 continue;
             // a bedsheet laid on a bed: over the bed, as tg's sheet layer is over it
             if (_sheetBoxes.TryGetValue(record, out Aabb sheetBox))
@@ -3868,29 +3867,31 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                         }
                         // Picked where it is drawn (BuildInstances): an item on a rack's or a closet's shelf there, over the rack (PickShape.OnTop), so it can be
                         // taken (the owner's report, 2026-10-19: a rack's items were picked on the floor under it); a thing on a table at the table model's top.
+                        WorldLook look = WorldLooks.Active.Find(record.Entity.TypePath);
+                        PickShape standing;
                         if ((p.Kind == PlacedKind.Item || PropKinds.IsPottedPlant(record.Entity.TypePath)) && TryShelf(record, out Vector3 shelf))
-                        {
-                            WorldLook look = p.Kind == PlacedKind.Item ? default : WorldLooks.Active.Find(record.Entity.TypePath);
-                            into.Add(PickShape.ShelfPicture(p, shelf.X, -shelf.Z, shelf.Y - TileSpace.WorldY(p.Z), look, rect, raster));
-                        }
+                            standing = PickShape.ShelfPicture(p, shelf.X, -shelf.Z, shelf.Y - TileSpace.WorldY(p.Z), look, rect, raster);
                         else
                         {
                             // DV49: picked where it is drawn, moved across the view (AcrossOf)
                             float across = AcrossOf(record) * p.Scale;
-                            WorldLook look = WorldLooks.Active.Find(record.Entity.TypePath);
                             rect = rect.Times(p.Scale);
                             if (across != 0f)
                                 rect = rect with { Left = rect.Left + across, Right = rect.Right + across };
-                            PickShape standing = LiftedPick.StandingPicture(p, HungLevels(record), cx + (across == 0f ? p.OffsetX : look.X), cy + p.OffsetY,
-                                (p.Height > 0f && p.Height == WorldGeometry.TableTop ? TableTopAt(p.X, p.Y, p.Z) : p.Height) + look.Y, rect, raster);
-                            standing.FacesEye = Billboard.FaceEyeEverywhere; // (prop_atlas.gdshaderinc: upright in the game, facing the eye in the editor)
-                            into.Add(standing);
+                            standing = LiftedPick.StandingPicture(p, HungLevels(record), cx + (across == 0f ? p.OffsetX : look.X), cy + p.OffsetY, RestHeight(p) + look.Y, rect, raster);
                         }
+                        standing.FacesEye = Billboard.FaceEyeEverywhere; // (prop_atlas.gdshaderinc: upright in the game, facing the eye in the editor)
+                        into.Add(standing);
                     }
                     break;
             }
         }
     }
+
+    // How high over the floor a thing rests that is drawn as a picture: on the table there, an item on the bed.
+    private float RestHeight(in Placed p)
+        => p.Height > 0f && p.Height == WorldGeometry.TableTop ? TableTopAt(p.X, p.Y, p.Z)
+            : p.Kind == PlacedKind.Item && TryLieOn(p.X, p.Y, p.Z, out float bedTop) ? bedTop : p.Height;
 
     private static readonly bool[] SecondTileWays = { false, true };
 
@@ -3937,7 +3938,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         List<ShapePart> parts = PartsOf(record, z, out bool any);
         if (parts.Count > 0)
         {
-            PickShape shape = PickShape.PartsOf(p.EntityId, PickSurface.StaticProp, p.X, p.Y, z, parts, wall);
+            bool table = IsTable(record) && !ToPlan(record.Entity).Flipped; // a piece that yields the click to what stands on it
+            PickShape shape = PickShape.PartsOf(p.EntityId, table ? PickSurface.Piece : PickSurface.StaticProp, p.X, p.Y, z, parts, wall);
+            shape.Yields = table;
             shape.OnWall = p.Kind == PlacedKind.WallDecal;
             into.Add(shape);
         }

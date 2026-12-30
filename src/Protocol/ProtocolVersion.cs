@@ -328,7 +328,9 @@ public static class ProtocolVersion
     /// Version 142 (docs/ai/specs/protocol.md section 146; no new messages): GunReady tells how fast the next shot and the next throw push the own body without weight, and such a
     /// push acts two steps after its shot (<see cref="Anomaly.Core.Motion.MotionPredictor.PushSteps"/>), so that the client shows it at once.
     /// Version 143 (docs/ai/specs/protocol.md section 147; no new bytes): the solidity bits of the map (<see cref="MapGrid.SolidBits"/>) are without the loose things.
-    public const ushort Current = 143;
+    /// Version 144 (docs/ai/specs/protocol.md section 148; no new messages): a click's aim says how far the point under the crosshair is (<see cref="ShotAim.Far"/>), and GunSight
+    /// whether the gun's shots fly through glass, for the shots of held guns that start at the gun.
+    public const ushort Current = 144;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

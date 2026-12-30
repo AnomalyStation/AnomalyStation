@@ -1,6 +1,7 @@
 using Anomaly.Client.Shared;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
 using Anomaly.Core.Tg;
 using Anomaly.Net;
 using Anomaly.Protocol;
@@ -152,23 +153,27 @@ internal abstract class CrosshairRange : IPickWorld, IDisposable
         if (_place == Place.GoneThing)
             return (new ClickTarget(TargetKind.Entity, long.MaxValue / 2, 0, 0, 0, 16, 16), PlaySession.AimOf(ray)); // it broke a moment ago: the client still aims at it
         using (_w.World.Enter())
-            return (ClickTarget.Of(_picker.PickOrCell(ray, _mob.dm_id)), PlaySession.AimOf(ray));
+        {
+            PickHit hit = _picker.PickOrCell(ray, _mob.dm_id);
+            return (ClickTarget.Of(hit), PlaySession.AimOf(ray, GunWay.Far(ray, hit)));
+        }
     }
 
     /// <summary>
     /// One pull of the trigger as the game client makes it: MouseDown (not of the right button) and the press's Click, a drag every tick while the button is down, MouseUp.
     /// Where the crosshair was, tick by tick. <paramref name="shoots"/>: the game client is sure that what is under the crosshair is shot at.
     /// </summary>
-    protected List<(long Tick, double Yaw, double Pitch)> Pull(ClickButton button, int ticks, bool shoots = false)
+    protected List<(long Tick, double Yaw, double Pitch, double Far)> Pull(ClickButton button, int ticks, bool shoots = false)
     {
-        var aims = new List<(long Tick, double Yaw, double Pitch)>();
+        var aims = new List<(long Tick, double Yaw, double Pitch, double Far)>();
         double start = _w.Now;
         (ClickTarget Target, ShotAim Aim) At()
         {
             (double yaw, double pitch) = Look(_w.Now - start);
             _alice.Yaw = -yaw * Math.PI / 180;
-            aims.Add((_w.World.Tick, yaw, pitch));
-            return Under(yaw, pitch);
+            var under = Under(yaw, pitch);
+            aims.Add((_w.World.Tick, yaw, pitch, under.Aim.FarMetres));
+            return under;
         }
         (ClickTarget target, ShotAim aim) = At();
         if (button != ClickButton.Right)
@@ -184,16 +189,32 @@ internal abstract class CrosshairRange : IPickWorld, IDisposable
     }
 
     /// <summary>What flew off the crosshair by more than <paramref name="spread"/> degrees and a little, or null: each shot is held against where the crosshair was in its last three ticks.</summary>
-    protected string OffTheCrosshair(List<(long Tick, double Yaw, double Pitch)> aims, double spread)
+    protected string OffTheCrosshair(List<(long Tick, double Yaw, double Pitch, double Far)> aims, double spread)
     {
         foreach (var (tick, _, projectile, yaw, pitch, scatter) in _log.Shots)
         {
             // (or where it was when the button went up)
-            double off = aims.Where(a => tick - a.Tick is >= 0 and <= 3).Append(aims[^1]).Min(a => Between(yaw, pitch, a.Yaw, a.Pitch)) - spread - scatter;
+            double off = aims.Where(a => tick - a.Tick is >= 0 and <= 3).Append(aims[^1]).SelectMany(Ways).Min(a => Between(yaw, pitch, a.Yaw, a.Pitch)) - spread - scatter;
             if (off > 8)
                 return $"{projectile.Name} flew to {yaw:0} degrees and {pitch:0} up, {off:0} off the crosshair, which was there {tick - aims.MinBy(a => Between(yaw, pitch, a.Yaw, a.Pitch)).Tick} ticks before";
         }
         return null;
+    }
+
+    // the ways to the point under the crosshair: the eye's, and those of a gun in either hand
+    private static IEnumerable<(double Yaw, double Pitch)> Ways((long Tick, double Yaw, double Pitch, double Far) aim)
+    {
+        yield return (aim.Yaw, aim.Pitch);
+        if (aim.Far <= 0)
+            yield break;
+        const double rad = Math.PI / 180;
+        double flat = aim.Far * Math.Cos(aim.Pitch * rad);
+        foreach (bool left in new[] { true, false })
+        {
+            (double east, double north, double up) = GunStart.FromEye(aim.Yaw, aim.Pitch, aim.Far, WorldScale.DefaultEyeHeight, left);
+            (east, north, up) = (flat * Math.Sin(aim.Yaw * rad) - east, flat * Math.Cos(aim.Yaw * rad) - north, aim.Far * Math.Sin(aim.Pitch * rad) - up);
+            yield return (Math.Atan2(east, north) / rad, Math.Atan2(up, Math.Sqrt(east * east + north * north)) / rad);
+        }
     }
 
     // the runtimes so far, but for the one that a bulldog's drum logs with its last shell (by tg's numbers its shells hold more iron than the whole drum)

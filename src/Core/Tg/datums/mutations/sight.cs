@@ -191,7 +191,7 @@ public partial class datum_mutation_laser_eyes : datum_mutation
     [SignalHandler]
     public virtual void on_ranged_attack(mob_living_carbon_human source = null, atom target = null, object modifiers = null)
     {
-        if (!Dm.truthy(source.combat_mode))
+        if (!Dm.truthy(source.combat_mode) || ClientSeam.HoldsFire(source)) // DEVIATION(DV2049)
             return;
         to_chat(source, span_warning(I18n.T(Tx.you_shoot_with_your_laser_eyes)));
         source.changeNext_move(CLICK_CD_RANGE);

@@ -39,6 +39,18 @@ public static partial class ClientSeam
         => modifiers?[REWIND_PARAM] is string text && double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out double ticks) && double.IsFinite(ticks)
             ? (float)Math.Clamp(ticks, 0, ShotRewind.MaxTicks) : 0f;
 
+    /// <summary>
+    /// DEVIATION(DV2047): the click params key the server adds beside <see cref="AIM_PARAM"/>, <c>anomaly-far=METRES</c>: how far from the eye the thing under the crosshair is.
+    /// </summary>
+    public const string FAR_PARAM = "anomaly-far";
+
+    /// <summary>The <see cref="FAR_PARAM"/> pair for <paramref name="metres"/> (two decimals).</summary>
+    public static string FarParam(double metres) => FAR_PARAM + "=" + Math.Round(metres, 2).ToString(CultureInfo.InvariantCulture);
+
+    /// <summary>The click's <see cref="FAR_PARAM"/>, 0 when there is none.</summary>
+    public static double ReadFar(DmList modifiers)
+        => modifiers?[FAR_PARAM] is string text && double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out double metres) && double.IsFinite(metres) ? Math.Max(0, metres) : 0;
+
     /// <summary>Whether the click's modifiers hold a camera's aim (<see cref="AIM_PARAM"/>): the click of a 3D client on the world.</summary>
     public static bool HasAim(DmList modifiers) => modifiers != null && modifiers[AIM_PARAM] is string;
 
@@ -100,7 +112,7 @@ public static partial class ClientSeam
 
     /// <summary>Whether the player holds the trigger: the left button is down over the world.</summary>
     public static bool HoldsTrigger(client player)
-        => player?.dm_mouse_down != null && Dm.params2list(player.mouseParams) is DmList held && HasAim(held) && !Dm.truthy(held[Defines.MIDDLE_CLICK]);
+        => player?.dm_mouse_down != null && !player.dm_cursor_free && Dm.params2list(player.mouseParams) is DmList held && HasAim(held) && !Dm.truthy(held[Defines.MIDDLE_CLICK]);
 
     // tg keeps the newest drag's params and thing (/client/MouseDrag); a press, its click and its release that hold the camera's aim are kept the same way
     private static void KeepAim(client player, atom over, string @params)

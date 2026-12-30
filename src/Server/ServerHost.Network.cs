@@ -381,7 +381,7 @@ public sealed partial class ServerHost
             s.PendingStamps.Add(Stopwatch.GetTimestamp());
             return;
         }
-        switch (TakeActionTokens(s, action.Kind))
+        switch (TakeActionTokens(s, action))
         {
             case ActionTake.OverallLimit:
                 RateLimited(s);
@@ -656,8 +656,9 @@ public sealed partial class ServerHost
     }
 
     // The overall action bucket and the kind's own (D40: per-type rate limits).
-    private ActionTake TakeActionTokens(Session s, ActionKind kind)
+    private ActionTake TakeActionTokens(Session s, in ActionMessage action)
     {
+        ActionKind kind = action.Kind;
         long tick = World.Tick;
         if (!s.ActionBucket.Take(tick)) return ActionTake.OverallLimit;
         bool taken = kind switch
@@ -665,6 +666,8 @@ public sealed partial class ServerHost
             ActionKind.Click or ActionKind.Throw or ActionKind.PutDown => s.ClickBucket.Take(tick),
             ActionKind.DevCommand => s.DevBucket.Take(tick),
             ActionKind.DevGasProbe => s.DevProbeBucket.Take(tick),
+            // A lost word of the pointer being caught again would leave the player's weapons dead: it takes only the overall bucket, as a release does.
+            ActionKind.NamedKeybinding when action.Text == KeybindingNames.CursorFree => true,
             ActionKind.Keybinding or ActionKind.NamedKeybinding => s.KeybindingBucket.Take(tick), // version 109: a named one is a key too
             ActionKind.KeyCombo => s.KeyComboBucket.Take(tick), // version 109
             ActionKind.Hover => s.HoverBucket.Take(tick),

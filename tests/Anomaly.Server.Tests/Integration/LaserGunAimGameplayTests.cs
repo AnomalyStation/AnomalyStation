@@ -32,7 +32,7 @@ public class LaserGunAimGameplayTests(ITestOutputHelper output)
         (float ox, float oy, int z) = p.Session.Prediction.RenderPosition();
         double eastE = (ox - 0.5) * 2, northE = (oy - 0.5) * 2, upE = WorldScale.DefaultEyeHeight;
         double dx = (x - 0.5) * 2 - eastE, dy = (y - 0.5) * 2 - northE, dz = up - upE, length = Math.Sqrt(dx * dx + dy * dy + dz * dz);
-        return PlaySession.AimOf(new PickRay(eastE, northE, upE, z, dx / length, dy / length, dz / length, 10));
+        return PlaySession.AimOf(new PickRay(eastE, northE, upE, z, dx / length, dy / length, dz / length, 10), length);
     }
 
     // The middle of a zone on Bob's front frame, as the shot's crossing reads it: icon pixels right of his centre (the viewer's right) and up.
@@ -114,6 +114,12 @@ public class LaserGunAimGameplayTests(ITestOutputHelper output)
         // every line drawn for the shots passes through the aimed point: within a picture pixel and a half (the impact mark stands on a whole pixel)
         double px = bx * ShotGeometry.PixelsPerTile, py = aimY * ShotGeometry.PixelsPerTile;
         Assert.NotEmpty(lines);
+        // and starts at the gun in her hand, where her client looks for it; the client knows that a laser flies through glass
+        Assert.True(alice.Client.GunSight is { Gun: true, Glass: true });
+        ShotState fired = lines.Values.First(l => l.Type.StartsWith("/obj/projectile/beam", StringComparison.Ordinal)).Shot;
+        System.Numerics.Vector3? gunAt = alice.Session.GunAt(new System.Numerics.Vector3((fired.OriginX - 16) / 16f, (float)fired.HeightPixels / 16f, -(fired.OriginY - 16) / 16f));
+        output.WriteLine($"  the gun is at {gunAt}");
+        Assert.True(gunAt is { X: < -0.19f and > -0.21f, Y: < -0.24f and > -0.26f, Z: < -0.49f and > -0.51f }, $"in the left hand, not at {gunAt}");
         foreach ((string type, ShotState line) in lines.Values)
         {
             (double nx, double ny) = line.Project(px, py);

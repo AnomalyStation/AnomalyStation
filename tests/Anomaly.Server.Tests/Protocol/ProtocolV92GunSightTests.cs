@@ -21,7 +21,7 @@ public class ProtocolV92GunSightTests
         Assert.Throws<ProtocolException>(() => Codec.Encode(new GunSightMessage(true, float.NaN, 0)));
         Assert.Throws<ProtocolException>(() => Codec.Encode(new GunSightMessage(false, 2f, 0))); // a cone without a gun
         byte[] bad = (byte[])bytes.Clone();
-        bad[1] = 2; // the gun flag
+        bad[1] = 3; // the gun flag
         Assert.False(Codec.TryDecode(bad, out GunSightMessage _, out _));
         bad = (byte[])bytes.Clone();
         BitConverter.GetBytes(-1f).CopyTo(bad, 2);

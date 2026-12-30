@@ -11,6 +11,9 @@ namespace Anomaly.Protocol;
 /// <summary>Version 109: the names an <see cref="ActionKind.NamedKeybinding"/> may carry.</summary>
 public static class KeybindingNames
 {
+    /// <summary>Not a key of tg's: the player's pointer is free (pressed) or caught by the view again (let go), told on the server so that no weapon of theirs acts meanwhile.</summary>
+    public const string CursorFree = "cursor_free";
+
     /// <summary>A tg keybinding name: 1 to <see cref="Limits.MaxKeybindingNameBytes"/> ASCII letters, digits, underscores and spaces (tg's names are
     /// such words: "target_head", "look up", "Admin", an emote's key); the server's <c>GLOB.keybindings_by_name</c> answers an unknown one with nothing.</summary>
     public static bool IsValid(string name)

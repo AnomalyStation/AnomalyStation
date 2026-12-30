@@ -91,7 +91,7 @@ Open the belt like any other storage to see all its contents. The retired belt s
 | hold Space / hold Ctrl | fly straight up / straight down: a ghost, the AI's eye, anyone with wings or without weight. The forward key flies where you look, from level to level as through a room (in the third person level, up when the view looks up and down when it looks steeply down). Ctrl counts once it has been held alone for a moment, so Ctrl+E and Ctrl+click do not also go down |
 | Space / Ctrl at a ladder | climb up / down it. The Classic TG preset has these two keys on PageUp and PageDown |
 | Shift+Space | climb the table, rail or crate the crosshair points at (tg's climb, as the wheel's Climb); with nothing to climb it is Space. The setting "Up key climbs" lets plain Space climb too |
-| Tab | cursor mode: the mouse is free for the HUD and open windows |
+| Tab | cursor mode: the mouse is free for the HUD and open windows; no weapon shoots or hits meanwhile |
 | Shift+left click | examine |
 | Ctrl+left click / H or Delete | pull what is under the crosshair (or the pointer in cursor mode) / stop pulling (also the HUD's pull button) |
 | T / , / Y / M / O / J | say (on the open chat tab's channel) / whisper / radio / me (an emote) / OOC / the emote wheel |

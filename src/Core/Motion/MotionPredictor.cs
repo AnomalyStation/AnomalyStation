@@ -328,9 +328,9 @@ public sealed class MotionPredictor
         if (now.NoClip || before.Slide.Active || state.Slide.Active)
             return known;
         bool jets = MotionStep.Jets(in before, in now);
-        if (jets || known.Jet.Thrust > 0 && before is { Driver: MotionDriver.Grounded, Flow.Active: false } && WeightAt(in known, state.TileX, state.TileY) == false)
+        if (jets || known.Jet.Thrust > 0 && before is { Driver: MotionDriver.Grounded, Flow.Active: false } && Weighs(in known, in state, view) == false)
         {
-            bool halts = jets && (WeightAt(in known, state.TileX, state.TileY) == true
+            bool halts = jets && (Weighs(in known, in state, view) == true
                 || known.HaltsAtHandhold && !known.Jet.Steadies && frame is { MoveX: 0, MoveY: 0, MoveZ: 0 } && InReach(in state, view));
             (short x, short y, short z) = halts ? default : jets ? MotionStep.DriftAfter(in before, in state, in now, view.LevelHeight) : MotionStep.DriftOnFrom(in before, in state, view.LevelHeight);
             return known with { DriftX = x, DriftY = y, DriftZ = z };
@@ -341,7 +341,7 @@ public sealed class MotionPredictor
     /// <summary>What <paramref name="frame"/> steps by where the capsule is: <paramref name="parameters"/>, the newest known, with all that the client can tell itself.</summary>
     public MotionParams ParamsOf(ref MotionState state, in MotionInput frame, in MotionParams parameters, ICollisionView view)
     {
-        MotionParams here = SpaceGateOf(in state, in frame, InGravityOf(ref state, IntentAt(frame.Seq, UnblockedAt(frame.Seq, in parameters))), view);
+        MotionParams here = SpaceGateOf(in state, in frame, InGravityOf(ref state, IntentAt(frame.Seq, UnblockedAt(frame.Seq, in parameters)), view), view);
         return MotionStep.Jets(in state, in here) ? MotionStep.Jetting(in frame, in here) : here;
     }
 
@@ -374,7 +374,7 @@ public sealed class MotionPredictor
     {
         MotionParams pushed = parameters;
         foreach ((_, uint at, short x, short y, short z) in _pushes)
-            if (at == seq && !(WeightAt(in parameters, state.TileX, state.TileY) ?? state.Driver != MotionDriver.ZeroG) && !(parameters.HaltsAtHandhold && InReach(in state, view)))
+            if (at == seq && !(Weighs(in parameters, in state, view) ?? state.Driver != MotionDriver.ZeroG) && !(parameters.HaltsAtHandhold && InReach(in state, view)))
                 pushed = pushed with { DriftX = Sum(pushed.DriftX, x), DriftY = Sum(pushed.DriftY, y), DriftZ = Sum(pushed.DriftZ, z) };
         return pushed;
 
@@ -418,7 +418,7 @@ public sealed class MotionPredictor
     /// <see cref="MotionDriver.ZeroG"/> on a weightless tile and back to <see cref="MotionDriver.Grounded"/> off one, as the server's bridge
     /// turns it at the start of the step from the mob's tile (a slide's target while sliding).
     /// </summary>
-    public static MotionParams InGravityOf(ref MotionState state, in MotionParams parameters)
+    public static MotionParams InGravityOf(ref MotionState state, in MotionParams parameters, ICollisionView view = null)
     {
         if (parameters.GravityMask == 0 || state.Driver == MotionDriver.Thrown)
             return parameters;
@@ -426,7 +426,7 @@ public sealed class MotionPredictor
         int dy = (state.Slide.Active ? MotionMath.TileOf(state.Slide.TargetY) : state.TileY) - parameters.GravityY;
         if (Math.Abs(dx) > 3 || Math.Abs(dy) > 3)
             return parameters;
-        bool weightless = ((parameters.GravityMask >> ((dy + 3) * 7 + dx + 3)) & 1) != 0;
+        bool weightless = !state.Slide.Active && LeansOver(in state, view) ? state.Driver == MotionDriver.ZeroG : ((parameters.GravityMask >> ((dy + 3) * 7 + dx + 3)) & 1) != 0;
         if (weightless)
             state.Driver = MotionDriver.ZeroG;
         else if (state.Driver == MotionDriver.ZeroG)
@@ -479,7 +479,7 @@ public sealed class MotionPredictor
         for (int i = first; i < events.Count; i++)
             if (events[i].Kind == MotionEventKind.Pressing)
                 return known with { DriftX = 0, DriftY = 0, DriftZ = 0 };
-        if (before.Flow.Active || !(WeightAt(in known, after.TileX, after.TileY) == true || known.HaltsAtHandhold && InReach(in after, view)))
+        if (before.Flow.Active || !(Weighs(in known, in after, view) == true || known.HaltsAtHandhold && InReach(in after, view)))
             return known;
         double speed = Length(known.DriftX, known.DriftY, known.DriftZ) / Flow.Unit, push = known.InertiaTilesPerTick * MotionMath.SubunitsPerTile;
         if (speed < push + 1)
@@ -487,6 +487,14 @@ public sealed class MotionPredictor
         long block = (long)Math.Ceiling(MotionMath.SubunitsPerTile / speed - 1e-6) + (long)Math.Round(1 / MotionMath.TickDeciseconds);
         return known with { DriftX = 0, DriftY = 0, DriftZ = 0, CanMove = false, UnblockTicks = (short)Math.Clamp(seq - _ackedSeq + block, 1, short.MaxValue) };
     }
+
+    // Whether something stands in the middle of the tile that the middle of a body is over: the niche before a shut door, the rim of a machine's tile. The server leaves its mob on
+    // the tile it came from then (LocomotionSeam.Footing), so it has the weight that it had there.
+    private static bool LeansOver(in MotionState state, ICollisionView view) => view?.ShapeAt(state.TileX, state.TileY, state.Z).IsOver(0f, 0f) == true;
+
+    // WeightAt for a body where it is, before its driver turns.
+    private static bool? Weighs(in MotionParams parameters, in MotionState state, ICollisionView view)
+        => parameters.GravityMask != 0 && LeansOver(in state, view) ? state.Driver != MotionDriver.ZeroG : WeightAt(in parameters, state.TileX, state.TileY);
 
     /// <summary>Whether a body has weight on the tile (x, y), as the mask of the parameters tells; null outside it.</summary>
     public static bool? WeightAt(in MotionParams parameters, int x, int y)
@@ -501,7 +509,7 @@ public sealed class MotionPredictor
     private static MotionParams AfterPush(in MotionState before, in MotionState after, in MotionInput input, in MotionParams known, in MotionParams now, ICollisionView view)
     {
         bool pushes = before.Driver == MotionDriver.ZeroG ? now.CanMove && (input.MoveX != 0 || input.MoveY != 0 || input.MoveZ != 0)
-            : before.Driver == MotionDriver.Grounded && known.CanMove && WeightAt(in known, after.TileX, after.TileY) == false;
+            : before.Driver == MotionDriver.Grounded && known.CanMove && Weighs(in known, in after, view) == false;
         double dx = after.X - before.X, dy = after.Y - before.Y, dz = after.Height - before.Height + (after.Z - before.Z) * view.LevelHeight;
         double length = Length(dx, dy, dz);
         if (!pushes || length == 0)

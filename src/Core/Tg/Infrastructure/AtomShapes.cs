@@ -49,7 +49,7 @@ public static class AtomShapes
         var hit = new List<ShapePart>();
         PlanProbe probe = ProbeOf(world);
         ModelPose.Surroundings around = Around(world);
-        return Walk(new ShapeIndex.Solid(thing) { On = on, Drawn = Hit(world, thing, probe, around, hit), Hit = hit, Density = thing.density }, probe, around, into);
+        return Walk(new ShapeIndex.Solid(thing) { On = on, Drawn = Hit(world, thing, probe, around, hit), Hit = hit, Kind = PropKinds.Classify(PathOf(thing), StateOf(thing)), Density = thing.density }, probe, around, into);
     }
 
     /// <summary>DEVIATION(DV2010): the dir of plastic flaps that hang across the passage they are in, as a door would stand there (<see cref="DoorAxis"/>): SOUTH or EAST. More of them beside go on the row.</summary>
@@ -82,7 +82,7 @@ public static class AtomShapes
 
     internal static Stops Walk(ShapeIndex.Solid solid, PlanProbe probe, ModelPose.Surroundings around, List<ShapeBox> into)
     {
-        (atom_movable thing, turf on, DrawnAs drawn, IReadOnlyList<ShapePart> hit) = (solid.Thing, solid.On, solid.Drawn, solid.Hit);
+        (atom_movable thing, turf on, DrawnAs drawn, IReadOnlyList<ShapePart> hit) = (solid.Thing, solid.On, solid.Drawn, solid.Filled);
         if (thing is obj_structure_fluff_airlock_filler { filled_airlock: not null })
             return Stops.Nobody; // the leaves of its two tiles wide airlock reach over it
         bool dense = solid.Density != 0 || LocomotionSeam.StopsTheStanding(thing);
@@ -150,10 +150,9 @@ public static class AtomShapes
 
     /// <summary>
     /// The drawn pixels of an atom drawn as a flat picture: its icon's and its overlays' in the frame that shows <paramref name="dir"/>, at a size of the tile
-    /// scale. <paramref name="fitted"/>: a picture higher than the room is made as low as it, as the client draws a machine or a palm. <paramref name="tall"/>: how much its height
-    /// is squeezed. <paramref name="plain"/>: as it would be without its matrix. Null when the table has no pixels of it.
+    /// scale. <paramref name="tall"/>: how much its height is squeezed. <paramref name="plain"/>: as it would be without its matrix. A type's own size and height (<see cref="WorldLooks"/>) count. Null when the table has no pixels of it.
     /// </summary>
-    internal static BodyPicture PictureOf(atom_movable thing, byte dir, float scale = 1f, float hover = 0f, bool fitted = false, float tall = 1f, bool plain = false)
+    internal static BodyPicture PictureOf(atom_movable thing, byte dir, float scale = 1f, float hover = 0f, float tall = 1f, bool plain = false)
     {
         ThingLook look = LookOf(thing);
         var layers = new List<PictureLayer>();
@@ -170,9 +169,9 @@ public static class AtomShapes
             return null;
         (float across, float up) = plain ? (1f, 1f) : SizeOf(((IDmAppearance)thing).transform as matrix); // a grown, a shrunk or a flat one
         bool edge = (scale == 1f || thing is obj_vehicle_sealed_mecha) && (across, up) == (1f, 1f);
-        var picture = new BodyPicture(layers.ToArray(), look.PixelX, look.PixelY, scale, hover, across, up * tall, edge);
-        return fitted && picture.Height > WorldScale.WallHeight
-            ? new BodyPicture(layers.ToArray(), look.PixelX, look.PixelY, scale * WorldScale.FitUnderCeiling(picture.Height, WorldScale.WallHeight), hover, across, up) : picture;
+        WorldLook tuned = WorldLooks.Active.Find(PathOf(thing)); // (a size about its feet, and how much higher or lower it is drawn)
+        (across, up, hover) = (across * tuned.Size, up * tuned.Size, hover + tuned.Y);
+        return new BodyPicture(layers.ToArray(), look.PixelX, look.PixelY, scale, hover, across, up * tall, edge);
     }
 
     internal static (float Across, float Up) SizeOf(matrix m) => m == null ? (1f, 1f) : BodyPicture.SizeOf(m.a, m.b, m.d, m.e);

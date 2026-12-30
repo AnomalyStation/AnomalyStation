@@ -539,6 +539,11 @@ public sealed partial class ServerHost
                 s.KeybindingsApplied++;
                 break;
             case ActionKind.NamedKeybinding:
+                if (command.Text == KeybindingNames.CursorFree)
+                {
+                    _clients.CursorFree(s.Client, !command.KeyUp);
+                    break;
+                }
                 // version 109: a keybinding datum by name; its target is the crosshair's turf when the player may see it, else none
                 _clients.NamedKeybinding(s.Client, command.Text, !command.KeyUp, command.TargetKind == TargetKind.Turf && TryResolveTarget(s, command, out atom under) ? under as turf : null);
                 s.KeybindingsApplied++;
@@ -930,6 +935,8 @@ public sealed partial class ServerHost
         // DV527: how far behind the world the client drew the others (the command is applied on this tick), at most ShotRewind.MaxTicks
         if (a.Seen > 0 && World.Tick - a.SeenTicks > 0)
             aimed += ";" + ClientSeam.RewindParam(Math.Min(World.Tick - a.SeenTicks, ShotRewind.MaxTicks));
+        if (a.Far > 0)
+            aimed += ";" + ClientSeam.FarParam(a.FarMetres);
         return aimed;
     }
 

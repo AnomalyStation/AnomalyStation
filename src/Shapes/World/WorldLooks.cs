@@ -1,5 +1,7 @@
+using System.Collections.Concurrent;
 using System.Linq;
 using System.Text.Json;
+using Anomaly.Shapes;
 
 namespace Anomaly.Client.Shared.World;
 
@@ -37,8 +39,10 @@ public sealed class WorldLooks
     private readonly Dictionary<string, WorldLook> _looks = new(StringComparer.Ordinal);
     private Dictionary<string, WorldLook> _saved = new(StringComparer.Ordinal);
 
-    /// <summary>The looks the game draws with (the client loads them at its start; the tests set their own).</summary>
-    public static WorldLooks Active { get; set; } = new();
+    /// <summary>
+    /// The looks the game draws with, which the shapes of the things go by too: those built into the library, for the client the ones of its file, which the dev menu edits.
+    /// </summary>
+    public static WorldLooks Active { get; set; } = Parse(ThingShapes.Read("Anomaly.Shapes.world_looks.json"));
 
     public int Count => _looks.Count;
 
@@ -71,7 +75,7 @@ public sealed class WorldLooks
     }
 
     // Each type's answer, until a look is set: every drawn thing asks every frame, and the walk up its path cuts a string at each step.
-    private readonly Dictionary<string, string> _sources = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, string> _sources = new(StringComparer.Ordinal); // (worlds that run side by side share the table)
 
     /// <summary>The look of a type: its own, else its nearest tuned ancestor's, else none.</summary>
     public WorldLook Find(string type) => Source(type) is string s ? _looks[s] : default;

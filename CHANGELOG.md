@@ -21,6 +21,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - A server on Windows keeps time: its ticks begin when they are due, and clearing the memory slows them far less.
 - A full server sends each player about 3 KB a second less: people's eyelids no longer report every step.
 - Shots and thrown items hit what they visibly touch: they pass between a chair's legs, over a table or beside a locker, and hit its door.
+- A shot flies as fast and as far up or down as it does ahead, and ends after its range in open space too.
 - Hands and weapons reach by real distance: 2 metres from the eye, 4 with a long weapon, through a hole in the floor too, never through glass.
 - Animals, monsters and bots walk smoothly like players, with bodies as wide as they look, and pets step out of your way.
 - Every body is as high as it looks: a flier's head bumps against the ceiling, and only someone who stands on something is drawn stooping under it.
@@ -66,6 +67,10 @@ client's top-right corner, in its window title and in the first line of the serv
 - A loaded gun fires on every press along the crosshair, however far: at a distant wall, into space, down a hole or at your feet.
 - Holding the trigger keeps automatic and burst guns firing wherever you turn, and every round goes where the crosshair is now.
 - Your own shots flash, kick and sound the moment you press the trigger, however high your ping is.
+- Shots of a gun in your hand really fly from the gun to the point under the crosshair, so they hit what you see them hit.
+- An orange cross by the crosshair shows where a shot will end when something stands in the gun's way.
+- The muzzle flash is a ragged burst of flame that stays on the barrel while the gun kicks, and you see your own in third person too.
+- In cursor mode (Tab) weapons do nothing: no shots, blows, punches or shoves until you leave it; everything else works as before.
 - The crosshair no longer turns into a red sight while an automatic gun fires.
 - In combat mode a gun shoots whatever is within reach instead of being laid on it or opening it.
 - Exosuit weapons, flamethrowers and pneumatic cannons fire at a wall or the floor right before you too.
@@ -78,8 +83,13 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- In third person, a grenade or rocket fired on an upper level leaves the launcher instead of starting high above the shooter.
+- A shot is drawn flying straight from the gun to where it hits, not landing below and beside the crosshair.
+- The streak of a shot far away no longer gets so thin that you can hardly see it.
+- In third person, a gun or a throw no longer goes backwards at what stands between the camera and you.
 - An open locker or crate closes with another one right beside it, and each keeps its own things.
 - A crate that is moved keeps its box and its lid together.
+- Things that are drawn smaller or larger than their pictures are clicked and shot at that size, on racks and beds too.
 - What you throw leaves the middle of your body, also while you walk, instead of starting to one side of you.
 - A flipped table is solid where you see its board: it stops shots, bodies and thrown items there, and the crosshair finds it there.
 - Mice gnaw through the power cables they sit on, as in the original, and most of them die of the shock.
@@ -99,6 +109,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The small steps beside a raised platform face it and lead up to it.
 - Creatures and bots notice what is right under them: a cleanbot cleans the spot it stands on.
 - Floating without gravity past a lattice, a wall or a floor's edge, with a jetpack or with a crate in tow, no longer jerks you back.
+- Flying with a jetpack along shut airlock doors or a machine, where the station's gravity begins, no longer jerks you back.
 - Someone who crawls through the pipes can take a pipe to another floor.
 - The third-person camera no longer slips through the ceiling when you stand on something or look steeply down.
 - An aimed shot by someone who stands on a table starts at their eyes, not lower.
@@ -114,6 +125,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - An item at the edge of your reach no longer flashes into your hand and back, and you take what you see in reach while you run.
 - Walls, doors and furniture that fly into a black hole no longer jump ahead and back or turn on the way.
 - What is thrown or pulled off a table starts from its top instead of the floor, and what comes down on one no longer jumps onto it.
+- Shots and clicks pass between the legs of a table instead of hitting the table there.
 - In third person whoever flies goes down too, by looking steeply down, not only up.
 
 ## [1.32.0-pre-alpha] - 2026-12-27
