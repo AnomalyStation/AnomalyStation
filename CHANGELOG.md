@@ -36,7 +36,9 @@ client's top-right corner, in its window title and in the first line of the serv
 - Creatures and bots find their way past furniture, through gaps they fit into, up and down stairs, and jump down holes after you.
 - You stand on racks, safes, tanks and beds at their real height too; an open crate lets you down into it.
 - Crates, lockers and other furniture can no longer be pushed or pulled onto a chair or a bed.
+- Crates and lockers no longer slide into what sticks out of a wall: power controllers, extinguisher cabinets, intercoms, lamps.
 - What you drag follows close behind you, smoothly and round corners, and stays exactly where you let go of it.
+- Ctrl+right click puts what you pull exactly where you point, round you if need be, as long as nothing stands in the way.
 - Walking against a crate, a locker or a chair pushes it along evenly, heavy ones slowly, and over an edge it falls.
 - Items in an open crate or locker stay in it when it is dragged, pushed, blown about or falls, instead of dropping out behind it.
 - Crates, lockers and chairs in the wind or near a black hole stop at walls, furniture and people, and you can push them as they slide.
@@ -73,6 +75,9 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- An open locker or crate closes with another one right beside it, and each keeps its own things.
+- A crate that is moved keeps its box and its lid together.
+- What you throw leaves the middle of your body, also while you walk, instead of starting to one side of you.
 - A flipped table is solid where you see its board: it stops shots, bodies and thrown items there, and the crosshair finds it there.
 - Mice gnaw through the power cables they sit on, as in the original, and most of them die of the shock.
 - Carps, ponies and other recoloured animals are hit where they are drawn, not in a box the size of a person around them.
@@ -102,6 +107,11 @@ client's top-right corner, in its window title and in the first line of the serv
 - The text of status displays fits their screens again: the letters are no longer cut off.
 - Ceilings of rooms two or more levels high no longer flicker between their tiles and dark plating, as in the deathmatch arena.
 - Wide two-tile glass airlocks can be aimed at, clicked and walked open on both halves, and their leaves' edges stay visible when open.
+- Putting an item down (Q) with the crosshair past your reach lays it in front of you, as far that way as your hand gets, not at your feet.
+- An item at the edge of your reach no longer flashes into your hand and back, and you take what you see in reach while you run.
+- Walls, doors and furniture that fly into a black hole no longer jump ahead and back or turn on the way.
+- What is thrown or pulled off a table starts from its top instead of the floor, and what comes down on one no longer jumps onto it.
+- In third person whoever flies goes down too, by looking steeply down, not only up.
 
 ## [1.32.0-pre-alpha] - 2026-12-27
 

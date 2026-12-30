@@ -175,7 +175,7 @@ public partial class EntityLayer : Node3D
     public int DirectionsOf(Anomaly.Protocol.TableRef appearance) => Textures != null && _tables != null ? Textures.Directions(_tables, appearance) : 1;
 
     /// <summary>Where a thing at rest on a tile is drawn (a closet's shelf, a table's top: <see cref="MapRenderer.TryRest"/>); null: on the floor.</summary>
-    public delegate bool RestResolver(long entityId, int x, int y, int z, out Vector3 world, out bool onSlot);
+    public delegate bool RestResolver(long entityId, int x, int y, int z, float? height, out Vector3 world, out bool onSlot);
 
     /// <summary>The resolver of resting places (docs/ai/specs/models.md); null: things lie on the floor.</summary>
     public RestResolver Rest { get; set; }
@@ -593,7 +593,7 @@ public partial class EntityLayer : Node3D
             }
             else if (Rest != null && !offMiddle && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath)
                 && e.Ground.CanUseSupport(e.Entity.State, AtRest(pose, out int tx, out int ty), motion, out bool allowSlot)
-                && Rest(e.Entity.Id, tx, ty, pose.Z, out Vector3 rest, out bool onSlot) && (!onSlot || allowSlot))
+                && Rest(e.Entity.Id, tx, ty, pose.Z, e.Entity.State.Flight.IsNone ? null : pose.Rise, out Vector3 rest, out bool onSlot) && (!onSlot || allowSlot))
             {
                 position = onSlot ? rest : new Vector3(position.X, rest.Y, position.Z);
                 e.OnSlot = onSlot;
@@ -1616,7 +1616,9 @@ public partial class EntityLayer : Node3D
             e.Animating = false;
             return;
         }
-        float metresPerPixel = TileSpace.TileSize / 32f * scale, onGround = TileSpace.TileSize / 32f * groundScale;
+        float metresPerPixel = TileSpace.TileSize / 32f * scale;
+        // DEVIATION(DV2035): what flies is drawn on its way. A thrown thing also plays tg's drop, which slides in from a side picked at random, up to three quarters of a metre off
+        float onGround = e.OffTile && !e.Entity.IsMob() && e.Entity.FlightAt(_renderTick).IsMoving ? 0f : TileSpace.TileSize / 32f * groundScale;
         if (!e.MeleeVisual && e.Entity.TypePath?.StartsWith(PointArrowType, StringComparison.Ordinal) != true)
             e.Billboard.At += e.VisualFlat
                 ? new Vector3((float)look.PixelX * metresPerPixel, (float)(look.PixelY + look.PixelZ) * metresPerPixel, 0f)
@@ -3123,7 +3125,6 @@ public partial class EntityLayer : Node3D
             if (!still)
                 continue;
             Remove(e.Entity, false);
-            Poses?.Forget(e.Entity.Id);
         }
     }
 

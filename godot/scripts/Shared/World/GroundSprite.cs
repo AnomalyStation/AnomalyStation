@@ -54,10 +54,18 @@ internal readonly record struct GroundSprite(float Depth, bool OnFloor = false, 
         return latest.IsMoving || drawn.IsMoving ? GroundMotion.Slide : GroundMotion.None;
     }
 
+    private const float Slack = 1f; // tile pixels
+
+    /// <summary>Whether something is as high over the floor (tile pixels) as a table's top.</summary>
+    public static bool IsTableHigh(float lift) => MathF.Abs(lift - WorldGeometry.TableTop * FlightArc.PixelsPerTile / TileSpace.LevelHeight) <= Slack;
+
     // DV1103: loose pictures follow the table under their drawn position through a pull, glide or release.
     // Only an ordinary rest point may replace that position with the fixed location of a shelf slot.
     public bool CanUseSupport(in EntityState state, bool atCentre, GroundMotion motion, out bool allowSlot)
     {
+        // without gravity a thing floats at any height, also under a table's top: then it lies on nothing
+        if (state.Flight.Lift0 > Slack && !IsTableHigh(state.Flight.Lift0))
+            return allowSlot = false;
         allowSlot = motion == GroundMotion.None && (atCentre || !state.Flight.IsNone && !state.Flight.IsMoving);
         return allowSlot || motion != GroundMotion.Flight && Depth > 0f && !OnFloor && RiderPose.MountId(state) == 0;
     }

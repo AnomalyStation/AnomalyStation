@@ -36,6 +36,7 @@ public sealed class OwnGuesses
 
     private readonly ReplicaWorld _replica;
     private readonly Func<(int X, int Y, int Z)> _ownTile;
+    private readonly Func<ReplicaEntity, ShotAim?, bool> _reaches;
     private readonly List<Guess> _pending = new();
     private uint _actions;
     private uint _lastBump;
@@ -54,10 +55,12 @@ public sealed class OwnGuesses
 
     /// <param name="replica">The replica the guesses are laid over.</param>
     /// <param name="ownTile">The own capsule's tile now (the prediction's).</param>
-    public OwnGuesses(ReplicaWorld replica, Func<(int X, int Y, int Z)> ownTile)
+    /// <param name="reaches">Whether the hand gets to a thing from the eye of a click's aim, without one from the own body's eye.</param>
+    public OwnGuesses(ReplicaWorld replica, Func<(int X, int Y, int Z)> ownTile, Func<ReplicaEntity, ShotAim?, bool> reaches)
     {
         _replica = replica ?? throw new ArgumentNullException(nameof(replica));
         _ownTile = ownTile ?? throw new ArgumentNullException(nameof(ownTile));
+        _reaches = reaches ?? throw new ArgumentNullException(nameof(reaches));
     }
 
     /// <summary>Guesses not yet settled.</summary>
@@ -346,7 +349,7 @@ public sealed class OwnGuesses
             }
             return;
         }
-        if (action.EffectiveTargetKind != TargetKind.Entity || !_replica.TryGet(action.Target, out ReplicaEntity target) || !NextToMe(target))
+        if (action.EffectiveTargetKind != TargetKind.Entity || !_replica.TryGet(action.Target, out ReplicaEntity target) || !_reaches(target, action.Aim))
             return;
         if (target.State.Door != null)
         {
@@ -481,11 +484,5 @@ public sealed class OwnGuesses
             return false;
         string state = _replica.ResolveString(app.IconState);
         return DoorAnimation.PhaseOf(state) == DoorPhase.Opening || DoorAnimation.OwnSolid(state) == false;
-    }
-
-    private bool NextToMe(ReplicaEntity e)
-    {
-        (int x, int y, int z) = _ownTile();
-        return e.State.Z == z && Math.Abs(e.State.X - x) <= 1 && Math.Abs(e.State.Y - y) <= 1;
     }
 }

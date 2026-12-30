@@ -1,3 +1,5 @@
+using System.Numerics;
+
 namespace Anomaly.Core.Motion;
 
 // Loose things (docs/ai/specs/real-3d-things.md): a body pushes what it walks against, a rope takes along what one drags. The thing itself is moved by the step of a body
@@ -98,11 +100,54 @@ public static partial class MotionStep
         if (id == 0 || !view.TryGetThing(id, out MotionState was, out MotionParams dragged))
             return;
         Haul haul = Rope(in was, in before, in puller, RopeLength(in dragged, in parameters), view.LevelHeight, Flies(in was, in dragged), selfId);
-        if (haul == default)
-            return;
+        if (haul != default)
+            TakeToward(view, id, in was, in haul, in puller, met);
+    }
+
+    // Takes a thing along, and what something in its way left of that along it.
+    private static void TakeToward(ICollisionView view, long id, in MotionState was, in Haul haul, in MotionState to, List<(long Id, MotionEvent Press)> met)
+    {
         Take(view, id, in haul, met);
         view.TryGetThing(id, out MotionState now, out _);
-        Take(view, id, Along(in haul, in was, in now, in puller), met);
+        Take(view, id, Along(in haul, in was, in now, in to), met);
+    }
+
+    /// <summary>How near the middle of a thing comes to that of the one who moves it past themselves: its corners do not touch them.</summary>
+    public static int Past(in MotionParams dragged, in MotionParams puller)
+    {
+        WalkBox box = dragged.Cargo.Box;
+        float half = dragged.Cargo.Id != 0 ? new Vector2(box.East - box.West, box.North - box.South).Length() / 2f : RadiusSubunits(dragged.Radius);
+        return (int)half + RadiusSubunits(puller.Radius) + 4;
+    }
+
+    /// <summary>
+    /// One tick of a thing that somebody who stands still moves to a point, as fast as they walk: straight there, round themselves where they stand in between, along what stops it.
+    /// False once it is there or gets no nearer.
+    /// </summary>
+    /// <param name="to">The point in subunits, its height counted from the floor of level 0, which only counts for what flies (<see cref="Flies"/>).</param>
+    public static bool Bring(ICollisionView view, long id, in MotionState puller, in MotionParams parameters, (int X, int Y, int Height) to, long selfId, List<(long Id, MotionEvent Press)> met = null)
+    {
+        if (!view.TryGetThing(id, out MotionState was, out MotionParams dragged))
+            return false;
+        Vector2 way = new(to.X - was.X, to.Y - was.Y), apart = new(puller.X - was.X, puller.Y - was.Y);
+        float far = way.Length(), distance = apart.Length(), keep = Past(in dragged, in parameters), speed = Math.Clamp(parameters.TilesPerTick * MotionMath.SubunitsPerTile, 1f, MostHaul);
+        if (far > 0f)
+            way /= far;
+        float passes = Vector2.Dot(apart, way); // (where it would be nearest to them)
+        if (passes > 0f && distance > 0f && Vector2.Distance(way * Math.Min(passes, far), apart) < keep - 2f)
+        {
+            float side = apart.X * way.Y - apart.Y * way.X >= 0f ? 1f : -1f;
+            way = Vector2.Transform(apart / distance, Matrix3x2.CreateRotation(side * MathF.Asin(Math.Min(keep / distance, 1f))));
+            far = speed;
+        }
+        way *= Math.Min(far, speed);
+        float up = Flies(in was, in dragged) ? Math.Clamp(to.Height - was.Z * view.LevelHeight - was.Height, -speed, speed) : 0f;
+        var haul = new Haul((short)RoundVelocity(way.X), (short)RoundVelocity(way.Y), (short)up, selfId);
+        if ((haul.X, haul.Y, haul.Z) == (0, 0, 0))
+            return false;
+        TakeToward(view, id, in was, in haul, puller with { X = to.X, Y = to.Y }, met);
+        view.TryGetThing(id, out MotionState now, out _);
+        return (now.X, now.Y, now.Z, now.Height) != (was.X, was.Y, was.Z, was.Height);
     }
 
     /// <summary>

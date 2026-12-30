@@ -41,6 +41,16 @@ public static class MoveWish
         return AtMostOne(-sin * level + cos * right, cos * level + sin * right, up + forward * Math.Sin(pitch));
     }
 
+    // How far below level the third person's camera looks before one who flies goes down: it looks 40 degrees down on the body by itself.
+    private const double LevelDown = 0.85;
+
+    /// <summary>
+    /// How steeply one flies whom the third person's camera shows, by how that looks (radians, up positive): up as it looks up, level while it looks down over their shoulder, and
+    /// down once it looks more steeply than that, straight down from right above them.
+    /// </summary>
+    public static double ThirdPersonPitch(double pitch)
+        => pitch >= 0 ? pitch : -Math.PI / 2 * Math.Clamp((-pitch - LevelDown) / (OrbitFraming.MaxDown - LevelDown), 0, 1);
+
     /// <summary>A wish no longer than 1.</summary>
     internal static (float East, float North, float Up) AtMostOne(double east, double north, double up)
     {

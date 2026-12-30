@@ -86,6 +86,78 @@ public partial class LooseThingTests
     }
 
     [Fact]
+    public void ALockerShutsBesideAnotherOnItsTileButNotInIt()
+    {
+        T2Room r = Room();
+        mob_living_carbon_human bob = Bob(r, 8, 7);
+        (obj_structure_closet one, obj_item[] inOne) = Opened<obj_structure_closet>(r, bob, 8, 8);
+        var other = Make<obj_structure_closet>(r, 8, 8);
+        r.Step(20); // (its door has swung open)
+        r.In(() => Assert.False(Dm.truthy(Waiting.NoSleep(one.close(bob)))));
+
+        Pull(r, bob, other);
+        while (Where(r, other).Y < 8.35 * C)
+            r.Go(bob, 0, 127, T2Room.Yaw(NORTH));
+        r.Go(bob, 0, 0, T2Room.Yaw(NORTH), 5);
+        string at = $"{At(Where(r, one))} and {At(Where(r, other))}";
+        r.In(() => Assert.True(one.loc == other.loc, at));
+        obj_item inOther = r.In(() => Dm.@new<obj_item_crowbar>(other));
+        r.In(() => Waiting.NoSleep(other.open(bob, force: TRUE)));
+        r.Step(2);
+        AssertIn(r, one, inOne);
+        AssertIn(r, other, inOther);
+        r.In(() => Assert.True(Dm.truthy(Waiting.NoSleep(one.close(bob))), at));
+        r.Step(2);
+        r.In(() => Assert.All(inOne, i => Assert.Same(one, i.loc)));
+        AssertIn(r, other, inOther); // (it lies in that one)
+        r.In(() => Assert.True(Dm.truthy(Waiting.NoSleep(other.close(bob))), at));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void ALockerStopsAtAnOpenOneThatItsPullerWalksThrough()
+    {
+        T2Room r = Room();
+        mob_living_carbon_human bob = Bob(r, 5, 8);
+        var stands = Make<obj_structure_closet>(r, 8, 8);
+        r.In(() =>
+        {
+            Waiting.NoSleep(stands.set_anchored(TRUE));
+            Waiting.NoSleep(stands.open(bob, force: TRUE));
+        });
+        var locker = Make<obj_structure_closet>(r, 4, 8);
+        r.Step(20); // (its door has swung open)
+        Pull(r, bob, locker);
+        for (int i = 0; i < 50; i++)
+        {
+            r.Go(bob, 127, 0, T2Room.Yaw(EAST));
+            r.In(() => Assert.False(AtomShapes.StandInEachOther(stands, locker), At(Where(r, locker))));
+        }
+        Assert.True(Where(r, locker).X > 7 * C && r.State(bob).X > 8 * C, $"{At(Where(r, locker))} behind {At(r.State(bob))}");
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void ACrateOpensBesideSomebodyOnItsTileButNotUnderHim()
+    {
+        T2Room r = Room();
+        mob_living_carbon_human bob = Bob(r, 8, 7);
+        while (r.State(bob).Y < 7.6 * C)
+            r.Go(bob, 0, 127, T2Room.Yaw(NORTH));
+        r.Go(bob, 0, 0, T2Room.Yaw(NORTH), 5);
+        obj_structure_closet_crate crate = Make<obj_structure_closet_crate>(r, 8, 8), under = Make<obj_structure_closet_crate>(r, 12, 8);
+        r.In(() =>
+        {
+            Assert.True(bob.loc == crate.loc, At(r.State(bob)));
+            Assert.True(Dm.truthy(Waiting.NoSleep(crate.open(bob))), At(r.State(bob)));
+            Waiting.NoSleep(bob.forceMove(under.loc));
+        });
+        r.Step(2);
+        r.In(() => Assert.False(Dm.truthy(Waiting.NoSleep(under.open(bob)))));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void WhatLiesInAnOpenCrateFallsWithIt()
     {
         T2Room r = Room(levels: 2);

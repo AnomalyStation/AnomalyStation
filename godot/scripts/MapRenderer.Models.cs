@@ -60,18 +60,22 @@ public partial class MapRenderer
     /// <summary>
     /// Where a thing on a tile rests (D121, docs/ai/specs/models.md), for the things the map renderer does not draw (a thing a player dropped): on a rack's shelf when a
     /// rack model stands on the tile (<paramref name="onSlot"/>: the place is the slot itself, the thing's own pixel offset is not used), else on the top of a
-    /// table, a bed, a stretcher or a morgue's tray (the tile's centre at that height; the offset still applies). False: on the floor. What lies in a closet or a crate
-    /// is not on its tile (<see cref="TryRestIn"/>).
+    /// table, a bed, a stretcher or a morgue's tray (the tile's centre at that height; the offset still applies). False: on the floor. <paramref name="height"/>: how high
+    /// the server has it over the floor, when it tells more than the tile: so high it is drawn at a table too, on its top, under it or on the way from the one to the other.
+    /// What lies in a closet or a crate is not on its tile (<see cref="TryRestIn"/>), and nothing lies on what only flies past over it.
     /// </summary>
-    public bool TryRest(long entityId, int x, int y, int z, out Vector3 world, out bool onSlot)
+    public bool TryRest(long entityId, int x, int y, int z, float? height, out Vector3 world, out bool onSlot)
     {
         onSlot = false;
         world = TileCenter(x, y, z);
+        bool passing = false;
         if (_byCell.TryGetValue((x, y, z), out List<StaticRecord> here))
         {
             foreach (StaticRecord record in here)
             {
-                if (record.Model != null && !ModelPose.IsContainer(record.Model) && TrySlot(record, entityId, out Vector3 shelf))
+                if (record.Model != null && record.Entity.State.Flight.IsMoving)
+                    passing |= record.Model.RestOnTop;
+                else if (record.Model != null && !ModelPose.IsContainer(record.Model) && TrySlot(record, entityId, out Vector3 shelf))
                 {
                     world = shelf;
                     return onSlot = true;
@@ -80,10 +84,10 @@ public partial class MapRenderer
         }
         if (_plan != null && _plan.Index.Tables.Contains((x, y, z)))
         {
-            world += new Vector3(0f, TableTopAt(x, y, z), 0f);
+            world.Y += (height ?? WorldGeometry.TableTop) * TableTopAt(x, y, z) / WorldGeometry.TableTop; // (a model's top is not quite as high as every other's)
             return true;
         }
-        if (TryLieOn(x, y, z, out float top))
+        if (!passing && TryLieOn(x, y, z, out float top))
         {
             world.Y += top;
             return true;
@@ -347,7 +351,7 @@ public partial class MapRenderer
                 record.Hinged.Add((AddModelInstance(record, mesh, picture, HingeTransform(record, pivot, axis, spec.Degrees)), pivot, axis, spec.Degrees, Vector3.Zero, null, Vector3.Zero, Vector3.One));
             }
             else
-                AddModelInstance(record, mesh, picture, HingeTransform(record, pivot, Vector3.Up, 0f));
+                AddModelInstance(record, mesh, picture, RestTransform(record, pivot));
         }
         if (!_closets.Contains(record))
             _closets.Add(record);
@@ -422,6 +426,10 @@ public partial class MapRenderer
         _dirty.Add(record.Batch);
         return true;
     }
+
+    // A part that does not turn, where the model has it on the tile the record was planned on: how far the record is carried from there is added to it as to all such parts (MoveCarried).
+    private static Transform3D RestTransform(StaticRecord record, Vector3 pivot)
+        => new Transform3D(new Basis(Vector3.Up, record.ModelYaw), record.ModelOrigin) * new Transform3D(Basis.Identity, pivot);
 
     // A door or a lid turned about its hinge by the open fraction (animate_door: a linear swing to door_anim_angle); a part a flick moves (ModelPart.Flick), besides,
     // by how far the flick has taken it.
@@ -708,7 +716,7 @@ public partial class MapRenderer
         Placed p = record.Placed;
         if (!_byCell.TryGetValue((p.X, p.Y, p.Z), out List<StaticRecord> here) || !here.Exists(r => r.Model is { RestOnShelves: true }))
             return false;
-        return TryRest(record.Entity.Id, p.X, p.Y, p.Z, out at, out onSlot) && onSlot;
+        return TryRest(record.Entity.Id, p.X, p.Y, p.Z, null, out at, out onSlot) && onSlot;
     }
 
     private static int Dx(byte dir) => (dir & ByondDirConst.East) != 0 ? 1 : (dir & ByondDirConst.West) != 0 ? -1 : 0;

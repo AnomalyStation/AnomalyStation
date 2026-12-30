@@ -17,10 +17,13 @@ internal static class LiftedPick
         => PickShape.StandingPicture(placed.EntityId, PickSurface.StaticProp, placed.X, placed.Y, placed.Z + levels,
             east, north, up - levels * TileSpace.LevelHeight, rect, raster.Image, raster.OriginX, raster.OriginY);
 
-    // The crosshair's reach estimate uses the cobweb's turf, as the server does when it receives the entity ID.
-    public static PickHit ForReach(in PickHit hit, ReplicaWorld replica)
-        => hit.Surface == PickSurface.StaticProp && hit.Kind == TargetKind.Entity && replica != null
-            && replica.TryGet(hit.Id, out ReplicaEntity entity)
-            && entity.State.Z < hit.Z && entity.TypePath != null && PropKinds.Is(entity.TypePath, ChunkPlanner.CobwebType)
-            ? hit with { Z = entity.State.Z } : hit;
+    // The crosshair's reach estimate measures as the server does when it receives the entity ID: a cobweb by its turf, an item no higher than the server takes one to be.
+    public static PickHit ForReach(in PickHit hit, ReplicaWorld replica, PickShape shape = null)
+    {
+        if (hit.Kind != TargetKind.Entity || replica == null || !replica.TryGet(hit.Id, out ReplicaEntity entity) || entity.TypePath == null)
+            return hit;
+        if (hit.Surface == PickSurface.StaticProp && entity.State.Z < hit.Z && PropKinds.Is(entity.TypePath, ChunkPlanner.CobwebType))
+            return hit with { Z = entity.State.Z };
+        return shape != null && PropKinds.IsItem(entity.TypePath) ? hit with { HitUp = Math.Min(hit.HitUp, shape.Up + OwnReach.ItemSize) } : hit;
+    }
 }

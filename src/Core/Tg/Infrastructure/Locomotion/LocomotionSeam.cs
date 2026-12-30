@@ -345,7 +345,7 @@ public static partial class LocomotionSeam
 
     /// <summary>
     /// DEVIATION(DV2017): whether furniture that people walk through (a chair, a bed) is in the way of a thing that is pushed, pulled or blown onto its tile: a crate, a locker,
-    /// a machine, another chair, a vehicle nobody rides.
+    /// a machine, another chair, a vehicle nobody rides. What hangs on a wall leaves room for it on the tile.
     /// </summary>
     internal static bool Obstructs(atom_movable furniture, atom_movable mover)
     {
@@ -355,7 +355,7 @@ public static partial class LocomotionSeam
             || World.CurrentOrNull is not World world || !IsInstalled(world))
             return false;
         ShapeIndex shapes = ShapeIndex.Of(world);
-        return shapes.Find(furniture) is { Stops: Stops.Things } && (parked || Dm.truthy(mover.density) || shapes.Find(mover) is { Stops: Stops.Things });
+        return shapes.Find(furniture) is { Stops: Stops.Things, Hangs: false } && (parked || Dm.truthy(mover.density) || shapes.Find(mover) is { Stops: Stops.Things });
     }
 
     /// <summary>tg's <c>pass_flags</c> of a body or a thing, for its motion parameters: the things that have one of them in their <c>pass_flags_self</c> are not in its way.</summary>

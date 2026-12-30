@@ -13,7 +13,7 @@ namespace Anomaly.Server.Tests.Integration;
 /// <summary>
 /// D329 (DV418) through the real server with a headless client, on the fixture tests/fixtures/maps/t2/multiz (two linked levels, a 3 x 3
 /// room each, open space at (3, 3, 2)): the drop key puts the held wrench down where the crosshair is: on the floor in reach at that point,
-/// on a table at that point of its top (tg's placing), over the open space (it falls to the level below), and out of reach at the feet.
+/// on a table at that point of its top (tg's placing), over the open space (it falls to the level below), and past the reach or on something solid as far that way as her hand gets.
 /// </summary>
 public class PutDownGameplayTests
 {
@@ -105,16 +105,34 @@ public class PutDownGameplayTests
         }
     }
 
-    [Fact]
-    public void OutOfReachTheWrenchIsDroppedAtTheFeet()
+    /// <summary>Past the reach, over the horizon, on a wall or on a machine the wrench lies on the line of her sight, seen from above: as far as her hand gets, and before what is solid.</summary>
+    [Theory]
+    [InlineData(4.0, 4.0, 0.0, false, 2.78, 2.87)] // the floor two tiles off: her hand gets 1.6 to 1.7 m far there
+    [InlineData(4.4, 4.0, 1.3, false, 2.78, 2.87)] // level with her eyes
+    [InlineData(1.5, 4.0, 1.0, false, 1.5, 1.7)] // the wall a metre behind her
+    [InlineData(2.7, 4.0, 0.8, true, 2.3, 2.7)] // a locker on the next tile
+    [InlineData(2.62, 4.0, 0.0, true, 2.6, 2.64)] // the floor right before that locker, on its tile
+    public void PastTheReachTheWrenchLiesAsFarThatWayAsTheHandGets(double x, double y, double lift, bool locker, double nearest, double farthest)
     {
-        using var r = new Room(14);
-        Assert.True(r.Alice.Session.PutDown(new ClickTarget(TargetKind.Turf, 0, 4, 2, 2, 16, 16), r.AimAt(4, 2, 0)));
+        long closet = 0;
+        using var r = new Room(14, w => closet = locker ? Dm.@new<obj_structure_closet>((turf)locate(3, 4, 2)).dm_id : 0);
+        Assert.True(r.Alice.Session.PutDown(locker && lift > 0 ? new ClickTarget(TargetKind.Entity, closet, 0, 0, 0, 16, 16) : new ClickTarget(TargetKind.Turf, 0, (int)Math.Round(x + (x < 2 ? -0.1 : 0)), 4, 2, 16, 16), r.AimAt(x, y, lift)));
         r.W.Run(5);
         using (r.W.World.Enter())
         {
             Assert.Null(r.Mob.get_active_held_item());
-            Assert.Same(locate(2, 4, 2), r.Wrench.loc); // tg's drop
+            (float east, float north, float level) = (r.Wrench.x + (r.Wrench.pixel_x - r.Wrench.base_pixel_x) / 32, r.Wrench.y + (r.Wrench.pixel_y - r.Wrench.base_pixel_y) / 32, Dm.num(r.Wrench.z));
+            Assert.True(east >= nearest && east <= farthest && Math.Abs(north - 4) < 0.05 && level == 2, $"it lies at {east:0.00}, {north:0.00} on level {level}, she stands at {r.Mob.x}, {r.Mob.y}, {r.Mob.z}");
         }
+    }
+
+    [Fact]
+    public void WithNothingUnderTheCrosshairTheWrenchGoesTheWaySheLooks()
+    {
+        using var r = new Room(15);
+        Assert.True(r.Alice.Session.PutDown(ClickTarget.None, r.AimAt(4, 4, 1.6)));
+        r.W.Run(5);
+        using (r.W.World.Enter())
+            Assert.Same(locate(3, 4, 2), r.Wrench.loc);
     }
 }

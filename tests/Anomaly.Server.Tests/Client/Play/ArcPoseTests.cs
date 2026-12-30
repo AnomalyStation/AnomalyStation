@@ -175,6 +175,55 @@ public class ArcPoseTests
     }
 
     [Fact]
+    public void AThingDeletedWhileItComesOntoItsPathGoesOnDoingSo()
+    {
+        (ReplicaWorld world, PoseSource poses, ReplicaEntity wrench) = Standing(Wrench, Msg.State(4, 0, 4, 3) with { Flight = new FlightArc(9, 4f, 3f, 1, 0f, 0.1f, 0f, 0f, 0f) });
+        Tell(world, 12, Flies(new FlightArc(11, 4.2f, 4f, 1, 12f, 0.1f, 0f, 0f, 0f), 4)); // a tile beside and as high as a table
+        RenderPose last = default;
+        for (double tick = 10; tick < 18; tick += TicksPerFrame)
+        {
+            if (tick > 13 && world.Tick < 18)
+            {
+                while (world.Tick < 17)
+                    world.Apply(Msg.Delta(world.Tick + 1));
+                world.Apply(Msg.Delta(18, despawned: new[] { 4L }));
+                poses.Forget(4);
+            }
+            RenderPose now = Draw(poses, wrench, tick);
+            if (last.Z != 0)
+                Assert.True(MathF.Abs(now.Y - last.Y) < 0.08f && MathF.Abs(now.Rise - last.Rise) < 0.06f, $"it jumps from {last.Y:0.00}, {last.Rise:0.00} m to {now.Y:0.00}, {now.Rise:0.00} m at tick {tick:0.0}");
+            last = now;
+        }
+    }
+
+    // On its tile it lies on a table by the scene's word: the pose has no height of its own there.
+    [Fact]
+    public void WhatLeavesATableIsAsHighAsThatFromTheFirstFrameOn()
+    {
+        (ReplicaWorld world, PoseSource poses, ReplicaEntity wrench) = Standing(Wrench, Msg.State(4, 0, 4, 3));
+        Assert.Equal(0f, Draw(poses, wrench, 10).Rise);
+        var slide = new FlightArc(14, 4f, 3f, 1, 12f, 0f, 0f, 0f, 0f, 0.1f, 0f, 10f);
+        Tell(world, 14, Flies(slide, 5));
+        for (double tick = 10 + TicksPerFrame; tick < 24; tick += TicksPerFrame) // (it waits there until it sets off: the table may be gone sooner)
+            Assert.Equal(0.75f, Draw(poses, wrench, tick).Rise, 4);
+        Tell(world, 25, Flies(FlightArc.None, 5)); // and it comes to lie on the next one
+        for (double tick = 25; tick < 32; tick += TicksPerFrame)
+            Assert.Equal(0f, Draw(poses, wrench, tick).Rise);
+    }
+
+    [Fact]
+    public void WhatFallsWaitsOnTheFloorForTheServersWordOfIt()
+    {
+        (ReplicaWorld world, PoseSource poses, ReplicaEntity wrench) = Standing(Wrench, Msg.State(4, 0, 4, 3));
+        Tell(world, 11, Flies(new FlightArc(10, 4f, 3f, 1, 16f, 0f, 0f, 0f, 2f), 4)); // down after 4 ticks
+        for (double tick = 10; tick < 17; tick += TicksPerFrame)
+            Assert.InRange(Draw(poses, wrench, tick).Rise, tick < 13 ? 0.01f : 0f, 1f);
+        Tell(world, 18, Flies(FlightArc.Rest(14, 4f, 3f, 1, 0f), 4));
+        for (double tick = 17; tick < 26; tick += TicksPerFrame)
+            Assert.Equal(0f, Draw(poses, wrench, tick).Rise, 4);
+    }
+
+    [Fact]
     public void ASegmentThatStartsBetweenTwoFramesTakesOverWithoutAnEase()
     {
         var first = new FlightArc(10, 4f, 3f, 1, 0f, 0.1f, 0f, 0f, 0f, 0.1f, 0f, 1f);

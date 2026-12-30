@@ -55,6 +55,13 @@ public sealed class PoseSource : IPoseSource
     /// <summary>Starts a frame: the render time (server ticks with a fraction) and the real time since the last frame.</summary>
     public void BeginFrame(double renderTick, double dtSeconds)
     {
+        for (int i = _gone.Count - 1; i >= 0; i--)
+        {
+            if (_tracks.TryGetValue(_gone[i], out Track track) && track.Frame == _frame)
+                continue; // it was drawn in the last frame: it flies on
+            _tracks.Remove(_gone[i]);
+            _gone.RemoveAt(i);
+        }
         _frame++;
         (_lastRenderTick, _renderTick) = (_renderTick, renderTick);
         _dt = dtSeconds;
@@ -64,8 +71,26 @@ public sealed class PoseSource : IPoseSource
     /// <summary>D325: the stairs' rise under a point (DV370), for what has no body of its own: going up the flight is no level jump for <see cref="LevelRise"/>.</summary>
     public RampHeight RampOn { get; set; }
 
-    /// <summary>Frees what is kept for an entity that despawned.</summary>
-    public void Forget(long id) => _tracks.Remove(id);
+    /// <summary>Frees what is kept for an entity that despawned, once it is drawn no more: what flew is drawn on to its last place.</summary>
+    public void Forget(long id) => _gone.Add(id);
+
+    private readonly List<long> _gone = new();
+
+    // DEVIATION(DV2035): the own player's last throw: when that was (seconds), where their body was drawn (tiles; its feet, metres), and how far off they aimed (tiles)
+    private (double At, float X, float Y, int Z, float Height, float Far) _threw = (double.NegativeInfinity, 0f, 0f, 0, 0f, 0f);
+
+    /// <summary>
+    /// DEVIATION(DV2035): the own player throws what they hold at <paramref name="target"/>. It is drawn from their body on, which is ahead of where the server had it, and is on the
+    /// server's way where it was aimed.
+    /// </summary>
+    public void Threw(in ClickTarget target)
+    {
+        if (_own is not { Active: true, TileDriven: false })
+            return;
+        (float x, float y, int z) = _own.RenderPosition(out float height);
+        (float toX, float toY) = target.Kind == TargetKind.Entity && _replica.TryGet(target.Id, out ReplicaEntity at) && TryGetPose(at, out RenderPose pose) ? (pose.X, pose.Y) : (target.X, target.Y);
+        _threw = (_clock, x, y, z, height, Apart(x, y, toX, toY));
+    }
 
     public bool TryGetPose(ReplicaEntity entity, out RenderPose pose)
     {
@@ -125,7 +150,10 @@ public sealed class PoseSource : IPoseSource
         // not drawn last frame (a model at rest in the map's batch is drawn by its pose only while it moves): what it followed then is stale
         track.Shown = track.Has && track.Frame == _frame - 1;
         track.Frame = _frame;
+        (bool counted, int level, float lift) = (track.Counted, track.Pose.Z, track.Lift);
         track.Has = Evaluate(entity, track, out track.Pose);
+        if (track.Counted != counted && track.Pose.Z == level && GroundSprite.IsTableHigh((counted ? lift : track.Lift) * FlightArc.PixelsPerTile / TileSpace.LevelHeight))
+            track.Rise.Forget(); // what lies by its tile may lie on a table, which only the scene knows: from there to a height of its own as high as that, or back, is no jump
         // DEVIATION(DV1719): the own ridden vehicle's place is its rider's capsule: it is drawn where the own prediction is, not at the server's place a
         // round trip behind
         if (track.Has && IsFreeRide(entity) && OwnRides(entity.Id))
@@ -203,6 +231,7 @@ public sealed class PoseSource : IPoseSource
         track.Off.Close(_dt);
         track.Lift = 0f;
         track.OnFeet = false;
+        track.Counted = true;
         bool known = true;
         // DEVIATION(DV2023): what the own body drags, pushed or let go, and what slides by near it, is the prediction's, as the body itself: the server's word on it is a round trip old
         if (_own != null && _replica.TryGetTaken(entity.Id, out MotionState taken) && _own.TryDraw(entity.Id, out float x, out float y, out int z, out float up))
@@ -353,6 +382,7 @@ public sealed class PoseSource : IPoseSource
             pose = StandAt(entity, track, dx, dy, sampled.Z, sampled.Height * TileSpace.TileSize, (byte)((int)MathF.Round(sampled.Yaw) & 255), sampled.Posture);
             return true;
         }
+        track.Counted = !next.IsNone;
         if (onTram)
         {
             (float tx, float ty) = _replica.TramDrawShift(state.X, state.Y, state.Z, _replica.Tick, DrawTick());
@@ -374,8 +404,9 @@ public sealed class PoseSource : IPoseSource
                 track.Drift.Start(track.LeftAt.X - ownX, track.LeftAt.Y - ownY, track.LeftAt.Z);
             }
             track.HadFlight = track.HadPlace = false;
-            // (a free motion that is announced but starts only after the drawn time: it stays where that starts, not on the tile the server has it on by now)
+            // (a free motion that is announced but starts only after the drawn time: it stays where that starts, as high too, not on the tile the server has it on by now)
             (double toX, double toY, int toZ) = next.IsNone ? (state.X, state.Y, state.Z) : (next.X0 - ownX, next.Y0 - ownY, next.Z);
+            track.Lift = next.Lift0 * TileSpace.LevelHeight / FlightArc.PixelsPerTile;
             (float gx, float gy, int gz) = TileDrift.Step(track.Drift ??= TileDrift.NewGlide(), toX, toY, toZ, since, state.GlideSize);
             pose = new RenderPose(gx, gy, gz, state.Dir, BillboardMath.YawOfDir(state.Dir), UnsampledPosture(entity)); // a mob with an AI turns by its dir
             return true;
@@ -419,7 +450,19 @@ public sealed class PoseSource : IPoseSource
     {
         EntityState state = entity.State;
         (double fx, double fy, double fl) = arc.At(_renderTick);
-        if (!track.Shown)
+        if (arc.Gravity > 0f && _renderTick > _replica.Tick)
+            fl = Math.Max(fl, 0); // it may lie on the floor by now: the server's word of that is still on its way
+        // DEVIATION(DV2035): what the own player throws goes along with their drawn body until its flight begins, and leaves from there
+        track.Leaves = track.Shown ? track.Leaves && track.Arc == arc && _lastRenderTick < arc.StartTick : IsOwnThrow(arc);
+        if (track.Leaves)
+        {
+            (float bodyX, float bodyY, int bodyZ) = _own.RenderPosition(out float height);
+            (track.JoinX, track.JoinY) = (bodyX - arc.X0, bodyY - arc.Y0);
+            track.JoinLift = ((height - _threw.Height) / TileSpace.LevelHeight + bodyZ - _threw.Z) * FlightArc.PixelsPerTile;
+            double ticks = TicksToAim(arc);
+            (track.Join, track.JoinOver) = (1 - Math.Clamp((_renderTick - arc.StartTick) / ticks, 0, 1), ticks / MotionMath.TicksPerSecond);
+        }
+        else if (!track.Shown)
             track.Join = 0;
         else if (!track.HadFlight || track.Arc != arc)
         {
@@ -431,6 +474,8 @@ public sealed class PoseSource : IPoseSource
             {
                 when = Math.Max(when, Math.Min(arc.StartTick, _renderTick));
                 (fromX, fromY, up) = track.Arc.At(when);
+                if (when > arc.StartTick)
+                    up = Math.Max(up, 0); // (as it was drawn past its end)
                 float still = Eased(track.Join);
                 (fromX, fromY) = (fromX + track.JoinX * still, fromY + track.JoinY * still);
                 up += track.JoinLift * still + (track.Arc.Z - arc.Z) * FlightArc.PixelsPerTile - arc.At(when).Lift + RampUnder(track.Arc, fromX, fromY);
@@ -440,8 +485,9 @@ public sealed class PoseSource : IPoseSource
                 up -= RampUnder(arc, toX, toY);
             (track.JoinX, track.JoinY, track.JoinLift) = ((float)(fromX - toX), (float)(fromY - toY), (float)up);
             track.Join = Math.Abs(track.From.Z - arc.Z) <= 1 && Apart(track.JoinX, track.JoinY, 0, 0) <= JoinReach ? 1 : 0;
+            track.JoinOver = JoinSeconds;
         }
-        track.Join = Math.Max(0, track.Join - _dt / JoinSeconds);
+        track.Join = Math.Max(0, track.Join - _dt / track.JoinOver);
         float beside = Eased(track.Join), x = (float)fx + track.JoinX * beside, y = (float)fy + track.JoinY * beside;
         track.Drift = null;
         track.Arc = arc;
@@ -452,6 +498,23 @@ public sealed class PoseSource : IPoseSource
         byte yaw = entity.HasPos ? state.Yaw : BillboardMath.YawOfDir(state.Dir);
         pose = new RenderPose(x, y, arc.Z, state.Dir, yaw, state.Posture);
         return true;
+    }
+
+    // Whether a flight that is first drawn now is the own player's throw: it begins where they threw, a moment ago.
+    private bool IsOwnThrow(in FlightArc arc)
+    {
+        if (!arc.IsMoving || arc.Z != _threw.Z || _clock - _threw.At > 1 || Apart(arc.X0, arc.Y0, _threw.X, _threw.Y) > 0.5f || _own is not { Active: true, TileDriven: false })
+            return false;
+        (float x, float y, int z) = _own.RenderPosition();
+        return Math.Abs(z - arc.Z) <= 1 && Apart(x, y, arc.X0, arc.Y0) <= JoinReach;
+    }
+
+    // How long the own player's throw flies to where they aimed, or to the floor before that (ticks).
+    private double TicksToAim(in FlightArc arc)
+    {
+        double way = _threw.Far / Math.Max(1e-3, Math.Sqrt(arc.VX * arc.VX + arc.VY * arc.VY));
+        double fall = arc.Gravity > 0f ? (arc.VLift + Math.Sqrt(arc.VLift * arc.VLift + 2 * arc.Gravity * Math.Max(0f, arc.Lift0))) / arc.Gravity : way;
+        return Math.Clamp(Math.Min(way, fall), 1, 60);
     }
 
     // How much higher than its arc says a thing is drawn at a point (tile pixels): on the stairs, but for what flies or falls over them.
@@ -495,12 +558,14 @@ public sealed class PoseSource : IPoseSource
         public readonly LevelRise Rise = new();
         public readonly LadderPull Pull = new();
         public float Lift; // how high it is above its level's floor this frame, metres: in free motion (DV416), or a body's feet
+        public bool Counted; // Lift says how high it is; of what lies by its tile only the scene knows that
         public bool OnFeet; // a body: Lift is the height of its feet, on whatever it stands or as high as it flies
         public bool Shown; // it was drawn in the last frame
         public bool HadFlight; // DV416: it was in free motion when last drawn
         public FlightArc Arc; // DV416: the segment it was drawn along then
         public float JoinX, JoinY, JoinLift; // DV416: how far beside its segment it was drawn when that took over (tiles, tile pixels of height: stairs take it up at once)
-        public double Join; // DV416: how much of that is left (1: all)
+        public double Join, JoinOver = JoinSeconds; // DV416: how much of that is left (1: all), and how long it takes to come onto the segment (seconds)
+        public bool Leaves; // DV2035: the own player threw it, and it has not left their body before this frame
         public bool HadPlace; // DV2023: it had a place of its own when last drawn
         public bool Ahead, Held; // DV2023: it was drawn where the own prediction has it; or where the server has it now, not at the time that is drawn, since the prediction let go of it
         public long AheadAt; // the tick in which the prediction had it last

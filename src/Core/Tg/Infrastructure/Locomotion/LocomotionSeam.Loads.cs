@@ -55,7 +55,7 @@ public static partial class LocomotionSeam
     internal static void CarryLoads(World world)
     {
         Seam seam = Seam.Of(world);
-        foreach ((obj_item item, atom_movable into, bool put) in seam.Arrived)
+        foreach ((obj_item item, atom_movable into, bool put) in seam.Arrived.OrderByDescending(a => a.Put)) // (what was put into a locker, or falls out as it opens, lies in no other one there)
             if (Carries(into) && into.loc is turf on && Lies(item) && !item.dm_flight.IsMoving && item.dm_lies_in == null
                 && (put ? get_dist(item, on) <= 1 : ReferenceEquals(item.loc, on) && IsWithin(world, item, into, on)))
                 LayIn(world, seam, item, into, on);

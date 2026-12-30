@@ -102,6 +102,23 @@ public class TableTopTests
         r.AssertNoRuntimes();
     }
 
+    // What a black hole tears out moves from the height it stood at, not from the top of the table on its tile, least of all its own.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ATableAndADesksWindoorFlyOffAlongTheFloor(bool windoor)
+    {
+        var r = new T2Room(4427);
+        obj thing = r.In<obj>(() => Dm.@new<obj_structure_table>(locate(8, 8, 1)));
+        if (windoor)
+            thing = r.In<obj>(() => Dm.@new<obj_machinery_door_window>(locate(8, 8, 1)));
+        r.Step(2);
+        r.In(() => Waiting.Detach(LocomotionSeam.PullOrStep(thing, (turf)locate(12, 8, 1), 20)));
+        Assert.All(Lifts(r, thing, 40), lift => Assert.Equal(0, lift, 3));
+        r.In(() => Assert.True(thing.x > 8, "it did not move"));
+        r.AssertNoRuntimes();
+    }
+
     [Fact]
     public void WithoutGravityWhatLayOnATableHangsWhereItsTopWas()
     {

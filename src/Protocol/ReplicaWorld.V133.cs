@@ -52,7 +52,7 @@ public sealed partial class ReplicaWorld
         return taken;
     }
 
-    /// <summary>Where that was before the last private block, by the same frame.</summary>
+    /// <summary>Where that was, by the same frame, before the private blocks that came since the prediction was last made (<see cref="TellOwnState"/>).</summary>
     public bool TryGetTakenBefore(long id, out MotionState state) => _takenBefore.TryGetValue(id, out state);
 
     /// <summary>The ids of what the prediction has (<see cref="TryGetTaken"/>), in increasing order.</summary>
@@ -144,10 +144,12 @@ public sealed partial class ReplicaWorld
             _sliding.Remove(gone.Id);
         }
         _looseTouched.AddRange(_sliding.Values);
-        _takenBefore.Clear();
+        if (!_ownUntold)
+            _takenBefore.Clear();
         foreach ((long id, (MotionState was, _)) in _taken)
         {
-            _takenBefore[id] = was;
+            if (!_ownUntold) // (else the prediction was not made again since the last message: it still has them where they were before that)
+                _takenBefore[id] = was;
             if (_byId.TryGetValue(id, out ReplicaEntity left))
                 _looseTouched.Add(left);
         }

@@ -175,7 +175,22 @@ public static class Reach
     private static bool Touches(atom_movable body, atom target, float tiles)
     {
         Vector3 eye = EyeOf(World.Current, body, out int z);
-        return Touches(body, eye, z, target, tiles);
+        return Touches(body, eye, z, target, tiles) || ClickEye(body, eye, target) is { } seen && Touches(body, seen, z, target, tiles);
+    }
+
+    // The eye a player clicked on a thing from in this tick. Their own screen shows the body a step ahead of the server's, and up to another on the way to the next frame: at a run
+    // that is 0.7 m that they see themselves nearer to what they click on. An eye that is farther off than those two steps does not count.
+    private static Vector3? ClickEye(atom_movable body, Vector3 eye, atom target)
+    {
+        World world = World.Current;
+        if (body is not mob clicker || clicker.dm_attack_tick != world.Tick || clicker.dm_attack_target != Outermost(target)
+            || !ClientSeam.TryReadAim(clicker.dm_attack_modifiers, out double east, out double north, out double up, out _, out _)
+            || !LocomotionSeam.TryGetState(world, body.dm_id, out MotionState state, out MotionParams parameters))
+            return null;
+        (double x, double y, double h) = state.Flow.Now;
+        double step = parameters.TilesPerTick + (Math.Sqrt(x * x + y * y + h * h) + Math.Abs(state.VelH)) / MotionMath.SubunitsPerTile;
+        Vector3 seen = ShotGeometry.ToMetres(east, north, up);
+        return Vector3.Distance(seen, eye) <= 2 * step * TileSpace.TileSize + Slack ? seen : null;
     }
 
     private static bool Touches(atom_movable body, Vector3 eye, int z, atom target, float tiles)
@@ -288,7 +303,21 @@ public static class Reach
             return Volume(world, wall, null);
         Vector3 spot = SpotOf(world, thing);
         parts.Add(Box(spot.X, spot.Z, 0.25f, spot.Y, spot.Y + (thing is obj_item ? 0.25f : 1.8f)));
+        // an item on a rack or in an open closet is drawn on a shelf of it, not where its pixel offsets put it: one reaches for it anywhere there
+        if (thing is obj_item && ShelvesUnder(world, thing) is { } shelves)
+            parts.AddRange(Volume(world, shelves, null));
         return parts;
+    }
+
+    private static atom_movable ShelvesUnder(World world, atom_movable item)
+    {
+        if (item.dm_lies_in != null)
+            return item.dm_lies_in as obj_structure_closet;
+        if (item.loc is turf on)
+            foreach (ShapeIndex.Solid solid in ShapeIndex.Of(world).At((int)on.x, (int)on.y, (int)on.z))
+                if (solid.Model is { RestOnShelves: true })
+                    return solid.Thing;
+        return null;
     }
 
     /// <summary>

@@ -124,6 +124,66 @@ public class FlightGameplayTests(ITestOutputHelper output)
     // The owner (2026-11-20): on a loaded server R sometimes did not throw (the item flashed back into the hand, or hit what was in reach).
     // An overloaded tick (tick usage at 95 or more) makes tg's client/Click queue the click for SSinput's next run; the throw mode must
     // still be on when it runs there.
+    /// <summary>The own body is drawn ahead of where the server has it: what one throws while walking still leaves one's own middle, and flies straight to where one aimed.</summary>
+    [Theory]
+    [InlineData(MoveKeys.None)]
+    [InlineData(MoveKeys.Left)]
+    [InlineData(MoveKeys.Right)]
+    public void WhatAWalkingPlayerThrowsLeavesTheirDrawnBodyAndFliesStraightToTheAim(MoveKeys keys)
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 11, TimeoutSteps = 6000 },
+            new ServerConfig { Seed = 11, RoomWidth = 48, RoomHeight = 24, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = 0.5f }, framesPerTick: 3);
+        RealHeadlessWorld.Player alice = w.Join("Alice");
+        var mob = (mob_living_carbon_human)w.MobOf(alice);
+        obj_item_wrench wrench;
+        using (w.World.Enter())
+        {
+            Waiting.NoSleep(mob.forceMove(locate(12, 15, 1)));
+            wrench = Dm.@new<obj_item_wrench>((turf)locate(12, 15, 1));
+            Waiting.NoSleep(mob.put_in_active_hand(wrench));
+        }
+        w.Run(20);
+        alice.Yaw = -Math.PI / 2; // east
+        alice.Keys = keys;
+        w.Run(6);
+
+        // aimed at the floor five tiles ahead
+        (float ownX, float ownY, int z) = alice.Session.Prediction.RenderPosition();
+        double eye = WorldScale.DefaultEyeHeight, length = Math.Sqrt(100 + eye * eye);
+        (double X, double Y) to = (ownX + 5, ownY), from = default;
+        ShotAim aim = PlaySession.AimOf(new PickRay((ownX - 0.5) * 2, (ownY - 0.5) * 2, eye, z, 10 / length, 0, -eye / length, 20));
+        FlightArc flight = default;
+        (int held, int flown, double worst) = (0, 0, 0);
+        var trace = new System.Text.StringBuilder();
+        w.AfterFrame = () =>
+        {
+            if (!alice.Client.Replica.TryGet(wrench.dm_id, out ReplicaEntity e) || !e.State.Flight.IsMoving || !alice.Session.Poses.TryGetPose(e, out RenderPose pose))
+                return;
+            if (flight.IsNone)
+                flight = e.State.Flight;
+            else if (flight != e.State.Flight)
+                return; // (it is down)
+            bool flies = alice.Session.RenderTick > flight.StartTick;
+            if (!flies || flown == 0)
+            {
+                (float x, float y, _) = alice.Session.Prediction.RenderPosition();
+                from = (x, y);
+            }
+            (double dx, double dy) = (to.X - from.X, to.Y - from.Y);
+            double off = flies ? Math.Abs((pose.X - from.X) * dy - (pose.Y - from.Y) * dx) / Math.Sqrt(dx * dx + dy * dy) : Math.Max(Math.Abs(pose.X - from.X), Math.Abs(pose.Y - from.Y));
+            (held, flown, worst) = (held + (flies ? 0 : 1), flown + (flies ? 1 : 0), Math.Max(worst, off));
+            trace.AppendLine($"{alice.Session.RenderTick - flight.StartTick,6:F2}: {pose.X:F2} {pose.Y:F2} up {pose.Rise:F2}, body {from.X:F2} {from.Y:F2}, off {off:F2}");
+        };
+        Assert.True(alice.Session.Throw(new ClickTarget(TargetKind.Turf, 0, (int)Math.Round(to.X), (int)Math.Round(to.Y), z, 16, 16), aim));
+        w.Run(20);
+
+        output.WriteLine(trace.ToString());
+        Assert.True(held >= 1 && flown >= 10, $"{held} frames in the hand, {flown} in flight\n{trace}");
+        Assert.True(worst < 0.1, $"{worst:F2} tiles off the way from the body to the aim (the server's flight began at {flight.X0:F2} {flight.Y0:F2})\n{trace}");
+        if (keys != MoveKeys.None)
+            Assert.True(Math.Abs(flight.Y0 - from.Y) > 0.2, $"the server had the body at {flight.Y0:F2}, the client drew it at {from.Y:F2}");
+    }
+
     [Fact]
     public void AThrowWhoseClickAnOverloadedTickQueuesStillThrows()
     {

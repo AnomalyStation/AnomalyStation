@@ -827,12 +827,16 @@ public partial class atom_movable : atom
                 return FALSE;
             }
         }
-        if (get_turf(moving_atom) == loc && Dm.truthy(pulling.density))
+        bool roped = moving_atom is turf && LocomotionSeam.IsOnRope(this, pulling);
+        if (!roped && get_turf(moving_atom) == loc && Dm.truthy(pulling.density))
             return FALSE;
         float move_dir = get_dir(pulling.loc, moving_atom);
         if (!Dm.truthy(await Process_Spacemove(move_dir)))
             return FALSE;
-        await pulling.Move(get_step(pulling.loc, move_dir), move_dir, glide_size);
+        if (roped) // DEVIATION(DV2033): to the point clicked on, not a tile toward it
+            LocomotionSeam.BringTo((mob_living)this, (turf)moving_atom);
+        else
+            await pulling.Move(get_step(pulling.loc, move_dir), move_dir, glide_size);
         return TRUE;
     }
 }

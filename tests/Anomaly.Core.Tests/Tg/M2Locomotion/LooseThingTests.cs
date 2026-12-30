@@ -155,6 +155,40 @@ public partial class LooseThingTests
         r.AssertNoRuntimes();
     }
 
+    // Bob walks by close to a wall that something hangs on, with a locker behind him. Nothing on a wall stops him.
+    [Theory]
+    [InlineData(typeof(obj_machinery_power_apc_auto_name_directional_north), 0.28)]
+    [InlineData(typeof(obj_structure_extinguisher_cabinet_directional_north), 0.3)]
+    [InlineData(typeof(obj_machinery_light_switch_directional_north), 0)] // (as thin as a hand)
+    [InlineData(typeof(obj_machinery_camera_directional_north), 0)] // (only its arm is that low)
+    [InlineData(typeof(obj_machinery_light_directional_north), 0.17)] // (its lower edge is 1.7 m up, the locker 1.8 m high)
+    public void ALockerGoesRoundWhatStandsOutFromAWall(Type device, double depth)
+    {
+        T2Room r = Room();
+        Walls(r, [.. Enumerable.Range(2, 13).Select(x => (x, 9))]);
+        var hung = r.In(() => (atom_movable)Dm.@new(device, locate(9, 8, 1)));
+        if (hung is obj_structure_extinguisher_cabinet cabinet)
+            r.In(() =>
+            {
+                cabinet.opened = FALSE; // (a new one stands open)
+                cabinet.update_appearance();
+            });
+        mob_living_carbon_human bob = Bob(r, 5, 8);
+        var locker = Make<obj_structure_closet>(r, 4, 8);
+        r.Go(bob, 0, 127, T2Room.Yaw(NORTH), 20); // up to the wall
+        Pull(r, bob, locker);
+        var way = Go(r, bob, EAST, 110, locker);
+        string trace = Trace(way);
+
+        // how near its back comes to the wall where the two are side by side
+        double nearest = way.Where(s => Math.Abs(s.What.X - 9 * C) < 0.3 * C).Min(s => (8.5 * C - s.What.Y) / 128 - 0.305);
+        Assert.True(way[^1].What.TileX >= 12, $"past {hung.name}\n{trace}");
+        Assert.True(nearest >= depth - 0.02 && nearest < depth + 0.15, $"{nearest:F2} m from the wall beside {hung.name}\n{trace}");
+        Assert.All(way, s => Assert.Equal(way[0].Who.Y, s.Who.Y));
+        r.In(() => Assert.Same(locker, bob.pulling));
+        r.AssertNoRuntimes();
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

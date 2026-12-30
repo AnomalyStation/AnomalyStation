@@ -216,7 +216,7 @@ public static class HintExtras
 
     /// <summary>
     /// The move-pulled key's line on <paramref name="target"/>: a turf, while <paramref name="user"/> pulls something with the active hand empty (tg's
-    /// empty-hand click on a turf is <c>Move_Pulled</c>, turf.dm:248). Reach is the hover's (DV691: an answer out of reach is empty).
+    /// empty-hand click on a turf is <c>Move_Pulled</c>, turf.dm:248), however far that is: the thing goes as far that way as the pull lasts.
     /// </summary>
     public static bool MovesPulled(mob_living user, atom target)
         => target is turf && user?.pulling != null && user.get_active_held_item() == null;

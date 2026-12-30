@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Numerics;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Motion;
@@ -104,6 +105,9 @@ public static partial class LocomotionSeam
 
     // How long after its last move a thing is told to the client of who moved it: long enough for its place to have come the other way too.
     private const int TakenTicks = 40;
+
+    // How long somebody goes on with moving a thing to a point.
+    private const int PutTicks = 60;
 
     // How many who drag each other a step takes along.
     private const int LongestRow = 8;
@@ -431,8 +435,62 @@ public static partial class LocomotionSeam
         }
         if (!TryGetThing(world, seam, id, out MotionState at, out _) || !HasFollowed(world, id, in at))
             return;
-        MotionStep.Drag(seam.View, in before, in puller.State, parameters with { Pulling = id }, puller.Id, seam.Met);
-        await Settle(world, seam, puller, row);
+        bool puts = row == 0 && PutOn(world, seam, puller, id, in before, in parameters);
+        if (!puts)
+            MotionStep.Drag(seam.View, in before, in puller.State, parameters with { Pulling = id }, puller.Id, seam.Met);
+        await Settle(world, seam, puller, puts ? 1 : row); // (his client does not foretell what he puts somewhere: NoteTaker)
+    }
+
+    /// <summary>
+    /// DEVIATION(DV2033): tg moves what one pulls a tile toward the turf one clicked on. What is on a rope goes to the very point: where the crosshair comes down to the floor that it
+    /// stands on, or the middle of <paramref name="to"/> without a crosshair, as far off as the pull lasts; what weighs nothing to a point in the air too. It is on its way while its
+    /// puller stands (<see cref="PutOn"/>).
+    /// </summary>
+    internal static void BringTo(mob_living puller, turf to)
+    {
+        World world = World.Current;
+        Seam seam = Seam.Of(world);
+        long id = DraggedOf(world, seam, puller);
+        if (!TryGetThing(world, seam, id, out MotionState at, out MotionParams body))
+            return;
+        Capsule c = seam.Capsules[puller.dm_id];
+        MotionParams own = DrivenRide(seam, puller) != null ? VehicleBody : BodyOf(c);
+        const float pixel = MotionMath.SubunitsPerTile / FlightArc.PixelsPerTile;
+        bool flies = MotionStep.Flies(in at, in body);
+        int level = seam.View.LevelHeight, feet = c.State.Z * level + c.State.Height;
+        float floor = at.Z * level + (flies ? 0 : at.Height), longest = MotionStep.RopeLength(in body, in own) + RopeGives - 2 * pixel;
+        var goal = new Vector3(to.x * MotionMath.SubunitsPerTile, to.y * MotionMath.SubunitsPerTile, floor);
+        if (ClientSeam.TryReadAim(ClientSeam.ClickAim(puller, to), out double east, out double north, out double up, out double yaw, out double pitch))
+        {
+            (double ux, double uy) = ShotGeometry.Heading(yaw);
+            double flat = Math.Cos(pitch * Math.PI / 180), rises = Math.Sin(pitch * Math.PI / 180);
+            var eye = new Vector3((float)east * pixel, (float)north * pixel, puller.z * level + (float)up * pixel);
+            double far = flies ? longest - (eye.Z - feet) : 8 * longest; // (level with the eyes there is no floor to come down to)
+            if (rises < 0)
+                far = Math.Min(far, (eye.Z - floor) / -rises);
+            goal = eye + new Vector3((float)(ux * flat), (float)(uy * flat), (float)rises) * (float)Math.Max(far, 0);
+        }
+        Vector2 off = new(goal.X - c.State.X, goal.Y - c.State.Y);
+        if (off.Length() < 1f)
+            off = new Vector2(at.X - c.State.X, at.Y - c.State.Y + 0.01f);
+        float apart = (flies ? goal.Z : floor) - feet, least = MotionStep.Past(in body, in own);
+        off *= Math.Clamp(off.Length(), least, Math.Max(least, MathF.Sqrt(Math.Max(longest * longest - apart * apart, 0f)))) / off.Length();
+        c.Puts = (id, (c.State.X + (int)off.X, c.State.Y + (int)off.Y, (int)goal.Z), world.Tick + PutTicks);
+        c.WakeUntil = Math.Max(c.WakeUntil, world.Tick + PutTicks);
+        seam.Takers.Remove(id);
+    }
+
+    // One tick of what somebody moves to a point. When they walk themselves, their rope has it again.
+    private static bool PutOn(World world, Seam seam, Capsule puller, long id, in MotionState before, in MotionParams parameters)
+    {
+        if (puller.Puts is not { } put)
+            return false;
+        MotionState now = puller.State;
+        if (put.Thing == id && world.Tick <= put.Until && (now.X, now.Y, now.Z, now.Height) == (before.X, before.Y, before.Z, before.Height)
+            && MotionStep.Bring(seam.View, id, in now, in parameters, put.To, puller.Id, seam.Met))
+            return true;
+        puller.Puts = null;
+        return false;
     }
 
     // ---- tg's part ----
@@ -631,12 +689,15 @@ public static partial class LocomotionSeam
         return true;
     }
 
-    /// <summary>What is on the tile <paramref name="location"/> of a thing, without those who stand beside it (<see cref="StandsAside"/>), and who stands on a tile beside and yet in it.</summary>
+    /// <summary>
+    /// What is on the tile <paramref name="location"/> of a thing, without those who stand beside it (<see cref="StandsAside"/>) and what lies in another one, and who stands on a tile
+    /// beside and yet in it.
+    /// </summary>
     internal static List<atom_movable> Within(atom_movable thing, atom location)
     {
         var within = new List<atom_movable>();
         foreach (atom_movable held in Dm.each<atom_movable>(location))
-            if (!StandsAside(held, thing))
+            if (!StandsAside(held, thing) && (held.dm_lies_in == null || held.dm_lies_in == thing))
                 within.Add(held);
         if (World.CurrentOrNull is World world && HasPlace(world, thing))
             for (int way = 1; way < 16; way++)

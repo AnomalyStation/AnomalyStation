@@ -145,7 +145,7 @@ open-the-belt = Открыть пояс
 # machine draft
 whisper = Шёпот
 # machine draft
-move-what-you-pull-onto-the-tile = Переместить тащимое на тайл у прицела
+move-what-you-pull-onto-the-tile = Переместить тащимое к прицелу
 # machine draft
 actions-menu = Меню действий
 # machine draft

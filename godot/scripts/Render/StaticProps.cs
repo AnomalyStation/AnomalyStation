@@ -110,6 +110,8 @@ internal sealed class StaticRecord
     public Vector3 ModelOrigin;
     /// <summary>How far it is drawn from where it was planned: while a thing that a model draws is moved (pulled, pushed, blown), and where a loose one rests off the middle of its tile.</summary>
     public Vector3 CarryOffset;
+    /// <summary>It flew since it was planned: what it stood on there may be another thing by now.</summary>
+    public bool Flew;
     /// <summary>The <see cref="CarryOffset"/> it had when the cells it reaches into were last listed.</summary>
     public Vector3 ReachOffset;
     /// <summary>The transforms its model instances had where it was placed (CarryOffset moves them from these).</summary>

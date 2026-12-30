@@ -1247,7 +1247,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         if (!Claim(record, misses))
             return false;
         if (entity.State.Flight.IsNone && entity.TypePath != GroundSprite.MorgueContentType || record.Model != null || _awaitingIcons.Contains(record))
+        {
+            if (!entity.State.Flight.IsNone)
+                Carry(record, entity.State); // drawn on its way from the first frame on, not on the tile where that leads
             return true;
+        }
         RemoveRecord(record);
         return false;
     }
@@ -1480,6 +1484,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     // its own dir turned, decides it again (the plan's stored face of its cell is forgotten first, so the rule runs).
     private void Reface(StaticRecord record)
     {
+        if (!record.Entity.State.Flight.IsNone)
+            return; // it flies past walls: it does not turn to them until it stands again, when it is planned anew
         (int X, int Y, int Z) cell = (record.Placed.X, record.Placed.Y, record.Placed.Z);
         bool had = _plan.Index.DoorFaces.Remove(cell, out byte before);
         if (!ChunkPlanner.TryPlace(ToPlan(record.Entity), Probe, out Placed again) || again.Kind != PlacedKind.Piece)
@@ -1527,7 +1533,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             return;
         bool changed = again.Joints != record.Placed.Joints || again.Kind != record.Placed.Kind || again.Shape != record.Placed.Shape;
         record.Placed = again;
-        if (changed || rebuildAlways)
+        if (changed || rebuildAlways || _carried.Contains(record))
             BuildInstances(record);
     }
 
@@ -1718,6 +1724,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     private void BuildInstances(StaticRecord record)
     {
         int misses = _textures.Library.PendingMisses, pending = _models?.PendingTextures ?? 0;
+        if (_carried.Contains(record))
+            record.CarryOffset = OffsetNow(record, out _); // it may be planned on another tile by now than the one it was measured from: a girder in flight
         BuildOwnInstances(record);
         if (record.Placed.Kind == PlacedKind.FloorDecal && record.Instances.Count > 0)
             AddGasOverlays(record, TileCenter(record.Placed.X, record.Placed.Y, record.Placed.Z)); // DV822: a pipe's gas over its picture
@@ -2406,7 +2414,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             else if (record.Clip != null && record.Clip.Keys(spec?.Node) && record.ClipLoops && IsGlowPart(instance))
             {
                 // DV1704: a flickering lamp's glow fades with its light (StepGlows) instead of the clip stepping its scale
-                instance.Transform = GlowRest(record, pivot);
+                instance.Transform = RestTransform(record, pivot);
                 record.GlowParts.Add((instance, instance.Color, spec.Node, pivot));
             }
             else if (record.Clip != null && record.Clip.Keys(spec?.Node))
@@ -3443,7 +3451,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
 
     private void Carry(StaticRecord record, EntityState s)
     {
-        if (_carried.Add(record) && record.CarryOffset == Vector3.Zero) // (one off the middle of its tile has them from its build)
+        bool sets = _carried.Add(record);
+        if (sets && record.CarryOffset == Vector3.Zero) // (one off the middle of its tile has them from its build)
             record.CarryBase = record.Instances.Select(i => i.Transform).ToList();
         if (_byCell.TryGetValue(record.Cell, out List<StaticRecord> old))
             old.Remove(record);
@@ -3451,6 +3460,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         if (!_byCell.TryGetValue(record.Cell, out List<StaticRecord> here))
             _byCell[record.Cell] = here = new List<StaticRecord>();
         here.Add(record);
+        if (sets)
+            DrawCarried(record, out _); // (it may be built on the tile that the server has it on by now, while it is still drawn on its way there)
     }
 
     // Draws one instance of a carried record at its base transform moved by the carry's offset.
@@ -3463,8 +3474,46 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             record.Batch.SetQuadTransform(instance, at); // a picture a ride carries (DV371), a display case's item
     }
 
+    // How far from where it was planned a thing that moves is drawn in this frame; `home`: that is where it rests by the server's word.
+    private Vector3 OffsetNow(StaticRecord record, out bool home)
+    {
+        EntityState s = record.Entity.State;
+        float x = s.X, y = s.Y;
+        int z = s.Z;
+        float rise = 0f;
+        if (Poses != null && Poses.TryGetPose(record.Entity, out RenderPose drawn))
+        {
+            x = drawn.X;
+            y = drawn.Y;
+            z = drawn.Z;
+            rise = drawn.Rise; // DV371: a level change's rise
+        }
+        else if (!double.IsNaN(_renderTick) && record.Entity.TryInterpolate(_renderTick, out EntityPose glide))
+        {
+            x = glide.X;
+            y = glide.Y;
+            z = glide.Z;
+        }
+        FlightArc next = FlightArc.None;
+        bool own = s.HasPos || !double.IsNaN(_renderTick) && !record.Entity.FlightAt(_renderTick, out next).IsNone;
+        float height = rise;
+        record.Flew |= !next.IsNone || own && !s.HasPos;
+        if (!own && record.Flew && record.Placed.Kind is PlacedKind.Item or PlacedKind.Resting)
+        {
+            // it was planned on a table that it left, or that is gone: it is as high as its flight will begin (the pose has that), or as it stands where that ended
+            bool onTable = next.IsNone && _plan.Index.Tables.Contains(record.Cell) && PropKinds.StandsOnTable(record.Entity.TypePath);
+            height += (onTable ? WorldGeometry.TableTop : 0f) - record.Placed.Height;
+        }
+        Vector3 offset = TryRestIn(record.Entity, out Vector3 shelf, out bool onShelf) && onShelf ? shelf - record.ModelOrigin : OffsetTo(record.Entity.TypePath, in record.Placed, x, y, z, height, own);
+        home = s.HasPos ? offset.DistanceSquaredTo(OffsetBy(record.Entity.TypePath, in record.Placed, in s)) < 1e-6f : x == s.X && y == s.Y && z == s.Z && rise == 0f;
+        return offset;
+    }
+
+    private double _renderTick = double.NaN; // the entity layer's, in this frame
+
     private void StepCarried(double renderTick)
     {
+        _renderTick = renderTick;
         // DEVIATION(DV2023): what the own body drags or pushes is drawn by its pose from the first frame on, before the server's word of it arrives
         if (_replica is { Taken.Count: > 0 })
         {
@@ -3487,43 +3536,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         foreach (StaticRecord record in _carried.Where(r => RiderPose.LiesIn(r.Entity, _replica) == 0).Concat(_carried.Where(r => RiderPose.LiesIn(r.Entity, _replica) != 0)))
         {
             EntityState s = record.Entity.State;
-            float x = s.X, y = s.Y;
-            int z = s.Z;
-            float rise = 0f;
-            if (Poses != null && Poses.TryGetPose(record.Entity, out RenderPose drawn))
-            {
-                x = drawn.X;
-                y = drawn.Y;
-                z = drawn.Z;
-                rise = drawn.Rise; // DV371: a level change's rise
-            }
-            else if (!double.IsNaN(renderTick) && record.Entity.TryInterpolate(renderTick, out EntityPose glide))
-            {
-                x = glide.X;
-                y = glide.Y;
-                z = glide.Z;
-            }
-            bool own = s.HasPos || !double.IsNaN(renderTick) && !record.Entity.FlightAt(renderTick).IsNone;
-            Vector3 before = record.CarryOffset;
-            record.CarryOffset = TryRestIn(record.Entity, out Vector3 shelf, out bool onShelf) && onShelf ? shelf - record.ModelOrigin : OffsetTo(record.Entity.TypePath, in record.Placed, x, y, z, rise, own);
-            MoveStanding(record, record.CarryOffset - before); // a tray's plant, a bed's sheet, a charge stuck to it: placed where the model was
-            for (int i = 0; i < record.Instances.Count && i < record.CarryBase.Count; i++)
-            {
-                if (record.Hinged.Any(h => ReferenceEquals(h.Instance, record.Instances[i])) || record.Spinning.Any(h => ReferenceEquals(h.Instance, record.Instances[i]))
-                    || record.ClipParts.Any(h => ReferenceEquals(h.Instance, record.Instances[i])))
-                    continue; // a door on its hinge: HingeTransform adds the offset (as SpinTransform and ClipTransform do)
-                MoveCarried(record, record.Instances[i], record.CarryBase[i]);
-            }
-            foreach ((PropInstance instance, Vector3 pivot, Vector3 axis, float degrees, Vector3 move, ModelFlick flick, Vector3 flickMove, Vector3 openScale) in record.Hinged)
-                record.Batch.SetModelTransform(instance, HingeTransform(record, pivot, axis, degrees, move, flick, flickMove, openScale));
-            foreach ((PropInstance instance, Vector3 pivot, Vector3 axis, float speed) in record.Spinning)
-                record.Batch.SetModelTransform(instance, SpinTransform(record, pivot, axis, speed));
-            foreach ((PropInstance instance, string node, Vector3 pivot) in record.ClipParts)
-                record.Batch.SetModelTransform(instance, ClipTransform(record, record.Model, node, pivot));
-            // what somebody drags about is picked where it is drawn, in the cells it reaches into now
-            if (s.HasPos && record.CarryOffset.DistanceSquaredTo(record.ReachOffset) > ReachSlack * ReachSlack)
-                NoteReach(record);
-            bool home = s.HasPos ? record.CarryOffset.DistanceSquaredTo(OffsetBy(record.Entity.TypePath, in record.Placed, in s)) < 1e-6f : x == s.X && y == s.Y && z == s.Z && rise == 0f;
+            DrawCarried(record, out bool home);
             if (home && s.Ride.IsNone && s.Flight.IsNone && s.Mount == 0 && !_replica.TryGetTaken(s.Id, out _)) // (a pulled one moves again with its puller's next step, a pushed one with the own body's)
                 (rested ??= new List<StaticRecord>()).Add(record);
         }
@@ -3559,6 +3572,30 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             HandedOver++;
             PropMoved?.Invoke(entity);
         }
+    }
+
+    // Moves what is drawn of a carried thing to where it is in this frame.
+    private void DrawCarried(StaticRecord record, out bool home)
+    {
+        Vector3 before = record.CarryOffset;
+        record.CarryOffset = OffsetNow(record, out home);
+        MoveStanding(record, record.CarryOffset - before); // a tray's plant, a bed's sheet, a charge stuck to it: placed where the model was
+        for (int i = 0; i < record.Instances.Count && i < record.CarryBase.Count; i++)
+        {
+            if (record.Hinged.Any(h => ReferenceEquals(h.Instance, record.Instances[i])) || record.Spinning.Any(h => ReferenceEquals(h.Instance, record.Instances[i]))
+                || record.ClipParts.Any(h => ReferenceEquals(h.Instance, record.Instances[i])))
+                continue; // a door on its hinge: HingeTransform adds the offset (as SpinTransform and ClipTransform do)
+            MoveCarried(record, record.Instances[i], record.CarryBase[i]);
+        }
+        foreach ((PropInstance instance, Vector3 pivot, Vector3 axis, float degrees, Vector3 move, ModelFlick flick, Vector3 flickMove, Vector3 openScale) in record.Hinged)
+            record.Batch.SetModelTransform(instance, HingeTransform(record, pivot, axis, degrees, move, flick, flickMove, openScale));
+        foreach ((PropInstance instance, Vector3 pivot, Vector3 axis, float speed) in record.Spinning)
+            record.Batch.SetModelTransform(instance, SpinTransform(record, pivot, axis, speed));
+        foreach ((PropInstance instance, string node, Vector3 pivot) in record.ClipParts)
+            record.Batch.SetModelTransform(instance, ClipTransform(record, record.Model, node, pivot));
+        // what somebody drags about is picked where it is drawn, in the cells it reaches into now
+        if (record.Entity.State.HasPos && record.CarryOffset.DistanceSquaredTo(record.ReachOffset) > ReachSlack * ReachSlack)
+            NoteReach(record);
     }
 
     private void PushDoor(StaticRecord door)

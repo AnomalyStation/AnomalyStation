@@ -14,12 +14,14 @@ public class ProtocolV135Tests
     private const float Speed = 25.5f / MotionMath.SubunitsPerTile;
     private static FlightArc Wind(float x, long start) => new(start, x, 5f, 1, 0f, 0f, 0f, 0f, 0f, Speed, 0f, Flow.Period);
 
-    private static ReplicaWorld Replica(params EntityState[] entities)
+    private static ReplicaWorld Replica(params EntityState[] entities) => Replica(false, entities);
+
+    private static ReplicaWorld Replica(bool waits, params EntityState[] entities)
     {
         MapGrid grid = Msg.FlatMap(Size, Size, 2);
         grid.Shapes.Add(new WalkTile([Box]));
         grid.ShapeRuns.Add(new TurfRun(Size * Size * 2, 0));
-        var replica = new ReplicaWorld();
+        var replica = new ReplicaWorld { OwnStateWaits = waits };
         replica.Apply(grid);
         replica.Apply(Msg.Snapshot(10, 9, 0, ["/obj/structure/closet/crate", "/mob/living/carbon/human"], [Msg.State(9, 1, 5, 5) with { HasPos = true, Radius = 45 }, .. entities]));
         return replica;
@@ -92,6 +94,25 @@ public class ProtocolV135Tests
             Tell(replica, 5);
             Assert.True(replica.TryGetTakenBefore(20, out MotionState before));
             Assert.Equal((was.X, was.Y), (before.X, before.Y));
+        }
+    }
+
+    [Fact]
+    public void AfterSeveralMessagesAtOnceItIsKnownWhereThePredictionHadIt()
+    {
+        ReplicaWorld replica = Replica(true, At(7));
+        Tell(replica, 5, new EntityChange { Id = 20, Mask = NetField.Flight, Flight = Wind(7f, 10) });
+        replica.TellOwnState();
+        for (int message = 0; message < 2; message++)
+        {
+            for (int frame = 0; frame < 9; frame++)
+                Assert.True(MotionStep.Coast(replica.CollisionView, 20));
+            Assert.True(replica.TryGetTaken(20, out MotionState had));
+            Tell(replica, 5);
+            Tell(replica, 5);
+            Assert.True(replica.TryGetTakenBefore(20, out MotionState before));
+            Assert.Equal((had.X, had.Y), (before.X, before.Y));
+            replica.TellOwnState();
         }
     }
 

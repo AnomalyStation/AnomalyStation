@@ -1324,7 +1324,10 @@ public sealed partial class ServerHost
 
             if (message.TargetKind == TargetKind.Entity && message.Target < 1) return; // an object the replica cannot name
             if (viewer.mob is mob_living living)
+            {
                 Tail(_host, s, message, living, outOfReach || message.TargetKind == TargetKind.Screen ? null : target);
+                message.MoveHere = HintExtras.MovesPulled(living, target);
+            }
             while (s.ControlOutbox.Count >= Session.ControlOutboxCap) s.ControlOutbox.Dequeue();
             s.ControlOutbox.Enqueue(Codec.Encode(message));
         }
@@ -1338,10 +1341,7 @@ public sealed partial class ServerHost
             try
             {
                 if (target != null)
-                {
                     message.EmptyHand = TailLabel(s, message, HintExtras.EmptyHandLabel(user, target));
-                    message.MoveHere = HintExtras.MovesPulled(user, target);
-                }
                 (string use, string alt, bool equips) = HintExtras.Held(user);
                 (message.HeldUse, message.HeldAlt, message.HeldEquips) = (TailLabel(s, message, use), TailLabel(s, message, alt), equips);
             }

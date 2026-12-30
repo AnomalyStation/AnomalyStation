@@ -142,6 +142,33 @@ public class ReachInMetresTests
         Assert.True((log?.Runtimes.Count ?? 0) == 0, string.Join("\n", log?.Runtimes ?? []));
     }
 
+    /// <summary>An item on a rack or in an open closet is drawn on a shelf of it, whatever its own offset on the tile is: one takes it where one sees it.</summary>
+    [Fact]
+    public void WhatLiesOnAShelfIsReachedWhereverOnTheShelvesItIs()
+    {
+        AudioRoom r = Room(9208, out mob_living_carbon_human bob, Reach.DefaultHand);
+        obj_item_wrench wrench = r.In(() => Dm.@new<obj_item_wrench>(locate(6, 4, 1))), stored = r.In(() => Dm.@new<obj_item_wrench>(locate(4, 4, 1)));
+        r.In(() => (wrench.pixel_x, stored.pixel_x) = (14, -14)); // 0.9 m farther off than the middle of the tile
+        Assert.False(Reaches(r.World, bob, wrench, 9, 7));
+        Assert.False(Reaches(r.World, bob, stored, 9, 7));
+        obj_structure_rack rack = r.In(() => Dm.@new<obj_structure_rack>(locate(6, 4, 1)));
+        obj_structure_closet closet = r.In(() => Dm.@new<obj_structure_closet>(locate(4, 4, 1)));
+        r.In(() =>
+        {
+            Waiting.NoSleep(stored.forceMove(closet));
+            Waiting.Detach(closet.open(null, force: TRUE));
+            stored.pixel_x = -14;
+        });
+        r.Step(10);
+        Assert.Same(closet, stored.dm_lies_in);
+        Assert.True(Reaches(r.World, bob, wrench, 9, 7));
+        Assert.True(Reaches(r.World, bob, stored, 9, 7));
+        r.In(() => qdel(rack));
+        r.Step(2);
+        Assert.False(Reaches(r.World, bob, wrench, 9, 7));
+        r.AssertNoRuntimes();
+    }
+
     [Fact]
     public void AHandReachesThreeMetresFromTheEyeWhateverTheTiles()
     {

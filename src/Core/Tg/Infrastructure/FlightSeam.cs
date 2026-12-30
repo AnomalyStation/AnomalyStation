@@ -396,7 +396,7 @@ public sealed partial class FlightSeam
             double edge = body.Kind == Kind.Fall && am is not mob ? 0.5 - WallMargin : 0.5;
             double tx = EdgeTime(body.Clock, x, vx, tileX, edge);
             double ty = EdgeTime(body.Clock, y, vy, tileY, edge);
-            double floor = FloorLift(here), rise = 0;
+            double floor = FloorLift(here, am), rise = 0;
             if (arc.Gravity > 0 && ShotGeometry.TryFlight(here, x * FlightArc.PixelsPerTile, y * FlightArc.PixelsPerTile, out double stairs, out int up))
             {
                 (int east, int north) = TileFaces.Neighbour(0, 0, (byte)up);
@@ -485,8 +485,8 @@ public sealed partial class FlightSeam
         return at >= clock - Epsilon ? Math.Max(clock, at) : double.PositiveInfinity;
     }
 
-    // How high things come down on a tile: on the top of a table that stands there (one flipped over holds nothing up, nor does the one that is just going). What lies there already
-    // does not lie on a table that rolled over it (`rolling` false).
+    // How high things come down on a tile: on the top of a table that stands there (one flipped over holds nothing up, nor does the one that is just going, or that flies itself).
+    // What lies there already does not lie on a table that rolled over it (`rolling` false).
     internal static double FloorLift(turf here, atom_movable going = null, bool rolling = true)
     {
         foreach (obj_structure_table table in Dm.each<obj_structure_table>(here))
@@ -919,7 +919,7 @@ public sealed partial class FlightSeam
         bool gravity = Dm.truthy(am.has_gravity(now));
         body.Kind = Kind.Fall;
         Restart(body, x, y, (int)Dm.num(now.z), lift, 0, 0, gravity ? vl : 0, gravity ? Gravity(World.Current) : 0);
-        if (!gravity || lift <= FloorLift(now) + Epsilon)
+        if (!gravity || lift <= FloorLift(now, am) + Epsilon)
             await Rest(body);
     }
 
@@ -946,7 +946,7 @@ public sealed partial class FlightSeam
         int z = (int)Dm.num(here.z);
         bool weightless = !Dm.truthy(am.has_gravity(here));
         if (!weightless)
-            lift = Math.Max(lift, FloorLift(here));
+            lift = Math.Max(lift, FloorLift(here, am));
         if (am is mob_living landed && LocomotionSeam.HasCapsule(World.Current, landed))
         {
             LocomotionSeam.PlaceInFlight(World.Current, landed, x, y, weightless ? lift : lift + StairsLift(here, x, y));

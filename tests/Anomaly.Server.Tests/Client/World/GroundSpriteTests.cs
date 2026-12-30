@@ -290,6 +290,20 @@ public class GroundSpriteTests
     }
 
     [Theory]
+    [InlineData(Card, 0f, true)]
+    [InlineData(Card, 12f, true)]
+    [InlineData(Card, 4f, false)]
+    [InlineData("/obj/item/wrench", 12f, true)]
+    [InlineData("/obj/item/wrench", 4f, false)]
+    [InlineData("/obj/item/wrench", 20f, false)]
+    public void What_floats_at_a_height_of_its_own_lies_on_nothing(string type, float lift, bool rests)
+    {
+        EntityState state = Msg.State(4, 0, 4, 3) with { Flight = FlightArc.Rest(10, 4f, 3f, 1, lift) };
+        Assert.Equal(rests, GroundSprite.For(type).CanUseSupport(state, true, GroundMotion.None, out bool slot));
+        Assert.Equal(rests, slot);
+    }
+
+    [Theory]
     [InlineData(false, 0f)] // A level, frictionless arc can still be a throw in zero gravity.
     [InlineData(true, 25f)] // tg's thrown bit takes precedence.
     public void Throws_still_defer_depth_and_furniture(bool thrown, float ramp)

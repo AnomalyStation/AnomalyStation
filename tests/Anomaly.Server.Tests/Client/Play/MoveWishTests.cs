@@ -126,6 +126,16 @@ public class MoveWishTests
         Assert.Equal(up, wish.Up, 4);
     }
 
+    [Theory]
+    [InlineData(0.3, 0.3, 0.3)] // up as the view looks up
+    [InlineData(0, 0, 0)]
+    [InlineData(-0.7, 0, 0)] // level under the camera's own look down
+    [InlineData(-1.0, -0.6, -0.2)] // the steeper it looks, the steeper down
+    [InlineData(-1.2, -1.1, -0.7)]
+    [InlineData(-OrbitFraming.MaxDown, -1.5708, -1.5707)] // straight down from right above
+    public void TheThirdPersonsCameraSendsWhoFliesUpLevelOrDown(double looks, double least, double most)
+        => Assert.InRange(MoveWish.ThirdPersonPitch(looks), least, most);
+
     [Fact]
     public void OneWhoFliesGoesWhereTheViewLooks()
     {

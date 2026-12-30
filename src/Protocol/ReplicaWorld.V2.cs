@@ -371,20 +371,21 @@ public sealed partial class ReplicaWorld
     public OwnState Own => _own;
 
     private Action<OwnState> _ownStateHandlers;
-    private readonly List<OwnState> _ownUntold = new();
+    private bool _ownUntold;
 
     /// <summary>
-    /// The own states wait for <see cref="TellOwnState"/>. A connection hands a Delta over before the Motion of the same tick: who takes in all that has arrived first has the
-    /// predictor step its frames again among the others where they are now, and not a tick ago.
+    /// The own state waits for <see cref="TellOwnState"/>. A connection hands a Delta over before the Motion of the same tick: who takes in all that has arrived first has the
+    /// predictor step its frames again among the others where they are now, and not a tick ago. Of several that have arrived only the newest is told: the replica is as that has it.
     /// </summary>
     public bool OwnStateWaits { get; init; }
 
-    /// <summary>Raises <see cref="OwnStateReceived"/> for the own states that wait.</summary>
+    /// <summary>Raises <see cref="OwnStateReceived"/> if an own state waits.</summary>
     public void TellOwnState()
     {
-        foreach (OwnState own in _ownUntold)
-            _ownStateHandlers?.Invoke(own);
-        _ownUntold.Clear();
+        if (!_ownUntold)
+            return;
+        _ownUntold = false;
+        _ownStateHandlers?.Invoke(_own);
     }
 
     /// <summary>
@@ -562,7 +563,7 @@ public sealed partial class ReplicaWorld
                 if (!_screenGuess.ContainsKey(entry.Id))
                     _screenChangedHandlers?.Invoke(entry);
             RaiseImages();
-            _ownUntold.Add(_own);
+            _ownUntold = true;
             if (!OwnStateWaits)
                 TellOwnState();
         }

@@ -59,6 +59,9 @@ public sealed class ShapeIndex
         /// <summary>The model it is drawn as, else null.</summary>
         internal ModelEntry Model => Drawn != DrawnAs.Model ? null : _model ??= ThingShapes.ModelOf(AtomShapes.LookOf(Thing));
 
+        /// <summary>Whether it hangs on a wall as a 3D model (an APC, an extinguisher cabinet).</summary>
+        internal bool Hangs => Model?.Rule == ModelRule.Wall && Dm.truthy(Thing.anchored);
+
         /// <summary>The drawn pixels of a furniture or a machine drawn as a flat picture, as large as the client draws it; null for any other thing.</summary>
         internal BodyPicture Picture => _picture ??= Drawn == DrawnAs.Picture && Thing is obj_structure or obj_machinery ? AtomShapes.PictureOf(Thing, (byte)Dm.num(Thing.dir), fitted: true) : null;
 

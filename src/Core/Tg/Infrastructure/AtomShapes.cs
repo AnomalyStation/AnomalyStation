@@ -88,13 +88,29 @@ public static class AtomShapes
         bool dense = solid.Density != 0 || LocomotionSeam.StopsTheStanding(thing);
         if (drawn == DrawnAs.Piece && thing is obj_machinery_door door)
             hit = LeavesOf(door, dense, probe, around);
+        else if (hit.Count > 1 && solid.Model is { Rule: ModelRule.Closet }) // an open locker is in the way by its body, not by the door that stands out of it
+            hit = [hit[0]];
         ShapeBox covers = hit.Count == 0 && Dm.truthy(Dm.bitand(thing.flags_1, Defines.ON_BORDER_1)) ? WalkShapes.Edge((int)on.x, (int)on.y, Dir(thing.dir)) : CoversOf(thing, on);
         WallLine line = dense && drawn == DrawnAs.Model && Dm.truthy(thing.anchored) ? LineAt((int)on.x, (int)on.y, (int)on.z, probe) : WallLine.None; // (what is loose is as wide in a gap as elsewhere)
-        Stops stops = WalkShapes.Of(PathOf(thing), drawn, dense, covers, line, hit, into);
+        Stops stops = WalkShapes.Of(PathOf(thing), drawn, dense, solid.Hangs, covers, line, hit, into);
         if (stops != Stops.Nobody && drawn != DrawnAs.Piece && LocomotionSeam.IsStoodOn(thing))
             for (int i = 0; i < into.Count; i++)
                 into[i] = into[i] with { Y1 = HeightOn(solid, into[i].Y1) };
         return stops;
+    }
+
+    /// <summary>
+    /// DEVIATION(DV2034): whether two lockers or crates stand in each other, and not merely on one tile, which has room for two: their bodies, the first parts of their models, without
+    /// the door or the lid that stands open, overlap by more than a door is thick.
+    /// </summary>
+    internal static bool StandInEachOther(obj_structure_closet one, obj_structure_closet other)
+    {
+        const float door = 0.1f;
+        ShapeIndex shapes = ShapeIndex.Of(World.Current);
+        if (shapes.Find(one)?.Hit is not [var a, ..] || shapes.Find(other)?.Hit is not [var b, ..])
+            return one.loc == other.loc;
+        ((Vector3 min, Vector3 max), (Vector3 low, Vector3 high)) = (a.Bounds(), b.Bounds());
+        return Math.Min(max.X, high.X) - Math.Max(min.X, low.X) > door && Math.Min(max.Z, high.Z) - Math.Max(min.Z, low.Z) > door;
     }
 
     // How high one stands on a thing: where the middle of its tile meets it from above, on the seat of a bed and not on its headboard, inside an open crate.

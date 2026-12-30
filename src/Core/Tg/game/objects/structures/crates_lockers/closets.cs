@@ -546,7 +546,7 @@ public partial class obj_structure_closet : obj_structure
         turf T = get_turf(this);
         foreach (mob_living L in Dm.each<mob_living>(T))
         {
-            if (Dm.truthy(L.anchored) || Dm.truthy(horizontal) && Dm.num(L.mob_size) > MOB_SIZE_TINY && Dm.truthy(L.density))
+            if (Dm.truthy(L.anchored) || Dm.truthy(horizontal) && Dm.num(L.mob_size) > MOB_SIZE_TINY && Dm.truthy(L.density) && !LocomotionSeam.StandsAside(L, this)) // DEVIATION(DV2009)
             {
                 if (Dm.truthy(user))
                     to_chat(user, span_danger(I18n.T(Tx.theres_something_large_on_top_of_prevent, this)));
@@ -562,7 +562,7 @@ public partial class obj_structure_closet : obj_structure
         turf T = get_turf(this);
         foreach (obj_structure_closet closet in Dm.each<obj_structure_closet>(T))
         {
-            if (closet != this && !Dm.truthy(closet.wall_mounted))
+            if (closet != this && !Dm.truthy(closet.wall_mounted) && AtomShapes.StandInEachOther(this, closet)) // DEVIATION(DV2034)
             {
                 if (Dm.truthy(user))
                     balloon_alert(user, I18n.T(Tx.is_in_the_way, closet.name));

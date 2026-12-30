@@ -285,8 +285,8 @@ public enum PlayAction : ushort // D430: tg's keybinding datums are actions past
     Whisper,
 
     /// <summary>
-    /// Slice 4E (SS14's MovePulledObject) [Ctrl+right click]: tg's empty-hand click on the turf under the crosshair (<c>turf/attack_hand</c>,
-    /// <c>Move_Pulled</c>), only with the active hand empty and the cursor captured.
+    /// Slice 4E (SS14's MovePulledObject) [Ctrl+right click]: tg's empty-hand click on a turf (<c>turf/attack_hand</c>, <c>Move_Pulled</c>),
+    /// which takes the pulled thing to the point under the crosshair; only with the active hand empty and the cursor captured.
     /// </summary>
     MovePulled,
 

@@ -243,6 +243,9 @@ public static partial class LocomotionSeam
         // DV535: a press of this step pushed what it pressed (PushAM): the step is taken again through the freed tile
         internal bool Pushed;
 
+        // DV2033: the thing on its rope that it puts to a point (MotionStep.Bring), and until when it goes on with that.
+        internal (long Thing, (int X, int Y, int Height) To, long Until)? Puts;
+
         internal bool Stood; // whether its feet were ever put onto what it stands on
         internal FootPlace? Feet; // where they were when what is under them was last looked at; null: what is there now does not count as stepped on
 
@@ -347,6 +350,14 @@ public static partial class LocomotionSeam
             {
                 h.Add(State.VelX); // DV263: hashed only when moving, so a world without a ramp hashes as before
                 h.Add(State.VelY);
+            }
+            if (Puts is { } puts)
+            {
+                h.Add(puts.Thing); // hashed only when set, as the velocity
+                h.Add(puts.To.X);
+                h.Add(puts.To.Y);
+                h.Add(puts.To.Height);
+                h.Add(puts.Until);
             }
             if (State.Fraction != default)
             {

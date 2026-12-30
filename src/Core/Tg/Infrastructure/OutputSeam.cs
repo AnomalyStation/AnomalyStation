@@ -14,7 +14,7 @@ namespace Anomaly.Core.Tg;
 // table, a door, a thin window or a mob) is moved, a tick later if it is still there, to a free tile next to that thing: the one the thing's output
 // faces, else its user's when the user stands next to it, else one at random; several leave one at a time (a stack or casings at once). It flies there
 // from the thing's output point (the model catalog's "output", MachineOutput) with the output's sound, unless the thing itself just played one. With no
-// free tile it stays; an anchored item (a wall's intercom) never moves. A thrown item is looked at once it comes to rest; a map placed one is moved at once and quietly when the map is made.
+// free tile it stays; an anchored item (a wall's intercom) never moves, nor does one that lies beside the thing as that looks. A thrown item is looked at once it comes to rest; a map placed one is moved at once and quietly when the map is made.
 
 /// <summary>DV1030: moving items off the tiles of solid things, and the output flight (also the hydroponics payout's, DV935).</summary>
 public sealed class OutputSeam
@@ -121,6 +121,23 @@ public sealed class OutputSeam
         => a is obj o && a is not obj_item && a is not obj_machinery_door && Dm.truthy(o.density)
            && !Dm.truthy(Dm.bitand(o.flags_1, ON_BORDER_1)) && !Dm.truthy(Dm.bitand(item.pass_flags, o.pass_flags_self));
 
+    /// <summary>Whether an item on the floor at a point (tiles) lies clear of all that stands around it: in plain sight, not in a machine or a crate.</summary>
+    internal static bool LiesClear(World world, double x, double y, int z)
+    {
+        const int half = MotionMath.SubunitsPerTile / 16; // an eighth of a metre: how far an item goes to each side
+        ICollisionView view = LocomotionSeam.Seam.Of(world).View;
+        (int px, int py) = (MotionMath.Quantize((float)x), MotionMath.Quantize((float)y));
+        for (int i = 0; i < 9; i++)
+        {
+            (int tx, int ty) = (MotionMath.TileOf(px) + i % 3 - 1, MotionMath.TileOf(py) + i / 3 - 1);
+            (int east, int north) = (px - tx * MotionMath.SubunitsPerTile, py - ty * MotionMath.SubunitsPerTile);
+            foreach (ref readonly WalkBox box in view.ShapeAt(tx, ty, z).Boxes)
+                if (box.Bottom < 2 * half && east > box.West - half && east < box.East + half && north > box.South - half && north < box.North + half)
+                    return false;
+        }
+        return true;
+    }
+
     private static async DmTask<obj> BlockerOn(turf here, obj_item item)
     {
         foreach (atom_movable a in Dm.each<atom_movable>(here))
@@ -135,7 +152,8 @@ public sealed class OutputSeam
     {
         if (QDELETED(item) || item.loc != here || Dm.truthy(item.throwing) || Dm.truthy(item.anchored) || FlightSeam.Of(World.Current).IsFlying(item))
             return;
-        if (await BlockerOn(here, item) is not obj blocker)
+        (double x, double y, _) = FlightSeam.LiesAt(World.Current, item);
+        if (LiesClear(World.Current, x, y, (int)here.z) || await BlockerOn(here, item) is not obj blocker)
             return;
         // one at a time from a thing, OutGap apart; it waits on the thing's tile, so anything may still take it meanwhile
         if (!waited && Of(World.Current).WaitFor(blocker, item) is float wait and > 0)

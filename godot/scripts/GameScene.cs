@@ -846,8 +846,9 @@ public partial class GameScene : Node3D
             if (turned != _rig.Yaw)
                 _rig.Yaw = (float)(_bodyYaw = turned); // the free look's body turns with it
         }
-        // One who flies goes where the view looks. The third person's camera hangs over the body and looks down on it: there the forward key flies level, and climbs once it looks up.
-        var flight = new FlightKeys(keys | ReadFlightKeys(), _rig.Yaw, _rig.Mode == CameraMode.Orbit ? Math.Max(0f, _rig.Pitch) : _rig.Pitch);
+        // One who flies goes where the view looks; the third person's camera looks down on them by itself. The eye of the AI or the blob, looked at from far above, stays on its level.
+        double steep = _rig.Mode != CameraMode.Orbit ? _rig.Pitch : _cameraEye || _session.Overmind ? Math.Max(0f, _rig.Pitch) : MoveWish.ThirdPersonPitch(_rig.Pitch);
+        var flight = new FlightKeys(keys | ReadFlightKeys(), _rig.Yaw, steep);
         (MoveKeys moveKeys, double facing) = FreeLookMove(keys, now);
         _entities.OwnMoving = moveKeys != MoveKeys.None;
         using (Dev.FrameProbe.Scope("GameScene/session.Frame"))

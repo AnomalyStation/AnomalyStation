@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Numerics;
 using Anomaly.Core.Motion;
 using Anomaly.Protocol;
 
@@ -41,7 +42,7 @@ public sealed class PlaySession : IDisposable
         Camera = new CameraLayer { HeadBob = Options.HeadBob, Shake = Options.CameraShake };
         _replica.OwnStateReceived += Prediction.OnOwnState;
         _replica.OwnStateReceived += _ => Poses.OnReconciled();
-        Guesses = new OwnGuesses(_replica, OwnTile);
+        Guesses = new OwnGuesses(_replica, OwnTile, (thing, aim) => OwnReach.Touches(_replica, EyeOf(aim), OwnTile().Z, thing));
         _replica.OwnStateReceived += Guesses.OnOwnState; // after the reconciliation, which still steps with the guessed doors
         Prediction.Pressed += Guesses.OnPressed;
         Shots = new OwnShots(() => _feed.GunReady, () => _feed.Tick, () => _replica.Own.ActionsDone);
@@ -104,6 +105,20 @@ public sealed class PlaySession : IDisposable
             return (MotionMath.TileOf(m.X), MotionMath.TileOf(m.Y), m.Z);
         }
         return _replica.TryGet(_replica.OwnEntity, out ReplicaEntity own) ? (own.State.X, own.State.Y, own.State.Z) : (0, 0, 0);
+    }
+
+    // The eye of a click's aim, else the own body's: metres east, up from the floor of its level, and south.
+    private Vector3 EyeOf(ShotAim? aim)
+    {
+        if (aim is { } seen)
+            return new Vector3(TileSpace.WorldX(seen.East / 256f), seen.Up / 1000f, TileSpace.WorldZ(seen.North / 256f));
+        (int x, int y, int z) = OwnTile();
+        if (!Predicting)
+            return new Vector3(TileSpace.WorldX(x), WorldScale.EyeHeight, TileSpace.WorldZ(y));
+        MotionState body = Prediction.Predicted;
+        float up = MotionMath.ToTiles(body.Height) * TileSpace.TileSize + (body.Posture == Posture.Lying ? CameraLayer.LyingEye : WorldScale.EyeHeight);
+        return new Vector3(TileSpace.WorldX(MotionMath.ToTiles(body.X)), BodyEyes.Covered(_replica, x, y, z) ? Math.Min(up, TileSpace.LevelHeight - WorldScale.EyeUnderCeiling) : up,
+            TileSpace.WorldZ(MotionMath.ToTiles(body.Y)));
     }
 
     public PoseSource Poses { get; }
@@ -398,6 +413,7 @@ public sealed class PlaySession : IDisposable
         if (!target.IsSet || target.Kind is not (TargetKind.Entity or TargetKind.Turf or TargetKind.Ceiling))
             return false;
         Send(MakeTargeted(ActionKind.Throw, target, ClickButton.Left, ClickModifiers.None, aim));
+        Poses.Threw(target);
         return true;
     }
 
@@ -415,14 +431,20 @@ public sealed class PlaySession : IDisposable
 
     /// <summary>
     /// Version 82 (D329): put what the active hand holds down at the crosshair's point on <paramref name="target"/> (a table's top or the floor
-    /// in reach; the server drops it at the feet otherwise), with the click's pixel and the camera's <paramref name="aim"/>. False, and nothing
-    /// sent, when there is no target in the world.
+    /// in reach; past it the server puts it as far that way as the hand gets), with the click's pixel and the camera's <paramref name="aim"/>. False, and
+    /// nothing sent, when there is neither a target in the world nor an aim.
     /// </summary>
     public bool PutDown(in ClickTarget target, ShotAim? aim)
     {
-        if (!target.IsSet || target.Kind is not (TargetKind.Entity or TargetKind.Turf or TargetKind.Ceiling))
-            return false;
-        Send(MakeTargeted(ActionKind.PutDown, target with { Aim = AimZone.None }, ClickButton.Left, ClickModifiers.None, aim));
+        ClickTarget at = target;
+        if (target.Kind is not (TargetKind.Entity or TargetKind.Turf or TargetKind.Ceiling))
+        {
+            if (aim == null)
+                return false;
+            (int x, int y, int z) = OwnTile(); // (nothing is under the crosshair: it still says which way)
+            at = new ClickTarget(TargetKind.Turf, 0, x, y, z);
+        }
+        Send(MakeTargeted(ActionKind.PutDown, at with { Aim = AimZone.None }, ClickButton.Left, ClickModifiers.None, aim));
         return true;
     }
 

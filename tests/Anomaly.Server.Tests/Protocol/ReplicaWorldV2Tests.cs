@@ -334,9 +334,9 @@ public class ReplicaWorldV2Tests
         world.Apply(new MotionMessage { Tick = 11 });
         Assert.Empty(seen);
         world.TellOwnState();
-        Assert.Equal(new[] { (10L, 11L), (11L, 11L) }, seen);
+        Assert.Equal((11L, 11L), Assert.Single(seen)); // (the newest of those that arrived)
         world.TellOwnState();
-        Assert.Equal(2, seen.Count);
+        Assert.Single(seen);
     }
 
     [Fact]

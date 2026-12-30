@@ -88,8 +88,6 @@ public sealed partial class FlightSeam
         {
             FlightArc was = thing.dm_flight;
             (double x, double y, double lift) = LiesAt(world, thing);
-            if (lift == 0 && Dm.truthy(thing.has_gravity(here)))
-                lift = FloorLift(here, rolling: false);
             if (!was.IsNone && was.Z == (int)here.z)
                 (x, y, lift) = was.At(world.Tick);
             body = new Body { Thing = thing, Kind = Kind.Slide, Clock = world.Tick, Unmoved = !was.IsMoving, Arc = FlightArc.Rest(world.Tick, (float)x, (float)y, (int)here.z, (float)lift) };
@@ -398,7 +396,7 @@ public sealed partial class FlightSeam
         }
         (double edgeX, double edgeY) = (x + dirX * WallMargin, y + dirY * WallMargin); // (it asks for the next tile that much before it is there: at the foot of stairs it is still on them)
         double drop = weightless ? 0 : StairsLift(from, edgeX, edgeY) - StairsLift(now, edgeX, edgeY);
-        if (fell > 0 || !ReferenceEquals(now, from) && Dm.truthy(am.has_gravity(now)) && (lift + drop > FloorLift(now) + 0.5 || OpenBelow(am, now)))
+        if (fell > 0 || !ReferenceEquals(now, from) && Dm.truthy(am.has_gravity(now)) && (lift + drop > FloorLift(now, am) + 0.5 || OpenBelow(am, now)))
         {
             Fall(body, x, y, high + fell * LevelPixels, vx, vy, 0, now); // over open space, off a table or the side of stairs, or into gravity from a height
             return false;

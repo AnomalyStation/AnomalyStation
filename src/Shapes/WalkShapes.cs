@@ -9,7 +9,7 @@ public enum Stops : byte
 {
     Nobody,
 
-    /// <summary>Things that are pushed or pulled, but no creature (a chair, a bed, a sleeper that is open).</summary>
+    /// <summary>Things that are pushed or pulled, but no creature (a chair, a bed, a sleeper that is open, a device on a wall).</summary>
     Things,
 
     Everybody,
@@ -37,6 +37,9 @@ public static class WalkShapes
 
     private const int Jamb = ShapeBox.UnitsPerMetre / 16; // a sprite pixel
 
+    // What is thinner is not in the way of a crate at a wall: it covers a sign or a button there, and gets past the arm of a camera.
+    private const float ThinOnWall = 0.1f;
+
     /// <summary>The whole of a tile, as a wall fills it.</summary>
     public static ShapeBox Block(int x, int y, int wide = 1, int deep = 1)
         => new((x - 1) * Tile, 0, -(y - 1 + deep) * Tile, (x - 1 + wide) * Tile, Units((float)WorldScale.WallHeight), -(y - 1) * Tile);
@@ -57,16 +60,16 @@ public static class WalkShapes
 
     /// <summary>
     /// Adds the boxes of a thing and says whom they stop: everybody when it is dense or a door (an open one by the ends of its leaves), only things when it is a chair,
-    /// a bed or other furniture that fills the middle of its tile. A shaped piece keeps its boxes and a model gets one box around what is in a body's way, tg's small steps
+    /// a bed or other furniture that fills the middle of its tile, or when it hangs on a wall (<paramref name="hangs"/>) and stands out from it. A shaped piece keeps its boxes and a model gets one box around what is in a body's way, tg's small steps
     /// one each (they stop nobody and are there to be stood on); a dense thing drawn as a flat picture, or not at all, fills its tiles. A machine built into a wall (<paramref name="line"/>) closes it from side to side, and a shut door closes the sides of its doorway: nobody gets
     /// round either into a locked room. <paramref name="covers"/>: the tiles it stands on (<see cref="Block"/>). <paramref name="hit"/>: its hit shape
     /// (<see cref="ThingShapes.Hit"/>).
     /// </summary>
-    public static Stops Of(string path, DrawnAs drawn, bool dense, in ShapeBox covers, WallLine line, IReadOnlyList<ShapePart> hit, List<ShapeBox> into)
+    public static Stops Of(string path, DrawnAs drawn, bool dense, bool hangs, in ShapeBox covers, WallLine line, IReadOnlyList<ShapePart> hit, List<ShapeBox> into)
     {
         bool steps = PropKinds.Is(path, "/obj/structure/steps");
         Stops whom = dense || drawn == DrawnAs.Piece && PropKinds.Is(path, "/obj/machinery/door") ? Stops.Everybody
-            : HoldsUpThings(path, drawn, covers, hit) ? Stops.Things : Stops.Nobody;
+            : hangs || HoldsUpThings(path, drawn, covers, hit) ? Stops.Things : Stops.Nobody;
         if (whom == Stops.Nobody && !steps)
             return whom;
         int first = into.Count, high = Units(BodyHeight);
@@ -82,7 +85,7 @@ public static class WalkShapes
                     into[first] = ShapeBox.Around(into[first], placed);
             }
         for (int i = into.Count - 1; i >= first; i--)
-            if (Within(into[i], covers) is { } inside)
+            if ((!hangs || dense ? Within(into[i], covers) : StandsOut(into[i]) ? into[i] : null) is { } inside) // (tg has some of what hangs on a wall on the wall's own tile)
                 into[i] = inside;
             else
                 into.RemoveAt(i);
@@ -112,13 +115,16 @@ public static class WalkShapes
         "/obj/machinery/modular_shield_generator/gate",
     ];
 
-    // Whether furniture that is not dense is in the way of a crate all the same: a chair or a bed, or anything that stands in the middle of its tile between a shin and a hip high.
+    // Whether furniture that is not dense is in the way of a crate all the same: a chair or a bed, an open locker, or anything that stands in the middle of its tile between a shin and
+    // a hip high.
     private static bool HoldsUpThings(string path, DrawnAs drawn, in ShapeBox covers, IReadOnlyList<ShapePart> hit)
     {
         if (PropKinds.Is(path, "/obj/structure/chair") || PropKinds.Is(path, "/obj/structure/bed"))
             return true;
         if (drawn != DrawnAs.Model || !PropKinds.Is(path, "/obj/structure") && !PropKinds.Is(path, "/obj/machinery") || Array.Exists(Under, u => PropKinds.Is(path, u)))
             return false;
+        if (PropKinds.Is(path, "/obj/structure/closet"))
+            return true;
         int near = Units(0.25f), shin = Units(0.35f), hip = Units(1.2f), east = (covers.X0 + covers.X1) / 2, south = (covers.Z0 + covers.Z1) / 2;
         foreach (ShapePart part in hit)
             foreach (ShapeBox box in part.Boxes.Boxes)
@@ -138,6 +144,8 @@ public static class WalkShapes
         var both = new ShapeBox(Math.Max(a.X0, b.X0), a.Y0, Math.Max(a.Z0, b.Z0), Math.Min(a.X1, b.X1), a.Y1, Math.Min(a.Z1, b.Z1));
         return both.X0 < both.X1 && both.Z0 < both.Z1 ? both : null;
     }
+
+    private static bool StandsOut(in ShapeBox box) => Math.Min(box.X1 - box.X0, box.Z1 - box.Z0) > Units(ThinOnWall);
 
     private static int Units(float metres) => (int)MathF.Round(metres * ShapeBox.UnitsPerMetre);
 }

@@ -80,8 +80,8 @@ public class PredictionGameplayTests(ITestOutputHelper output)
         w.Run(2 * Second);
         int bootRuntimes = w.World.RuntimeErrorCount;
 
-        // a wrench on the floor beside her, picked up: out of the world and in her active hand at once, the server's own a round trip later
-        turf spot = In(w, () => new float[] { NORTH, SOUTH, EAST, WEST }.Select(d => get_step(me, d)).First(Clear));
+        // a wrench on the floor at her feet (a hand does not reach the middle of the next tile's), picked up: out of the world and in her active hand at once, the server's own a round trip later
+        turf spot = In(w, () => (turf)me.loc);
         obj_item_wrench wrench = In(w, () => Dm.@new<obj_item_wrench>(spot));
         w.Run(Second);
         Assert.True(sees.TryGet(wrench.dm_id, out _));

@@ -86,6 +86,9 @@ public sealed class LevelRise
         return (float)((announced + offset) * level);
     }
 
+    /// <summary>The height is counted from something else from now on: the next one is no jump from the last.</summary>
+    public void Forget() => _known = false;
+
     // The eased difference now: it falls away as a body falls, from rest, over sqrt(2 |d| / g).
     private double Eased(double clock)
     {
