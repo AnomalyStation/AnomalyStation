@@ -269,10 +269,10 @@ internal sealed class ChunkBatch
     private readonly Mesh _quadMesh, _pieceMesh;
     private readonly Func<int, Mesh> _modelMesh;
     private readonly Func<int, Material> _modelMaterial;
-    private readonly Material _material;
+    private readonly Material _material, _solid; // with the glass pass and without
     private readonly Dictionary<int, ModelGroup> _models = new();
 
-    public ChunkBatch(ChunkPlan plan, Node3D root, Mesh quadMesh, Mesh pieceMesh, Material material, Aabb bounds, Func<int, Mesh> modelMesh = null,
+    public ChunkBatch(ChunkPlan plan, Node3D root, Mesh quadMesh, Mesh pieceMesh, Material material, Material solid, Aabb bounds, Func<int, Mesh> modelMesh = null,
         Func<int, Material> modelMaterial = null)
     {
         Plan = plan;
@@ -281,6 +281,7 @@ internal sealed class ChunkBatch
         _quadMesh = quadMesh;
         _pieceMesh = pieceMesh;
         _material = material;
+        _solid = solid;
         _modelMesh = modelMesh;
         _modelMaterial = modelMaterial;
     }
@@ -413,6 +414,29 @@ internal sealed class ChunkBatch
             FillShapes(ref group.Node, ref group.WallNode, group.Instances, _modelMesh(mesh), "Model" + mesh, _modelMaterial?.Invoke(mesh)); // a crystal's own shader
     }
 
+    /// <summary>Whether every MultiMesh is drawn a second time for glass, also those without any (the dev comparison; false: only those with glass).</summary>
+    public static bool GlassPassForAll { get; set; }
+
+    // the nodes drawn by the props' material, and whether they hold glass
+    private readonly Dictionary<MultiMeshInstance3D, bool> _glass = new();
+
+    private static bool IsPane(PropInstance piece) => PieceParts.IsPane(Mathf.RoundToInt(piece.Color.G * 32f), piece.Color.A);
+
+    private void SetGlass(MultiMeshInstance3D node, bool has)
+    {
+        if (_glass.TryGetValue(node, out bool had) && had == has)
+            return;
+        _glass[node] = has;
+        node.MaterialOverride = has || GlassPassForAll ? _material : _solid;
+    }
+
+    /// <summary>After <see cref="GlassPassForAll"/> changed.</summary>
+    public void RenewGlass()
+    {
+        foreach ((MultiMeshInstance3D node, bool has) in _glass)
+            node.MaterialOverride = has || GlassPassForAll ? _material : _solid;
+    }
+
     // The things' instances and the walls' (PropInstance.Wall) in their own MultiMeshes, on their own layers.
     private void FillShapes(ref MultiMeshInstance3D things, ref MultiMeshInstance3D walls, List<PropInstance> list, Mesh mesh, string name, Material material = null)
     {
@@ -438,7 +462,7 @@ internal sealed class ChunkBatch
             node = new MultiMeshInstance3D
             {
                 Name = name,
-                MaterialOverride = material ?? _material,
+                MaterialOverride = material, // (none: SetGlass gives it the props')
                 CastShadow = castShadow ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off,
                 Layers = castShadow && !wall ? Anomaly.Client.Light.LightLayer.ThingLayer : 1u, // the nearest lamps' shadows alone hold the things (D288)
                 CustomAabb = Bounds,
@@ -447,6 +471,8 @@ internal sealed class ChunkBatch
         }
         node.Visible = true;
         bool model = mesh != _quadMesh && mesh != _pieceMesh;
+        if (material == null)
+            SetGlass(node, model ? mesh.HasMeta(ModelLibrary.GlassMeta) : mesh == _pieceMesh && list.Exists(IsPane));
         Aabb box = model && material == null && !_reached ? BoxOf(mesh, list) : Bounds;
         if (node.CustomAabb != box)
             node.CustomAabb = box;
@@ -567,7 +593,10 @@ internal sealed class ChunkBatch
         if (instance.Color == color)
             return;
         instance.Color = color;
-        WriteColor(NodeOf(instance), instance, 12, color); // a dirty batch is refilled from Color
+        MultiMeshInstance3D node = NodeOf(instance);
+        WriteColor(node, instance, 12, color); // a dirty batch is refilled from Color
+        if (node != null && instance.Mesh < 0 && IsPane(instance))
+            SetGlass(node, true);
     }
 
     // In-place updates go to the CPU copy of the buffer and reach the GPU once per frame (UploadPending): Godot's SetInstance* on a
