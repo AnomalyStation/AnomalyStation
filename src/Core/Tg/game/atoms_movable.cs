@@ -1141,7 +1141,7 @@ public partial class atom_movable : atom
                     if (!Dm.truthy(dot) && Dm.truthy(set_dir_on_move) && Dm.truthy(update_dir))
                         await setDir(first_step_dir);
                     else if (!Dm.truthy(inertia_moving))
-                        await newtonian_move(LocomotionSeam.MovementInertiaAngle(this, direct), dm_rise: LocomotionSeam.MovementRise(this)); // DV69: continuous bridge crossing angle
+                        await LocomotionSeam.SendOff(this, direct); // DV2045
                 }
                 moving_diagonally = 0;
                 return dot;
@@ -1243,7 +1243,7 @@ public partial class atom_movable : atom
         OutputSeam.NoteArrived(this, old_loc); // DV1030: an item left on a solid thing's tile is moved off it
 
         if (!Dm.truthy(moving_diagonally) && !Dm.truthy(inertia_moving) && Dm.truthy(momentum_change) && Dm.truthy(movement_dir))
-            await newtonian_move(LocomotionSeam.MovementInertiaAngle(this, movement_dir), dm_rise: LocomotionSeam.MovementRise(this)); // DV69: continuous bridge crossing angle
+            await LocomotionSeam.SendOff(this, movement_dir); // DV2045
 
         if (Dm.truthy(this._listen_lookup?[COMSIG_MOVABLE_MOVED]))
             this._SendSignal(COMSIG_MOVABLE_MOVED, Dm.list(this, old_loc, movement_dir, forced, old_locs, momentum_change));
@@ -1875,14 +1875,19 @@ public partial class atom_movable : atom
         if (!isturf(loc) || Dm.truthy(await Process_Spacemove(Dm.num_or_null(angle2dir(Dm.num(inertia_angle))), continuous_move: TRUE)))
             return FALSE;
 
+        // DEVIATION(DV2045): what is five times as heavy goes a fifth as fast, from its first push on (tg's first one counts whole)
+        float newtons = clamp(Dm.num(drift_force) / inertia_force_weight, 0, INERTIA_FORCE_CAP);
         // DEVIATION(DV416): a thing floats off in one motion, not a tile at a time, and along the floor: only so much of the push counts as goes that way
-        if (LocomotionSeam.Float(this, Dm.num(inertia_angle), Dm.num(drift_force) * MathF.Sqrt(1 - dm_rise * dm_rise), Dm.num_or_null(controlled_cap)))
+        if (LocomotionSeam.Float(this, Dm.num(inertia_angle), newtons * MathF.Sqrt(1 - dm_rise * dm_rise), Dm.num_or_null(controlled_cap)))
             return TRUE;
 
         if (Dm.truthy(drift_handler?.newtonian_impulse(inertia_angle, start_delay, drift_force, Dm.num_or_null(controlled_cap), force_loop, dm_rise)))
             return TRUE;
 
-        Dm.@new<datum_drift_handler>(this, inertia_angle, instant, start_delay, drift_force, dm_rise);
+        newtons = min(newtons, Dm.num(controlled_cap ?? INERTIA_FORCE_CAP));
+        if (newtons < datum_drift_handler.LeastForce)
+            return TRUE;
+        Dm.@new<datum_drift_handler>(this, inertia_angle, instant, start_delay, newtons, dm_rise);
         // Qdeleted = failed to create itself = most likely we have a higher priority loop already
         return Dm.num(!QDELETED(drift_handler));
     }
@@ -1945,7 +1950,12 @@ public partial class atom_movable : atom
         if (HAS_TRAIT(this, TRAIT_NO_THROW_HITPUSH))
             hitpush = FALSE;
         if (!Dm.truthy(anchored) && Dm.truthy(hitpush) && (!Dm.truthy(throwingdatum) || (throwingdatum.force >= (Dm.num(move_resist) * MOVE_FORCE_PUSH_RATIO))))
-            await step(this, hitting_atom.dir);
+        {
+            // DEVIATION(DV2045): what floats gets the push that whoever threw it got the other way, not a tile's step
+            LocomotionSeam.Thrust way = (throwingdatum != null ? FlightSeam.WayOf(throwingdatum) : null) ?? new LocomotionSeam.Thrust(Dm.num(dir2angle(hitting_atom.dir)), 0);
+            if (!Dm.truthy(await newtonian_move(way.Angle, drift_force: LocomotionSeam.ThrowForce(hitting_atom), dm_rise: way.Rise)))
+                await step(this, hitting_atom.dir);
+        }
         return await base.hitby(hitting_atom, skipcatch, hitpush, blocked, throwingdatum);
     }
 

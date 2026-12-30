@@ -11,14 +11,13 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// tg's mouse pointer icons through the real server (protocol version 111): a full-auto gun's weapon pointer while its trigger is held
-/// (fullauto.dm:162), the press and release icons of <c>/client/MouseDown</c> and <c>MouseUp</c> (drag_drop.dm:128, :141) and a pointer
-/// <c>mob/update_mouse_pointer</c> sets reach the player's client, which shows them on its crosshair.
+/// tg's mouse pointer icons through the real server (protocol version 111): the press and release icons of <c>/client/MouseDown</c> and <c>MouseUp</c>
+/// (drag_drop.dm:128, :141) and a pointer <c>mob/update_mouse_pointer</c> sets reach the player's client, which shows them on its crosshair; a gun that
+/// fires on while its trigger is held sets none, so the crosshair and the gun's sight stay (tg's red weapon pointer, fullauto.dm:162).
 /// </summary>
 public class PointerIconGameplayTests
 {
     private const int Second = 20;
-    private const string WeaponPointer = "icons/effects/mouse_pointers/weapon_pointer.dmi";
     private static readonly ShotAim Aim = new(0, 0, 0, 0, 0);
 
     private static T In<T>(RealHeadlessWorld w, Func<T> f)
@@ -40,24 +39,26 @@ public class PointerIconGameplayTests
     });
 
     [Fact]
-    public void A_full_auto_gun_shows_the_weapon_pointer_while_its_trigger_is_held()
+    public void A_full_auto_gun_keeps_the_crosshair_while_its_trigger_is_held()
     {
         using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19167, TimeoutSteps = 9000 });
         RealHeadlessWorld.Player p = w.Join("Gunner");
         var me = (mob_living_carbon_human)w.MobOf(p);
         w.Run(10);
+        obj_item_gun_ballistic_automatic_wt550 gun = null;
         Do(w, () =>
         {
-            var gun = Dm.@new<obj_item_gun_ballistic_automatic_wt550>(get_turf(me));
+            gun = Dm.@new<obj_item_gun_ballistic_automatic_wt550>(get_turf(me));
             Assert.True(Dm.truthy(Waiting.NoSleep(me.put_in_active_hand(gun))));
         });
         w.Run(Second);
-        Assert.Equal("", p.Client.PointerIcon);
+        float? loaded = In(w, gun.dm_rounds_shown);
 
         ClickTarget far = FarTurf(w, me);
         p.Session.MouseDown(far, ClickButton.Left, ClickModifiers.None, Aim, w.Now);
-        w.Run(5);
-        Assert.Equal(WeaponPointer, p.Client.PointerIcon);
+        w.Run(Second);
+        Assert.InRange(In(w, gun.dm_rounds_shown).Value, 0, loaded.Value - 3); // it does fire
+        Assert.Equal("", p.Client.PointerIcon);
 
         p.Session.MouseUp(far, ClickModifiers.None, Aim);
         w.Run(5);

@@ -167,8 +167,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit : datum_
             await spit.fire();
         }
 
-        LocomotionSeam.Thrust recoil = LocomotionSeam.RecoilOf(owner, target as atom, modifiers as DmList);
-        await owner.newtonian_move(recoil.Angle, instant: 1, drift_force: count, dm_rise: recoil.Rise);
+        await LocomotionSeam.Kick(owner, target as atom, modifiers as DmList, count * LocomotionSeam.RecoilShare);
 
         mob_living_basic_blood_worm worm = this.target as mob_living_basic_blood_worm;
 

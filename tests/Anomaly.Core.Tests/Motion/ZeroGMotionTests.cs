@@ -28,7 +28,7 @@ public class ZeroGMotionTests
         MotionParams pushOff = Run;
         Step(ref s, Frame(127, 0), pushOff, view);
         Assert.Equal(C5 + MotionMath.Quantize(Run.TilesPerTick), s.X); // a push-off or a jetpack: the run's speed
-        MotionParams drifting = Run with { CanMove = false, DriftX = -26, DriftY = 13 };
+        MotionParams drifting = Run with { CanMove = false, DriftX = -26 * Flow.Unit, DriftY = 13 * Flow.Unit };
         int x = s.X, y = s.Y;
         var events = new MotionEvents();
         MotionStep.Step(ref s, Frame(127, 0), drifting, view, events, 0);
@@ -50,13 +50,33 @@ public class ZeroGMotionTests
         Assert.Equal(MotionDriver.ZeroG, s.Driver);
     }
 
+    [Theory]
+    [InlineData(7, 19, -3)] // under half a subunit a tick to the east and down: whole ones alone would leave those out
+    [InlineData(-1, 0, 0)]
+    [InlineData(-21, 5, 20)]
+    public void A_slow_drift_keeps_its_way_and_its_speed(short x, short y, short z)
+    {
+        MotionState s = Weightless(5, 5);
+        s.Height = 20;
+        MotionParams drifting = Run with { CanMove = false, DriftX = x, DriftY = y, DriftZ = z };
+        for (int i = 1; i <= 2 * Flow.Unit; i++)
+        {
+            Step(ref s, Frame(0, 0), drifting, new GridView());
+            Assert.InRange(s.X - C5 - i * x / (double)Flow.Unit, -0.5, 0.5);
+            Assert.InRange(s.Y - C5 - i * y / (double)Flow.Unit, -0.5, 0.5);
+            Assert.InRange(s.Height - 20 - i * z / (double)Flow.Unit, -0.5, 0.5);
+        }
+        Step(ref s, Frame(0, 0), Run, new GridView());
+        Assert.Equal(default, s.Fraction); // (nothing is left of it for the next one)
+    }
+
     [Fact]
     public void A_drift_into_a_wall_stops_against_it_and_presses_the_face()
     {
         // DV69: the bridge takes the press for the drift loop's failed move (a wall ends tg's drift)
         var view = new GridView().Solid(4, 5);
         MotionState s = Weightless(5, 5);
-        MotionParams drifting = Run with { CanMove = false, DriftX = -40 };
+        MotionParams drifting = Run with { CanMove = false, DriftX = -40 * Flow.Unit };
         bool pressed = false;
         for (int i = 0; i < 12; i++)
         {
@@ -124,7 +144,7 @@ public class ZeroGMotionTests
     {
         // DV69: a weightless capsule is predicted as any other, its drift included
         var view = new GridView();
-        MotionParams drifting = Run with { CanMove = false, DriftX = 26 };
+        MotionParams drifting = Run with { CanMove = false, DriftX = 26 * Flow.Unit };
         MotionState start = Weightless(5, 5);
         var predictor = new MotionPredictor(start);
         for (int i = 0; i < 3; i++)

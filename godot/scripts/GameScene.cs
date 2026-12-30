@@ -421,6 +421,7 @@ public partial class GameScene : Node3D
         // The grid's strength and ambient, tuned on MetaStation's pictures (P7 tuned its defaults on a dev room); ANOMALY_LIGHT_STRENGTH and ANOMALY_LIGHT_AMBIENT override them for tuning.
         _light = new LightLayer { Name = "Light", Strength = EnvFloat("ANOMALY_LIGHT_STRENGTH", MetaLightStrength), Ambient = Vector3.One * EnvFloat("ANOMALY_LIGHT_AMBIENT", MetaLightAmbient) };
         _light.Poses = _session.Poses;
+        _light.OwnShotsLately = () => _session.Shots.Lately;
         _light.ProneLightOrigin = _entities.ProneLightOrigin;
         _light.PictureLift = _entities.PictureLiftOf;
         _light.LightLayerBox = id => _map != null && _map.TryLightLayerBox(id, out Aabb tube) ? tube : null;

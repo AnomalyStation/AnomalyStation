@@ -312,7 +312,7 @@ public class DragGroupTests
         w.AfterFrame = () => Drawn(p, crate.dm_id);
         Walk(w, p, (In(w, () => (float)Dm.num(crate.x)) + 1.2, 15));
         w.Run(10);
-        float cx = In(w, () => (float)Dm.num(crate.x));
+        float cx = LooseThing.At(w, crate).X / 256f;
         Walk(w, p, (cx - 1, 16.6));
         Walk(w, p, (cx + 1, 16.6));
         Walk(w, p, (cx + 1, 15));

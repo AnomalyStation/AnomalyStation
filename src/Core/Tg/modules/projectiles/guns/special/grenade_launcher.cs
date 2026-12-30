@@ -72,6 +72,7 @@ public partial class obj_item_gun_grenadelauncher : obj_item_gun
         grenades.Remove(F);
         await F.forceMove(user.loc);
         await F.throw_at(target, 30, 2, user);
+        await LocomotionSeam.Kick(user, target, params2list(@params) as DmList); // DEVIATION(DV2045): it has a recoil as every gun
         message_admins(Dm.text("[] fired a grenade ([]) from a grenade launcher ([]) from [] at [] [].", key_name_admin(user), F.name, this, AREACOORD(user), target, AREACOORD(target)));
         user.log_message(Dm.text("fired a grenade ([]) with a grenade launcher ([]) from [] at [] [].", F.name, this, AREACOORD(user), target, AREACOORD(target)), LOG_GAME);
         user.log_message(Dm.text("fired a grenade ([]) with a grenade launcher ([]) from [] at [] [].", F.name, this, AREACOORD(user), target, AREACOORD(target)), LOG_ATTACK, log_globally: FALSE);

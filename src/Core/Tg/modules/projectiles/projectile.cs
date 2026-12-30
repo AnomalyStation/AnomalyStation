@@ -1449,6 +1449,8 @@ public partial class obj_projectile : obj
             stack_trace(Dm.text("WARNING: Projectile [] fired with non-list modifiers, likely was passed click params. Modifiers were the following: []", type, modifiers), "code/modules/projectiles/projectile.dm", 1235);
             modifiers = null;
         }
+        // DEVIATION(DV2042): tg launches a spell's, a suit module's or a creature's projectile at the tile clicked; a camera's click sends it along the crosshair
+        modifiers ??= ClientSeam.ClickAim(source as mob ?? firer, target);
 
         turf source_loc = get_turf(source);
         turf target_loc = get_turf(target);

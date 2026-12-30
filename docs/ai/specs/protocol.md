@@ -2391,7 +2391,7 @@ height (DV78 revised), and a camera shake says whether it is tg's recoil kick (D
   absolute tile pixels (32 to a tile, a tile's centre at 32 times its x), its height there, height pixels per horizontal pixel, the heading.
   The height at a map point p is `height + slope * |p - start|`. A shot never loses the field.
 - `CameraShake`: a kind byte after the id, `0` tg's `shake_camera`, `1` tg's `recoil_camera`.
-- Limits: `MaxAimCoordinate` (65536), `MaxShotCoordinate` (8192), `MouseDragRate` (10 a second, burst 10).
+- Limits: `MaxAimCoordinate` (65536), `MaxShotCoordinate` (8192), `MouseDragRate` (25 a second, burst 25; the client sends about one a tick).
 
 ### 43.3 The server
 
@@ -2400,7 +2400,8 @@ height (DV78 revised), and a camera shake says whether it is tg's recoil kick (D
 (`Session.AimsCorrected`). The aim joins tg's params as `anomaly-aim=EAST,NORTH,UP,YAW,PITCH` (tile pixels and degrees), which reaches
 `aim_projectile` through tg's own chain. A MouseDrag takes no token of the overall action bucket (its own, `MouseDragRate`; over it, or
 replaced by a newer pending drag, it is dropped silently); a press and a release take only the overall bucket. The mouse actions' target
-is checked as a click's; a forged or stale one is nothing under the mouse (a release must reach tg: it stops the full auto). MouseUp ends
+is checked as a click's; a forged or stale one is nothing under the mouse (a release must reach tg: it stops the full auto), but for a
+shooter's press, drag and click, whose aim gives a floor in its place (DV2040): the shot flies the aim either way. MouseUp ends
 the press's drags (tg's `drag_start` and `drag_details` reset, no MouseDrop: the cursor mode's Drop is the drop, DV45). The replicator
 sends `Shot` for a projectile and the effects a shot left (its tracer, muzzle and impact, `/obj/effect`), from the port's line vars.
 
@@ -2408,7 +2409,7 @@ sends `Shot` for a projectile and the effects a shot left (its tracer, muzzle an
 
 A click on the world carries the camera's aim (the third person's from the own eye toward what its ray hit). A left press sends MouseDown
 just before its Click (tg's full auto sets `click_intercept_time` on the press, which drops that click), drags while the button is held
-(at most every 0.1 s) and MouseUp on the release. A projectile's quad is moved onto its line and both ends of every segment take the
+(about one a tick, so that each round of held fire goes where the crosshair is) and MouseUp on the release. A projectile's quad is moved onto its line and both ends of every segment take the
 line's heights; an impact's billboard stands with its middle at the shot's height. A Recoil camera shake turns the view (3 degrees per
 tile of tg's push: up for the push behind the facing, right for the push to its right), out in the first step's time and back over the
 second's with BYOND's back easing.
@@ -4376,11 +4377,33 @@ No new messages. A body is as high as its picture (DV2030), and both sides have 
 
 Tests: `Protocol/ProtocolV137Tests`, `Integration/LevelFlightGameplayTests`, `Tg/M2Locomotion/Creatures/CreatureBodyTests` (core).
 
+## 142. Version 138 (the own shot at the press, slow drifts, jets)
 
+A client shows its own shots (the flash, the gun's kick, the crosshair's bloom, the light of the muzzle and the sound) in the frame of the press, and each round of held fire in the gun's rhythm, instead of a round trip
+later (DV2044). The server alone still fires and hits, and other players see and hear what they did.
 
+- **`GunReady`** (`MessageId` 52, server to client, State channel, after the tick's Delta and `GunSight`, when it changed): what the next pull of the trigger of the gun in the own active hand does. `[varuint ready]`: the first
+  tick of the server in which a press fires, which may be long past; 0 when none does, or when nobody can tell, and then nothing follows. Else `[u8 flags: 1 goes on while held, 2 a press too early waits, 4 flash, 8 sound,
+  16 another pitch each time] [u8 rounds in a row, 1..; 255: at least so many] [u8 rounds of a pull, 1..] [varuint ticks between them] [varuint ticks from the last one to the next pull] [f32 kick, tg's tiles]`, with a flash
+  `[u32 colour 0xRRGGBBAA, 0: that of the shot's picture]`, with a sound `[string path] [u8 volume] [u8 muffle] [u8 environment]` as in a `SoundEvent` heard at the hand, and `[light]`: the muzzle's. Ticks up to
+  `Limits.MaxGunTicks`, a kick up to `Limits.MaxGunKick`; anything else, or a number that is not 0 without what it belongs to, is malformed.
+- **When a press fires.** The server takes one input frame a tick, and an action in the tick of its frame: the client counts from its own state's tick and acknowledged frame to the tick that takes the press (`PlaySession.ShotClock`).
+  What the client does besides pressing the trigger may change what the gun does, so after it nothing is shown before the server has settled that action (`ActionsDone`, version 43).
+- **Once each.** The rounds that were shown wait for the server's own word of them: the firing effect on the own mob, the recoil and the sound of that file each take the nearest one and are not shown again
+  (`OwnShots.Shown`). A round without a word after 10 ticks was not fired. The end of held fire carries the frame after the last round that was shown, so the server fires that round before it takes the release.
+- **Left to the server**, and seen when it comes: a press on a thing in reach that may take the gun or answer to it, one at the mouth of somebody in reach, the second gun of a pair, exosuits, guns that roll dice, speak or wind up
+  (`GunReady.IsCertain`), the tracer and the count of rounds.
 
+Without weight pushes add up, and a weak one gives a speed of a few subunits a tick (DV2045). Told in whole ones, such a drift went up to 20 degrees off its way.
 
+- **The own drift** (`MotionParams.DriftX`, `DriftY`, `DriftZ`; versions 28 and 132): the three varints are 1/16 subunit a tick, up to 32767 either way; they were whole subunits.
+- **`MotionState.Fraction`**, the own motion: `[u16]` right after the speed up (version 128), only without weight (`MotionDriver.ZeroG`): how far past the body's whole subunit its drift is, three times 4 bits (east, north,
+  up, from the lowest), each 0 to 15 for -8 to 7 sixteenths. One of the upper four bits is malformed.
+- **`MotionParams.Jet`** (DV2046): the lit jet that flies the own mob. The `[u8 handhold]` byte (section 86) has bit 64 for it, and `[varuint]` follows the push's speed of version 132: the thrust, how much
+  faster it makes the mob each tick in 1/16 subunit a tick (1 to 32767), doubled, plus 1 with stabilizers. Bit 64 without a thrust is malformed. The client adds a tick of it to the drift before each step that it
+  foretells (`MotionStep.Jetting`), as the server does.
 
+Tests: `Protocol/ProtocolV138GunReadyTests`, `Protocol/ProtocolV138DriftTests`, `Client/OwnShotsTests`, `Integration/GunsFireAlongTheCrosshairGameplayTests`, `Integration/LevelFlightGameplayTests`; Core `Motion/ZeroGMotionTests`.
 
 ## 143. Version 139 (how large a body is where it is)
 

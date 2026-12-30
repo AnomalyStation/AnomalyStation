@@ -703,7 +703,7 @@ public sealed partial class Replicator : IReplicator
         }
         else
         {
-            if (grid.TurfTypes.Count == 0) grid.TurfTypes.Add(PathOf(typeof(turf)));
+            if (grid.TurfTypes.Count == 0) grid.TurfTypes.Add(AtomShapes.PathOf(typeof(turf)));
             grid.Runs.Add(new TurfRun(grid.SentCellCount, 0));
         }
 
@@ -1446,22 +1446,11 @@ public sealed partial class Replicator : IReplicator
     {
         if (_typeIndex.TryGetValue(type, out int index)) return index;
         index = _types.Count;
-        string path = PathOf(type);
+        string path = AtomShapes.PathOf(type);
         _types.Add(path);
         _typeIndex.Add(type, index);
         if (record) _delta.NewTypes.Add(path);
         return index;
-    }
-
-    // The DM path of a type, or of its nearest ancestor that has one (a C#-only subclass, such as a test fixture).
-    private static string PathOf(Type type)
-    {
-        for (Type level = type; level != null; level = level.BaseType)
-        {
-            string path = DmTypes.PathOf(level);
-            if (path != null) return path;
-        }
-        return "/datum";
     }
 
     // ---- protocol version 119: a world entity's clickable vis_contents children ----
@@ -1686,7 +1675,7 @@ public sealed partial class Replicator : IReplicator
             for (int y = 1; y <= _height; y++)
                 for (int x = 1; x <= _width; x++, i++)
                     ReadCell(i, x, y, z);
-        if (_turfTypePaths.Count == 0) _turfTypePaths.Add(PathOf(typeof(turf)));
+        if (_turfTypePaths.Count == 0) _turfTypePaths.Add(AtomShapes.PathOf(typeof(turf)));
         _baseLightsBefore = _baseLights.Count;
         _turfTypesBefore = _turfTypePaths.Count;
         _shapesBefore = _shapes.Count;
@@ -1814,7 +1803,7 @@ public sealed partial class Replicator : IReplicator
         if (_turfTypeIndex.TryGetValue(type, out int index)) return index;
         if (_turfTypePaths.Count >= Limits.MaxTurfTypeEntries) return -1;
         index = _turfTypePaths.Count;
-        _turfTypePaths.Add(PathOf(type));
+        _turfTypePaths.Add(AtomShapes.PathOf(type));
         _turfTypeIndex.Add(type, index);
         return index;
     }

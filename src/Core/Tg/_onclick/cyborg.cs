@@ -30,17 +30,18 @@ public partial class mob_living_silicon_robot : mob_living_silicon
             return;
         next_click = world.time + 1;
 
+        DmList modifiers = params2list(@params);
+        // the 3D melee geometry reads the click's target and tick (Infrastructure/MeleeGeometry.cs), as the base ClickOn sets them
+        dm_attack_modifiers = modifiers;
+        dm_attack_target = A;
+        dm_attack_tick = Anomaly.Core.Kernel.World.Current.Tick;
+
         if (Dm.truthy(await check_click_intercept(@params, A)))
             return;
 
         if (IS_UNCONSCIOUS_OR_CRIT(this) || Dm.truthy(lockcharge) || Dm.truthy(IsParalyzed()) || Dm.truthy(IsStun()))
             return;
 
-        DmList modifiers = params2list(@params);
-        // the 3D melee geometry reads the click's target and tick (Infrastructure/MeleeGeometry.cs), as the base ClickOn sets them
-        dm_attack_modifiers = modifiers;
-        dm_attack_target = A;
-        dm_attack_tick = Anomaly.Core.Kernel.World.Current.Tick;
         if (Dm.truthy(LAZYACCESS(modifiers, SHIFT_CLICK)))
         {
             if (Dm.truthy(LAZYACCESS(modifiers, CTRL_CLICK)))

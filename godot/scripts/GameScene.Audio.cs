@@ -19,6 +19,7 @@ public partial class GameScene
         AddChild(_sound);
         _sound.Bind(_feed.Replica, () => _rig.Camera);
         ApplyPlayAudio();
+        _sound.PlayedAlready = e => e.Kind == SoundKind.Play && !e.Positional && ShotShown(ShotSign.Sound, e.File);
         _sound.Listen(); // after the volumes: the lobby track kept from the join tick fades in to the Settings' music volume
     }
 

@@ -50,7 +50,10 @@ public static partial class ClientSeam
             // Protocol version 12: a clickable vis_contents child of a screen object (the item in a hand or a slot) is a HUD click too.
             atom location = IsScreenTarget(player, target) ? null : target is turf ? target : GlobalProcs.get_turf(target);
             if (@params != null && @params.Contains(AIM_PARAM))
+            {
                 FlightSeam.NoteAim(player.mob, Dm.params2list(@params)); // DV416: a throw this click makes goes where the crosshair is
+                KeepAim(player, target, @params);
+            }
             Waiting.Detach(player.Click(target, location, Defines.SKIN_MAPWINDOW_MAP, @params));
         }
         finally

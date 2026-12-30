@@ -317,10 +317,10 @@ public sealed class AdminProcCallGameplayTests : IDisposable
             Assert.Equal(0f, In(w, () => GLOB.AdminProcCallCount));
             Assert.Null(In(w, () => GLOB.AdminProcCaller));
 
-            // get_dist_euclidean with no atoms dereferences null: the admin is told, the call is released, and the next call works
+            // get_line with no atoms dereferences null: the admin is told, the call is released, and the next call works
             long tick = w.Host.Tick;
-            StartGlobalCall(w, boss, "get_dist_euclidean", 0);
-            Assert.True(Heard(chat, "Runtime in get_dist_euclidean"), "no runtime report\n" + w.Err);
+            StartGlobalCall(w, boss, "get_line", 0);
+            Assert.True(Heard(chat, "Runtime in get_line"), "no runtime report\n" + w.Err);
             Assert.Equal(0f, In(w, () => GLOB.AdminProcCallCount));
             Assert.Null(In(w, () => GLOB.AdminProcCaller));
             Assert.False(Prompted(boss), Open(boss));

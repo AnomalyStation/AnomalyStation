@@ -175,10 +175,10 @@ public class JetpackGameplayTests
             }
         }
 
-        // A push east, the key let go: the stabilizer is off, so the player keeps drifting east.
+        // A thrust east, the key let go: the stabilizer is off, so the player keeps drifting east.
         p.Yaw = YawOf(1, 0);
         p.Keys = MoveKeys.Forward;
-        w.Run(3, Watch);
+        w.Run(12, Watch);
         p.Keys = MoveKeys.None;
         w.Run(2, Watch);
         (int X, int Y) released = Tile(w, me);
@@ -194,8 +194,7 @@ public class JetpackGameplayTests
         ClickScreen(p, stabilization);
         w.Run(Second / 2, Watch);
         Assert.Equal(1f, In(w, () => jet.stabilize));
-        // the drift's next step halts it (after_move, drift_handler.dm:151); the handler lingers for the last glide (:212)
-        w.Run(Second / 2, Watch);
+        w.Run(Second / 2, Watch); // (it brakes for as long as the jetpack thrust)
         Assert.Null(In(w, () => me.drift_handler));
         (int X, int Y) halted = Tile(w, me);
         Assert.True(halted.X - clicked.X <= 2, $"the stabilizer stopped the drift: clicked at {clicked}, halted at {halted}");
@@ -223,8 +222,7 @@ public class JetpackGameplayTests
             }
             else
             {
-                p.Yaw = YawOf(Math.Sign(target.X - at.X), Math.Sign(target.Y - at.Y));
-                p.Keys = MoveKeys.Forward;
+                ZeroGPredictionTests.SteerTo(w, p, target);
                 still = 0;
             }
             w.Run(1, Watch);

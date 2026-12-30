@@ -354,8 +354,19 @@ public partial class SoundPlayer : Node
     private void OnSounds(IReadOnlyList<SoundEvent> events)
     {
         using var probe = Anomaly.Client.Dev.FrameProbe.Scope("net/OnSounds");
+        if (PlayedAlready != null)
+            events = events.Where(e => !PlayedAlready(e)).ToList();
         Run(Mixer.Apply(AchievementSounds.Apply(events, AchievementSound), App.NowSeconds, Listener()));
     }
+
+    /// <summary>DV2044: whether a sound of the server's was played already, by <see cref="PlayShot"/>; asked once of each.</summary>
+    public Func<SoundEvent, bool> PlayedAlready { get; set; }
+
+    /// <summary>DV2044: the sound of an own round as it is fired, as the server said that the shooter hears it.</summary>
+    public void PlayShot(GunReadyMessage gun) => PlayNow(new SoundEvent
+    {
+        Kind = SoundKind.Play, File = gun.Sound, Volume = gun.Volume, Muffle = gun.Muffle, Environment = gun.Environment, Frequency = gun.Vary ? RandomFrequency() : 0,
+    });
 
     /// <summary>The Settings' achievement sound (tg's sound_achievement), played for the server's achievement sounds.</summary>
     public string AchievementSound { get; set; }
@@ -366,11 +377,14 @@ public partial class SoundPlayer : Node
     /// the mixer as the server's sounds go.
     /// </summary>
     public void PlayOwn(string file, float volume, bool vary = true)
+        => PlayNow(new SoundEvent { Kind = SoundKind.Play, File = file, Volume = (byte)Math.Clamp(volume * 2f, 0f, 200f), Frequency = vary ? RandomFrequency() : 0 });
+
+    private static float RandomFrequency() => Random.Shared.Next(32000, 55001);
+
+    private void PlayNow(SoundEvent play)
     {
-        if (Mixer == null)
-            return;
-        var play = new SoundEvent { Kind = SoundKind.Play, File = file, Volume = (byte)Math.Clamp(volume * 2f, 0f, 200f), Frequency = vary ? Random.Shared.Next(32000, 55001) : 0 };
-        Run(Mixer.Apply(new[] { play }, App.NowSeconds, Listener()));
+        if (Mixer != null)
+            Run(Mixer.Apply(new[] { play }, App.NowSeconds, Listener()));
     }
 
     // tg's playsound: SOUND_RANGE, SOUND_FALLOFF_EXPONENT and its min_volume

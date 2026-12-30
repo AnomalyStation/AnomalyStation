@@ -103,7 +103,7 @@ public class ZeroGViewTests
     {
         var p = new OwnPrediction(new Room());
         p.OnOwnState(new OwnState(1, 0, true, Weightless(10, 10),
-            MotionParams.DefaultRun with { CanMove = false, DriftX = 26 }, 1));
+            MotionParams.DefaultRun with { CanMove = false, DriftX = 26 * Flow.Unit }, 1));
         float last = p.RenderPosition().X;
         for (int i = 0; i < 60; i++)
         {
@@ -130,7 +130,7 @@ public class ZeroGViewTests
         }
         Frames(3, MoveKeys.None);
         // weightless, drifting east at tg's default inertia (a tile per 5 deciseconds: a tenth of a tile a tick)
-        MotionParams drifting = MotionParams.DefaultRun with { CanMove = false, DriftX = 26 };
+        MotionParams drifting = MotionParams.DefaultRun with { CanMove = false, DriftX = 26 * Flow.Unit };
         p.OnOwnState(new OwnState(1, sent[^1], true, Weightless(10, 10), drifting, 1));
         Assert.True(p.Weightless);
         float last = p.RenderPosition().X, slowest = float.MaxValue, fastest = 0f;

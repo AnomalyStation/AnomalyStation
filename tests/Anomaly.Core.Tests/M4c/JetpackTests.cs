@@ -127,7 +127,6 @@ public class JetpackTests
             Assert.Equal("jetpack-black-on", jet.icon_state); // jetpack.dm:106
             Assert.True(Dm.truthy(bob.has_movespeed_modifier(typeof(datum_movespeed_modifier_jetpack_full_speed))));
             Assert.True(HAS_TRAIT_FROM(bob, TRAIT_NOGRAV_ALWAYS_DRIFT, JETPACK_TRAIT)); // jetpack.dm:118
-            Assert.Equal(1f / 1.5f, bob.inertia_move_multiplier_active, 4); // components/jetpack.dm:112, drift_force 1.5 newtons
             var component = jet.GetComponent(typeof(datum_component_jetpack)) as datum_component_jetpack;
             Assert.Equal(TRUE, component.active);
             Assert.NotNull(component.trail);
@@ -135,7 +134,8 @@ public class JetpackTests
         // the full-speed modifier counts only while floating (movetypes FLOATING): -0.3 deciseconds per tile
         Assert.True(r.In(() => Dm.truthy(Dm.bitand(bob.movement_type, FLOATING))));
         Assert.Equal(before - 0.3f, Slowdown(r, bob), 3);
-        Assert.True(r.Params(bob).CanMove); // the preview asks the jetpack (PreviewSpacemoveSignal)
+        Assert.True(r.Params(bob).CanMove); // the preview asks the jetpack (preview_thrust)
+        Assert.Equal(new Jet(38, Steadies: false), r.Params(bob).Jet); // drift_force 1.5 newtons
 
         Click<datum_action_item_action_toggle_jetpack>(r, bob, jet);
         r.In(() =>
@@ -144,14 +144,14 @@ public class JetpackTests
             Assert.Equal("jetpack-black", jet.icon_state);
             Assert.False(Dm.truthy(bob.has_movespeed_modifier(typeof(datum_movespeed_modifier_jetpack_full_speed))));
             Assert.False(HAS_TRAIT(bob, TRAIT_NOGRAV_ALWAYS_DRIFT));
-            Assert.Equal(1f, bob.inertia_move_multiplier_active, 4);
         });
+        Assert.Equal(default, r.Params(bob).Jet);
         Assert.Equal(before, Slowdown(r, bob), 3);
         r.AssertNoRuntimes();
     }
 
     [Fact]
-    public void WithTheStabilizerTheHeldKeyStepsTileByTileAndTheReleaseStops()
+    public void WithTheStabilizerTheHeldKeySpeedsUpAndTheReleaseBrakes()
     {
         var (r, bob, jet) = Flier(6602);
         Click<datum_action_item_action_toggle_jetpack>(r, bob, jet);
@@ -161,12 +161,11 @@ public class JetpackTests
             Assert.Equal(TRUE, jet.stabilize);
             Assert.False(HAS_TRAIT(bob, TRAIT_NOGRAV_ALWAYS_DRIFT)); // configure_jetpack, jetpack.dm:61
         });
-        float slowdown = Slowdown(r, bob);
         float moles = Moles(r, jet);
         (int X, int Y) start = r.Tile(bob);
         var xs = new List<int> { start.X };
-        const int ticks = 18; // the space ends at x 14, the floor at 15 has gravity
-        for (int i = 0; i < ticks; i++)
+        var at = new List<int> { r.State(bob).X };
+        for (int i = 0; i < 25; i++)
         {
             r.Walk(bob, 127, 0, 1, yaw: 16384);
             (int X, int Y) t = r.Tile(bob);
@@ -174,23 +173,26 @@ public class JetpackTests
             Assert.InRange(t.X - xs[^1], 0, 1); // tile by tile
             if (t.X != xs[^1])
                 xs.Add(t.X);
+            at.Add(r.State(bob).X);
+            if (i > 0)
+                Assert.InRange(at[^1] - at[^2] - (at[^2] - at[^3]), 1, 4); // a little faster each tick
             r.AssertOnLoc(bob);
             Assert.Equal(MotionDriver.ZeroG, r.State(bob).Driver);
         }
         Assert.Equal(EAST, r.In(() => Dm.num(bob.client.intended_direction)));
         int steps = xs.Count - 1;
-        // client/Move's cadence: move_delay grows by the slowdown each step (mob_movement.dm:133), the first step at once
-        int expected = (int)MathF.Floor(ticks * 0.5f / slowdown) + 1;
-        Assert.InRange(steps, expected - 1, expected + 1);
-        // each step used tg's 0.01 moles of the CO2 (move_react, allow_thrust with use_fuel)
+        Assert.Equal(3, steps); // (38 more sixteenths of a subunit each tick)
+        // each tile used tg's 0.01 moles of the CO2 (move_react, allow_thrust with use_fuel)
         Assert.Equal(moles - steps * Thrust, Moles(r, jet), 4);
         // the view keeps the dir: the player looks east and flew east; the steps never turned the body (DV15)
         Assert.Equal(EAST, r.In(() => bob.dir));
 
-        // released: the stabilizer stops the drift (the step's newtonian_move asks Process_Spacemove, which the jetpack stops)
-        (int X, int Y) stop = r.Tile(bob);
-        r.Walk(bob, 0, 0, 2 * Second, yaw: 16384);
-        Assert.Equal(stop, r.Tile(bob));
+        // released: the stabilizer brakes as hard as the jetpack thrust, for no gas
+        r.Walk(bob, 0, 0, 24, yaw: 16384);
+        Assert.InRange(r.State(bob).X - at[^1], at[^1] - at[0] - 60, at[^1] - at[0]);
+        int stop = r.State(bob).X;
+        r.Walk(bob, 0, 0, Second, yaw: 16384);
+        Assert.Equal(stop, r.State(bob).X);
         Assert.Null(r.In(() => bob.drift_handler));
         Assert.Equal(0f, r.In(() => Dm.num(bob.client.intended_direction)));
         Assert.Equal(moles - steps * Thrust, Moles(r, jet), 4);
@@ -204,25 +206,25 @@ public class JetpackTests
         var (r, bob, jet) = Flier(6603, x: 4, y: 6);
         Click<datum_action_item_action_toggle_jetpack>(r, bob, jet);
         Assert.Equal(FALSE, r.In(() => jet.stabilize));
-        // one push east, then the key is let go
-        r.Walk(bob, 127, 0, 2, yaw: 16384);
+        // a thrust east, then the key is let go
+        r.Walk(bob, 127, 0, 10, yaw: 16384);
         r.Walk(bob, 0, 0, 1, yaw: 16384);
-        Assert.NotNull(r.In(() => bob.drift_handler)); // the step's newtonian_move started a drift (TRAIT_NOGRAV_ALWAYS_DRIFT)
+        Assert.NotNull(r.In(() => bob.drift_handler));
         (int X, int Y) released = r.Tile(bob);
         float moles = Moles(r, jet);
-        r.Walk(bob, 0, 0, Second, yaw: 16384);
+        r.Walk(bob, 0, 0, 25, yaw: 16384);
         (int X, int Y) drifted = r.Tile(bob);
         Assert.True(drifted.X >= released.X + 2, $"drifted east from {released} to {drifted}");
         Assert.Equal(released.Y, drifted.Y);
         Assert.Equal(moles, Moles(r, jet), 5); // no key held: the drift uses no gas (move_react, :136)
         r.AssertOnLoc(bob);
 
-        // the stabilizer on: the drift's next step halts it (after_move's Process_Spacemove, drift_handler.dm:151)
+        // the stabilizer on: it brakes for as long as the jetpack thrust
         Click<datum_action_item_action_jetpack_stabilization>(r, bob, jet);
         r.Walk(bob, 0, 0, Second / 2, yaw: 16384);
         Assert.Null(r.In(() => bob.drift_handler));
         (int X, int Y) halted = r.Tile(bob);
-        Assert.True(halted.X <= drifted.X + 2, "the stabilizer stopped the drift at once: " + halted);
+        Assert.True(halted.X <= drifted.X + 1, "the stabilizer stopped the drift within a tile: " + halted);
         r.Walk(bob, 0, 0, Second, yaw: 16384);
         Assert.Equal(halted, r.Tile(bob));
         r.AssertOnLoc(bob);
@@ -278,7 +280,7 @@ public class JetpackTests
         Assert.Equal(0, Trails(r));
         (int X, int Y) start = r.Tile(bob);
         var spots = new List<(int, int)>();
-        for (int i = 0; i < 12 && r.Tile(bob).X < start.X + 3; i++)
+        for (int i = 0; i < 40 && r.Tile(bob).X < start.X + 3; i++)
         {
             r.Walk(bob, 127, 0, 1, yaw: 16384);
             spots.AddRange(r.In(() => Dm.each_cast<object>(world.contents).OfType<obj_effect_particle_effect_ion_trails>().Select(t => ((int)t.x, (int)t.y))));
@@ -305,7 +307,7 @@ public class JetpackTests
         // The space play test (2026-10-15): flying east while looking north (DV15 keeps the view's dir on the capsule mob), the particles face
         // the flight as tg's turned mob would give them (set_dir: the step's direction), not the view.
         (int X, int Y) before = r.Tile(bob);
-        for (int i = 0; i < 12 && r.Tile(bob).X < before.X + 2; i++)
+        for (int i = 0; i < 40 && r.Tile(bob).X < before.X + 2; i++)
             r.Walk(bob, 127, 0, 1, yaw: 0);
         Assert.Equal(before.X + 2, r.Tile(bob).X);
         r.In(() =>

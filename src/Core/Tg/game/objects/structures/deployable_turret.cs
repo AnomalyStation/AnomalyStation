@@ -221,7 +221,7 @@ public partial class obj_machinery_deployable_turret : obj_machinery
     {
         await DmTask.CompletedTask;
         target = targeted_atom;
-        if (target == user || Dm.truthy(user.incapacitated) || target == get_turf(this))
+        if (target == user || Dm.truthy(user.incapacitated) || target == get_turf(this) && ClientSeam.ClickAim(user, target) == null) // DEVIATION(DV2040): the crosshair is at the gunner's feet too
             return;
         if (Dm.num(world.time) < cooldown)
         {
@@ -259,7 +259,7 @@ public partial class obj_machinery_deployable_turret : obj_machinery
             target = target_turf;
         obj_projectile projectile_to_fire = Dm.@new(projectile_type, targets_from) as obj_projectile;
         playsound(this, firesound, 75, TRUE);
-        await projectile_to_fire.aim_projectile(target, targets_from);
+        await projectile_to_fire.aim_projectile(target, targets_from, ClientSeam.NewestAim(user)); // DEVIATION(DV2042): along the gunner's crosshair, not at the middle of the tile clicked
         projectile_to_fire.firer = user;
         projectile_to_fire.fired_from = this;
         await projectile_to_fire.fire();

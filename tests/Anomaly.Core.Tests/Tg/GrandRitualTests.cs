@@ -24,7 +24,7 @@ public class GrandRitualTests
             rune.invoke_time = 5;
             invocation = rune.invoke_rune(caster);
             Assert.False(invocation.IsCompleted);
-            caster._SendSignal(COMSIG_MOVABLE_MOVED, Dm.list(caster, Builtins.locate(2, 1, 1), Dm.EAST, Dm.FALSE, null, Dm.TRUE));
+            Waiting.NoSleep(caster.forceMove(Builtins.locate(2, 1, 1)));
         }
         fixture.World.Step();
         Waiting.NoSleep(invocation);

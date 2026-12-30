@@ -326,7 +326,8 @@ public partial class datum_timed_action : datum
             return;
 
         // DEVIATION(DV348): a held action, like tg's drifter, goes on while its user stays beside the target
-        if (user.drift_handler == null && holder == null)
+        // DEVIATION(DV2046): one whose stabilized jet flies them somewhere has a drift too, but no drifter's leave
+        if ((user.drift_handler == null || LocomotionSeam.SteersItself(user)) && holder == null)
         {
             cancel();
             return;

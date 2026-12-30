@@ -178,6 +178,9 @@ public sealed class CameraLayer
     /// <summary>Degrees of view kick per tile of tg's recoil offset (D179: 3).</summary>
     public const float RecoilDegreesPerTile = 3f;
 
+    /// <summary>Degrees that a round's kick goes off straight back at most (tg's <c>recoil_deviation</c>).</summary>
+    public const float RecoilDeviation = 20f;
+
     /// <summary>The gun kick (DV96, the owner 2026-11-21): its aim part is taken by the caller (<see cref="GunKick.TakeAim"/>) and turns the view's own pitch and yaw.</summary>
     public GunKick Kick { get; } = new();
 
@@ -296,6 +299,16 @@ public sealed class CameraLayer
 
     /// <summary>The view turn's yaw now, radians (right positive).</summary>
     public float TurnYaw => _recoilYaw + Kick.PunchRight + _swayYaw;
+
+    /// <summary>
+    /// DV2044: the kick of an own round as it is fired: tg's recoil of so many <paramref name="tiles"/>, <paramref name="aside"/> degrees off straight back (up to
+    /// <see cref="RecoilDeviation"/> to either side, by chance).
+    /// </summary>
+    public void Recoil(float tiles, double aside)
+    {
+        double turn = tiles * RecoilDegreesPerTile * Math.PI / 180.0, a = aside * Math.PI / 180.0;
+        Kick.Kick((float)(turn * Math.Cos(a)), (float)(turn * Math.Sin(a)));
+    }
 
     /// <summary>
     /// Version 34 (DV96): tg's <c>recoil_camera</c> path (mob_helpers.dm:212: the view pushed by <c>pixel_x</c>, <c>pixel_y</c> away from the

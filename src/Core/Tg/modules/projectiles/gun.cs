@@ -391,6 +391,9 @@ public partial class obj_item_gun : obj_item
     // tg: code/modules/projectiles/gun.dm:351
     public override async DmTask<object> interact_with_atom(atom interacting_with = null, mob_living user = null, DmList modifiers = null)
     {
+        // DEVIATION(DV413): an aiming player shoots at a thing in reach too, but not here: before it can take the gun (melee_attack_chain) or once nothing took it (attack_atom)
+        if (isobj(interacting_with) && ClientSeam.HasAim(modifiers))
+            return NONE;
         object fired = await try_fire_gun(interacting_with, user, list2params(modifiers));
         if (!Dm.truthy(fired) && Dm.eq(chambered_attack_block, TRUE) && Dm.truthy(can_shoot()) && isliving(interacting_with))
             return ITEM_INTERACT_BLOCKING;
@@ -423,12 +426,23 @@ public partial class obj_item_gun : obj_item
         return ITEM_INTERACT_SUCCESS;
     }
 
+    // DEVIATION(DV413): in combat mode an aiming player's press on a thing in reach is a shot at once, before the thing can take the gun, open or answer
+    // (a recharger, a gun case, a door). Only a gun that cannot shoot (tg's ITEM_INTERACT_SKIP_TO_ATTACK) goes on with tg's chain.
+    public override async DmTask<object> melee_attack_chain(mob user = null, atom target = null, DmList modifiers = null, DmList attack_modifiers = null)
+    {
+        if (isobj(target) && fires_first(user as mob_living, modifiers) && !Dm.eq(await try_fire_gun(target, user as mob_living, list2params(modifiers)), ITEM_INTERACT_SKIP_TO_ATTACK))
+            return TRUE;
+        return await base.melee_attack_chain(user, target, modifiers, attack_modifiers);
+    }
+
+    private static bool fires_first(mob_living user, DmList modifiers)
+        => Dm.truthy(user?.combat_mode) && ClientSeam.HasAim(modifiers) && !Dm.truthy(LAZYACCESS(modifiers, RIGHT_CLICK));
+
     // DEVIATION(DV413): an aiming player's click on a thing in reach that nothing took (tg's chain ran: its tool acts, its item interactions,
-    // its storage, its own attackby) fires the gun along the crosshair instead of bashing the thing with it. Only a gun that cannot shoot
-    // in combat mode (tg's ITEM_INTERACT_SKIP_TO_ATTACK) still bashes.
+    // its storage, its own attackby) fires the gun along the crosshair instead of bashing the thing with it.
     public override async DmTask<object> attack_atom(atom attacked_atom = null, mob_living user = null, DmList modifiers = null, DmList attack_modifiers = null)
     {
-        if (ClientSeam.HasAim(modifiers) && !Dm.eq(await fire_gun(attacked_atom, user, FALSE, list2params(modifiers)), ITEM_INTERACT_SKIP_TO_ATTACK))
+        if (ClientSeam.HasAim(modifiers) && !fires_first(user, modifiers) && !Dm.eq(await try_fire_gun(attacked_atom, user, list2params(modifiers)), ITEM_INTERACT_SKIP_TO_ATTACK))
             return TRUE;
         return await base.attack_atom(attacked_atom, user, modifiers, attack_modifiers);
     }
@@ -468,12 +482,14 @@ public partial class obj_item_gun : obj_item
 
         if (Dm.truthy(Dm.bitand(!Dm.truthy(this._listen_lookup?[COMSIG_GUN_TRY_FIRE]) ? (object)NONE : this._SendSignal(COMSIG_GUN_TRY_FIRE, Dm.list(this, user, target, flag, @params)), COMPONENT_CANCEL_GUN_FIRE)))
             return NONE;
+        // DEVIATION(DV413): a turf (the ceiling over it, the floor at its feet, a wall) or a thing in reach of an aiming player is shot at as one far off, not bashed
+        if (Dm.truthy(flag) && !ismob(target) && ClientSeam.HasAim(params2list(@params) as DmList) && !Dm.truthy(Dm.@in(target, shooter.contents)))
+            flag = FALSE;
         if (Dm.truthy(flag)) //It's adjacent, is the user, or is on the user's person
         {
             if (Dm.truthy(Dm.@in(target, shooter.contents))) //can't shoot stuff inside us.
                 return NONE;
-            // DEVIATION(DV413): a turf next to an aiming player (the ceiling over it, the floor at its feet, a wall) is shot at, not bashed
-            if (!ismob(target) && !(target is turf && ClientSeam.HasAim(params2list(@params) as DmList))) //melee attack
+            if (!ismob(target)) //melee attack
                 return NONE;
             if (target == shooter && (shooter.zone_selected != BODY_ZONE_PRECISE_MOUTH && Dm.truthy(doafter_self_shoot))) //so we can't shoot ourselves (unless mouth selected)
                 return NONE;
@@ -504,6 +520,9 @@ public partial class obj_item_gun : obj_item
             balloon_alert(shooter, I18n.T(Tx.use_both_hands));
             return ITEM_INTERACT_BLOCKING;
         }
+        // DEVIATION(DV2040): in reach an automatic gun's press is a click first; while the trigger is held its fire goes on from this shot
+        if ((GetComponent(typeof(datum_component_automatic_fire)) as datum_component_automatic_fire)?.held_press(target, @params) == true)
+            return TRUE;
         //DUAL (or more!) WIELDING
         float bonus_spread = 0;
         float loop_counter = 0;
@@ -530,7 +549,8 @@ public partial class obj_item_gun : obj_item
     // tg: code/datums/components/fullauto.dm:287
     public virtual async DmTask<object> on_autofire_start(mob_living shooter = null)
     {
-        if (Dm.truthy(fire_cd) || Dm.truthy(shooter.incapacitated) || !Dm.truthy(await can_trigger_gun(shooter)))
+        // DEVIATION(DV2040): a press within the fire delay of the last round is no dead trigger (tg asks fire_cd here): its first round waits for the delay
+        if (Dm.truthy(shooter.incapacitated) || !Dm.truthy(await can_trigger_gun(shooter)))
             return FALSE;
         if (!Dm.truthy(can_shoot()))
         {
@@ -683,6 +703,8 @@ public partial class obj_item_gun : obj_item
                 return FALSE;
             }
         }
+        if (iteration > 1)
+            ClientSeam.FollowCrosshair(user, ref target, ref @params); // DEVIATION(DV2041): tg's burst goes where the press was
         if (chambered?.loaded_projectile == null)
         {
             await shoot_with_empty_chamber(user);
@@ -715,7 +737,29 @@ public partial class obj_item_gun : obj_item
 
         await process_chamber();
         update_appearance();
+        if (iteration >= burst_size && ClientSeam.HoldsTrigger(user.client) && GetComponent(typeof(datum_component_automatic_fire)) == null)
+            _addtimer(Dm.@new<datum_callback>(this, nameof(next_burst), user), max(Dm.num(user.next_move) - world.time, 0));
         return TRUE;
+    }
+
+    /// <summary>
+    /// DEVIATION(DV2041): a burst gun fires burst after burst while the trigger is held, each as soon as tg's click delay and the gun's fire delay let a new click fire
+    /// it (tg fires one burst a click).
+    /// </summary>
+    [DmCallable]
+    public virtual async DmTask<object> next_burst(mob_living user)
+    {
+        if (QDELETED(user) || user.get_active_held_item() != this || Dm.truthy(user.incapacitated) || !ClientSeam.HoldsTrigger(user.client))
+            return FALSE;
+        if (Dm.truthy(fire_cd))
+        {
+            _addtimer(Dm.@new<datum_callback>(this, nameof(next_burst), user), world.tick_lag);
+            return FALSE;
+        }
+        atom target = null;
+        object @params = user.client.mouseParams;
+        ClientSeam.FollowCrosshair(user, ref target, ref @params);
+        return await fire_gun(target, user, FALSE, @params);
     }
 
     /**
@@ -786,6 +830,8 @@ public partial class obj_item_gun : obj_item
 
         if (Dm.truthy(fire_cd))
             return NONE;
+        dm_pulled_at = world.time;
+        target = ClientSeam.AimedAt(target, user, @params); // the second gun of a pair fires a moment later: the first may have destroyed it
 
         //Vary by at least this much
         float randomized_bonus_spread = rand(base_bonus_spread, bonus_spread.Value);
@@ -807,9 +853,12 @@ public partial class obj_item_gun : obj_item
             fire_cd = TRUE;
             for (float i = 1; i <= burst_size; i++)
             {
-                _addtimer(Dm.@new<datum_callback>(this, nameof(process_burst), user, target, message, @params, zone_override, total_random_spread, burst_spread_mult, i), modified_burst_delay * (i - 1), file: "code/modules/projectiles/gun.dm", line: 581);
+                if (i > 1)
+                    _addtimer(Dm.@new<datum_callback>(this, nameof(process_burst), user, target, message, @params, zone_override, total_random_spread, burst_spread_mult, i), modified_burst_delay * (i - 1), file: "code/modules/projectiles/gun.dm", line: 581);
                 _addtimer(Dm.@new<datum_callback>(this, nameof(reset_fire_cd)), modified_fire_delay, file: "code/modules/projectiles/gun.dm", line: 582); // for the case of fire delay longer than burst
             }
+            // DEVIATION(DV2041): the first round leaves with the press, as any other gun's does (tg's timer without a delay fires it a tick later)
+            Waiting.Detach(process_burst(user, target, message, @params, zone_override, total_random_spread, burst_spread_mult, 1));
         }
         else
         {

@@ -183,7 +183,7 @@ public partial class obj_item_house_edge : obj_item
         // Do the cool slash
         obj_projectile_flaming_slash projectile = Dm.@new<obj_projectile_flaming_slash>(get_turf(this));
 
-        await projectile.aim_projectile(interacting_with, this);
+        await projectile.aim_projectile(interacting_with, this, ClientSeam.NewestAim(user)); // DEVIATION(DV2042)
         projectile.firer = user;
         projectile.damage = Dm.num(projectile.damage) + (10 * fire_charges);
         if (Dm.truthy(upgraded))

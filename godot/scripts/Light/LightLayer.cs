@@ -561,6 +561,11 @@ public partial class LightLayer : Node3D
             using (Anomaly.Client.Dev.FrameProbe.Scope("light/texture"))
                 UploadTexture();
 
+        if (_muzzleUntil > 0 && App.NowSeconds >= _muzzleUntil)
+        {
+            _muzzleUntil = 0;
+            ApplyOwnLight();
+        }
         _moveIn -= delta;
         if (_moveIn <= 0)
         {
@@ -773,8 +778,44 @@ public partial class LightLayer : Node3D
         (_dynamic && FlashlightBeam.IsBeam(light)) || CameraBeam.Applies(path, light) ? LightState.None : light;
 
     // An entity's light as the grid has it: a flashlight's as FlashlightBeam presents it; DV67: none for the singularity, whose shadowed light is its own (SingularityGlow).
-    private static LightState Presented(ReplicaEntity e) =>
-        EntityLayer.IsSingularity(e.TypePath) ? LightState.None : FlashlightBeam.Presented(e.Light);
+    private LightState Presented(ReplicaEntity e) =>
+        EntityLayer.IsSingularity(e.TypePath) ? LightState.None : FlashlightBeam.Presented(_feed != null && e.Id == _feed.OwnEntity ? OwnLit(e.Light) : e.Light);
+
+    // ---- DV2044: the light of the own gun's muzzle comes with the own shots as they are fired, and not a second time when the server tells of it ----
+
+    // tg's light_time of a gun
+    private const double MuzzleSeconds = 0.1;
+
+    private LightState _muzzle, _ownLit;
+    private double _muzzleUntil;
+
+    /// <summary>Whether own rounds were shown lately, as they were fired.</summary>
+    public Func<bool> OwnShotsLately { get; set; }
+
+    /// <summary>The own gun's muzzle lights up now (<see cref="GunReadyMessage.Muzzle"/>).</summary>
+    public void FlashMuzzle(in LightState light)
+    {
+        if (light.IsNone)
+            return;
+        (_muzzle, _muzzleUntil) = (light, App.NowSeconds + MuzzleSeconds);
+        ApplyOwnLight();
+    }
+
+    private void ApplyOwnLight()
+    {
+        if (_feed != null && _replica != null && _replica.TryGet(_feed.OwnEntity, out ReplicaEntity me))
+            ApplyEntityLight(me);
+    }
+
+    // The own body's light as the server tells it, but the muzzle's: a mob shows the brightest of what it carries (the wire's rule).
+    private LightState OwnLit(in LightState told)
+    {
+        bool muzzles = !_muzzle.IsNone && (told.Range, told.Power, told.Rgba, told.System) == (_muzzle.Range, _muzzle.Power, _muzzle.Rgba, _muzzle.System);
+        if (!muzzles || OwnShotsLately?.Invoke() != true)
+            _ownLit = told;
+        bool own = !_ownLit.IsNone && _ownLit.On && _ownLit.Range * Math.Abs(_ownLit.Power) >= _muzzle.Range * Math.Abs(_muzzle.Power);
+        return _muzzleUntil > 0 && !own ? _muzzle : _ownLit;
+    }
 
     private void OnDespawned(ReplicaEntity e)
     {
@@ -1711,7 +1752,7 @@ public partial class LightLayer : Node3D
     {
         LightState own = LightState.None;
         if (_feed != null && _replica != null && _replica.TryGet(_feed.OwnEntity, out ReplicaEntity me))
-            own = FlashlightBeam.Presented(me.Light);
+            own = Presented(me);
         bool on = FlashlightBeam.IsBeam(own);
         _ownLight = own;
         if (on && _flashlight != null)

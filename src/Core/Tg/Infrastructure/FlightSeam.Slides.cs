@@ -53,17 +53,27 @@ public sealed partial class FlightSeam
     internal static LocomotionSeam.Force ForceOn(atom_movable thing) => Hold(thing) is { } body ? body.Force ??= new LocomotionSeam.Force() : null;
 
     /// <summary>
-    /// tg's newtonian_move of <paramref name="thing"/>: it floats off at <paramref name="speed"/> (tiles a tick) along (<paramref name="east"/>, <paramref name="north"/>), unless it is
-    /// as fast that way already. False for what the seam does not carry: tg's own loop steps that.
+    /// tg's newtonian_move of <paramref name="thing"/>: the push adds to the speed it floats at (<see cref="LocomotionSeam.Pushed"/>), or it floats on from the end of its throw at what the
+    /// push gives. <paramref name="unit"/>: the speed of one newton (tiles a tick). False for what the seam does not carry: tg's own loop steps that.
     /// </summary>
-    internal static bool Float(atom_movable thing, double east, double north, double speed)
+    internal static bool Float(atom_movable thing, (double X, double Y, double Z) way, float newtons, float? most, double unit)
     {
         if (Hold(thing) is not { } body)
             return false;
-        (double vx, double vy, _) = body.Arc.VelocityAt(body.Clock);
-        // (a tile of its own way is no push)
-        if (!(body.Bridging && body.Throw == null) && (speed == 0 || body.Throw != null || vx * east + vy * north < speed))
-            body.Drift = (east * speed, north * speed);
+        if (body.Bridging && body.Throw == null)
+            return true; // (a tile of its own way is no push)
+        (double vx, double vy, _) = body.Throw != null ? default : body.Drift is { } to ? (to.X, to.Y, 0) : body.Arc.VelocityAt(body.Clock);
+        (vx, vy, _) = LocomotionSeam.Pushed((vx, vy, 0), way, newtons, most, unit);
+        body.Drift = (vx, vy);
+        return true;
+    }
+
+    /// <summary>From now on <paramref name="thing"/> floats at this speed (tiles a tick), whatever it had. False for what the seam does not carry.</summary>
+    internal static bool Float(atom_movable thing, double vx, double vy)
+    {
+        if (Hold(thing) is not { } body)
+            return false;
+        body.Drift = (vx, vy);
         return true;
     }
 

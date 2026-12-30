@@ -633,6 +633,7 @@ public sealed class AdminDebugGameplayTests : IDisposable
             obj_item horn = In(w, () => Waiting.NoSleep(Dm.new_async<obj_item_bikehorn>(get_turf(w.MobOf(boss)))) as obj_item);
             ClickTarget onHorn = new(TargetKind.Entity, In(w, () => horn.dm_id), 0, 0, 0, 16, 16);
             ClickTarget onMouse = new(TargetKind.Entity, In(w, () => mouse.dm_id), 0, 0, 0, 16, 16);
+            w.Run(2); // (until it sees the horn)
             Assert.True(boss.Session.Click(onHorn, ClickButton.Left, ClickModifiers.None));
             w.Run(Second);
             Assert.Null(In(w, () => GLOB.bt_viewer.viewing_controller));

@@ -187,7 +187,10 @@ public partial class obj_item_organ_wings : obj_item_organ
 
     ///Check if still eligible for active flight (wings covered, atmosphere too thin, etc)
     // tg: code/modules/surgery/organs/external/wings/wings.dm:150
-    public virtual object can_fly()
+    public virtual object can_fly() => dm_can_fly(quiet: false);
+
+    // can_fly; quiet: it does not tell the owner why not
+    internal object dm_can_fly(bool quiet)
     {
         mob_living_carbon human = owner;
         if (IS_UNCONSCIOUS_OR_CRIT(human) || Dm.eq(human.body_position, LYING_DOWN) || human.client == null)
@@ -197,7 +200,8 @@ public partial class obj_item_organ_wings : obj_item_organ
         var wing_overlay = bodypart_overlay as datum_bodypart_overlay_mutant_wings;
         if (!Dm.truthy(cant_hide) && wing_overlay != null && Dm.truthy(Dm.bitand(human.obscured_slots, wing_overlay.slot_blocker)))
         {
-            to_chat(human, span_warning(I18n.T(Tx.your_clothing_blocks_your_wings_from_ext)));
+            if (!quiet)
+                to_chat(human, span_warning(I18n.T(Tx.your_clothing_blocks_your_wings_from_ext)));
             return FALSE;
         }
         turf location = get_turf(human);
@@ -208,7 +212,8 @@ public partial class obj_item_organ_wings : obj_item_organ
             datum_gas_mixture environment = Waiting.NoSleep(location.return_air()) as datum_gas_mixture;
             if (environment != null && Dm.num(environment.return_pressure()) < HAZARD_LOW_PRESSURE + 10)
             {
-                to_chat(human, span_warning(I18n.T(Tx.the_atmosphere_is_too_thin_for_you)));
+                if (!quiet)
+                    to_chat(human, span_warning(I18n.T(Tx.the_atmosphere_is_too_thin_for_you)));
                 return FALSE;
             }
         }

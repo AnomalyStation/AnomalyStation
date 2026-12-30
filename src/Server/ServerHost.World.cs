@@ -743,7 +743,7 @@ public sealed partial class ServerHost
             ClickButton.Middle => MIDDLE_CLICK,
             _ => null,
         };
-        if (button == null || (!TryResolveTarget(s, command, out atom target) && !TryStoredTarget(s, command, out target)))
+        if (button == null || (!TryResolveTarget(s, command, out atom target) && !TryStoredTarget(s, command, out target) && !TryShotTarget(s, command, out target)))
         {
             s.ClicksRejected++;
             return;
@@ -763,8 +763,7 @@ public sealed partial class ServerHost
             DevCommands.FireAimed(shooter, target, shot, clickParams);
             return;
         }
-        if (command.TargetKind == TargetKind.Ceiling && target is turf ceilingCell && s.Client.mob is mob_living builder
-            && builder.get_active_held_item() is not obj_item_gun)
+        if (command.TargetKind == TargetKind.Ceiling && target is turf ceilingCell && s.Client.mob is mob_living builder && !PassesCeiling(builder, ceilingCell, command))
         {
             if (command.Button == ClickButton.Left && (command.Modifiers & ~ClickModifiers.Alt) == 0)
                 Waiting.Detach(CeilingSystem.Of(World).Interact(builder, ceilingCell));
@@ -772,6 +771,30 @@ public sealed partial class ServerHost
         }
         _clients.Click(s.Client, CoveredFloorTarget(command.TargetKind, target), clickParams);
     }
+
+    // DEVIATION(DV2040): what a player fires, sprays, casts or throws goes along the crosshair at a ceiling too, so such a click goes the way of every other one, with the tile
+    // under that ceiling for its target: a gun's, a spell's that waits for its target, a throw, one from inside an exosuit, a suit module's (the middle button), one of any
+    // item that works from a distance, laser eyes. The rest is a use of the held item on the ceiling itself; so is a building device's, which would build on the floor.
+    private static bool PassesCeiling(mob_living user, turf cell, in QueuedCommand command)
+    {
+        obj_item held = user.get_active_held_item() as obj_item;
+        if (held is obj_item_gun || user.click_intercept != null || Dm.truthy(user.throw_mode) || !isturf(user.loc)
+            || command.Button == ClickButton.Middle && (command.Modifiers & ClickModifiers.Shift) == 0)
+            return true;
+        if (command.Modifiers != ClickModifiers.None)
+            return false;
+        return held == null ? !CeilingSystem.InReach(user, cell) && get_dist(user, cell) > 1
+            : held is not obj_item_construction && (HasOwn(held, nameof(obj_item.ranged_interact_with_atom)) || HasOwn(held, nameof(obj_item.ranged_interact_with_atom_secondary)));
+
+        static bool HasOwn(obj_item item, string proc) => item.GetType().GetMethod(proc).DeclaringType != typeof(obj_item);
+    }
+
+    // DEVIATION(DV2040): a shooter's press on a thing that is gone by now (the last shot broke it, and the player did not see it yet), or on none, is still a shot: it
+    // flies along the crosshair, so a floor that way stands for the thing. Everybody else's is dropped, as is one without the camera's aim.
+    private bool TryShotTarget(Session s, in QueuedCommand command, out atom target)
+        => (target = command.TargetKind != TargetKind.Screen && command.Aim is ShotAim aim && MobOf(s) is mob shooter && !QDELETED(shooter)
+            && (shooter.get_active_held_item() is obj_item_gun or obj_item_gun_control || shooter.loc is obj_vehicle_sealed_mecha)
+            ? ClientSeam.TurfAlong(shooter, aim.Yaw * 360.0 / 65536.0) : null) != null;
 
     // DEVIATION(DV983): a full pile keeps every click on its floor or an underlying fitting, even if it filled after the pick.
     private static atom CoveredFloorTarget(TargetKind kind, atom target)
@@ -859,8 +882,7 @@ public sealed partial class ServerHost
         };
         if (button == null)
             return;
-        atom target = null;
-        if (command.TargetKind != TargetKind.None && !TryResolveTarget(s, command, out target))
+        if (!TryResolveTarget(s, command, out atom target) && !TryShotTarget(s, command, out target))
             target = null;
         string mouseParams = ClientSeam.ClickParams(button, (command.Modifiers & ClickModifiers.Shift) != 0, (command.Modifiers & ClickModifiers.Ctrl) != 0,
             (command.Modifiers & ClickModifiers.Alt) != 0, target == null ? 0 : command.IconX, target == null ? 0 : command.IconY, ScreenLocOf(s, target, command.TargetKind)) + AimParamOf(s, command.Aim);

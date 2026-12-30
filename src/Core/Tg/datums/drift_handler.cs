@@ -26,6 +26,9 @@ public partial class datum_drift_handler : datum
     /// <summary>DEVIATION(DV2020): how steeply up it drifts: the sine of the climb, negative down, 0 along the floor as tg's.</summary>
     public float dm_rise;
 
+    /// <summary>A drift that is slower than this force's has come to a stop: tg's 0.1 newtons, less now that weak pushes are slow ones (DV2045).</summary>
+    public const float LeastForce = 0.01f;
+
     /// Accepts three args. The direction to drift in, if the drift is instant or not, and if it's not instant, the delay on the start
     // tg: code/datums/drift_handler.dm:19
     [DmParams("parent", "inertia_angle", "instant", "start_delay", "drift_force", "dm_rise")]
@@ -98,6 +101,10 @@ public partial class datum_drift_handler : datum
     // tg: code/datums/drift_handler.dm:69
     public virtual void apply_initial_visuals(object visual_delay = null)
     {
+        // DEVIATION(DV69): the bridge moves such a body smoothly, without glides: the one of a slow drift would only make the next move that something else gives it last over a second
+        if (LocomotionSeam.DriftsContinuously(parent))
+            return;
+
         // If something "somewhere" doesn't want us to apply our glidesize delays, don't
         if (Dm.truthy(Dm.bitand((!Dm.truthy(parent._listen_lookup?[COMSIG_MOVABLE_DRIFT_VISUAL_ATTEMPT]) ? NONE : parent._SendSignal(COMSIG_MOVABLE_DRIFT_VISUAL_ATTEMPT, Dm.list(parent))), DRIFT_VISUAL_FAILED)))
             return;
@@ -122,7 +129,7 @@ public partial class datum_drift_handler : datum
      * * inertia_angle - angle of the new impulse
      * * start_delay - if the new impulse has a delay before it starts, this is it
      * * additional_force - how much force the new impulse has
-     * force is not added onto additional force, it will either override it entirely (if larger or a different direction) or be ignored (if smaller and same direction)
+     * DEVIATION(DV2045): it adds to the drift (tg: it either overrides it entirely, if larger or a different direction, or is ignored, if smaller and same direction)
      * controlled_cap - the maximum amount of force this impulse can apply, regardless of input
      * force_loop - should we force the loop to fire immediately to react to this change, or wait for the next visual tick?
      * Generally, if the new impulse has a start delay, you should wait, otherwise it'll look really jank
@@ -142,24 +149,34 @@ public partial class datum_drift_handler : datum
             return FALSE;
         }
 
-        float new_force = clamp(Dm.num(additional_force) / parent.inertia_force_weight, 0, Dm.num(controlled_cap));
-        if (new_force < drift_force && Dm.eq(drifting_loop.angle, inertia_angle) && this.dm_rise == dm_rise) // If we're already moving faster in this direction, don't change anything
-            return TRUE;
-
-        drift_force = new_force;
-        if (drift_force < 0.1f) // Rounding issues
+        float new_force = clamp(Dm.num(additional_force) / parent.inertia_force_weight, 0, INERTIA_FORCE_CAP);
+        LocomotionSeam.Thrust now = new(Dm.num(drifting_loop.angle), this.dm_rise), push = new(Dm.num(inertia_angle), dm_rise);
+        (double x, double y, double z) = LocomotionSeam.Pushed(now.Way(LocomotionSeam.PaceOf(drift_force)), push.Way(1), new_force, controlled_cap);
+        float all = LocomotionSeam.NewtonsFor(Math.Sqrt(x * x + y * y + z * z));
+        if (all < LeastForce) // Rounding issues
         {
             qdel(this);
             return TRUE;
         }
 
-        drifting_loop.set_angle(inertia_angle);
-        this.dm_rise = dm_rise;
-        drifting_loop.set_delay(get_loop_delay(parent));
+        dm_go(LocomotionSeam.Thrust.Along(x, y, z).Value, all);
         // We have to forcefully fire it here to avoid stuttering in case of server lag
         if (Dm.num(drifting_loop.timer) <= world.time && Dm.truthy(force_loop))
             SSnewtonian_movement.fire_moveloop(drifting_loop);
         return TRUE;
+    }
+
+    /// <summary>It drifts that way from here on, as fast as so many newtons send it off from rest.</summary>
+    internal void dm_go(LocomotionSeam.Thrust way, float newtons)
+    {
+        drift_force = newtons;
+        if (way.Angle != Dm.num(drifting_loop.angle))
+            drifting_loop.set_angle(way.Angle);
+        dm_rise = way.Rise;
+        float left = Dm.num(drifting_loop.timer) - world.time, old_delay = Dm.num(drifting_loop.delay);
+        drifting_loop.set_delay(get_loop_delay(parent));
+        if (left > 0 && Dm.num(drifting_loop.delay) != old_delay)
+            drifting_loop.pause_for(left * Dm.num(drifting_loop.delay) / old_delay); // (the rest of the way to the next tile goes at the new speed)
     }
 
     // tg: code/datums/drift_handler.dm:123  (SIGNAL_HANDLER is dropped, rules 7.9)
@@ -201,7 +218,8 @@ public partial class datum_drift_handler : datum
 
         Waiting.NoSleep(parent.setDir(old_dir));
         parent.inertia_moving = FALSE;
-        if (Dm.truthy(Waiting.NoSleep(parent.Process_Spacemove(Dm.num(angle2dir(Dm.num(drifting_loop.angle))), continuous_move: TRUE))))
+        // DEVIATION(DV2046): the stabilizers of a jet brake the body; they do not stop it dead
+        if (!LocomotionSeam.Jets(parent) && Dm.truthy(Waiting.NoSleep(parent.Process_Spacemove(Dm.num(angle2dir(Dm.num(drifting_loop.angle))), continuous_move: TRUE))))
         {
             glide_to_halt(visual_delay);
             return;
@@ -261,7 +279,8 @@ public partial class datum_drift_handler : datum
     {
         // This does mean it falls very slightly behind, but otherwise they'll potentially run into us
         float next_move_in = Dm.num(drifting_loop.timer) - world.time + world.tick_lag;
-        Waiting.NoSleep(was_pulling.newtonian_move(angle2dir(Dm.num(drifting_loop.angle)), start_delay: next_move_in, drift_force: drift_force, controlled_cap: drift_force, dm_rise: dm_rise));
+        // DEVIATION(DV2045): as fast as us and our way, whatever it weighs (tg hands over the number of the direction for the angle)
+        Waiting.NoSleep(was_pulling.newtonian_move(drifting_loop.angle, start_delay: next_move_in, drift_force: drift_force * was_pulling.inertia_force_weight, controlled_cap: drift_force, dm_rise: dm_rise));
     }
 
     // tg: code/datums/drift_handler.dm:200
@@ -282,6 +301,7 @@ public partial class datum_drift_handler : datum
             return;
         }
 
+        glide_for = min(Dm.num(glide_for), LocomotionSeam.InertiaDelayFromRest(parent)); // DEVIATION(DV2045): a slow drift holds one up no longer than a step's
         block_inputs_until = world.time + Dm.num(glide_for) + 1;
         // QDEL_IN(src, glide_for + 1) (__DEFINES/qdel.dm:59), expanded inline (rules 11.1 (f))
         float time__1 = Dm.num(glide_for) + 1;
@@ -304,6 +324,6 @@ public partial class datum_drift_handler : datum
     // tg: code/datums/drift_handler.dm:225
     public virtual object get_loop_delay(atom_movable movable = null)
     {
-        return (DEFAULT_INERTIA_SPEED / ((1 - INERTIA_SPEED_COEF) + drift_force * INERTIA_SPEED_COEF)) * min(movable.inertia_move_multiplier_passive, movable.inertia_move_multiplier_active);
+        return LocomotionSeam.InertiaDelayFromRest(movable, drift_force);
     }
 }

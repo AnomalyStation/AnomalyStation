@@ -78,7 +78,7 @@ public sealed class ShapeIndex
         public static readonly Ground Empty = new(WalkTile.Empty, []), Wall = new(WalkTile.Wall, []), Space = new(new WalkTile([], through: true), []);
     }
 
-    private static readonly IReadOnlyList<Solid> Nothing = [];
+    private static IReadOnlyList<Solid> Nothing => [];
 
     private readonly World _world;
     private readonly ModelPose.Surroundings _around;

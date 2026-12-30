@@ -23,6 +23,13 @@ public partial class obj_effect_decal_chempuff : obj_effect_decal
         return null;
     }
 
+    // DEVIATION(DV2040): a puff is in the air, not a mark on a floor: it flies in open space too and starts at the wall that is sprayed (tg deletes it there as it
+    // deletes a stain, so the bottle hisses and nothing comes out)
+    public override object NeverShouldHaveComeHere(turf here_turf = null)
+    {
+        return FALSE;
+    }
+
     // tg: code/game/objects/effects/decals/chemspray.dm:19
     public override object Destroy(float? force = null)
     {

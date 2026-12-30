@@ -283,10 +283,9 @@ public class SpaceDriftTests
     }
 
     [Fact]
-    public void AThrowWhileDriftingSendsTheThrowerTheOtherWay()
+    public void AThrowWhileDriftingPushesTheThrowerTheOtherWayToo()
     {
-        // tg's throw_item (living_item_handling.dm:119): newtonian_move(get_angle(target, src)), and the drift's
-        // newtonian_impulse (drift_handler.dm:100) does not add the impulses: a new direction replaces the old one
+        // tg's throw_item (living_item_handling.dm:119): newtonian_move(get_angle(target, src)); its push adds to the drift (DV2045)
         var r = new T2Room(4302);
         r.In(() =>
         {
@@ -310,13 +309,13 @@ public class SpaceDriftTests
         r.Step();
         r.In(() =>
         {
-            Assert.Equal(180f, Dm.num(bob.drift_handler.drifting_loop.angle)); // south, away from the throw
-            Assert.True(bob.drift_handler.drift_force > 1f, "the throw pushes harder than the first push: " + bob.drift_handler.drift_force);
+            double south = LocomotionSeam.ThrowForce(rock); // away from the throw, and on to the east as before
+            Assert.Equal(90 + Math.Atan(south) * 180 / Math.PI, Dm.num(bob.drift_handler.drifting_loop.angle), 2);
+            Assert.Equal(LocomotionSeam.NewtonsFor(Math.Sqrt(1 + south * south)), bob.drift_handler.drift_force, 3);
         });
         r.Step(2 * Second);
         (int X, int Y, int _) after = r.LocOf(bob);
-        Assert.Equal(before.X, after.X); // no east drift left
-        Assert.True(after.Y < before.Y, $"bob drifts south: {before} -> {after}");
+        Assert.True(after.X > before.X && after.Y < before.Y, $"bob drifts on to the east and south: {before} -> {after}");
         Assert.True(r.In(() => Dm.num(rock.loc.y)) > before.Y, "the rock flew north");
         r.AssertOnLoc(bob, "after the throw");
         r.AssertNoRuntimes();

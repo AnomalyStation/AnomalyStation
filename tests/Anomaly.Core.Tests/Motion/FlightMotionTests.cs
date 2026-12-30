@@ -225,7 +225,7 @@ public class FlightMotionTests
     {
         LevelsView view = new LevelsView().Space(5, 5, 2).Space(6, 5, 2).Space(7, 5, 2).Space(6, 5, 3).Space(7, 5, 3);
         MotionState s = At(5 * Tile, 5 * Tile);
-        MotionParams drift = Weightless with { DriftX = 20, DriftZ = 16 };
+        MotionParams drift = Weightless with { DriftX = 20 * Flow.Unit, DriftZ = 16 * Flow.Unit };
         var events = new MotionEvents();
         for (int i = 0; i < 20; i++)
             MotionStep.Step(ref s, Wish(0, 0, 0), in drift, view, events);

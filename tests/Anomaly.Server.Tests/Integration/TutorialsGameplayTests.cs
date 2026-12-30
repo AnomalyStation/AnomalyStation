@@ -26,7 +26,10 @@ public class TutorialsGameplayTests
     }
 
     private static void ClickEntity(RealHeadlessWorld w, RealHeadlessWorld.Player p, atom target)
-        => Assert.True(p.Session.Click(new ClickTarget(TargetKind.Entity, In(w, () => target.dm_id), 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None));
+    {
+        w.Run(2); // the server refuses a click on what it has not shown the client yet
+        Assert.True(p.Session.Click(new ClickTarget(TargetKind.Entity, In(w, () => target.dm_id), 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None));
+    }
 
     private static atom_movable_screen_tutorial_instruction Instruction(RealHeadlessWorld w, mob who)
         => In(w, () => Dm.each<object>(who.client.screen).OfType<atom_movable_screen_tutorial_instruction>().FirstOrDefault());
@@ -64,7 +67,6 @@ public class TutorialsGameplayTests
         w.Run(4);
         Assert.Contains("Pick something up!", In(w, () => shown.instruction_text.maptext as string));
         obj_item_wrench wrench = WrenchBeside(w, bobMob);
-        w.Run(2);
         ClickEntity(w, bob, wrench);
         w.Run(2 * Second);
         Assert.Same(wrench, In(w, () => bobMob.get_active_held_item()));

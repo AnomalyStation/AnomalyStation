@@ -86,6 +86,11 @@ public partial class obj_item_flamethrower : obj_item
         return dot;
     }
 
+    // DEVIATION(DV2040): tg's flame is only for what is out of reach
+    public override async DmTask<object> interact_with_atom(atom interacting_with = null, mob_living user = null, DmList modifiers = null)
+        => ClientSeam.FiresNear(interacting_with, user, modifiers)
+            ? await ranged_interact_with_atom(interacting_with, user, modifiers) : await base.interact_with_atom(interacting_with, user, modifiers);
+
     // tg: code/game/objects/items/weaponry/ranged/flamethrower.dm:84
     public override async DmTask<object> ranged_interact_with_atom(atom interacting_with = null, mob_living user = null, DmList modifiers = null)
     {
@@ -100,7 +105,9 @@ public partial class obj_item_flamethrower : obj_item
         turf target_turf = get_turf(interacting_with);
         if (Dm.truthy(target_turf))
         {
-            object turflist = get_line(user, target_turf);
+            DmList turflist = get_line(user, target_turf) as DmList;
+            const int view = 7; // tg's: nobody clicks farther there
+            turflist.Cut(view + 2); // DEVIATION(DV2040): the crosshair reaches on, the flame does not (its list starts with the shooter's own tile)
             log_combat(user, interacting_with, "flamethrowered", this, Dm.text("with gas mixture: {[]}, flamethrower: \"[]\", igniter: \"[]\", tank: \"[]\" and tank distribution pressure: \"[]\"", print_gas_mixture(ptank.return_analyzable_air() as datum_gas_mixture), name, igniter.name, ptank.name, siunit(1000 * ptank.distribute_pressure, unit: "Pa", maxdecimals: 9)) + (Dm.truthy(lit) ? " while lit." : "."));
             await flame_turf(turflist);
         }

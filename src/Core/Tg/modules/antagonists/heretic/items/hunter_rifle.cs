@@ -38,7 +38,7 @@ public partial class obj_item_ammo_casing_strilka310_lionhunter : obj_item_ammo_
     {
         if (loaded_projectile == null)
             return null;
-        if (!Dm.truthy(await check_fire(target, user)))
+        if (!Dm.truthy(await check_fire(target, user, @params)))
             return null;
 
         return await base.fire_casing(target, user, @params, distro, quiet, zone_override, spread, fired_from);
@@ -46,7 +46,7 @@ public partial class obj_item_ammo_casing_strilka310_lionhunter : obj_item_ammo_
 
     /// Checks if we can successfully fire our projectile.
     // tg: code/modules/antagonists/heretic/items/hunter_rifle.dm:47
-    public virtual async DmTask<object> check_fire(atom target = null, mob_living user = null)
+    public virtual async DmTask<object> check_fire(atom target = null, mob_living user = null, object @params = null)
     {
         // In case someone puts this in turrets or something wacky, just fire like normal
         if (!iscarbon(user) || loc is not obj_item_gun_ballistic_rifle_lionhunter)
@@ -60,7 +60,7 @@ public partial class obj_item_ammo_casing_strilka310_lionhunter : obj_item_ammo_
 
         float distance = Dm.num(get_dist(user, target));
         if (distance > MAX_LIONHUNTER_RANGE) // DEVIATION(DV2028): on other levels too
-            return FALSE;
+            return ClientSeam.HasAim(params2list(@params) as DmList) ? TRUE : FALSE; // DEVIATION(DV2040): along a camera's aim a round flies on, unaimed at anybody
 
         float fire_time = min(distance * seconds_per_distance, 10 * SECONDS);
 
@@ -130,7 +130,7 @@ public partial class obj_item_ammo_casing_strilka310_lionhunter : obj_item_ammo_
         // The projectile is dry-fired, and gains no buffs
         // BUT, if we're at a decent range and the target's a living mob,
         // the projectile's been channel fired. It has full effects and homes in.
-        if (distance > min_distance && isliving(target) && iscarbon(user))
+        if (distance > min_distance && distance <= MAX_LIONHUNTER_RANGE && isliving(target) && iscarbon(user))
         {
             loaded_projectile.stamina *= 2;
             loaded_projectile.knockdown = 0.5f * SECONDS;

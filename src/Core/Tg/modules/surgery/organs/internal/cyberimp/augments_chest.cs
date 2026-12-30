@@ -359,7 +359,7 @@ public partial class obj_item_organ_cyberimp_chest_thrusters : obj_item_organ_cy
     }
 
     /**
-     * The port's own (the locomotion bridge's preview, through datum_component_jetpack.preview_stabilize): allow_thrust's
+     * The port's own (the locomotion bridge's preview, through datum_component_jetpack.preview_thrust): allow_thrust's
      * answer with use_fuel FALSE without its side effect (tg turns the thrusters off there when nothing is left to push with;
      * the preview leaves that to the real call). It reads the same three sources in tg's order.
      */

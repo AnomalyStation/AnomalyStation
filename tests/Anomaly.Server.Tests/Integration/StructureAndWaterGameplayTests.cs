@@ -110,10 +110,10 @@ public class StructureAndWaterGameplayTests
         w.Run(40);
         var head = In(w, () => (obj_item_bodypart)below.get_bodypart(BODY_ZONE_HEAD));
         float before = head.brute_dam;
-        // the crosshair on the open space's middle, from her eye (PutDownGameplayTests' aim)
+        // the crosshair over the nearest edge of the open space, from her eye (PutDownGameplayTests' aim)
         (float ox, float oy, int z) = alice.Session.Prediction.RenderPosition();
         double eastE = (ox - 0.5) * 2, northE = (oy - 0.5) * 2, upE = WorldScale.DefaultEyeHeight;
-        double dx = (3 - 0.5) * 2 - eastE, dy = (3 - 0.5) * 2 - northE, dz = -upE, length = Math.Sqrt(dx * dx + dy * dy + dz * dz);
+        double dx = (2.55 - 0.5) * 2 - eastE, dy = (3.45 - 0.5) * 2 - northE, dz = -upE, length = Math.Sqrt(dx * dx + dy * dy + dz * dz);
         ShotAim aim = PlaySession.AimOf(new PickRay(eastE, northE, upE, z, dx / length, dy / length, dz / length, 10));
         Assert.True(alice.Session.PutDown(new ClickTarget(TargetKind.Turf, 0, 3, 3, 2, 16, 16), aim));
         w.Run(3 * Second);

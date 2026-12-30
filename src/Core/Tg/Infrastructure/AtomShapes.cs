@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Collections.Immutable;
 using System.Linq;
 using System.Numerics;
 using Anomaly.Client.Shared;
@@ -338,13 +339,22 @@ public static class AtomShapes
         }
     }
 
-    private static readonly (int Dx, int Dy)[] Sides = { (1, 0), (-1, 0), (0, 1), (0, -1) };
+    private static readonly ImmutableArray<(int Dx, int Dy)> Sides = [(1, 0), (-1, 0), (0, 1), (0, -1)];
 
     internal static bool IsSeen(atom thing) => thing is atom_movable and not (obj_effect_mapping_helpers or obj_effect_spawner) && thing.invisibility <= Defines.SEE_INVISIBLE_LIVING;
 
     private static readonly ConcurrentDictionary<Type, string> Paths = new();
 
-    internal static string PathOf(atom thing) => Paths.GetOrAdd(thing.GetType(), DmTypes.PathOf);
+    internal static string PathOf(atom thing) => PathOf(thing.GetType());
+
+    /// <summary>The DM path of a type, or of its nearest ancestor that has one (a C#-only subclass, such as a test fixture): what the clients are told, too.</summary>
+    public static string PathOf(Type type) => Paths.GetOrAdd(type, static type =>
+    {
+        for (Type level = type; level != null; level = level.BaseType)
+            if (DmTypes.PathOf(level) is { } path)
+                return path;
+        return "/datum";
+    });
 
     private static string FileOf(object icon) => icon switch
     {

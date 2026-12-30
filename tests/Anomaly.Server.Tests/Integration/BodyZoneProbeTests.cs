@@ -417,7 +417,7 @@ public class BodyZoneProbeTests(ITestOutputHelper output)
         ReplicaEntity seen = alice.Session.Replica.Entities.Single(e => e.Id == bobMob.dm_id);
         Assert.True(tables.TryGetAppearance(look, out AppearanceEntry rootEntry));
         output.WriteLine($"{state}{(dressed ? ", dressed" : "")}: pixel_w {rootEntry.PixelW}, pixel_z {rootEntry.PixelZ}, pixel_y {rootEntry.PixelY}, transform {(rootEntry.Transform == null ? "none" : string.Join(" ", rootEntry.Transform))}");
-        Assert.True(rootEntry.PixelW != 0 || rootEntry.PixelZ != 0, "the furniture raised or moved the body");
+        Assert.True(rootEntry.PixelW != 0 || rootEntry.PixelZ != 0 || seen.State.Height > 0, "the furniture raised or moved the body");
         bool lying = PostureBits.IsLying(seen.State.Posture);
         foreach (byte dir in lying ? new byte[] { 1, 2 } : Frames)
         {

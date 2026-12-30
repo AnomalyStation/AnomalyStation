@@ -444,17 +444,19 @@ public sealed class OwnPrediction
             return (MotionMath.ToTiles(state.X) + MotionMath.ToTiles(state.Slide.TargetX - state.X) * share + vx,
                 MotionMath.ToTiles(state.Y) + MotionMath.ToTiles(state.Slide.TargetY - state.Y) * share + vy, state.Z);
         }
-        MotionParams here = _predictor.ParamsOf(ref state, new MotionInput(NewestSeq + 1, east, north, _yaw, MotionInputFlags.None, up), in _params, _view);
-        if (state.Flow.Active || state.Driver is MotionDriver.Grounded or MotionDriver.Prone && (state.VelH != 0 || here.Feel.Ramps && here.CanMove)) // (who cannot move is blown along and falls all the same)
+        // the wish the frame will carry if the keys stay as they are
+        double phase = Math.Clamp(_phase, 0.0, 1.0);
+        (float soFarE, float soFarN, float soFarU) = _wish.Average(1.0);
+        float left = (float)(1.0 - phase);
+        var whole = new MotionInput(NewestSeq + 1, MoveWish.ToWire(soFarE + _wishNow.East * left), MoveWish.ToWire(soFarN + _wishNow.North * left), _yaw,
+            MotionInputFlags.None, MoveWish.ToWire(soFarU + _wishNow.Up * left));
+        MotionParams here = _predictor.ParamsOf(ref state, in whole, in _params, _view);
+        if (state.Flow.Active || state.Driver == MotionDriver.ZeroG
+            || state.Driver is MotionDriver.Grounded or MotionDriver.Prone && (state.VelH != 0 || here.Feel.Ramps && here.CanMove)) // (who cannot move is blown along and falls all the same)
         {
-            // DV263: the ramped velocity is no partial wish, so draw the share of the tick's whole step that has passed, the step taken with
-            // the wish the frame will carry if the keys stay as they are; at the tick's end it is the step the frame makes.
-            double phase = Math.Clamp(_phase, 0.0, 1.0);
-            (float soFarE, float soFarN, float soFarU) = _wish.Average(1.0);
-            float left = (float)(1.0 - phase);
+            // DV263: the ramped velocity is no partial wish, so draw the share of the tick's whole step that has passed; at the tick's end it is the step the frame makes.
             MotionState next = state;
-            StepAhead(ref next, new MotionInput(0, MoveWish.ToWire(soFarE + _wishNow.East * left), MoveWish.ToWire(soFarN + _wishNow.North * left), _yaw,
-                MotionInputFlags.None, MoveWish.ToWire(soFarU + _wishNow.Up * left)), in here, (float)phase);
+            StepAhead(ref next, in whole, in here, (float)phase);
             (float rx, float ry) = _predictor.VisualOffset;
             float x = MotionMath.ToTiles(state.X) + MotionMath.ToTiles(next.X - state.X) * (float)phase;
             float y = MotionMath.ToTiles(state.Y) + MotionMath.ToTiles(next.Y - state.Y) * (float)phase;
@@ -467,16 +469,6 @@ public sealed class OwnPrediction
         if (here.CanMove && (east != 0 || north != 0 || up != 0))
         {
             StepAhead(ref state, new MotionInput(0, east, north, _yaw, MotionInputFlags.None, up), in here, 1f);
-        }
-        else if (state.Driver == MotionDriver.ZeroG && (here.DriftX != 0 || here.DriftY != 0 || here.DriftZ != 0))
-        {
-            // DV69: the drift's share of the tick in progress
-            float share = (float)Math.Clamp(_phase, 0.0, 1.0);
-            MotionParams part = here with
-            {
-                DriftX = (short)MathF.Round(here.DriftX * share), DriftY = (short)MathF.Round(here.DriftY * share), DriftZ = (short)MathF.Round(here.DriftZ * share),
-            };
-            StepAhead(ref state, new MotionInput(0, 0, 0, _yaw, MotionInputFlags.None), in part, 1f);
         }
         else if (_view.UnderWay.Count > 0)
         {

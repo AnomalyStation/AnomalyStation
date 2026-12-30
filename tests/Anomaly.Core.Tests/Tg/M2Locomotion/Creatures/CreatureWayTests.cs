@@ -281,6 +281,52 @@ public class CreatureWayTests
         r.AssertNoRuntimes();
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void APatrollingBotShowsTheWayItWillWalk(bool wall)
+    {
+        var r = new AudioRoom(24, 24, seed: 7807);
+        r.In(() =>
+        {
+            LocomotionSeam.Install(r.World);
+            foreach ((int x, int y, string location, string codes) in new[] { (4, 4, "A", "patrol;next_patrol=B"), (20, 9, "B", "patrol;next_patrol=A") })
+            {
+                var beacon = Dm.@new<obj_machinery_navbeacon>(locate(x, y, 1));
+                (beacon.location, beacon.codes_txt) = (location, codes);
+                beacon.glob_lists_deregister();
+                beacon.set_codes();
+                beacon.glob_lists_register();
+            }
+        });
+        if (wall)
+            WallAcross(r, 12, 24, 18);
+        var bot = r.In(() => Dm.@new<mob_living_basic_bot_cleanbot_autopatrol>(locate(5, 5, 1)));
+        List<(int X, int Y)> shown = null, walked = [];
+        var left = 0;
+        for (int i = 0; i < 1200 && !walked.Contains((20, 9)); i++)
+        {
+            r.Step();
+            r.In(() =>
+            {
+                var path = Dm.each_cast<turf>(bot.current_pathed_turfs).Select(t => ((int)t.x, (int)t.y)).ToList();
+                if (shown == null && path.Count > 5)
+                    shown = path;
+                (int, int) at = ((int)bot.x, (int)bot.y);
+                if (shown != null && (walked.Count == 0 || walked[^1] != at))
+                    walked.Add(at);
+                left = path.Count;
+            });
+        }
+        Assert.NotNull(shown);
+        string trace = "shown " + string.Join(" ", shown) + "\nwalked " + string.Join(" ", walked);
+        Assert.Contains((20, 9), walked);
+        Assert.All(shown.Zip(shown.Skip(1)), p => Assert.True(Math.Abs(p.First.X - p.Second.X) + Math.Abs(p.First.Y - p.Second.Y) == 1, trace)); // (one beside the other, round the corners)
+        Assert.True(walked.Skip(1).SkipLast(1).Count(t => !shown.Contains(t)) <= 2, trace); // (it may cut a corner)
+        Assert.True(left == 0, $"{left} tiles are still shown\n{trace}");
+        r.AssertNoRuntimes();
+    }
+
     [Fact]
     public void ItKnowsWhetherItCanGetThere()
     {

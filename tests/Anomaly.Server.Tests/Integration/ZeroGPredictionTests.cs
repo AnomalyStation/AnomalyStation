@@ -65,9 +65,9 @@ public class ZeroGPredictionTests
         Assert.Equal(1f, In(w, () => jet.on));
         Assert.Equal(0f, In(w, () => jet.stabilize));
 
-        // A push east with the stabilizer off: the player drifts on after the key is let go; the stabilizer stops it.
+        // A thrust east with the stabilizer off: the player drifts on after the key is let go; the stabilizer stops it.
         Phase drift = Begin(w, p, "push-off drift");
-        Hold(w, p, drift, (1, 0), 3);
+        Hold(w, p, drift, (1, 0), 12);
         Rest(w, p, drift, Second);
         ClickScreen(p, stabilization);
         Rest(w, p, drift, Second);
@@ -83,7 +83,7 @@ public class ZeroGPredictionTests
         {
             (int X, int Y) from = Tile(w, me);
             FlyTo(w, p, me, flight, target, latencySteps > 0 ? 1 : 0);
-            Rest(w, p, flight, Second);
+            Rest(w, p, flight, 2 * Second); // (the stabilizers brake for more than a second, and the server hears of the released key later)
             _output.WriteLine($"{ms}: flew {from} -> {Tile(w, me)} (target {target})");
             (int X, int Y) at = Tile(w, me);
             Assert.True(Math.Abs(at.X - target.X) <= 1 + latencySteps && Math.Abs(at.Y - target.Y) <= 1 + latencySteps, $"flew to {at}, the target {target}");
@@ -197,11 +197,27 @@ public class ZeroGPredictionTests
             (int X, int Y) at = Tile(w, me);
             if (Math.Max(Math.Abs(at.X - target.X), Math.Abs(at.Y - target.Y)) <= lead)
                 break;
-            p.Yaw = YawOf(Math.Sign(target.X - at.X), Math.Sign(target.Y - at.Y));
-            p.Keys = MoveKeys.Forward;
+            SteerTo(w, p, target);
             w.Run(1, phase.Sample);
         }
         p.Keys = MoveKeys.None;
+    }
+
+    /// <summary>
+    /// The keys for the next tick of a flight straight to the middle of a tile: the stabilizers brake as hard as the jetpack thrusts, so the key is let go where that takes the
+    /// rest of the way.
+    /// </summary>
+    internal static void SteerTo(RealHeadlessWorld w, RealHeadlessWorld.Player p, (int X, int Y) target)
+    {
+        MotionState at;
+        MotionParams flies;
+        using (w.World.Enter())
+            LocomotionSeam.TryGetState(w.World, w.MobOf(p).dm_id, out at, out flies);
+        double east = target.X * MotionMath.SubunitsPerTile - at.X, north = target.Y * MotionMath.SubunitsPerTile - at.Y, way = Math.Sqrt(east * east + north * north);
+        double speed = (flies.DriftX * east + flies.DriftY * north) / way;
+        bool brakes = flies.Jet.Steadies && speed > 0 && speed * speed / (2 * flies.Jet.Thrust) >= way * Flow.Unit;
+        p.Yaw = Math.Atan2(-east, north);
+        p.Keys = brakes ? MoveKeys.None : MoveKeys.Forward;
     }
 
     private void Report(string ms, Phase phase)

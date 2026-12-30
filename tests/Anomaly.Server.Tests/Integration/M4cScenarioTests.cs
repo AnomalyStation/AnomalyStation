@@ -104,12 +104,9 @@ public class M4cScenarioTests
 
     private static (int X, int Y) Tile(RealHeadlessWorld w, mob me) => In(w, () => ((int)me.x, (int)me.y));
 
-    // Godot's yaw for a world direction (MetaWalkTests: 0 faces north, +90 degrees west).
-    private static double YawOf(int dx, int dy) => Math.Atan2(-dx, dy);
-
     // Holds the forward key toward each waypoint in turn (the view turned toward it every tick, as a player steers), tile by tile;
-    // on the last one it lets go and, like S6's flight, steers back if a step already sent carries it on, until it has stayed
-    // there for half a second. Returns the tiles passed. Watch runs every tick.
+    // at the middle of the last one, where all around it is in a hand's reach, it lets go and, like S6's flight, steers back if a
+    // step already sent carries it on, until it has stayed there for half a second. Returns the tiles passed. Watch runs every tick.
     private List<(int X, int Y)> Steer(RealHeadlessWorld w, RealHeadlessWorld.Player p, mob me, Action<long> watch, int maxTicks, params (int X, int Y)[] waypoints)
     {
         var path = new List<(int X, int Y)> { Tile(w, me) };
@@ -122,15 +119,15 @@ public class M4cScenarioTests
             while (next < waypoints.Length && at == waypoints[next])
                 next++;
             (int X, int Y) to = waypoints[Math.Min(next, waypoints.Length - 1)];
-            if (next >= waypoints.Length && at == to)
+            MotionState body = w.ServerState(p);
+            if (next >= waypoints.Length && Math.Max(Math.Abs(body.X - to.X * MotionMath.SubunitsPerTile), Math.Abs(body.Y - to.Y * MotionMath.SubunitsPerTile)) <= MotionMath.SubunitsPerTile / 4)
             {
                 p.Keys = MoveKeys.None;
                 still++;
             }
             else
             {
-                p.Yaw = YawOf(Math.Sign(to.X - at.X), Math.Sign(to.Y - at.Y));
-                p.Keys = MoveKeys.Forward;
+                ZeroGPredictionTests.SteerTo(w, p, to);
                 still = 0;
             }
             w.Run(1, watch);

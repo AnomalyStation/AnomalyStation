@@ -140,7 +140,10 @@ prediction alike, so a replay stays bit-exact:
 - **Flight** (DV2020, protocol version 132). Whoever flies or floats is predicted like a walker, in three directions: the wish, the push that a step gives, the drift it leaves, its halt at a
   handhold with the block of the keys after it, and the change of level (`MotionPredictor.StepFrame`, `AfterPush`, `AfterDrift`). `LevelFlightGameplayTests` flies 200 to 670 m at random through
   three levels, by every kind of flight and at a round trip of up to 400 ms, and needs no correction. What the client cannot foresee: the recoil of a shot or a throw, a push by others, other people as
-  something to push off from.
+  something to push off from. Pushes add up (DV2045), so a drift may be slow: it is told in 1/16 subunit a tick, and the state keeps the part of a subunit that it is ahead of the body (`MotionState.Fraction`).
+- **Jets** (DV2046, protocol version 138). The keys of a lit jet's wearer change the drift instead of moving the body. Before the step `MotionStep.Jetting` adds a tick of thrust to it (with stabilizers toward the
+  velocity the keys want, which is none without a key), and `DriftAfter` takes away what something in the way took; the server and the prediction run the same two. The server keeps the outcome in tg's drift handler
+  (`LocomotionSeam.DriftOn`), so shots and pushes add to it like to any drift. `JetOf` finds the lit jets by their `datum_component_jetpack` (`preview_thrust`: whether it may thrust now, without using gas or a word in the chat).
 - **Zero gravity before that** (M4c slice 7, D146). The client predicted no step of a weightless capsule: tg's `client/Move` (its
   `move_delay` with the diagonal's `FLOOR(delay * sqrt(2), tick_lag)` and the `old_move_delay` carry), `Process_Spacemove`
   (the push-off's `get_spacemove_backup`, the jetpack's stabilizer and gas) and the drift handler (which blocks the next
@@ -248,8 +251,7 @@ mob, as BYOND runs `client/Move`; a step that slept is skipped until it returns)
    (section 3). Follow lets such a capsule slide a move of two tiles (a step and the drift's first step in one tick) over
    the glide time of each tile instead of snapping (M4c slice 7). DEVIATION(DV15): that `Move` keeps the dir the view gives (`client.dm_move_keeps_dir`).
    `CanMove` of a `ZeroG` capsule leaves the `move_delay` test out (client/Move's own steps push it) and asks the jetpack
-   without sending the signal (`PreviewSpacemoveSignal`: its stabilize answer to a held step, the gas read without
-   `allow_thrust`'s turn-off).
+   without sending the signal (`JetOf`: the gas read without `allow_thrust`'s turn-off).
    **intended_direction.** Each tick the bridge sets the client's `intended_direction` to the wish's BYOND direction (tg's
    `calculate_move_dir`, `bindings_atom.dm:40`), which the jetpack (`components/jetpack.dm:136`, `:192`), the mob swap
    (`living.dm:310`) and the scope read; `keyLoop` (SSinput) leaves a capsule mob alone, so it is never stepped twice.

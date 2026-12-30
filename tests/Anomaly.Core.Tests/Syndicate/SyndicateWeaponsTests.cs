@@ -211,7 +211,7 @@ public class SyndicateWeaponsTests
     public void TheSyndicateBombCountsDownIsDefusedByItsActivationWireAndExplodes()
     {
         var (r, feed, bob) = Room(31605, 21, 19);
-        turf spot = r.In(() => locate(10, 9, 1));
+        turf spot = r.In(() => locate(9, 8, 1)); // Bob sees it
         var bomb = Make<obj_machinery_syndicatebomb>(r, spot);
         Assert.Equal("syndicate-bomb-inactive", r.In(() => bomb.icon_state));
         Assert.IsType<obj_item_bombcore_syndicate>(r.In(() => bomb.payload));

@@ -298,7 +298,12 @@ public partial class obj_machinery_power_emitter : obj_machinery_power
             await sparks.start();
         projectile.firer = (Dm.truthy(user) ? (atom_movable)user : this);
         projectile.fired_from = this;
-        if (Dm.truthy(last_projectile_params))
+        if (ClientSeam.ClickAim(user, user?.dm_attack_target) is DmList aim) // DEVIATION(DV2042): the rider's crosshair, up and down too
+        {
+            await projectile.aim_projectile(user.dm_attack_target, user, aim);
+            await projectile.fire();
+        }
+        else if (Dm.truthy(last_projectile_params))
         {
             projectile.p_x = Dm.num_or_null(((DmList)last_projectile_params)[2]);
             projectile.p_y = Dm.num_or_null(((DmList)last_projectile_params)[3]);

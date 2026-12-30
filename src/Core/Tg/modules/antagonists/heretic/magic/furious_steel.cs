@@ -22,7 +22,8 @@ public partial class datum_action_cooldown_spell_pointed_projectile_furious_stee
         if (Dm.truthy(clicker.get_active_held_item()))
             return FALSE;
         // Let the caster prioritize melee attacks like punches and shoves over blade casts
-        if (Dm.num(get_dist(clicker, target)) <= 1)
+        // DEVIATION(DV2040): nobody punches a floor, and what is over or under a hole is not near for being on the next tile (tg: get_dist(clicker, target) <= 1)
+        if (target is not turf_open && Reach.IsNear(clicker, target))
             return FALSE;
 
         return await base.InterceptClickOn(clicker, @params, target);

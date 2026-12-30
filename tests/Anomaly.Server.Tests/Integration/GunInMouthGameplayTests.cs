@@ -59,10 +59,10 @@ public class GunInMouthGameplayTests(ITestOutputHelper output)
     private static float Burn(RealHeadlessWorld w, mob_living_carbon mob, string zone)
         => In(w, () => Dm.num(((obj_item_bodypart)mob.get_bodypart(zone)).burn_dam));
 
-    // Runs `ticks` ticks; `before` plus the burn the first hit on the head dealt (tg's COMSIG_MOB_AFTER_APPLY_DAMAGE, damage_procs.dm:98), else
-    // `before`. The hit is read from the damage itself, not from the limb afterwards: a wound's determination (_wounds.dm:483) is metabolised
+    // Runs `ticks` ticks; the burn the first hit on the head dealt (tg's COMSIG_MOB_AFTER_APPLY_DAMAGE, damage_procs.dm:98), else none.
+    // The hit is read from the damage itself, not from the limb afterwards: a wound's determination (_wounds.dm:483) is metabolised
     // in Life and heals the limb a little, in the tick the beam lands when Life runs after it
-    private static float HeadBurnWhenItLands(RealHeadlessWorld w, mob_living_carbon mob, float before, int ticks)
+    private static float HeadBurnWhenItLands(RealHeadlessWorld w, mob_living_carbon mob, int ticks)
     {
         var probe = In(w, () =>
         {
@@ -74,7 +74,7 @@ public class GunInMouthGameplayTests(ITestOutputHelper output)
         return In(w, () =>
         {
             probe.UnregisterSignal(mob, COMSIG_MOB_AFTER_APPLY_DAMAGE);
-            return before + (probe.First ?? 0);
+            return probe.First ?? 0;
         });
     }
 
@@ -128,11 +128,12 @@ public class GunInMouthGameplayTests(ITestOutputHelper output)
 
         // the ordinary point-blank shot at the head, for comparison: the beam's damage on the head, nothing elsewhere
         Assert.True(Click(r.Alice, r.BobMob, AimZone.Head, AtHead(w, r.Alice, r.BobMob)));
-        float ordinary = HeadBurnWhenItLands(w, r.BobMob, 0f, Second);
+        float ordinary = HeadBurnWhenItLands(w, r.BobMob, Second);
         Assert.Equal(beam, ordinary);
         Assert.Equal(0f, OtherBurn(w, r.BobMob));
         w.Run(2 * Second); // the fire delay
         Assert.Equal(beam, Chambered(w, r.Gun)); // the next beam is an ordinary one
+        In(w, () => Waiting.NoSleep(r.BobMob.fully_heal(HEAL_ALL))); // (a head that the first beam happened to wound takes a tenth more)
 
         // the mouth: tg's handle_suicide, the gun at his head; nothing fires during the 12 second do-after
         r.AliceTexts.Clear();
@@ -143,20 +144,18 @@ public class GunInMouthGameplayTests(ITestOutputHelper output)
         Assert.Contains(r.AliceTexts, t => t.Contains($"{r.A} points", StringComparison.Ordinal) && t.Contains($"{r.B}'s head, ready to pull the trigger...", StringComparison.Ordinal));
         Assert.Contains(r.BobTexts, t => t.Contains($"{r.A} points", StringComparison.Ordinal) && t.Contains("at your head, ready to pull the trigger...", StringComparison.Ordinal));
         Assert.Equal(1f, In(w, () => r.Gun.fire_cd));
-        float head = Burn(w, r.BobMob, BODY_ZONE_HEAD); // the head now (the ordinary shot's burn)
         // tg's do_after scales its delay by the user's action slowdown (timed_actions.dm:50), which a good mood lowers (sanity_component): the
         // 12 seconds are 12 * that; stop half a second short of the end
         float slowdown = In(w, () => Dm.num(r.AliceMob.cached_multiplicative_actions_slowdown));
         w.Run((int)MathF.Round(12 * Second * slowdown) - Second - Second / 2);
-        Assert.Equal(head, Burn(w, r.BobMob, BODY_ZONE_HEAD));
+        Assert.Equal(0f, Burn(w, r.BobMob, BODY_ZONE_HEAD));
         Assert.DoesNotContain(r.AliceTexts, t => t.Contains("pulls the trigger", StringComparison.Ordinal));
 
         // the do-after ends: the trigger, the beam times five (gun.dm:694) on the head (zone_override BODY_ZONE_HEAD), read as the burn the hit dealt,
         // before tg's wound code acts on it (a burn wound gives determination, which heals the limb a little each second)
-        float landed = HeadBurnWhenItLands(w, r.BobMob, head, 2 * Second);
+        float execution = HeadBurnWhenItLands(w, r.BobMob, 2 * Second);
         Assert.Contains(r.AliceTexts, t => t.Contains($"{r.A} pulls the trigger!", StringComparison.Ordinal));
         Assert.Contains(r.BobTexts, t => t.Contains($"{r.A} pulls the trigger!", StringComparison.Ordinal));
-        float execution = landed - head;
         output.WriteLine($"ordinary head shot {ordinary} burn, the mouth's {execution} burn, {Burn(w, r.BobMob, BODY_ZONE_HEAD)} a second later");
         // no armour on a bare head and the same beam: exactly five times the ordinary shot
         Assert.Equal(5 * ordinary, execution, 2);
@@ -171,7 +170,8 @@ public class GunInMouthGameplayTests(ITestOutputHelper output)
         Assert.True(Click(r.Alice, r.BobMob, AimZone.Mouth, AtHead(w, r.Alice, r.BobMob)));
         w.Run(Second);
         Assert.Equal(1f, In(w, () => r.Gun.fire_cd));
-        // Bob steps to the tile north of his, still next to Alice (diagonally): tg's do_after breaks on the target's move
+        // Bob steps to the tile north of his, still next to Alice (diagonally, in reach of an arm this long): tg's do_after breaks on the target's move
+        In(w, () => Reach.SetHand(w.World, 3f));
         In(w, () => Waiting.NoSleep(r.BobMob.forceMove(get_step(r.BobMob, NORTH))));
         w.Run(Second);
         Assert.True(In(w, () => Dm.truthy(Waiting.NoSleep(r.BobMob.Adjacent(r.AliceMob)))));
@@ -184,7 +184,7 @@ public class GunInMouthGameplayTests(ITestOutputHelper output)
         // fire_cd was cleared: the next shot, at his head, fires at once
         float beam = Chambered(w, r.Gun);
         Assert.True(Click(r.Alice, r.BobMob, AimZone.Head, AtHead(w, r.Alice, r.BobMob)));
-        Assert.Equal(beam, HeadBurnWhenItLands(w, r.BobMob, 0f, Second));
+        Assert.Equal(beam, HeadBurnWhenItLands(w, r.BobMob, Second));
     }
 
     [Fact]
@@ -215,7 +215,7 @@ public class GunInMouthGameplayTests(ITestOutputHelper output)
         w.Run(Second);
         Assert.Contains(r.AliceTexts, t => t.Contains("You stick", StringComparison.Ordinal) && t.Contains("in your mouth, ready to pull the trigger...", StringComparison.Ordinal));
         Assert.Equal(0f, Burn(w, r.AliceMob, BODY_ZONE_HEAD));
-        float landed = HeadBurnWhenItLands(w, r.AliceMob, 0f, 12 * Second);
+        float landed = HeadBurnWhenItLands(w, r.AliceMob, 12 * Second);
         Assert.Contains(r.AliceTexts, t => t.Contains("You pull the trigger!", StringComparison.Ordinal));
         Assert.Equal(5 * beam, landed, 2);
         Assert.Equal(0f, OtherBurn(w, r.AliceMob));
@@ -247,7 +247,7 @@ public class GunInMouthGameplayTests(ITestOutputHelper output)
         using RealHeadlessWorld w = r.W;
         float beam = Chambered(w, r.Gun);
         Assert.True(Click(r.Alice, r.BobMob, AimZone.Mouth, AtHead(w, r.Alice, r.BobMob)));
-        float landed = HeadBurnWhenItLands(w, r.BobMob, 0f, Second);
+        float landed = HeadBurnWhenItLands(w, r.BobMob, Second);
         Assert.Equal(BODY_ZONE_PRECISE_MOUTH, In(w, () => r.AliceMob.zone_selected));
         // no do-after: fire_gun's flag is false, so the beam flies at once and the server's six-zone crossing reads the head (DV95)
         Assert.DoesNotContain(r.AliceTexts, t => t.Contains("ready to pull the trigger", StringComparison.Ordinal));
@@ -319,7 +319,7 @@ public class GunInMouthGameplayTests(ITestOutputHelper output)
         w.Run(Second);
         Assert.Contains(r.AliceTexts, t => t.Contains("points", StringComparison.Ordinal) && t.Contains("head, ready to pull the trigger...", StringComparison.Ordinal));
         Assert.Equal(0f, Burn(w, monkey, BODY_ZONE_HEAD));
-        float landed = HeadBurnWhenItLands(w, monkey, 0f, 12 * Second);
+        float landed = HeadBurnWhenItLands(w, monkey, 12 * Second);
         Assert.Same(stands, In(w, () => get_turf(monkey)));
         Assert.Contains(r.AliceTexts, t => t.Contains($"{r.A} pulls the trigger!", StringComparison.Ordinal));
         Assert.Equal(5 * beam, landed, 2);

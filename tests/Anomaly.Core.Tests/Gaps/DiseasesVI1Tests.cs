@@ -91,7 +91,7 @@ public class DiseasesVI1Tests
     public void TheColdIsCaughtByContactAndByAir()
     {
         var (r, _) = Room(10301);
-        mob_living_carbon_human sick = r.Dummy(4, 5), toucher = r.Dummy(5, 5), neighbour = r.Dummy(6, 7);
+        mob_living_carbon_human sick = r.Dummy(4, 5), toucher = r.Dummy(5, 5), neighbour = r.Dummy(6, 6);
         var cold = Infect<datum_disease_cold>(r, sick);
         r.In(() =>
         {

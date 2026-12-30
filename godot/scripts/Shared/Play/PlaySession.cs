@@ -44,9 +44,17 @@ public sealed class PlaySession : IDisposable
         Guesses = new OwnGuesses(_replica, OwnTile);
         _replica.OwnStateReceived += Guesses.OnOwnState; // after the reconciliation, which still steps with the guessed doors
         Prediction.Pressed += Guesses.OnPressed;
+        Shots = new OwnShots(() => _feed.GunReady, () => _feed.Tick, () => _replica.Own.ActionsDone);
+        Shots.Fired += (gun, _) =>
+        {
+            if (gun.Kick > 0)
+                Camera.Recoil(gun.Kick, (Random.Shared.NextDouble() * 2 - 1) * CameraLayer.RecoilDeviation);
+        };
         // version 21: tg's shake_camera path moves the eye (D70: the camera shake switch); version 34 (DV96): tg's recoil kick turns the view
         _replica.CameraShakeReceived += shake =>
         {
+            if (shake.Kind == CameraShakeKind.Recoil && shake.Steps.Count <= 2 && Shots.Shown(ShotSign.Kick)) // (the wobble of dizziness has more steps)
+                return;
             if (shake.Kind == CameraShakeKind.Recoil)
                 Camera.Recoil(shake.Steps.Select(st => (st.PixelX, st.PixelY, st.Time)).ToList(), Prediction.Yaw / 65536.0 * 360.0);
             else
@@ -80,6 +88,12 @@ public sealed class PlaySession : IDisposable
 
     /// <summary>M10 slice E: the guesses of the own hands and doors (D38 stage 1).</summary>
     public OwnGuesses Guesses { get; }
+
+    /// <summary>DV2044: the own shots at the press.</summary>
+    public OwnShots Shots { get; }
+
+    // the server's tick that takes an action of this moment (it takes a frame a tick), and how far into the frame after it this moment is
+    private double ShotClock => _replica.Own.Tick + Math.Max(1, (int)(Prediction.NewestSeq - _replica.Own.AckedSeq)) + Prediction.Phase;
 
     // The own tile: the predicted capsule's, else the replica's own entity.
     private (int X, int Y, int Z) OwnTile()
@@ -204,6 +218,7 @@ public sealed class PlaySession : IDisposable
                 Probe.OnInputSent(Prediction.NewestSeq + 1, mask, now, px, py);
             }
         }
+        Shots.Frame(ShotClock);
         Poses.BeginFrame(RenderTick, dt);
         CollectStats(now);
     }
@@ -457,8 +472,11 @@ public sealed class PlaySession : IDisposable
             (ushort)((int)Math.Round(yaw * 65536.0) & 0xFFFF), (short)Math.Clamp(Math.Round(pitch * 65536.0), -ShotAim.MaxPitch, ShotAim.MaxPitch));
     }
 
-    /// <summary>Version 34: the shortest time between two drags while a button is held (the server takes <see cref="Limits.MouseDragRate"/>).</summary>
-    public const double MouseDragInterval = 0.1;
+    /// <summary>
+    /// Version 34: the shortest time between two drags while a button is held (the server takes <see cref="Limits.MouseDragRate"/>): one a server tick, so that every
+    /// round of a held gun flies where the crosshair is now; a little under it, or an uneven frame would skip a tick.
+    /// </summary>
+    public const double MouseDragInterval = 0.045;
 
     private ClickButton _mouseHeld;
     private double _lastDragAt = double.NegativeInfinity;
@@ -471,9 +489,10 @@ public sealed class PlaySession : IDisposable
 
     /// <summary>
     /// Version 34: BYOND's MouseDown: <paramref name="button"/> went down over <paramref name="target"/> (none: nothing under the crosshair) with the
-    /// camera's <paramref name="aim"/>. The client sends it just before the press's click (tg's full auto then drops that click).
+    /// camera's <paramref name="aim"/>. The client sends it just before the press's click (tg's full auto then drops that click). <paramref name="shoots"/> says that a gun in the
+    /// hand is surely fired at what is under the crosshair, so that the shot is shown at once (<see cref="Shots"/>).
     /// </summary>
-    public void MouseDown(in ClickTarget target, ClickButton button, ClickModifiers modifiers, ShotAim? aim, double now)
+    public void MouseDown(in ClickTarget target, ClickButton button, ClickModifiers modifiers, ShotAim? aim, double now, bool shoots = false)
     {
         if (button == ClickButton.None)
             return;
@@ -481,6 +500,7 @@ public sealed class PlaySession : IDisposable
         _lastDragAt = now;
         MouseActionsSent++;
         Send(MakeTargeted(ActionKind.MouseDown, target, button, modifiers, aim));
+        Shots.Press(ShotClock, Guesses.Actions, shoots && button == ClickButton.Left && modifiers == ClickModifiers.None);
     }
 
     /// <summary>Version 34: BYOND's MouseDrag while the button is held: the target under the crosshair and the aim, at most once per <see cref="MouseDragInterval"/>. True when one was sent.</summary>
@@ -502,7 +522,8 @@ public sealed class PlaySession : IDisposable
         ClickButton button = _mouseHeld;
         _mouseHeld = ClickButton.None;
         MouseActionsSent++;
-        Send(MakeTargeted(ActionKind.MouseUp, target, button, modifiers, aim));
+        ActionMessage up = MakeTargeted(ActionKind.MouseUp, target, button, modifiers, aim);
+        Send(up with { FrameSeq = _leastFrame = up.FrameSeq + Shots.Release(ShotClock) });
     }
 
     /// <summary>M4a (D124): a tg keybinding pressed, or released (<paramref name="up"/>: only throw-hold has an effect on release).</summary>
@@ -1008,11 +1029,16 @@ public sealed class PlaySession : IDisposable
     /// </summary>
     public void SetObjectRange(int chunks) => _objectChunks = Math.Clamp(chunks, ObjectRange.MinChunks, ObjectRange.MaxChunks);
 
-    private void Send(in ActionMessage message)
+    private uint _leastFrame; // the actions after a trigger's release wait for its frame (OwnShots.Release)
+
+    private void Send(ActionMessage message)
     {
         if (_feed.Phase != FeedPhase.Playing)
             return;
+        if ((int)(_leastFrame - message.FrameSeq) == 1)
+            message = message with { FrameSeq = _leastFrame };
         Guesses.OnAction(message); // every sent action counts: the server's ActionsDone numbers them the same way
+        Shots.Sending(message.Kind, Guesses.Actions);
         _feed.SendAction(message);
     }
 

@@ -402,8 +402,7 @@ public partial class datum_action_cooldown_alien_acid_neurotoxin : datum_action_
         await neurotoxin.aim_projectile(target, clicker, modifiers);
         neurotoxin.firer = clicker;
         await neurotoxin.fire();
-        LocomotionSeam.Thrust recoil = LocomotionSeam.RecoilOf(clicker, target, modifiers);
-        await clicker.newtonian_move(recoil.Angle, dm_rise: recoil.Rise);
+        await LocomotionSeam.Kick(clicker, target, modifiers);
         return TRUE;
     }
 

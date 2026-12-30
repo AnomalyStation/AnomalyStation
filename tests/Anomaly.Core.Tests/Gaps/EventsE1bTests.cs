@@ -125,7 +125,7 @@ public class EventsE1bTests
     [Fact]
     public void ASilencedPatientZeroEndsTheBrandIntelligence()
     {
-        var (r, feed, _) = Room(4210);
+        var (r, feed, bob) = Room(4210);
         var vendors = new List<obj_machinery_vending>();
         for (int x = 4; x <= 12; x += 2)
             vendors.Add(Place<obj_machinery_vending_cola>(r, x, 8));
@@ -133,6 +133,7 @@ public class EventsE1bTests
         Assert.NotNull(brand);
         var zero = r.In(() => brand.origin_machine);
         // patient zero's speaker switched off: the vendors calm down
+        r.In(() => Waiting.NoSleep(bob.forceMove(locate(zero.x, 6, 1)))); // near enough to hear it
         r.In(() => zero.shut_up = TRUE);
         r.Step(4 * Second);
         Assert.True(feed.Any("beeps and seems lifeless."));

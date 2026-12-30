@@ -21,7 +21,7 @@ public sealed class Bodies
     /// <summary>A body and its middle now and a tick ago, absolute tile pixels (<see cref="Known"/>: it was on this level then, and did not jump).</summary>
     public readonly record struct Body(atom_movable Thing, double X, double Y, double PastX, double PastY, bool Known);
 
-    private static readonly IReadOnlyList<Body> None = [];
+    private static IReadOnlyList<Body> None => [];
 
     private readonly World _world;
     private readonly Dictionary<int, List<Body>> _levels = new();

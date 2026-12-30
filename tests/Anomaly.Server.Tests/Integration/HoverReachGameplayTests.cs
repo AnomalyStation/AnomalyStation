@@ -135,6 +135,7 @@ public class HoverReachGameplayTests
             Waiting.NoSleep(s.At(0, 1).ChangeTurf(typeof(turf_closed_wall)));
             // south: a table; the pen south-east is reached over it (tg's LETPASSTHROW), the way past the window being shut
             Dm.@new<obj_structure_table>(s.At(0, -1));
+            Reach.SetHand(s.W.World, 3f); // (the pen south-east lies 2.7 m from her eye)
         });
         obj_item_pen behindGlass = Pen(s, 1, 0), roundWalls = Pen(s, -1, 1), overTable = Pen(s, 1, -1), onTable = Pen(s, 0, -1);
         s.W.Run(Second);

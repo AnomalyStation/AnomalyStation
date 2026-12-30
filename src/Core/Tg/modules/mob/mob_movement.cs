@@ -402,7 +402,7 @@ public partial class mob : atom_movable
         // last pushoff exists for one reason
         // to ensure pushing a mob doesn't just lead to it considering us as backup, and failing
         last_pushoff = world.time;
-        if (Dm.truthy(await ((atom_movable)backup).newtonian_move(dir2angle(REVERSE_DIR(Dm.num(movement_dir))), instant: TRUE))) //You're pushing off something movable, so it moves
+        if (Dm.truthy(await ((atom_movable)backup).newtonian_move(dir2angle(REVERSE_DIR(Dm.num(movement_dir))), instant: TRUE, controlled_cap: 1 * NEWTONS))) //You're pushing off something movable, so it moves
         {
             // We set it down here so future calls to Process_Spacemove by the same pair in the same tick don't lead to fucky
             ((atom_movable)backup).last_pushoff = world.time;

@@ -253,6 +253,7 @@ public partial class obj_item_gun_blastcannon : obj_item_gun
         firer.log_message(Dm.text("fired a blast wave from [] at [] ([]) with power []/[]/[].", AREACOORD(start_turf), AREACOORD(target_turf), target, heavy, medium, light), LOG_GAME);
         firer.log_message(Dm.text("fired a blast wave from [] at [] ([]) with power []/[]/[].", AREACOORD(start_turf), AREACOORD(target_turf), target, heavy, medium, light), LOG_ATTACK, log_globally: FALSE);
         await fire_blastwave(target, heavy, medium, light, modifiers);
+        await LocomotionSeam.Kick(firer, target, params2list(modifiers) as DmList, 2 * NEWTONS * LocomotionSeam.RecoilShare); // DEVIATION(DV2045): it has a recoil as a rocket launcher
     }
 
     /**

@@ -78,7 +78,7 @@ public class SpaceDriftControlTests(ITestOutputHelper output)
         using (w)
         {
             p.Keys = MoveKeys.Right;
-            w.Run(3);
+            w.Run(11);
             p.Keys = MoveKeys.None;
             var before = p.Counters;
             w.Run(100);
@@ -92,7 +92,7 @@ public class SpaceDriftControlTests(ITestOutputHelper output)
     [InlineData(2, false)]
     [InlineData(4, false)]
     [InlineData(2, true)]
-    public void AOneTickJetpackTapRedirectsInertiaWithoutCrossingATile(int latency, bool adverse)
+    public void AOneTickJetpackTapAddsALittleToTheInertiaWithoutCrossingATile(int latency, bool adverse)
     {
         var (w, p, me) = Prepare(latency, true, adverse: adverse);
         using (w)
@@ -104,12 +104,17 @@ public class SpaceDriftControlTests(ITestOutputHelper output)
             w.Run(1);
             p.Keys = MoveKeys.None;
             w.Run(2 * latency + 8);
-            Assert.InRange(In(w, () => Dm.num(me.drift_handler.drifting_loop.angle)), -1, 1);
-            var start = w.ServerState(p);
+            MotionParams Told()
+            {
+                Assert.True(LocomotionSeam.TryGetState(w.World, me.dm_id, out _, out MotionParams parameters));
+                return parameters;
+            }
+            MotionParams told = Told();
+            Assert.Equal(410, told.DriftX); // (one newton, as before the tap)
+            Assert.InRange(told.DriftY, 1, 39); // (a tick's thrust; a tap may lie in two frames, each rounded)
             var settled = p.Counters;
             w.Run(20);
-            Assert.Equal(start.X, w.ServerState(p).X);
-            Assert.True(w.ServerState(p).Y > start.Y);
+            Assert.Equal(told, Told());
             Assert.Equal(settled.Mismatches, p.Counters.Mismatches);
             Report(w, p, before);
         }

@@ -18,10 +18,10 @@ public class MotionPredictorTests
         start.Driver = MotionDriver.ZeroG;
         var predictor = new MotionPredictor(start);
         var view = new GridView();
-        MotionParams parameters = MotionParams.DefaultRun with { DriftX = 26, InertiaTilesPerTick = 0.1f };
+        MotionParams parameters = MotionParams.DefaultRun with { DriftX = 26 * Flow.Unit, InertiaTilesPerTick = 0.1f };
         predictor.Push(0, 12, 0, MotionInputFlags.None, parameters, view);
         Assert.Equal((short)0, predictor.PredictedParams.DriftX);
-        Assert.Equal((short)26, predictor.PredictedParams.DriftY);
+        Assert.Equal((short)410, predictor.PredictedParams.DriftY); // 25.6 subunits a tick
         for (int i = 0; i < 10; i++)
             predictor.Push(0, 0, 0, MotionInputFlags.None, predictor.PredictedParams, view);
         MotionState expected = predictor.Predicted;
@@ -29,7 +29,7 @@ public class MotionPredictorTests
         var replay = predictor.Reconcile(start, 0, parameters, view);
         Assert.Equal(CorrectionKind.None, replay.Kind);
         Assert.Equal(expected, predictor.Predicted);
-        Assert.Equal((short)26, predictor.PredictedParams.DriftY);
+        Assert.Equal((short)410, predictor.PredictedParams.DriftY);
         Assert.Equal(0, predictor.Counters.Mismatches);
     }
 
@@ -43,7 +43,7 @@ public class MotionPredictorTests
         var predictor = new MotionPredictor(start);
         MotionParams parameters = MotionParams.DefaultRun with { InertiaTilesPerTick = 38f / 256 };
         predictor.Push(12, 0, 0, MotionInputFlags.None, parameters, view);
-        Assert.Equal(((short)38, (short)0), (predictor.PredictedParams.DriftX, predictor.PredictedParams.DriftY));
+        Assert.Equal(((short)(38 * Flow.Unit), (short)0), (predictor.PredictedParams.DriftX, predictor.PredictedParams.DriftY));
         int pushed = predictor.Predicted.X;
         predictor.Push(0, 0, 0, MotionInputFlags.None, predictor.PredictedParams, view);
         Assert.Equal(pushed + 38, predictor.Predicted.X);

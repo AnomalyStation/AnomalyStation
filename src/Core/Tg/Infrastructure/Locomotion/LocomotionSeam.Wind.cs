@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 // LINDA_turf_tile.dm:410; the singularity's, the gravitational anomaly's, the vortex's, the supermatter's and the HFR's step_towards): a jump and a pause each time, and no
 // client can foresee it. Here they are a speed that the body takes on and loses evenly (Motion.Flow), a knot of which is set a period before it acts, so that its client
 // predicts it exactly; the body's own wish is added, so it can lean against it. A weightless body with nothing to hold on to gets at least the speed of tg's drift, has no
-// drift beside the flow while it lasts, and drifts on when it ends.
+// drift beside the flow while it lasts, unless a jet gives it one (DV2046), and drifts on when it ends.
 
 public static partial class LocomotionSeam
 {
@@ -148,7 +148,7 @@ public static partial class LocomotionSeam
         => Pull(moving, center, every) ? Dm.TRUE : await Builtins.step_towards(moving, center);
 
     /// <summary>
-    /// DEVIATION(DV416): tg's newtonian_move of a thing with no body of its own: it floats off in one motion (<see cref="FlightSeam.Float"/>), at the speed tg's drift loop steps it at.
+    /// DEVIATION(DV416): tg's newtonian_move of a thing with no body of its own: it floats off in one motion (<see cref="FlightSeam.Float"/>), as a body does (<see cref="Pushed"/>).
     /// False where that loop has to: a mob, an exosuit, a vehicle that is driven, a room without the seam.
     /// </summary>
     public static bool Float(atom_movable thing, float angle, float newtons, float? most = null)
@@ -158,17 +158,11 @@ public static partial class LocomotionSeam
             return false;
         if (thing.dm_lies_in != null)
             return true; // (DV2024: it goes with that)
-        LoosePlace place = PlaceToCarry(world, seam, thing);
-        if (most != null || thing.dm_flight.IsMoving || place is { State.Flow.Active: true })
-            newtons = Math.Clamp(newtons / thing.inertia_force_weight, 0, most ?? INERTIA_FORCE_CAP); // tg's newtonian_impulse
-        double radians = angle * Math.PI / 180, speed = newtons < 0.1f ? 0 : MotionMath.TickDeciseconds / InertiaDelayFromRest(thing, newtons);
-        (double east, double north) = (Math.Sin(radians), Math.Cos(radians));
-        if (place == null)
-            return FlightSeam.Float(thing, east, north, speed);
-        speed *= MotionMath.SubunitsPerTile;
-        (double vx, double vy, double vz) = place.State.Flow.Now;
-        if (speed == 0 || vx * east + vy * north < speed)
-            place.Drift = (east * speed, north * speed, vz);
+        (double X, double Y, double Z) way = new Thrust(angle, 0).Way(1);
+        double unit = MotionMath.TickDeciseconds / InertiaDelayFromRest(thing);
+        if (PlaceToCarry(world, seam, thing) is not { } place)
+            return FlightSeam.Float(thing, way, newtons, most, unit);
+        place.Drift = Pushed(place.Drift ?? place.State.Flow.Goal, way, newtons, most, unit * MotionMath.SubunitsPerTile);
         return true;
     }
 
@@ -184,7 +178,8 @@ public static partial class LocomotionSeam
         int to = (int)dir;
         (int x, int y) = ((to >> 2 & 1) - (to >> 3 & 1), (to & 1) - (to >> 1 & 1));
         double way = Math.Sqrt(x * x + y * y);
-        return way > 0 && FlightSeam.Float(hole, x / way, y / way, (way / stepTicks + MotionMath.TickDeciseconds / InertiaDelayFromRest(hole)) * seam.SpeedScale);
+        double share = (1 / stepTicks + MotionMath.TickDeciseconds / InertiaDelayFromRest(hole) / way) * seam.SpeedScale;
+        return way > 0 && FlightSeam.Float(hole, x * share, y * share);
     }
 
     // What the wind or a pull takes hold of: a mob's own body, an exosuit's, its driver's for a vehicle that is driven, with what its speeds are scaled by; a thing by itself
@@ -237,20 +232,20 @@ public static partial class LocomotionSeam
         bool calm = x == 0 && y == 0 && z == 0;
         if (!floats || calm && !flow.Active)
             return flow.Toward(x, y, z);
-        if (!flow.Active && body is mob_living mob)
+        bool jets = body is mob_living flier && JetOf(flier).Thrust > 0; // (what the jet gave it stays its own)
+        if (!flow.Active && !jets && body is mob_living mob)
         {
             (short east, short north, short up) = DriftOf(mob);
-            flow = Flow.Steady(east, north, up);
+            flow = new Flow(east, north, east, north, east, north, 0, up, up, up); // (both in the same parts of a subunit)
         }
-        if (body.drift_handler != null)
+        if (!jets && body.drift_handler != null)
             qdel(body.drift_handler);
-        if (!calm || speed == 0)
+        if (!calm)
             return flow.Toward(x, y, z);
-        // Nothing stops it: as soon as it is as fast as a drift, tg's takes it on, by the force that gives it that speed (get_loop_delay the other way round).
-        double share = drift / speed / Flow.Unit;
-        if (speed < drift - 1)
-            return flow.Toward(share * flow.FromX, share * flow.FromY, share * flow.FromZ);
-        var newtons = (float)((speed / drift - (1 - INERTIA_SPEED_COEF)) / INERTIA_SPEED_COEF);
+        // Nothing stops it: once it has the speed that it was told to take on, a drift goes on at that, by the force that gives it from rest.
+        if (speed == 0 || (flow.FromX, flow.FromY, flow.FromZ) != (flow.ToX, flow.ToY, flow.ToZ))
+            return flow.Toward(flow.Goal.X, flow.Goal.Y, flow.Goal.Z);
+        float newtons = NewtonsFor(speed / drift) * body.inertia_force_weight;
         return Dm.truthy(await body.newtonian_move(angle, drift_force: newtons, dm_rise: (float)(flow.FromZ / speed / Flow.Unit))) ? default : flow.Toward(0, 0);
     }
 

@@ -34,8 +34,8 @@ public class GravityFieldTests
             Assert.Equal(6f, field.gravity_value);
             // field.dm:122: the field turfs are RANGE_TURFS(1), the edge turfs the ring at 2; gravity.dm:3 edge_is_a_field
             Assert.Equal(9, field.field_turfs.Count);
-            Assert.Equal(16, field.edge_turfs.Count);
-            Assert.Equal(25, field.modified_turfs.Count);
+            Assert.Equal(12, field.edge_turfs.Count); // (a round one: without the four corners)
+            Assert.Equal(21, field.modified_turfs.Count);
             Assert.True(GetComponent<datum_component_connect_range>(field) != null, "the monitor hooks its range (set_range)");
             Assert.Single(Dm.each_cast<datum_component_connect_containers>(field.GetComponents(typeof(datum_component_connect_containers)))); // set_host (COMPONENT_DUPE_SELECTIVE)
 

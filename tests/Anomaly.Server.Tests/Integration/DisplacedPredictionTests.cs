@@ -116,7 +116,9 @@ public class DisplacedPredictionTests(ITestOutputHelper output)
             Run(w, p, 2 * Second);
             Assert.Equal(MotionDriver.ZeroG, w.ServerState(p).Driver);
             p.Keys = MoveKeys.Back;
-            Run(w, p, 2 * Second);
+            for (int tick = 0; tick < 10 * Second && w.ServerState(p).Driver == MotionDriver.ZeroG; tick++) // (the jetpack brakes first)
+                Run(w, p, 1);
+            Run(w, p, 5);
             p.Keys = MoveKeys.None;
             Run(w, p, Second);
             Assert.Equal(MotionDriver.Grounded, w.ServerState(p).Driver);

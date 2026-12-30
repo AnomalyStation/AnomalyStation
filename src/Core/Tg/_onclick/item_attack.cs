@@ -268,7 +268,8 @@ public partial class obj : atom_movable
     {
         if (Dm.truthy(await base.attackby(attacking_item, user, modifiers, attack_modifiers)))
             return TRUE;
-        if (!Dm.truthy(Dm.bitand(obj_flags, CAN_BE_HIT)))
+        // DEVIATION(DV2040): what cannot be hit does not stop an aimed gun from firing (attack_atom, DV413)
+        if (!Dm.truthy(Dm.bitand(obj_flags, CAN_BE_HIT)) && !(attacking_item is obj_item_gun && ClientSeam.HasAim(modifiers)))
             return FALSE;
         return await attacking_item.attack_atom(this, user as mob_living, modifiers, attack_modifiers);
     }

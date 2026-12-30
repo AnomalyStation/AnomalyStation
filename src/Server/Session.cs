@@ -302,6 +302,9 @@ public sealed class Session
     /// <summary>Version 92: the gun sight the client was last sent (<see cref="GunSightMessage.None"/> after a join).</summary>
     public GunSightMessage GunSight { get; set; } = GunSightMessage.None;
 
+    /// <summary>Version 138: what the client was last told of its next shot (<see cref="GunReadyMessage.None"/> after a join).</summary>
+    public GunReadyMessage GunReady { get; set; } = GunReadyMessage.None;
+
     /// <summary>Version 79 (silicons SI4d): how many of the world's runtime resources (DmWorldState.RuntimeResourceOrder) this client was sent.</summary>
     public int RuntimeResourcesSent { get; set; }
 

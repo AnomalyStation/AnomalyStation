@@ -74,10 +74,16 @@ public partial class datum_action_cooldown_spell_pointed : datum_action_cooldown
     public override async DmTask<object> InterceptClickOn(mob_living clicker = null, object @params = null, atom target = null)
     {
         atom aim_assist_target = null;
-        if (Dm.truthy(aim_assist))
+        if (Dm.truthy(aim_assist) && !dm_flies_the_aim(clicker, target))
             aim_assist_target = aim_assist__proc(clicker, target) as atom;
         return await base.InterceptClickOn(clicker, @params, aim_assist_target ?? target);
     }
+
+    /// <summary>
+    /// DEVIATION(DV2042): a projectile cast by a camera's click flies its own range along the crosshair (<c>aim_projectile</c>): nobody else on the tile clicked takes the
+    /// place of what is under the crosshair, and that may be farther off than the spell reaches.
+    /// </summary>
+    private bool dm_flies_the_aim(mob clicker, atom target) => this is datum_action_cooldown_spell_pointed_projectile && ClientSeam.ClickAim(clicker, target) != null;
 
     // tg: code/modules/spells/spell_types/pointed/_pointed.dm:74
     public virtual object aim_assist__proc(mob_living clicker = null, atom target = null)
@@ -113,7 +119,7 @@ public partial class datum_action_cooldown_spell_pointed : datum_action_cooldown
             return dot;
         }
 
-        if (owner != null && Dm.num(get_dist(get_turf(owner), get_turf(cast_on))) > cast_range)
+        if (owner != null && Dm.num(get_dist(get_turf(owner), get_turf(cast_on))) > cast_range && !dm_flies_the_aim(owner, cast_on))
         {
             cast_on.balloon_alert(owner, I18n.T(Tx.too_far_away));
             return Dm.bitor(dot, SPELL_CANCEL_CAST);
@@ -179,8 +185,7 @@ public partial class datum_action_cooldown_spell_pointed_projectile : datum_acti
         turf caster_front_turf = get_step(owner, owner.dir);
 
         await fire_projectile(cast_on);
-        LocomotionSeam.Thrust recoil = LocomotionSeam.RecoilOf(owner, caster_front_turf);
-        await owner.newtonian_move(recoil.Angle, dm_rise: recoil.Rise);
+        await LocomotionSeam.Kick(owner, caster_front_turf);
         // DEVIATION(DV1003): A direct Wizarditis cast can borrow an owner while a different action holds their aim.
         if (current_amount <= 0 && owner.click_intercept == this)
             await unset_click_ability(owner, refund_cooldown: FALSE);

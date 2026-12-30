@@ -137,6 +137,7 @@ public class EnergyGunGameplayTests(ITestOutputHelper output)
 
         // --- a recharger beside her: the spent disabler goes in with a click and the cell fills by tg's cycles
         In(w, () => ((area)get_area(aliceMob)).requires_power = FALSE); // the sandbox has no APC: free power, as use_energy gives shuttles
+        Reach.SetHand(w.World, 3f); // (it stands on the floor, 2.14 m from her eye)
         obj_machinery_recharger charger = In(w, () => Dm.@new<obj_machinery_recharger>(get_step(aliceMob, line[0] == get_step(aliceMob, EAST) ? NORTH : EAST)));
         In(w, () => Waiting.NoSleep(charger.set_anchored(TRUE)));
         w.Run(2 * Second);

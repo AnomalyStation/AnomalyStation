@@ -84,8 +84,8 @@ public class StripGameplayTests(ITestOutputHelper output)
             SendClose = window => alice.Session.UiClose(window),
         };
         w.Run(Second);
-        List<turf> tiles = OpenTiles(w, (int)In(w, () => aliceMob.x), (int)In(w, () => aliceMob.y), (int)In(w, () => aliceMob.z), 2);
-        Do(w, () => Waiting.NoSleep(bobMob.forceMove(tiles.First(t => t != aliceMob.loc && Dm.num(get_dist(t, aliceMob)) == 1))));
+        List<turf> tiles = OpenTiles(w, (int)In(w, () => aliceMob.x), (int)In(w, () => aliceMob.y), (int)In(w, () => aliceMob.z), 9);
+        Do(w, () => Waiting.NoSleep(bobMob.forceMove(tiles.First(t => Math.Abs(t.x - aliceMob.x) + Math.Abs(t.y - aliceMob.y) == 1)))); // (aslant he is out of a hand's reach)
         var pack = In(w, () => bobMob.back as obj_item);
         if (pack == null)
         {

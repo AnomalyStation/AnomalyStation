@@ -301,6 +301,20 @@ public sealed class SoundFeed : ISoundSink
         return 1f - factor;
     }
 
+    /// <summary>
+    /// The wire's volume, muffle and environment of a sound that something in <paramref name="listener"/>'s hand plays, as the listener hears it
+    /// (tg's <c>playsound_local</c> on the listener's own tile, and <see cref="Copy"/>).
+    /// </summary>
+    public static (byte Volume, byte Muffle, byte Environment) HeardAtHand(mob listener, float volume)
+    {
+        turf here = TurfOf(listener);
+        float muffle = Muffle(here, here);
+        float environment = listener.sound_environment_override != Defines.SOUND_ENVIRONMENT_NONE ? listener.sound_environment_override
+            : (here?.loc as area)?.sound_environment ?? Defines.SOUND_ENVIRONMENT_NONE;
+        float heard = Math.Clamp(volume, 0f, 100f) * Math.Max(1f - muffle, 0.15f);
+        return ((byte)MathF.Round(heard * 2f), ToByte(muffle), environment is >= 0f and <= Limits.MaxSoundEnvironment ? (byte)(environment + 1f) : (byte)0);
+    }
+
     // An open turf's air pressure (tg's return_air is its air), read without calling into the world's procs that create things.
     private static float? PressureOf(turf t)
     {

@@ -72,8 +72,7 @@ public partial class datum_action_cooldown_ink_spit : datum_action_cooldown
         ink.firer = clicker;
         await ink.fire();
         playsound(clicker, "sound/items/weapons/pierce.ogg", 20, TRUE, -1);
-        LocomotionSeam.Thrust recoil = LocomotionSeam.RecoilOf(clicker, target, modifiers);
-        await clicker.newtonian_move(recoil.Angle, dm_rise: recoil.Rise);
+        await LocomotionSeam.Kick(clicker, target, modifiers);
         StartCooldown();
         return TRUE;
     }

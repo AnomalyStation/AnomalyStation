@@ -803,7 +803,10 @@ public partial class datum_move_loop_smooth_move : datum_move_loop
         // DEVIATION(DV69): a weightless capsule mob's drift is moved by the locomotion bridge, continuously at this loop's angle and
         // delay (LocomotionSeam.DriftOf, DriftMove); the loop keeps its timing and its post-process checks (the drift handler's halt).
         if (LocomotionSeam.DriftsContinuously(moving))
+        {
+            flags = Dm.bitor(flags, MOVEMENT_LOOP_IGNORE_GLIDE); // (as in datum_drift_handler.apply_initial_visuals)
             return MOVELOOP_SUCCESS;
+        }
         atom old_loc = moving.loc;
         // Defaulting to 2 because if one rate is 0 the other is guaranteed to be 1, so maxing out at 1 to_move
         float x_to_move = x_rate > 0 ? (1 - x_ticker) / x_rate : 2;

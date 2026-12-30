@@ -155,7 +155,7 @@ public partial class obj_item_mod_module_jetpack : obj_item_mod_module
         return TRUE;
     }
 
-    /// The port's own (the jetpack component's preview_stabilize, jetpack.cs): allow_thrust with use_fuel FALSE, which only reads.
+    /// The port's own (the jetpack component's preview_thrust, jetpack.cs): allow_thrust with use_fuel FALSE, which only reads.
     internal bool preview_thrust() => Dm.truthy(check_power(use_energy_cost));
 
     // tg: code/modules/mod/modules/modules_general.dm:167

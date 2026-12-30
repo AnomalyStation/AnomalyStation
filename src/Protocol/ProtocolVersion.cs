@@ -319,6 +319,8 @@ public static class ProtocolVersion
     /// Version 136 (docs/ai/specs/protocol.md section 140; no new messages): how far a hand reaches, the server's setting (<see cref="OwnBlock.HandReachCm"/>).
     /// Version 137 (docs/ai/specs/protocol.md section 141; no new messages): how high each body is, as high as its picture (<see cref="EntityState.Tall"/> and
     /// <see cref="Anomaly.Core.Motion.MotionParams.Tall"/>).
+    /// Version 138 (docs/ai/specs/protocol.md section 142; MessagesV138.cs): the GunReady message (id 52), what the next pull of the own gun's trigger does, with which the
+    /// client shows its own shots at the press; and the own drift is told in 1/16 subunit a tick (<see cref="Anomaly.Core.Motion.MotionState.Fraction"/>).
     /// Version 139 (docs/ai/specs/protocol.md section 143; no new messages): that height by nature and in whole subunits up to 8 m, two bytes; both sides work out how much smaller
     /// the body is under a low ceiling (<see cref="Anomaly.Core.Motion.MotionStep.SizeAt"/>).
     public const ushort Current = 139;

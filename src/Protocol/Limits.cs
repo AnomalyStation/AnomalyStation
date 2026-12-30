@@ -525,10 +525,10 @@ public static class Limits
 
     /// <summary>
     /// Version 34: <see cref="ActionKind.MouseDrag"/>, the aim while a button is held (the client sends at most one per <c>MouseDragInterval</c>,
-    /// 0.1 s). The server keeps only the newest pending drag; one over this rate is dropped silently, and drags take no token of the overall
+    /// about one a tick). The server keeps only the newest pending drag; one over this rate is dropped silently, and drags take no token of the overall
     /// action bucket (<see cref="ActionRate"/>), so holding the trigger never crowds out clicks.
     /// </summary>
-    public static readonly RateLimit MouseDragRate = new(10, 10);
+    public static readonly RateLimit MouseDragRate = new(25, 25);
 
     // ---- protocol version 38 (M9 slice A, speech, MessagesV38.cs) ----
 
@@ -913,6 +913,15 @@ public static class Limits
 
     /// <summary>Version 123: the largest <see cref="InventoryFitsMessage"/>.</summary>
     public const int MaxInventoryFitsBytes = 1 + 10 + 5 + 1 + 1 + MaxStorageEntries * 10 + 2 + 1 + MaxFitsStripKeys * (1 + MaxFitsStripKeyBytes);
+
+    /// <summary>Version 138: the longest time between two rounds that a <see cref="GunReadyMessage"/> tells, ticks (a minute).</summary>
+    public const int MaxGunTicks = 1200;
+
+    /// <summary>Version 138: the strongest kick a <see cref="GunReadyMessage"/> tells, tg's tiles.</summary>
+    public const float MaxGunKick = 100f;
+
+    /// <summary>Version 138: the largest <see cref="GunReadyMessage"/>.</summary>
+    public const int MaxGunReadyBytes = 1 + 10 + 1 + 1 + 1 + 2 + 2 + 4 + 4 + 2 + MaxSoundPathBytes + 3 + Codec.MaxLightBytes;
 }
 
 /// <summary>A token bucket: <see cref="PerSecond"/> tokens refill per second of game time (20 ticks), at most <see cref="Burst"/> are kept.</summary>

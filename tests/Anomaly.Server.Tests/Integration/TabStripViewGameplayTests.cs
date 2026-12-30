@@ -64,6 +64,7 @@ public class TabStripViewGameplayTests(ITestOutputHelper output)
             beanie = Dm.@new<obj_item_clothing_head_beanie>(body.loc as atom);
             Assert.True(Dm.truthy(Waiting.NoSleep(body.put_in_active_hand(beanie))));
             Waiting.NoSleep(bobBody.Unconscious(120 * SECONDS));
+            Reach.SetHand(w.World, 3f); // (to what falls onto the floor under him)
             return 0;
         });
         w.Run(Second);

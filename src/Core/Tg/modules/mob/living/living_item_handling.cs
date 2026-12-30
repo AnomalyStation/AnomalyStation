@@ -185,16 +185,8 @@ public partial class mob_living : mob
                         span_danger(I18n.T(Tx.you, verb_text, thrown_thing, power_throw_text)));
         log_message(Dm.text("has thrown [] []", thrown_thing, power_throw_text), LOG_ATTACK);
 
-        float drift_force = max(0.5f * NEWTONS, 1 * NEWTONS + power_throw);
-        if (isitem(thrown_thing))
-        {
-            obj_item thrown_item = thrown_thing as obj_item;
-            // WEIGHT_TO_NEWTONS(w_class) (__HELPERS/movement.dm:2): 0.2 NEWTONS + w_class * 0.4 NEWTONS, inline
-            drift_force *= 0.2f * NEWTONS + thrown_item.w_class * 0.4f * NEWTONS;
-        }
-
-        LocomotionSeam.Thrust recoil = LocomotionSeam.RecoilOf(this, target);
-        await newtonian_move(recoil.Angle, drift_force: drift_force, dm_rise: recoil.Rise);
+        float drift_force = max(0.5f * NEWTONS, 1 * NEWTONS + power_throw) * LocomotionSeam.ThrowForce(thrown_thing);
+        await LocomotionSeam.Kick(this, target, newtons: drift_force);
         await thrown_thing.safe_throw_at(target, thrown_thing.throw_range + extra_throw_range, max(1, thrown_thing.throw_speed + power_throw), this, null, null, null, move_force);
         return dot;
     }

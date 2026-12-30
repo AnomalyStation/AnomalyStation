@@ -255,7 +255,7 @@ public partial class obj_item_tank_jetpack : obj_item_tank
     }
 
     /**
-     * The port's own (the locomotion bridge's preview, through datum_component_jetpack.preview_stabilize): allow_thrust's
+     * The port's own (the locomotion bridge's preview, through datum_component_jetpack.preview_thrust): allow_thrust's
      * answer with use_fuel FALSE without its side effect (tg turns the jetpack off there when the gas has run out; the
      * preview leaves that to the real call). The improvised jetpack's random cut-out (:194) is a side effect too and is left
      * to the real call.

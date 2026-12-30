@@ -56,6 +56,7 @@ public partial class GameScene
     private PickShape _hitShape;
     private PickHit _spillSurface;
     private ClickTarget _target;
+    private ClickTarget _darkCell; // third person: the cell under the crosshair that the mob cannot see, for a shot only (nothing names it to the player)
     private readonly MouseOwner _mouse = new(); // D282: cursor mode and the pointer
     private bool _throwModeOn;
     private bool _radialSticky;
@@ -142,6 +143,8 @@ public partial class GameScene
             return _viewModel.Fire(colour); // D176: the own gun's kick and muzzle flash
         };
         _entities.OwnMuzzle = _viewModel.TryMuzzle; // D285: the own bolts start at the gun's muzzle
+        _entities.OwnFlashShown = () => ShotShown(ShotSign.Flash);
+        _session.Shots.Fired += OnOwnShot;
         _storageWindow = new ContainerWindow();
         windows.AddChild(_storageWindow);
         _storageWindow.Bind(replica, textures, HudGroup.Storage, Tx.open_container.Text, "storage", _options, SaveOptions);
@@ -382,8 +385,9 @@ public partial class GameScene
     private ClickTarget _hudHover; // the HUD entry the free pointer hovers (cursor mode), else none
     private TooltipMessage _hudTip;
 
-    // T5b: what the world picks leave out: the own mob, unless its body is drawn for its own eye, where it is a target like anyone (LookDown.PickExclude)
-    private long OwnPickExclude => LookDown.PickExclude(_feed.OwnEntity, _entities.OwnBodyInView);
+    // T5b: what the world picks leave out: the own mob, unless its body is drawn for its own eye, where it is a target like anyone (LookDown.PickExclude);
+    // DV2040: not with a gun in hand, whose shot at one's own feet is one at the floor (the health doll still turns it on oneself)
+    private long OwnPickExclude => LookDown.PickExclude(_feed.OwnEntity, _entities.OwnBodyInView && !_feed.GunSight.Gun);
 
     // tg's screentip of a hovered HUD entry (on_mouse_enter names it, with its click hints), drawn as the pointer's tooltip where tg's own
     // tooltip (openToolTip: action buttons, alerts) says nothing: the AI's and the cyborgs' HUD buttons have only their names (the owner, 2026-11-14)
@@ -583,8 +587,12 @@ public partial class GameScene
                 ? (me.State.X, me.State.Y, me.State.Z) : default;
             _hit = _picker.PickOrCell(ray, exclude, lead);
             // third person: what the mob cannot see is not clicked (it is in the dark)
+            _darkCell = default;
             if (thirdPerson && _fovOn && _hit.IsHit && !_fov.CellVisible(_hit.X, _hit.Y, _fov.Z))
+            {
+                _darkCell = new ClickTarget(TargetKind.Turf, 0, _hit.X, _hit.Y, _hit.Z);
                 _hit = default;
+            }
             _spillSurface = _hit;
             _hit = _picker.SpillTarget(_hit, ray, exclude, _feed.Replica, ClickButton.Left, PreviewModifiers(), _throwModeOn);
             _hitShape = _hit.IsHit ? _picker.LastShape : null;
@@ -600,6 +608,7 @@ public partial class GameScene
         else
         {
             _aim = null;
+            _darkCell = default;
             _throwRay = null;
             _buildGhost?.Show(null, false, 0, 0, 0, null);
         }
@@ -991,6 +1000,8 @@ public partial class GameScene
         {
             if (button == ClickButton.Middle)
                 _session.Keybinding(KeybindingCode.SwapHands); // tg's middle click is swap_hand(): with nothing under the crosshair it is the keybinding
+            else if (_feed.GunSight.Gun && _darkCell.IsSet && _session.Click(_darkCell, button, modifiers, _aim))
+                AimedAtWorld(); // DV2040: a gun fires along the crosshair into the dark too
             return;
         }
         SendClick(_target, button, modifiers, carryShortcut: carryShortcut);
@@ -1159,7 +1170,7 @@ public partial class GameScene
             case PlayAction.PrimaryClick:
                 // version 34: BYOND's MouseDown before the press's click (tg's full auto takes the press and drops the click)
                 if (button.ButtonIndex == MouseButton.Left && _aim.HasValue && CanAimAt(_target))
-                    _session.MouseDown(_target, ClickButton.Left, modifiers, _aim, App.NowSeconds);
+                    _session.MouseDown(_target, ClickButton.Left, modifiers, _aim, App.NowSeconds, ShootsAt(_target));
                 ClickAtCrosshair(ClickButton.Left, modifiers, carryShortcut);
                 break;
             case PlayAction.SecondaryClick:
@@ -1189,6 +1200,43 @@ public partial class GameScene
     // Whether the pointer is over a tgui window or the chat window (the control under it is one of theirs).
     private bool PointerOnWindow() => GetViewport().GuiGetHoveredControl() is Control over
         && (_tguiHost?.IsAncestorOf(over) == true || _chatWindow?.IsAncestorOf(over) == true);
+
+    // DV2044: whether a gun in the hand is surely fired at what is under the crosshair. A thing in reach may take the gun, open or answer, unless in combat mode; at the next one's
+    // mouth the shot is a slow one. The server measures the reach from a place that may be a little off.
+    private bool ShootsAt(in ClickTarget target)
+    {
+        if (target.Kind != TargetKind.Entity)
+            return target.Kind is TargetKind.Turf or TargetKind.Ceiling || !target.IsSet && _darkCell.IsSet;
+        if (_aimed is (_, double metres) && metres > _feed.Replica.Own.HandReach + 0.3)
+            return true;
+        bool mob = _feed.Replica.TryGet(target.Id, out ReplicaEntity e) && Shared.World.PropKinds.Is(e.TypePath, "/mob");
+        return target.Id != _feed.OwnEntity && (mob ? _entities.AimZoneAt(target.Id, target.IconX, target.IconY, target.Picture) != AimZone.Mouth : _hudLayer.CombatOn);
+    }
+
+    // DV2044: an own round is fired now: its flash, its light and its sound (its kick is the session's)
+    private void OnOwnShot(GunReadyMessage gun, long tick)
+    {
+        static Color Colour(uint rgba) => new((rgba >> 24) / 255f, ((rgba >> 16) & 255) / 255f, ((rgba >> 8) & 255) / 255f);
+        if (gun.Flash)
+            _entities.OwnFlash(Colour(gun.FlashRgba != 0 ? gun.FlashRgba : BulletRgba));
+        if (gun.Sound != null)
+            _sound?.PlayShot(gun);
+        _light?.FlashMuzzle(gun.Muzzle);
+        if (App.Instance.Args.Automated)
+            GD.Print(FormattableString.Invariant($"[anomaly] own shot shown at {App.NowSeconds:0.000} s, for tick {tick}, {(tick - _feed.Tick) * 50} ms ahead"));
+    }
+
+    // DV2044: whether what the server tells now is of an own round that was shown already
+    private bool ShotShown(ShotSign sign, string sound = null)
+    {
+        bool shown = _session.Shots.Shown(sign, sound);
+        if (App.Instance.Args.Automated && (shown || sign == ShotSign.Flash))
+            GD.Print(FormattableString.Invariant($"[anomaly] own shot's {sign} told at {App.NowSeconds:0.000} s, in tick {_feed.Tick}, {(shown ? "shown already" : "not shown yet")}"));
+        return shown;
+    }
+
+    // the mean colour of the picture of tg's bullet, which most rounds without a colour of their own have
+    private const uint BulletRgba = 0x88725AFF;
 
     // The HUD entry (or the item shown in a slot) under the pointer.
     private ClickTarget PointerHud()

@@ -233,6 +233,9 @@ public static partial class LocomotionSeam
         // DV69: scoped to the bridge's Move call, not retained as momentum after that call.
         internal Thrust? CrossingPush;
 
+        /// <summary>DV2046: a lit jet flies it in this step (LocomotionSeam.Inertia.cs), or takes it over at the end of it.</summary>
+        internal bool Jets;
+
         // DV233: the walked distance (subunits) since the last stride.
         internal int StrideTravel;
         internal bool Striding; // DV233: it walked last tick (its stop sends the halt)
@@ -344,6 +347,12 @@ public static partial class LocomotionSeam
             {
                 h.Add(State.VelX); // DV263: hashed only when moving, so a world without a ramp hashes as before
                 h.Add(State.VelY);
+            }
+            if (State.Fraction != default)
+            {
+                h.Add((int)State.Fraction.X); // hashed only when set, as the velocity
+                h.Add((int)State.Fraction.Y);
+                h.Add((int)State.Fraction.Z);
             }
             h.Add((long)Frame.Seq);
             h.Add((int)Frame.MoveX);

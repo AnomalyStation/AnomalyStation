@@ -508,7 +508,8 @@ public partial class obj_item_gun_energy_marksman_revolver : obj_item_gun_energy
     {
         if (!Dm.truthy(LAZYACCESS(params2list(@params), RIGHT_CLICK)))
             return await base.try_fire_gun(target, user, @params);
-        if (!(Dm.@in(user, viewers(DEFAULT_SIGHT_DISTANCE, target)) || in_range(target, user))) // CAN_THEY_SEE(target, user) (__HELPERS/view.dm:45), inline
+        // DEVIATION(DV2040): a coin flipped along a camera's aim asks for no sight of the thing under the crosshair
+        if (!ClientSeam.HasAim(params2list(@params) as DmList) && !(Dm.@in(user, viewers(DEFAULT_SIGHT_DISTANCE, target)) || in_range(target, user))) // CAN_THEY_SEE(target, user) (__HELPERS/view.dm:45), inline
             return ITEM_INTERACT_BLOCKING;
 
         if (Dm.truthy(max_coins) && coin_count <= 0)

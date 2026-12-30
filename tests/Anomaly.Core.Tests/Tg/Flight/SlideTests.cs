@@ -361,6 +361,48 @@ public class SlideTests
         r.AssertNoRuntimes();
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Each_push_adds_to_the_speed_of_a_weightless_thing(bool big)
+    {
+        T2Room r = Space(4512);
+        atom_movable thing = big ? r.In(() => (atom_movable)Dm.@new<obj_structure_closet_crate>(locate(5, 5, 1))) : HandsTests.Item(r, 5, 5, "paper");
+        // so many pushes of a tenth of a newton, and the speed after them in tenths of what a newton gives
+        void Push(float dir, int times, double east, double north)
+        {
+            for (int i = 0; i < times; i++)
+                r.In(() => Assert.True(Dm.truthy(Waiting.NoSleep(thing.newtonian_move(dir2angle(dir), drift_force: 0.1f)))));
+            List<(double X, double Y)> way = Track(r, thing, 40, _ => { });
+            Assert.Equal((east * WindPace / 10, north * WindPace / 10), ((way[^1].X - way[^21].X) / 20, (way[^1].Y - way[^21].Y) / 20), (a, b) => Math.Abs(a.Item1 - b.Item1) + Math.Abs(a.Item2 - b.Item2) < WindPace / 25); // (a crate goes in halves of a subunit a tick)
+        }
+        Push(EAST, 1, 1, 0);
+        Push(EAST, 3, 4, 0);
+        Push(NORTH, 3, 4, 3);
+        Push(WEST, 6, -2, 3);
+        Push(SOUTH, 3, -2, 0);
+        Push(EAST, 2, 0, 0);
+        r.AssertNoRuntimes();
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Steps_that_something_else_makes_send_a_weightless_thing_off_no_faster_than_one_does(bool big)
+    {
+        T2Room r = Space(4513);
+        atom_movable thing = big ? r.In(() => (atom_movable)Dm.@new<obj_structure_closet_crate>(locate(3, 8, 1))) : HandsTests.Item(r, 3, 8, "paper");
+        List<(double X, double Y)> way = Track(r, thing, 60, i =>
+        {
+            if (i < 12 && i % 4 == 0)
+                Waiting.NoSleep(step(thing, EAST));
+        });
+        List<double> late = way.Skip(35).Zip(way.Skip(36), Pace).ToList();
+        Assert.InRange(late.Min(), WindPace * 0.99, WindPace * 1.01);
+        Assert.InRange(late.Max(), WindPace * 0.99, WindPace * 1.01);
+        r.AssertNoRuntimes();
+    }
+
     [Fact]
     public void A_weightless_item_floats_back_evenly_from_what_it_hits()
     {

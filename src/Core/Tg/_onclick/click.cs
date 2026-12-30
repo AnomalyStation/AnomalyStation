@@ -64,6 +64,14 @@ public partial class mob_living : mob
     // tg: code/_onclick/click.dm:23
     public override void changeNext_move(object num = null)
     {
+        next_move = world.time + dm_click_delay(num);
+        if (Dm.truthy(this._listen_lookup?[COMSIG_LIVING_CHANGENEXT_MOVE]))
+            this._SendSignal(COMSIG_LIVING_CHANGENEXT_MOVE, Dm.list(this, next_move, num));
+    }
+
+    /// <summary>How long a click delay of so many deciseconds is for this mob, with what its status effects do to it.</summary>
+    public float dm_click_delay(object num)
+    {
         float mod = next_move_modifier;
         float adj = next_move_adjust;
         foreach (datum_status_effect effect in Dm.each_cast<datum_status_effect>(status_effects))
@@ -71,9 +79,7 @@ public partial class mob_living : mob
             mod *= Dm.num(effect.nextmove_modifier());
             adj += Dm.num(effect.nextmove_adjust());
         }
-        next_move = Dm.add(world.time, Dm.mul(Dm.add(num, adj), mod));
-        if (Dm.truthy(this._listen_lookup?[COMSIG_LIVING_CHANGENEXT_MOVE]))
-            this._SendSignal(COMSIG_LIVING_CHANGENEXT_MOVE, Dm.list(this, next_move, num));
+        return (Dm.num(num) + adj) * mod;
     }
 
     // tg: code/_onclick/click.dm:32
@@ -149,13 +155,13 @@ public partial class mob : atom_movable
         if (DevCommands.ShieldsFrom(this, A))
             return; // DEVIATION(DV258): the dev invulnerability
 
-        if (Dm.truthy(await check_click_intercept(@params, A)) || HAS_TRAIT(this, TRAIT_NO_TRANSFORM))
-            return;
-
         DmList modifiers = params2list(@params);
         dm_attack_modifiers = modifiers;
         dm_attack_target = A;
         dm_attack_tick = Anomaly.Core.Kernel.World.Current.Tick;
+
+        if (Dm.truthy(await check_click_intercept(@params, A)) || HAS_TRAIT(this, TRAIT_NO_TRANSFORM))
+            return;
 
         if (Dm.truthy(Dm.bitand((!Dm.truthy(this._listen_lookup?[COMSIG_MOB_CLICKON]) ? (object)NONE : this._SendSignal(COMSIG_MOB_CLICKON, Dm.list(this, A, modifiers))), COMSIG_MOB_CANCEL_CLICKON)))
             return;
@@ -218,7 +224,8 @@ public partial class mob : atom_movable
         if (Dm.gt(next_move, world.time)) // in the year 2000...
             return;
 
-        if (!Dm.truthy(LAZYACCESS(modifiers, "catcher")) && Dm.truthy(A.IsObscured()))
+        // DEVIATION(DV2040): tg takes no click on what a shut door or a window covers in its flat picture; a gun aimed by a camera fires along the crosshair
+        if (!Dm.truthy(LAZYACCESS(modifiers, "catcher")) && !(get_active_held_item() is obj_item_gun && ClientSeam.HasAim(modifiers)) && Dm.truthy(A.IsObscured()))
             return;
 
         if (HAS_TRAIT(this, TRAIT_HANDS_BLOCKED))

@@ -240,7 +240,7 @@ public sealed class MotionEvents
     /// <summary>The event at <paramref name="index"/> (0 to <see cref="Count"/> - 1).</summary>
     public MotionEvent this[int index] => index < Count ? _items[index] : throw new ArgumentOutOfRangeException(nameof(index));
 
-    /// <summary>DV69: the step moved a weightless capsule by its drift (not by the wish): its crossings are tg's drift loop's moves.</summary>
+    /// <summary>DV69: the step moved a weightless capsule by its drift (not by the wish, nor by a jet that it flies with): its crossings are tg's drift loop's moves.</summary>
     public bool Drifting { get; set; }
 
     /// <summary>DV357: what it drifted by was the flow of the wind and pulls, not tg's drift.</summary>
@@ -416,21 +416,25 @@ public static partial class MotionStep
             Ramp(ref state, in input, in parameters, flies, out wishX, out wishY, out wishZ);
         else if (parameters.CanMove && !lifted)
             Wish(in input, walking && !flies ? parameters.Feel : default, parameters.TilesPerTick, flies, out wishX, out wishY, out wishZ);
-        // DV69: a weightless capsule that no key moves goes on at tg's drift; DV357: the wind and a pull take the drift's place while they last.
+        // DV69: a weightless capsule that no key moves goes on at tg's drift; DV357: the wind and a pull take the drift's place while they last, but come on top of a jet's (DV2046).
         (int flowX, int flowY, int flowZ) = parameters.NoClip ? (0, 0, 0) : flow.StepOf();
         if (!flies)
             flowZ = 0;
-        bool flows = flowX != 0 || flowY != 0 || flowZ != 0;
+        bool flows = flowX != 0 || flowY != 0 || flowZ != 0, jet = parameters.Jet.Thrust > 0, blown = flow.Active && !jet;
         bool drifting = state.Driver == MotionDriver.ZeroG && wishX == 0 && wishY == 0 && wishZ == 0
-            && (flow.Active ? flows : parameters.DriftX != 0 || parameters.DriftY != 0 || parameters.DriftZ != 0);
+            && (blown ? flows : parameters.DriftX != 0 || parameters.DriftY != 0 || parameters.DriftZ != 0);
         (int X, int Y) wanted = air ? default : (wishX, wishY);
         if (drifting)
         {
-            if (!flow.Active)
-                (wishX, wishY, wishZ) = (parameters.DriftX, parameters.DriftY, parameters.DriftZ);
-            wanted = flow.Active ? default : (wishX, wishY);
+            if (!blown)
+                (wishX, wishY, wishZ) = (Whole(parameters.DriftX, ref state.Fraction.X), Whole(parameters.DriftY, ref state.Fraction.Y), Whole(parameters.DriftZ, ref state.Fraction.Z));
+            wanted = blown ? default : (wishX, wishY);
             if (events != null)
-                (events.Drifting, events.Flows) = (true, flow.Active);
+                (events.Drifting, events.Flows) = (!jet, blown);
+        }
+        else
+        {
+            state.Fraction = default;
         }
         // DV347: a running belt under the centre carries a walking capsule along it, keys or not.
         bool belted = walking && Belt(in state, in input, in parameters, ref wishX, ref wishY);
@@ -580,6 +584,14 @@ public static partial class MotionStep
             foreach (long id in contacts)
                 events.Add(new MotionEvent(MotionEventKind.Contact, 0, 0, 0, 0, MotionDir.None, id));
         }
+    }
+
+    // The whole subunits of a tick's drift, with the part of one that the ticks before it left.
+    private static int Whole(int drift, ref sbyte fraction)
+    {
+        int way = drift + fraction, whole = (way + Flow.Unit / 2) >> 4; // (the unit is 1/2^4)
+        fraction = (sbyte)(way - whole * Flow.Unit);
+        return whole;
     }
 
     // Another body near the way: a circle around its middle, as high as that body; a ladder's rails go up to the level above.

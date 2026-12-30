@@ -75,9 +75,10 @@ public class FreeFlightGameplayTests
             int dx = states[i].X - states[i - 1].X, dy = states[i].Y - states[i - 1].Y;
             Assert.InRange(dx, 15, 40);
             Assert.InRange(dy, 5, 25);
-            Assert.InRange((double)dy / dx, 54d / 115 - 0.05, 54d / 115 + 0.05);
+            Assert.InRange(dy - dx * 54d / 115, -1.5, 1.5); // (each axis goes in whole subunits)
             Assert.False(states[i].Slide.Active);
         }
+        Assert.InRange((double)(states[^1].Y - states[0].Y) / (states[^1].X - states[0].X), 54d / 115 - 0.03, 54d / 115 + 0.03);
         w.Run(6 * Second);
         Assert.Equal(17, w.ServerState(p).TileX);
         Assert.Equal(MotionDriver.Grounded, w.ServerState(p).Driver);

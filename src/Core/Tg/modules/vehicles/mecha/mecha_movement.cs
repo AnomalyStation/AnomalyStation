@@ -88,7 +88,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
             if (Dm.truthy(Dm.bitand(movement_dir, Dm.bitor(UP, DOWN)))) // DEVIATION(DV2020): (what floats beside it stays where it is)
                 return TRUE;
             last_pushoff = world.time;
-            if (Dm.truthy(await backup.newtonian_move(dir2angle(REVERSE_DIR(Dm.num(movement_dir))), instant: TRUE)))
+            if (Dm.truthy(await backup.newtonian_move(dir2angle(REVERSE_DIR(Dm.num(movement_dir))), instant: TRUE, controlled_cap: 1 * NEWTONS)))
             {
                 backup.last_pushoff = world.time;
                 step_silent = TRUE;

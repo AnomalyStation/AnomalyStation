@@ -338,6 +338,12 @@ public struct MotionState
     /// <summary>Protocol version 128: the velocity up in 1/65536 tile a tick, negative while the body falls; 0 while something carries it. A body that flies has it from <see cref="MoveFeel"/>'s ramp.</summary>
     public int VelH;
 
+    /// <summary>
+    /// Protocol version 138: the part of a subunit, in 1/<see cref="Flow.Unit"/>, that a drift has gone past where the body is (<see cref="MotionParams.DriftX"/>): the next tick goes on from there,
+    /// so that a slow one keeps its way and its speed.
+    /// </summary>
+    public (sbyte X, sbyte Y, sbyte Z) Fraction;
+
     /// <summary>The BYOND tile x of the centre: <c>floor((X + 128) / 256)</c>.</summary>
     public readonly int TileX => MotionMath.TileOf(X);
 
@@ -370,8 +376,8 @@ public struct MotionState
 /// <param name="CanMove">tg's movement gate this tick (the bridge's <c>capsule_move_gate</c>: DEAD, <c>MOBILITY_MOVE</c>, buckled, <c>Process_Spacemove</c>, ... in tg's order, DV15). False: the wish vector is ignored (a slide still plays). In the parameters sent to a client a weightless mob without anything to push off may move too: the client sees for itself whether something is in reach (<see cref="SteersByHandhold"/>).</param>
 /// <param name="MoveDelayTicks">tg's move delay in ticks, the cadence of the attempts into a blocked face (<see cref="MotionState.PressTimer"/>): <c>max(1, floor(slowdown / tick_lag))</c> (waiting-model.md section 8's delay rule).</param>
 /// <param name="NoClip">The dev noclip (the owner's play test, 2026-10-09): tg's <c>incorporeal_move</c> is <c>INCORPOREAL_MOVE_BASIC</c>, so only the map's edge stops the capsule and its crossings are tg's <c>forceMove</c> (<c>Process_Incorpmove</c>), DV29.</param>
-/// <param name="DriftX">DV69: a weightless capsule's drift east, subunits a tick: tg's drift (its <c>drift_handler</c>'s angle, a tile per loop delay), what moves it while no key moves it (protocol version 28).</param>
-/// <param name="DriftY">DV69: the drift north, subunits a tick.</param>
+/// <param name="DriftX">DV69: a weightless capsule's drift east, in 1/<see cref="Flow.Unit"/> subunit a tick: tg's drift (its <c>drift_handler</c>'s angle, a tile per loop delay), what moves it while no key moves it (protocol version 28; whole subunits before 138).</param>
+/// <param name="DriftY">DV69: the drift north (<see cref="DriftX"/>).</param>
 /// <param name="Floats">Protocol version 128: the mob flies or floats (tg's <c>movement_type</c>): it goes up and down as it likes and does not fall (<see cref="MotionStep.Flies"/>).</param>
 /// <param name="GravityMask">Protocol version 48: the 7 x 7 tiles around (<see cref="GravityX"/>, <see cref="GravityY"/>) on which the mob would be weightless, bit <c>(dy + 3) * 7 + dx + 3</c>; 0 when they are all alike. The predictor switches the driver and the speed where the capsule crosses into the other kind (<see cref="MotionPredictor.InGravityOf"/>).</param>
 /// <param name="GravityX">The tile the mask is centred on (the mob's tile when the parameters were made).</param>
@@ -398,17 +404,18 @@ public struct MotionState
 /// <param name="Sway">DV1436 (protocol version 115): how dizzy the mob is, 0 to 255: the own first-person view sways by it.</param>
 /// <param name="Tremor">DV1436 (protocol version 115): how much the mob jitters, 0 to 255: the own first-person view trembles by it.</param>
 /// <param name="Passes">Protocol version 127: tg's <c>pass_flags</c> of the mob: what has one of them in its <c>pass_flags_self</c> is not in its way (<see cref="WalkBox.Passes"/>: a table for a mouse, the blob for its creatures).</param>
-/// <param name="DriftZ">Protocol version 132: the drift up, subunits a tick (<see cref="DriftX"/>).</param>
+/// <param name="DriftZ">Protocol version 132: the drift up (<see cref="DriftX"/>).</param>
 /// <param name="Cargo">Of a loose thing that is dragged or pushed: what it is like (docs/ai/specs/real-3d-things.md).</param>
 /// <param name="Haul">What takes it along in this tick, a loose thing or a person who is dragged.</param>
 /// <param name="Tall">Protocol version 137: how high the body is by nature, subunits: as high as its picture (<see cref="MotionMath.Tall"/>). Under a low ceiling it is smaller (<see cref="MotionStep.SizeAt"/>).</param>
+/// <param name="Jet">Protocol version 138: the lit jet that flies the body where it has no weight (<see cref="MotionStep.Jetting"/>).</param>
 /// <param name="PassesFlaps">DV360 (protocol version 73): tg's plastic flaps (<c>CanAllowThrough</c>) let this mover through standing: <c>PASSFLAPS</c> or <c>PASSGLASS</c>, a tiny or ventcrawling mob, a mulebot's passenger. Without it only a lying capsule goes under them (<see cref="BoxKind.Flaps"/>).</param>
 public readonly record struct MotionParams(float TilesPerTick, float Radius, bool CanMove, short MoveDelayTicks, bool NoClip = false, short DriftX = 0, short DriftY = 0, bool Floats = false,
     ulong GravityMask = 0, int GravityX = 0, int GravityY = 0, float OtherTilesPerTick = 0f, float IntentTilesPerTick = 0f, short IntentMoveDelayTicks = 0,
     bool OtherCanMove = false, float InertiaTilesPerTick = 0f, short UnblockTicks = 0, MoveFeel Feel = default, BeltField Belt = default,
     bool PassesFlaps = false, bool HaltsAtHandhold = false, bool SteersByHandhold = false, long Pulling = 0, byte TurnSeq = 0, ushort TurnYaw = 0,
     byte Stagger = 0, byte Sway = 0, byte Tremor = 0, ushort Passes = 0, short DriftZ = 0, Cargo Cargo = default, Haul Haul = default,
-    short Tall = MotionStep.BodyHeight)
+    short Tall = MotionStep.BodyHeight, Jet Jet = default)
 {
     /// <summary>The bits of a full <see cref="GravityMask"/>: 7 x 7 tiles.</summary>
     public const ulong GravityMaskAll = (1UL << 49) - 1;

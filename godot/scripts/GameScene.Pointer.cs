@@ -6,7 +6,7 @@ using Anomaly.Client.Shared.Icons;
 
 namespace Anomaly.Client;
 
-// DEVIATION(DV1341), protocol version 111: tg's mouse pointer icon (client.mouse_pointer_icon: a full-auto gun's weapon pointer, a ranged ability's target, an
+// DEVIATION(DV1341), protocol version 111: tg's mouse pointer icon (client.mouse_pointer_icon: a ranged ability's target, an
 // admin tool's, a press or release icon of drag_drop.dm:128/:141). The first-person client has no pointer, so while the server names one the
 // crosshair shows that icon in the middle of the screen, its hotspot on the aim (PointerIcons), animated as the dmi animates.
 public partial class GameScene

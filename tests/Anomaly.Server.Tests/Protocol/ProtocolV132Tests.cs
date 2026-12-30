@@ -59,11 +59,12 @@ public class ProtocolV132Tests
     {
         MotionState state = MotionState.AtTile(255, 255, 16);
         (state.PressTimer, state.VelX, state.VelY, state.Height, state.VelH) = (short.MinValue, -65000, 65000, short.MaxValue, -65000);
+        (state.Driver, state.Fraction) = (MotionDriver.ZeroG, (7, 7, 7));
         state.Lurch = new Lurch(-127, 127, ushort.MaxValue, Lurch.Total);
         state.Flow = new Flow(short.MinValue, short.MinValue, short.MinValue, short.MinValue, short.MinValue, short.MinValue, Flow.Period - 1, short.MinValue, short.MinValue, short.MinValue);
         MotionParams whole = MotionParams.DefaultRun with
         {
-            DriftX = -256, DriftY = -256, DriftZ = -256, GravityMask = MotionParams.GravityMaskAll, GravityX = 255, GravityY = 255, UnblockTicks = short.MaxValue, Passes = ushort.MaxValue,
+            DriftX = -short.MaxValue, DriftY = -short.MaxValue, DriftZ = -short.MaxValue, GravityMask = MotionParams.GravityMaskAll, GravityX = 255, GravityY = 255, UnblockTicks = short.MaxValue, Passes = ushort.MaxValue,
             MoveDelayTicks = short.MaxValue, IntentMoveDelayTicks = short.MaxValue, Pulling = long.MaxValue, TurnSeq = 255, Stagger = 255, Sway = 255, Tremor = 255,
         };
         var own = new OwnBlock { HasMotion = true, Motion = state, Params = whole };

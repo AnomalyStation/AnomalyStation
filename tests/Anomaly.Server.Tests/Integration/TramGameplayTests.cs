@@ -182,7 +182,7 @@ public class TramGameplayTests(ITestOutputHelper output)
         Assert.Contains(content.Walk(), n => n.Kind == UiKind.Section && n.Title == "Tram History");
         p.Session.UiClose(plaque.Window);
         using (w.World.Enter())
-            Waiting.NoSleep(me.forceMove(locate(66, 8, 2))); // beside its console
+            Waiting.NoSleep(me.forceMove(locate(65, 7, 2))); // at its console, on the wall over the bench
         w.Run(4);
 
         // the car's console: a platform's circle, then Send Tram

@@ -57,13 +57,13 @@ public class ZeroGReturnTests
         Assert.Equal(MotionDriver.ZeroG, w.ServerState(p).Driver);
         Assert.True(p.Session.Prediction.Weightless);
 
-        // A lit jetpack, the stabilizer off: a push north, then the drift carries the player through the doorway onto the floor.
+        // A lit jetpack, the stabilizer off: a thrust north, then the drift carries the player through the doorway onto the floor.
         ZeroGPredictionTests.SuitUp(w, p, me, out _, out long toggle, out _);
         ZeroGPredictionTests.ClickScreen(p, toggle);
         w.Run(Second, _ => p.Session.CameraFrame(RealHeadlessWorld.TickSeconds));
         p.Yaw = 0; // north
         p.Keys = MoveKeys.Forward;
-        w.Run(3, _ => p.Session.CameraFrame(RealHeadlessWorld.TickSeconds));
+        w.Run(12, _ => p.Session.CameraFrame(RealHeadlessWorld.TickSeconds));
         p.Keys = MoveKeys.None;
         for (int t = 0; t < 3 * Second && In(w, () => ((int)me.x, (int)me.y)) != floor; t++)
             w.Run(1, _ => p.Session.CameraFrame(RealHeadlessWorld.TickSeconds));

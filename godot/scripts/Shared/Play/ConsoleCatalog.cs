@@ -87,6 +87,7 @@ public static class ConsoleCatalog
         new("speedscale", ConsoleRoute.Dev, "speedscale F", "everyone's movement speed times F (up to 4)"),
         new("footstride", ConsoleRoute.Dev, "footstride run|walk TILES", "the tiles walked per footstep stride, a step every two (up to 4)"),
         new("movefeel", ConsoleRoute.Dev, "movefeel ACCEL DECEL BACK STRAFE", "ticks to full speed and to a stop (0 to 40), the speed lost going back and sideways (0 to 0.9); 0 0 0 0 is tg's"),
+        new("reach", ConsoleRoute.Dev, "reach METRES", "how far everybody's hand reaches from the eye, 1 to 6 (2 by default)"),
         new("minimapmobs", ConsoleRoute.Dev, "minimapmobs on|off", "the living mobs of your level on your minimap (players green, the rest red)"),
         new("autorespawn", ConsoleRoute.Dev, "autorespawn on|off [SECONDS]", "every dead player respawns after SECONDS (default 10) as a new crew member at a spawn point"),
         new("speed", ConsoleRoute.Dev, "speed WHO F", "one player's movement speed times F, over speedscale (up to 4)"),

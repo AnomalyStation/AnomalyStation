@@ -177,4 +177,8 @@ public enum MessageId : byte
     /// <summary>Version 125: <see cref="Anomaly.Protocol.EntityNamesMessage"/>: server to client, State channel (the keys and arguments behind the names that code
     /// made for things, after the tick's Delta when they change, for a client that shows another language).</summary>
     EntityNames = 51,
+
+    /// <summary>Version 138: <see cref="Anomaly.Protocol.GunReadyMessage"/>: server to client, State channel (what the next pull of the own gun's trigger does, after the
+    /// tick's Delta when it changes, for the own shot at the press).</summary>
+    GunReady = 52,
 }

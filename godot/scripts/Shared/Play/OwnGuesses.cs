@@ -63,6 +63,9 @@ public sealed class OwnGuesses
     /// <summary>Guesses not yet settled.</summary>
     public int Pending => _pending.Count;
 
+    /// <summary>The actions sent so far: the number of the last one (<see cref="OwnState.ActionsDone"/>).</summary>
+    public uint Actions => _actions;
+
     /// <summary>Guesses made so far, by what they were (for tests and the dev overlay).</summary>
     public int Made { get; private set; }
 

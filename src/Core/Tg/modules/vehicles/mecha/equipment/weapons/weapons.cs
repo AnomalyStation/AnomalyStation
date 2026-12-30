@@ -52,13 +52,17 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon : obj_item_mech
         if (!Dm.truthy(action_checks(target)))
             return FALSE;
 
-        /// Find our mecha, find the opposite direction. Used for kickback while the mecha is drifting in zero-g to launch us in this direction.
-        object newtonian_target = dir2angle(REVERSE_DIR(Dm.num(chassis.dir)));
+        // DEVIATION(DV2041): a held trigger goes on with the next burst as soon as the weapon is ready (set before the cooldown's own timer: of two in one tick the newer runs first)
+        bool bursts = projectiles_per_shot > 1 && projectile_delay > 0 && ClientSeam.HasAim(modifiers);
+        if (bursts && ClientSeam.HoldsTrigger(source.client))
+            _addtimer(Dm.@new<datum_callback>(this, nameof(next_burst), source), Dm.num(get_equip_cooldown(target)));
         object dot = await base.action(source, target, modifiers);//start the cooldown early because of sleeps
         for (int projectiles_to_shoot = 1; projectiles_to_shoot <= projectiles_per_shot; projectiles_to_shoot++)
         {
             if (Dm.truthy(energy_drain) && !chassis.has_charge(energy_drain))//in case we run out of energy mid-burst, such as emp
                 break;
+            if (bursts && projectiles_to_shoot > 1)
+                ClientSeam.FollowCrosshair(source, ref target, ref modifiers); // DEVIATION(DV2041)
             float spread = 0;
             if (Dm.truthy(variance))
             {
@@ -88,10 +92,23 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon : obj_item_mech
             await sleep(Math.Max(0, projectile_delay));
 
             if (Dm.truthy(kickback))
-                await chassis.newtonian_move(newtonian_target);
+                await LocomotionSeam.Kick(chassis, target, modifiers); // (tg: against the way that it faces)
         }
         chassis.log_message(Dm.text("[] fired [], targeting [].", key_name(source), this, target), LOG_ATTACK);
         return dot;
+    }
+
+    /// <summary>DEVIATION(DV2041): the next burst of a trigger that is still held, as another click at the crosshair would fire it.</summary>
+    [DmCallable]
+    public void next_burst(mob source)
+    {
+        atom target = null;
+        DmList modifiers = ClientSeam.NewestAim(source);
+        if (chassis == null || modifiers == null || !ClientSeam.HoldsTrigger(source.client))
+            return;
+        ClientSeam.FollowCrosshair(source, ref target, ref modifiers);
+        if (target != null)
+            chassis.on_mouseclick(source, target, modifiers);
     }
 }
 
@@ -294,7 +311,6 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launc
             return null;
         chassis.timer_cooldown_start(COOLDOWN_MECHA_EQUIPMENT(type), get_equip_cooldown(target));
         chassis.use_energy(energy_drain);
-        object newtonian_target = dir2angle(REVERSE_DIR(Dm.num(chassis.dir)));
         obj O = Dm.@new(projectile, chassis.loc) as obj;
         playsound(chassis, fire_sound, 50, TRUE);
         log_message(Dm.text("Launched a [] from [], targeting [].", O.name, name, target), LOG_MECHA);
@@ -304,7 +320,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launc
         await O.throw_at(target, missile_range, missile_speed, source, FALSE, diagonals_first: diags_first);
         await sleep(Math.Max(0, projectile_delay));
         if (Dm.truthy(kickback))
-            await chassis.newtonian_move(newtonian_target);
+            await LocomotionSeam.Kick(chassis, target, modifiers);
         return TRUE;
     }
 

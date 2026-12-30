@@ -12,6 +12,7 @@ namespace Anomaly.Core.Tg;
 // The syndicate campaign X2 (D316): the whole file (the ranged holoparasite's held fire), but the click catcher's turf under a screen
 // press or drag (parse_caught_click_modifiers, the 2D client's click catcher: the first-person client sends the world thing under the
 // crosshair, as the guns' full auto, fullauto.cs). The var block is generated.
+// DEVIATION(DV2040): as the guns' held fire, a player's creature fires along the crosshair whatever is under it; tg's sight check is for an unaimed press.
 
 /// Allows a mob to autofire by holding down the cursor
 // tg: code/datums/components/ranged_mob_full_auto.dm:5
@@ -81,7 +82,15 @@ public partial class datum_component_ranged_mob_full_auto : datum_component
             set_target(target_loc);
             target = target_loc; // So we keep firing on the emptied tile until we move our mouse and find a new target.
         }
-        if (Distances.Steps(living_parent, target) <= 0)
+        DmList modifiers = params2list(clicker?.mouseParams) as DmList;
+        if (ClientSeam.HasAim(modifiers))
+        {
+            // the click's own aim, which what the creature launches flies along (ClientSeam.ClickAim)
+            living_parent.dm_attack_modifiers = modifiers;
+            living_parent.dm_attack_target = target;
+            living_parent.dm_attack_tick = World.Current.Tick;
+        }
+        else if (Distances.Steps(living_parent, target) <= 0)
         {
             set_target(get_step(living_parent, living_parent.dir) as atom); // Shoot in the direction faced if the mouse is on the same tile as we are.
             target_loc = target as turf;
@@ -94,7 +103,7 @@ public partial class datum_component_ranged_mob_full_auto : datum_component
 
         living_parent.face_atom(target);
         next_shot_cooldown = world.time + Dm.num(autofire_shot_delay); // COOLDOWN_START (__DEFINES/cooldowns.dm:111), inline
-        await living_parent.RangedAttack(target);
+        await living_parent.RangedAttack(target, modifiers);
         return TRUE;
     }
 
@@ -194,9 +203,7 @@ public partial class datum_component_ranged_mob_full_auto : datum_component
             return;
         }
 
-        clicker.mouse_override_icon = Dm.resource("icons/effects/mouse_pointers/weapon_pointer.dmi");
-        clicker.mouse_pointer_icon = clicker.mouse_override_icon;
-
+        // DEVIATION(DV1341): tg's weapon pointer is not set, as in fullauto.cs
         START_PROCESSING(SSprojectiles, this);
         RegisterSignal(clicker, COMSIG_CLIENT_MOUSEUP, nameof(on_mouse_up));
         RegisterSignal(clicker, COMSIG_CLIENT_MOUSEDRAG, nameof(on_mouse_drag));
@@ -207,16 +214,12 @@ public partial class datum_component_ranged_mob_full_auto : datum_component
     [SignalHandler]
     public virtual void on_mouse_drag(client source = null, atom src_object = null, atom over_object = null, turf src_location = null, turf over_location = null, object src_control = null, object over_control = null, object @params = null)
     {
-        if (over_location != null)
-        {
-            set_target(over_object);
-            target_loc = get_turf(over_object) as turf;
-            return;
-        }
-
         //This happens when the mouse is over an inventory or screen object, or on entering deep darkness, for example.
-        // parse_caught_click_modifiers (:160-175): the 2D client's click catcher; the first-person client sends no drag over one (fullauto.cs)
-        Dm.NotTranslated("code/datums/components/ranged_mob_full_auto.dm:160", "on_mouse_drag: parse_caught_click_modifiers, the turf under a click catcher drag (the 2D client's click catcher)");
+        // parse_caught_click_modifiers (:160-175) is the 2D client's click catcher: the shots go on as they went (fullauto.cs)
+        if (over_location == null)
+            return;
+        set_target(over_object);
+        target_loc = get_turf(over_object) as turf;
     }
 
     /// When the mouse is released we should stop
@@ -246,7 +249,5 @@ public partial class datum_component_ranged_mob_full_auto : datum_component
         if (clicker == null)
             return;
         UnregisterSignal(clicker, Dm.list(COMSIG_CLIENT_MOUSEDRAG, COMSIG_CLIENT_MOUSEUP));
-        clicker.mouse_override_icon = null;
-        clicker.mouse_pointer_icon = null;
     }
 }

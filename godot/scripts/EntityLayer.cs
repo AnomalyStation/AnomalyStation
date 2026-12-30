@@ -122,6 +122,9 @@ public partial class EntityLayer : Node3D
     /// <summary>D176: the own mob's gun fired (tg's firing effect on the own mob), with the flash's colour: the first-person gun kicks and flashes (ViewModel).</summary>
     public Func<Color, ShotFlash> OwnFired { get; set; }
 
+    /// <summary>DV2044: whether a flash of the own gun that the server tells of was shown already, as the round was fired (<see cref="OwnFlash"/>).</summary>
+    public Func<bool> OwnFlashShown { get; set; }
+
     /// <summary>D285: where the own first-person gun's muzzle looks to be (ViewModel.TryMuzzle), false without one.</summary>
     public delegate bool MuzzleQuery(out Vector3 world);
 
@@ -1070,7 +1073,6 @@ public partial class EntityLayer : Node3D
     /// <summary>tg's hotspot, a burning tile (LINDA_fire.dm): drawn as burning air (<see cref="FireVolume"/>), not as its flat sprite.</summary>
     public const string HotspotType = StaticPropRule.HotspotType;
 
-    // Chooses and shows the picture of an entity; false when it has none (the placeholder stays).
     // How long a body would take to shrink to nothing where the ceiling is too low for it, seconds.
     private const double RoomSeconds = 0.6;
 
@@ -1088,6 +1090,7 @@ public partial class EntityLayer : Node3D
         return (Anomaly.Core.Tg.XenoSizes.Scale(e.Entity.TypePath) ?? e.Entity.MobDrawScale()) * e.Room;
     }
 
+    // Chooses and shows the picture of an entity; false when it has none (the placeholder stays).
     private bool UpdateVisual(Entry e, RenderPose pose, Vector3 position, double now, bool hasViewer, double viewerX, double viewerY)
     {
         if (e.Entity.TypePath == HotspotType)
@@ -2438,6 +2441,18 @@ public partial class EntityLayer : Node3D
         return left && !right;
     }
 
+    /// <summary>The own gun fires with a flash of this colour: the gun in hand kicks and flashes, and the flash lights the world for a moment, a little ahead of the shooter and below the eye.</summary>
+    public void OwnFlash(Color colour)
+    {
+        if (GetViewport()?.GetCamera3D() is not Camera3D camera)
+            return;
+        Vector3 eye = camera.GlobalPosition;
+        Remember(OwnFired?.Invoke(colour), eye);
+        (double aheadX, double aheadZ) = LookDown.Ahead(camera.GlobalBasis.X.X, camera.GlobalBasis.X.Z); // (the yaw's: T5a)
+        Vector3 lit = eye + new Vector3((float)aheadX, 0f, (float)aheadZ) * OwnFlashAhead + Vector3.Down * OwnFlashBelow;
+        Remember(ShotFlash.Spawn(this, lit, colour, 0f, OwnFlashRange, OwnFlashEnergy, OwnFlashSeconds), eye);
+    }
+
     // D176: the flash of a muzzle, a firing effect or an impact where it appears, if the viewer can see that tile.
     private void Flash(Entry e, ShotKind kind, AppearanceEntry root, Vector3 middle, Vector3 way, float length)
     {
@@ -2445,17 +2460,8 @@ public partial class EntityLayer : Node3D
         long host = e.Entity.VisHost;
         if (kind == ShotKind.Firing && host != 0 && host == _ownId)
         {
-            Camera3D camera = GetViewport()?.GetCamera3D();
-            Vector3 eye = camera?.GlobalPosition ?? e.Node.GlobalPosition;
-            Color fired = FiringColour(eye, e.ShotColour);
-            Remember(OwnFired?.Invoke(fired), eye);
-            // the owner (2026-11-20): the muzzle's flash lights the world for a moment, a little ahead of the shooter and below the eye
-            if (camera != null)
-            {
-                (double aheadX, double aheadZ) = LookDown.Ahead(camera.GlobalBasis.X.X, camera.GlobalBasis.X.Z); // (the yaw's: T5a)
-                Vector3 lit = eye + new Vector3((float)aheadX, 0f, (float)aheadZ) * OwnFlashAhead + Vector3.Down * OwnFlashBelow;
-                Remember(ShotFlash.Spawn(this, lit, fired, 0f, OwnFlashRange, OwnFlashEnergy, OwnFlashSeconds), eye);
-            }
+            if (OwnFlashShown?.Invoke() != true)
+                OwnFlash(FiringColour(GetViewport()?.GetCamera3D()?.GlobalPosition ?? e.Node.GlobalPosition, e.ShotColour));
             return;
         }
         if (InSight != null && !InSight(state.X, state.Y, state.Z))

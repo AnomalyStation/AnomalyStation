@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (M4c slice 6: the jetpack). The var block is generated (D111). One port proc of the locomotion bridge's
-// preview, preview_stabilize, follows the translated procs (see its comment).
+// The whole file (M4c slice 6: the jetpack). The var block is generated (D111). One port proc of the locomotion bridge,
+// preview_thrust, follows the translated procs (see its comment).
 
 // Welcome to the jetpack component
 // Apply this to something when you want it to be "like a jetpack"
@@ -126,7 +126,7 @@ public partial class datum_component_jetpack : datum_component
         RegisterSignal(new_user, COMSIG_MOVABLE_SPACEMOVE, nameof(stabilize__proc));
         if (Dm.truthy(effect_type))
             setup_trail(new_user);
-        new_user.inertia_move_multiplier_active /= Dm.num(drift_force); // lower multiplier = faster drifting
+        // DEVIATION(DV2046): no inertia_move_multiplier_active: its force is how hard it thrusts, not how fast its user drifts
         return null;
     }
 
@@ -145,7 +145,6 @@ public partial class datum_component_jetpack : datum_component
             COMSIG_MOVABLE_DRIFT_BLOCK_INPUT,
             COMSIG_MOVABLE_SPACEMOVE));
         QDEL_NULL(ref trail);
-        old_user.inertia_move_multiplier_active *= Dm.num(drift_force);
     }
 
     // tg: code/datums/components/jetpack.dm:131
@@ -238,26 +237,18 @@ public partial class datum_component_jetpack : datum_component
     }
 
     /**
-     * The port's own (the locomotion bridge's preview, LocomotionSeam.PreviewSpacemove): stabilize's answer to a player's
-     * own step (a movement direction, not continuous) without its side effect. tg's check_on_move.Invoke(FALSE) is the
-     * jetpack's allow_thrust with use_fuel FALSE, which still turns the jetpack off when the gas has run out; the preview
-     * asks obj_item_tank_jetpack.preview_thrust instead, which only reads; the implantable thrusters' own preview
-     * (augments_chest.cs) and the MODsuit ion jetpack module's (modules_general.cs, gaps MO1) likewise. Another check_on_move
-     * (the wings: not on Meta's path) answers no. With <paramref name="continuous"/> it answers a drift's continuous move
-     * (newtonian_move's), which only the stabilizers stop.
+     * The port's own (LocomotionSeam.JetOf): whether it is lit and has what it needs to thrust, without the side effects of
+     * check_on_move.Invoke(FALSE): the jetpack's allow_thrust turns the jetpack off when the gas has run out, the boots' and
+     * the wings' can_fly tells its user why not. Each has a check of its own that only reads.
      */
-    internal bool preview_stabilize(bool continuous = false)
+    internal bool preview_thrust() => Dm.truthy(active) && check_on_move?.@object switch
     {
-        if (!Dm.truthy(active) || check_on_move == null || (continuous && !Dm.truthy(stabilize)))
-            return false;
-        if (check_on_move.@object is obj_item_tank_jetpack jetpack && Dm.eq(check_on_move.@delegate, nameof(obj_item_tank_jetpack.allow_thrust)))
-            return jetpack.preview_thrust(check_on_move.arguments?[1]);
-        // gaps package P6: the implantable thrusters' allow_thrust, read through its own preview
-        if (check_on_move.@object is obj_item_organ_cyberimp_chest_thrusters thrusters && Dm.eq(check_on_move.@delegate, nameof(obj_item_organ_cyberimp_chest_thrusters.allow_thrust)))
-            return thrusters.preview_thrust(check_on_move.arguments?[1]);
-        // gaps MO1: the MODsuit ion jetpack module's allow_thrust, read through its own preview (check_power only)
-        if (check_on_move.@object is obj_item_mod_module_jetpack modjet && Dm.eq(check_on_move.@delegate, nameof(obj_item_mod_module_jetpack.allow_thrust)))
-            return modjet.preview_thrust();
-        return false;
-    }
+        obj_item_tank_jetpack jetpack => jetpack.preview_thrust(check_on_move.arguments?[1]),
+        obj_item_organ_cyberimp_chest_thrusters thrusters => thrusters.preview_thrust(check_on_move.arguments?[1]),
+        obj_item_mod_module_jetpack module => module.preview_thrust(),
+        obj_item_organ_wings wings => Dm.truthy(Dm.eq(check_on_move.@delegate, nameof(wings.allow_flight)) ? wings.allow_flight() : wings.dm_can_fly(quiet: true)),
+        datum_action_item_action_toggle_flight boots => Dm.truthy(boots.dm_can_fly(quiet: true)),
+        obj_item_mob_holder_purple_raptor raptor => Dm.truthy(raptor.check_flight()),
+        _ => false,
+    };
 }

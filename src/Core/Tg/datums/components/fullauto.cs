@@ -14,6 +14,10 @@ namespace Anomaly.Core.Tg;
 // (DV94), so every burst shot is aimed by the camera. The clickcatcher branches (a press on the click catcher or the HUD) are the 2D client's:
 // the first-person client sends the thing under the crosshair, never a catcher. The var block is generated (D111).
 
+// DEVIATION(DV2040): held fire goes along the crosshair, whatever is or is not under it. tg asks before each shot whether the clicked thing sees the
+// shooter from 7 tiles off, does not autofire at what is in reach, and ends the fire when the gun is still in its fire delay; with a camera's aim none
+// of that stops it. Without an aim (no player's camera) tg's rules stand.
+
 // tg: code/datums/components/fullauto.dm:1  #define AUTOFIRE_MOUSEUP 0 (file-local)
 // tg: code/datums/components/fullauto.dm:2  #define AUTOFIRE_MOUSEDOWN 1 (file-local)
 
@@ -177,7 +181,9 @@ public partial class datum_component_automatic_fire : datum_component
             return;
         if (!isturf(source.mob.loc)) //No firing inside lockers and stuff.
             return;
-        if (Reach.IsNear(source.mob, _target)) //Adjacent clicking.
+        bool aimed = ClientSeam.HasAim(modifiers as DmList);
+        bool near = Reach.IsNear(source.mob, _target);
+        if (near && !aimed) //Adjacent clicking.
             return;
 
         if (location == null || istype(_target, typeof(atom_movable_screen))) //Clicking on a screen object.
@@ -193,6 +199,15 @@ public partial class datum_component_automatic_fire : datum_component
         if (Dm.truthy(Dm.bitand(!Dm.truthy(_listen_lookup?[COMSIG_AUTOFIRE_ONMOUSEDOWN]) ? (object)NONE : _SendSignal(COMSIG_AUTOFIRE_ONMOUSEDOWN, Dm.list(this, source, _target, location, control, @params)), COMPONENT_AUTOFIRE_ONMOUSEDOWN_BYPASS)))
             return;
 
+        // In reach the press is the click's first, as in tg: a table, a recharger or a bag may take the gun. Once it fires the gun (fire_gun), held_press goes on.
+        // Not so within the click delay of the last round: that click is dropped, so nothing else can take the press.
+        if (near && !(Dm.gt(source.mob.next_move, world.time) && world.time < next_shot_cd + CLICK_CD_RANGE))
+        {
+            await_mouse_up();
+            source.click_intercept_time = 0; //The last press's release, if it came in this tick, must not drop this one's click.
+            return;
+        }
+
         source.click_intercept_time = world.time; //From this point onwards Click() will no longer be triggered.
 
         if (autofire_stat == (AUTOFIRE_STAT_IDLE))
@@ -206,26 +221,44 @@ public partial class datum_component_automatic_fire : datum_component
         Waiting.Detach(start_autofiring());
     }
 
-    //Dakka-dakka
-    // tg: code/datums/components/fullauto.dm:162
-    public virtual async DmTask start_autofiring()
+    /// <summary>
+    /// The gun's own click (<c>fire_gun</c>, which asked all that <c>on_autofire_start</c> asks) is about to fire at <paramref name="_target"/>: with the trigger
+    /// still held on it the automatic fire takes over from this shot on. False when it is not held: the gun fires its one round.
+    /// </summary>
+    public bool held_press(atom _target, object @params)
     {
-        if (autofire_stat == AUTOFIRE_STAT_FIRING)
-            return;
-        autofire_stat = AUTOFIRE_STAT_FIRING;
+        if (mouse_status != AUTOFIRE_MOUSEDOWN || autofire_stat != AUTOFIRE_STAT_ALERT)
+            return false;
+        target = _target;
+        target_loc = get_turf(target);
+        mouse_parameters = @params;
+        Waiting.Detach(start_autofiring(asked: true));
+        return true;
+    }
 
-        clicker.mouse_override_icon = Dm.resource("icons/effects/mouse_pointers/weapon_pointer.dmi");
-        clicker.mouse_pointer_icon = clicker.mouse_override_icon;
-
+    private void await_mouse_up()
+    {
         if (mouse_status == AUTOFIRE_MOUSEUP) //See mouse_status definition for the reason for this.
         {
             RegisterSignal(clicker, COMSIG_CLIENT_MOUSEUP, nameof(on_mouse_up));
             mouse_status = AUTOFIRE_MOUSEDOWN;
         }
+    }
+
+    //Dakka-dakka
+    // tg: code/datums/components/fullauto.dm:162
+    public virtual async DmTask start_autofiring(bool asked = false)
+    {
+        if (autofire_stat == AUTOFIRE_STAT_FIRING)
+            return;
+        autofire_stat = AUTOFIRE_STAT_FIRING;
+
+        // DEVIATION(DV1341): tg's weapon pointer (weapon_pointer.dmi) is not set: the crosshair and the gun's sight stay as they are while it fires
+        await_mouse_up();
 
         RegisterSignal(shooter, COMSIG_MOB_SWAP_HANDS, nameof(stop_autofiring));
 
-        if (isgun(parent))
+        if (!asked && isgun(parent))
         {
             obj_item_gun shoota = parent as obj_item_gun;
             if (!Dm.truthy(await shoota.on_autofire_start(shooter))) //This is needed because the minigun has a do_after before firing and signals are async.
@@ -267,11 +300,7 @@ public partial class datum_component_automatic_fire : datum_component
         STOP_PROCESSING(SSprojectiles, this);
         autofire_stat = AUTOFIRE_STAT_ALERT;
         if (clicker != null)
-        {
-            clicker.mouse_override_icon = null;
-            clicker.mouse_pointer_icon = clicker.mouse_override_icon;
             UnregisterSignal(clicker, COMSIG_CLIENT_MOUSEDRAG);
-        }
         if (!QDELETED(shooter))
             UnregisterSignal(shooter, COMSIG_MOB_SWAP_HANDS);
         target = null;
@@ -288,9 +317,8 @@ public partial class datum_component_automatic_fire : datum_component
     {
         if (over_location == null) //This happens when the mouse is over an inventory or screen object, or on entering deep darkness, for example.
         {
-            // The first-person client sends no drag over a click catcher: an inventory or screen object under the mouse is not
-            // the world (parse_caught_click_modifiers is the 2D client's, see on_mouse_down).
-            Dm.NotTranslated("code/__HELPERS/turfs.dm:264", "on_mouse_drag: parse_caught_click_modifiers, the turf under a click catcher drag (the 2D client's click catcher; the first-person client sends the world thing under the crosshair)");
+            // tg asks its click catcher for the turf there (parse_caught_click_modifiers), which the first-person client has not: while a window has the pointer
+            // the shots go on as they went
             return;
         }
         target = over_object;
@@ -305,16 +333,20 @@ public partial class datum_component_automatic_fire : datum_component
             return false;
         if (!(next_shot_cd <= world.time)) // !COOLDOWN_FINISHED (__DEFINES/cooldowns.dm:113), inline (rules 11.1 (a))
             return true;
+        if (parent is obj_item_gun gun && Dm.truthy(gun.fire_cd))
+            return true; // DEVIATION(DV2040): still in its fire delay: the round waits for it (tg ends the held fire)
         if (QDELETED(target) || get_turf(target) != target_loc) //Target moved or got destroyed since we last aimed.
             target = target_loc; //So we keep firing on the emptied tile until we move our mouse and find a new target.
-        if (Distances.Steps(shooter, target) <= 0)
+        if (ClientSeam.HasAim(params2list(mouse_parameters) as DmList))
+        {
+            // DEVIATION(DV2040): the shot flies the crosshair's line, so nothing about the target can stop it
+        }
+        else if (Distances.Steps(shooter, target) <= 0)
         {
             target = get_step(shooter, Dm.num(shooter.dir)) as atom; //Shoot in the direction faced if the mouse is on the same tile as we are.
             target_loc = target as turf;
         }
-        // DEVIATION(DV393): a target on another level is never in BYOND's view, so held full auto did not fire up or down through open
-        // space; the sight check is tg's on the shooter's own level only (the server took the target as in the 3D view, InViewOf).
-        else if (Dm.eq(get_turf(shooter)?.z, get_turf(target)?.z) && !(Dm.truthy(Dm.@in(shooter, viewers(DEFAULT_SIGHT_DISTANCE, target))) || Dm.truthy(in_range(target, shooter)))) // CAN_THEY_SEE (__HELPERS/view.dm:45)
+        else if (!(Dm.truthy(Dm.@in(shooter, viewers(DEFAULT_SIGHT_DISTANCE, target))) || Dm.truthy(in_range(target, shooter)))) // CAN_THEY_SEE (__HELPERS/view.dm:45)
         {
             stop_autofiring(); //Elvis has left the building.
             return false;

@@ -47,6 +47,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - Without gravity, on a jetpack, on wings, as a ghost or as the AI you fly where you look, from floor to floor like a free camera.
 - Space flies straight up and Ctrl straight down; the separate keys for changing the level are gone.
 - Pushing off without gravity sends you where you look, and throwing, shooting or spraying pushes you straight back, up and down too.
+- Without gravity pushes add up, for things too: each shot makes you drift a little faster, and it takes as much to stop you.
+- A jetpack takes about a second to reach full speed and as long to stop; with the stabilizers on it brakes by itself when you let go.
 - What you throw without gravity flies straight where you look, up and down and from floor to floor, until it meets something.
 - A black hole pulls straight toward itself from any floor once nothing lies in between, and wind blows through openings between floors.
 - Flying creatures come at you from above and below, through shafts, broken floors and open space.
@@ -55,6 +57,14 @@ client's top-right corner, in its window title and in the first line of the serv
 - People on another floor are seen and heard through a hole or past a floor's edge, and turrets and creatures there shoot through it.
 - Shocks, EMPs, radiation and auras that pass walls reach the floors above and below too.
 - Telekinesis takes hold of things on other floors.
+- A loaded gun fires on every press along the crosshair, however far: at a distant wall, into space, down a hole or at your feet.
+- Holding the trigger keeps automatic and burst guns firing wherever you turn, and every round goes where the crosshair is now.
+- Your own shots flash, kick and sound the moment you press the trigger, however high your ping is.
+- The crosshair no longer turns into a red sight while an automatic gun fires.
+- In combat mode a gun shoots whatever is within reach instead of being laid on it or opening it.
+- Exosuit weapons, flamethrowers and pneumatic cannons fire at a wall or the floor right before you too.
+- Fireballs and other aimed spells, suit modules, laser eyes and manned turrets hit where the crosshair points, at any distance.
+- Spray bottles work in space and on a wall right before you.
 - Space helmets and sealed MODsuit helmets show their rim around the first-person view; it slides down when put on and up when taken off.
 - A lowered welding mask shows its window frame around the view, in pixel art like the space helmet's rim.
 - A welding mask and other things that darken the view darken what you hold only half as much.

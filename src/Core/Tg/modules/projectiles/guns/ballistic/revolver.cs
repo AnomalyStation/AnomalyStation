@@ -283,7 +283,7 @@ public partial class obj_item_gun_ballistic_revolver_russian : obj_item_gun_ball
     public override async DmTask<object> try_fire_gun(atom target = null, mob_living user = null, object @params = null)
     {
         if (Dm.truthy(user.combat_mode))
-            return FALSE; // melee attack
+            return ITEM_INTERACT_SKIP_TO_ATTACK; // melee attack; tg: FALSE, which an aiming player's gun takes for a shot not fired (DV413)
         if (target != user)
         {
             await shoot_with_empty_chamber(user);

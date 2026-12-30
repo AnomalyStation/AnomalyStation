@@ -187,6 +187,9 @@ public interface IWorldFeed
     /// <summary>Protocol version 92 (DV96): how many times the own shots' hit count changed since the join (each change is a hit marker).</summary>
     int GunSightHits => 0;
 
+    /// <summary>Protocol version 138 (DV2044): what the next pull of the own trigger does, as the server last told; <see cref="GunReadyMessage.None"/> when it does nothing certain.</summary>
+    GunReadyMessage GunReady => GunReadyMessage.None;
+
     /// <summary>Protocol version 111: tg's <c>client.mouse_pointer_icon</c> the server last sent (an icon file's path), empty for none.</summary>
     string PointerIcon => string.Empty;
 

@@ -125,7 +125,7 @@ public class FakeFeedTests
     {
         var feed = new FakeFeed("Tester", bots: 0);
         var rig = new PlayRig(feed);
-        rig.Run(0.5);
+        rig.Run(2.0); // (its clock runs a little fast until its frames come in time)
         Assert.True(rig.Session.Predicting);
         (float x0, float y0, _) = rig.Session.Prediction.RenderPosition();
         rig.Keys = MoveKeys.Forward; // facing north: north

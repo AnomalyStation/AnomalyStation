@@ -125,7 +125,10 @@ public partial class datum_action_item_action_toggle_flight : datum_action_item_
 
     /// Largely lifted off of wing's can_fly proc, tailored to the jet boots functionality.
     // tg: code/datums/actions/items/flight.dm:98
-    public virtual object can_fly()
+    public virtual object can_fly() => dm_can_fly(quiet: false);
+
+    // can_fly; quiet: it does not tell the owner why not
+    internal object dm_can_fly(bool quiet)
     {
         var human = owner as mob_living_carbon_human;
         if (IS_UNCONSCIOUS_OR_CRIT(human) || Dm.eq(human.body_position, LYING_DOWN) || human.client == null)
@@ -135,13 +138,15 @@ public partial class datum_action_item_action_toggle_flight : datum_action_item_
             return FALSE;
         if (human.get_item_by_slot(ITEM_SLOT_LEGCUFFED) != null)
         {
-            to_chat(human, span_warning(I18n.T(Tx.your_legs_are_bound_free_yourself_first)));
+            if (!quiet)
+                to_chat(human, span_warning(I18n.T(Tx.your_legs_are_bound_free_yourself_first)));
             return FALSE;
         }
         var environment = Waiting.NoSleep(location.return_air()) as datum_gas_mixture;
         if (Dm.num(environment?.return_pressure()) < HAZARD_LOW_PRESSURE + 10)
         {
-            to_chat(human, span_warning(I18n.T(Tx.the_atmosphere_is_too_thin_for_you)));
+            if (!quiet)
+                to_chat(human, span_warning(I18n.T(Tx.the_atmosphere_is_too_thin_for_you)));
             return FALSE;
         }
         return TRUE;

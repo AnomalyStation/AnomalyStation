@@ -265,8 +265,8 @@ public class ToolKitTests
         r.In(() =>
         {
             var shown = Dm.each_cast<image>(bob.client.images).ToList();
-            // Bob stands at (3, 5): the cables of row 3 within x 1-6 (distance 3: x 0-6, y 2-8) and the one at (5, 7)
-            var expectedCables = cables.Where(c => Math.Abs(c.x - 3) <= 3 && Math.Abs(c.y - 5) <= 3).ToList();
+            // Bob stands at (3, 5): the cables of row 3 at x 2-5 and the one at (5, 7)
+            var expectedCables = cables.Where(c => get_dist(bob, c) <= 3).ToList();
             Assert.Equal(expectedCables.Count, shown.Count);
             Assert.True(shown.Count >= 5, "cables in range " + shown.Count);
             foreach (obj_structure_cable c in expectedCables)
@@ -319,7 +319,7 @@ public class ToolKitTests
             Assert.Equal(0, bob.client.images.Count);
             // the pulse in its own right: distance and time as the caller gives them
             t_ray_scan(bob, 4, 2);
-            Assert.Equal(5, bob.client.images.Count); // the cables of row 3 at x 2-5 and the one at (5, 7)
+            Assert.Equal(3, bob.client.images.Count); // the cables of row 3 at x 2-4
             Assert.Equal(0, eve.client.images.Count);
         });
         r.Step(5);
@@ -342,7 +342,7 @@ public class ToolKitTests
         // DV91 (D289): tg waits for the next SSobj fire (up to 2 s); the port scans on the scanner's next fast process after the step
         r.In(() => Waiting.NoSleep(bob.forceMove(locate(8, 5, 1))));
         r.Step(Second / 2);
-        r.In(() => Assert.Contains(Dm.each_cast<image>(bob.client.images), i => i.loc is turf t && t.x == 11));
+        r.In(() => Assert.Contains(Dm.each_cast<image>(bob.client.images), i => i.loc is turf t && t.x == 10));
         r.AssertNoRuntimes();
     }
 

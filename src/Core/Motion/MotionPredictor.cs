@@ -313,12 +313,23 @@ public sealed class MotionPredictor
         events.Drifting |= driftedBefore;
         if (now.NoClip || before.Slide.Active || state.Slide.Active)
             return known;
+        bool jets = MotionStep.Jets(in before, in now);
+        if (jets || known.Jet.Thrust > 0 && before is { Driver: MotionDriver.Grounded, Flow.Active: false } && WeightAt(in known, state.TileX, state.TileY) == false)
+        {
+            bool halts = jets && (WeightAt(in known, state.TileX, state.TileY) == true
+                || known.HaltsAtHandhold && !known.Jet.Steadies && frame is { MoveX: 0, MoveY: 0, MoveZ: 0 } && InReach(in state, view));
+            (short x, short y, short z) = halts ? default : jets ? MotionStep.DriftAfter(in before, in state, in now, view.LevelHeight) : MotionStep.DriftOnFrom(in before, in state, view.LevelHeight);
+            return known with { DriftX = x, DriftY = y, DriftZ = z };
+        }
         return drifted ? AfterDrift(in before, in state, in known, events, first, frame.Seq, view) : AfterPush(in before, in state, in frame, in known, in now, view);
     }
 
     /// <summary>What <paramref name="frame"/> steps by where the capsule is: <paramref name="parameters"/>, the newest known, with all that the client can tell itself.</summary>
     public MotionParams ParamsOf(ref MotionState state, in MotionInput frame, in MotionParams parameters, ICollisionView view)
-        => SpaceGateOf(in state, in frame, InGravityOf(ref state, IntentAt(frame.Seq, UnblockedAt(frame.Seq, in parameters))), view);
+    {
+        MotionParams here = SpaceGateOf(in state, in frame, InGravityOf(ref state, IntentAt(frame.Seq, UnblockedAt(frame.Seq, in parameters))), view);
+        return MotionStep.Jets(in state, in here) ? MotionStep.Jetting(in frame, in here) : here;
+    }
 
     private readonly MotionEvents _replayEvents = new();
 
@@ -438,9 +449,9 @@ public sealed class MotionPredictor
                 return known with { DriftX = 0, DriftY = 0, DriftZ = 0 };
         if (before.Flow.Active || !(WeightAt(in known, after.TileX, after.TileY) == true || known.HaltsAtHandhold && InReach(in after, view)))
             return known;
-        double speed = Length(known.DriftX, known.DriftY, known.DriftZ), push = known.InertiaTilesPerTick * MotionMath.SubunitsPerTile;
-        if (Math.Abs(speed - push) < 1)
-            speed = push; // (its parts are whole subunits)
+        double speed = Length(known.DriftX, known.DriftY, known.DriftZ) / Flow.Unit, push = known.InertiaTilesPerTick * MotionMath.SubunitsPerTile;
+        if (speed < push + 1)
+            speed = push; // (a slower drift holds one up no longer than a step's; its parts are rounded)
         long block = (long)Math.Ceiling(MotionMath.SubunitsPerTile / speed - 1e-6) + (long)Math.Round(1 / MotionMath.TickDeciseconds);
         return known with { DriftX = 0, DriftY = 0, DriftZ = 0, CanMove = false, UnblockTicks = (short)Math.Clamp(seq - _ackedSeq + block, 1, short.MaxValue) };
     }
@@ -463,7 +474,7 @@ public sealed class MotionPredictor
         double length = Length(dx, dy, dz);
         if (!pushes || length == 0)
             return known;
-        double speed = known.HaltsAtHandhold && InReach(in after, view) ? 0 : known.InertiaTilesPerTick * MotionMath.SubunitsPerTile / length;
+        double speed = known.HaltsAtHandhold && InReach(in after, view) ? 0 : known.InertiaTilesPerTick * MotionMath.SubunitsPerTile * Flow.Unit / length;
         return known with { DriftX = (short)Math.Round(dx * speed), DriftY = (short)Math.Round(dy * speed), DriftZ = (short)Math.Round(dz * speed) };
     }
 
@@ -522,7 +533,8 @@ public sealed class MotionPredictor
     // (not the flow: a knot the server has just set is news, and moves nothing yet)
     private static bool SameBits(in MotionState a, in MotionState b)
         => a.X == b.X && a.Y == b.Y && a.Z == b.Z && a.Yaw == b.Yaw && a.Posture == b.Posture && a.Driver == b.Driver
-           && a.Slide == b.Slide && a.Lurch == b.Lurch && a.PressTimer == b.PressTimer && a.VelX == b.VelX && a.VelY == b.VelY && a.Height == b.Height && a.VelH == b.VelH;
+           && a.Slide == b.Slide && a.Lurch == b.Lurch && a.PressTimer == b.PressTimer && a.VelX == b.VelX && a.VelY == b.VelY && a.Height == b.Height && a.VelH == b.VelH
+           && a.Fraction == b.Fraction;
 }
 
 /// <summary>

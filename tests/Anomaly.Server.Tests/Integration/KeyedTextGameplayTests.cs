@@ -338,7 +338,7 @@ public class KeyedTextGameplayTests
         });
         obj_item_clothing_shoes shoes = Make(at => Dm.@new<obj_item_clothing_shoes_sneakers_black>(at));
         obj_item_clothing_under brown = Make(at => Dm.@new<obj_item_clothing_under_color_brown>(at));
-        obj_machinery_chem_master machine = Make(at => Dm.@new<obj_machinery_chem_master>(at));
+        obj_machinery_chem_master machine = Make(_ => Dm.@new<obj_machinery_chem_master>(Builtins.get_step(b, 4))); // (beside them, since it is solid)
         obj_item_screwdriver renamed = Make(at => Dm.@new<obj_item_screwdriver>(at));
         renamed.name = new string("brown jumpsuit"); // what a player typed
 
@@ -452,6 +452,7 @@ public class KeyedTextGameplayTests
             made.update_name();
             return made;
         });
+        w.Run(2); // (until she sees it)
         Assert.True(alice.Session.Hover(new ClickTarget(TargetKind.Entity, In(w, () => pool.dm_id), 0, 0, 0, 16, 16), w.Now));
         w.Run(Second);
         Assert.Equal("pool of blood", hover.Name);

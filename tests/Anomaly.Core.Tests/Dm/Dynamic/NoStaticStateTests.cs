@@ -37,6 +37,10 @@ public class NoStaticStateTests
         (typeof(VerbPaths), "s_declared"),
         // DV723: whether an item type has an interface of its own for the use in hand, computed from the types alone
         (typeof(ClientSeam), "OwnInterfaces"),
+        // a turf type's kind, a thing type's path and whether a type has a rule of its own for who passes it, computed from the types alone
+        (typeof(AtomShapes), "Kinds"),
+        (typeof(AtomShapes), "Paths"),
+        (typeof(LocomotionSeam.CreatureView), "OwnRule"),
         // one immutable resource per file path and one rendered text per literal template: keyed by the code's own literals, no world state
         (typeof(Dm), "s_resources"),
         (typeof(Dm), "s_literalTexts"),

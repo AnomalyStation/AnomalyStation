@@ -58,7 +58,7 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack : datu
         if (speed_multiplier is not float)
             speed_multiplier = projectile_speed_multiplier;
         our_projectile.speed = Dm.num(our_projectile.speed) * Dm.num(speed_multiplier);
-        Waiting.NoSleep(our_projectile.aim_projectile(endloc, startloc, null, Dm.num(projectile_spread)));
+        Waiting.NoSleep(our_projectile.aim_projectile(endloc, startloc, ClientSeam.ClickAim(firer, target), Dm.num(projectile_spread))); // DEVIATION(DV2042)
         our_projectile.firer = firer;
         if (target != null)
             our_projectile.original = target;

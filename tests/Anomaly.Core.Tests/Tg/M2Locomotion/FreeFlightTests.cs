@@ -15,7 +15,7 @@ namespace Anomaly.Core.Tests.Tg.M2Locomotion;
 /// Bodies that fly, ghosts and eyes, on a station of three levels with a shaft through its middle (docs/ai/specs/real-3d.md, 5.7): they get from level to level by moving
 /// there, each level tg's own move (its zMove), and a drift goes up and down as well as along.
 /// </summary>
-public class FreeFlightTests
+public partial class FreeFlightTests
 {
     private const int C = MotionMath.SubunitsPerTile, Level = WalkTile.Full, Ceiling = Level - MotionStep.BodyHeight;
 
@@ -556,7 +556,7 @@ public class FreeFlightTests
         Fly(r, bob, 0, 0, -127, 3, 130);
         List<MotionState> still = Fly(r, bob, 0, 0, 0, 15, 130);
         if (stabilizers)
-            Assert.Equal(High(still[1]), High(still[^1]));
+            Assert.Equal(High(still[3]), High(still[^1])); // (it brakes for as long as it thrust)
         else
             Assert.True(High(still[^1]) < High(still[1]));
         r.AssertNoRuntimes();

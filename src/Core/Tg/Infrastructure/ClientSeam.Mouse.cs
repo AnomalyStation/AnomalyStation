@@ -43,6 +43,75 @@ public static partial class ClientSeam
     public static bool HasAim(DmList modifiers) => modifiers != null && modifiers[AIM_PARAM] is string;
 
     /// <summary>
+    /// DEVIATION(DV2042): the params of the click that <paramref name="clicker"/> is making now on <paramref name="target"/>, when they hold the camera's aim, for the
+    /// projectiles that tg launches without them (a spell, a suit module, a creature's spit, a blown kiss); else null.
+    /// </summary>
+    public static DmList ClickAim(object clicker, atom target)
+        => clicker is mob { client: not null } user && user.dm_attack_target == target && user.dm_attack_tick == World.Current.Tick && HasAim(user.dm_attack_modifiers) ? user.dm_attack_modifiers : null;
+
+    /// <summary>
+    /// DEVIATION(DV2040): what an aimed shot is fired at: <paramref name="target"/>, or a floor along the crosshair when that is gone by now (tg fires at nothing that is
+    /// gone). The shot flies the aim's line either way.
+    /// </summary>
+    public static atom AimedAt(atom target, atom shooter, object @params)
+        => (target == null || target.gc_destroyed != null) && TryReadAim(Dm.params2list(@params), out _, out _, out _, out double yaw, out _) ? TurfAlong(shooter, yaw) : target;
+
+    /// <summary>A floor well out of reach along <paramref name="yawDegrees"/> (clockwise from north), within the map.</summary>
+    public static turf TurfAlong(atom from, double yawDegrees)
+    {
+        const double tiles = 7;
+        if (GlobalProcs.get_turf(from) is not turf here)
+            return null;
+        double yaw = yawDegrees * Math.PI / 180;
+        return Builtins.locate((float)Math.Clamp(Math.Round(Dm.num(here.x) + tiles * Math.Sin(yaw)), 1, Dm.num(Dm.world.maxx)),
+            (float)Math.Clamp(Math.Round(Dm.num(here.y) + tiles * Math.Cos(yaw)), 1, Dm.num(Dm.world.maxy)), here.z);
+    }
+
+    /// <summary>The newest aim of the player's camera (its last press, drag, click or release) as a click's modifiers, or null.</summary>
+    public static DmList NewestAim(mob shooter) => shooter?.client is client player && Dm.params2list(player.mouseParams) is DmList held && HasAim(held) ? held : null;
+
+    /// <summary>
+    /// DEVIATION(DV2041): where the crosshair of a shooter is now, for what goes on firing after its press (a burst's later rounds): the newest aim of the player's
+    /// mouse and what is under it, instead of the press's. Nothing changes for a shot without a camera's aim.
+    /// </summary>
+    public static void FollowCrosshair(mob shooter, ref atom target, ref object @params)
+    {
+        if (!HasAim(Dm.params2list(@params)) || NewestAim(shooter) == null)
+            return;
+        @params = shooter.client.mouseParams;
+        target = AimedAt(shooter.client.mouse_object_ref?.resolve() as atom ?? target, shooter, @params);
+    }
+
+    /// <summary>The same for a shot that keeps its click's modifiers.</summary>
+    public static void FollowCrosshair(mob shooter, ref atom target, ref DmList modifiers)
+    {
+        if (!HasAim(modifiers) || NewestAim(shooter) is not DmList now)
+            return;
+        modifiers = now;
+        target = AimedAt(shooter.client.mouse_object_ref?.resolve() as atom ?? target, shooter, shooter.client.mouseParams);
+    }
+
+    /// <summary>
+    /// DEVIATION(DV2040): whether a launcher that tg fires only at what is out of reach fires at <paramref name="target"/> in reach: a camera's crosshair is on the floor or a
+    /// wall close by all the time. A thing is fired at in combat mode only (otherwise a table or a bag takes what is used on it), and somebody in reach is hit with it, as in tg.
+    /// </summary>
+    public static bool FiresNear(atom target, mob_living user, DmList modifiers)
+        => HasAim(modifiers) && (target is turf || target is not mob && Dm.truthy(user.combat_mode));
+
+    /// <summary>Whether the player holds the trigger: the left button is down over the world.</summary>
+    public static bool HoldsTrigger(client player)
+        => player?.dm_mouse_down != null && Dm.params2list(player.mouseParams) is DmList held && HasAim(held) && !Dm.truthy(held[Defines.MIDDLE_CLICK]);
+
+    // tg keeps the newest drag's params and thing (/client/MouseDrag); a press, its click and its release that hold the camera's aim are kept the same way
+    private static void KeepAim(client player, atom over, string @params)
+    {
+        if (@params == null || !@params.Contains(AIM_PARAM))
+            return;
+        player.mouseParams = @params;
+        player.mouse_object_ref = GlobalProcs.WEAKREF(over) as datum_weakref;
+    }
+
+    /// <summary>
     /// Reads <see cref="AIM_PARAM"/> from tg's modifiers list (<c>params2list</c> of the click params); false when the key is absent or does not
     /// hold five finite numbers with the pitch within a quarter turn.
     /// </summary>
@@ -76,6 +145,7 @@ public static partial class ClientSeam
         if (!player.dm_connected || player.gc_destroyed != null)
             return;
         player.dm_mouse_down = player.dm_mouse_held_over = target;
+        KeepAim(player, target, @params);
         DevCommands.KeepLoaded(player.mob); // DEVIATION(DV2043): the infinite ammo switch
         if (target == null || target.gc_destroyed != null)
             return;
@@ -114,6 +184,7 @@ public static partial class ClientSeam
         if (target != null && target.gc_destroyed != null)
             target = null;
         player.dm_mouse_down = player.dm_mouse_held_over = null;
+        KeepAim(player, target, @params);
         WithUsr(player, () => player.MouseUp(target, target == null ? null : LocationOf(player, target), Defines.SKIN_MAPWINDOW_MAP, @params));
         player.drag_start = 0;
         player.drag_details = null;

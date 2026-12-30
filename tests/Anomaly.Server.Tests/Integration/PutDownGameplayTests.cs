@@ -65,13 +65,13 @@ public class PutDownGameplayTests
     public void OnTheFloorInReachTheWrenchLiesWhereTheCrosshairIs()
     {
         using var r = new Room(11);
-        Assert.True(r.Alice.Session.PutDown(new ClickTarget(TargetKind.Turf, 0, 3, 4, 2, 16, 16), r.AimAt(3.25, 4.3, 0)));
+        Assert.True(r.Alice.Session.PutDown(new ClickTarget(TargetKind.Turf, 0, 3, 4, 2, 16, 16), r.AimAt(2.6, 4.3, 0)));
         r.W.Run(5);
         using (r.W.World.Enter())
         {
             Assert.Null(r.Mob.get_active_held_item());
             Assert.Same(locate(3, 4, 2), r.Wrench.loc);
-            Assert.InRange(r.Wrench.pixel_x - r.Wrench.base_pixel_x, 7, 9); // 0.25 of a tile east of the middle
+            Assert.InRange(r.Wrench.pixel_x - r.Wrench.base_pixel_x, -14, -12); // 0.4 of a tile west of the middle
             Assert.InRange(r.Wrench.pixel_y - r.Wrench.base_pixel_y, 9, 11); // 0.3 north
         }
     }
@@ -96,7 +96,7 @@ public class PutDownGameplayTests
     public void OverTheOpenSpaceTheWrenchFallsToTheLevelBelow()
     {
         using var r = new Room(13);
-        Assert.True(r.Alice.Session.PutDown(new ClickTarget(TargetKind.Turf, 0, 3, 3, 2, 16, 16), r.AimAt(3, 3, 0)));
+        Assert.True(r.Alice.Session.PutDown(new ClickTarget(TargetKind.Turf, 0, 3, 3, 2, 16, 16), r.AimAt(2.55, 3.45, 0)));
         r.W.Run(60);
         using (r.W.World.Enter())
         {

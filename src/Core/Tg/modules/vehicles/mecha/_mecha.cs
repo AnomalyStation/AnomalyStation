@@ -744,7 +744,9 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
         bool adjacent = Dm.truthy(await Adjacent(target));
         if (selected != null)
         {
-            if (!adjacent && Dm.truthy(Dm.bitand(selected.range, MECHA_RANGED)))
+            // DEVIATION(DV2040): a pilot's weapon fires along the crosshair at the floor, a wall or a thing in reach too, where tg punches it; somebody in reach is still punched
+            bool fires_near = selected is obj_item_mecha_parts_mecha_equipment_weapon && !isliving(target) && ClientSeam.HasAim(modifiers);
+            if ((!adjacent || fires_near) && Dm.truthy(Dm.bitand(selected.range, MECHA_RANGED)))
             {
                 if (HAS_TRAIT(livinguser, TRAIT_PACIFISM) && Dm.truthy(selected.harmful))
                 {

@@ -640,6 +640,7 @@ public class RuinDefendersTests
         Assert.True(feed.Any("slithers off in a disgusting heap"));
 
         var monkey = Fuckup<datum_experimental_cloner_fuckup_monkey>();
+        r.In(() => Waiting.NoSleep(bob.forceMove(locate(8, 4, 1)))); // near enough to see it
         var ape = Subject(11);
         After(monkey, ape);
         r.Step(2);

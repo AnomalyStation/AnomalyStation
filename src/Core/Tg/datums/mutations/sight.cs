@@ -195,8 +195,7 @@ public partial class datum_mutation_laser_eyes : datum_mutation
             return;
         to_chat(source, span_warning(I18n.T(Tx.you_shoot_with_your_laser_eyes)));
         source.changeNext_move(CLICK_CD_RANGE);
-        LocomotionSeam.Thrust recoil = LocomotionSeam.RecoilOf(source, target, modifiers as DmList);
-        Waiting.NoSleep(source.newtonian_move(recoil.Angle, dm_rise: recoil.Rise));
+        Waiting.NoSleep(LocomotionSeam.Kick(source, target, modifiers as DmList));
         obj_projectile_beam_laser_laser_eyes LE = Dm.@new<obj_projectile_beam_laser_laser_eyes>(source.loc);
         LE.firer = source;
         LE.def_zone = Dm.str(ran_zone(source.zone_selected));

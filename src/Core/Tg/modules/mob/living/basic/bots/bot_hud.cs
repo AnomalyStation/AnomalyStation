@@ -146,11 +146,17 @@ public partial class mob_living_basic_bot : mob_living_basic
         if (client != null || !Dm.truthy(length(current_pathed_turfs)) || ai_controller == null)
             return;
 
+        // DEVIATION(DV2015): its body cuts corners, so what it has gone past goes out with the tile under it
         turf our_turf = get_turf(this);
-        image target_image = current_pathed_turfs[our_turf] as image;
-        if (target_image != null)
-            animate(target_image, Dm.named("alpha", 0), Dm.named("time", 0.3f * SECONDS));
-        Dm.remove(ref current_pathed_turfs, our_turf);
+        if (current_pathed_turfs[our_turf] == null)
+            return;
+        foreach (turf passed in Dm.each_cast<turf>(current_pathed_turfs.Copy()))
+        {
+            animate(current_pathed_turfs[passed] as image, Dm.named("alpha", 0), Dm.named("time", 0.3f * SECONDS));
+            Dm.remove(ref current_pathed_turfs, passed);
+            if (passed == our_turf)
+                return;
+        }
     }
 
     ///proc that handles deleting the bot's drawn path when needed

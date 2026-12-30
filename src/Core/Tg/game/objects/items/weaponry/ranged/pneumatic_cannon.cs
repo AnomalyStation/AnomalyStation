@@ -235,6 +235,8 @@ public partial class obj_item_pneumatic_cannon : obj_item
     // tg: code/game/objects/items/weaponry/ranged/pneumatic_cannon.dm:199
     public override async DmTask<object> interact_with_atom(atom interacting_with = null, mob_living user = null, DmList modifiers = null)
     {
+        if (ClientSeam.FiresNear(interacting_with, user, modifiers)) // DEVIATION(DV2040)
+            return await ranged_interact_with_atom(interacting_with, user, modifiers);
         if (Dm.truthy(user.combat_mode))
             return ITEM_INTERACT_SKIP_TO_ATTACK;
         if (!Dm.truthy(await pre_fire(user, interacting_with)))
@@ -312,6 +314,7 @@ public partial class obj_item_pneumatic_cannon : obj_item
         {
             user.visible_message(span_danger(I18n.T(Tx.fires, user, this)),
                 span_danger(I18n.T(Tx.you_fire, this)));
+            await LocomotionSeam.Kick(user, target, newtons: pressure_setting * LocomotionSeam.RecoilShare); // DEVIATION(DV2045): it has a recoil as every gun
         }
         log_combat(user, target, "fired at", this);
         atom T = get_target(target, get_turf(this));

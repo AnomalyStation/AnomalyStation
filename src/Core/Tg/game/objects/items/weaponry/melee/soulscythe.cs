@@ -262,7 +262,7 @@ public partial class obj_item_soulscythe : obj_item
             return;
         attack_cooldown = world.time + 3 * SECONDS; // COOLDOWN_START(src, attack_cooldown, 3 SECONDS)
         obj_projectile projectile = Dm.@new<obj_projectile_soulscythe>(get_turf(this));
-        await projectile.aim_projectile(attacked_atom, this);
+        await projectile.aim_projectile(attacked_atom, this, ClientSeam.ClickAim(soul, attacked_atom)); // DEVIATION(DV2042)
         projectile.firer = this;
         await projectile.fire(null, attacked_atom);
         visible_message(span_danger(I18n.T(Tx.fires_at, this, attacked_atom)), span_notice(I18n.T(Tx.you_fire_at, attacked_atom)));

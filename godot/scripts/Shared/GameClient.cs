@@ -78,6 +78,7 @@ public sealed class GameClient : IWorldFeed, IDisposable
         Weather = null;
         BuildPreview = BuildPreviewMessage.None; // version 70: the next join sends its own
         GunSight = GunSightMessage.None; // version 92: and its own gun sight, whose hits are not new ones
+        GunReady = GunReadyMessage.None; // version 138: and its own gun
         InventoryFits = InventoryFitsMessage.None; // version 123: an old round's items fit nowhere
         _gunSightSeen = false;
         PointerIcon = string.Empty; // version 111: and its own pointer icon
@@ -220,6 +221,9 @@ public sealed class GameClient : IWorldFeed, IDisposable
 
     /// <inheritdoc/>
     public int GunSightHits { get; private set; }
+
+    /// <inheritdoc/>
+    public GunReadyMessage GunReady { get; private set; } = GunReadyMessage.None;
 
     /// <inheritdoc/>
     public string PointerIcon { get; private set; } = string.Empty;
@@ -687,6 +691,13 @@ public sealed class GameClient : IWorldFeed, IDisposable
                 }
                 else
                     Fail($"protocol error: bad GunSight ({error})");
+                break;
+
+            case MessageId.GunReady: // version 138 (DV2044): what the next pull of the own trigger does
+                if (Codec.TryDecode(message, out GunReadyMessage ready, out error))
+                    GunReady = ready;
+                else
+                    Fail($"protocol error: bad GunReady ({error})");
                 break;
 
             case MessageId.PointerIcon: // version 111: tg's mouse pointer icon, which the crosshair shows

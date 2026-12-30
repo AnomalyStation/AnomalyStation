@@ -84,7 +84,7 @@ public class FlowTests
     {
         MotionState s = MotionState.AtTile(5, 5, 1);
         s.Driver = MotionDriver.ZeroG;
-        MotionParams drifts = Still with { DriftX = 0, DriftY = 26 };
+        MotionParams drifts = Still with { DriftX = 0, DriftY = 26 * Flow.Unit };
         Step(ref s, Frame(0, 0), drifts, new GridView());
         Assert.Equal((C5, C5 + 26), (s.X, s.Y));
         s.Flow = Flow.Steady(0, 26).Toward(26, 0); // the server takes the drift into it: nothing changes at once
@@ -98,6 +98,27 @@ public class FlowTests
         Step(ref s, Frame(0, 0), drifts, new GridView());
         Assert.Equal(y, s.Y); // it goes east now, and tg's drift is not added
         Assert.True(s.X > C5 + 26 * L);
+    }
+
+    [Theory]
+    [InlineData(0, 26, false)]
+    [InlineData(-26, 0, false)] // it flies as fast as the wind blows against it: it hangs still, and keeps its speed
+    [InlineData(-40, 0, false)]
+    [InlineData(26, 0, true)] // a wall takes the speed
+    public void ItComesOnTopOfAJetsSpeed(int flowX, int flowY, bool wall)
+    {
+        MotionState s = MotionState.AtTile(5, 5, 1);
+        (s.Driver, s.Flow) = (MotionDriver.ZeroG, Flow.Steady(flowX, flowY));
+        GridView view = wall ? new GridView().Solid(6, 5) : new GridView();
+        if (wall)
+            s.X += 128 - 45; // (at the wall)
+        MotionParams flies = MotionStep.Jetting(Frame(0, 0), Still with { DriftX = 26 * Flow.Unit, Jet = new Jet(38, Steadies: false) });
+        MotionState before = s;
+        var events = new MotionEvents();
+        MotionStep.Step(ref s, Frame(0, 0), in flies, view, events);
+        Assert.Equal(wall ? (0, 0) : (26 + flowX, flowY), (s.X - before.X, s.Y - before.Y));
+        Assert.False(events.Drifting);
+        Assert.Equal(((short)(wall ? 0 : 26 * Flow.Unit), (short)0, (short)0), MotionStep.DriftAfter(in before, in s, in flies, 256));
     }
 
     [Fact]

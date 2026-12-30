@@ -276,10 +276,7 @@ public partial class obj_item_extinguisher : obj_item
             _addtimer(Dm.@new<datum_callback>(this, nameof(move_chair), B, movementdirection), 0.1f * SECONDS, file: "code/game/objects/items/tools/extinguisher.dm", line: 308);
         }
         else
-        {
-            LocomotionSeam.Thrust recoil = LocomotionSeam.RecoilOf(user, interacting_with, modifiers);
-            await user.newtonian_move(recoil.Angle, dm_rise: recoil.Rise);
-        }
+            await LocomotionSeam.Kick(user, interacting_with, modifiers, LocomotionSeam.ThrowShare);
 
         //Get all the turfs that can be shot at
         turf T = get_turf(interacting_with);

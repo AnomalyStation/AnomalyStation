@@ -152,12 +152,13 @@ public static partial class LocomotionSeam
         => new(goal.X, goal.Y, goal.Z, Math.Max(StopOf(c, near, goal), Subunits(c.Size.Here)), near >= 2f ? (int)(near * MotionMath.SubunitsPerTile) : 0, goal.Solid ? goal.Tile : null, goal.Height);
 
     // Searches for a walk's way. When there is none, one of tg's path loops is told so, and any other walk goes to the place nearest to its goal.
-    private static void Seek(World world, Seam seam, Capsule c, Walk w, in Goal goal, float longest, Action<DmList> tell)
+    private static void Seek(World world, Seam seam, Capsule c, Walk w, in Goal goal, float longest, datum_move_loop_has_target_jps loop = null)
     {
         w.Search = SearchFor(world, seam, c, w.Near, goal, longest);
         w.AskAt = world.Tick + AskTicks;
         var from = new WayPoint(c.State.X, c.State.Y, c.State.Z);
         (int X, int Y, int Z) to = goal.Place;
+        (WayGoal end, int height) = (GoalOf(c, w.Near, goal), c.State.Height);
         seam.Quests.Enqueue(new Quest(w.Search, () => ReferenceEquals(c.Walk, w) && c.OnGrid, search =>
         {
             w.Search = null;
@@ -167,43 +168,82 @@ public static partial class LocomotionSeam
                 w.Failed = search.Found ? 0 : w.Failed + 1;
                 if (!search.Found)
                     w.AskAt = world.Tick + (AskTicks << Math.Min(w.Failed - 1, 3));
-                if (search.Found && tell != null || IS_EVLOGGING())
-                    tiles = TilesOf(world, c.Mob.loc, search.Way, to);
+                if (IS_EVLOGGING() || search.Found && Dm.truthy(loop?._listen_lookup?[COMSIG_MOVELOOP_JPS_FINISHED_PATHING]))
+                    tiles = TilesOf(world, WhoOf(world, seam, c), from, height, search.Way, end);
+                else if (search.Found && loop != null)
+                    tiles = Dm.list(MapView.TurfAt(world, to.X, to.Y, to.Z)); // (nobody looks at the others)
                 search.Way.Insert(0, from);
-                (w.Way, w.At, w.WayTo, w.Climbs, w.LookAt) = (search.Found || tell == null ? search.Way : null, 1, to, false, 0);
+                (w.Way, w.At, w.WayTo, w.Climbs, w.LookAt) = (search.Found || loop == null ? search.Way : null, 1, to, false, 0);
             }
-            if (tell != null)
-                tell(search is { Found: true } ? tiles : null);
-            else if (tiles != null)
+            if (loop == null && tiles != null)
                 EVLOG_PATH(c.Mob, EVLOG_CATEGORY_JPS, "Planned way", tiles);
+            else if (loop != null && !QDELETED(loop))
+                loop.on_finish_pathing(search is { Found: true } ? tiles : null);
         }));
-        SeekOn(world, seam);
+        if (loop == null) // (tg's path finder never answers within the call: a bot starts to listen for the answer only after it)
+            SeekOn(world, seam);
     }
 
-    // The tiles a way leads over, without the one it starts on, the goal's last.
-    private static DmList TilesOf(World world, atom last, List<WayPoint> way, (int X, int Y, int Z) to)
+    // The tiles a body will come over on its way, one beside the other, without the one it starts on: it goes as in Next and Along, straight to the goal where it can, else
+    // to the farthest of the next points, and after every tile it looks again.
+    private static DmList TilesOf(World world, Wayfarer who, WayPoint at, int height, List<WayPoint> way, WayGoal goal)
     {
         DmList tiles = Dm.list();
-        foreach (WayPoint p in way)
-            if (MapView.TurfAt(world, MotionMath.TileOf(p.X), MotionMath.TileOf(p.Y), p.Z) is { } on && !ReferenceEquals(on, last))
-                tiles.Add(last = on);
-        if (tiles.Count == 0)
-            tiles.Add(MapView.TurfAt(world, to.X, to.Y, to.Z));
+        for (int i = 0; i < way.Count;)
+        {
+            int past = way.FindIndex(i, p => p.Kind != WayKind.Walk), last = (past < 0 ? way.Count : past) - 1;
+            WayPoint to = way[Math.Max(i, last)];
+            if (last <= i || past < 0 && CanGo(goal))
+            {
+                i = Math.Max(i, last) + 1;
+            }
+            else
+            {
+                for (last = Math.Min(last, i + PathAhead - 1); last > i && !CanGo(new WayGoal(way[last].X, way[last].Y, way[last].Z));)
+                    last--;
+                (i, to) = (last, way[last]);
+                double far = Length(to.X - at.X, to.Y - at.Y) / MotionMath.SubunitsPerTile;
+                if (far > 1)
+                    to = new WayPoint(at.X + (int)((to.X - at.X) / far), at.Y + (int)((to.Y - at.Y) / far), at.Z);
+                else
+                    i++;
+            }
+            Cross(world, tiles, at, to);
+            (at, height) = (to, 0);
+        }
         return tiles;
+
+        bool CanGo(in WayGoal to) => WaySearch.IsStraight(who, who, at.X, at.Y, at.Z, height, in to, who.Body, out _);
     }
 
-    /// <summary>One of tg's path loops asks for a way for a creature: the answer comes to its <c>on_finish_pathing</c>, at once or in a few ticks.</summary>
+    // The tiles that a line comes to after the one it starts on, over their sides and not their corners.
+    private static void Cross(World world, DmList tiles, in WayPoint a, in WayPoint b)
+    {
+        (int X, int Y, int Z) at = (MotionMath.TileOf(a.X), MotionMath.TileOf(a.Y), a.Z), to = (MotionMath.TileOf(b.X), MotionMath.TileOf(b.Y), b.Z);
+        (int ux, int uy) = (Math.Sign(to.X - at.X), Math.Sign(to.Y - at.Y));
+        long east = Math.Abs(b.X - a.X), north = Math.Abs(b.Y - a.Y);
+        while (at != to)
+        {
+            const int tile = MotionMath.SubunitsPerTile;
+            long side = Math.Abs(at.X * tile + ux * tile / 2 - a.X), top = Math.Abs(at.Y * tile + uy * tile / 2 - a.Y);
+            if (at.X != to.X && (at.Y == to.Y || side * north <= top * east))
+                at.X += ux;
+            else
+                at.Y += uy;
+            at.Z = (at.X, at.Y) == (to.X, to.Y) ? to.Z : Math.Min(a.Z, b.Z); // (a flight of stairs stands on the lower of its levels)
+            if (MapView.TurfAt(world, at.X, at.Y, at.Z) is { } on)
+                tiles.Add(on);
+        }
+    }
+
+    /// <summary>One of tg's path loops asks for a way for a creature: the answer comes to its <c>on_finish_pathing</c> when the bodies move next, or in a few ticks.</summary>
     internal static void Seek(datum_move_loop_has_target_jps loop)
     {
         if (!TryWalk(loop, WalkKind.Way, loop.target, Dm.num(loop.minimum_distance), out _) || !TryCreature(loop.moving, out World world, out Seam seam, out Capsule c)
             || c.Walk is not { } w || !ReferenceEquals(w.Owner, loop) || !TryGoal(world, seam, c, w, out Goal goal))
             loop.on_finish_pathing(null);
         else if (w.Search == null)
-            Seek(world, seam, c, w, goal, loop.max_path_length == null ? WayTiles : Dm.num(loop.max_path_length), tiles =>
-            {
-                if (!QDELETED(loop))
-                    loop.on_finish_pathing(tiles);
-            });
+            Seek(world, seam, c, w, goal, loop.max_path_length == null ? WayTiles : Dm.num(loop.max_path_length), loop);
     }
 
     /// <summary>Whether a creature can get to something by a way of so many of tg's tiles.</summary>
@@ -257,7 +297,7 @@ public static partial class LocomotionSeam
         if (w.Search != null || world.Tick < w.AskAt || w.Way != null && w.WayTo == goal.Place)
             return;
         if (w.Owner is not datum_move_loop_has_target_jps loop)
-            Seek(world, seam, c, w, goal, WayTiles, null);
+            Seek(world, seam, c, w, goal, WayTiles);
         else if (w.Way != null) // (without one its next firing asks)
         {
             w.AskAt = world.Tick + AskTicks;
