@@ -970,9 +970,10 @@ public static partial class Codec
                 WritePos(ref w, e.PosX, e.PosY);
                 w.WriteByte(e.Yaw);
                 w.WriteByte(e.Radius);
+                WriteTall(ref w, e.Tall);
                 WriteHeight(ref w, e.Height);
             }
-            else if (e.Radius != 0 || e.Height != 0)
+            else if (e.Radius != 0 || e.Tall != 0 || e.Height != 0)
                 throw Bad("an entity without a position of its own has a body's radius or height");
 
             if (e.Posture != 0)
@@ -1038,12 +1039,14 @@ public static partial class Codec
 
             int posX = x * MotionMath.SubunitsPerTile, posY = y * MotionMath.SubunitsPerTile;
             byte yaw = 0, radius = 0;
+            ushort tall = 0;
             short height = 0;
             if ((flags & 1) != 0)
             {
                 ReadPos(ref r, out posX, out posY);
                 yaw = r.ReadByte();
                 radius = r.ReadByte();
+                tall = ReadTall(ref r);
                 height = ReadHeight(ref r);
             }
 
@@ -1112,6 +1115,7 @@ public static partial class Codec
                 Height = height,
                 Yaw = yaw,
                 Radius = radius,
+                Tall = tall,
                 Posture = posture,
                 Appearance = appearance,
                 Light = light,
@@ -1245,7 +1249,10 @@ public static partial class Codec
         if ((mask & NetField.VisChildren) != 0)
             WriteChangedChildren(ref w, change.VisChildren);
         if ((mask & NetField.Radius) != 0)
+        {
             w.WriteByte(change.Radius);
+            WriteTall(ref w, change.Tall);
+        }
         if ((mask & NetField.Loose) != 0)
             WriteLoose(ref w, change.Loose);
     }
@@ -1363,7 +1370,7 @@ public static partial class Codec
         if ((mask & NetField.VisChildren) != 0)
             change.VisChildren = ReadChangedChildren(ref r);
         if ((mask & NetField.Radius) != 0)
-            change.Radius = r.ReadByte();
+            (change.Radius, change.Tall) = (r.ReadByte(), ReadTall(ref r));
         if ((mask & NetField.Loose) != 0)
             change.Loose = ReadLoose(ref r);
 

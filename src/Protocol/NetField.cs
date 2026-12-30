@@ -163,7 +163,7 @@ public enum NetField : uint
 
     /// <summary>
     /// Version 126: how wide the body of an entity with a position of its own is (<see cref="EntityState.Radius"/>, 1/256 tile): 0 for one that stops nobody and that
-    /// nobody stops (a mouse, a ghost).
+    /// nobody stops (a mouse, a ghost). Version 137: and how high (<see cref="EntityState.Tall"/>).
     /// </summary>
     Radius = 1 << 27,
 

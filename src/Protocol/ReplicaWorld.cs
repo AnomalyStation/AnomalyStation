@@ -774,6 +774,7 @@ public sealed partial class ReplicaEntity
             Mount = (mask & NetField.Mount) != 0 ? change.Mount : _state.Mount,
             VisChildren = (mask & NetField.VisChildren) != 0 ? change.VisChildren : _state.VisChildren,
             Radius = (mask & NetField.Radius) != 0 ? change.Radius : _state.Radius,
+            Tall = (mask & NetField.Radius) != 0 ? change.Tall : _state.Tall,
             Loose = (mask & NetField.Loose) != 0 ? change.Loose : _state.Loose,
         };
         if (placed)
@@ -786,7 +787,7 @@ public sealed partial class ReplicaEntity
             (_motionTick, _stepX, _stepY) = (Math.Max(_motionTick, tick), 0, 0); // what a Motion says that is still on its way was before
         else if (next.HasPos && z != _state.Z)
             next = OnLevel(next, tick);
-        if (next.Radius != _state.Radius)
+        if (next.Radius != _state.Radius && (next.Radius == 0 || _state.Radius == 0))
             (_radiusWas, _radiusTick) = (_state.Radius, tick);
         bool ended = _state.Flight.IsMoving && next.Flight.IsNone;
         if (next.Flight != _state.Flight)

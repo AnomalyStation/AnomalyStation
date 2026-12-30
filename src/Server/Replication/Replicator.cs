@@ -1028,9 +1028,10 @@ public sealed partial class Replicator : IReplicator
                     motion |= NetField.Yaw;
                 }
                 byte radius = capsule ? ReplicatedFields.WireRadius(_world, movable) : (byte)0; // version 126
-                if (radius != s.Radius)
+                ushort tall = capsule ? ReplicatedFields.WireTall(_world, movable) : (ushort)0; // version 137
+                if (radius != s.Radius || tall != s.Tall)
                 {
-                    s.Radius = radius;
+                    (s.Radius, s.Tall) = (radius, tall);
                     mask |= NetField.Radius;
                 }
                 if (becameCapsule)
@@ -1194,7 +1195,7 @@ public sealed partial class Replicator : IReplicator
             GasColour = s.GasColour,
             Mount = s.Mount,
             VisChildren = s.VisChildren,
-            Radius = s.Radius,
+            Radius = s.Radius, Tall = s.Tall,
             Loose = s.Loose,
         };
         if (s.Layer == 0 && _interest == null)
@@ -1358,7 +1359,7 @@ public sealed partial class Replicator : IReplicator
                 s.PosY = Math.Clamp(state.Y, MinPos, MaxPos);
                 s.Height = WireHeight(state);
                 s.Yaw = ReplicatedFields.WireYaw(movable, state.Yaw);
-                s.Radius = ReplicatedFields.WireRadius(_world, movable);
+                (s.Radius, s.Tall) = (ReplicatedFields.WireRadius(_world, movable), ReplicatedFields.WireTall(_world, movable));
             }
             s.MobListIndex = _mobSlots.Count;
             _mobSlots.Add(slot);
@@ -1566,7 +1567,7 @@ public sealed partial class Replicator : IReplicator
         GasColour = s.GasColour,
         Mount = s.Mount,
         VisChildren = s.VisChildren,
-        Radius = s.Radius,
+        Radius = s.Radius, Tall = s.Tall,
         Loose = s.Loose,
     };
 
@@ -2061,6 +2062,7 @@ public sealed partial class Replicator : IReplicator
         public long Mount; // the mob it is buckled to as last sent, 0 for none (version 103, DV890)
         public ScreenChildren VisChildren; // the clickable vis_contents children as last sent, null for none (version 119)
         public byte Radius; // the half width of its body as last sent, 1/256 tile, 0 for one in nobody's way (version 126)
+        public ushort Tall; // its height as last sent, 1/256 tile (version 137)
         public LooseBody Loose; // how a thing moves that nobody bolted down, as last sent (version 133)
         public int MobListIndex; // position in the polled list, -1 for a non-mob
         public byte Layer; // version 22: 0 the shared body, 1 the observer layer (Replicator.Layer.cs)

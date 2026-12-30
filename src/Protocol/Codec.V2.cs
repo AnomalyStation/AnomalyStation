@@ -876,6 +876,7 @@ public static partial class Codec
         CheckParams(parameters);
         w.WriteSingle(parameters.TilesPerTick);
         w.WriteSingle(parameters.Radius);
+        WriteTall(ref w, (ushort)parameters.Tall);
         w.WriteVarUInt((ulong)parameters.MoveDelayTicks);
         if (drift)
         {
@@ -1007,6 +1008,7 @@ public static partial class Codec
 
         float tilesPerTick = r.ReadSingle();
         float radius = r.ReadSingle();
+        var tall = (short)ReadTall(ref r);
         ulong delay = r.ReadVarUInt();
         if (delay > (ulong)short.MaxValue)
             throw Bad("the own move delay is outside a 16-bit range");
@@ -1040,7 +1042,7 @@ public static partial class Codec
         if (intentDelay > (ulong)short.MaxValue)
             throw Bad("the own move delay after a walk/run toggle is outside a 16-bit range");
         parameters = new MotionParams(tilesPerTick, radius, canMove, (short)delay, noClip, driftX, driftY, floats, gravityMask, gravityX, gravityY, otherTilesPerTick,
-            intentTilesPerTick, (short)intentDelay, otherCanMove, 0f, ReadUnblockTicks(ref r), ReadFeel(ref r), ReadBelt(ref r));
+            intentTilesPerTick, (short)intentDelay, otherCanMove, 0f, ReadUnblockTicks(ref r), ReadFeel(ref r), ReadBelt(ref r), Tall: tall);
         byte passesFlaps = r.ReadByte(); // version 73 (DV360)
         if (passesFlaps > 1)
             throw Bad("the own flaps flag has bits other than 1");
@@ -1192,6 +1194,20 @@ public static partial class Codec
         return (short)v;
     }
 
+    // Version 137: how high a body is by nature; since version 139 in whole subunits, up to 8 m.
+    private static void WriteTall(ref WireWriter w, ushort tall)
+    {
+        if (tall > MotionMath.MostTall)
+            throw Bad("a body higher than " + MotionMath.MostTall);
+        w.WriteUInt16(tall);
+    }
+
+    private static ushort ReadTall(ref WireReader r)
+    {
+        ushort tall = r.ReadUInt16();
+        return tall <= MotionMath.MostTall ? tall : throw Bad("a body higher than " + MotionMath.MostTall);
+    }
+
     private static void CheckParams(in MotionParams p)
     {
         if (!(p.TilesPerTick >= 0f && p.TilesPerTick <= Limits.MaxTilesPerTick) || !(p.OtherTilesPerTick >= 0f && p.OtherTilesPerTick <= Limits.MaxTilesPerTick)
@@ -1199,6 +1215,8 @@ public static partial class Codec
             throw Bad("a speed outside 0 to " + Limits.MaxTilesPerTick + " tiles per tick");
         if (!(p.Radius >= 0f && p.Radius <= Limits.MaxCapsuleRadius))
             throw Bad("a capsule radius outside 0 to " + Limits.MaxCapsuleRadius + " tiles");
+        if (p.Tall is < 0 or > MotionMath.MostTall)
+            throw Bad("a body's height outside 0 to " + MotionMath.MostTall);
         if (p.MoveDelayTicks < 0 || p.IntentMoveDelayTicks < 0 || p.UnblockTicks < 0)
             throw Bad("a negative move delay");
         long maxDrift = (long)(Limits.MaxTilesPerTick * 256);

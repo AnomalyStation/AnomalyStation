@@ -150,6 +150,7 @@ public static partial class LocomotionSeam
         {
             TilesPerTick = MotionMath.TilesPerTickFor(delay, speedScale),
             Radius = MotionMath.VehicleRadius,
+            Tall = MotionMath.VehicleTall,
             CanMove = canMove,
             MoveDelayTicks = MoveDelayTicks(delay / speedScale),
             Floats = Floats(r.Vehicle),

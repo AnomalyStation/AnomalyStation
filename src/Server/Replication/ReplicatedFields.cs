@@ -231,11 +231,10 @@ public static class ReplicatedFields
     }
 
     /// <summary>Version 126: how wide the body of a capsule is for others (1/256 tile), 0 for one in nobody's way.</summary>
-    public static byte WireRadius(World world, atom_movable movable)
-    {
-        float radius = movable is mob ? LocomotionSeam.BodyRadius(world, movable.dm_id) : movable is obj_vehicle_sealed_mecha ? MotionMath.MechRadius : MotionMath.VehicleRadius;
-        return (byte)MotionMath.Quantize(radius);
-    }
+    public static byte WireRadius(World world, atom_movable movable) => (byte)MotionMath.Quantize(LocomotionSeam.BodyRadius(world, movable.dm_id));
+
+    /// <summary>Version 137: how high the body of a capsule is by nature, in the way of others or not (1/256 tile), 0 for a ghost.</summary>
+    public static ushort WireTall(World world, atom_movable movable) => (ushort)LocomotionSeam.BodyTall(world, movable.dm_id);
 
     /// <summary>
     /// Version 102 (DV822): a pipe's gas colour, the colour of tg's gas visual its <c>vis_contents</c> hold (one per pipenet, shared by its pipes,

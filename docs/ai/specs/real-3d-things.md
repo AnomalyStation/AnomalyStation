@@ -117,7 +117,7 @@ turns its speed to that; without any of them friction brakes it. A body's speed 
 ## Tables
 
 What the clients draw on a table's top (`PropKinds.StandsOnTable`: items, machines) is there for the server too (`FlightSeam.LiftOn`): it is shot, reached and thrown from there, and a
-loose machine has a place on the wire for its height. A table that is flipped over is no top any more, for neither side. When a table goes from under them (`FlightSeam.LoseTop`, from
+loose machine has a place on the wire for its height. A table that is flipped over is no top any more, for neither side, but a board on its edge that stops what meets it (DV2032). When a table goes from under them (`FlightSeam.LoseTop`, from
 tg's elevation element), an item falls by an arc and a loose machine by its own step; without gravity they hang where they were. When one comes over them they lie on it
 (`GainTop`), as in tg's picture. What tg lets onto a table (`PASSTABLE`) is lifted onto it when it is dragged or pushed there (`WalkTile.LiftAt`).
 

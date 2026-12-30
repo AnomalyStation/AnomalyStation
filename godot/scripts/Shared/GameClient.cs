@@ -69,7 +69,7 @@ public sealed class GameClient : IWorldFeed, IDisposable
 
     private void NewReplica()
     {
-        _replica = new ReplicaWorld();
+        _replica = new ReplicaWorld { OwnStateWaits = true };
         _replica.WindowTextsReceived += Loc.Learn; // version 125
         _minimaps.Clear(); // D306: the next round's levels send their own
         MinimapMobs = null;
@@ -288,6 +288,7 @@ public sealed class GameClient : IWorldFeed, IDisposable
         try
         {
             _transport.Poll();
+            _replica.TellOwnState();
         }
         catch (ProtocolException ex)
         {

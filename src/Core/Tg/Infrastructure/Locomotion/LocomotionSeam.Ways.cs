@@ -46,7 +46,7 @@ public static partial class LocomotionSeam
         /// <summary>As the creature is now.</summary>
         internal Wayfarer Now()
         {
-            (Body, Flies) = (BodyOf(c), Floats(c.Mob));
+            (Body, Flies) = (BodyOf(c) with { Radius = WidthHere(seam, c) }, Floats(c.Mob));
             Drops = c.Walk?.Target is mob_living prey && Hunts(c.Mob, prey) && Dm.num(c.Mob.health) > DropHealth;
             if (world.Tick >= _until)
             {
@@ -149,7 +149,7 @@ public static partial class LocomotionSeam
 
     // Where a way to a goal ends: where the walk does, or with the body over a thing that lies too near a wall for that.
     private static WayGoal GoalOf(Capsule c, float near, in Goal goal)
-        => new(goal.X, goal.Y, goal.Z, Math.Max(StopOf(c, near, goal), Subunits(c.Radius)), near >= 2f ? (int)(near * MotionMath.SubunitsPerTile) : 0, goal.Solid ? goal.Tile : null, goal.Height);
+        => new(goal.X, goal.Y, goal.Z, Math.Max(StopOf(c, near, goal), Subunits(c.Size.Here)), near >= 2f ? (int)(near * MotionMath.SubunitsPerTile) : 0, goal.Solid ? goal.Tile : null, goal.Height);
 
     // Searches for a walk's way. When there is none, one of tg's path loops is told so, and any other walk goes to the place nearest to its goal.
     private static void Seek(World world, Seam seam, Capsule c, Walk w, in Goal goal, float longest, Action<DmList> tell)
@@ -211,7 +211,6 @@ public static partial class LocomotionSeam
     {
         if (!TryCreature(mob, out World world, out Seam seam, out Capsule c) || !TryGoal(world, seam, c, target, out Goal goal, levels: true))
             return false;
-        RadiusOf(c);
         if (IsStraight(WhoOf(world, seam, c), c, GoalOf(c, near, goal), out _))
             return true;
         WaySearch search = SearchFor(world, seam, c, near, goal, longest);
@@ -316,7 +315,7 @@ public static partial class LocomotionSeam
 
     // Whether the body has come to a point of its way; past stairs and a fall it has to stand on that level, past a hole it flew through to be out of it.
     private static bool IsAt(Seam seam, Capsule c, in WayPoint p)
-        => p.Z == c.State.Z && (p.Kind == WayKind.Walk || (p.Kind == WayKind.Flight ? c.State.Height + MotionStep.BodyHeight <= seam.View.LevelHeight : c.State.Height == 0 && c.State.VelH == 0))
+        => p.Z == c.State.Z && (p.Kind == WayKind.Walk || (p.Kind == WayKind.Flight ? c.State.Height + Math.Min((int)TallOf(c), MotionStep.StoopHeight) <= seam.View.LevelHeight : c.State.Height == 0 && c.State.VelH == 0))
             && (p.Kind >= WayKind.Drop || Length(p.X - c.State.X, p.Y - c.State.Y) < OnPoint);
 
     /// <summary>The creatures that walk somewhere: how each goes there, and where to, from where it is.</summary>

@@ -2,6 +2,7 @@ using System.Numerics;
 using Anomaly.Client.Shared.World;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
 using Anomaly.Shapes;
 using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
@@ -192,7 +193,7 @@ public static class ShotLine
         if (Math.Abs(aside) > near || ahead > most + near || ahead < -near || !Bodies.ReachesInto(world, (int)p.z, x, y, z))
             return;
         line = line with { H = line.H + (p.z - z) * ShotGeometry.CeilingPixels }; // over the floor of its level
-        if (thing is not mob_living)
+        if (Bodies.IsModelled(thing))
         {
             var parts = new List<ShapePart>();
             if (AtomShapes.Hit(world, thing, parts) != DrawnAs.Picture && parts.Count > 0) // its model stands where the vehicle does, not in its tile's middle
@@ -249,7 +250,8 @@ public static class ShotLine
         (at, double right, double up) = line.Across(x, y);
         up -= feet;
         normal = line.Round(right);
-        return picture?.Seen((float)(right / 16), (float)(up / 16)) ?? (Math.Abs(right) <= 5.6 && up >= 0 && up <= 28.8);
+        double size = picture == null ? LocomotionSeam.BodyAt(world, thing, out _, out _).Tall / (double)MotionStep.BodyHeight : 1;
+        return picture?.Seen((float)(right / 16), (float)(up / 16)) ?? (Math.Abs(right) <= 5.6 * size && up >= 0 && up <= 28.8 * size);
     }
 
     // What was aimed at has no shape of its own: an item lying about, a sign, an effect. `ends`: the shot ends on this step, at a floor or a wall.
@@ -284,9 +286,9 @@ public static class ShotLine
             return true;
         if (!Dm.truthy(thing.density))
             return Holds(thing, p.hit_threshhold, aimed) && (aimed || met.Solid != null && (p.firer is mob || thing.loc != p.starting)); // (a turret's cover)
-        if (aimed || met.Solid == null || met.Solid.Drawn == DrawnAs.Model || met.Solid.Kind == RenderKind.Table && thing is not obj_structure_table { is_flipped: not 0f })
+        if (aimed || met.Solid == null || (met.Solid.Drawn == DrawnAs.Model || met.Solid.Kind == RenderKind.Table) && !AtomShapes.IsFlipped(thing))
             return true;
-        // what has no form of its own that says it (a grille, a pane, a force field): tg's rule for a mover from that side
+        // what has no form of its own that says it (a grille, a pane, a force field), and a flipped table, which covers who is behind it: tg's rule for a mover from that side
         float flags = p.pass_flags;
         Dm.mask(ref p.pass_flags, Dm.bitnot(PASSTABLE));
         try

@@ -72,6 +72,44 @@ public class FlightMotionTests
     }
 
     [Theory]
+    [InlineData((short)40, 40, 40)]
+    [InlineData((short)140, 140, 140)] // a monkey
+    [InlineData((short)236, 236, MotionStep.StoopHeight)]
+    [InlineData((short)420, Tile - MotionStep.HeadGap, MotionStep.StoopHeight)] // a dragon shrinks to what the room holds, and stoops where it could not pass otherwise
+    public void ItsHeadStopsAtTheCeilingHoweverHighItIs(short tall, int stops, int passes)
+    {
+        var view = new LevelsView();
+        MotionState s = At(5 * Tile, 5 * Tile);
+        for (int i = 0; i < 12; i++)
+            Tick(ref s, 0, 0, 127, view, Weightless with { Tall = tall });
+        Assert.Equal((1, Tile - stops), (s.Z, s.Height));
+        MotionState on = At(5 * Tile, 5 * Tile, driver: MotionDriver.Grounded); // and what hangs over its head is in nobody's way
+        view.Box(6, 5, 1, Tile, bottom: passes);
+        for (int i = 0; i < 12; i++)
+            Tick(ref on, 127, 0, 0, view, Run with { Tall = tall });
+        Assert.True(on.X > 6 * Tile, $"{on}");
+        view.Box(13, 5, 1, Tile, bottom: passes - 2);
+        for (int i = 0; i < 30; i++)
+            Tick(ref on, 127, 0, 0, view, Run with { Tall = tall });
+        Assert.Equal(13 * Tile - 128 - Radius * stops / tall, on.X);
+    }
+
+    [Fact]
+    public void ItFliesOverAHeadAsHighAsThatOneIs()
+    {
+        var view = new LevelsView() { LevelHeight = 512 };
+        view.Bodies.Add((1, new CapsuleObstacle(9, 7 * Tile, 5 * Tile, MotionMath.DefaultRadius, 0, 140)));
+        MotionState low = At(5 * Tile, 5 * Tile, height: 139), high = At(5 * Tile, 5 * Tile, height: 140);
+        for (int i = 0; i < 20; i++)
+        {
+            Tick(ref low, 127, 0, 0, view, in Weightless);
+            Tick(ref high, 127, 0, 0, view, in Weightless);
+        }
+        Assert.Equal(7 * Tile - 2 * Radius, low.X);
+        Assert.True(high.X > 8 * Tile, $"{high}");
+    }
+
+    [Theory]
     [InlineData(1)]
     [InlineData(-1)]
     public void AtTheRimOfAHoleItSlidesOffAndGetsThrough(int way)

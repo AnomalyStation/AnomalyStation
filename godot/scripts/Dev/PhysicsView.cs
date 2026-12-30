@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Godot;
 using Anomaly.Client.Render;
@@ -29,7 +30,7 @@ public partial class PhysicsView : MeshInstance3D
     private const float WayHeight = 0.15f; // metres over the floor
     private const float Clear = 0.004f; // metres a line stands off the surface it follows
 
-    private static readonly Color HitColour = new(1f, 0.55f, 0.1f), WalkColour = new(0.2f, 0.7f, 1f), WallColour = new(0.1f, 0.3f, 0.5f), ThingsColour = new(0.85f, 0.4f, 1f), ClimbColour = new(0.2f, 1f, 0.8f);
+    private static readonly Color HitColour = new(1f, 0.55f, 0.1f), PictureColour = new(1f, 0.82f, 0.65f), WalkColour = new(0.2f, 0.7f, 1f), WallColour = new(0.1f, 0.3f, 0.5f), ThingsColour = new(0.85f, 0.4f, 1f), ClimbColour = new(0.2f, 1f, 0.8f);
     private static readonly Color OwnColour = new(0.3f, 1f, 0.3f), ServerColour = new(1f, 1f, 1f), BodyColour = new(1f, 0.9f, 0.3f), ForetoldColour = new(1f, 0.35f, 0.7f), RopeColour = new(0.75f, 0.75f, 0.75f);
     private static readonly Color HandColour = new(0.3f, 1f, 0.3f), LongColour = new(1f, 0.9f, 0.2f), WindowColour = new(1f, 0.5f, 0.2f), SightColour = new(0.6f, 0.6f, 1f), FarColour = new(1f, 0.25f, 0.2f);
     private static readonly Color PathColour = new(1f, 0.6f, 0.85f), FlightColour = new(0.4f, 0.9f, 1f);
@@ -38,11 +39,12 @@ public partial class PhysicsView : MeshInstance3D
     /// <summary>The layers as the tab lists them, with what their colours mean.</summary>
     public static readonly (PhysicsLayers Layer, string Title, (Color Colour, string What)[] Colours)[] Legend =
     [
-        (PhysicsLayers.Hit, "Shapes that the crosshair, a shot and a hand meet", [(HitColour, "a box; of a picture only the drawn pixels count")]),
+        (PhysicsLayers.Hit, "Shapes that the crosshair, a shot and a hand meet", [(HitColour, "a box"), (PictureColour, "a flat picture: the outline of what is drawn of it")]),
         (PhysicsLayers.Walk, "Shapes that bodies and loose things stop at",
             [(WalkColour, "stops everybody (walls darker)"), (ThingsColour, "stops only things that are pushed, dragged or thrown"), (ClimbColour, "can be climbed or stepped onto")]),
         (PhysicsLayers.Bodies, "Bodies, where your client meets them",
-            [(OwnColour, "you, with your speed"), (ServerColour, "you, by the server's last word"), (BodyColour, "others, with a line to where they are drawn"),
+            [(OwnColour, "you, with your speed: the round body you move with, low when you lie"), (ServerColour, "you, by the server's last word"),
+                (BodyColour, "others: capsules as wide and high as they are there, with a line to where they are drawn; of who lies, the body along the floor that is hit"),
                 (ForetoldColour, "things your client foretells: pushed, dragged, sliding"), (RopeColour, "the rope of what you drag (red: taut)")]),
         (PhysicsLayers.Reach, "Distances from your eye, and to what you look at", // (each with its metres before it: DistancesOf)
             [(HandColour, "a hand; a window can be used"), (LongColour, "a long weapon; a window still shows"), (WindowColour, "a window closes"), (SightColour, "speech is heard, creatures notice")]),
@@ -72,6 +74,7 @@ public partial class PhysicsView : MeshInstance3D
     private readonly List<Label3D> _labels = new();
     private readonly List<PickShape> _shapes = new();
     private readonly List<CapsuleObstacle> _bodies = new();
+    private readonly List<(long Id, Vector3 Under, Vector3 Along, (float Length, float Width, float Height) Size)> _lying = new();
     private readonly List<(Vector3 From, Vector3 To, Color Colour)> _ways = new();
     private readonly List<(long Id, Vector3 At)> _places = new();
     private readonly Dictionary<long, Trail> _trails = new();
@@ -262,19 +265,59 @@ public partial class PhysicsView : MeshInstance3D
         else if (shape.Kind == PickShapeKind.Box)
             Box(Transform3D.Identity, new Vector3((float)shape.MinEast, (float)shape.MinUp + floor, -(float)shape.MaxNorth),
                 new Vector3((float)shape.MaxEast, (float)shape.MaxUp + floor, -(float)shape.MinNorth), HitColour);
-        else if (shape.TryAxes(in look, out Vec3 right, out Vec3 up, out _))
+        else if (shape.TryAxes(in look, out Vec3 right, out Vec3 up, out Vec3 back))
         {
-            Vector3 middle = new((float)shape.East, (float)shape.Up + floor, -(float)shape.North), r = ToGodot(right), u = ToGodot(up);
+            Vector3 front = new Vector3((float)shape.East, (float)shape.Up + floor, -(float)shape.North) + ToGodot(back) * ((float)shape.SpriteDepth + Clear);
+            Vector3 r = ToGodot(right), u = ToGodot(up);
             SpriteRect rect = shape.Rect;
-            Vector3 a = middle + r * (float)rect.Left + u * (float)rect.Bottom, b = middle + r * (float)rect.Right + u * (float)rect.Bottom;
-            Vector3 c = middle + r * (float)rect.Right + u * (float)rect.Top, d = middle + r * (float)rect.Left + u * (float)rect.Top;
-            Line(a, b, HitColour);
-            Line(b, c, HitColour);
-            Line(c, d, HitColour);
-            Line(d, a, HitColour);
+            Raster picture = shape.HitMask ?? shape.Image; // (without one all of its square counts)
+            foreach ((Vector2 from, Vector2 to) in picture != null ? Outlines.GetValue(picture, OutlineOf)
+                : Square((float)((rect.Right - rect.Left) / rect.PixelSize), (float)((rect.Top - rect.Bottom) / rect.PixelHeight)))
+                Line(On(from), On(to), PictureColour);
+
+            Vector3 On(Vector2 pixel)
+            {
+                (double x, double y) = (rect.Left + pixel.X * rect.PixelSize, rect.Bottom + pixel.Y * rect.PixelHeight);
+                if (shape.SpriteDepth > 0)
+                    (x, y) = shape.SpritePlacement.Apply(x, y);
+                return front + r * (float)x + u * (float)y;
+            }
         }
 
         static Vector3 ToGodot(Vec3 v) => new((float)v.X, (float)v.Y, (float)v.Z);
+    }
+
+    private static List<(Vector2 From, Vector2 To)> Square(float wide, float high)
+        => [(Vector2.Zero, new(wide, 0f)), (new(wide, 0f), new(wide, high)), (new(wide, high), new(0f, high)), (new(0f, high), Vector2.Zero)];
+
+    // The outlines of the pictures that were drawn, each found once.
+    private static readonly ConditionalWeakTable<Raster, List<(Vector2 From, Vector2 To)>> Outlines = new();
+
+    // Lines between what is drawn of a picture and what is not, in pixels from its lower left corner.
+    private static List<(Vector2 From, Vector2 To)> OutlineOf(Raster picture)
+    {
+        var lines = new List<(Vector2, Vector2)>();
+        // a line runs on as long as the same side of it is drawn
+        for (int y = 0; y <= picture.Height; y++)
+            for (int x = 0, side = 0, from = 0; x <= picture.Width; x++)
+                if (Drawn(x, y) - Drawn(x, y - 1) is int now && now != side)
+                {
+                    if (side != 0)
+                        lines.Add((new Vector2(from, y), new Vector2(x, y)));
+                    (side, from) = (now, x);
+                }
+        for (int x = 0; x <= picture.Width; x++)
+            for (int y = 0, side = 0, from = 0; y <= picture.Height; y++)
+                if (Drawn(x, y) - Drawn(x - 1, y) is int now && now != side)
+                {
+                    if (side != 0)
+                        lines.Add((new Vector2(x, from), new Vector2(x, y)));
+                    (side, from) = (now, y);
+                }
+        return lines;
+
+        int Drawn(int x, int y) => x >= 0 && y >= 0 && x < picture.Width && y < picture.Height
+            && picture.Pixels[((picture.Height - 1 - y) * picture.Width + x) * 4 + 3] >= BillboardMath.PickAlpha ? 1 : 0;
     }
 
     // ---- the bodies ----
@@ -293,7 +336,7 @@ public partial class PhysicsView : MeshInstance3D
                 if (body.Id == me)
                     continue;
                 Vector3 feet = At(body.X, body.Y, z, body.Height);
-                Body(feet, body.Radius * TileSpace.TileSize, BodyColour);
+                Capsule(feet, body.Radius * TileSpace.TileSize, Metres(body.Tall), BodyColour);
                 if (replica.TryGet(body.Id, out ReplicaEntity entity) && f.Session.Poses.TryGetPose(entity, out RenderPose drawn))
                     Line(feet, new Vector3(TileSpace.WorldX(drawn.X), TileSpace.WorldY(drawn.Z) + drawn.Rise + Clear, TileSpace.WorldZ(drawn.Y)), BodyColour);
             }
@@ -304,19 +347,28 @@ public partial class PhysicsView : MeshInstance3D
                 WalkBox box = thing.Cargo.Box;
                 Box(At(in at), in box, ForetoldColour, stand: 5 * Clear);
             }
+        _lying.Clear();
+        f.Entities.CollectLying(_lying);
+        foreach ((long id, Vector3 under, Vector3 along, (float length, float width, float height)) in _lying)
+            if (Math.Abs(under.X - TileSpace.WorldX(f.Middle.X)) <= Radius * TileSpace.TileSize && Math.Abs(under.Z - TileSpace.WorldZ(f.Middle.Y)) <= Radius * TileSpace.TileSize
+                && under.Y > TileSpace.WorldY(low) - Clear && under.Y < TileSpace.WorldY(high + 1))
+                Capsule(under + Vector3.Up * (height / 2), along, along.Cross(Vector3.Up) * width, Vector3.Up * (height / 2), length, BodyColour, inside: id == me && f.Entities.HidesOwn);
         OwnPrediction own = f.Session.Prediction;
         if (!own.Active)
             return;
         MotionParams mine = own.Params;
-        float radius = mine.Radius * TileSpace.TileSize;
         Vector3 here = OwnFeet(own);
+        MotionState stands = own.Predicted;
+        (float radius, float tall) = OwnBody(in stands);
+        bool inside = new Vector2((float)f.Look.OriginEast - here.X, -(float)f.Look.OriginNorth - here.Z).Length() < radius + 0.1f; // (in the first person one looks out of it)
         if (replica.Own.HasMotion)
         {
             MotionState word = replica.Own.Motion;
-            Body(At(in word), radius, ServerColour, posts: false);
+            (float wide, float tallThere) = OwnBody(in word);
+            Capsule(At(in word), wide, tallThere, ServerColour, inside);
         }
-        Body(here, radius, OwnColour, posts: false); // (in the first person one looks out from between them)
-        Vector3 chest = here + Vector3.Up * 0.9f;
+        Capsule(here, radius, tall, OwnColour, inside);
+        Vector3 chest = here + Vector3.Up * (tall / 2);
         Line(chest, chest + OwnSpeed * 0.25f, OwnColour);
         if (mine.Pulling != 0 && replica.CollisionView.TryGetThing(mine.Pulling, out MotionState held, out MotionParams dragged))
         {
@@ -324,6 +376,14 @@ public partial class PhysicsView : MeshInstance3D
             float length = MotionStep.RopeLength(in dragged, in mine) / (float)MotionMath.SubunitsPerTile * TileSpace.TileSize, away = new Vector2(way.X, way.Z).Length();
             Line(here + Vector3.Up * 0.7f, middle, away < length ? RopeColour : FarColour);
             Label(middle, string.Create(CultureInfo.InvariantCulture, $"{away:0.00} of {length:0.00} m"), RopeColour);
+        }
+
+        // As large as it is there, metres: smaller under a low ceiling, low when it lies.
+        (float Radius, float Tall) OwnBody(in MotionState at)
+        {
+            var body = new CapsuleObstacle(me, at.X, at.Y, mine.Radius, at.Height, mine.Tall);
+            CapsuleObstacle there = mine.NoClip ? body : MotionStep.Fitted(replica.CollisionView, in body, at.Z, out _);
+            return (there.Radius * TileSpace.TileSize, Metres(at.Posture == Posture.Lying ? MotionStep.TallOf(in mine, lying: true) : there.Tall));
         }
     }
 
@@ -480,19 +540,39 @@ public partial class PhysicsView : MeshInstance3D
         Line(at - Vector3.Back * half, at + Vector3.Back * half, colour);
     }
 
-    private void Body(Vector3 feet, float radius, Color colour, bool posts = true)
+    private static float Metres(int subunits) => MotionMath.ToTiles(subunits) * TileSpace.TileSize;
+
+    // A body that stands: a capsule as wide and as high as it is (the movement takes its ends as flat); of one that is seen from inside only the two rings.
+    private void Capsule(Vector3 feet, float radius, float tall, Color colour, bool inside = false)
+        => Capsule(feet + Vector3.Up * (tall / 2), Vector3.Up, Vector3.Right * radius, Vector3.Back * radius, tall / 2, colour, inside);
+
+    // One around a middle, so long to each side along a direction, and as thick across it as two vectors are long.
+    private void Capsule(Vector3 middle, Vector3 along, Vector3 across, Vector3 over, float half, Color colour, bool inside)
     {
         const int sides = 16;
-        Vector3 up = Vector3.Up * (MotionStep.BodyHeight / (float)MotionMath.SubunitsPerTile * TileSpace.TileSize), last = feet + Vector3.Right * radius;
-        for (int i = 1; i <= sides; i++)
+        Vector3 end = along * Math.Min(across.Length(), half), straight = along * half - end;
+        Vector3 low = middle - straight, high = middle + straight;
+        for (int i = 0; i < sides; i++)
         {
-            (float sin, float cos) = MathF.SinCos(i * MathF.Tau / sides);
-            Vector3 next = feet + new Vector3(cos * radius, 0f, sin * radius);
-            Line(last, next, colour);
-            Line(last + up, next + up, colour);
-            if (posts && i % 4 == 0)
-                Line(next, next + up, colour);
-            last = next;
+            Vector3 a = Round(i, 2, across, over), b = Round(i + 1, 2, across, over);
+            Line(low + a, low + b, colour);
+            Line(high + a, high + b, colour);
+            if (inside)
+                continue;
+            if (i % 4 == 0)
+                Line(low + a, high + a, colour);
+            foreach (Vector3 side in (ReadOnlySpan<Vector3>)[across, over])
+            {
+                Vector3 from = Round(i, 1, side, end), to = Round(i + 1, 1, side, end); // half a circle over the end
+                Line(high + from, high + to, colour);
+                Line(low - from, low - to, colour);
+            }
+        }
+
+        static Vector3 Round(int i, int halves, Vector3 east, Vector3 north)
+        {
+            (float sin, float cos) = MathF.SinCos(i * halves * MathF.PI / sides);
+            return east * cos + north * sin;
         }
     }
 

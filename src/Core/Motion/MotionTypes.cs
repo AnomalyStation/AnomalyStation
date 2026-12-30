@@ -401,12 +401,14 @@ public struct MotionState
 /// <param name="DriftZ">Protocol version 132: the drift up, subunits a tick (<see cref="DriftX"/>).</param>
 /// <param name="Cargo">Of a loose thing that is dragged or pushed: what it is like (docs/ai/specs/real-3d-things.md).</param>
 /// <param name="Haul">What takes it along in this tick, a loose thing or a person who is dragged.</param>
+/// <param name="Tall">Protocol version 137: how high the body is by nature, subunits: as high as its picture (<see cref="MotionMath.Tall"/>). Under a low ceiling it is smaller (<see cref="MotionStep.SizeAt"/>).</param>
 /// <param name="PassesFlaps">DV360 (protocol version 73): tg's plastic flaps (<c>CanAllowThrough</c>) let this mover through standing: <c>PASSFLAPS</c> or <c>PASSGLASS</c>, a tiny or ventcrawling mob, a mulebot's passenger. Without it only a lying capsule goes under them (<see cref="BoxKind.Flaps"/>).</param>
 public readonly record struct MotionParams(float TilesPerTick, float Radius, bool CanMove, short MoveDelayTicks, bool NoClip = false, short DriftX = 0, short DriftY = 0, bool Floats = false,
     ulong GravityMask = 0, int GravityX = 0, int GravityY = 0, float OtherTilesPerTick = 0f, float IntentTilesPerTick = 0f, short IntentMoveDelayTicks = 0,
     bool OtherCanMove = false, float InertiaTilesPerTick = 0f, short UnblockTicks = 0, MoveFeel Feel = default, BeltField Belt = default,
     bool PassesFlaps = false, bool HaltsAtHandhold = false, bool SteersByHandhold = false, long Pulling = 0, byte TurnSeq = 0, ushort TurnYaw = 0,
-    byte Stagger = 0, byte Sway = 0, byte Tremor = 0, ushort Passes = 0, short DriftZ = 0, Cargo Cargo = default, Haul Haul = default)
+    byte Stagger = 0, byte Sway = 0, byte Tremor = 0, ushort Passes = 0, short DriftZ = 0, Cargo Cargo = default, Haul Haul = default,
+    short Tall = MotionStep.BodyHeight)
 {
     /// <summary>The bits of a full <see cref="GravityMask"/>: 7 x 7 tiles.</summary>
     public const ulong GravityMaskAll = (1UL << 49) - 1;
@@ -595,6 +597,15 @@ public static class MotionMath
 
     /// <summary>DEVIATION(DV1719): a freely driven ridden vehicle's capsule radius in tiles, its riders inside it: as an exosuit's, it still passes a one-tile door.</summary>
     public const float VehicleRadius = MechRadius;
+
+    /// <summary>How high a freely driven ridden vehicle is with its riders, subunits: 1.8 m.</summary>
+    public const short VehicleTall = MotionStep.StoopHeight;
+
+    /// <summary>The highest body, subunits: 8 m.</summary>
+    public const int MostTall = 1024;
+
+    /// <summary>A body's height in subunits, from metres: the server and the clients step it by the same whole number.</summary>
+    public static short Tall(float metres) => (short)Math.Clamp((int)MathF.Round(metres * (SubunitsPerTile / 2f)), 1, MostTall);
 
     /// <summary>The tile of a quantized coordinate: <c>floor((q + 128) / 256)</c> (a tile centre is a multiple of 256; a tile covers [256x - 128, 256x + 128)).</summary>
     public static int TileOf(int q) => (q + SubunitsPerTile / 2) >> 8;

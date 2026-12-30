@@ -95,6 +95,32 @@ public class ThrowLineTests
         r.AssertNoRuntimes();
     }
 
+    // The top of a flipped table is a board across its tile: an item thrown at it from behind comes down behind it, one from the other side before the tile.
+    [Fact]
+    public void AFlippedTableIsInTheWayFromBothSides()
+    {
+        T2Room r = Room(4461, out mob_living_carbon_human bob);
+        var table = r.In(() => Dm.@new<obj_structure_table>(locate(6, 8, 1)));
+        var cup = r.In(() => Dm.@new<obj_item_reagent_containers_cup_glass_coffee>(locate(6, 8, 1)));
+        r.Step(2);
+        r.In(() => Waiting.NoSleep(table.flip_table(EAST)));
+        r.Step(30);
+        r.In(() => Assert.Same(locate(7, 8, 1), cup.loc)); // its own flip threw it over the top
+        obj_item behind = Throw(r, bob, r.In(() => locate(9, 8, 1)), 9, 8, 1);
+        r.In(() => Assert.Same(table.loc, behind.loc));
+        Assert.InRange(r.In(() => FlightSeam.LiesAt(r.World, behind).X), 5.9, 6.125); // right behind the top
+        Assert.True(r.In(() => Dm.num(table.get_integrity())) < table.max_integrity);
+        r.In(() => Waiting.NoSleep(bob.forceMove(locate(6, 8, 1))));
+        r.Step(5);
+        obj_item near = Throw(r, bob, r.In(() => locate(9, 8, 1)), 9, 8, 1);
+        r.In(() => Assert.Same(table.loc, near.loc)); // from its own tile
+        r.In(() => Waiting.NoSleep(bob.forceMove(locate(10, 8, 1))));
+        r.Step(5);
+        obj_item before = Throw(r, bob, r.In(() => locate(3, 8, 1)), 3, 8, 1);
+        r.In(() => Assert.Same(locate(7, 8, 1), before.loc));
+        r.AssertNoRuntimes();
+    }
+
     [Fact]
     public void AStandingManIsHitWhereHeStandsNotOnHisTile()
     {

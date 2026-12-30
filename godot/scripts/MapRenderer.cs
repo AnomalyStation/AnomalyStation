@@ -3740,9 +3740,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             // a model-drawn thing being moved is picked where it is drawn (StepCarried)
             double cx = (p.X - 0.5) * TileSpace.TileSize + record.CarryOffset.X, cy = (p.Y - 0.5) * TileSpace.TileSize - record.CarryOffset.Z;
             double wall = WorldScale.WallHeight;
-            // Anything a 3D model draws is picked on its model (the owner, 2026-10-20), but the shaped pieces: a door's, a window's and a lamp's boxes know
-            // its open state and its glass. Its picture is no guide: a model's PictureId is the whole tg sheet it samples.
-            if ((p.Kind != PlacedKind.Piece || p.Shape == RenderKind.LightFixture) && (record.Model != null || record.ModelOverride != null) && AddModelParts(record, z, into))
+            // Anything a 3D model draws is picked on its model, but the shaped pieces (ThingShapes.ByModel). Its picture is no guide: a model's PictureId is the whole tg sheet it samples.
+            if ((record.Model != null || record.ModelOverride != null) && ThingShapes.ByModel(p, IsTable(record) && ToPlan(record.Entity).Flipped) && AddModelParts(record, z, into))
                 continue;
             // a bedsheet laid on a bed: over the bed, as tg's sheet layer is over it
             if (_sheetBoxes.TryGetValue(record, out Aabb sheetBox))

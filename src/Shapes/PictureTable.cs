@@ -67,7 +67,8 @@ public sealed class PictureMask(int width, int height, int dirs, byte[] bits)
 
 /// <summary>
 /// The drawn pixels of tg's icons (Generated/PictureShapes.bin, made by tools/Anomaly.Tools.Shapes): the server reads no picture while it runs (D104), but must know
-/// what a shot at a flat picture meets. Clothes, things in hands, floors and the interface are not in it. An icon is unpacked when it is first asked for.
+/// what a shot at a flat picture meets and how high and wide a creature is. Clothes, things in hands, floors and the interface are not in it. An icon is unpacked when
+/// it is first asked for.
 /// </summary>
 public sealed class PictureTable
 {
@@ -99,9 +100,16 @@ public sealed class PictureTable
 
     public IReadOnlyCollection<string> Icons => _packed.Keys;
 
+    /// <summary>What the name of a picture begins with that a greyscale config makes (<c>gags:&lt;config type&gt;|&lt;colours&gt;</c>): the table holds it without the colours.</summary>
+    public const string Composed = "gags:";
+
     /// <summary>A state's drawn pixels; null for an icon or a state the table does not hold.</summary>
     public PictureMask Find(string icon, string state)
-        => icon != null && _packed.ContainsKey(icon) ? _icons.GetOrAdd(icon, Unpack).GetValueOrDefault(state ?? "") : null;
+    {
+        if (icon != null && icon.StartsWith(Composed, StringComparison.Ordinal) && icon.IndexOf('|') is > 0 and int colours)
+            icon = icon[..colours];
+        return icon != null && _packed.ContainsKey(icon) ? _icons.GetOrAdd(icon, Unpack).GetValueOrDefault(state ?? "") : null;
+    }
 
     private Dictionary<string, PictureMask> Unpack(string icon)
     {

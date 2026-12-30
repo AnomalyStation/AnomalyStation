@@ -183,6 +183,7 @@ public class ShoveTests
         // _carbon get_shove_flags: SHOVE_CAN_KICK_SIDE when knocked down, dazed and not paralyzed; the kick paralyzes
         // (SHOVE_CHAIN_PARALYZE) and marks the target no-side-kick (living_defense.dm:861-869)
         var r = new T2Room(1307);
+        r.In(() => Reach.SetHand(r.World, 3f)); // (the first shove takes the target out of a hand's 2 metres)
         mob_living_carbon_human b = r.Dummy(15, 8, name: "target");
         mob_living_carbon_human a = r.Join(14, 8, "Alice", name: "shover");
         r.Go(a, 0, 0, East, 2);

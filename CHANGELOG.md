@@ -22,6 +22,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - Shots and thrown items hit what they visibly touch: they pass between a chair's legs, over a table or beside a locker, and hit its door.
 - Hands and weapons reach by real distance: 2 metres from the eye, 4 with a long weapon, through a hole in the floor too, never through glass.
 - Animals, monsters and bots walk smoothly like players, with bodies as wide as they look, and pets step out of your way.
+- Every body is as high as it looks: a flier's head bumps against the ceiling, and only someone who stands on something is drawn stooping under it.
+- Tall creatures shrink to fit into low rooms, whoever lies is low, and whatever makes you larger or smaller changes what stops and hits you too.
 - You walk past lockers, into doorways and round corners as they look: bodies stop at the things themselves, not at the edge of their tile.
 - A closing locker or scanner takes only someone who stands in it, not someone beside it.
 - You stand on tables and crates at their real height, step from one to the next, and fall by gravity with the speed you ran off the edge.
@@ -60,6 +62,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- A flipped table is solid where you see its board: it stops shots, bodies and thrown items there, and the crosshair finds it there.
+- Carps, ponies and other recoloured animals are hit where they are drawn, not in a box the size of a person around them.
 - Buttons and signs no longer hang in the gap between two windows that stand back to back.
 - A crowd that is hurt or gasps for air no longer makes the whole server stutter every two seconds.
 - Plastic flaps hang across the passage they are in instead of along it.

@@ -1803,6 +1803,7 @@ public sealed partial class FakeServer
             {
                 HasPos = !IsStatic,
                 Radius = IsStatic ? (byte)0 : (byte)MotionMath.Quantize(MotionMath.DefaultRadius),
+                Tall = IsStatic ? (ushort)0 : (ushort)MotionStep.BodyHeight,
                 Height = (short)(IsStatic ? 0 : Math.Max(0, Motion.Height)),
                 PosX = IsStatic ? Motion.TileX * MotionMath.SubunitsPerTile : Motion.X,
                 PosY = IsStatic ? Motion.TileY * MotionMath.SubunitsPerTile : Motion.Y,

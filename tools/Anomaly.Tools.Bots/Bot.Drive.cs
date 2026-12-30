@@ -268,6 +268,7 @@ public sealed partial class Bot
     /// <summary>After an applied Delta: resets the prediction to the server's state after the acknowledged frame, replays the rest and compares.</summary>
     private void ReconcilePrediction()
     {
+        _reconciles = false;
         if (_predictor == null) return;
         OwnState own = Replica.Own;
         if (!own.HasMotion) return;
@@ -370,6 +371,8 @@ internal sealed class SelfExcludingView : ICollisionView
     }
 
     public bool IsSolid(int x, int y, int z) => _inner.IsSolid(x, y, z);
+
+    public bool IsCovered(int x, int y, int z) => _inner.IsCovered(x, y, z);
 
     public bool IsOutsideMap(int x, int y, int z) => _inner.IsOutsideMap(x, y, z);
 

@@ -17,8 +17,88 @@ public static partial class MotionStep
     // How far a tick takes the feet up or down to what carries them: onto a bed in 0.2 s (tg's ELEVATE_TIME). On a flight of stairs they are at once.
     private const int Pace = 18;
 
-    /// <summary>The height of a body, standing or lying: 1.8 m, in subunits.</summary>
-    public const int BodyHeight = 230;
+    /// <summary>How high a person is: 1.5 m with the hair, in subunits. Every body has its own height (<see cref="MotionParams.Tall"/>).</summary>
+    public const int BodyHeight = 192;
+
+    /// <summary>How high a body is at the most where it moves itself: 1.8 m, in subunits. A higher one stoops: a dragon and an exosuit pass a door and a room of 2 m.</summary>
+    public const int StoopHeight = 230;
+
+    /// <summary>How far under a ceiling the top of a body ends that shrank to fit there: 0.1 m, in subunits.</summary>
+    public const int HeadGap = 13;
+
+    /// <summary>The least height to which one who stands on something is pressed under a ceiling: 0.2 m, in subunits.</summary>
+    public const int LeastRoom = 26;
+
+    /// <summary>How high a body is in its own movement. One who lies is low and as wide as it was, whichever way it lies: a person 0.5 m.</summary>
+    public static int TallOf(in MotionParams parameters, bool lying) => lying ? Math.Max(1, parameters.Tall / 3) : Math.Min((int)parameters.Tall, StoopHeight);
+
+    /// <summary>
+    /// How high a body is where it is, all in subunits: <paramref name="tall"/> under an open sky. Where the ceiling is too low for it a high creature shrinks evenly, and its picture
+    /// with it, to a little less than a level at the least; it grows again where there is room. Whether it stands or lies makes no difference. The lowest ceiling over the tiles it is over
+    /// counts, walls left out: no part of it is in one. On a flight of stairs it is as small as on the floors at the two ends.
+    /// </summary>
+    public static int SizeAt(ICollisionView view, int x, int y, int z, int height, int radius, int tall)
+    {
+        int level = view.LevelHeight, least = Math.Min(tall, level - HeadGap);
+        if (least == tall || height + tall <= level)
+            return tall;
+        (int X, int Y) own = (MotionMath.TileOf(x), MotionMath.TileOf(y));
+        int room = RoomOver(view, own.X, own.Y, z, height, tall);
+        byte rise = view.ShapeAt(own.X, own.Y, z).Rise;
+        if (rise != MotionDir.None)
+        {
+            (int X, int Y) upper = TileFaces.Neighbour(own.X, own.Y, rise), lower = (2 * own.X - upper.X, 2 * own.Y - upper.Y);
+            room = Math.Min(room, Math.Min(RoomOver(view, lower.X, lower.Y, z, 0, tall), RoomOver(view, upper.X, upper.Y, z + 1, 0, tall)));
+        }
+        else
+            for (int ty = MotionMath.TileOf(y - radius); ty <= MotionMath.TileOf(y + radius); ty++)
+                for (int tx = MotionMath.TileOf(x - radius); tx <= MotionMath.TileOf(x + radius); tx++)
+                    if ((tx, ty) != own && Obstacle.Of(in WalkTile.Wall.Boxes[0], tx, ty).Distance2(x, y) < (long)radius * radius && !IsFilled(view.ShapeAt(tx, ty, z)))
+                        room = Math.Min(room, RoomOver(view, tx, ty, z, height, tall));
+        return room < tall ? Math.Max(least, room - HeadGap) : tall;
+    }
+
+    // Whether a wall or something like it leaves no room on a tile.
+    private static bool IsFilled(WalkTile tile)
+    {
+        const int nearly = Half - 16;
+        foreach (ref readonly WalkBox box in tile.Boxes)
+            if (box is { West: <= -nearly, South: <= -nearly, East: >= nearly, North: >= nearly, Bottom: <= StepUp, Top: >= StoopHeight })
+                return true;
+        return false;
+    }
+
+    // How far over a body's feet the ceiling over a tile is, through the openings in the floors between; `tall` when it is no lower than that.
+    private static int RoomOver(ICollisionView view, int tx, int ty, int z, int height, int tall)
+    {
+        int level = view.LevelHeight;
+        for (int up = 1; up * level - height < tall; up++)
+            if (view.IsCovered(tx, ty, z + up - 1))
+                return up * level - height;
+        return tall;
+    }
+
+    /// <summary>
+    /// A body as it is where it is: as small as it has to be there (<see cref="SizeAt"/>), and one who stands so high on a table that it still does not fit is pressed between the
+    /// table and the ceiling, as it is drawn. <paramref name="size"/>: its height without that.
+    /// </summary>
+    public static CapsuleObstacle Fitted(ICollisionView view, in CapsuleObstacle body, int z, out int size)
+    {
+        size = body.Tall;
+        if (body.Height + size <= view.LevelHeight)
+            return body;
+        size = SizeAt(view, body.X, body.Y, z, body.Height, RadiusSubunits(body.Radius), size);
+        int room = RoomOver(view, MotionMath.TileOf(body.X), MotionMath.TileOf(body.Y), z, body.Height, size);
+        return body with { Radius = size == body.Tall ? body.Radius : MotionMath.ToTiles(RadiusSubunits(body.Radius) * size / body.Tall), Tall = Math.Min(size, Math.Max(room, LeastRoom)) };
+    }
+
+    // The half width of a body where it is: one that shrank there is as much narrower.
+    private static int RadiusAt(ICollisionView view, in MotionState state, in MotionParams parameters)
+    {
+        int radius = RadiusSubunits(parameters.Radius), tall = parameters.Tall;
+        int size = parameters.NoClip ? tall : SizeAt(view, state.X, state.Y, state.Z, state.Height, radius, tall);
+        return Math.Max(1, size == tall ? radius : radius * size / tall);
+    }
 
     // How far one who flies goes up or down before it is looked at what is beside it.
     private const int LongestRise = 64;

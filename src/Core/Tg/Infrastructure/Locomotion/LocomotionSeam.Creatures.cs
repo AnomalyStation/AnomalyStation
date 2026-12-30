@@ -1,3 +1,4 @@
+using Anomaly.Client.Shared;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Motion;
@@ -139,54 +140,6 @@ public static partial class LocomotionSeam
     /// <summary>Whether a mob's body stands in the way of others, and others in its way: as in tg one that is dense and lets no mobs pass.</summary>
     internal static bool Blocks(mob_living mob) => Dm.truthy(mob.density) && !Dm.truthy(Dm.bitand(mob.pass_flags, PASSMOB));
 
-    /// <summary>The narrowest and the widest body, tiles (0.2 and 0.9 m): the widest still passes a door.</summary>
-    internal const float Narrowest = 0.1f, Widest = 0.45f;
-
-    // A body's half width as a share of its picture's width, from the front and from the side together: limbs, wings and a tail are in the picture and stop nobody.
-    private const float PictureShare = 0.35f;
-
-    // The half width of a body, tiles: a human's is one for all, a creature's goes by its picture.
-    internal static float RadiusOf(Capsule c)
-    {
-        mob_living mob = c.Mob;
-        if (mob is mob_living_carbon_human)
-            return c.Radius = MotionMath.DefaultRadius;
-        if (c.Radius > 0f && c.SizedAt == mob.current_size && Dm.eq(c.SizedIcon, mob.icon))
-            return c.Radius;
-        (c.SizedAt, c.SizedIcon) = (mob.current_size, mob.icon);
-        float before = c.Radius;
-        c.Radius = RadiusOf(mob);
-        if (before > 0f && c.Radius > before && c.OnGrid && !c.State.Slide.Active && !c.Lean.Leans)
-            MotionStep.ClampToTile(ref c.State, c.State.TileX, c.State.TileY, c.Radius); // grown beside a wall
-        return c.Radius;
-    }
-
-    internal static float RadiusOf(mob_living mob)
-    {
-        if (mob.mob_size == MOB_SIZE_TINY)
-            return Narrowest;
-        float front = Bodies.PictureOf(mob, MotionDir.South)?.Width ?? 0f, side = Bodies.PictureOf(mob, MotionDir.East)?.Width ?? 0f;
-        return front > 0f && side > 0f ? Math.Clamp(PictureShare * MathF.Sqrt(front * side) / 2f, Narrowest, Widest) : MotionMath.DefaultRadius; // (tiles of 2 m)
-    }
-
-    private static int Subunits(float radius) => MotionMath.Quantize(radius);
-
-    /// <summary>How wide a mob's body is for others, tiles; 0 for one in nobody's way.</summary>
-    public static float BodyRadius(World world, long mobId)
-    {
-        Seam seam = Seam.Of(world);
-        return seam.Capsules.TryGetValue(mobId, out Capsule c) && c.LetsTo != long.MaxValue ? OwnRadius(c) : 0f;
-    }
-
-    /// <summary>The half width of a mob's body, tiles, in the way of others or not; a person's for one without a body.</summary>
-    internal static float WidthOf(World world, atom_movable mob)
-        => Seam.Of(world).Capsules.TryGetValue(mob.dm_id, out Capsule c) ? RadiusOf(c) : MotionMath.DefaultRadius;
-
-    // In this tick: one that lets the others through does so from a tick on that the clients know ahead.
-    private static float BodyRadius(World world, Capsule c) => world.Tick >= c.LetsFrom && world.Tick < c.LetsTo ? 0f : OwnRadius(c);
-
-    private static float OwnRadius(Capsule c) => !Blocks(c.Mob) ? 0f : c.Radius > 0f ? c.Radius : RadiusOf(c);
-
     // Whether a creature's own step would take it onto ground it should not tread on (lava, a chasm); a charge, the wind, a shove and a drift do not ask.
     private static bool WalksIntoHarm(Capsule c, turf to, MotionEvents events, in MotionParams parameters)
         => c.Mob.client == null && c.Framed && c.Walk?.Kind != WalkKind.Charge && to != null && !events.Drifting && !c.State.Flow.Active
@@ -201,7 +154,7 @@ public static partial class LocomotionSeam
         return false;
     }
 
-    // A body that nobody steers and nothing moves is looked at twice a second only.
+    // A body that nobody steers and nothing moves is looked at twice a second only, and when something made it larger or smaller.
     internal static bool Rests(World world, Capsule c)
     {
         mob_living mob = c.Mob;
@@ -211,7 +164,7 @@ public static partial class LocomotionSeam
             return true;
         MotionState s = c.State;
         return !s.Slide.Active && !s.Lurch.Active && !s.Flow.Active && (s.Height == 0 || Floats(mob)) && s.VelH == 0 && c.Stood && s.VelX == 0 && s.VelY == 0 && s.Yaw == c.Look && (byte)Dm.num(mob.dir) == c.DirSeen
-            && mob.drift_handler == null
+            && mob.drift_handler == null && ReferenceEquals(((IDmAppearance)mob).transform, c.Size.Matrix)
             && s.Posture == (DeadBasicLying.Lies(mob) ? Posture.Lying : Posture.Standing) && StandsOn(mob, c.Tile.X, c.Tile.Y, s.Z);
     }
 
@@ -435,14 +388,18 @@ public static partial class LocomotionSeam
 
     private static bool TryGoal(World world, Seam seam, Capsule c, Walk w, out Goal goal)
     {
+        if (w.Target != null)
+            return TryGoal(world, seam, c, w.Target, out goal, levels: w.Kind == WalkKind.Way || Floats(c.Mob));
+        WidthHere(seam, c);
         goal = new Goal(w.X, w.Y, c.State.Z, 0, 0, false, false);
-        return w.Target == null ? w.Owner == null : TryGoal(world, seam, c, w.Target, out goal, levels: w.Kind == WalkKind.Way || Floats(c.Mob));
+        return w.Owner == null;
     }
 
     // (levels: also one on another level that a way may lead to)
     private static bool TryGoal(World world, Seam seam, Capsule c, atom target, out Goal goal, bool levels = false)
     {
         goal = default;
+        WidthHere(seam, c);
         atom outer = Reach.Outermost(target);
         if (QDELETED(target) || get_turf(outer) is not turf on || (int)on.z != c.State.Z && !(levels && AreJoined(world, (int)on.z, c.State.Z)))
             return false;
@@ -451,7 +408,7 @@ public static partial class LocomotionSeam
         long body = 0;
         if (outer is not atom_movable thing)
         {
-            int inside = Math.Max(0, MotionMath.SubunitsPerTile / 2 - Subunits(c.Radius) - 8); // the point of the tile nearest to the body
+            int inside = Math.Max(0, MotionMath.SubunitsPerTile / 2 - Subunits(c.Size.Here) - 8); // the point of the tile nearest to the body
             (x, y) = (Math.Clamp(c.State.X, x - inside, x + inside), Math.Clamp(c.State.Y, y - inside, y + inside));
         }
         else
@@ -459,7 +416,7 @@ public static partial class LocomotionSeam
             (double east, double north, _, _, _) = Bodies.PlaceOf(world, thing);
             (x, y) = ((int)(east * 8), (int)(north * 8));
             if (seam.Capsules.TryGetValue(thing.dm_id, out Capsule other))
-                (body, radius, height, stands) = (other.Id, other.State.Posture == Posture.Standing && Blocks(other.Mob) && Blocks(c.Mob) ? Subunits(RadiusOf(other)) : 0, other.State.Height,
+                (body, radius, height, stands) = (other.Id, other.State.Posture == Posture.Standing && Blocks(other.Mob) && Blocks(c.Mob) ? Subunits(WidthHere(seam, other)) : 0, other.State.Height,
                     other.OnGrid && other.State.Height <= MotionStep.StepUp);
             else if (thing is obj_vehicle_sealed_mecha)
                 (body, radius) = (thing.dm_id, Subunits(MotionMath.MechRadius));
@@ -475,7 +432,7 @@ public static partial class LocomotionSeam
     {
         int up = (goal.Z - c.State.Z) * seam.View.LevelHeight + goal.Height - c.State.Height, upper = Math.Max(goal.Z, c.State.Z);
         (int x, int y) = goal.Tile;
-        return Math.Abs(up) <= MotionStep.BodyHeight + EdgeGap + (c.Walk is { There: true } ? Farther : 0)
+        return Math.Abs(up) <= MotionStep.StoopHeight + EdgeGap + (c.Walk is { There: true } ? Farther : 0)
             && seam.View.ShapeAt(x, y, upper).Through && seam.View.ShapeAt(c.State.TileX, c.State.TileY, upper).Through;
     }
 
@@ -503,7 +460,7 @@ public static partial class LocomotionSeam
     // How near its middle comes to the goal's, or to the edge of a tile.
     private static int StopOf(Capsule c, float near, in Goal goal)
     {
-        int r = Subunits(c.Radius) + goal.Radius;
+        int r = Subunits(c.Size.Here) + goal.Radius;
         return near >= 1f ? r + EdgeGap : goal.Solid || goal.Radius > 0 ? r + 6 : goal.Floor ? 4 : OnPoint;
     }
 
@@ -517,7 +474,6 @@ public static partial class LocomotionSeam
             return get_dist(pawn, target);
         if (goal.Away)
             return Math.Max(2f, get_dist(pawn, target));
-        RadiusOf(c);
         if (goal.Floor && !goal.Solid ? ReferenceEquals(c.Mob.loc, target) : goal.Z == c.State.Z && Left(c, 0f, goal) <= Farther)
             return 0f;
         return Left(c, 1f, goal) <= Farther ? 1f : Math.Max(1.01f, (float)(Length(goal.X - c.State.X, goal.Y - c.State.Y) - Farther) / MotionMath.SubunitsPerTile);
@@ -573,7 +529,7 @@ public static partial class LocomotionSeam
     {
         List<CapsuleObstacle> near = seam.Around;
         near.Clear();
-        int r = Subunits(c.Radius);
+        int r = Subunits(c.Size.Here);
         seam.View.GatherCapsules(c.State.X, c.State.Y, c.State.Z, r + Ahead + Subunits(Widest), c.Id, near);
         double nearest = double.MaxValue, ox = 0, oy = 0, apart = 0, beside = 0;
         foreach (CapsuleObstacle o in near)
@@ -682,6 +638,8 @@ public static partial class LocomotionSeam
             }
             return false;
         }
+
+        public bool IsCovered(int x, int y, int z) => all.IsCovered(x, y, z);
 
         public WalkTile ShapeAt(int x, int y, int z) => all.ShapeAt(x, y, z);
 

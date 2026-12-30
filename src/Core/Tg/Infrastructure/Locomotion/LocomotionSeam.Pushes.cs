@@ -58,7 +58,8 @@ public static partial class LocomotionSeam
         (east, north) = (east / length, north / length);
         push = Lurch.Shove(east, north);
 
-        double room = MotionMath.SubunitsPerTile - Subunits(RadiusOf(c)); // (a body anywhere on the tile beside a wall is shoved into the wall)
+        CapsuleObstacle self = MotionStep.Fitted(seam.View, NatureOf(c), from.Z, out _);
+        double room = MotionMath.SubunitsPerTile - Subunits(self.Radius); // (a body anywhere on the tile beside a wall is shoved into the wall)
         atom met = ThingAhead(world, seam, c, push, ref room);
         for (int dx = -1; dx <= 1; dx++)
             for (int dy = -1; dy <= 1; dy++)
@@ -69,18 +70,20 @@ public static partial class LocomotionSeam
         // Bodies: those that stand in the way, and every person as in tg, lying ones too (one falls over them). It gets up to them, not past.
         foreach (Capsule other in seam.Near(from.X, from.Y, from.Z, 2 * MotionMath.SubunitsPerTile))
             if (other.Id != c.Id && other.Mob.buckled is not mob && (other.Mob is mob_living_carbon_human || BodyRadius(world, other) > 0f))
-                Reaches(other.Mob, other.State, RadiusOf(other), ref push);
+                Reaches(other.Mob, other.State.Z, NatureOf(other), ref push);
         foreach (MechCapsule mech in seam.Mechs.Values)
-            Reaches(mech.Mech, mech.State, MotionMath.MechRadius, ref push);
+            Reaches(mech.Mech, mech.State.Z, NatureOf(mech), ref push);
         foreach (RideCapsule ride in seam.Rides.Values)
-            Reaches(ride.Vehicle, ride.State, MotionMath.VehicleRadius, ref push);
+            Reaches(ride.Vehicle, ride.State.Z, new CapsuleObstacle(ride.Id, ride.State.X, ride.State.Y, MotionMath.VehicleRadius, ride.State.Height, MotionMath.VehicleTall), ref push);
         into = met;
         return true;
 
-        void Reaches(atom_movable body, in MotionState at, float radius, ref Lurch push)
+        void Reaches(atom_movable body, int z, in CapsuleObstacle nature, ref Lurch push)
         {
-            if (QDELETED(body) || body.dm_loc_raw is not turf || at.Z != from.Z || Math.Abs(at.Height - from.Height) >= MotionStep.BodyHeight
-                || Meets(at.X, at.Y, Subunits(RadiusOf(c)) + Subunits(radius)) is not { } way || way >= room)
+            if (QDELETED(body) || body.dm_loc_raw is not turf || z != from.Z)
+                return;
+            CapsuleObstacle at = MotionStep.Fitted(seam.View, in nature, z, out _);
+            if (at.Height >= from.Height + self.Tall || from.Height >= at.Height + at.Tall || Meets(at.X, at.Y, Subunits(self.Radius) + Subunits(at.Radius)) is not { } way || way >= room)
                 return;
             (room, met) = (way, body);
             push = push with { Reach = (ushort)way };

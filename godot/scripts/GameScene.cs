@@ -970,11 +970,13 @@ public partial class GameScene : Node3D
             if (_entities != null && _entities.TryRiderLift(own, out float riderLift))
                 standHeight = Math.Max(0f, riderLift);
             // DEVIATION(DV154): on a table or a crate under a ceiling the eye is the drawn body's, which ends there
-            else if (pose.OnFeet && pose.Rise > 0f && !PostureBits.IsLying(pose.Posture) && BodyEyes.StaysUnderCeilings(ownEntity.TypePath, pose.Posture)
+            else if (pose.OnFeet && pose.Rise > 0f && !PostureBits.IsLying(pose.Posture)
+                && BodyEyes.StaysUnderCeilings(ownEntity, (byte)(pose.Posture | ownEntity.State.Posture))
                 && BodyEyes.Covered(_feed.Replica, (int)Math.Round(pose.X), (int)Math.Round(pose.Y), pose.Z))
             {
                 float ownEye = OwnBodyEye(own, false, pose) ?? CameraLayer.StandingEye;
-                standHeight = BodyEyes.RiseOn(pose.Rise, ownEye, BodyEyes.CeilingFit(_bodyTop, pose.Rise, true), true) - pose.Rise;
+                (float share, float sink) = BodyEyes.CeilingFit(_bodyTop * _bodySize, BodyEyes.TallOf(ownEntity.State), pose.Rise, !ownEntity.FlightAt(_session.RenderTick).IsMoving, covered: true);
+                standHeight = BodyEyes.RiseOn(pose.Rise - sink, ownEye, share, true) - pose.Rise;
             }
             // DV127: lying on a bed or a table the eye rises with the body drawn on its top (EntityLayer's LieOn)
             else if (PostureBits.IsLying(pose.Posture) && _session.Poses.DrawnMount(ownEntity)?.IsMob() != true
@@ -2202,7 +2204,7 @@ public partial class GameScene : Node3D
     // its cell (a body taller than the walls stays under a ceiling); null for a human of normal height (a shorter one: Q17, its height filters).
     private float _eyeLift; // how far the own eye is raised over the floor of its level beside its height over the feet, metres
     private long _bodyTopOf;
-    private float _bodyTop;
+    private float _bodyTop, _bodySize = 1f; // by nature, and how many times as high it is drawn now
 
     private float? OwnBodyEye(long own, bool notBody, RenderPose pose)
     {
@@ -2211,11 +2213,15 @@ public partial class GameScene : Node3D
         if (own != _bodyTopOf)
         {
             _bodyTopOf = own;
-            _bodyTop = 0f;
+            (_bodyTop, _bodySize) = (0f, 1f);
         }
-        if ((body.State.Posture & PostureBits.Lying) == 0 && _entities.TryGetBodyTop(own, out float top))
-            _bodyTop = top;
+        if (_entities.TryGetBodyTop(own, out float top, out float size))
+        {
+            _bodySize = size;
+            if ((body.State.Posture & PostureBits.Lying) == 0)
+                _bodyTop = top / size;
+        }
         bool covered = BodyEyes.Covered(_feed.Replica, (int)Math.Round(pose.X), (int)Math.Round(pose.Y), pose.Z);
-        return BodyEyes.For(body.TypePath, _bodyTop, covered, BodyEyes.HeightCut(_feed.Replica, body.State.Appearance));
+        return BodyEyes.For(body.TypePath, _bodyTop * _bodySize, covered, BodyEyes.HeightCut(_feed.Replica, body.State.Appearance), _bodySize);
     }
 }

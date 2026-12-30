@@ -158,6 +158,30 @@ public class StandingTests
         r.AssertNoRuntimes();
     }
 
+    // From behind one gets onto its tile, up to the top that stands on its edge there; from the other side no farther than to that top.
+    [Fact]
+    public void A_flipped_table_is_a_board_that_stands_on_its_edge()
+    {
+        var r = new T2Room(3);
+        mob_living_carbon_human behind = r.Join(5, 8, "alice"), before = r.Join(11, 8, "bob");
+        var table = Place<obj_structure_table>(r, 8, 8);
+        r.Step(2); // (its first picture)
+        r.In(() => Waiting.NoSleep(table.flip_table(EAST)));
+        for (int i = 0; i < 60; i++)
+        {
+            r.Frame(behind, Full, 0, T2Room.Yaw(EAST));
+            r.Frame(before, -Full, 0, T2Room.Yaw(WEST));
+            r.Step();
+        }
+        const float body = 0.35f, back = 0.25f, front = 0.375f; // metres; the top's two faces, from the middle of the tile
+        Assert.Equal(8 + (back - body) / 2, r.State(behind).X / 256f, 0.01f);
+        Assert.Equal((8, 8), (r.LocOf(behind).X, r.LocOf(behind).Y));
+        Assert.Equal(8 + (front + body) / 2, r.State(before).X / 256f, 0.01f);
+        Assert.Equal((9, 8), (r.LocOf(before).X, r.LocOf(before).Y));
+        Assert.Equal((0, 0), (r.State(behind).Height, r.State(before).Height));
+        r.AssertNoRuntimes();
+    }
+
     public static TheoryData<Type, bool> Furniture => new()
     {
         { typeof(obj_structure_chair), true },

@@ -136,7 +136,7 @@ public sealed class Bodies
         Vector3 over = ShotGeometry.ToMetres(x, y, 1600);
         foreach (ShapeIndex.Solid solid in ShapeIndex.Of(world).At((int)on.x, (int)on.y, (int)on.z))
         {
-            if (solid.Thing == beside)
+            if (solid.Thing == beside || AtomShapes.IsFlipped(solid.Thing))
                 continue;
             bool isBed = solid.Model is { RestOnTop: true } && solid.Hit.Count > 0;
             if (isBed && lying)
@@ -153,21 +153,48 @@ public sealed class Bodies
     }
 
     /// <summary>
-    /// The pixels a creature or an exosuit is drawn with, seen from a side (<paramref name="dir"/>, the frame shown); null when its icon has none in the table.
+    /// The pixels a creature or an exosuit is drawn with where it is, seen from a side (<paramref name="dir"/>, the frame shown); null when its icon has none in the table.
     /// </summary>
     internal static BodyPicture PictureOf(atom_movable body, byte dir)
     {
-        float scale = XenoSizes.ScaleOf(body, body is mob ? ShotGeometry.MobScale : 1f);
-        string path = AtomShapes.PathOf(body);
-        BodyPicture picture = AtomShapes.PictureOf(body, dir, scale);
+        float scale = ShotGeometry.ScaleOf(body, out float pressed);
+        BodyPicture picture = AtomShapes.PictureOf(body, dir, scale, tall: pressed);
         if (picture == null || body is not mob_living { buckled: null } living || DeadBasicLying.Lies(living))
             return picture;
-        float hover = FlyerHeights.Of(path, AtomShapes.StateOf(body), picture.Height);
-        return hover > 0f ? AtomShapes.PictureOf(body, dir, scale, hover) : picture;
+        float hover = FlyerHeights.Of(AtomShapes.PathOf(body), AtomShapes.StateOf(body), picture.Height);
+        return hover > 0f ? AtomShapes.PictureOf(body, dir, scale, hover, tall: pressed) : picture;
     }
 
-    /// <summary>A lying human's half length, half width and height, metres: its picture is 28 pixels long at the mob scale.</summary>
-    private const float LyingHalfLength = 0.7f, LyingHalfWidth = 0.25f, LyingHeight = 0.5f;
+    /// <summary>The same by nature: under an open sky, on the floor, and without the matrix that makes it larger, smaller or flat.</summary>
+    internal static BodyPicture PlainOf(atom_movable body, byte dir) => AtomShapes.PictureOf(body, dir, PlainScaleOf(body), plain: true);
+
+    /// <summary>Whether a model draws a body as it draws a thing: an exosuit or a vehicle that has one, and a few mobs.</summary>
+    internal static bool IsModelled(atom_movable body) => body is not mob || PropKinds.IsModelledMob(AtomShapes.PathOf(body));
+
+    private static readonly PlanProbe Alone = new() { IsWall = static (_, _, _) => false };
+    private static readonly ModelPose.Surroundings NothingAround = new();
+
+    /// <summary>Half the width and the height, metres, of the model that draws a mob; null for one drawn as a picture.</summary>
+    internal static (float Wide, float High)? ModelOf(atom_movable body)
+    {
+        if (body is not mob || !IsModelled(body))
+            return null;
+        var parts = new List<ShapePart>();
+        if (ThingShapes.Hit(AtomShapes.PlanOf(body), AtomShapes.LookOf(body), false, Alone, NothingAround, parts) != DrawnAs.Model || parts.Count == 0)
+            return null;
+        (Vector3 low, Vector3 high) = ShapePart.BoundsOf(parts);
+        return (MathF.Sqrt((high.X - low.X) * (high.Z - low.Z)) / 2f, high.Y);
+    }
+
+    /// <summary>The scale a body's picture has by nature (the tile scale is 1): DV1713, a xenomorph has a height of its own; an exosuit fills its tile.</summary>
+    internal static float PlainScaleOf(atom_movable body) => XenoSizes.Scale(AtomShapes.PathOf(body)) ?? (body is mob ? ShotGeometry.MobScale : 1f);
+
+    /// <summary>Half the length and half the width of a body that lies, and how high it is, metres, as large as it is where it lies.</summary>
+    internal static (float Length, float Width, float Height) LyingSize(World world, mob_living body)
+    {
+        LocomotionSeam.BodyAt(world, body, out _, out int even);
+        return BodyPicture.LyingSize(even, body is not mob_living_carbon && PictureOf(body, 2) is { } picture ? (picture.Width, picture.Height) : null);
+    }
 
     /// <summary>
     /// The box a body lying at an absolute point fills, along its length (its own x points to the head, its z to the head's right), on what it lies on
@@ -176,12 +203,7 @@ public sealed class Bodies
     internal static ShapePart LyingBox(World world, mob_living body, double x, double y, int z, byte yaw, double feet)
     {
         Rest rest = RestOf(world, body, x, y, z, yaw, feet);
-        (float length, float width, float height) = (LyingHalfLength, LyingHalfWidth, LyingHeight);
-        if (body is not mob_living_carbon && PictureOf(body, 2) is { } picture)
-        {
-            (length, width) = (Math.Max(picture.Width, picture.Height) / 2, Math.Min(picture.Width, picture.Height) / 2);
-            height = Math.Min(LyingHeight, 2 * width);
-        }
+        (float length, float width, float height) = LyingSize(world, body);
         var (e, n) = ((float)rest.HeadEast, (float)rest.HeadNorth);
         var place = new Matrix4x4(
             e, 0f, -n, 0f,

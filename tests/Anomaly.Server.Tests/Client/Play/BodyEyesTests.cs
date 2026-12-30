@@ -47,25 +47,69 @@ public class BodyEyesTests
     }
 
     [Theory]
-    [InlineData(0.6f, 0.53f)] // a corgi
-    [InlineData(1.45f, 1.3f)] // a human
-    [InlineData(1.75f, 1.3f)] // in a tall hat
-    [InlineData(2.4f, 1.85f)] // a creature taller than the walls
-    public void On_a_table_or_a_higher_structure_a_body_ends_under_the_ceiling_and_its_eye_stays_in_it(float top, float eye)
+    [InlineData(0.6f, 0.6f, 0.53f)] // a corgi
+    [InlineData(1.45f, 1.5f, 1.3f)] // a human
+    [InlineData(1.75f, 1.5f, 1.3f)] // in a tall hat
+    [InlineData(2.4f, 1.8f, 1.85f)] // a creature taller than the walls
+    public void On_a_table_or_a_higher_structure_a_body_ends_under_the_ceiling_and_its_eye_stays_in_it(float top, float tall, float eye)
     {
         foreach (float height in new[] { WorldScale.TableTop, 1.3f, 1.95f })
         {
-            float fit = BodyEyes.CeilingFit(top, height, covered: true);
+            (float fit, float sink) = BodyEyes.CeilingFit(top, tall, height, stands: true, covered: true);
             Assert.InRange(fit, 0.01f, 1f);
-            Assert.True(height + top * fit <= Math.Max(WorldScale.WallHeight, height + BodyEyes.MinRoom) + 1e-4f);
-            Assert.True(fit == 1f || height + top * fit >= WorldScale.WallHeight - 1e-4f, "it fills the room up to the ceiling");
-            float at = eye + BodyEyes.RiseOn(height, eye, fit, covered: true);
+            float drawn = height - sink + top * fit;
+            Assert.True(drawn <= Math.Max(WorldScale.WallHeight, height + BodyEyes.MinRoom) + 1e-4f);
+            Assert.True(fit == 1f && sink == 0f || drawn >= WorldScale.WallHeight - 1e-4f, "it fills the room up to the ceiling");
+            float at = eye + BodyEyes.RiseOn(height - sink, eye, fit, covered: true);
             Assert.True(at <= WorldScale.WallHeight - BodyEyes.UnderCeiling + 1e-4f);
             // in the open it keeps its height and its eye rises as much as its feet
-            Assert.Equal(1f, BodyEyes.CeilingFit(top, height, covered: false));
+            Assert.Equal((1f, 0f), BodyEyes.CeilingFit(top, tall, height, stands: true, covered: false));
             Assert.Equal(height, BodyEyes.RiseOn(height, eye, 1f, covered: false), 4);
         }
-        Assert.Equal(1f, BodyEyes.CeilingFit(top, 0f, covered: true)); // on the floor
+        Assert.Equal((1f, 0f), BodyEyes.CeilingFit(top, tall, 0f, stands: true, covered: true)); // on the floor
+    }
+
+    [Theory]
+    [InlineData(1.45f)]
+    [InlineData(1.6f)] // the hair of a tall one, a helmet
+    [InlineData(1.75f)] // a tall hat
+    public void One_who_flies_up_to_the_ceiling_is_drawn_whole(float top)
+    {
+        const float tall = 1.5f;
+        float room = WorldScale.WallHeight - tall; // its feet get no higher
+        for (float feet = 0f; feet <= room; feet += 0.01f)
+            foreach (bool stands in new[] { false, true }) // (one who steps over something low as well)
+            {
+                (float fit, float sink) = BodyEyes.CeilingFit(top, tall, feet, stands, covered: true);
+                Assert.Equal(1f, fit);
+                Assert.InRange(sink, 0f, Math.Max(0f, top - tall) + 1e-4f);
+                Assert.True(feet - sink >= 0f && feet - sink + top <= Math.Max(WorldScale.WallHeight, top) + 1e-4f);
+            }
+        // somebody else moves it higher than it could get by itself (a throw's arc): whole all the same
+        Assert.Equal(1f, BodyEyes.CeilingFit(top, tall, 1.2f, stands: false, covered: true).Share);
+        // from there up onto a crate it is pressed little by little, without a jump of its picture's feet or head
+        (float Share, float Sink) last = BodyEyes.CeilingFit(top, tall, room, true, true);
+        for (float feet = room; feet < 1.5f; feet += 0.01f)
+        {
+            (float Share, float Sink) now = BodyEyes.CeilingFit(top, tall, feet, true, true);
+            Assert.InRange(now.Share, last.Share - 0.015f, last.Share + 1e-4f);
+            Assert.InRange(now.Sink, last.Sink - 0.012f, last.Sink + 1e-4f);
+            last = now;
+        }
+        Assert.InRange(last.Share, 0.48f / top, 0.52f / top); // from the crate to the ceiling
+    }
+
+    [Theory]
+    [InlineData(0.5f, 0.65f, 0.65f)]
+    [InlineData(1.25f, 1.625f, 1.625f)]
+    [InlineData(2f, 2.6f, 1.85f)] // under a ceiling the eye stays in the room
+    public void Who_is_made_larger_or_smaller_sees_from_as_much_higher_or_lower(float size, float open, float covered)
+    {
+        const string human = "/mob/living/carbon/human", corgi = "/mob/living/basic/pet/dog/corgi";
+        Assert.Equal(open, BodyEyes.For(human, 1.45f * size, covered: false, size: size).Value, 4);
+        Assert.Equal(covered, BodyEyes.For(human, 1.45f * size, covered: true, size: size).Value, 4);
+        Assert.Equal(open * 24 / 29, BodyEyes.For(human, 1.2f * size, covered: false, heightCut: 5, size: size).Value, 4); // a dwarf
+        Assert.Equal(1.2f * size * BodyEyes.EyeShare, BodyEyes.For(corgi, 1.2f * size, covered: false, size: size).Value, 4);
     }
 
     [Fact]

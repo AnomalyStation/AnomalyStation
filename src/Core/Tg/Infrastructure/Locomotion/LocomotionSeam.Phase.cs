@@ -259,7 +259,7 @@ public static partial class LocomotionSeam
             bool charges = creature && c.Walk is { Kind: WalkKind.Charge };
             MoveFeel feel = !creature ? seam.Feel : charges ? default : seam.Feel with { BackSlow = 0f, StrafeSlow = 0f };
             var parameters = ViewEffects.Unsteady(new MotionParams(MotionMath.TilesPerTickFor(c.Slowdown, charges ? 1f : c.Scaled(seam.SpeedScale)), c.Radius, canMove, MoveDelayTicks(c.Slowdown), IsNoClip(mob), driftX, driftY, Floats(mob),
-                Feel: feel, Belt: creature && !StandsOnBelt(mob) ? default : BeltsAround(c), PassesFlaps: PassesFlaps(mob), Passes: PassesOf(mob), DriftZ: driftZ), mob); // DEVIATION(DV1436)
+                Feel: feel, Belt: creature && !StandsOnBelt(mob) ? default : BeltsAround(c), PassesFlaps: PassesFlaps(mob), Passes: PassesOf(mob), DriftZ: driftZ, Tall: TallOf(c)), mob); // DEVIATION(DV1436)
             ICollisionView view = creature ? seam.Sees(c) : seam.View;
             if (ride != null)
                 parameters = RideParams(ride, mob, parameters, canMove, seam.SpeedScale);
@@ -394,7 +394,7 @@ public static partial class LocomotionSeam
                     {
                         moving = false;
                         if (StandsOn(mob, x, y, z))
-                            MotionStep.ClampToTile(ref c.State, e.FromX, e.FromY, c.Lean.Leans ? 0f : parameters.Radius); // (one that leans is held at the border)
+                            MotionStep.ClampToTile(ref c.State, e.FromX, e.FromY, c.Lean.Leans ? 0f : WidthHere(seam, c)); // (one that leans is held at the border)
                     }
                     break;
                 }
@@ -1208,7 +1208,7 @@ public static partial class LocomotionSeam
             mask != 0 && SteersWithoutBackup(c.Mob), (weightless || mask != 0) && PushDrifts(c.Mob) ? MotionMath.TickDeciseconds / InertiaDelayFromRest(c.Mob) : 0f, blocked,
             Seam.Of(World.Current).Feel, BeltsAround(c), PassesFlaps: PassesFlaps(c.Mob), Passes: PassesOf(c.Mob),
             HaltsAtHandhold: (weightless || mask != 0) && HaltsAtHandhold(c.Mob), SteersByHandhold: byHandhold,
-            Pulling: DraggedOf(World.Current, Seam.Of(World.Current), c.Mob) is not 0 and long dragged ? dragged : c.Mob.pulling?.dm_id ?? 0, TurnSeq: c.TurnSeq, TurnYaw: c.TurnYaw, DriftZ: driftZ), c.Mob);
+            Pulling: DraggedOf(World.Current, Seam.Of(World.Current), c.Mob) is not 0 and long dragged ? dragged : c.Mob.pulling?.dm_id ?? 0, TurnSeq: c.TurnSeq, TurnYaw: c.TurnYaw, DriftZ: driftZ, Tall: TallOf(c)), c.Mob);
     }
 
     // Protocol version 89: whether tg's drift of this mob, or the one its next push starts, halts where it can grab something (drift_handler.dm:153

@@ -72,10 +72,10 @@ public static partial class LocomotionSeam
             || (mover is not mob || HAS_TRAIT(mover, TRAIT_SPACEWALK) || HAS_TRAIT(mover, TRAIT_FREE_FLOAT_MOVEMENT)) && !Dm.truthy(mover.has_gravity()); // (any other mob without gravity drifts)
 
     // The body, for what it stands on and what is in its way.
-    private static MotionParams BodyOf(Capsule c) => new(0f, RadiusOf(c), true, 1, IsNoClip(c.Mob), PassesFlaps: PassesFlaps(c.Mob), Passes: PassesOf(c.Mob));
+    private static MotionParams BodyOf(Capsule c) => new(0f, RadiusOf(c), true, 1, IsNoClip(c.Mob), PassesFlaps: PassesFlaps(c.Mob), Passes: PassesOf(c.Mob), Tall: TallOf(c));
 
-    private static readonly MotionParams GhostBody = new(0f, MotionMath.DefaultRadius, true, 1, NoClip: true), MechBody = new(0f, MotionMath.MechRadius, true, 1),
-        VehicleBody = new(0f, MotionMath.VehicleRadius, true, 1);
+    private static readonly MotionParams GhostBody = new(0f, MotionMath.DefaultRadius, true, 1, NoClip: true), MechBody = new(0f, MotionMath.MechRadius, true, 1, Tall: MotionStep.StoopHeight),
+        VehicleBody = new(0f, MotionMath.VehicleRadius, true, 1, Tall: MotionMath.VehicleTall);
 
     /// <summary>
     /// DEVIATION(DV2012): whether a body off the floor goes over a thing that stands in tg's way: its feet are over all of it, or no more than a step lower. tg lets one

@@ -371,8 +371,25 @@ public sealed partial class ReplicaWorld
     public OwnState Own => _own;
 
     private Action<OwnState> _ownStateHandlers;
+    private readonly List<OwnState> _ownUntold = new();
 
-    /// <summary>Raised after every applied Snapshot or Delta, once its private block is applied: the predictor's reconciliation point.</summary>
+    /// <summary>
+    /// The own states wait for <see cref="TellOwnState"/>. A connection hands a Delta over before the Motion of the same tick: who takes in all that has arrived first has the
+    /// predictor step its frames again among the others where they are now, and not a tick ago.
+    /// </summary>
+    public bool OwnStateWaits { get; init; }
+
+    /// <summary>Raises <see cref="OwnStateReceived"/> for the own states that wait.</summary>
+    public void TellOwnState()
+    {
+        foreach (OwnState own in _ownUntold)
+            _ownStateHandlers?.Invoke(own);
+        _ownUntold.Clear();
+    }
+
+    /// <summary>
+    /// Raised after every applied Snapshot or Delta, once its private block is applied, or later (<see cref="OwnStateWaits"/>): the predictor's reconciliation point.
+    /// </summary>
     public event Action<OwnState> OwnStateReceived
     {
         add => _ownStateHandlers += value;
@@ -545,7 +562,9 @@ public sealed partial class ReplicaWorld
                 if (!_screenGuess.ContainsKey(entry.Id))
                     _screenChangedHandlers?.Invoke(entry);
             RaiseImages();
-            _ownStateHandlers?.Invoke(_own);
+            _ownUntold.Add(_own);
+            if (!OwnStateWaits)
+                TellOwnState();
         }
     }
 
@@ -565,6 +584,11 @@ public sealed partial class ReplicaWorld
         private readonly ReplicaWorld _world;
         private long _frameTick = long.MinValue; // DV403: the server tick of the frame being stepped (TickOfFrame)
 
+        // Where the bodies near the own one have got to in the frames stepped since the server's last word: the tick, and the place at its end. They go on tick by tick beside the
+        // own body: one who walks ahead of it is ahead of it all the way.
+        private readonly Dictionary<long, (long Tick, int X, int Y)> _goneOn = new();
+        private (long, long) _word;
+
         public CollisionViewImpl(ReplicaWorld world)
         {
             _world = world;
@@ -581,6 +605,10 @@ public sealed partial class ReplicaWorld
             {
                 _world.GuessFrame = value;
                 _frameTick = _world.TickOfFrame(value);
+                if (_word == (_world.Tick, _world.MotionTick))
+                    return;
+                _word = (_world.Tick, _world.MotionTick);
+                _goneOn.Clear();
             }
         }
 
@@ -589,6 +617,8 @@ public sealed partial class ReplicaWorld
         public int LevelHeight => _world.LevelHeight;
 
         public bool IsLinkedBelow(int z) => _world.IsLinkedBelow(z);
+
+        public bool IsCovered(int x, int y, int z) => _world.IsCovered(x, y, z); // (a tram leaves the ceilings where they are)
 
         public WalkTile ShapeAt(int x, int y, int z) { (x, y) = At(x, y, z); return _world.ShapeAt(x, y, z); }
 
@@ -656,6 +686,8 @@ public sealed partial class ReplicaWorld
             long ownRide = known && _world.TryGet(self.State.Mount, out ReplicaEntity seat) && IsFreeRide(seat) ? seat.Id : 0;
             int width = !known ? 0 : self.HasPos ? self.State.Radius : self.IsLoose ? _world.LooseBodyOf(self.State).Cargo.Box is var box ? Math.Max(box.East - box.West, box.North - box.South) / 2 : 0 : 0;
             bool passesMobs = known && self.HasPos && width == 0; // version 126: a mouse goes through the other bodies
+            if (known && self.HasPos && self.State.Tall > 0)
+                width = width * MotionStep.SizeAt(this, x, y, z, self.State.Height, width, self.State.Tall) / self.State.Tall;
             foreach (ReplicaEntity e in _world.Bodies)
             {
                 EntityState s = e.State;
@@ -667,14 +699,31 @@ public sealed partial class ReplicaWorld
                     || PostureBits.IsBuckled(s.Posture) && _world.TryGet(s.Mount, out ReplicaEntity mount) && (mount.Id == exclude || IsMob(mount) || IsFreeRide(mount)))
                     continue;
                 (int px, int py, int pz, int height) = (s.PosX, s.PosY, s.Z, s.Height);
+                bool goesOn = false;
                 if (mine)
                     (px, py, pz, height) = (_body.Value.X, _body.Value.Y, _body.Value.Z, _body.Value.Height);
                 else if (_world.TryGetTaken(s.Id, out MotionState taken))
                     (px, py, pz, height) = (taken.X, taken.Y, taken.Z, taken.Height); // (it is where the own body took it)
-                else if (_frameTick != long.MinValue)
-                    (px, py) = GoneOn(px - x, py - y, e.WayTo(_frameTick - (IsMob(e) && s.Id > own ? 1 : 0)), radius + width, px, py); // (the bodies step in the order of their ids, what one takes along in its turn)
+                else
+                    goesOn = _frameTick != long.MinValue;
                 if (pz != z)
                     continue;
+                CapsuleObstacle Here() => MotionStep.Fitted(this, new CapsuleObstacle(s.Id, px, py, radius / (float)MotionMath.SubunitsPerTile, height, s.Tall), z, out _);
+                if (goesOn)
+                {
+                    long tick = _frameTick - (IsMob(e) && s.Id > own ? 1 : 0); // (the bodies step in the order of their ids, what one takes along in its turn)
+                    (float X, float Y) way = e.WayTo(tick);
+                    bool beside = exclude == 0 || exclude == own;
+                    if (beside && _goneOn.TryGetValue(s.Id, out (long Tick, int X, int Y) was) && was.Tick <= tick)
+                    {
+                        (float X, float Y) gone = e.WayTo(was.Tick);
+                        (px, py, way) = (was.X, was.Y, (way.X - gone.X, way.Y - gone.Y));
+                    }
+                    int apart = MotionMath.Quantize(Here().Radius) + width;
+                    (px, py) = GoneOn(px - x, py - y, way, apart, beside && known && e.StoodIn(self, apart), px, py);
+                    if (beside)
+                        _goneOn[s.Id] = (tick, px, py);
+                }
                 if (!mine && _frameTick != long.MinValue && _world.TramTrips.Count > 0)
                 {
                     // DV403: a capsule on a tram is where the car will have carried it by the frame's tick
@@ -684,22 +733,21 @@ public sealed partial class ReplicaWorld
                 }
                 if (Math.Abs(px - x) > range || Math.Abs(py - y) > range)
                     continue;
-                into.Add(new CapsuleObstacle(s.Id, px, py, radius / (float)MotionMath.SubunitsPerTile, height));
+                into.Add(Here());
             }
         }
 
-        // Where a body that stands (east, north) of the stepping one comes to on its way: no farther than to where the two touch.
-        private static (int X, int Y) GoneOn(float east, float north, (float X, float Y) way, int apart, int x, int y)
+        // Where a body that stands (east, north) of the stepping one comes to on its way: no farther than to where the two touch, from outside, or from inside while it is put out of it.
+        private static (int X, int Y) GoneOn(float east, float north, (float X, float Y) way, int apart, bool putOut, int x, int y)
         {
             float along = east * way.X + north * way.Y, length2 = way.X * way.X + way.Y * way.Y;
             if (length2 == 0)
                 return (x, y);
-            float share = 1f;
-            if (along < 0)
-            {
-                float gap = east * east + north * north - (float)apart * apart, root = along * along - length2 * gap;
+            float share = 1f, gap = east * east + north * north - (float)apart * apart, root = along * along - length2 * gap;
+            if (putOut)
+                share = gap < 0 && along > 0 ? Math.Min(1f, (-along + MathF.Sqrt(root)) / length2) : 0f;
+            else if (along < 0)
                 share = gap <= 0 ? 0f : root > 0 ? Math.Min(1f, (-along - MathF.Sqrt(root)) / length2) : 1f;
-            }
             return (x + (int)MathF.Round(way.X * share), y + (int)MathF.Round(way.Y * share));
         }
 

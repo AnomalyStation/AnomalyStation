@@ -41,7 +41,7 @@ internal static class ThrowLine
         }
         var met = new List<ShotLine.Met>();
         foreach (ShapeIndex.Solid solid in ShapeIndex.Of(world).At((int)cell.x, (int)cell.y, (int)cell.z))
-            if (solid.Thing != tt.thrownthing && (!ahead || Dm.truthy(solid.Thing.density)))
+            if (solid.Thing != tt.thrownthing && (!ahead || Dm.truthy(solid.Thing.density) && !IsOpenTo(solid.Thing, cell, tt.thrownthing)))
                 ShotLine.Test(solid, line, ahead && IsPane(solid.Thing) ? Math.Min(most, 2 * PaneDepth) : most, met);
         (int lowest, int highest) = ahead ? (0, -1) : Bodies.LevelsAround(world, (int)cell.z);
         for (int level = lowest; level <= highest; level++)
@@ -55,6 +55,9 @@ internal static class ThrowLine
     }
 
     private static bool IsPane(atom_movable thing) => Dm.truthy(Dm.bitand(thing.flags_1, ON_BORDER_1));
+
+    // Behind the top of a flipped table there is room for an item to come down.
+    private static bool IsOpenTo(atom_movable thing, turf cell, atom_movable item) => AtomShapes.IsFlipped(thing) && !Dm.truthy(Dm.bitand(Builtins.get_dir(cell, item), thing.dir));
 
     private static void Test(World world, in Bodies.Body body, int level, ShotLine.Line line, double most, float rewind, List<ShotLine.Met> met)
     {
@@ -92,8 +95,11 @@ internal static class ThrowLine
             return living.stat != DEAD && !Dm.truthy(Dm.bitand(item.pass_flags, PASSMOB));
         if (thing is obj_vehicle)
             return true;
-        if (met.Solid.On == tt.starting_turf && !IsPane(thing)) // what it lay on or in, or its thrower stands at: as in tg, only the tile's edges hold it
+        bool flipped = AtomShapes.IsFlipped(thing);
+        if (met.Solid.On == tt.starting_turf && !IsPane(thing) && !(flipped && thrower != null)) // what it lay on or in, or its thrower stands at: as in tg, only the tile's edges hold it (and nobody's throw is that of a table's flip)
             return false;
+        if (flipped) // DEVIATION(DV2032): its top is in the way from either side
+            return !(Dm.truthy(((obj_structure_table)thing).is_transparent) && Dm.truthy(Dm.bitand(item.pass_flags, PASSGLASS)));
         if (!Dm.truthy(thing.density))
             return ShotLine.Holds((obj)thing, PROJECTILE_HIT_THRESHHOLD_LAYER, aimed: false);
         if (Dm.truthy(Dm.bitand(thing.pass_flags_self, LETPASSTHROW))) // tg lets every throw over it: so does its height, and one comes down on its top

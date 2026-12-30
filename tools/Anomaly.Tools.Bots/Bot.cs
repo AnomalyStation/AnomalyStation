@@ -332,6 +332,8 @@ public sealed partial class Bot : IDisposable
         if (State == BotState.Connecting || State == BotState.Joined)
         {
             Transport.Poll();
+            if (_reconciles) // (as the client: a tick's positions come right after its Delta, so the frames are stepped again when all that arrived is taken in)
+                ReconcilePrediction();
         }
 
         switch (State)
@@ -586,8 +588,10 @@ public sealed partial class Bot : IDisposable
             else Stats.OtherMoves++;
         }
 
-        ReconcilePrediction();
+        _reconciles = true;
     }
+
+    private bool _reconciles; // a Delta came in this poll
 
     /// <summary>Runs a replica call; a <see cref="ProtocolException"/> is a desync (the bot leaves and, if it reconnects, joins again).</summary>
     private bool Guarded(Action apply, string what)

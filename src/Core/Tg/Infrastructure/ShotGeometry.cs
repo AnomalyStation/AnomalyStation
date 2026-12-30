@@ -591,24 +591,34 @@ public static class ShotGeometry
         {
             var body = (atom_movable)target;
             (x, y, _, _, _) = Bodies.PlaceOf(world, body);
-            bool lying = body is mob_living living && DeadBasicLying.Lies(living);
+            mob_living lying = body is mob_living living && DeadBasicLying.Lies(living) ? living : null;
             // (a man's middle is known; the picture of anything else says how high its own is)
-            Anomaly.Shapes.BodyPicture picture = lying || body is mob_living_carbon_human ? null : Bodies.PictureOf(body, 2);
-            double middle = lying ? LyingMiddlePixels : picture != null ? (picture.Foot + picture.Height / 2) * 16 : UnaimedHeightPixels;
+            Anomaly.Shapes.BodyPicture picture = lying != null || body is mob_living_carbon_human ? null : Bodies.PictureOf(body, 2);
+            double middle = lying != null ? Bodies.LyingSize(world, lying).Height * 8 : Bodies.ModelOf(body) is { } model ? model.High * 8 : picture != null ? (picture.Foot + picture.Height / 2) * 16
+                : UnaimedHeightPixels * LocomotionSeam.BodyAt(world, body, out _, out _).Tall / (double)MotionStep.BodyHeight;
             return (x + (picture?.East ?? 0f) * 16, y + (picture?.North ?? 0f) * 16, middle + Bodies.UpOf(world, body));
         }
         if (target is atom_movable thing && ShapeIndex.Of(world).Find(thing) is { Hit.Count: > 0 } solid)
         {
-            (Vector3 low, Vector3 high) = solid.Hit[0].Bounds();
-            foreach (ShapePart part in solid.Hit)
-                (low, high) = (Vector3.Min(low, part.Bounds().Min), Vector3.Max(high, part.Bounds().Max));
+            (Vector3 low, Vector3 high) = ShapePart.BoundsOf(solid.Hit);
             Vector3 centre = (low + high) / 2;
             return ((centre.X + 1) * 16, (1 - centre.Z) * 16, centre.Y * 16);
         }
         return (x + target.pixel_x, y + target.pixel_y, target is obj_item ? LyingMiddlePixels : UnaimedHeightPixels);
     }
 
-    /// <summary>How high the middle of a body or an item on the floor is, tile pixels (0.25 m).</summary>
+    /// <summary>
+    /// The scale a body's picture is drawn at where it is (the tile scale is 1): a high creature shrinks under a low ceiling. <paramref name="pressed"/>: how much of its height is
+    /// left besides, between what it stands on and the ceiling.
+    /// </summary>
+    public static float ScaleOf(atom_movable body, out float pressed)
+    {
+        CapsuleObstacle here = LocomotionSeam.BodyAt(World.Current, body, out int nature, out int even);
+        pressed = body is mob_living living && DeadBasicLying.Lies(living) ? 1f : here.Tall / (float)even;
+        return Bodies.PlainScaleOf(body) * even / nature;
+    }
+
+    /// <summary>How high the middle of an item on the floor is, tile pixels (0.25 m).</summary>
     private const float LyingMiddlePixels = 4f;
 
     /// <summary>
@@ -839,7 +849,7 @@ public static class ShotGeometry
             return CrossCard(world, carbon, Bodies.RestOf(world, carbon, cx, cy, cz, mobYaw, feet), mobYaw, line, out zone, out along, out normal);
         if (lying && mount == null && carbon.overlays_standing?[BODYPARTS_LAYER] is DmList { Count: > 0 })
             return CrossLying(world, carbon, Bodies.LyingBox(world, carbon, cx, cy, cz, mobYaw, feet), line, out zone, out along, out normal);
-        float scale = XenoSizes.ScaleOf(target, MobScale); // DV1713: a xenomorph is drawn at its own height
+        float scale = ScaleOf(target, out float pressed);
         // the picture's own offset is one on the ground; a rider's place on its mount is the client's (RiderPose)
         (float offsetX, float offsetY) = mount is mob_living_carbon_human ? RiderPose.Back((byte)Dm.num(target.dir), lying) : (target.pixel_x, mount == null ? target.pixel_y : 0f);
         (cx, cy) = (cx + offsetX * scale, cy + offsetY * scale);
@@ -859,7 +869,7 @@ public static class ShotGeometry
             height -= RiderPose.LiftPixels(grid.Value.Trim, mount is mob_living_carbon under ? GridOf(under, dir, PlacementOf(under))?.Trim ?? 0 : 0, (int)target.pixel_y, (int)target.pixel_z) * scale;
         else if (!lying && target.pixel_z > 0)
             height -= RiderPose.SeatLiftPixels((int)target.pixel_z, grid.Value.Trim) * scale;
-        zone = ZoneAtPoint(grid.Value, placement, lateral / scale, height / scale);
+        zone = ZoneAtPoint(grid.Value, placement, lateral / scale, height / (scale * pressed));
         return zone == null ? Crossing.Miss : Crossing.Hit;
     }
 
@@ -872,7 +882,7 @@ public static class ShotGeometry
         (zone, along, normal) = (null, 0, Vector3.UnitY);
         var eye = new LyingVec(line.From.X, -line.From.Z, line.From.Y);
         var way = new LyingVec(line.Way.X, -line.Way.Z, line.Way.Y);
-        double pixel = XenoSizes.ScaleOf(carbon, MobScale) / 16;
+        double pixel = ScaleOf(carbon, out _) / 16;
         int angle = (int)Dm.num(carbon.lying_angle);
         bool? turned = carbon.dm_turned_face_up ?? (LocomotionSeam.LiesOnBack(world, carbon.dm_id) ? true : null);
         Affine placed = PlacementOf(carbon) ?? new Affine(1, 0, 0, 0, 1, 0);
@@ -944,7 +954,8 @@ public static class ShotGeometry
         if (GridOf(carbon, faceUp ? (byte)2 : (byte)1, null) is not { } grid || Extent(grid) is not { } body)
             return Crossing.Hit;
         float share = (there.X - box.Boxes.Min.X) / (box.Boxes.Max.X - box.Boxes.Min.X);
-        int row = Math.Clamp(body.Bottom + (int)(share * (body.Top - body.Bottom + 1)), body.Bottom, body.Top), column = (int)Math.Floor(there.Z * 16 / MobScale + grid.Width / 2.0);
+        int row = Math.Clamp(body.Bottom + (int)(share * (body.Top - body.Bottom + 1)), body.Bottom, body.Top),
+            column = (int)Math.Floor(there.Z * 16 / (ScaleOf(carbon, out _) * AtomShapes.SizeOf(((IDmAppearance)carbon).transform as matrix).Across) + grid.Width / 2.0);
         for (int beside = 0; beside < grid.Width; beside++) // the part nearest to it in that row
             if ((grid.ZoneAt(column - beside, row) ?? grid.ZoneAt(column + beside, row)) is { } part)
             {

@@ -897,8 +897,8 @@ public sealed partial class ServerHost
             (ownX, ownY, lift) = (state.X / 8.0, state.Y / 8.0, state.Height / 8.0);
         bool lying = m is mob_living living && living.body_position == LYING_DOWN;
         double dx = east - ownX, dy = north - ownY;
-        // DV1713: a xenomorph taller than a human (the queen's 3 m) sees from higher up: its eye is trusted up to its own height
-        double highest = Math.Max(ShotGeometry.MaxStandingEyePixels, (XenoSizes.MetresOf(m) ?? 0f) * ShotGeometry.PixelsPerTile / 2f);
+        // one taller than a human (a queen of 3 m, a giant) sees from higher up: its eye is trusted up to its own height
+        double highest = Math.Max(ShotGeometry.MaxStandingEyePixels, LocomotionSeam.BodyTall(World, m.dm_id) / 8.0);
         if (dx * dx + dy * dy > ShotGeometry.MaxEyeOffsetPixels * ShotGeometry.MaxEyeOffsetPixels || up < 0 || up > lift + (lying ? ShotGeometry.MaxLyingEyePixels : highest))
         {
             (east, north, up) = (ownX, ownY, lift + (lying ? ShotGeometry.LyingEyePixels : ShotGeometry.StandingEyePixels));

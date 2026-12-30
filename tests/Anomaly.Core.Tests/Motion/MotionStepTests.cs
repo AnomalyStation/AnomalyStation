@@ -233,6 +233,32 @@ public class MotionStepTests
     }
 
     [Fact]
+    public void TwoWhoPressAgainstEachOtherStandStillHoweverWideTheyAre()
+    {
+        for (byte wide = 26; wide <= 115; wide++)
+        {
+            var view = new GridView();
+            MotionParams large = Run with { Radius = MotionMath.ToTiles(wide) };
+            (MotionState one, MotionState two) = (MotionState.AtTile(4, 5, 1), MotionState.AtTile(6, 5, 1));
+            (int One, int Two) Press()
+            {
+                for (int tick = 0; tick < 10; tick++)
+                {
+                    view.Capsules.Clear();
+                    view.Capsules.Add(new CapsuleObstacle(2, two.X, two.Y, Run.Radius));
+                    Step(ref one, Frame(127, 0), large, view);
+                    view.Capsules[0] = new CapsuleObstacle(1, one.X, one.Y, large.Radius);
+                    Step(ref two, Frame(-127, 0), Run, view);
+                }
+                return (one.X, two.X);
+            }
+            (int One, int Two) met = Press();
+            Assert.Equal(wide + 45, met.Two - met.One);
+            Assert.Equal(met, Press()); // (one subunit too many, and the two creep along)
+        }
+    }
+
+    [Fact]
     public void AnOffCentreContactSlidesAroundTheOtherCapsule()
     {
         var view = new GridView();

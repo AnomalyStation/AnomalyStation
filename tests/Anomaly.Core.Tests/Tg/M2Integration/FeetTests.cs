@@ -137,6 +137,36 @@ public class FeetTests
     }
 
     [Fact]
+    public void OneWhoCrawlsTreadsOnWhatLiesUnderTheirSides()
+    {
+        var r = new T2Room(1711);
+        mob_living_carbon_human who = r.Join(8, 8, "One");
+        r.Step(2);
+        int Farthest() // from the way of its middle that a mine is still under it
+        {
+            LocomotionSeam.Capsule body = LocomotionSeam.Seam.Of(r.World).Capsules[who.dm_id];
+            for (int east = 124; east >= 0; east -= 4)
+            {
+                (body.State.X, body.State.Y) = (8 * C + east, 8 * C - 120);
+                r.Step();
+                obj_effect_mine mine = Put<obj_effect_mine>(r, 8, 8);
+                body.State.Y = 8 * C + 120;
+                r.Step();
+                if (r.In(() => truthy(mine.triggered)))
+                    return east;
+                r.In(() => GlobalProcs.qdel(mine));
+            }
+            return -1;
+        }
+        int foot = Farthest();
+        r.In(() => Waiting.NoSleep(who.set_resting(TRUE, TRUE, TRUE)));
+        r.Step(10);
+        Assert.Equal(Posture.Lying, r.State(who).Posture);
+        Assert.InRange(Farthest() - foot, 22, 30); // 0.35 m to each side, not 0.15
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void AWetFloorIsSlipperyFromItsTilesEdge()
     {
         var r = new T2Room(1705);

@@ -41,16 +41,16 @@ public static class WalkShapes
     public static ShapeBox Block(int x, int y, int wide = 1, int deep = 1)
         => new((x - 1) * Tile, 0, -(y - 1 + deep) * Tile, (x - 1 + wide) * Tile, Units((float)WorldScale.WallHeight), -(y - 1) * Tile);
 
-    /// <summary>The strip of a tile along the border a direction names; the whole tile for a diagonal one (a window that fills it).</summary>
-    public static ShapeBox Edge(int x, int y, byte dir)
+    /// <summary>The strip of a tile along the border a direction names, so many units wide; the whole tile for a diagonal one (a window that fills it).</summary>
+    public static ShapeBox Edge(int x, int y, byte dir, int wide = Jamb)
     {
         ShapeBox tile = Block(x, y);
         return dir switch
         {
-            1 => tile with { Z1 = tile.Z0 + Jamb },
-            2 => tile with { Z0 = tile.Z1 - Jamb },
-            4 => tile with { X0 = tile.X1 - Jamb },
-            8 => tile with { X1 = tile.X0 + Jamb },
+            1 => tile with { Z1 = tile.Z0 + wide },
+            2 => tile with { Z0 = tile.Z1 - wide },
+            4 => tile with { X0 = tile.X1 - wide },
+            8 => tile with { X1 = tile.X0 + wide },
             _ => tile,
         };
     }

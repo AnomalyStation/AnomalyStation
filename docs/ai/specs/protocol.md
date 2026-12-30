@@ -2709,6 +2709,9 @@ still be on the reliable channel). The sample ring stays in tick order: a Motion
 of an older tick then lands on the newest sample. `MotionTick` and `NewestTick` (the newer of the Delta's and the Motion's) drive the
 render clock (`PlaySession`), so the others keep moving while a Delta is held back. The bots apply it too.
 
+A connection hands the Delta over before the Motion of the same tick, mostly in the same read. The client therefore tells its predictor of the own state
+(`OwnStateReceived`) only when it has taken in all that has arrived (`ReplicaWorld.OwnStateWaits`, `GameClient.Poll`): its frames are stepped again among the others
+where they are now.
 
 ### 51.5 Tests
 
@@ -4280,6 +4283,8 @@ door says so when it begins to open or to shut (tg's delay until it is passable 
 once, whoever opened the door, and a guess of the client's own for the cell is dropped. The change itself comes with that tick's Delta all the same; until then nothing else of the
 cell changes (its solid bit, its picture), and when nothing comes, the announcement is void.
 
+That a body lets the others through (a width of 0 in `NetField.Radius`, version 126), or no longer does, acts 6 ticks (`Flow.Period`) after the tick of the Delta that brings it, on
+both sides: a creature that will let one through is known to the client when it steps the frame of that tick. Any other change of a width acts at once (since version 139).
 
 1 `Climbed` is now everything tg elevates one on, not only what has its climb-walkable element, and the box is as high as one stands on it: the inside of an open crate, the
 shelf of a rack.
@@ -4360,6 +4365,16 @@ No new messages. How far a hand reaches is a setting of the server (DV2004, `HAN
 
 Tests: `Protocol/ProtocolV136Tests`, `Integration/HandReachGameplayTests`.
 
+## 141. Version 137 (how high a body is)
+
+No new messages. A body is as high as its picture (DV2030), and both sides have to step it by one number, so the server says it. A step on the wire is 1/128 of a tile (two subunits, 1.6 cm), so a byte goes up to 4 m.
+
+- **`EntityState.Tall`, `EntityChange.Tall`**: one byte right after the body's width (version 126), in the record and in a change: `NetField.Radius` is both. A body in nobody's way has a height too, while its width is 0;
+  what has no body (a ghost, a thing) has 0. An entity without a position of its own has none (the codec refuses one).
+- **`MotionParams.Tall`**, the own parameters: one byte after the radius. In its own movement a body is never higher than 1.8 m (`MotionStep.StoopHeight`), whatever is sent.
+- Since version 139 all three are two bytes (section 143).
+
+Tests: `Protocol/ProtocolV137Tests`, `Integration/LevelFlightGameplayTests`, `Tg/M2Locomotion/Creatures/CreatureBodyTests` (core).
 
 
 
@@ -4367,12 +4382,18 @@ Tests: `Protocol/ProtocolV136Tests`, `Integration/HandReachGameplayTests`.
 
 
 
+## 143. Version 139 (how large a body is where it is)
 
+No new messages. The height of version 137 is the one by nature now, under an open sky; how much smaller a body is where the ceiling is too low for it, both sides work out alike (DV2031).
 
+- **`EntityState.Tall`, `EntityChange.Tall`, `MotionParams.Tall`**: two bytes instead of one, in whole subunits (1/128 m), at most 1024 (8 m); a reader refuses more. The body's width (version 126) is the one
+  by nature too.
+- **`MotionStep.SizeAt`, `MotionStep.Fitted`**: the size where it is, from its place, those two numbers and whether something is over the tiles it is over (`ICollisionView.IsCovered`, on the client
+  `ReplicaWorld.IsCovered`: a ceiling, or a floor, a lattice or a catwalk of the level above). The client asks it for its own step, for the bodies in its way, for the pictures and for the eye. Nothing is sent when a body gets into a
+  lower room.
+- One who lies is a third as high in the movement (`MotionStep.TallOf`); the posture goes as before.
 
-
-
-
+Tests: `Protocol/ProtocolV137Tests`, `Integration/BodySizeGameplayTests`, `Motion/BodySizeTests` (core), `Tg/M2Locomotion/Creatures/CreatureSizeTests` (core).
 
 
 

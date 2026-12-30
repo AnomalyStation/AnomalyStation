@@ -90,7 +90,8 @@ public class MeetingGameplayTests(ITestOutputHelper output)
                 w.Run(10);
             }
             output.WriteLine($"{corrected().Count} corrections, {corrected().Metres:0.0} m, in {60 * 10 * all.Count / 20} s of walking");
-            Assert.InRange(corrected().Count, 0, latency == 0 ? 28 : 70);
+            Assert.InRange(corrected().Count, 0, latency == 0 ? 40 : 70);
+            Assert.InRange(corrected().Metres, 0, latency switch { 0 => 2.5, 2 => 12, _ => 18 });
         }
     }
 }

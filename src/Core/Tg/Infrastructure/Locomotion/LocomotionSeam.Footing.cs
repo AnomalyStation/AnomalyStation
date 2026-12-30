@@ -125,12 +125,32 @@ public static partial class LocomotionSeam
         if (to == null)
             return false;
         foreach (atom_movable thing in ShapeIndex.Of(world).WalkAt((int)to.x, (int)to.y, (int)to.z).Things)
-            if (!BlocksFace(thing) && !Lets(thing, body, Opposite(way)))
+            if (thing is obj_structure_table table && BlocksFace(table) ? IsBefore(body, table) : !BlocksFace(thing) && !Lets(thing, body, Opposite(way)))
                 return true;
         foreach (atom held in to.dm_held)
             if (held is obj loose && !ReferenceEquals(loose, body) && IsLoose(world, loose) && !Lets(loose, body, Opposite(way)))
                 return true;
         return false;
+    }
+
+    /// <summary>
+    /// DEVIATION(DV2032): whether a body is on the far side of a flipped table's top. For tg the top is the edge of the table's tile and all on the tile is behind it; here it
+    /// stands a third of a metre from the middle, and a body before it leans over the tile.
+    /// </summary>
+    internal static bool IsBefore(atom_movable body, atom_movable table)
+    {
+        if (World.CurrentOrNull is not World world || body?.dm_loc_raw is not turf on)
+            return false;
+        MotionState state = TryGetState(world, body.dm_id, out MotionState own, out _) ? own : WhereIs(world, body, on);
+        (int east, int north) = (state.X - (int)Dm.num(table.x) * MotionMath.SubunitsPerTile, state.Y - (int)Dm.num(table.y) * MotionMath.SubunitsPerTile);
+        const int top = 40; // the middle of the board, 0.31 m
+        return state.Z == (int)Dm.num(table.z) && (int)table.dir switch
+        {
+            MotionDir.North => north > top,
+            MotionDir.South => north < -top,
+            MotionDir.East => east > top,
+            _ => east < -top,
+        };
     }
 
     private static byte Opposite(byte dir) => (byte)TileFaces.Opposite((TileEdges)dir);

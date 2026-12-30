@@ -249,6 +249,7 @@ public partial class LooseThingGameplayTests(ITestOutputHelper output)
                 Waiting.NoSleep(me.stop_pulling());
                 Waiting.NoSleep(me.put_in_active_hand(crowbar));
                 Waiting.NoSleep(me.forceMove(locate((int)crate.x, (int)crate.y - 1, 1)));
+                Reach.SetHand(w.World, 3f); // (it stopped anywhere on its tile, up to three metres from him)
             }
             w.Run(2 * latency + 20);
 

@@ -156,6 +156,13 @@ public static class PropKinds
     public static bool Is(string path, string prefix)
         => path.StartsWith(prefix, StringComparison.Ordinal) && (path.Length == prefix.Length || path[prefix.Length] == '/');
 
+    /// <summary>
+    /// A mob that a model draws as it draws a thing: the station's AI and the Cybersun ruin's core (ai_defines.dm, cybersun_aicore.dm), a cabinet standing in its place, and tg's
+    /// crate mimic (mimic.dm), which wears a crate's icon and states to look like the crates around it.
+    /// </summary>
+    public static bool IsModelledMob(string path)
+        => Is(path, "/mob/living/silicon/ai") || Is(path, "/mob/living/basic/cybersun_ai_core") || Is(path, "/mob/living/basic/mimic/crate");
+
     /// <summary>A door that fills its tile's doorway (an airlock or any other door of the family, a pod door or shutters): not a windoor (a border pane) and not a firelock (which stands beside another door).</summary>
     public static bool IsDoor(string path)
         => Is(path, "/obj/machinery/door") && !Is(path, "/obj/machinery/door/window") && !Is(path, "/obj/machinery/door/firedoor");

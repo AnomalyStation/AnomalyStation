@@ -160,7 +160,7 @@ public sealed partial class ReplicaWorld
         _looseTouched.Clear();
         foreach (TakenThing t in block.Things)
             if (_byId.TryGetValue(t.Id, out ReplicaEntity entity) && (t.Radius != 0 || entity.IsLoose)) // (one that this client is not shown is none of its business)
-                Take(t.Id, t.State, (t.Radius != 0 ? new MotionParams(0f, MotionMath.ToTiles(t.Radius), false, 1, PassesFlaps: t.PassesFlaps, Passes: t.Passes) : LooseBodyOf(entity.State)) with { Floats = t.Floats });
+                Take(t.Id, t.State, (t.Radius != 0 ? new MotionParams(0f, MotionMath.ToTiles(t.Radius), false, 1, PassesFlaps: t.PassesFlaps, Passes: t.Passes, Tall: (short)entity.State.Tall) : LooseBodyOf(entity.State)) with { Floats = t.Floats });
         if (!block.HasMotion)
             return;
         MotionState own = block.Motion;
@@ -203,7 +203,7 @@ public sealed partial class ReplicaWorld
                 return false;
             bool lies = PostureBits.IsLying(s.Posture);
             state = StateOf(in s);
-            parameters = new MotionParams(0f, s.Radius != 0 ? MotionMath.ToTiles(s.Radius) : MotionMath.DefaultRadius, false, 1, PassesFlaps: lies); // (one who lies is in nobody's way, and as wide as he is)
+            parameters = new MotionParams(0f, s.Radius != 0 ? MotionMath.ToTiles(s.Radius) : MotionMath.DefaultRadius, false, 1, PassesFlaps: lies, Tall: (short)s.Tall); // (one who lies is in nobody's way, and as wide as he is)
         }
         // Whether it weighs anything: not on the rope of the own body while that flies, else as the server says of the tiles around that.
         MotionState own = _own.Motion;

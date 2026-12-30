@@ -288,6 +288,8 @@ public class BillboardMathTests
         Assert.True(SpriteRect.Of(64, 64, 0, 0).IsCentredWide(-16));
         Assert.True(SpriteRect.Of(96, 96, 0, 0).IsCentredWide(-32));
         Assert.True(SpriteRect.Of(96, 96, 0, 0).AsItem(0.5, 3).IsCentredWide(-32));
+        Assert.True(SpriteRect.Of(80, 80, 8, 8).IsCentredWide(-16)); // made larger and smaller about the icon's middle
+        Assert.True(SpriteRect.Of(32, 32, -16, -16).IsCentredWide(-16));
         Assert.False(SpriteRect.Of(64, 64, 0, 0).IsCentredWide(0)); // drawn from its corner, as tg draws it
         Assert.False(SpriteRect.Of(32, 64, 0, 0).IsCentredWide(0)); // a tall one (a palm) is no wider than its square
         Assert.False(SpriteRect.Of(32, 32, 0, 0).IsCentredWide(4)); // a small one with a ground offset

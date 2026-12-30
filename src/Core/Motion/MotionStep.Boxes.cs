@@ -78,8 +78,9 @@ public static partial class MotionStep
         private readonly int _z, _radius, _level;
         private readonly bool _lying, _flies, _cargo;
 
-        // How far the outline of a loose thing goes past the circle around its middle, to each side; how high a body or a thing is.
-        private readonly int _west, _south, _east, _north, _tall;
+        // How far the outline of a loose thing goes past the circle around its middle, to each side; how high a body or a thing is, and how high one who flies is under a ceiling: a
+        // high creature stoops to pass something, but its picture stays below the ceiling.
+        private readonly int _west, _south, _east, _north, _tall, _crown;
         private Span<Obstacle> _near;
         private int _count;
 
@@ -104,13 +105,14 @@ public static partial class MotionStep
         {
             (_view, _z, _radius, _level) = (view, state.Z, radius, view.LevelHeight);
             _parameters = ref parameters;
-            (_lying, _flies, _cargo, _tall) = (state.Posture == Posture.Lying, Flies(in state, in parameters), parameters.Cargo.Id != 0, BodyHeight);
+            (_lying, _flies, _cargo, _tall) = (state.Posture == Posture.Lying, Flies(in state, in parameters), parameters.Cargo.Id != 0, TallOf(in parameters, state.Posture == Posture.Lying));
             if (_cargo)
             {
                 WalkBox box = parameters.Cargo.Box;
                 (_west, _south, _east, _north) = (Math.Max(0, -box.West - radius), Math.Max(0, -box.South - radius), Math.Max(0, box.East - radius), Math.Max(0, box.North - radius));
                 _tall = box.Top;
             }
+            _crown = _lying || _cargo ? _tall : Math.Max(_tall, Math.Min(parameters.Tall, _level - HeadGap));
             _near = room;
             (X, Y) = (state.X, state.Y);
             _from = Height = Math.Clamp(state.Height, 0, _flies ? _level - 1 : int.MaxValue); // (below the floor: it was to fall through a hole, and tg held it; one who fell to where he weighs nothing is under it)
@@ -123,8 +125,8 @@ public static partial class MotionStep
         /// <summary>What is near its way (its room is on the stack, and past that on the heap).</summary>
         public readonly Span<Obstacle> Near => _near[.._count];
 
-        /// <summary>How high it is.</summary>
-        public readonly int Tall => _tall;
+        /// <summary>How high it is under a ceiling, for one who flies.</summary>
+        public readonly int Crown => _crown;
 
         /// <summary>How far its outline goes past the circle around its middle, at the most: no corner is farther.</summary>
         public readonly int Wide => Math.Max(_west, _east) + Math.Max(_south, _north);
@@ -162,11 +164,11 @@ public static partial class MotionStep
             // One who flies gets to the level above or below through the tile it is in, and meets there what it can get to; its head may come to the level over that one. A floor
             // is a sheet: one is over it, under it or beside its edge.
             bool Leads(ref readonly Body body, int z) => body._parameters.NoClip ? body._view.IsLinkedBelow(z) : body._view.ShapeAt(own.X, own.Y, z).Through;
-            int head = Height + _tall + Math.Max(rise, 0) + (_on.Is ? furthest * _level / MotionMath.SubunitsPerTile : 0), up = 0;
+            int head = Height + _crown + Math.Max(rise, 0) + (_on.Is ? furthest * _level / MotionMath.SubunitsPerTile : 0), up = 0;
             while (_flies && up < 2 && head > (up + 1) * _level && Leads(in this, _z + up + 1))
                 up++;
             bool down = _flies && Height + rise < 0 && Leads(in this, _z);
-            (_lowest, _highest) = (down ? -_level : 0, up < 2 && head > (up + 1) * _level ? (up + 1) * _level - (_parameters.NoClip ? 1 : _tall) : 2 * _level);
+            (_lowest, _highest) = (down ? -_level : 0, up < 2 && head > (up + 1) * _level ? (up + 1) * _level - (_parameters.NoClip ? 1 : _crown) : 2 * _level);
             // Under a hole, in the air or on the flight that leads up through it, a body in the upper half of its level is held by the floor of the level above and by what
             // stands on it: nobody gets under a floor from there. In the lower half it ducks. Past the upper end of the flight that floor is where it goes to, and what is
             // there on its own level is under it.
@@ -257,7 +259,7 @@ public static partial class MotionStep
                     continue;
                 if (one.Distance2(X, Y) > (long)reach * reach || _view.LetsThrough(tx, ty, _z + lift / _level, box.Thing))
                     continue;
-                one.Keep = _radius;
+                one.Keep = IsGate(in one) ? Math.Clamp(BesideGate(in box), 0, _radius) : _radius;
                 one.Top = lift + (box.Top >= WalkTile.Full ? _level + (_flies ? 0 : StepUp) : box.Top); // (over a wall is the level above, and no step gets there)
                 if (_flies)
                     (one.Bottom, one.Silent) = (lift + box.Bottom, lift != 0);
@@ -266,6 +268,11 @@ public static partial class MotionStep
                 Add(one, ref piece);
             }
         }
+
+        // How near to the frame of an open door a body gets: as near as the middle of the doorway is, less a hair. tg lets everybody through an open door, so one wider than the
+        // opening gets through the middle of it.
+        private static int BesideGate(in WalkBox frame)
+            => ((frame.Kind & BoxKind.GateNorthSouth) != 0 ? Math.Max(frame.West, -frame.East) : Math.Max(frame.South, -frame.North)) - 4;
 
         /// <summary>
         /// Adds something. A box the body is already in does not push it: a door that shut on it, a crate pulled after it. It may leave it, or go along it, but not deeper;
@@ -313,6 +320,8 @@ public static partial class MotionStep
                 if (near[i].Distance2(X, Y) >= (long)near[i].Keep * near[i].Keep)
                     continue;
                 int stop = way > 0 ? near[i].Bottom - _tall : near[i].Top;
+                if (way > 0 && stop >= Height)
+                    stop = Math.Max(Height, stop + _tall - _crown);
                 if (way > 0 ? stop >= Height && stop < to : stop <= Height && stop > to)
                     (to, edge) = (stop, i);
             }
@@ -425,7 +434,7 @@ public static partial class MotionStep
                 (qx, qy) = (ox == 0 ? nx : x - (int)ox, oy == 0 ? ny : y - (int)oy);
         }
         float length = MathF.Sqrt(ox * ox + oy * oy);
-        int px = AwayFromZero(ox * (one.Keep / length)), py = AwayFromZero(oy * (one.Keep / length));
+        int px = AwayFromZero(ox * one.Keep / length), py = AwayFromZero(oy * one.Keep / length); // (whole products: straight from the side it is Keep exactly)
         // (a hair short by rounding: a step outward)
         for (int guard = 0; guard < 4 && (long)px * px + (long)py * py < (long)one.Keep * one.Keep; guard++)
         {
@@ -494,7 +503,7 @@ public static partial class MotionStep
                 foreach (ref readonly WalkBox box in tile.Boxes)
                 {
                     Obstacle one = Obstacle.Of(in box, tx, ty);
-                    if (Holds(in box, in parameters, lying: false) && (box.Top >= WalkTile.Full || box.Top > height + step) && box.Bottom < height + rise + BodyHeight
+                    if (Holds(in box, in parameters, lying: false) && (box.Top >= WalkTile.Full || box.Top > height + step) && box.Bottom < height + rise + TallOf(in parameters, lying: false)
                         && Distance2(in one, x0, y0, x1, y1) < (radius - 1.0) * (radius - 1.0) && one.Distance2(x0, y0) >= (long)(radius - 1) * (radius - 1)
                         && !((box.Kind & BoxKind.Shell) != 0 && own) && !view.LetsThrough(tx, ty, z, box.Thing))
                         return false;
@@ -513,7 +522,7 @@ public static partial class MotionStep
         for (int i = 0; i < pieces; i++)
         {
             int from = height0 + rise * i / pieces, to = height0 + rise * (i + 1) / pieces, low = Math.Min(from, to), high = Math.Max(from, to);
-            for (int up = (int)Math.Floor(low / (double)level); up * level < high + BodyHeight; up++)
+            for (int up = (int)Math.Floor(low / (double)level); up * level < high + TallOf(in parameters, lying: false); up++)
                 if (!IsFree(view, x0 + (x1 - x0) * i / pieces, y0 + (y1 - y0) * i / pieces, x0 + (x1 - x0) * (i + 1) / pieces, y0 + (y1 - y0) * (i + 1) / pieces, z0 + up,
                         in parameters, z0 + up == z1 ? but : null, low - up * level, high - low))
                     return false;

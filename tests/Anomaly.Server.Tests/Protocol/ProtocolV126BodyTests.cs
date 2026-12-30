@@ -67,9 +67,34 @@ public class ProtocolV126BodyTests
             world.CollisionView.GatherCapsules(x, y, 1, 4096, 5, near);
             return near.ToDictionary(o => o.Id, o => o.X);
         }
-        // in the frame of tick 15 they are three ticks on; the one with the higher number steps after the own body, so it is a tick behind
-        Assert.Equal(new Dictionary<long, int> { [1] = 3 * 256 + 80 + 3 * 40, [9] = 3 * 256 + 80 + 2 * 40 }, At(5, 6 * 256, 6 * 256));
         // it comes up to the own body and no farther
         Assert.Equal(4 * 256 - 90, At(10, 4 * 256, 8 * 256)[1]);
+        // in the frame of tick 15 (stepped again from where the server last saw them) they are three ticks on; the one with the higher number steps after the own body, so it is a tick behind
+        Assert.Equal(new Dictionary<long, int> { [1] = 3 * 256 + 80 + 3 * 40, [9] = 3 * 256 + 80 + 2 * 40 }, At(5, 6 * 256, 6 * 256));
+        // one who walks ahead of the own body stays ahead of it, also when that has come past where the server last saw them
+        for (uint frame = 3; frame <= 10; frame++)
+            Assert.Equal(3 * 256 + 40 * (int)frame, At(frame, 3 * 256 + 40 * (int)frame - 90, 8 * 256)[1]);
+    }
+
+    [Fact]
+    public void ABodyThatIsPutOutOfTheOwnOneGoesOnOnlyUntilTheTwoTouch()
+    {
+        const int X = 3 * 256, Y = 8 * 256;
+        foreach (bool stoodInIt in new[] { true, false })
+        {
+            var world = new ReplicaWorld();
+            world.Apply(Msg.FlatMap(16, 16));
+            int from = X + (stoodInIt ? 70 : 90);
+            world.Apply(Msg.Snapshot(10, 5, 0, Types, Body(1, 0, 3, 8, 45) with { PosX = (ushort)from }, Body(5, 0, 3, 8, 45)));
+            world.Apply(new MotionMessage { Tick = 11, Entries = { new MotionEntry(1, from + 16, Y, 0) } });
+            var near = new List<CapsuleObstacle>();
+            for (uint frame = 2; frame <= 5; frame++)
+            {
+                near.Clear();
+                world.CollisionView.SteppingFrame = frame;
+                world.CollisionView.GatherCapsules(X, Y, 1, 1024, 5, near);
+                Assert.Equal(stoodInIt ? X + 90 : from + 16 * (int)frame, Assert.Single(near).X); // (or it walks off)
+            }
+        }
     }
 }

@@ -86,15 +86,60 @@ public class ReachInMetresTests
         }
         Body(world, bob);
         Assert.False(Reaches(world, bob, lamp, 5, 7.6)); // right under it
-        using (world.Enter())
-        {
-            Dm.@new<obj_structure_table>(locate(3, 4, 1));
-            Waiting.NoSleep(bob.forceMove(locate(2, 4, 1)));
-            Waiting.NoSleep(bob.forceMove(locate(3, 4, 1)));
-        }
-        world.Step(15);
+        OntoATable(world, bob, 3, 4);
         Assert.True(Reaches(world, bob, lamp, 5, 7.6));
         Assert.True(log.Runtimes.Count == 0, string.Join("\n", log.Runtimes));
+    }
+
+    private static void OntoATable(World world, mob_living who, int x, int y)
+    {
+        using (world.Enter())
+        {
+            Dm.@new<obj_structure_table>(locate(x, y, 1));
+            Waiting.NoSleep(who.forceMove(locate(x, y - 1, 1)));
+            Waiting.NoSleep(who.forceMove(locate(x, y, 1)));
+        }
+        world.Step(15);
+        Assert.Equal(96, LocomotionSeam.Seam.Of(world).Capsules[who.dm_id].State.Height);
+    }
+
+    /// <summary>1.3 m over a table is over the ceiling of a room two metres high, whether a floor is above or nothing: the hand starts from under it.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void OneWhoStandsOnATableInALowRoomReachesWhatIsBesideIt(bool floorAbove)
+    {
+        TgTestWorld.Log log = null;
+        World world = floorAbove ? T2Maps.Boot("multiz", out log) : null;
+        mob_living_carbon_human bob;
+        if (floorAbove)
+        {
+            using (world.Enter())
+            {
+                LocomotionSeam.Install(world);
+                bob = Dm.@new<mob_living_carbon_human>(locate(2, 3, 1));
+            }
+            Body(world, bob);
+        }
+        else
+            world = Room(9207, out bob, Reach.DefaultHand).World;
+        obj_machinery_computer_operating console;
+        obj_item_wrench wrench;
+        (int x, int y) = ((int)bob.x, (int)bob.y);
+        using (world.Enter())
+            (console, wrench) = (Dm.@new<obj_machinery_computer_operating>(locate(x, y - 1, 1)), Dm.@new<obj_item_wrench>(locate(x + 1, y, 1)));
+        OntoATable(world, bob, x, y);
+        (double east, double north) = (2 * x - 1, 2 * y - 1);
+        Assert.True(Reaches(world, bob, console, east, north));
+        Assert.False(Reaches(world, bob, wrench, east, north)); // on the floor, 1.6 m under the eye
+        Assert.True(Reaches(world, bob, wrench, east + 0.64, north));
+        using (world.Enter())
+        {
+            Assert.True(Reach.From((turf)bob.loc, bob, console));
+            Assert.False(Reach.From((turf)bob.loc, bob, wrench));
+            Assert.True(Reach.From((turf)bob.loc, bob, wrench, 0.64f));
+        }
+        Assert.True((log?.Runtimes.Count ?? 0) == 0, string.Join("\n", log?.Runtimes ?? []));
     }
 
     [Fact]

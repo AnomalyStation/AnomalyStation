@@ -151,14 +151,26 @@ public static class Reach
     private static Vector3 EyeOf(World world, atom_movable body, out int z)
     {
         (double x, double y, z, _, _) = Bodies.PlaceOf(world, body); // (one in a locker stands in it, not on it)
-        bool lying = body is mob_living living && DeadBasicLying.Lies(living);
-        return ShotGeometry.ToMetres(x, y, Bodies.UpOf(world, body) + (lying ? ShotGeometry.LyingEyePixels : ShotGeometry.StandingEyePixels));
+        return EyeAt(world, x, y, z, Bodies.UpOf(world, body), body is mob_living living && DeadBasicLying.Lies(living));
     }
 
-    /// <summary>Whether somebody who stands so many metres east and north of a tile's middle reaches a thing from there.</summary>
+    // Who stands on a table in a low room stoops: the eye stays under the ceiling, as the client's does, or the ceiling would be between the hand and everything.
+    private static Vector3 EyeAt(World world, double x, double y, int z, double feet, bool lying)
+    {
+        Vector3 eye = ShotGeometry.ToMetres(x, y, feet + (lying ? ShotGeometry.LyingEyePixels : ShotGeometry.StandingEyePixels));
+        float highest = LevelHeight.Of(world).Metres - WorldScale.EyeUnderCeiling;
+        if (eye.Y > highest && (!ShapeIndex.Of(world).LinkedBelow(z + 1) || LocomotionSeam.IsCovered(world, Bodies.TileOf(x), Bodies.TileOf(y), z)))
+            eye.Y = highest;
+        return eye;
+    }
+
+    /// <summary>Whether somebody who stands so many metres east and north of a tile's middle, on the table there if there is one, reaches a thing from there.</summary>
     public static bool From(turf stand, mob_living who, atom target, float east = 0f, float north = 0f)
-        => Touches(who, ShotGeometry.ToMetres(stand.x * ShotGeometry.PixelsPerTile + east * 16, stand.y * ShotGeometry.PixelsPerTile + north * 16, ShotGeometry.StandingEyePixels),
-            (int)stand.z, target, 1f);
+    {
+        World world = World.Current;
+        (double x, double y) = (stand.x * ShotGeometry.PixelsPerTile + east * 16, stand.y * ShotGeometry.PixelsPerTile + north * 16);
+        return Touches(who, EyeAt(world, x, y, (int)stand.z, Bodies.Under(world, stand, x, y, lying: false, out _), lying: false), (int)stand.z, target, 1f);
+    }
 
     private static bool Touches(atom_movable body, atom target, float tiles)
     {
@@ -250,7 +262,7 @@ public static class Reach
                 parts.Add(Bodies.LyingBox(world, living, x, y, z, yaw, up));
                 return parts;
             }
-            if (thing is not mob && AtomShapes.Hit(world, thing, parts) != DrawnAs.Picture && parts.Count > 0) // its model stands where the vehicle does, not in its tile's middle
+            if (Bodies.IsModelled(thing) && AtomShapes.Hit(world, thing, parts) != DrawnAs.Picture && parts.Count > 0) // its model stands where the vehicle does, not in its tile's middle
             {
                 var beside = Matrix4x4.CreateTranslation((float)(x / 16 - thing.x * 2), (float)(up / 16), (float)(thing.y * 2 - y / 16));
                 for (int i = 0; i < parts.Count; i++)
@@ -260,7 +272,8 @@ public static class Reach
             parts.Clear();
             BodyPicture picture = thing is mob_living_carbon_human ? null : Bodies.PictureOf(thing, 2);
             Vector3 foot = ShotGeometry.ToMetres(x, y, up);
-            parts.Add(picture == null ? Box(foot.X, foot.Z, 0.35f, foot.Y, foot.Y + 1.8f)
+            CapsuleObstacle person = LocomotionSeam.BodyAt(world, thing, out _, out _);
+            parts.Add(picture == null ? Box(foot.X, foot.Z, person.Radius * TileSpace.TileSize, foot.Y, foot.Y + MotionMath.ToTiles(person.Tall) * TileSpace.TileSize)
                 : Box(foot.X + picture.East, foot.Z - picture.North, Math.Max(picture.Width / 2, 0.1f), foot.Y + picture.Foot, foot.Y + picture.Foot + picture.Height));
             return parts;
         }

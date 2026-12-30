@@ -80,8 +80,8 @@ public class CreatureBodyTests
         mob_living_carbon_human man = r.Dummy(12, 5);
         r.In(() =>
         {
-            Assert.Equal(LocomotionSeam.Narrowest, LocomotionSeam.RadiusOf(mouse));
-            Assert.InRange(LocomotionSeam.RadiusOf(goliath) * 2, 0.45f, 0.75f); // metres
+            Assert.Equal(LocomotionSeam.Narrowest, LocomotionSeam.WidthOf(r.World, mouse));
+            Assert.InRange(LocomotionSeam.WidthOf(r.World, goliath) * 2, 0.45f, 0.75f); // metres
             Assert.Equal(0f, LocomotionSeam.BodyRadius(r.World, mouse.dm_id)); // tg's mice are not dense: nobody stumbles over them
             Assert.Equal(MotionMath.DefaultRadius, LocomotionSeam.BodyRadius(r.World, man.dm_id));
             var near = new List<CapsuleObstacle>();
@@ -91,6 +91,41 @@ public class CreatureBodyTests
             LocomotionSeam.CollisionView(r.World).GatherCapsules(9 * 256, 9 * 256, 1, 2560, mouse.dm_id, near);
             Assert.Empty(near); // and she runs between their legs
         });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void EveryBodyIsAsHighAsItsPicture()
+    {
+        AudioRoom r = Room();
+        mob_living_carbon_human man = r.Dummy(12, 5), monkey = Make<mob_living_carbon_human_species_monkey>(r, 14, 5);
+        var tall = new Dictionary<string, double>();
+        double Metres(mob_living who)
+        {
+            r.Step(11); // (one that stands still is looked at twice a second)
+            return r.In(() => LocomotionSeam.BodyTall(r.World, who.dm_id)) / 128.0;
+        }
+        void Measure<T>(int x, int y) where T : mob_living, new() => tall[typeof(T).Name.Replace("mob_living_", "")] = Metres(Make<T>(r, x, y));
+        Measure<mob_living_basic_mouse>(3, 3);
+        Measure<mob_living_basic_pet_dog_corgi>(5, 3);
+        Measure<mob_living_basic_cow>(7, 3);
+        Measure<mob_living_basic_carp>(9, 3);
+        Measure<mob_living_basic_mining_goliath>(11, 3);
+        Measure<mob_living_carbon_alien_adult_royal_queen>(14, 9);
+        Measure<mob_living_silicon_robot>(17, 3);
+        string all = string.Join(", ", tall.Select(t => $"{t.Key} {t.Value:0.00}"));
+        Assert.Equal((MotionStep.BodyHeight / 128.0, 1.1), (Metres(man), Math.Round(Metres(monkey), 1)));
+        // rows of 5 cm: a mouse with its tail up 11, a corgi 24, a carp (a picture that a greyscale config makes) 22 and it hovers half a metre up
+        Assert.Equal("basic_mouse 0.55, basic_pet_dog_corgi 1.20, basic_cow 1.25, basic_carp 1.60, basic_mining_goliath 1.55, carbon_alien_adult_royal_queen 3.00, silicon_robot 1.30", all);
+
+        // a person's height changes with their looks
+        foreach ((float height, int rows) in new[] { ((float)HUMAN_HEIGHT_DWARF, 25), ((float)HUMAN_HEIGHT_SHORTEST, 28), ((float)HUMAN_HEIGHT_TALLEST, 32), ((float)HUMAN_HEIGHT_MEDIUM, 30) })
+        {
+            r.In(() => man.mob_height = height);
+            Assert.Equal(rows * 0.05, Metres(man), 0.01);
+        }
+        r.In(() => Waiting.NoSleep(man.update_transform(1.5f)));
+        Assert.Equal(2.25, Metres(man), 0.01);
         r.AssertNoRuntimes();
     }
 
@@ -104,7 +139,7 @@ public class CreatureBodyTests
         mob_living_carbon_human man = r.Dummy(14, 9);
         r.In(() => GLOB.move_manager.move_to(cow, man, near, 4f));
         List<MotionState> way = Walk(r, cow, 400, () => There(r, cow), 0.5 / 4);
-        double metres = near >= 2 ? near * 2 : r.In(() => LocomotionSeam.RadiusOf(cow) * 2 + 0.35 + 0.3);
+        double metres = near >= 2 ? near * 2 : r.In(() => LocomotionSeam.WidthOf(r.World, cow) * 2 + 0.35 + 0.3);
         Assert.InRange(Apart(r, cow, man), metres - 0.15, metres + 0.1);
         // it went straight there, not along the tiles: every point lies near the line between the first and the last
         (double ax, double ay, double bx, double by) = (way[0].X, way[0].Y, way[^1].X, way[^1].Y);
@@ -129,7 +164,7 @@ public class CreatureBodyTests
         mob_living_carbon_human man = r.Dummy(15, 4);
         r.In(() => GLOB.move_manager.move_to(goliath, man, 1f, 4f));
         List<MotionState> way = Walk(r, goliath, 1200, () => There(r, goliath), 0.5 / 4);
-        long radius = r.In(() => MotionMath.Quantize(LocomotionSeam.RadiusOf(goliath)));
+        long radius = r.In(() => MotionMath.Quantize(LocomotionSeam.WidthOf(r.World, goliath)));
         Assert.All(way, p =>
         {
             long dx = p.X - Math.Clamp(p.X, 10 * 256 - 128, 10 * 256 + 128); // the wall's two parts end at the gap's sides
@@ -200,7 +235,7 @@ public class CreatureBodyTests
             bumps = r.In(() => ear.bumps);
         }
         Assert.True(bumps > 0, $"it stands at {StateOf(r, goliath).X / 256.0:0.00}");
-        Assert.InRange(Apart(r, goliath, man), 0, r.In(() => LocomotionSeam.RadiusOf(goliath) * 2 + 0.35 + 0.1));
+        Assert.InRange(Apart(r, goliath, man), 0, r.In(() => LocomotionSeam.WidthOf(r.World, goliath) * 2 + 0.35 + 0.1));
         r.AssertNoRuntimes();
     }
 

@@ -8,8 +8,8 @@ The build design of stage 4 of [real-3d.md](real-3d.md) (sections 5.1, 5.4 and 5
 |---|---|---|
 | A | Bodies collide with the shapes of things instead of whole tiles | done |
 | B | Bodies have a height: floors, tables, stairs, falls | done |
-| C | Pushes give a speed instead of a tile | |
-| D | What one steps on reacts to the feet | |
+| C | Pushes give a speed instead of a tile | done |
+| D | What one steps on reacts to the feet | done |
 
 ## Units
 
@@ -41,6 +41,7 @@ it on whole subunits, rounded outward, so both sides agree.
 - **Doors**: while one presses a door's box, the body is drawn to the middle of the doorway (DV915). An open door keeps the ends of its leaves, a firelock its frame, as
   boxes; to who walks into the doorway they are gates (`BoxKind.GateNorthSouth`, `GateEastWest`): they draw the body in and are no press at all. Until protocol 131 they were a press: tg's
   `CanPass` let the body through the open door, so the server put it onto the door's tile while the client's own stood at the frame.
+  tg lets everybody through an open door, so to a body wider than the opening (an alien queen, 1.7 m, at an airlock of 1.4 m) the frame gives way: it gets through the middle.
   A door's boxes go by whether it lets bodies through (tg's density), not by how far its picture has slid. When it begins to open or to shut it says in which tick that will change
   (`ShapeIndex.Foretell`), and the server tells the clients ahead (`CellShapeChange.In`): who presses against a door goes through it in the same tick on both sides, whoever opened it.
 - Ladders stay three small circles (DV397).
@@ -62,7 +63,7 @@ onto: the niche before a shut door, the edge of a tile with a machine on it.
 
 **Mechs and ridden vehicles** use the same step with their own radius.
 
-**Creatures** ask the same boxes whether a straight strip is free. tg's path search still thinks in tiles (stage 5). For them alone the server also asks each thing
+**Creatures** ask the same boxes whether a straight strip is free, as wide as they are where they stand (a queen in a low tunnel gets through where she would not in a hall). tg's path search still thinks in tiles (stage 5). For them alone the server also asks each thing
 for its own rule (a spider and its web): nobody predicts them.
 
 **Things that act on "whoever stands on my tile"** (a closing locker, a scanner) can now have somebody at the tile's edge, beside them. They take a standing one only when the
@@ -72,8 +73,37 @@ middle of its body is within 0.6 m of theirs; who lies there is taken as before.
 
 **State** (`MotionStep.Height.cs`). `MotionState.Height`: how high the feet are over the floor of the body's level, in subunits; for a moment it may be more
 than a level. `VelH`: the speed up, in velocity units, 0 while the feet are on something. Constants: gravity 9.8 m/s2 (803 units a tick: 8 ticks off a table, 13
-for a level), a step of 0.36 m (46 subunits), a body 1.8 m high (230) whatever its posture. The view says how high a level is (`LevelHeight`). A box that reaches a
+for a level), a step of 0.36 m (46 subunits); a body has a height of its own, whatever its posture (below). The view says how high a level is (`LevelHeight`). A box that reaches a
 level's height or more never carries anybody and is in the way at any height.
+
+**How high a body is by nature** (DV2030; `MotionParams.Tall`, `LocomotionSeam.Sizes.cs`): as high as its picture. A drawn row is 5 cm.
+
+| Who | Height |
+|---|---|
+| A person, with the hair and without a hat | 1.5 m; tg's tall ones up to 1.6 m, short ones and dwarfs down to 1.0 m |
+| A monkey | 1.1 m |
+| A creature | from the floor to the top of its picture, its hovering included: a lizard 0.25 m, a mouse 0.55, a corgi 1.2, a cow 1.25, a carp 1.6, an ash drake 2.2, the alien queen 3.0; at most 8 m |
+| A creature that is drawn as a dressed-up person (a trooper, a pirate, a skeleton) | a person's |
+| An exosuit | its picture |
+| A mob that a model draws (the AI and the Cybersun ruin's core, tg's crate mimic: `PropKinds.IsModelledMob`) | the model, for its width too; shots and hands meet the model's boxes, as a vehicle's (`Bodies.ModelOf`) |
+| A ridden vehicle, with who rides it | 1.8 m |
+
+- **It stoops.** In its own movement no body is higher than 1.8 m, so a dragon and an exosuit pass every door. To others it is as high as it is there.
+- **What makes one larger, smaller or flat** (DV2031: a growth serum, gigantism, a shrink ray, a vending machine that fell on them, a shapeshift, an admin) sets the picture's matrix in tg, each in its own way,
+  so the matrix is what counts: the body is as many times as wide and as high. So is it with another picture (a slime that grew up). `Measure` looks at every body that moves once a tick, at one that rests twice a
+  second and as soon as its matrix is another one, and measures it anew only when its picture or its matrix is.
+- **A low room** (DV2031, `MotionStep.SizeAt`). Where the ceiling is too low for a body, all of it is smaller, height and width: it ends 0.1 m under the ceiling. It grows again where there is room. The lowest
+  ceiling over the tiles that it is over counts, those with a wall in them left out. On a flight of stairs it is as small as at the two ends, so it does not grow and shrink on the way up. A lattice or a catwalk over open space is a ceiling too. One that just fits
+  (an exosuit of 2.0 m in a room of 2 m) stays as it is. One that grows beside a wall is not put aside: it slides off the wall's next corner as it walks on. The way it moves, what it is in the way of, its
+  picture, what hits it and what reaches it all ask this one rule; only a hand's reach goes on from 1.3 m for everybody. The queen used to have a rule of her own (DV1713).
+- **The ceiling.** Who flies up stops with the head at the ceiling and is drawn whole; one that is higher than the room flies through a hole into it getting smaller on the way. Only who *stands* on something (a table, a crate) in too low a room is drawn pressed together, as if they stooped; the
+  lower the room over it, the more, without a jump on the way up (`BodyEyes.CeilingFit`). A hat is no part of the body: a flier's picture goes down by what the hat is too high, 10 to 25 cm.
+- **Who lies** (DV2031) is low: a third as high as standing, a person 0.5 m, in every movement, so they crawl and drift under what is higher than that. The body in the movement stays round and upright: it is as
+  wide to every side whichever way they lie, so nobody gets stuck by turning. What is hit and reached is the body as it lies, along the floor (`Bodies.LyingBox`). Other games do the same: the Source engine and
+  Unreal keep an upright box or capsule and make it lower (for prone about a ball), Minecraft makes a crawler a cube of 0.6 m, and shots ask the drawn body. What they tread on is what is under their sides too.
+- The ends of a body are flat in the movement; the dev menu draws it as the capsule it stands for, and one along the floor for who lies.
+- **Recoloured creatures.** tg composes the icons of carps, ponies, gutlunches and garden gnomes from a greyscale configuration, so no `.dmi` holds them. The table of drawn pixels has the union of the layers of
+  every such configuration under `gags:TYPE`, whatever the colours. Without it such a creature was as wide as a person, and a shot met a box of a man's size around it.
 
 **What carries a body** is the highest of: the floor of its level (always: that a floor is missing is a change of level, below); the slope of a flight of
 stairs under its middle; the tops of the boxes under any part of it. A box counts only when it would hold this body (a mouse is not carried by a
@@ -116,7 +146,9 @@ box within 0.25 m of the middle of its tile; `WalkShapes.Under` lists what is le
 
 **Bodies among each other**: only those whose heights overlap are in each other's way. One that stands in another (somebody got up under it, a creature had let it pass) slides out of it, 0.13 m a
 tick, instead of being put beside it at once. The client steps its own body ahead of the server and knows only where the others were some ticks ago: it takes them on from
-there as they last walked (`ReplicaEntity.WayTo`, at most 10 ticks), up to where they touch the own body, so one who runs behind another does not run into where the other was.
+there as they last walked (`ReplicaEntity.WayTo`, at most 10 ticks), tick by tick beside the own body and up to where they touch it, so one who runs behind another does not run
+into where the other was. What a body was put out of the own one by is no walk: it goes on only until the two touch. The client steps its frames again when it has taken in all that
+has arrived (`ReplicaWorld.OwnStateWaits`), for a tick's positions come right after the change that has it do so.
 A creature that still stands in one's way after half a second lets one through; it says so 6 ticks before (`Flow.Period`), so both sides let one pass in the same tick.
 
 **Hits, reach, throws and beams** ask for the height of a body's feet (`Bodies.PlaceOf`), and look at the level below an open hole too: whoever is high on the stairs reaches into the level above

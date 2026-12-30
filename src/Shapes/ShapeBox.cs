@@ -45,6 +45,15 @@ public sealed class PartBoxes
 /// <summary>One solid piece of a thing: its boxes, and the matrix from their frame to the level's (metres east, up from the level's floor, south).</summary>
 public readonly record struct ShapePart(PartBoxes Boxes, Matrix4x4 Place)
 {
+    /// <summary>The bounds of all the pieces (at least one) in the level's frame.</summary>
+    public static (Vector3 Min, Vector3 Max) BoundsOf(IReadOnlyList<ShapePart> parts)
+    {
+        (Vector3 low, Vector3 high) = parts[0].Bounds();
+        foreach (ShapePart part in parts)
+            (low, high) = (Vector3.Min(low, part.Bounds().Min), Vector3.Max(high, part.Bounds().Max));
+        return (low, high);
+    }
+
     /// <summary>The piece's bounds in the level's frame.</summary>
     public (Vector3 Min, Vector3 Max) Bounds()
     {

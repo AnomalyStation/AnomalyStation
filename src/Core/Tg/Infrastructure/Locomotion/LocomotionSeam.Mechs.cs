@@ -37,6 +37,8 @@ public static partial class LocomotionSeam
         internal bool GateAnswer = true;
         internal byte GateDir;
 
+        internal Build Size;
+
         internal static MechCapsule Create(obj_vehicle_sealed_mecha mech)
         {
             var m = new MechCapsule { Mech = mech, Id = mech.dm_id };
@@ -146,6 +148,7 @@ public static partial class LocomotionSeam
             }
             if (m.Busy)
                 continue;
+            Measure(m.Mech, ref m.Size);
             m.Driver = DriverOf(seam, m.Mech);
             object caller_usr = world.usr;
             try
@@ -211,7 +214,7 @@ public static partial class LocomotionSeam
     private static MotionParams MechParamsOf(MechCapsule m, Seam seam, bool canMove)
     {
         float delay = Dm.num(m.Mech.movedelay);
-        return new MotionParams(MotionMath.TilesPerTickFor(delay, seam.SpeedScale), MotionMath.MechRadius, canMove, MoveDelayTicks(delay / seam.SpeedScale), Floats: Floats(m.Mech), Feel: seam.Feel);
+        return new MotionParams(MotionMath.TilesPerTickFor(delay, seam.SpeedScale), SizeOf(m).Radius, canMove, MoveDelayTicks(delay / seam.SpeedScale), Floats: Floats(m.Mech), Feel: seam.Feel, Tall: SizeOf(m).Tall);
     }
 
     private static async DmTask StepMech(World world, Seam seam, MechCapsule m)
@@ -356,7 +359,7 @@ public static partial class LocomotionSeam
                     {
                         moving = false;
                         if (MechStandsOn(mech, x, y, z))
-                            MotionStep.ClampToTile(ref m.State, e.FromX, e.FromY, m.Lean.Leans ? 0f : MotionMath.MechRadius);
+                            MotionStep.ClampToTile(ref m.State, e.FromX, e.FromY, m.Lean.Leans ? 0f : MotionStep.Fitted(seam.View, NatureOf(m), m.State.Z, out _).Radius);
                     }
                     break;
                 }

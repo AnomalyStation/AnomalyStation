@@ -15,6 +15,14 @@ public sealed partial class ReplicaWorld
     /// <summary>Version 76 (D325): level <paramref name="z"/> stands on level z - 1 (tg's <c>ZTRAIT_DOWN</c>), one multi-z stack.</summary>
     public bool IsLinkedBelow(int z) => _map?.LinkedBelowLevels.Contains(z) ?? false;
 
+    /// <summary>
+    /// Whether something is over the tile (x, y) of level <paramref name="z"/>: a ceiling of its own (D295: a block, a lattice or a catwalk), or the floor of the level standing on it:
+    /// what is not open space, or has a lattice or a catwalk over it. The server's <c>LocomotionSeam.IsCovered</c>.
+    /// </summary>
+    public bool IsCovered(int x, int y, int z)
+        => CeilingAt(x, y, z).Exists || IsLinkedBelow(z + 1) && TurfTypeAt(x, y, z + 1) is { } above
+            && (!above.StartsWith("/turf/open/openspace", StringComparison.Ordinal) && !above.StartsWith("/turf/open/space", StringComparison.Ordinal) || IsLattice(x, y, z + 1));
+
     /// <summary>Version 76 (D325): whether two levels are one multi-z stack (the same level is).</summary>
     public bool SameStack(int a, int b)
     {

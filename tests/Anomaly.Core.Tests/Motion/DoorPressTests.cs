@@ -86,6 +86,26 @@ public class DoorPressTests
         Assert.InRange(ticks, 13, 19); // (five tiles at a run are 15)
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(70)]
+    [InlineData(-110)]
+    public void ABodyWiderThanTheOpeningGetsThroughTheMiddleOfIt(int aside)
+    {
+        GridView view = OpenFireDoors();
+        MotionState s = MotionState.AtTile(5, 5, 1);
+        s.X += aside;
+        int ticks = 0;
+        for (; ticks < 40 && s.TileY < 11; ticks++)
+        {
+            Step(ref s, Frame(0, 127), Run with { Radius = 0.45f }, view); // 1.8 m, the opening has 1.6 m
+            if (s.TileY == 8)
+                Assert.InRange(s.X, 5 * 256 - 5, 5 * 256 + 5);
+        }
+        Assert.Equal(11, s.TileY);
+        Assert.InRange(ticks, 15, 26);
+    }
+
     [Fact]
     public void WhoWalksSidewaysInsideADoorwayStopsAtItsFrame()
     {

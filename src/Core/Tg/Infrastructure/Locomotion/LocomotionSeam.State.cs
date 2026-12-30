@@ -262,10 +262,9 @@ public static partial class LocomotionSeam
 
         internal readonly Force Force = new();
 
-        // DV2006: how wide the body is (tiles; 0 not measured yet), and the picture and the size it was measured at.
-        internal float Radius;
-        internal object SizedIcon;
-        internal float SizedAt;
+        internal Build Size;
+
+        internal float Radius => Size.Radius;
 
         // DV2006, a creature's: its walk, the way it turns to, the dir tg last gave it, and until when it is stepped though nothing moves it.
         internal Walk Walk;
@@ -473,6 +472,8 @@ public static partial class LocomotionSeam
 
         public bool IsLinkedBelow(int z) => MapView.LinkedBelow(_world, z);
 
+        public bool IsCovered(int x, int y, int z) => LocomotionSeam.IsCovered(_world, x, y, z);
+
         public WalkTile ShapeAt(int x, int y, int z)
         {
             ShapeIndex shapes = ShapeIndex.Of(_world);
@@ -516,8 +517,8 @@ public static partial class LocomotionSeam
                     continue;
                 if (Math.Abs(c.State.X - x) > range || Math.Abs(c.State.Y - y) > range)
                     continue;
-                if (BodyRadius(_world, c) is > 0f and float radius)
-                    into.Add(new CapsuleObstacle(c.Id, c.State.X, c.State.Y, radius, c.State.Height));
+                if (BodyRadius(_world, c) > 0f)
+                    into.Add(MotionStep.Fitted(this, NatureOf(c), z, out _));
             }
             foreach (MechCapsule m in _seam.Mechs.Values) // DV358: the exosuits, in dm_id order after the mobs
             {
@@ -525,7 +526,7 @@ public static partial class LocomotionSeam
                     continue;
                 if (Math.Abs(m.State.X - x) > range || Math.Abs(m.State.Y - y) > range)
                     continue;
-                into.Add(new CapsuleObstacle(m.Id, m.State.X, m.State.Y, MotionMath.MechRadius, m.State.Height));
+                into.Add(MotionStep.Fitted(this, NatureOf(m), z, out _));
             }
             foreach (RideCapsule r in _seam.Rides.Values) // DV1719: the ridden vehicles, in dm_id order after the exosuits
             {
@@ -533,7 +534,7 @@ public static partial class LocomotionSeam
                     continue;
                 if (Math.Abs(r.State.X - x) > range || Math.Abs(r.State.Y - y) > range)
                     continue;
-                into.Add(new CapsuleObstacle(r.Id, r.State.X, r.State.Y, MotionMath.VehicleRadius, r.State.Height));
+                into.Add(new CapsuleObstacle(r.Id, r.State.X, r.State.Y, MotionMath.VehicleRadius, r.State.Height, MotionMath.VehicleTall));
             }
         }
     }

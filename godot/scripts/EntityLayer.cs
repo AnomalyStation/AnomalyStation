@@ -71,6 +71,10 @@ public partial class EntityLayer : Node3D
     private long _ownId; // the own mob of this Update
     private bool _hideOwn; // first person: the own mob is not drawn
 
+    /// <summary>Whether the own body is not drawn: the camera is its eye.</summary>
+    public bool HidesOwn => _hideOwn;
+
+
     /// <summary>Where the mirror that reflects the view now sees the world from (tile coordinates; null: no mirror): the own body, not drawn in first person, shows it its side.</summary>
     public Vector2? MirrorViewer { get; set; }
 
@@ -762,9 +766,9 @@ public partial class EntityLayer : Node3D
         // the mouth is just under the eye the first-person camera would have in this body (BodyEyes: by the picture's height, so a
         // monkey, a dwarf or a large creature pours from its own head), lower when it lies
         bool lying = PostureBits.IsLying(h.Entity.State.Posture);
-        float pictureTop = !lying && TryGetBodyTop(host, out float top) ? top : 0f;
+        float size = 1f, pictureTop = !lying && TryGetBodyTop(host, out float top, out size) ? top : 0f;
         int heightCut = _replica != null ? BodyEyes.HeightCut(_replica, h.Entity.State.Appearance) : 0;
-        float eye = BodyEyes.For(h.Entity.TypePath, pictureTop, true, heightCut) ?? CameraLayer.StandingEye;
+        float eye = BodyEyes.For(h.Entity.TypePath, pictureTop, true, heightCut, size) ?? CameraLayer.StandingEye;
         if (lying)
             eye = BodyEyes.Lying(eye);
         eye *= h.Billboard?.HeightShare ?? 1f;
@@ -854,11 +858,14 @@ public partial class EntityLayer : Node3D
     /// As <see cref="TryGetPictureTop"/>, of the body alone: what is drawn over it (a speech bubble, a light's mask, sparks) does not count, so the
     /// eye (<see cref="BodyEyes"/>) keeps its height while they come and go. At the picture's own height, not as shortened under a ceiling. The whole picture's top where the body cannot be told apart.
     /// </summary>
-    public bool TryGetBodyTop(long id, out float top)
+    /// <param name="size">How many times as high as by nature it is drawn: an effect that makes it larger or smaller, a ceiling that is too low for it.</param>
+    public bool TryGetBodyTop(long id, out float top, out float size)
     {
+        size = 1f;
         if (!TryGetPictureTop(id, out top, natural: true))
             return false;
         Entry e = _entries[id];
+        size = e.BodySize;
         if (!ReferenceEquals(e.BodyTopRaster, e.TopRaster))
         {
             e.BodyTopRaster = e.TopRaster;
@@ -1064,23 +1071,21 @@ public partial class EntityLayer : Node3D
     public const string HotspotType = StaticPropRule.HotspotType;
 
     // Chooses and shows the picture of an entity; false when it has none (the placeholder stays).
-    // How long the queen takes to stoop under a low roof or to stand up to her height again (DV1713), seconds.
-    private const double StoopSeconds = 0.6;
+    // How long a body would take to shrink to nothing where the ceiling is too low for it, seconds.
+    private const double RoomSeconds = 0.6;
 
-    // The scale a mob's picture is drawn at: the mob scale, a xenomorph's own (DV1713), the queen's between her heights as she stoops or rises.
+    // The scale a mob's picture is drawn at: the mob scale, a xenomorph's own (DV1713), an exosuit's tile; smaller where the ceiling is too low for the body, by the rule its body goes by.
     private float MobScaleOf(Entry e, RenderPose pose, double now)
     {
-        string path = e.Entity.TypePath;
-        if (e.Entity.IsExosuit() || Anomaly.Core.Tg.XenoSizes.Scale(path, lowRoof: false) is not float open)
-            return e.Entity.MobDrawScale();
-        if (!Anomaly.Core.Tg.XenoSizes.Stoops(path))
-            return open;
-        float low = Anomaly.Core.Tg.XenoSizes.Scale(path, lowRoof: true) ?? open;
-        bool covered = BodyEyes.Covered(_replica, (int)Math.Round(pose.X), (int)Math.Round(pose.Y), pose.Z);
-        double step = e.StoopAt > 0 ? (now - e.StoopAt) / StoopSeconds : 1;
-        e.StoopAt = now;
-        e.Stoop = Mathf.MoveToward(e.Stoop, covered ? 1f : 0f, (float)Math.Clamp(step, 0, 1));
-        return Mathf.Lerp(open, low, e.Stoop);
+        EntityState body = e.Entity.State;
+        float room = 1f;
+        if (body.Tall != 0 && _replica != null && BodyEyes.StaysUnderCeilings(e.Entity, (byte)(pose.Posture | body.Posture)))
+            room = MotionStep.SizeAt(_replica.CollisionView, MotionMath.Quantize(pose.X), MotionMath.Quantize(pose.Y), pose.Z, MotionMath.Quantize(Math.Max(0f, pose.Rise) / TileSpace.TileSize),
+                body.Radius, body.Tall) / (float)body.Tall;
+        double step = e.RoomAt > 0 ? (now - e.RoomAt) / RoomSeconds : 1;
+        e.RoomAt = now;
+        e.Room = Mathf.MoveToward(e.Room, room, (float)Math.Clamp(step, 0, 1));
+        return (Anomaly.Core.Tg.XenoSizes.Scale(e.Entity.TypePath) ?? e.Entity.MobDrawScale()) * e.Room;
     }
 
     private bool UpdateVisual(Entry e, RenderPose pose, Vector3 position, double now, bool hasViewer, double viewerX, double viewerY)
@@ -1276,6 +1281,8 @@ public partial class EntityLayer : Node3D
             item = scale != 1f;
         }
         scale *= look.Size;
+        (float Across, float Up) made = BodyEyes.SizeOf(ownEntry);
+        e.BodySize = made.Up * (e.Entity.IsMob() ? e.Room : 1f);
         bool miningPing = e.Entity.TypePath == StaticPropRule.MiningPingType;
         e.Billboard.OnTop = pointArrow || miningPing; // DV232: tg's POINT_PLANE; DV250: a mining scanner's ping shows through the rock it stands in
         if (miningPing)
@@ -1288,8 +1295,10 @@ public partial class EntityLayer : Node3D
             e.Billboard.LieBasis = default;
         e.LyingShadowWanted = prone;
         e.Billboard.SpriteDepth = playerBody || turn != 0f ? Billboard.BodyDepth : groundDepth;
-        e.Billboard.SetPicture(raster, picture, lying, scale, e.IsVisual ? e.HostTrim : pointArrow ? PointArrowTrim : null,
-            restAtTileScale: !e.IsVisual && item && PropKinds.IsPottedPlant(e.Entity.TypePath));
+        // an exosuit stands on its icon's bottom edge, one that is made larger or smaller on its lowest drawn pixels, as a creature does
+        bool resized = e.Entity.IsExosuit() && made != (1f, 1f);
+        e.Billboard.SetPicture(raster, picture, lying, scale, e.IsVisual ? e.HostTrim : pointArrow ? PointArrowTrim : e.Entity.IsExosuit() && !resized ? 0 : null,
+            restAtTileScale: resized || !e.IsVisual && item && PropKinds.IsPottedPlant(e.Entity.TypePath));
         // The mirrors' reflection (MirrorPass.cs): a mob or an item often faces a different side there than the main camera sees (the owner,
         // 2026-11-13), so it gets its own picture, chosen with the mirror's own eye instead of the real one. The own hidden body's whole
         // computation above already used it (nothing else sees that body), so its main picture is reused as is; everything else that reflects
@@ -1416,11 +1425,12 @@ public partial class EntityLayer : Node3D
         e.Billboard.ShiftAcross(across);
         if (e.Entity.IsMob())
         {
-            // on a table under a ceiling the body is drawn from the table's top to the ceiling, whatever its height
-            float fit = e.StandsAt > 0f && BodyEyes.StaysUnderCeilings(e.Entity.TypePath, pose.Posture)
-                ? BodyEyes.CeilingFit(ground.Y + PictureTop(e, natural: true), e.StandsAt, BodyEyes.Covered(_replica, (int)Math.Round(pose.X), (int)Math.Round(pose.Y), pose.Z)) : 1f;
+            // on a table under a ceiling the body is drawn from the table's top to the ceiling, whatever its height (the own pose does not say that it goes through walls)
+            (float fit, float sink) = e.StandsAt > 0f && BodyEyes.StaysUnderCeilings(e.Entity, (byte)(pose.Posture | e.Entity.State.Posture))
+                ? BodyEyes.CeilingFit(ground.Y + PictureTop(e, natural: true), BodyEyes.TallOf(e.Entity.State), e.StandsAt, !e.GroundInFlight,
+                    BodyEyes.Covered(_replica, (int)Math.Round(pose.X), (int)Math.Round(pose.Y), pose.Z)) : (1f, 0f);
             e.Billboard.HeightShare = fit;
-            ground.Y *= fit;
+            ground.Y = ground.Y * fit - sink;
             e.RiderLift *= fit;
             e.SeatLift *= fit;
         }
@@ -1444,6 +1454,8 @@ public partial class EntityLayer : Node3D
             e.Billboard.LieBasis = (cardRight, cardUp);
             Vec3 middle = PlayerSpritePose.Shader(card.Centre);
             ground = new Vector3((float)middle.X, (float)middle.Y, (float)middle.Z) - cardRight * e.BodyCentre.X - cardUp * e.BodyCentre.Y - position;
+            Vec3 along = PlayerSpritePose.Shader(card.Axis);
+            e.LiesAt = (new Vector3((float)middle.X, position.Y + (e.LiesOnTop ? e.Support.Offset.Y : 0f), (float)middle.Z), new Vector3((float)along.X, 0f, (float)along.Z).Normalized());
             PlaceLyingShadow(e, card, position.Y + (e.LiesOnTop ? e.Support.Offset.Y : 0f));
             e.LyingHead = PlayerSpritePose.Shader(card.Head(e.BodyHalfSize.Length, isOwnMob && e.LiesOnTop ? LyingTuning.BedEyeShare : LyingTuning.HeadShare));
             if (isOwnMob)
@@ -2868,6 +2880,18 @@ public partial class EntityLayer : Node3D
         }
     }
 
+    /// <summary>
+    /// The bodies that lie, where they are drawn and as large as the server has them (the dev menu's bodies, <c>PhysicsView</c>): the point under the middle, the way the head points, and
+    /// the size (<see cref="Anomaly.Shapes.BodyPicture.LyingSize"/>).
+    /// </summary>
+    public void CollectLying(List<(long Id, Vector3 Under, Vector3 Along, (float Length, float Width, float Height) Size)> into)
+    {
+        foreach (Entry e in _list)
+            if (e.NodeVisible && e.DrawnProne && e.Entity.State.Tall != 0)
+                into.Add((e.Entity.Id, e.LiesAt.Under, e.LiesAt.Along, Anomaly.Shapes.BodyPicture.LyingSize((int)(e.Entity.State.Tall * e.Room),
+                    e.Entity.TypePath.StartsWith("/mob/living/carbon/", StringComparison.Ordinal) ? null : (2 * e.BodyHalfSize.Length, 2 * e.BodyHalfSize.Width))));
+    }
+
     /// <summary>Where everything that this layer shows is drawn now, a shot at its body (the dev menu's paths, <c>PhysicsView</c>).</summary>
     public void CollectPlaces(List<(long Id, Vector3 At)> into)
     {
@@ -3313,8 +3337,10 @@ public partial class EntityLayer : Node3D
         public float StandsAt; // how far over the floor its feet are, metres
         public float MobScale; // the scale its mob picture was last drawn at (MobScaleOf), 0 before the first
         public float DrawnMobScale => MobScale > 0f ? MobScale : Entity.MobDrawScale();
-        public float Stoop; // DV1713: how far the queen has stooped under a low roof, 0 to 1
-        public double StoopAt;
+        public float Room; // the share of its size that the room leaves its body (MobScaleOf), and when it was asked last
+        public double RoomAt;
+        public float BodySize = 1f; // how many times as high as by nature it is drawn
+        public (Vector3 Under, Vector3 Along) LiesAt; // the point under its middle and the way its head points, while DrawnProne
         public float Hover; // DV1743: how high a flyer's picture is over the floor now, metres
         public double HoverAt;
         public int ListIndex; // where it is in _list

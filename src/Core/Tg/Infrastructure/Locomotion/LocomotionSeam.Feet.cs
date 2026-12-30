@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using Anomaly.Client.Shared.World;
+using Anomaly.Client.Shared;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Motion;
@@ -16,7 +17,7 @@ namespace Anomaly.Core.Tg;
 // belt) keeps tg's rule, and so does who has no feet of his own there: one who rides or sits, an exosuit, a thing.
 public static partial class LocomotionSeam
 {
-    // How wide the feet of one who stands are, metres to each side of the body's middle; one who lies is as wide as the body.
+    // How wide the feet of one who stands are at the most, metres to each side of the body's middle; one who lies is as wide as the body.
     private const float FootRadius = 0.15f;
 
     // How far over its tile's edge a thing may be stepped on, subunits: half of a loose picture that lies at the edge, and the feet.
@@ -104,7 +105,9 @@ public static partial class LocomotionSeam
     {
         FootPlace a = (from ?? to).Value, b = (to ?? from).Value;
         Vector3 start = a.Metres, way = b.Metres - start;
-        float wide = c.State.Posture == Posture.Lying ? c.Radius / 128f : FootRadius;
+        float wide = SizeOf(c).Radius * TileSpace.TileSize;
+        if (c.State.Posture != Posture.Lying)
+            wide = Math.Min(wide, FootRadius);
         int looks = (int)(way.Length() / FootRadius) + 1;
         bool reacted = false;
         for (int y = MotionMath.TileOf(Math.Min(a.Y, b.Y) - FootReach); y <= MotionMath.TileOf(Math.Max(a.Y, b.Y) + FootReach); y++)

@@ -99,7 +99,7 @@ public class CreatureWayTests
         var goat = Make<mob_living_basic_goat>(r, 5, 9); // the locker stands between them
         r.In(() => GLOB.move_manager.move_to(goat, man, 1f, 4f));
         Walk(r, goat, 600, () => There(r, goat), 0.5 / 4);
-        double metres = r.In(() => LocomotionSeam.RadiusOf(goat) * 2 + 0.35 + 0.3);
+        double metres = r.In(() => LocomotionSeam.WidthOf(r.World, goat) * 2 + 0.35 + 0.3);
         Assert.InRange(Apart(r, goat, man), metres - 0.15, metres + 0.1);
         r.AssertNoRuntimes();
     }
@@ -118,7 +118,7 @@ public class CreatureWayTests
             return (C / 2 - ShapeIndex.Of(r.World).WalkAt(10, 6, 1).Boxes.Boxes[0].North) / 128.0; // metres between them
         });
         mob_living who = mouse ? Make<mob_living_basic_mouse>(r, 5, 6) : Make<mob_living_basic_mining_goliath>(r, 5, 6);
-        double width = r.In(() => LocomotionSeam.RadiusOf(who) * 2);
+        double width = r.In(() => LocomotionSeam.WidthOf(r.World, who) * 2);
         Assert.True(mouse ? width < free : width > free, $"it is {width:0.00} m wide, the gap {free:0.00} m");
         mob_living_carbon_human man = r.Dummy(15, 6);
         r.In(() => GLOB.move_manager.move_to(who, man, 1f, 4f));

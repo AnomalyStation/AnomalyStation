@@ -317,7 +317,11 @@ public static class ProtocolVersion
     /// Version 135 (docs/ai/specs/protocol.md section 139; no new messages): a loose thing that the wind or a pull carries over the floor. Its flight says where it is, for the
     /// client's prediction too, and its place comes with the end of that; what the own body took along has its <see cref="Anomaly.Core.Motion.Flow"/>.
     /// Version 136 (docs/ai/specs/protocol.md section 140; no new messages): how far a hand reaches, the server's setting (<see cref="OwnBlock.HandReachCm"/>).
-    public const ushort Current = 136;
+    /// Version 137 (docs/ai/specs/protocol.md section 141; no new messages): how high each body is, as high as its picture (<see cref="EntityState.Tall"/> and
+    /// <see cref="Anomaly.Core.Motion.MotionParams.Tall"/>).
+    /// Version 139 (docs/ai/specs/protocol.md section 143; no new messages): that height by nature and in whole subunits up to 8 m, two bytes; both sides work out how much smaller
+    /// the body is under a low ceiling (<see cref="Anomaly.Core.Motion.MotionStep.SizeAt"/>).
+    public const ushort Current = 139;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

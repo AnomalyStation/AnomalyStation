@@ -29,6 +29,8 @@ public sealed class OwnExcludingView : ICollisionView
 
     public bool IsLinkedBelow(int z) => _inner.IsLinkedBelow(z);
 
+    public bool IsCovered(int x, int y, int z) => _inner.IsCovered(x, y, z);
+
     public WalkTile ShapeAt(int x, int y, int z) => _inner.ShapeAt(x, y, z);
 
     public bool IsHandhold(int x, int y, int z) => _inner.IsHandhold(x, y, z);

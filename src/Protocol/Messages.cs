@@ -257,6 +257,9 @@ public readonly record struct EntityState(long Id, int Type, int X, int Y, int Z
     /// <summary><see cref="NetField.Radius"/>: the half width of its body, 1/256 tile, 0 for one in nobody's way. Only an entity with <see cref="HasPos"/> has one.</summary>
     public byte Radius { get; init; }
 
+    /// <summary>Version 137, <see cref="NetField.Radius"/> too: how high its body is by nature over its feet, 1/256 tile, in the way of others or not; 0 for a ghost.</summary>
+    public ushort Tall { get; init; }
+
     /// <summary><see cref="NetField.Loose"/>: how the thing moves when somebody drags it or walks against it; none for one that stays.</summary>
     public LooseBody Loose { get; init; }
 }
@@ -373,6 +376,9 @@ public struct EntityChange
 
     /// <summary><see cref="NetField.Radius"/>: the half width of its body now, 1/256 tile, 0 when it is in nobody's way.</summary>
     public byte Radius;
+
+    /// <summary><see cref="NetField.Radius"/> too: how high its body is now, 1/256 tile (version 137).</summary>
+    public ushort Tall;
 
     /// <summary><see cref="NetField.Loose"/>: how the thing moves now when somebody drags it or walks against it; none for one that stays.</summary>
     public LooseBody Loose;

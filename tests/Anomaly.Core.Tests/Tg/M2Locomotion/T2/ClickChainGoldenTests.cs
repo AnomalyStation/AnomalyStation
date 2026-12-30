@@ -337,6 +337,7 @@ public class ClickChainGoldenTests
     {
         var rig = new Rig(1114);
         T2Room r = rig.Room;
+        r.In(() => Reach.SetHand(r.World, 3f)); // (as far as the middle of a diagonal tile)
         int hands = 0, ranged = 0;
         r.In(() => On(rig.A, COMSIG_MOB_ATTACK_RANGED, "ranged", 0, act: _ => ranged++));
         for (int dy = -3; dy <= 3; dy++)
@@ -364,6 +365,7 @@ public class ClickChainGoldenTests
     {
         var rig = new Rig(1115);
         T2Room r = rig.Room;
+        r.In(() => Reach.SetHand(r.World, 3f)); // (as far as the middle of a diagonal tile)
         obj box = r.In(() => Thing("box", locate(9, 9, 1)));
         int hands = 0;
         r.In(() => On(box, COMSIG_ATOM_ATTACK_HAND, "attack_hand", 0, act: _ => hands++));

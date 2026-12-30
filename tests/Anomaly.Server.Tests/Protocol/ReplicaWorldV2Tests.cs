@@ -323,6 +323,23 @@ public class ReplicaWorldV2Tests
     }
 
     [Fact]
+    public void TheOwnStateCanWaitForTheMotionThatComesAfterItsDelta()
+    {
+        var world = new ReplicaWorld { OwnStateWaits = true };
+        var seen = new List<(long Own, long Motion)>();
+        world.OwnStateReceived += own => seen.Add((own.Tick, world.MotionTick));
+        world.Apply(Msg.FlatMap(4, 4));
+        world.Apply(Msg.Snapshot(10, 0, 0, []));
+        world.Apply(Msg.Delta(11));
+        world.Apply(new MotionMessage { Tick = 11 });
+        Assert.Empty(seen);
+        world.TellOwnState();
+        Assert.Equal(new[] { (10L, 11L), (11L, 11L) }, seen);
+        world.TellOwnState();
+        Assert.Equal(2, seen.Count);
+    }
+
+    [Fact]
     public void ThePrivateTablesAndTheScreenFollowTheBlocksAndASnapshotReplacesThem()
     {
         ReplicaWorld world = Joined(s =>

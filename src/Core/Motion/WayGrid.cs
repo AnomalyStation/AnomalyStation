@@ -110,7 +110,7 @@ public sealed class WayGrid
     }
 
     private static bool Counts(in WalkBox box, in MotionParams body)
-        => (box.Kind & BoxKind.Door) == 0 && box.Top > 0 && box.Bottom < MotionStep.BodyHeight && MotionStep.Holds(in box, in body, lying: false);
+        => (box.Kind & BoxKind.Door) == 0 && box.Top > 0 && box.Bottom < MotionStep.StoopHeight && MotionStep.Holds(in box, in body, lying: false);
 
     private Place[] Cut(int x, int y, int z, in MotionParams body)
     {

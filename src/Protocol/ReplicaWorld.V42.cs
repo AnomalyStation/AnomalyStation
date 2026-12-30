@@ -55,7 +55,20 @@ public sealed partial class ReplicaEntity
         return (_stepX * ahead, _stepY * ahead);
     }
 
-    /// <summary>How wide its body is for others in tick <paramref name="tick"/>: a change acts <see cref="Flow.Period"/> ticks after the server says it, so that it is known when the frame is stepped.</summary>
+    /// <summary>
+    /// Whether it stood in <paramref name="other"/> before the last tick known, by more than a hair: what it went in that one put it out of there, and is no way it goes.
+    /// <paramref name="apart"/>: how far the middles of two are apart who touch, 1/256 tile.
+    /// </summary>
+    internal bool StoodIn(ReplicaEntity other, int apart)
+    {
+        float east = _state.PosX - _stepX - other._state.PosX + other._stepX, north = _state.PosY - _stepY - other._state.PosY + other._stepY;
+        return apart > 4 && east * east + north * north < (float)(apart - 4) * (apart - 4);
+    }
+
+    /// <summary>
+    /// How wide its body is for others in tick <paramref name="tick"/>. That it lets them through (0), or no longer does, acts <see cref="Flow.Period"/> ticks after the server says it,
+    /// so that it is known when the frame is stepped; one that grows or shrinks does so at once, as on the server.
+    /// </summary>
     internal byte RadiusIn(long tick) => tick < _radiusTick + Flow.Period ? _radiusWas : _state.Radius;
 
     /// <summary>A Motion entry at <paramref name="tick"/>: the newest position and yaw, as a sample in tick order.</summary>

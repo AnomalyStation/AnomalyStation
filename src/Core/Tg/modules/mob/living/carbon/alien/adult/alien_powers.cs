@@ -110,7 +110,7 @@ public partial class datum_action_cooldown_alien_make_structure : datum_action_c
     private turf UpperReach()
     {
         if (owner is not mob_living_carbon_alien_adult_royal_queen || owner.loc is not turf here || owner.client?.dm_aim_turf is not turf aimed
-            || aimed.gc_destroyed != null || XenoSizes.LowRoof(here) || GET_TURF_ABOVE(here) is not turf over)
+            || aimed.gc_destroyed != null || LocomotionSeam.IsCovered(World.Current, (int)here.x, (int)here.y, (int)here.z) || GET_TURF_ABOVE(here) is not turf over)
             return null;
         // a resin structure aimed at on her own level: the open space over it, to stack on it
         if (aimed.z == here.z && Dm.locate_type(typeof(obj_structure_alien_resin), aimed) != null && GET_TURF_ABOVE(aimed) is turf_open_openspace stack)

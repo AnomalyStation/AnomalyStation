@@ -77,15 +77,11 @@ public readonly record struct SpriteRect(double Left, double Right, double Botto
     }
 
     /// <summary>
-    /// DV49: whether a standing picture wider than the 32-pixel square is centred across its tile by the root's <paramref name="pixelX"/> (tg's
-    /// trees, 64 pixels at -16; the colossus, 96 at -32 with its pixel_y 0: it stands on the floor). Such a pixel_x moves the picture across the
-    /// view, not west on the ground: a ground offset leaves the picture's middle beside the point it turns about, so it circles that point.
+    /// DV49: whether a standing picture of an icon wider than the 32-pixel square is centred across its tile by the root's <paramref name="pixelX"/> (tg's
+    /// trees, 64 pixels at -16; the colossus, 96 at -32 with its pixel_y 0: it stands on the floor), grown or shrunk by a matrix or not. Such a pixel_x moves the
+    /// picture across the view, not west on the ground: a ground offset leaves the picture's middle beside the point it turns about, so it circles that point.
     /// </summary>
-    public bool IsCentredWide(int pixelX)
-    {
-        double widthPx = Math.Round(Width / PixelSize);
-        return widthPx > 32 && pixelX == -(widthPx - 32) / 2;
-    }
+    public bool IsCentredWide(int pixelX) => pixelX != 0 && Math.Abs((Left + Right) / 2 / PixelSize + pixelX) < 0.5;
 
     /// <summary>The share of its height taken off (<see cref="AtHeight"/>).</summary>
     public double Shortened { get; init; }

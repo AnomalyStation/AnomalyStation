@@ -290,7 +290,7 @@ public partial class obj_structure_table : obj_structure
         if (leaving is obj_projectile)
             return null;
 
-        if (Dm.eq(direction, dir) && !LocomotionSeam.IsOver(leaving, this)) // DEVIATION(DV2012)
+        if (Dm.eq(direction, dir) && !LocomotionSeam.IsOver(leaving, this) && !LocomotionSeam.IsBefore(leaving, this)) // DEVIATION(DV2012, DV2032)
         {
             Waiting.NoSleep(leaving.Bump(this));
             return COMPONENT_ATOM_BLOCK_EXIT;

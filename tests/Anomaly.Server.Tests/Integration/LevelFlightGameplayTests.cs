@@ -184,6 +184,40 @@ public class LevelFlightGameplayTests(ITestOutputHelper output)
         Assert.Equal(0, w.World.RuntimeErrorCount);
     }
 
+    // One who flies against the ceiling stops with the head at it, and is drawn whole there; a monkey gets as much higher as it is smaller.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void TheHeadStopsAtTheCeiling(bool monkey)
+    {
+        using RealHeadlessWorld w = Hall(latency: 2);
+        RealHeadlessWorld.Player p = w.Join("Alice", inputBufferTarget: 2);
+        mob me = Become(w, p, Flier.Wings);
+        using (w.World.Enter())
+        {
+            if (monkey)
+                ((mob_living_carbon_human)me).set_species(typeof(datum_species_monkey));
+            Waiting.NoSleep(me.forceMove(locate(3, 14, 1)));
+        }
+        w.Run(20);
+        var trace = new PredictionTrace(p);
+        (p.Yaw, p.Pitch, p.Keys) = (0, 0.9, MoveKeys.Forward | MoveKeys.Up);
+        double tall = monkey ? 1.1 : 1.5, most = 0;
+        w.Run(60, _ =>
+        {
+            trace.Note();
+            if (!p.Client.Replica.TryGet(p.Client.OwnEntity, out ReplicaEntity own) || !p.Session.Poses.TryGetPose(own, out RenderPose pose))
+                return;
+            most = Math.Max(most, pose.Rise);
+            (float share, float sink) = BodyEyes.CeilingFit((float)tall - 0.05f, BodyEyes.TallOf(own.State), pose.Rise, !own.FlightAt(p.Session.RenderTick).IsMoving, covered: true);
+            Assert.Equal((1f, 0f), (share, sink));
+        });
+        Assert.Equal(2 - tall, State(w, me).Height / 128.0, 0.02);
+        Assert.Equal(2 - tall, most, 0.03);
+        Assert.Equal(1, State(w, me).Z);
+        Assert.Equal((0, 0), (trace.Faults, w.World.RuntimeErrorCount));
+    }
+
     private static string At(MotionState s) => PredictionTrace.At(in s);
 
     [Theory]

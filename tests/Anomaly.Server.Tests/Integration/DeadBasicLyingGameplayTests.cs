@@ -83,13 +83,14 @@ public class DeadBasicLyingGameplayTests
         using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 66, TimeoutSteps = 4000 });
         RealHeadlessWorld.Player alice = w.Join("Alice");
         w.Run(20);
-        (mob_living_basic_alien alien, obj_structure_chair chair) = In(w, () =>
+        mob_living_basic_alien alien = In(w, () =>
         {
             turf at = get_turf(w.MobOf(alice));
-            return (Dm.@new<mob_living_basic_alien>(locate(at.x + 2, at.y, at.z)), Dm.@new<obj_structure_chair>(locate(at.x + 2, at.y, at.z)));
+            return Dm.@new<mob_living_basic_alien>(locate(at.x + 2, at.y, at.z));
         });
         w.Run(20);
         In(w, () => { Waiting.NoSleep(alien.death()); return 0; });
+        obj_structure_chair chair = In(w, () => Dm.@new<obj_structure_chair>(get_turf(alien))); // where it lies: it had walked up to her
         w.Run(40);
         Assert.True(PostureBits.IsLying(Seen(alice, alien).State.Posture), "dead: lying on a side");
 

@@ -21,7 +21,8 @@ public enum TileEdges : byte
 /// <param name="Y">Its centre's y in 1/256 tile.</param>
 /// <param name="Radius">Its radius in tiles.</param>
 /// <param name="Height">How high its feet are over the floor of the level (<see cref="MotionState.Height"/>).</param>
-public readonly record struct CapsuleObstacle(long Id, int X, int Y, float Radius, int Height = 0);
+/// <param name="Tall">How high it is over its feet (<see cref="MotionParams.Tall"/>).</param>
+public readonly record struct CapsuleObstacle(long Id, int X, int Y, float Radius, int Height = 0, int Tall = MotionStep.BodyHeight);
 
 /// <summary>
 /// What the controller collides with (scope 2a, 2d): the boxes of the tiles (<see cref="ShapeAt"/>) and the standing capsules near the mover. On the server the
@@ -54,6 +55,11 @@ public interface ICollisionView
     /// cannot tell answers false.
     /// </summary>
     bool IsLinkedBelow(int z) => false;
+
+    /// <summary>
+    /// Whether something is over the tile (x, y) of level z that a high body has to fit under (<see cref="MotionStep.SizeAt"/>): a ceiling of its own, or the floor of the level above.
+    /// </summary>
+    bool IsCovered(int x, int y, int z) => !ShapeAt(x, y, z + 1).Through;
 
     /// <summary>
     /// Whether a thing of the tile (<see cref="WalkBox.Thing"/>) lets the mover through though its box is in the way, by a rule of its own (a web and a spider). Only the
@@ -385,7 +391,7 @@ public static partial class MotionStep
             return; // Thrown (M4a) is reserved: tg's tile steps move those mobs, the bridge follows loc
         }
 
-        int radius = Math.Max(1, RadiusSubunits(parameters.Radius));
+        int radius = RadiusAt(view, in state, in parameters);
         int x0 = state.X;
         int y0 = state.Y;
         int z = state.Z;
@@ -465,7 +471,7 @@ public static partial class MotionStep
         }
 
         // Under a ceiling it came to from the side, off the middle of a flight of stairs, or that was laid over its head, one who flies sinks until it fits.
-        int over = flies && !parameters.NoClip && !body.OnFlight ? height0 + body.Tall - view.LevelHeight : 0;
+        int over = flies && !parameters.NoClip && !body.OnFlight ? height0 + body.Crown - view.LevelHeight : 0;
         if (over > 0 && !view.ShapeAt(MotionMath.TileOf(x0), MotionMath.TileOf(y0), z + 1).Through)
             wishZ = Math.Min(wishZ, -Math.Min(over, SlideOff));
 
@@ -479,7 +485,7 @@ public static partial class MotionStep
             int range = furthest + 2 * radius + MaxOtherRadiusSubunits + 2 + body.Wide;
             view.GatherCapsules(x0, y0, z, range, selfId, others);
             LadderBody.Gather(view, MotionMath.TileOf(x0), MotionMath.TileOf(y0), z, others); // DV397: a ladder's rails
-            if (flies && height0 + body.Tall + Math.Max(wishZ, 0) + furthest > view.LevelHeight)
+            if (flies && height0 + body.Crown + Math.Max(wishZ, 0) + furthest > view.LevelHeight)
                 GatherBodies(view, x0, y0, z + 1, view.LevelHeight, range, selfId, others);
             if (flies && height0 + wishZ < 0)
                 GatherBodies(view, x0, y0, z - 1, -view.LevelHeight, range, selfId, others);
@@ -576,11 +582,11 @@ public static partial class MotionStep
         }
     }
 
-    // Another body near the way: a circle around its middle, as high as a body; a ladder's rails go up to the level above.
+    // Another body near the way: a circle around its middle, as high as that body; a ladder's rails go up to the level above.
     private static Obstacle BodyOf(in CapsuleObstacle other, int radius, int level, bool flies) => new()
     {
         West = other.X, East = other.X, South = other.Y, North = other.Y, Keep = radius + RadiusSubunits(other.Radius), Body = other.Id,
-        Bottom = other.Height, Top = other.Height + (other.Id == LadderBody.Id ? level : BodyHeight) + (flies ? 0 : StepUp), // (nobody steps onto a head)
+        Bottom = other.Height, Top = other.Height + (other.Id == LadderBody.Id ? level : other.Tall) + (flies ? 0 : StepUp), // (nobody steps onto a head)
     };
 
     // The bodies of the level above or below, with their heights over the floor of the one that asks.

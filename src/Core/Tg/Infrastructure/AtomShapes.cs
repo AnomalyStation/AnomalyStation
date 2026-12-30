@@ -117,8 +117,13 @@ public static class AtomShapes
         return (Wall(x - 1, y) && Wall(x + 1, y) ? WallLine.EastWest : 0) | (Wall(x, y - 1) && Wall(x, y + 1) ? WallLine.NorthSouth : 0);
     }
 
+    // How far from the border a flipped table looks to the back of its top is: a quarter of a metre beyond the middle of its tile.
+    private const int BehindFlippedTop = 3 * ShapeBox.UnitsPerMetre / 4;
+
     private static ShapeBox CoversOf(atom_movable thing, turf on)
     {
+        if (IsFlipped(thing)) // one stands behind its top, over its legs, as tg lets one onto its tile
+            return WalkShapes.Edge((int)on.x, (int)on.y, Dir(thing.dir), BehindFlippedTop);
         if (thing is obj_machinery_door door && Dm.truthy(door.multi_tile)) // two tiles wide, as get_adjusted_dir says
             return ModelRules.SpansNorth(Dir(door.dir)) ? WalkShapes.Block((int)on.x, (int)on.y, deep: 2) : WalkShapes.Block((int)on.x, (int)on.y, wide: 2);
         int west = (int)MathF.Floor(thing.bound_x / 32f), south = (int)MathF.Floor(thing.bound_y / 32f);
@@ -128,10 +133,10 @@ public static class AtomShapes
 
     /// <summary>
     /// The drawn pixels of an atom drawn as a flat picture: its icon's and its overlays' in the frame that shows <paramref name="dir"/>, at a size of the tile
-    /// scale. <paramref name="fitted"/>: a picture higher than the room is made as low as it, as the client draws a machine or a palm. Null when the table has no
-    /// pixels of it.
+    /// scale. <paramref name="fitted"/>: a picture higher than the room is made as low as it, as the client draws a machine or a palm. <paramref name="tall"/>: how much its height
+    /// is squeezed. <paramref name="plain"/>: as it would be without its matrix. Null when the table has no pixels of it.
     /// </summary>
-    internal static BodyPicture PictureOf(atom_movable thing, byte dir, float scale = 1f, float hover = 0f, bool fitted = false)
+    internal static BodyPicture PictureOf(atom_movable thing, byte dir, float scale = 1f, float hover = 0f, bool fitted = false, float tall = 1f, bool plain = false)
     {
         ThingLook look = LookOf(thing);
         var layers = new List<PictureLayer>();
@@ -146,12 +151,14 @@ public static class AtomShapes
                 Add(over.Icon ?? look.Icon, over.State, dir, over.PixelX + over.PixelW, over.PixelY);
         if (layers.Count == 0)
             return null;
-        if (look.Transform is { } m) // a grown or a shrunk one
-            scale *= MathF.Sqrt(MathF.Abs(m[0] * m[4] - m[1] * m[3]));
-        var picture = new BodyPicture(layers.ToArray(), look.PixelX, look.PixelY, scale, hover);
+        (float across, float up) = plain ? (1f, 1f) : SizeOf(((IDmAppearance)thing).transform as matrix); // a grown, a shrunk or a flat one
+        bool edge = (scale == 1f || thing is obj_vehicle_sealed_mecha) && (across, up) == (1f, 1f);
+        var picture = new BodyPicture(layers.ToArray(), look.PixelX, look.PixelY, scale, hover, across, up * tall, edge);
         return fitted && picture.Height > WorldScale.WallHeight
-            ? new BodyPicture(layers.ToArray(), look.PixelX, look.PixelY, scale * WorldScale.FitUnderCeiling(picture.Height, WorldScale.WallHeight), hover) : picture;
+            ? new BodyPicture(layers.ToArray(), look.PixelX, look.PixelY, scale * WorldScale.FitUnderCeiling(picture.Height, WorldScale.WallHeight), hover, across, up) : picture;
     }
+
+    internal static (float Across, float Up) SizeOf(matrix m) => m == null ? (1f, 1f) : BodyPicture.SizeOf(m.a, m.b, m.d, m.e);
 
     /// <summary>What the placement asks about a thing.</summary>
     public static PlanEntity PlanOf(atom_movable thing)
@@ -161,7 +168,7 @@ public static class AtomShapes
             drawn ? new TableRef(1, false) : TableRef.None, Short(thing.pixel_x), Short(thing.pixel_y), default, StateOf(thing), Short(thing.plane), thing.layer, IsFlipped(thing));
     }
 
-    private static bool IsFlipped(atom thing) => thing is obj_structure_table table && Dm.truthy(table.is_flipped);
+    internal static bool IsFlipped(atom thing) => thing is obj_structure_table table && Dm.truthy(table.is_flipped);
 
     /// <summary>What a model's parts depend on.</summary>
     public static ThingLook LookOf(atom thing)

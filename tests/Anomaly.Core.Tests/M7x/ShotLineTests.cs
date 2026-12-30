@@ -127,6 +127,45 @@ public class ShotLineTests
         r.AssertNoRuntimes();
     }
 
+    // A table flipped over stands on its edge, as high as it was wide: it stops what comes at its top, and covers only from that side.
+    [Fact]
+    public void AFlippedTableStopsWhatFliesAtItsTopAndLetsThroughWhatIsFiredFromBehindIt()
+    {
+        AudioRoom r = Room(9115);
+        var table = Make<obj_structure_table>(r, Mid, LineY);
+        var locker = Make<obj_structure_closet>(r, Mid + 2, LineY);
+        r.Step(2); // (its first picture)
+        r.In(() => Waiting.NoSleep(table.flip_table(WEST)));
+        Beam(r, 1.3);
+        Assert.True(Hurt(r, table), "its top looks at the shooter");
+        Assert.False(Hurt(r, locker), "what stands behind it");
+        r.In(() => Waiting.NoSleep(table.unflip_table()));
+        r.Step(2);
+        r.In(() => Waiting.NoSleep(table.flip_table(EAST)));
+        Beam(r, 1.3);
+        Assert.False(Hurt(r, table), "fired from behind it");
+        Assert.True(Hurt(r, locker), "it flies on to what stands there");
+        r.In(() => Waiting.NoSleep(table.unflip_table()));
+        Beam(r, 1.3);
+        Assert.False(Hurt(r, table), "over it, on its feet again");
+        r.AssertNoRuntimes();
+    }
+
+    // A mob that a model draws is hit where the model is, not where its flat picture would be.
+    [Fact]
+    public void ACrateMimicIsHitWhereTheCrateItPlaysIsDrawn()
+    {
+        AudioRoom r = Room(9114);
+        var crate = Make<obj_structure_closet_crate>(r, Mid, LineY - 2);
+        var mimic = Make<mob_living_basic_mimic_crate>(r, Mid, LineY);
+        float top = r.In(() => ShapePart.BoundsOf(ShapeIndex.Of(r.World).Find(crate).Hit).Max.Y);
+        Beam(r, top + 0.1);
+        Assert.False(Hurt(r, mimic), "over its lid");
+        Beam(r, top - 0.1, at: mimic);
+        Assert.True(Hurt(r, mimic), "its lid");
+        r.AssertNoRuntimes();
+    }
+
     [Fact]
     public void AStrayShotPassesALooseItemAndOneAimedAtItHits()
     {

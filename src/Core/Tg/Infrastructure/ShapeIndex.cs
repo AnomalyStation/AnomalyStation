@@ -189,7 +189,8 @@ public sealed class ShapeIndex
         return ground;
     }
 
-    private bool LinkedBelow(int z)
+    /// <summary>Whether level <paramref name="z"/> stands right on the one below (<see cref="MapView.LinkedBelow(World, int)"/>, without a look at every subsystem).</summary>
+    internal bool LinkedBelow(int z)
         => MapView.LinkedBelow((_mapping ??= Dm.each<datum_controller_subsystem_mapping>(TgState.Of(_world).Master?.subsystems).FirstOrDefault())?.z_list, z);
 
     // Whether one who comes onto the tile falls to the level below (tg's can_z_move down: zPassOut of the one tile, zPassIn of the other).

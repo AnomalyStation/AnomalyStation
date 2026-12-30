@@ -46,6 +46,9 @@ public static class WorldScale
     /// <summary>The highest standing eye accepted: under the lowest ceiling (<see cref="MinWallHeight"/>) with a margin.</summary>
     public const float MaxEyeHeight = 1.9f;
 
+    /// <summary>How far under a ceiling an eye stays, metres: on a table in a low room, or of a creature higher than the room.</summary>
+    public const float EyeUnderCeiling = 0.15f;
+
     /// <summary>The highest height accepted (D33's old ceiling was about 3 m).</summary>
     public const float MaxWallHeight = 4f;
 

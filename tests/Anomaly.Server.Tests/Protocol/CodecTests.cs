@@ -539,13 +539,13 @@ public class CodecTests
     public void ADeltaWithCapsulesTablesAndCellChangesHasTheDocumentedBytes()
     {
         // tick 10: one new resource "r", one new string "s", one new appearance (icon 1, state 1); a capsule mob spawns at
-        // (3,4,1) standing at (3.5 tiles, 4 tiles) looking east and lying (angle 90, so in nobody's way) with appearance 1; entity 6 changes pos
+        // (3,4,1) standing at (3.5 tiles, 4 tiles) looking east and lying (angle 90, so in nobody's way), 1.5 m high, with appearance 1; entity 6 changes pos
         // and yaw only (mask 0b11); cell (2,2,1) becomes solid and cell (3,2,1) takes the turf appearance 1.
         var d = new Delta { Tick = 10, FirstNewType = 1, FirstNewResource = 1, FirstNewString = 1, FirstNewAppearance = 1 };
         d.NewResources.Add("r");
         d.NewStrings.Add("s");
         d.NewAppearances.Add(new AppearanceEntry { Icon = TableRef.Public(1), IconState = TableRef.Public(1) });
-        d.Spawned.Add(Msg.State(6, 0, 3, 4, 1, 4, "", 0f, 9) with { HasPos = true, PosX = 896, PosY = 1024, Yaw = 64, Posture = PostureBits.Encode(true, 90), Appearance = TableRef.Public(1) });
+        d.Spawned.Add(Msg.State(6, 0, 3, 4, 1, 4, "", 0f, 9) with { HasPos = true, PosX = 896, PosY = 1024, Yaw = 64, Tall = 96, Posture = PostureBits.Encode(true, 90), Appearance = TableRef.Public(1) });
         d.Changed.Add(new EntityChange { Id = 6, Mask = NetField.Pos | NetField.Yaw, PosX = 900, PosY = 1030, Height = 5, Yaw = 65 });
         d.SolidChanged.Add(new CellSolidChange(2, 2, 1, true));
         d.TurfAppearanceChanged.Add(new CellAppearanceChange(3, 2, 1, TableRef.Public(1)));
@@ -558,8 +558,8 @@ public class CodecTests
             1, 1, 2, (byte)'s', // strings
             1, 1, 0b11, 2, 2, // appearances: one, from index 1, presence icon + state, both public index 1 (1 << 1)
             // spawned: one; id 6 (zigzag 12), type 0, 3,4,1, dir 4, empty name, glide 0, last move 1 tick ago,
-            // flags capsule + posture, pos 896,1024 as u16 pairs, yaw 64, radius 0, height 0, posture lying + 90 degrees, appearance 1
-            1, 12, 0, 3, 4, 1, 4, 1, 0, 0, 0, 0, 1, 3, 0x80, 0x03, 0x00, 0x04, 64, 0, 0, 0b011, 1,
+            // flags capsule + posture, pos 896,1024 as u16 pairs, yaw 64, radius 0, tall 96 as u16, height 0, posture lying + 90 degrees, appearance 1
+            1, 12, 0, 3, 4, 1, 4, 1, 0, 0, 0, 0, 1, 3, 0x80, 0x03, 0x00, 0x04, 64, 0, 96, 0, 0, 0b011, 1,
             // changed: one; id 6, mask Pos|Yaw (wire bits 0 and 1), pos 900,1030, height 5, yaw 65
             1, 12, 0b11, 0x84, 0x03, 0x06, 0x04, 5, 65,
             0, // despawned: none
