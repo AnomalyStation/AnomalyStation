@@ -91,6 +91,12 @@ public sealed class MotionPredictor
     /// <summary>The same for a shove, most of whose half a second is over when the client hears of it: the view catches up at about a run's speed instead of jumping most of two metres.</summary>
     public const float ShoveDecaySeconds = 0.3f;
 
+    /// <summary>
+    /// How many steps after the one with a shot or a throw the push that it gives its own player acts, on the server too: the step between them is on the player's screen already
+    /// while they act.
+    /// </summary>
+    public const int PushSteps = 2;
+
     /// <summary>Frames repeated in every input message (scope 2d: "each message repeating the last 4 frames").</summary>
     public const int Redundancy = 4;
 
@@ -115,6 +121,9 @@ public sealed class MotionPredictor
 
     // The walk/run toggles sent and not yet acknowledged: the seq of the frame each takes effect at (ToggleIntentAt).
     private readonly List<uint> _intentToggles = new();
+
+    // The own pushes that the server has not told yet: the action each comes from, the frame it acts at and the speed it adds (PushAt).
+    private readonly List<(uint Action, uint Seq, short X, short Y, short Z)> _pushes = new();
 
     /// <summary>A predictor that starts from <paramref name="start"/> with a ring of <paramref name="capacity"/> frames.</summary>
     public MotionPredictor(in MotionState start, int capacity = 64)
@@ -211,9 +220,10 @@ public sealed class MotionPredictor
     /// and <paramref name="view"/>, compares the result with the old prediction of the newest frame, and smooths or snaps
     /// the difference (<see cref="CorrectionKind"/>). An acknowledgement older than the last one is ignored (a Delta that
     /// arrived out of order); the same acknowledgement again is reconciled (the server may have stepped a repeated frame or
-    /// been displaced by tg since). A body that somebody drags (<paramref name="pulled"/>) is carried: its place is theirs to say.
+    /// been displaced by tg since). A body that somebody drags (<paramref name="pulled"/>) is carried: its place is theirs to say. <paramref name="done"/>: how many of the
+    /// player's actions the server has settled.
     /// </summary>
-    public Reconciliation Reconcile(in MotionState authoritative, uint ackedSeq, in MotionParams parameters, ICollisionView view, bool pulled = false)
+    public Reconciliation Reconcile(in MotionState authoritative, uint ackedSeq, in MotionParams parameters, ICollisionView view, bool pulled = false, uint done = uint.MaxValue)
     {
         ArgumentNullException.ThrowIfNull(view);
         if (ackedSeq < _ackedSeq)
@@ -234,6 +244,10 @@ public sealed class MotionPredictor
             _count--;
         }
         _intentToggles.RemoveAll(seq => seq <= ackedSeq); // the server's parameters after the acknowledged frame have them
+        for (int i = 0; i < _pushes.Count; i++)
+            if (_pushes[i].Action > done) // the action came late: it is taken with the next frame at the earliest
+                _pushes[i] = _pushes[i] with { Seq = Math.Max(_pushes[i].Seq, ackedSeq + 1 + PushSteps) };
+        _pushes.RemoveAll(push => push.Seq <= ackedSeq);
 
         MotionState old = _predicted;
         MotionState state = authoritative;
@@ -303,7 +317,7 @@ public sealed class MotionPredictor
     {
         view.SteppingFrame = frame.Seq;
         ApplyTramCarry(ref state, view);
-        MotionParams known = UnblockedAt(frame.Seq, in parameters), now = ParamsOf(ref state, in frame, in known, view);
+        MotionParams known = UnblockedAt(frame.Seq, PushedAt(in state, frame.Seq, in parameters, view)), now = ParamsOf(ref state, in frame, in known, view);
         MotionState before = state;
         int first = events.Count;
         bool driftedBefore = events.Drifting; // a caller's events may hold earlier frames: this frame's drift alone decides its halt
@@ -348,6 +362,24 @@ public sealed class MotionPredictor
     /// parameters after it arrive.
     /// </summary>
     public void ToggleIntentAt(uint seq) => _intentToggles.Add(seq);
+
+    /// <summary>
+    /// The player's own action number <paramref name="action"/> pushes the body, which has no weight, off with frame <paramref name="seq"/> (<see cref="PushSteps"/>): so much is
+    /// added to its drift then, 1/<see cref="Flow.Unit"/> subunit a tick, until the server's parameters after that frame arrive.
+    /// </summary>
+    public void PushAt(uint action, uint seq, short x, short y, short z) => _pushes.Add((action, seq, x, y, z));
+
+    /// <summary>The parameters with the own pushes that act at frame <paramref name="seq"/>. As on the server a handhold in reach holds the body, and one with weight stands fast.</summary>
+    public MotionParams PushedAt(in MotionState state, uint seq, in MotionParams parameters, ICollisionView view)
+    {
+        MotionParams pushed = parameters;
+        foreach ((_, uint at, short x, short y, short z) in _pushes)
+            if (at == seq && !(WeightAt(in parameters, state.TileX, state.TileY) ?? state.Driver != MotionDriver.ZeroG) && !(parameters.HaltsAtHandhold && InReach(in state, view)))
+                pushed = pushed with { DriftX = Sum(pushed.DriftX, x), DriftY = Sum(pushed.DriftY, y), DriftZ = Sum(pushed.DriftZ, z) };
+        return pushed;
+
+        static short Sum(short a, short b) => (short)Math.Clamp(a + b, -short.MaxValue, short.MaxValue);
+    }
 
     // The parameters frame seq steps with: an odd number of toggles at or before it swaps the speed and the move delay for the other intent's.
     // shortcut: OtherTilesPerTick (the other gravity kind's speed) keeps the old intent's, until the server's parameters arrive.
@@ -527,6 +559,7 @@ public sealed class MotionPredictor
         _head = 0;
         _count = 0;
         _intentToggles.Clear();
+        _pushes.Clear();
         ClearOffset();
     }
 

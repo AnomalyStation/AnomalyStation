@@ -32,6 +32,9 @@ public sealed partial class Replicator
     // The tick's entity events for the sessions' interest (both layers); the tick's change records are in _layerChanged.
     private readonly List<long> _tickSpawned = new();
     private readonly List<long> _tickMoved = new();
+
+    // Those of them that came to another chunk or area (a visual goes with its host): whether a session wants an entity depends on its tile only for the tiles that a map view shows.
+    private readonly List<long> _tickCrossed = new();
     private readonly List<long> _tickDespawned = new();
 
     // Space: the area of every tile, the entities by chunk and by area, and the areas' transparent boundaries.
@@ -201,12 +204,15 @@ public sealed partial class Replicator
 
     private void NoteMoved(ref Shadow s)
     {
+        (int chunk, int area) = (s.Chunk, s.Area);
         if (_spaceBuilt)
         {
             Unplace(ref s);
             Place(ref s);
         }
-        if (_interest != null) _tickMoved.Add(s.Id);
+        if (_interest == null) return;
+        _tickMoved.Add(s.Id);
+        if (!_spaceBuilt || (s.Chunk, s.Area) != (chunk, area) || s.IsVisual) _tickCrossed.Add(s.Id);
     }
 
     private void NoteDespawned(ref Shadow s)
@@ -410,7 +416,7 @@ public sealed partial class Replicator
 
             // The tick's events, then every entity whose wanting may have changed; what the world made this tick (a shot, a spark, a
             // dropped item, an opened crate's things) comes at once, what the sets brought in waits in the queue (P3.7).
-            foreach (long id in owner._tickMoved) _check.Add(id);
+            _check.AddRange(_viewTiles.Count > 0 || _viewTilesWas.Count > 0 ? owner._tickMoved : owner._tickCrossed);
             if (ownEntity != 0) _check.Add(ownEntity);
             if (_eyeMob != 0) _check.Add(_eyeMob);
             foreach (long id in owner._tickSpawned) Consider(owner, id, tick, true);

@@ -4428,13 +4428,36 @@ a player of a full server got.
 
 Tests: `Protocol/VisHostCodecTests`, `Integration/FlickVisualReplicationTests`.
 
+## 146. Version 142 (the push of the own shot and throw)
 
+Without weight a shot or a throw pushes its own player (DV2045). The client learned of it a round trip later, so the view flew on and was then pulled back, by up to some metres after a rocket. Now it is told the
+push ahead and shows it at once, and the server lets it act when the client can: the server's step with the frame N+1 is on the player's screen already while they act in frame N, so the push acts with frame N+2
+(`MotionPredictor.PushSteps`).
 
+- **`GunReady`** (section 142), two more things:
+  - `[varuint push]` right after the kick: how fast a round pushes the shooter straight back from where it is aimed, 1/16 subunit a tick; 0 when it moves nothing for certain, as with weight, with stabilizers that
+    hold, or for who is pulled.
+  - at the end of the message, also when `ready` is 0, `[varuint throws]`: the first tick of the server in which a throw goes off, 0 when it moves nothing or nobody can tell; unless 0 `[varuint throw push]`, 1 and
+    up: how fast throwing what the own active hand holds now pushes, as above.
+  Both go up to `Limits.MaxGunPush`; anything else is malformed.
+- **In the client** the push is added to the own drift in frame N+2 (`MotionPredictor.PushAt`), unless a handhold in reach or a floor with weight holds the body there, and it is forgotten when the server has acknowledged
+  that frame, whose parameters have it. When the server settles the action later than the frame it was sent with, the push moves on with it.
+- **Left to the server's word**, a round trip later: a spray of the fire extinguisher, a hand-grenade launcher, a pneumatic or a blast cannon, a person thrown out of a grab, a held creature, and guns that are not told
+  ahead (section 142).
 
+Tests: `Protocol/ProtocolV138GunReadyTests`, `Integration/OwnPushGameplayTests`; Core `Motion/ZeroGMotionTests`.
 
+## 147. Version 143 (the map without the loose things)
 
+No new messages and no new bytes. The solidity bits of the map (section 2, `MapGrid.SolidBits` and `Delta.SolidChanged`) say what is **fixed** on a cell (`LocomotionSeam.IsSolidByFixed`): a crate, a locker or a
+canister that nobody bolted down sets none. Every client has the whole map, so one that was dragged or drifted off told everybody of two changed cells at each tile it crossed, and every client built the chunks around
+them again. The client has the box of a loose thing from the thing itself (version 133) wherever it is near.
 
+- **A handhold without gravity** (`ReplicaWorld.HasLoose`) is a solid cell or a loose thing that is in the way of bodies, but not the one that the own body drags.
+- **A door** stands by what is fixed beside it, on both sides: a crate next to it says nothing about its way.
+- A loose piece of the building (an unbolted window, a displaced girder) and a vehicle keep to tg's tiles and set the bit as before.
 
+Tests: `LooseThingGameplayTests.A_loose_crate_changes_no_tile_of_the_map_wherever_it_goes`.
 
 
 

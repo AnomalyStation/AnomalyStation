@@ -50,7 +50,7 @@ public sealed class ReplicaRouteMap : IRouteMap
 
     public int Levels => _replica.Map?.Levels ?? 0;
 
-    public bool IsSolid(int x, int y, int z) => _replica.IsSolid(x, y, z);
+    public bool IsSolid(int x, int y, int z) => _replica.IsSolid(x, y, z) || _replica.HasLoose(x, y, z);
 
     public bool IsFaceBlocked(int x, int y, int z, byte dir) => TileFaces.IsFaceBlocked(_replica.CollisionView, x, y, z, dir);
 

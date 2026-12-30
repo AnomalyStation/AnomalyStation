@@ -22,12 +22,12 @@ public partial class FreeFlightTests
         return (Math.Sin(yaw) * Math.Cos(pitch), Math.Cos(yaw) * Math.Cos(pitch), Math.Sin(pitch));
     }
 
-    // It drifts that way, at the speed that so many newtons give (0: it hangs still).
-    private static void AssertDrifts(T2Room r, mob_living who, (double X, double Y, double Z) way, double newtons, int ticks = 16)
+    // It drifts that way, so many times as fast as one newton sends it off (0: it hangs still).
+    private static void AssertDrifts(T2Room r, mob_living who, (double X, double Y, double Z) way, double pace, int ticks = 16)
     {
         List<MotionState> went = Fly(r, who, 0, 0, 0, ticks, fastest: 300);
         MotionState from = went[0], to = went[^1];
-        double speed = newtons * Newton * ticks;
+        double speed = pace * Newton * ticks;
         Assert.True(Math.Abs(to.X - from.X - way.X * speed) < 2 && Math.Abs(to.Y - from.Y - way.Y * speed) < 2 && Math.Abs(High(in to) - High(in from) - way.Z * speed) < 2,
             $"expected ({way.X * speed:0.0}, {way.Y * speed:0.0}, {way.Z * speed:0.0}) subunits in {ticks} ticks\n{Trace(went)}");
     }
@@ -66,12 +66,14 @@ public partial class FreeFlightTests
     [Theory]
     [InlineData(typeof(obj_item_gun_ballistic_automatic_tommygun), 0.1, 3)]
     [InlineData(typeof(obj_item_gun_ballistic_automatic_pistol), 0.075, 3)]
-    [InlineData(typeof(obj_item_gun_ballistic_rocketlauncher_unrestricted), 0.2, 1)]
     [InlineData(typeof(obj_item_gun_energy_laser), 0.05, 3)]
-    [InlineData(typeof(obj_item_gun_grenadelauncher), 0.1, 1)]
-    [InlineData(typeof(obj_item_gun_blastcannon), 0.2, 1)]
     [InlineData(typeof(obj_item_pneumatic_cannon_pie), 0.1, 2)]
-    public void EveryRoundPushesTheShooterStraightBackAndAddsToTheSpeed(Type type, double newtons, int rounds)
+    // the launchers: 8.5, 6.25, 5.5 and 8.5 m/s
+    [InlineData(typeof(obj_item_gun_ballistic_rocketlauncher_unrestricted), 2.125, 1)]
+    [InlineData(typeof(obj_item_gun_ballistic_revolver_grenadelauncher_unrestricted), 1.5625, 1)]
+    [InlineData(typeof(obj_item_gun_grenadelauncher), 1.375, 1)]
+    [InlineData(typeof(obj_item_gun_blastcannon), 2.125, 1)]
+    public void EveryRoundPushesTheShooterStraightBackAndAddsToTheSpeed(Type type, double pace, int rounds)
     {
         const double yaw = 30, pitch = -20;
         (double x, double y, double z) = Way(yaw, pitch);
@@ -82,8 +84,8 @@ public partial class FreeFlightTests
         for (int round = 1; round <= rounds; round++)
         {
             Fire(r, bob, weapon, yaw, pitch);
-            r.Step();
-            AssertDrifts(r, bob, (-x, -y, -z), round * newtons);
+            r.Step(MotionPredictor.PushSteps);
+            AssertDrifts(r, bob, (-x, -y, -z), round * pace, pace > 1 ? 5 : 16);
         }
         r.AssertNoRuntimes();
     }
@@ -196,7 +198,25 @@ public partial class FreeFlightTests
         obj_item box = r.In(() => Dm.@new<obj_item_storage_toolbox>(locate(5, 8, 2))); // (tg: a small item is too light to push anything)
         r.In(() => Waiting.Detach(box.throw_at(bob, 7, 2)));
         r.Step(20);
-        AssertDrifts(r, bob, (1, 0, 0), r.In(() => LocomotionSeam.ThrowForce(box)));
+        AssertDrifts(r, bob, (1, 0, 0), r.In(() => LocomotionSeam.PaceOf(LocomotionSeam.ThrowForce(box))));
+        r.AssertNoRuntimes();
+    }
+
+    [Theory]
+    [InlineData(typeof(obj_item_pen), 0.4)]     // 2.4 m/s, tiny
+    [InlineData(typeof(obj_item_wrench), 0)]    // 4, small
+    [InlineData(typeof(obj_item_storage_toolbox), -0.3)] // 5.2, bulky
+    public void OneThrowAheadStopsWhoDriftsOffFromAWall(Type type, double left)
+    {
+        T2Room r = Station(gravity: false, hall: true);
+        mob_living_carbon_human bob = Bob(r, 4, 8, z: 2);
+        r.In(() => Assert.True(Dm.truthy(Waiting.NoSleep(bob.put_in_active_hand((obj_item)Dm.@new(type, bob.loc))))));
+        r.In(() => Assert.True(Dm.truthy(Waiting.NoSleep(bob.newtonian_move(90)))));
+        AssertDrifts(r, bob, (1, 0, 0), 1, 4);
+        r.Command(() => Waiting.Detach(bob.throw_item(locate(14, 8, 2))));
+        r.Step();
+        AssertDrifts(r, bob, (1, 0, 0), 1, 1); // the client shows this step already when one throws
+        AssertDrifts(r, bob, (1, 0, 0), left);
         r.AssertNoRuntimes();
     }
 }

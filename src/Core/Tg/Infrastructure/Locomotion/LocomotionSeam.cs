@@ -294,12 +294,18 @@ public static partial class LocomotionSeam
 
     /// <summary>
     /// The solidity predicate (scope 2a "Collision", 2d): whether the tile (x, y, z) blocks capsules, a dense turf or a
-    /// dense non-mob movable on it (edge objects come in M3). The controller's collision view and MapGrid version 2's
-    /// solidity bits (M2 P5) both use exactly this, so the client predicts against what the server collides with.
-    /// Read-only: usable inside the world and outside it after <c>World.Step</c> (no pending contents edit applied, as for
+    /// dense non-mob movable on it (edge objects come in M3). Read-only: usable inside the world and outside it after <c>World.Step</c> (no pending contents edit applied, as for
     /// the replicator). Outside the map: true.
     /// </summary>
-    public static bool IsSolid(World world, int x, int y, int z)
+    public static bool IsSolid(World world, int x, int y, int z) => IsSolid(world, x, y, z, loose: true);
+
+    /// <summary>
+    /// The same without the loose things (<see cref="ShapeIndex.IsLooseKind"/>): the solidity bits of the map that every client has. A client knows a loose thing by its own box
+    /// where it is near, so one that is dragged or drifts changes no tile of anybody's map.
+    /// </summary>
+    public static bool IsSolidByFixed(World world, int x, int y, int z) => IsSolid(world, x, y, z, loose: false);
+
+    private static bool IsSolid(World world, int x, int y, int z, bool loose)
     {
         ArgumentNullException.ThrowIfNull(world);
         turf cell = MapView.TurfAt(world, x, y, z);
@@ -311,7 +317,7 @@ public static partial class LocomotionSeam
         {
             if (thing is mob or obj_vehicle_sealed_mecha || RidesFree(thing) || thing is not atom_movable movable)
                 continue; // mobs (D105) and exosuits (DV358) are capsules, not solid tiles
-            if (Dm.truthy(movable.density) && !BlocksFace(movable))
+            if (Dm.truthy(movable.density) && !BlocksFace(movable) && (loose || !ShapeIndex.IsLooseKind(movable)))
                 return true; // a dense obj; an ON_BORDER_1 one blocks a face, not the tile (TileEdges, M3)
         }
         return false;

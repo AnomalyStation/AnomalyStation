@@ -101,9 +101,8 @@ public sealed partial class MapGrid
 
     /// <summary>
     /// Version 2: one bit per cell (bit <c>i % 8</c> of byte <c>i / 8</c>, cells in the order of <see cref="Runs"/>), set
-    /// when the cell blocks capsules: the server computes it with the predicate its controller uses
-    /// (<c>Anomaly.Core.Tg.LocomotionSeam.IsSolid</c>), so the client's prediction collides with exactly what the server's does
-    /// (D103). Later changes come as <see cref="Delta.SolidChanged"/>. Length <c>ceil(CellCount / 8)</c>.
+    /// when what is fixed on the cell blocks capsules (<c>Anomaly.Core.Tg.LocomotionSeam.IsSolidByFixed</c>). Since version 143 a loose
+    /// thing sets none: the client has its own box (<see cref="ReplicaWorld.HasLoose"/>). Later changes come as <see cref="Delta.SolidChanged"/>. Length <c>ceil(CellCount / 8)</c>.
     /// </summary>
     public byte[] SolidBits { get; set; } = Array.Empty<byte>();
 

@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server;
 
 // Protocol version 138 (DV2044): the own shot at the press. After the tick, what the next pull of the own trigger does goes to its client when it changed: the core's word on it
-// (GunReady), with the sound, the flash and the light of a round as this client is told them when the round is fired.
+// (GunReady), with the sound, the flash and the light of a round as this client is told them when the round is fired. Version 142: and how a shot and a throw push who floats.
 public sealed partial class ServerHost
 {
     private void SendGunReady(Session s)
@@ -22,6 +22,8 @@ public sealed partial class ServerHost
             {
                 if (GunReady.Of(m, out obj_item_gun gun, out obj_item_ammo_casing shell) is GunReady.Pull pull)
                     now = GunReadyOf(m, gun, shell, pull);
+                if (GunReady.ThrowOf(m) is (long from, int push))
+                    now = now with { Throws = from, ThrowPush = push };
             }
         }
         if (now == s.GunReady)
@@ -43,6 +45,7 @@ public sealed partial class ServerHost
             Repeats = pull.Repeats,
             Waits = pull.Waits,
             Kick = float.IsFinite(pull.Kick) ? Math.Clamp(pull.Kick, 0f, Limits.MaxGunKick) + 0f : 0f, // + 0f: never -0, which the codec refuses
+            Push = pull.Push,
             Muzzle = MuzzleOf(gun, m),
         };
         // a cloud of pellets makes no firing effect: tg readies it as a suppressed shot

@@ -137,26 +137,14 @@ public partial class mob_living : mob
             if (start_T != null && end_T != null)
                 log_combat(this, thrown_thing, "thrown", addition: Dm.text("grab from tile in [] towards tile at []", AREACOORD(start_T), AREACOORD(end_T)));
         }
-        float power_throw = 0;
+        float power_throw = dm_throw_power(thrown_thing);
         float extra_throw_range = HAS_TRAIT(this, TRAIT_THROWINGARM) ? 2 : 0;
 
         obj_item_organ_cyberimp_chest_spine potential_spine = get_organ_slot(ORGAN_SLOT_SPINE) as obj_item_organ_cyberimp_chest_spine;
         if (potential_spine is obj_item_organ_cyberimp_chest_spine)
-        {
-            power_throw += potential_spine.added_throw_speed;
             extra_throw_range += potential_spine.added_throw_range;
-        }
 
-        if (HAS_TRAIT(this, TRAIT_HULK))
-            power_throw++;
-        if (HAS_TRAIT(this, TRAIT_DWARF))
-            power_throw--;
-        if (HAS_TRAIT(thrown_thing, TRAIT_DWARF))
-            power_throw++;
         if (Dm.truthy(neckgrab_throw))
-            power_throw++;
-        // GAP(lead): isgun (__DEFINES/is_helpers.dm) has no GlobalProcs member yet: expanded inline.
-        if (HAS_TRAIT(this, TRAIT_TOSS_GUN_HARD) && istype(thrown_thing, typeof(obj_item_gun)))
             power_throw++;
         if (isitem(thrown_thing))
         {
@@ -185,11 +173,31 @@ public partial class mob_living : mob
                         span_danger(I18n.T(Tx.you, verb_text, thrown_thing, power_throw_text)));
         log_message(Dm.text("has thrown [] []", thrown_thing, power_throw_text), LOG_ATTACK);
 
-        float drift_force = max(0.5f * NEWTONS, 1 * NEWTONS + power_throw) * LocomotionSeam.ThrowForce(thrown_thing);
-        await LocomotionSeam.Kick(this, target, newtons: drift_force);
+        await LocomotionSeam.Kick(this, target, newtons: dm_throw_push(thrown_thing, power_throw), foreseen: true);
         await thrown_thing.safe_throw_at(target, thrown_thing.throw_range + extra_throw_range, max(1, thrown_thing.throw_speed + power_throw), this, null, null, null, move_force);
         return dot;
     }
+
+    /// <summary>throw_item's power_throw: how much harder than others this mob throws the thing (a neck grab's throw comes on top).</summary>
+    internal float dm_throw_power(atom_movable thrown_thing)
+    {
+        float power_throw = 0;
+        if (get_organ_slot(ORGAN_SLOT_SPINE) is obj_item_organ_cyberimp_chest_spine potential_spine)
+            power_throw += potential_spine.added_throw_speed;
+        if (HAS_TRAIT(this, TRAIT_HULK))
+            power_throw++;
+        if (HAS_TRAIT(this, TRAIT_DWARF))
+            power_throw--;
+        if (HAS_TRAIT(thrown_thing, TRAIT_DWARF))
+            power_throw++;
+        // GAP(lead): isgun (__DEFINES/is_helpers.dm) has no GlobalProcs member yet: expanded inline.
+        if (HAS_TRAIT(this, TRAIT_TOSS_GUN_HARD) && istype(thrown_thing, typeof(obj_item_gun)))
+            power_throw++;
+        return power_throw;
+    }
+
+    /// <summary>The force that such a throw pushes the thrower with: DEVIATION(DV2045).</summary>
+    internal static float dm_throw_push(atom_movable thrown_thing, float power_throw) => max(0.5f * NEWTONS, 1 * NEWTONS + power_throw) * LocomotionSeam.ThrowForce(thrown_thing);
 
     // GAP(lead): tg's global proc plural_s (__HELPERS/pronouns.dm:63) has no GlobalProcs member yet; its body, a local copy
     // for throw_item.

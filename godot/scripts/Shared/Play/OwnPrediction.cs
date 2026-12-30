@@ -171,6 +171,9 @@ public sealed class OwnPrediction
         return _predictor.NextSeq;
     }
 
+    /// <inheritdoc cref="MotionPredictor.PushAt"/>
+    public void PushAt(uint action, uint seq, short x, short y, short z) => _predictor?.PushAt(action, seq, x, y, z);
+
     /// <summary>Frames sent and not yet acknowledged.</summary>
     public int Pending => _predictor?.Pending ?? 0;
 
@@ -253,7 +256,7 @@ public sealed class OwnPrediction
         }
         // DV69: a weightless capsule is predicted as any other (its push-offs, its jetpack and its drift are the controller's).
         (MotionState predicted, long corrections) = (_predictor.Predicted, _predictor.Counters.Corrections);
-        _last = _predictor.Reconcile(own.Motion, own.AckedSeq, own.Params, _view, own.Pulled);
+        _last = _predictor.Reconcile(own.Motion, own.AckedSeq, own.Params, _view, own.Pulled, own.ActionsDone);
         _params = _predictor.PredictedParams;
         _hasLast = true;
         if (_last.Kind != CorrectionKind.None)
@@ -450,7 +453,7 @@ public sealed class OwnPrediction
         float left = (float)(1.0 - phase);
         var whole = new MotionInput(NewestSeq + 1, MoveWish.ToWire(soFarE + _wishNow.East * left), MoveWish.ToWire(soFarN + _wishNow.North * left), _yaw,
             MotionInputFlags.None, MoveWish.ToWire(soFarU + _wishNow.Up * left));
-        MotionParams here = _predictor.ParamsOf(ref state, in whole, in _params, _view);
+        MotionParams here = _predictor.ParamsOf(ref state, in whole, _predictor.PushedAt(in state, whole.Seq, in _params, _view), _view);
         if (state.Flow.Active || state.Driver == MotionDriver.ZeroG
             || state.Driver is MotionDriver.Grounded or MotionDriver.Prone && (state.VelH != 0 || here.Feel.Ramps && here.CanMove)) // (who cannot move is blown along and falls all the same)
         {

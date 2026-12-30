@@ -68,17 +68,17 @@ public sealed partial class ReplicaWorld
         return under ?? (IReadOnlyList<long>)[];
     }
 
-    // Whether a solid tile is solid only by what the own body drags: without gravity that is nothing to push off (tg's get_spacemove_backup).
-    private bool HasOnlyTheDragged(int x, int y, int z)
+    /// <summary>
+    /// Whether a loose thing that is in the way of bodies stands on a tile, which the map does not tell (version 143). <paramref name="besides"/> does not count: what the own body
+    /// drags is nothing to push off without gravity (tg's get_spacemove_backup).
+    /// </summary>
+    public bool HasLoose(int x, int y, int z, long besides = 0)
     {
-        if (!TryGet(Own.Params.Pulling, out ReplicaEntity dragged) || !IsOn(dragged) || GroundAt(x, y, z).Boxes.Length > 0)
-            return false;
         for (int i = WalkTile.Loose; _loose.At(x, y, z, (byte)i) is not 0 and long id; i++)
-            if (id != dragged.Id && TryGet(id, out ReplicaEntity other) && IsOn(other) && other.IsLoose && LooseBodyOf(other.State).Cargo.Box.Kind != BoxKind.Things)
-                return false;
-        return true;
-
-        bool IsOn(ReplicaEntity e) => (e.State.X, e.State.Y, e.State.Z) == (x, y, z);
+            if (id != besides && TryGet(id, out ReplicaEntity thing) && (thing.State.X, thing.State.Y, thing.State.Z) == (x, y, z) && thing.IsLoose
+                && (LooseBodyOf(thing.State).Cargo.Box.Kind & BoxKind.Things) == 0)
+                return true;
+        return false;
     }
 
     internal void NoteLoose(ReplicaEntity entity) => _looseTouched.Add(entity);

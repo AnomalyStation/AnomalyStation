@@ -276,7 +276,7 @@ public partial class obj_item_extinguisher : obj_item
             _addtimer(Dm.@new<datum_callback>(this, nameof(move_chair), B, movementdirection), 0.1f * SECONDS, file: "code/game/objects/items/tools/extinguisher.dm", line: 308);
         }
         else
-            await LocomotionSeam.Kick(user, interacting_with, modifiers, LocomotionSeam.ThrowShare);
+            await LocomotionSeam.Kick(user, interacting_with, modifiers, LocomotionSeam.SprayShare);
 
         //Get all the turfs that can be shot at
         turf T = get_turf(interacting_with);

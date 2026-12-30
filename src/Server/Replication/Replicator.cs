@@ -326,6 +326,7 @@ public sealed partial class Replicator : IReplicator
         _layerChangedIds.Clear();
         _tickSpawned.Clear(); // M10 slice C
         _tickMoved.Clear();
+        _tickCrossed.Clear();
         _tickDespawned.Clear();
         _delta.NewTypes.Clear();
         _delta.NewResources.Clear();
@@ -437,7 +438,7 @@ public sealed partial class Replicator : IReplicator
             _candidates.Add(new Candidate(tramId, FromPoll));
             _polled++;
         }
-        // DV416: a movable whose free motion changed, or moves, read until it is sent at rest or with none
+        // DV416: a movable whose free motion changed
         _flights ??= FlightSeam.Of(_world);
         foreach (long flyingId in _flights.Announced)
         {
@@ -1116,15 +1117,14 @@ public sealed partial class Replicator : IReplicator
         if (tram.IsNone)
             _trams?.Forget(id);
 
-        // The free motion (version 81, DV416): a throw's arc, a fall, a slide, a rest point; polled while it moves.
+        // The free motion (version 81, DV416): a throw's arc, a fall, a slide, a rest point; read once per change.
         FlightArc flight = ReplicatedFields.WireFlight(movable);
         if (flight != s.Flight)
         {
             s.Flight = flight;
             mask |= NetField.Flight;
         }
-        if (!flight.IsMoving)
-            _flights?.Forget(id);
+        _flights?.Forget(id);
 
         // A pipe's gas colour (version 102, DV822): its pipenet's gas visual, re-read when the visual's colour changes (the vis_contents index).
         uint gasColour = ReplicatedFields.WireGasColour(movable);
@@ -1816,9 +1816,10 @@ public sealed partial class Replicator : IReplicator
         int key = 0;
         if (!isMob && Dm.truthy(m.density))
         {
-            key |= 1;
             if (LocomotionSeam.BlocksFace(m)) // a flipped table too: its flip changes the key, so its cells are sent again
-                key |= 2 | ((int)TileFaces.OfDir((int)m.dir) << 4);
+                key |= 3 | ((int)TileFaces.OfDir((int)m.dir) << 4);
+            else if (!ShapeIndex.IsLooseKind(m)) // (a loose thing is no part of the map: IsSolidByFixed)
+                key |= 1;
         }
         if (Dm.truthy(m.opacity)) key |= 4;
         return key;

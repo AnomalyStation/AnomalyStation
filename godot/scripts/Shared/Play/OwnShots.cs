@@ -63,6 +63,9 @@ public sealed class OwnShots
     /// <summary>Whether rounds were shown lately (the light of the muzzle that the server tells is theirs).</summary>
     public bool Lately => _rounds.Count > 0;
 
+    /// <summary>The server has settled every action that may have changed what the hand holds, so what it told last of that is true of the next one.</summary>
+    public bool Settled => _settled() >= _doubt;
+
     /// <summary>
     /// A button went down, the client's action number <paramref name="action"/>; <paramref name="sure"/> when it is the trigger's, and a gun surely fires at what is under the
     /// crosshair.
@@ -106,6 +109,7 @@ public sealed class OwnShots
             case ActionKind.MouseDown: // Press
             case ActionKind.MouseDrag or ActionKind.MouseUp or ActionKind.DblClick or ActionKind.Hover or ActionKind.Unhover or ActionKind.ToggleMoveIntent:
             case ActionKind.Say or ActionKind.Loaded or ActionKind.ObjectRange or ActionKind.Language:
+            case ActionKind.KeyCombo: // goes with every key pressed, the walking keys too; only a key that an action button is bound to does anything, and that is rarely the gun's
                 return;
             case ActionKind.Click when number == _press + 1: // the press's own
                 if (_doubt == _press)
@@ -161,7 +165,7 @@ public sealed class OwnShots
         return true;
     }
 
-    private bool Certain(GunReadyMessage gun) => gun.Ready != 0 && _settled() >= _doubt;
+    private bool Certain(GunReadyMessage gun) => gun.Ready != 0 && Settled;
 
     private void Stop() => (_held, _next, _left) = (false, 0, 0);
 }

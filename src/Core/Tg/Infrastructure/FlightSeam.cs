@@ -121,15 +121,11 @@ public sealed partial class FlightSeam
         return seam;
     });
 
-    /// <summary>The movables whose motion changed since the replicator last read them, and every moving one.</summary>
+    /// <summary>The movables whose motion changed since the replicator last read them. What flies on as announced is not among them.</summary>
     public IReadOnlyCollection<long> Announced => _announced.Keys;
 
-    /// <summary>The replicator read <paramref name="id"/> at rest or with none: it is no longer polled.</summary>
-    public void Forget(long id)
-    {
-        if (!_bodies.ContainsKey(id))
-            _announced.Remove(id);
-    }
+    /// <summary>The replicator read <paramref name="id"/>.</summary>
+    public void Forget(long id) => _announced.Remove(id);
 
     /// <summary>Whether the seam drives <paramref name="thing"/> now.</summary>
     public bool IsFlying(atom_movable thing) => thing != null && _bodies.ContainsKey(thing.dm_id);

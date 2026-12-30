@@ -15,14 +15,32 @@ public static partial class LocomotionSeam
     /// <summary>How much of tg's force a shot pushes the shooter with: small enough that one feels each round and flies off only after some.</summary>
     internal const float RecoilShare = 0.1f;
 
-    /// <summary>The same for what one throws and for the jet of a fire extinguisher.</summary>
-    internal const float ThrowShare = 0.3f;
+    /// <summary>The same for a rocket or grenade launcher: one rocket stops a flight at a jetpack's full speed.</summary>
+    internal const float LauncherShare = 2;
+
+    /// <summary>The same for the jet of a fire extinguisher.</summary>
+    internal const float SprayShare = 0.3f;
 
     /// <summary>How much of a push of the same force a jet gives in a tick: a jetpack takes about a second to its full speed.</summary>
     internal const float JetShare = 1f / 16;
 
-    /// <summary>The force that throwing something pushes with, both who throws it and whom it hits: tg's by the size of an item, and one newton for what is as heavy as a body.</summary>
-    internal static float ThrowForce(atom_movable thrown) => thrown is obj_item item ? (0.2f + item.w_class * 0.4f) * NEWTONS * ThrowShare : 1 * NEWTONS;
+    /// <summary>The force that a round pushes the shooter with.</summary>
+    internal static float RecoilForce(obj_item_ammo_casing round)
+        => round.newtonian_force * (round is obj_item_ammo_casing_rocket or obj_item_ammo_casing_a40mm ? LauncherShare : RecoilShare);
+
+    /// <summary>
+    /// The force that throwing something pushes with, both who throws it and whom it hits: tg's, by the size of an item, and one newton for what is as heavy as a body. A small
+    /// item stops whoever drifts off from a wall.
+    /// </summary>
+    internal static float ThrowForce(atom_movable thrown) => thrown is obj_item item ? (0.2f + item.w_class * 0.4f) * NEWTONS : 1 * NEWTONS;
+
+    /// <summary>
+    /// The speed that a push of so many newtons surely adds to this player's body where nothing to hold on to is in reach, 1/<see cref="Flow.Unit"/> subunit a tick: what the
+    /// client foresees a push by. 0 when it has weight, or stabilizers that hold it.
+    /// </summary>
+    internal static int PushOf(mob_living mob, float newtons)
+        => CapsuleOf(mob) != null && UsesZeroG(mob) && PushDrifts(mob)
+            ? (int)Math.Round(PaceOf(Math.Clamp(newtons / mob.inertia_force_weight, 0, INERTIA_FORCE_CAP)) * NewtonPace(mob)) : 0;
 
     // The speed that a force gives from rest, as a multiple of what one newton gives: tg's from there on, evenly less below it.
     internal static float PaceOf(float newtons) => newtons < 1 ? newtons : 1 + (newtons - 1) * INERTIA_SPEED_COEF;

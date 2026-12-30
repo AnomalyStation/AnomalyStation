@@ -48,7 +48,7 @@ public partial class obj_item_ammo_casing : obj_item
         user.changeNext_move(next_delay);
 
         if (!Dm.truthy(tk_firing(user, fired_from)))
-            await LocomotionSeam.Kick(user, target, params2list(@params) as DmList, newtonian_force * LocomotionSeam.RecoilShare);
+            await LocomotionSeam.Kick(user, target, params2list(@params) as DmList, LocomotionSeam.RecoilForce(this), foreseen: true);
         else if (ismovable(fired_from))
         {
             atom_movable firer = fired_from as atom_movable;

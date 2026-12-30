@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 /// <summary>
 /// DEVIATION(DV2044): what the next pull of the trigger does, told to the shooter's client ahead (protocol 138, GunReady): it shows the own shot at the press and not a round
 /// trip later. Nothing here changes anything. A gun whose shot is not certain (one that rolls dice, or speaks or beeps when it is asked) is not told, and its shots are seen
-/// when they come.
+/// when they come. The same for the push that a shot or a throw gives who has no weight.
 /// </summary>
 public static class GunReady
 {
@@ -27,7 +27,8 @@ public static class GunReady
     /// <param name="Repeats">Whether the gun goes on for as long as the trigger is held.</param>
     /// <param name="Waits">Whether a press that comes too early fires as soon as it can, if the trigger is still held then (else it is lost).</param>
     /// <param name="Kick">How far a round kicks the view, tg's tiles.</param>
-    public readonly record struct Pull(long Ready, int Rounds, int Burst, int Gap, int Again, bool Repeats, bool Waits, float Kick);
+    /// <param name="Push">How fast a round pushes the shooter back (<see cref="LocomotionSeam.PushOf"/>).</param>
+    public readonly record struct Pull(long Ready, int Rounds, int Burst, int Gap, int Again, bool Repeats, bool Waits, float Kick, int Push);
 
     private static readonly Type[] PlainClickIgnored = [typeof(datum_component_callouts), typeof(datum_component_tackler), typeof(obj_item_mod_control)];
     private static readonly Type[] ShotIgnored = [typeof(datum_component_scope)]; // it moves the shot to the cursor's tile, which a camera's aim does not have
@@ -44,7 +45,8 @@ public static class GunReady
             return null;
         var shooter = (mob_living)user;
         gun = held;
-        if (gun.gc_destroyed != null || !MayClick(shooter) || !IsCertain(gun) || !MayPull(shooter, gun) || !Dm.truthy(gun.can_shoot()))
+        if (gun.gc_destroyed != null || !MayClick(shooter) || Dm.truthy(shooter.throw_mode) || IsHeard(shooter, COMSIG_MOB_TRYING_TO_FIRE_GUN)
+            || !IsCertain(gun) || !MayPull(shooter, gun) || !Dm.truthy(gun.can_shoot()))
             return null;
         shell = gun.chambered ?? (gun is obj_item_gun_energy energy ? energy.ammo_type[energy.select] as obj_item_ammo_casing : null);
         if (shell?.loaded_projectile == null || Dm.truthy(shell.harmful) && HAS_TRAIT(shooter, TRAIT_PACIFISM))
@@ -76,15 +78,33 @@ public static class GunReady
             float click = Dm.truthy(shell.click_cooldown_override) ? shell.click_cooldown_override : CLICK_CD_RANGE;
             // a click comes before the timers of its tick, which end the fire delay; and mob/ClickOn takes the next one after more than a decisecond
             again = Math.Max(Ticks(1f) + 1, Math.Max(Ticks(shooter.dm_click_delay(twice ? Dm.round(click * 0.5f) : click)), cooling + 1 - span));
-            ready = Math.Max(Ticks(Dm.num(shooter.next_move)), Ticks(shooter.next_click) + 1);
+            ready = ClickFrom(shooter);
             if (Dm.truthy(gun.fire_cd))
                 ready = Math.Max(ready, pulled + cooling + 1);
         }
         if (Dm.truthy(gun.firing_burst))
             ready = Math.Max(ready, pulled + span + 1);
         float kick = Dm.num(gun.calculate_recoil(shooter, gun.recoil + FeltRecoil.TilesOf(gun, shooter)));
-        return new Pull(Math.Max(1, ready), RoundsInARow(shooter, gun), burst, gap, again, automatic != null || burst > 1, automatic != null, kick);
+        return new Pull(Math.Max(1, ready), RoundsInARow(shooter, gun), burst, gap, again, automatic != null || burst > 1, automatic != null, kick,
+            LocomotionSeam.PushOf(shooter, LocomotionSeam.RecoilForce(shell)));
     }
+
+    /// <summary>
+    /// The first tick of the world in which the player throws what the active hand holds, and how fast that pushes them back (<see cref="LocomotionSeam.PushOf"/>). Null when it
+    /// pushes them nowhere, when nothing is thrown or nobody can tell.
+    /// </summary>
+    public static (long From, int Push)? ThrowOf(mob user)
+    {
+        if (user is not mob_living { client: not null } thrower || LocomotionSeam.PushOf(thrower, 1) == 0 || !MayClick(thrower)
+            || !HAS_TRAIT(thrower, TRAIT_CAN_THROW_ITEMS) || HAS_TRAIT(thrower, TRAIT_NO_THROWING) || thrower.get_active_held_item() is not obj_item { gc_destroyed: null } held
+            || held is obj_item_cain_and_abel or obj_item_mob_holder or obj_item_inhand_desk_bell // these throw something else, or only sometimes
+            || Dm.truthy(Dm.bitand(held.item_flags, ABSTRACT)) || HAS_TRAIT(held, TRAIT_NODROP) || Dm.truthy(held.throwforce) && HAS_TRAIT(thrower, TRAIT_PACIFISM))
+            return null;
+        return (Math.Max(1, ClickFrom(thrower)), LocomotionSeam.PushOf(thrower, mob_living.dm_throw_push(held, thrower.dm_throw_power(held))));
+    }
+
+    // mob/ClickOn takes the next click after more than a decisecond, and does something with it once the last act's delay is over
+    private static long ClickFrom(mob_living who) => Math.Max(Ticks(Dm.num(who.next_move)), Ticks(who.next_click) + 1);
 
     private static int Ticks(float deciseconds) => (int)MathF.Ceiling(deciseconds / World.TickLag);
 
@@ -102,10 +122,9 @@ public static class GunReady
     }
 
     // mob/ClickOn and the automatic fire's press
-    private static bool MayClick(mob_living shooter)
-        => !Dm.truthy(shooter.incapacitated) && !HAS_TRAIT(shooter, TRAIT_HANDS_BLOCKED) && !HAS_TRAIT(shooter, TRAIT_NO_TRANSFORM) && !Dm.truthy(shooter.throw_mode)
-            && shooter.click_intercept == null && shooter.client.click_intercept == null
-            && !IsHeard(shooter, COMSIG_MOB_CLICKON, PlainClickIgnored) && !IsHeard(shooter, COMSIG_MOB_TRYING_TO_FIRE_GUN);
+    private static bool MayClick(mob_living who)
+        => !Dm.truthy(who.incapacitated) && !HAS_TRAIT(who, TRAIT_HANDS_BLOCKED) && !HAS_TRAIT(who, TRAIT_NO_TRANSFORM)
+            && who.click_intercept == null && who.client.click_intercept == null && !IsHeard(who, COMSIG_MOB_CLICKON, PlainClickIgnored);
 
     // can_trigger_gun with can_use_guns and handle_pins, check_botched and fire_gun's two hands: most of them tell the player why the gun does not fire
     private static bool MayPull(mob_living shooter, obj_item_gun gun)

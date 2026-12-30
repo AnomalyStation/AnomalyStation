@@ -90,6 +90,21 @@ internal static class Distances
                 yield return thing;
     }
 
+    /// <summary>
+    /// tg's <c>locate(T) in range(1, turf)</c> for what stands in the middle of its tile, without a list of all that is there: everything that drifts asks it at each tile it comes to.
+    /// </summary>
+    internal static bool HasAround<T>(turf on) where T : atom_movable
+    {
+        MapGrid grid = MapGrid.Current;
+        grid.Sync();
+        for (int x = on.dm_grid_x - 1; x <= on.dm_grid_x + 1; x++)
+            for (int y = on.dm_grid_y - 1; y <= on.dm_grid_y + 1; y++)
+                if (grid.TurfAt(x, y, on.dm_grid_z) is { dm_held.Count: > 0 } tile)
+                    foreach (T _ in Dm.each<T>(tile))
+                        return true;
+        return false;
+    }
+
     /// <summary>The straight way between two places, in tiles; infinite when their levels do not lie over each other.</summary>
     internal static float Between(World world, in Place a, in Place b)
     {

@@ -173,7 +173,7 @@ public interface IReplicator
 
     /// <summary>
     /// Version 2: the join messages of a session (MapGrid version 2 with the turf appearances and the solidity bits from
-    /// <c>Anomaly.Core.Tg.LocomotionSeam.IsSolid</c>, and the Snapshot with every public table and the session's private block,
+    /// <c>Anomaly.Core.Tg.LocomotionSeam.IsSolidByFixed</c>, and the Snapshot with every public table and the session's private block,
     /// all of its screen entries as added). It starts the session's private tables and screen shadow afresh.
     /// </summary>
     JoinMessages BuildJoin(long tick, in PrivateInputs inputs) => throw new NotImplementedException("M2 P5");

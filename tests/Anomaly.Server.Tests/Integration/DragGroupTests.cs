@@ -205,7 +205,7 @@ public class DragGroupTests
             ReplicaWorld replica = o.Session.Replica;
             if (!replica.TryGet(me.dm_id, out ReplicaEntity e) || !o.Session.Poses.TryGetPose(e, out RenderPose pose))
                 return;
-            bool solid = replica.IsSolid((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), pose.Z);
+            bool solid = replica.HasLoose((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), pose.Z);
             stood = pose.Rise > 0.3f;
             over += solid ? 1 : 0;
             raised += stood ? 1 : 0;

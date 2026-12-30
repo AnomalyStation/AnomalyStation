@@ -55,7 +55,7 @@ public interface ILocomotionView
     /// <summary>The capsule state of the mob <paramref name="mobId"/> after the last step; false when it is no capsule mob.</summary>
     bool TryGetCapsule(World world, long mobId, out MotionState state);
 
-    /// <summary>Whether the tile blocks capsules (<c>LocomotionSeam.IsSolid</c>: the one predicate the controller and the client's prediction use).</summary>
+    /// <summary>Whether what is fixed on the tile blocks capsules (<c>LocomotionSeam.IsSolidByFixed</c>).</summary>
     bool IsSolid(World world, int x, int y, int z);
 
     /// <summary>The blocked faces of the tile (<c>LocomotionSeam.FacesOf</c>, M3: the one predicate the controller and the client's prediction use); a default member, so a view that only has solidity keeps the seam's.</summary>
@@ -78,7 +78,7 @@ public sealed class LocomotionSeamView : ILocomotionView
     public bool TryGetCapsule(World world, long mobId, out MotionState state) => LocomotionSeam.TryGetState(world, mobId, out state, out _);
 
     /// <inheritdoc/>
-    public bool IsSolid(World world, int x, int y, int z) => LocomotionSeam.IsSolid(world, x, y, z);
+    public bool IsSolid(World world, int x, int y, int z) => LocomotionSeam.IsSolidByFixed(world, x, y, z);
 }
 
 /// <summary>A view with no capsule mobs and <see cref="DenseSolidity"/> (a server or a test without the locomotion bridge).</summary>

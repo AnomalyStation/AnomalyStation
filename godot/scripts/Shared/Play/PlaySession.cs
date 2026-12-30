@@ -46,8 +46,9 @@ public sealed class PlaySession : IDisposable
         _replica.OwnStateReceived += Guesses.OnOwnState; // after the reconciliation, which still steps with the guessed doors
         Prediction.Pressed += Guesses.OnPressed;
         Shots = new OwnShots(() => _feed.GunReady, () => _feed.Tick, () => _replica.Own.ActionsDone);
-        Shots.Fired += (gun, _) =>
+        Shots.Fired += (gun, tick) =>
         {
+            PushBack(tick, gun.Push, _aim);
             if (gun.Kick > 0)
                 Camera.Recoil(gun.Kick, (Random.Shared.NextDouble() * 2 - 1) * CameraLayer.RecoilDeviation);
         };
@@ -95,6 +96,18 @@ public sealed class PlaySession : IDisposable
 
     // the server's tick that takes an action of this moment (it takes a frame a tick), and how far into the frame after it this moment is
     private double ShotClock => _replica.Own.Tick + Math.Max(1, (int)(Prediction.NewestSeq - _replica.Own.AckedSeq)) + Prediction.Phase;
+
+    private ShotAim? _aim; // that of the held button's last action
+
+    // The own shot or throw that the server makes in this tick pushes the own body straight back from where it was aimed, some steps later.
+    private void PushBack(long tick, int speed, ShotAim? aim)
+    {
+        if (speed == 0 || aim is not { } at)
+            return;
+        double yaw = at.Yaw * (2 * Math.PI / 65536), pitch = at.Pitch * (2 * Math.PI / 65536), level = -speed * Math.Cos(pitch);
+        Prediction.PushAt(Guesses.Actions, (uint)(_replica.Own.AckedSeq + (tick - _replica.Own.Tick) + MotionPredictor.PushSteps),
+            (short)Math.Round(Math.Sin(yaw) * level), (short)Math.Round(Math.Cos(yaw) * level), (short)Math.Round(-speed * Math.Sin(pitch)));
+    }
 
     // The own tile: the predicted capsule's, else the replica's own entity.
     private (int X, int Y, int Z) OwnTile()
@@ -412,7 +425,11 @@ public sealed class PlaySession : IDisposable
     {
         if (!target.IsSet || target.Kind is not (TargetKind.Entity or TargetKind.Turf or TargetKind.Ceiling))
             return false;
+        (long tick, GunReadyMessage hand) = ((long)ShotClock, _feed.GunReady);
+        bool sure = Shots.Settled && hand.Throws != 0 && tick >= hand.Throws;
         Send(MakeTargeted(ActionKind.Throw, target, ClickButton.Left, ClickModifiers.None, aim));
+        if (sure)
+            PushBack(tick, hand.ThrowPush, aim);
         Poses.Threw(target);
         return true;
     }
@@ -522,6 +539,7 @@ public sealed class PlaySession : IDisposable
         _lastDragAt = now;
         MouseActionsSent++;
         Send(MakeTargeted(ActionKind.MouseDown, target, button, modifiers, aim));
+        _aim = aim;
         Shots.Press(ShotClock, Guesses.Actions, shoots && button == ClickButton.Left && modifiers == ClickModifiers.None);
     }
 
@@ -533,6 +551,7 @@ public sealed class PlaySession : IDisposable
         _lastDragAt = now;
         MouseActionsSent++;
         Send(MakeTargeted(ActionKind.MouseDrag, target, _mouseHeld, modifiers, aim));
+        _aim = aim;
         return true;
     }
 

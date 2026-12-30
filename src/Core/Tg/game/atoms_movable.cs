@@ -1860,7 +1860,7 @@ public partial class atom_movable : atom
     // tg: code/game/atoms_movable.dm:1317
     public virtual object handle_spacemove_grabbing()
     {
-        if (Dm.truthy(Dm.locate<obj_structure_lattice>(range(1, get_turf(this))))) //Not realistic but makes pushing things in space easier
+        if (get_turf(this) is turf here && Distances.HasAround<obj_structure_lattice>(here)) //Not realistic but makes pushing things in space easier
             return TRUE;
         return null;
     }

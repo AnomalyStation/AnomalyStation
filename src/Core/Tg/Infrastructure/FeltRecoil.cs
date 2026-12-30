@@ -27,6 +27,8 @@ public static class FeltRecoil
     {
         obj_item_gun_energy => (0.4f, 0f),
         obj_item_gun_ballistic_shotgun => (6f, 0f), // the owner 2026-11-21: 3 felt weak; a pellet's damage says little of a shell's kick
+        obj_item_gun_ballistic_rocketlauncher or obj_item_gun_blastcannon => (14f, 0f),
+        obj_item_gun_ballistic_revolver_grenadelauncher or obj_item_gun_grenadelauncher => (10f, 0f),
         obj_item_gun_ballistic_revolver => (2f, 60f),
         obj_item_gun_ballistic_automatic_pistol => (1.2f, 30f),
         obj_item_gun_ballistic_rifle => (3f, 60f),

@@ -337,7 +337,7 @@ public sealed class ShapeIndex
     // Density has no change notice of its own, nor has whether a thing is bolted down.
     private void CheckDensity(Solid solid)
     {
-        if (solid.Density != solid.Thing.density || solid.Bolted != Dm.truthy(solid.Thing.anchored) || solid.TileWasSolid is { } was && was != LocomotionSeam.IsSolid(_world, (int)solid.On.x, (int)solid.On.y, (int)solid.On.z))
+        if (solid.Density != solid.Thing.density || solid.Bolted != Dm.truthy(solid.Thing.anchored) || solid.TileWasSolid is { } was && was != LocomotionSeam.IsSolidByFixed(_world, (int)solid.On.x, (int)solid.On.y, (int)solid.On.z))
             _changed.Add(solid.Thing.dm_id);
     }
 
@@ -515,7 +515,7 @@ public sealed class ShapeIndex
             solid.Kind = PropKinds.Classify(AtomShapes.PathOf(thing), state);
             solid.Drawn = AtomShapes.Hit(_world, thing, probe, _around, hit);
             if (solid.Drawn == DrawnAs.Piece && PropKinds.Is(AtomShapes.PathOf(thing), "/obj/machinery/door") && DoorAnimation.OwnSolid(state) == null)
-                solid.TileWasSolid = LocomotionSeam.IsSolid(_world, (int)on.x, (int)on.y, (int)on.z);
+                solid.TileWasSolid = LocomotionSeam.IsSolidByFixed(_world, (int)on.x, (int)on.y, (int)on.z);
         }
         solid.Hit = hit.ToArray();
         var walk = new List<ShapeBox>();
@@ -540,6 +540,11 @@ public sealed class ShapeIndex
 
     /// <summary>Whether a thing is loose, or would be if somebody took hold of it (an open locker).</summary>
     internal bool MayBeLoose(obj thing) => !Dm.truthy(thing.anchored) && !KeepsToTiles(thing, Find(thing)?.Drawn ?? default);
+
+    /// <summary>Whether a dense thing is a loose one, by itself: the index need not know it yet.</summary>
+    public static bool IsLooseKind(atom_movable thing)
+        => !Dm.truthy(thing.anchored) && thing is obj and not obj_item
+            && !KeepsToTiles((obj)thing, PropKinds.Classify(AtomShapes.PathOf(thing), AtomShapes.StateOf(thing)) is RenderKind.Billboard or RenderKind.LightFixture ? DrawnAs.Model : DrawnAs.Piece);
 
     // Whether a thing stands on tg's tiles whoever moves it: a piece of the building (a window frame), what is larger than a tile, a vehicle, what nobody sees.
     private static bool KeepsToTiles(obj thing, DrawnAs drawn)

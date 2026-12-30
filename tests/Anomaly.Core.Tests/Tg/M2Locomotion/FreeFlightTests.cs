@@ -383,6 +383,25 @@ public partial class FreeFlightTests
     }
 
     [Fact]
+    public void ALatticeIsFoundOnTheNineTilesRoundAPlaceAndNoFarther()
+    {
+        T2Room r = Station(gravity: true);
+        r.In(() =>
+        {
+            for (int dx = -2; dx <= 2; dx++)
+                for (int dy = -2; dy <= 2; dy++)
+                {
+                    var lattice = Dm.@new<obj_structure_lattice>(locate(8 + dx, 8 + dy, 2));
+                    Assert.Equal(Math.Max(Math.Abs(dx), Math.Abs(dy)) <= 1, Distances.HasAround<obj_structure_lattice>(locate(8, 8, 2)));
+                    Assert.False(Distances.HasAround<obj_structure_lattice>(locate(8, 8, 1)));
+                    qdel(lattice);
+                }
+            Assert.False(Distances.HasAround<obj_structure_lattice>(locate(1, 1, 1))); // (at the edge of the map)
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void WhatTgForbidsHoldsTheBodyAtTheEdgeOfItsLevel()
     {
         T2Room r = Station(gravity: true);

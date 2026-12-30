@@ -1121,11 +1121,11 @@ public partial class atom : datum
                 return FALSE;
         }
 
-        DmList forced_gravity = Dm.list();
+        DmList forced_gravity = null; // (made only where somebody listens: every body and all that drifts asks this all the time)
         if (Dm.truthy(this._listen_lookup?[COMSIG_ATOM_HAS_GRAVITY]))
-            this._SendSignal(COMSIG_ATOM_HAS_GRAVITY, Dm.list(this, gravity_turf, forced_gravity));
+            this._SendSignal(COMSIG_ATOM_HAS_GRAVITY, Dm.list(this, gravity_turf, forced_gravity ??= Dm.list()));
         if (Dm.truthy(gravity_turf._listen_lookup?[COMSIG_TURF_HAS_GRAVITY]))
-            gravity_turf._SendSignal(COMSIG_TURF_HAS_GRAVITY, Dm.list(gravity_turf, this, forced_gravity));
+            gravity_turf._SendSignal(COMSIG_TURF_HAS_GRAVITY, Dm.list(gravity_turf, this, forced_gravity ??= Dm.list()));
         if (Dm.truthy(length(forced_gravity)))
         {
             object positive_grav = max(forced_gravity);

@@ -23,5 +23,5 @@ public sealed class ReplicaSolidity : ISolidity
         _replica = replica ?? throw new ArgumentNullException(nameof(replica));
     }
 
-    public bool IsSolid(int x, int y, int z) => _replica.IsSolid(x, y, z);
+    public bool IsSolid(int x, int y, int z) => _replica.IsSolid(x, y, z) || _replica.HasLoose(x, y, z);
 }

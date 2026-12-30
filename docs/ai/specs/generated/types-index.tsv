@@ -18646,7 +18646,7 @@ proc	/datum/component/automatic_fire	on_mouse_down	code/datums/components/fullau
 proc	/datum/component/automatic_fire	start_autofiring	code/datums/components/fullauto.dm:173		yes	full	proc root
 proc	/datum/component/automatic_fire	on_mouse_up	code/datums/components/fullauto.dm:204	source,object,location,control,params	yes	full	proc root
 proc	/datum/component/automatic_fire	stop_autofiring	code/datums/components/fullauto.dm:212	source,swapped_to,swapped_from	yes	full	proc root
-proc	/datum/component/automatic_fire	on_mouse_drag	code/datums/components/fullauto.dm:231	source,src_object,over_object,src_location,over_location,src_control,over_control,params	yes	partial	proc root
+proc	/datum/component/automatic_fire	on_mouse_drag	code/datums/components/fullauto.dm:231	source,src_object,over_object,src_location,over_location,src_control,over_control,params	yes	full	proc root
 proc	/datum/component/automatic_fire	process_shot	code/datums/components/fullauto.dm:252		yes	full	proc root
 proc	/datum/component/automatic_fire	windup_reset	code/datums/components/fullauto.dm:280	deltimer	yes	full	proc root
 type	/datum/component/gas_leaker	/datum/component	code/datums/components/gas_leaker.dm:8	live	datum_component_gas_leaker	1	0
@@ -19607,7 +19607,7 @@ proc	/datum/component/ranged_mob_full_auto	on_gained_client	code/datums/componen
 proc	/datum/component/ranged_mob_full_auto	on_lost_client	code/datums/components/ranged_mob_full_auto.dm:88	source	yes	full	proc root
 proc	/datum/component/ranged_mob_full_auto	on_mouse_down	code/datums/components/ranged_mob_full_auto.dm:96	source,target,location,control,params	yes	partial	proc root
 proc	/datum/component/ranged_mob_full_auto	start_firing	code/datums/components/ranged_mob_full_auto.dm:134		yes	full	proc root
-proc	/datum/component/ranged_mob_full_auto	on_mouse_drag	code/datums/components/ranged_mob_full_auto.dm:151	source,src_object,over_object,src_location,over_location,src_control,over_control,params	yes	partial	proc root
+proc	/datum/component/ranged_mob_full_auto	on_mouse_drag	code/datums/components/ranged_mob_full_auto.dm:151	source,src_object,over_object,src_location,over_location,src_control,over_control,params	yes	full	proc root
 proc	/datum/component/ranged_mob_full_auto	on_mouse_up	code/datums/components/ranged_mob_full_auto.dm:178		yes	full	proc root
 proc	/datum/component/ranged_mob_full_auto	stop_firing	code/datums/components/ranged_mob_full_auto.dm:186		yes	full	proc root
 type	/datum/component/reagent_refiller	/datum/component	code/datums/components/reagent_refiller.dm:7	live	datum_component_reagent_refiller	1	0

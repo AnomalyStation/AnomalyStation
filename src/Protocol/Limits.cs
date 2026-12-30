@@ -920,8 +920,11 @@ public static class Limits
     /// <summary>Version 138: the strongest kick a <see cref="GunReadyMessage"/> tells, tg's tiles.</summary>
     public const float MaxGunKick = 100f;
 
+    /// <summary>Version 142: the fastest push of a shot or a throw that a <see cref="GunReadyMessage"/> tells, 1/16 subunit a tick: as fast as the own drift can be.</summary>
+    public const int MaxGunPush = short.MaxValue;
+
     /// <summary>Version 138: the largest <see cref="GunReadyMessage"/>.</summary>
-    public const int MaxGunReadyBytes = 1 + 10 + 1 + 1 + 1 + 2 + 2 + 4 + 4 + 2 + MaxSoundPathBytes + 3 + Codec.MaxLightBytes;
+    public const int MaxGunReadyBytes = 1 + 10 + 1 + 1 + 1 + 2 + 2 + 4 + 3 + 4 + 2 + MaxSoundPathBytes + 3 + Codec.MaxLightBytes + 10 + 3;
 }
 
 /// <summary>A token bucket: <see cref="PerSecond"/> tokens refill per second of game time (20 ticks), at most <see cref="Burst"/> are kept.</summary>

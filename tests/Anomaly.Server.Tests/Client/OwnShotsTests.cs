@@ -245,6 +245,7 @@ public class OwnShotsTests
         // what does nothing to it leaves the held fire alone
         range.Act(ActionKind.Hover);
         range.Act(ActionKind.MouseDrag);
+        range.Act(ActionKind.KeyCombo); // any key pressed, a step to the side
         range.Run(2);
         Assert.Equal(5, range.Shown.Count);
 

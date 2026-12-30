@@ -33,7 +33,7 @@ public static class AtomShapes
         if (thing.dm_loc_raw is not turf)
             return DrawnAs.Picture;
         PlanEntity plan = PlanOf(thing);
-        return ThingShapes.Hit(plan, LookOf(thing), LocomotionSeam.IsSolid(world, plan.X, plan.Y, plan.Z), probe, around, into);
+        return ThingShapes.Hit(plan, LookOf(thing), LocomotionSeam.IsSolidByFixed(world, plan.X, plan.Y, plan.Z), probe, around, into);
     }
 
     internal static PlanProbe ProbeOf(World world) => new Cells(world).Probe;
@@ -329,7 +329,7 @@ public static class AtomShapes
         {
             if (MapView.TurfAt(_world, x, y, z) is not { } cell)
                 return CellClass.Void;
-            if (Closed(x, y, z) || Holds(x, y, z, RenderKind.FullWindow) || Holds(x, y, z, RenderKind.Grille) || IsDoor(x, y, z) || LocomotionSeam.IsSolid(_world, x, y, z))
+            if (Closed(x, y, z) || Holds(x, y, z, RenderKind.FullWindow) || Holds(x, y, z, RenderKind.Grille) || IsDoor(x, y, z) || LocomotionSeam.IsSolidByFixed(_world, x, y, z))
                 return CellClass.Blocking;
             return KindOf(cell) == TurfKind.Open ? CellClass.Open : CellClass.Void;
         }

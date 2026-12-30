@@ -94,6 +94,26 @@ Without gravity a thing that a player throws goes along the crosshair's line, st
 a ceiling its throw ends as on the ground (`FlightSeam.EndOfLevel`): what breaks breaks there, all else drifts on slowly along it. Over and under the station it flies on beside the
 last level. What tg throws without an aim flies on level.
 
+What drifts goes on without an end, as in tg, round the levels of space as well. What that costs is in section "What drifts" below.
+
+## What drifts
+
+An item flies on an arc of the flight seam: between two tile borders nothing is worked out but where it is, at a border tg moves it. A crate goes by its own step, with its box, every tick. Nothing is sent while the
+arc stays the same (`FlightSeam.Announced`), and only a player whose view it may enter or leave is asked about it (`Replicator._tickCrossed`: another chunk of 8 by 8 tiles, or another area). A loose thing is
+no part of the map that everybody has (protocol version 143), so wherever it goes no client builds a chunk again.
+
+Measured on 2026-12-30 (Release server, MetaStation with its 12 levels, 30 bots, a tick of 50 ms that takes about 7.5 ms without anything adrift):
+
+| Adrift for good | Costs the server a tick | Sent to the players |
+|---|---|---|
+| 1,000 wrenches | about 1 ms (2.5 before) | nothing more |
+| 300 crates | about 2 ms (3 before) | nothing more (22 KB a tick before) |
+
+The windows of 10 s that this compares differ by up to 1 ms among themselves. Of the crates a third had come to rest against something after 40 s, of the wrenches 3 in 100.
+
+The whole map has about 220 lockers and crates, 90 canisters and 2,500 loose items. Half of what a crate costs is the sweep of its box, most of the other half what tg does at a tile border (elevation, its
+shape worked out again). A thing far from everybody still goes as finely as one in view; to be changed when thousands drift for hours ([endless-space.md](endless-space.md)).
+
 ## Stairs
 
 What nobody holds slides down a flight of stairs at 2 metres a second and comes to rest before its foot (DV2027): a crate by its own step (`LocomotionSeam.SlopeOn` is its speed where nothing else carries it),

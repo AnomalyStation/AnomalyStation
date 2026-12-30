@@ -306,10 +306,10 @@ public class SpaceDriftTests
         turf north = r.In(() => locate(before.X, 14, 1));
         r.In(() => bob.throw_mode_on(THROW_MODE_TOGGLE));
         r.Command(() => Waiting.Detach(bob.throw_item(north)));
-        r.Step();
+        r.Step(1 + MotionPredictor.PushSteps);
         r.In(() =>
         {
-            double south = LocomotionSeam.ThrowForce(rock); // away from the throw, and on to the east as before
+            double south = LocomotionSeam.PaceOf(LocomotionSeam.ThrowForce(rock)); // away from the throw, and on to the east as before
             Assert.Equal(90 + Math.Atan(south) * 180 / Math.PI, Dm.num(bob.drift_handler.drifting_loop.angle), 2);
             Assert.Equal(LocomotionSeam.NewtonsFor(Math.Sqrt(1 + south * south)), bob.drift_handler.drift_force, 3);
         });

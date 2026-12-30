@@ -51,8 +51,11 @@ client's top-right corner, in its window title and in the first line of the serv
 - Space flies straight up and Ctrl straight down; the separate keys for changing the level are gone.
 - Pushing off without gravity sends you where you look, and throwing, shooting or spraying pushes you straight back, up and down too.
 - Without gravity pushes add up, for things too: each shot makes you drift a little faster, and it takes as much to stop you.
+- Rocket and grenade launchers kick far harder than other guns; without gravity a shot of one or a thrown item stops you or turns you round.
+- Without gravity your own shots and throws push you at once, however far off the server is, without a jerk back.
 - A jetpack takes about a second to reach full speed and as long to stop; with the stabilizers on it brakes by itself when you let go.
 - What you throw without gravity flies straight where you look, up and down and from floor to floor, until it meets something.
+- Things adrift in space cost the server far less, and a crate that moves no longer makes every player's game draw parts of the map again.
 - A black hole pulls straight toward itself from any floor once nothing lies in between, and wind blows through openings between floors.
 - Flying creatures come at you from above and below, through shafts, broken floors and open space.
 - Outside the station you can fly past the edge of a floor to the one above or below.

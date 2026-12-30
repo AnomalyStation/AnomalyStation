@@ -25,11 +25,15 @@ public class FeltRecoilTests
         var revolver = Make<obj_item_gun_ballistic_revolver_c38>();
         var laser = Make<obj_item_gun_energy_laser>();
         var shotgun = Make<obj_item_gun_ballistic_shotgun_riot>();
+        var rockets = Make<obj_item_gun_ballistic_rocketlauncher>();
+        var grenades = Make<obj_item_gun_ballistic_revolver_grenadelauncher>();
         r.Step();
         Assert.Equal(1.2f, r.In(() => FeltRecoil.DegreesOf(makarov, bob)), 3); // its kind's usual round: 9mm, 30 damage
         Assert.Equal(2f * MathF.Sqrt(25f / 60f), r.In(() => FeltRecoil.DegreesOf(revolver, bob)), 3); // a .38 kicks less than the .357 revolvers are set by
         Assert.Equal(0.4f, r.In(() => FeltRecoil.DegreesOf(laser, bob)), 3);
         Assert.Equal(6f, r.In(() => FeltRecoil.DegreesOf(shotgun, bob)), 3);
+        Assert.Equal(14f, r.In(() => FeltRecoil.DegreesOf(rockets, bob)), 3); // a launcher kicks harder than any gun
+        Assert.Equal(10f, r.In(() => FeltRecoil.DegreesOf(grenades, bob)), 3); // (tg makes it a revolver)
         r.In(() => Waiting.NoSleep(bob.put_in_inactive_hand(Dm.@new<obj_item_crowbar>(locate(3, LineY, 1)))));
         Assert.Equal(6f * FeltRecoil.OneHandFactor, r.In(() => FeltRecoil.DegreesOf(shotgun, bob)), 3); // tg's WEAPON_MEDIUM with the other hand full
         Assert.Equal(1.2f, r.In(() => FeltRecoil.DegreesOf(makarov, bob)), 3); // a pistol is a one-hand gun

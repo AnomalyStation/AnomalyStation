@@ -97,6 +97,12 @@ public static partial class LocomotionSeam
             Follow(seam, c); // a loc change tg made since the last phase: a shove, forceMove, a teleport, PushAM's follow
             if (!c.Stood && c.OnGrid)
                 (c.Stood, c.State.Height) = (true, MotionStep.RestHeight(seam.View, c.State.X, c.State.Y, c.State.Z, BodyOf(c), c.State.Posture == Posture.Lying)); // (a cat on a table)
+            while (c.Recoils is { Count: > 0 } recoils && recoils.Peek().Tick <= world.Tick)
+            {
+                (long due, Thrust way, float newtons) = recoils.Dequeue();
+                if (due == world.Tick) // (not one from before the body was put away somewhere)
+                    await mob.newtonian_move(way.Angle, drift_force: newtons, dm_rise: way.Rise);
+            }
 
             // DEVIATION(DV416): a thrown capsule flies the flight seam's arc; no wish moves it in the air (its client's prediction is told it cannot move)
             // DEVIATION(DV2006): a mob without a player steers its body itself, along its walk
@@ -714,11 +720,17 @@ public static partial class LocomotionSeam
         => ClientSeam.TryReadAim(modifiers, out _, out _, out _, out double yaw, out double pitch) || who is mob clicker && FlightSeam.TryAimOf(clicker, out yaw, out pitch)
             ? new Thrust((float)((yaw + 180) % 360), (float)-Math.Sin(pitch * Math.PI / 180)) : new Thrust(Dm.num(get_angle(target, who)), 0);
 
-    /// <summary>The push itself (<see cref="RecoilOf"/>), of <paramref name="newtons"/>: a shot of one newton if nothing is said.</summary>
-    internal static DmTask<object> Kick(atom_movable who, atom target, DmList modifiers = null, float newtons = RecoilShare)
+    /// <summary>
+    /// The push itself (<see cref="RecoilOf"/>), of <paramref name="newtons"/>: a shot of one newton if nothing is said. <paramref name="foreseen"/>: a player's client foresees it
+    /// (<see cref="GunReady"/>), so it acts some steps later (<see cref="MotionPredictor.PushSteps"/>), before which the client can show it.
+    /// </summary>
+    internal static DmTask<object> Kick(atom_movable who, atom target, DmList modifiers = null, float newtons = RecoilShare, bool foreseen = false)
     {
         Thrust recoil = RecoilOf(who, target, modifiers);
-        return who.newtonian_move(recoil.Angle, drift_force: newtons, dm_rise: recoil.Rise);
+        if (!foreseen || who is not mob_living { client: not null } player || CapsuleOf(player) is not { } c || !UsesZeroG(player))
+            return who.newtonian_move(recoil.Angle, drift_force: newtons, dm_rise: recoil.Rise);
+        (c.Recoils ??= new()).Enqueue((World.Current.Tick + MotionPredictor.PushSteps, recoil, newtons));
+        return DmTask<object>.FromResult(TRUE);
     }
 
     /// <summary>The way a body went: BYOND's angle over the floor (clockwise from north), and how steeply it went up (the sine; negative: down).</summary>

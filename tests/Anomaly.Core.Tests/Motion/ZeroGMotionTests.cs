@@ -159,6 +159,60 @@ public class ZeroGMotionTests
     }
 
     [Fact]
+    public void An_own_push_acts_from_its_frame_on_until_the_server_tells_it()
+    {
+        // a shot of frame 2 sends the body the other way from frame 4 on, here as on the server
+        var view = new GridView();
+        MotionParams ahead = Weightlessly(26), back = Weightlessly(-10);
+        MotionState server = Weightless(5, 5);
+        var predictor = new MotionPredictor(server);
+        MotionParams known = ahead;
+        Push(2);
+        predictor.PushAt(1, 4, -36 * Flow.Unit, 0, 0);
+        Push(3);
+        Assert.Equal(C5 + 3 * 26 - 2 * 10, predictor.Predicted.X);
+        Told(3, ahead, done: 1); // the word of it is not there yet
+        Assert.Equal(C5 + 3 * 26 - 2 * 10, predictor.Predicted.X);
+        Told(1, back, done: 1);
+        Assert.Equal(C5 + 3 * 26 - 2 * 10, predictor.Predicted.X);
+        Assert.Equal(0, predictor.Counters.Corrections);
+
+        // the action comes after frame 5, though it was sent with frame 5: the push acts a frame later than thought
+        predictor.PushAt(2, 7, 36 * Flow.Unit, 0, 0);
+        Push(3);
+        Assert.Equal(C5 + 3 * 26 - 3 * 10 + 2 * 26, predictor.Predicted.X);
+        Told(1, back, done: 1);
+        Assert.Equal(C5 + 3 * 26 - 4 * 10 + 26, predictor.Predicted.X);
+
+        // a floor with weight under who fires holds them, and so does a wall in the hand's reach
+        foreach (MotionParams held in new[] { known with { GravityX = 5, GravityY = 5, GravityMask = 1 }, known with { HaltsAtHandhold = true } })
+        {
+            predictor.PushAt(3, predictor.NextSeq, 0, 36 * Flow.Unit, 0);
+            Assert.Equal(held, predictor.PushedAt(predictor.Predicted, predictor.NextSeq, held, view.Solid(5, 6)));
+            Assert.NotEqual(known, predictor.PushedAt(predictor.Predicted, predictor.NextSeq, known, view));
+        }
+
+        static MotionParams Weightlessly(int east) => Run with { CanMove = false, DriftX = (short)(east * Flow.Unit) };
+
+        void Push(int frames)
+        {
+            for (int i = 0; i < frames; i++)
+            {
+                predictor.Push(0, 0, 0, MotionInputFlags.None, known, view);
+                known = predictor.PredictedParams;
+            }
+        }
+
+        void Told(int steps, MotionParams with, uint done)
+        {
+            for (int i = 0; i < steps; i++)
+                MotionStep.Step(ref server, Frame(0, 0), with, view, null);
+            predictor.Reconcile(server, predictor.AckedSeq + (uint)steps, with, view, done: done);
+            known = predictor.PredictedParams;
+        }
+    }
+
+    [Fact]
     public void Blend_shows_the_prediction_from_where_it_was_drawn_and_decays_like_a_correction()
     {
         var predictor = new MotionPredictor(MotionState.AtTile(5, 5, 1));

@@ -325,7 +325,10 @@ public static class ProtocolVersion
     /// the body is under a low ceiling (<see cref="Anomaly.Core.Motion.MotionStep.SizeAt"/>).
     /// Version 140 (docs/ai/specs/protocol.md section 144; no new bytes): a visual on an entity (<see cref="NetField.VisHost"/>) is where that entity is, and a change no longer tells its place.
     /// Version 141 (docs/ai/specs/protocol.md section 145; no new bytes): the first number with both 138 and 139 to 140, which were made side by side.
-    public const ushort Current = 141;
+    /// Version 142 (docs/ai/specs/protocol.md section 146; no new messages): GunReady tells how fast the next shot and the next throw push the own body without weight, and such a
+    /// push acts two steps after its shot (<see cref="Anomaly.Core.Motion.MotionPredictor.PushSteps"/>), so that the client shows it at once.
+    /// Version 143 (docs/ai/specs/protocol.md section 147; no new bytes): the solidity bits of the map (<see cref="MapGrid.SolidBits"/>) are without the loose things.
+    public const ushort Current = 143;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

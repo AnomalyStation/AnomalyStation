@@ -268,6 +268,9 @@ public static partial class LocomotionSeam
 
         internal readonly Force Force = new();
 
+        /// <summary>DV2045: the pushes of its player's own shots and throws, and the tick in whose step each acts (<see cref="Kick"/>); null before the first.</summary>
+        internal Queue<(long Tick, Thrust Way, float Newtons)> Recoils;
+
         internal Build Size;
 
         internal float Radius => Size.Radius;
@@ -350,6 +353,13 @@ public static partial class LocomotionSeam
             {
                 h.Add(State.VelX); // DV263: hashed only when moving, so a world without a ramp hashes as before
                 h.Add(State.VelY);
+            }
+            foreach ((long tick, Thrust way, float newtons) in Recoils ?? [])
+            {
+                h.Add(tick);
+                h.Add(way.Angle);
+                h.Add(way.Rise);
+                h.Add(newtons);
             }
             if (Puts is { } puts)
             {

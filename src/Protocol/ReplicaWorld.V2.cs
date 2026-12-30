@@ -626,7 +626,7 @@ public sealed partial class ReplicaWorld
         public bool IsHandhold(int x, int y, int z)
         {
             (x, y) = At(x, y, z);
-            return !_world.IsOutsideMap(x, y, z) && (_world.IsSolid(x, y, z) && !_world.HasOnlyTheDragged(x, y, z) || _world.FacesOf(x, y, z) != TileEdges.None || _world.IsLattice(x, y, z));
+            return !_world.IsOutsideMap(x, y, z) && (_world.IsSolid(x, y, z) || _world.HasLoose(x, y, z, _world.Own.Params.Pulling) || _world.FacesOf(x, y, z) != TileEdges.None || _world.IsLattice(x, y, z));
         }
 
         public bool HoldsAhead(int x, int y, int z)

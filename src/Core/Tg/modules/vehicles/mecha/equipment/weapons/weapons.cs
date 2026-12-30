@@ -92,7 +92,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon : obj_item_mech
             await sleep(Math.Max(0, projectile_delay));
 
             if (Dm.truthy(kickback))
-                await LocomotionSeam.Kick(chassis, target, modifiers); // (tg: against the way that it faces)
+                await LocomotionSeam.Kick(chassis, target, modifiers, this is obj_item_mecha_parts_mecha_equipment_weapon_ballistic_missile_rack ? LocomotionSeam.LauncherShare : LocomotionSeam.RecoilShare); // (tg: against the way that it faces)
         }
         chassis.log_message(Dm.text("[] fired [], targeting [].", key_name(source), this, target), LOG_ATTACK);
         return dot;
@@ -320,7 +320,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launc
         await O.throw_at(target, missile_range, missile_speed, source, FALSE, diagonals_first: diags_first);
         await sleep(Math.Max(0, projectile_delay));
         if (Dm.truthy(kickback))
-            await LocomotionSeam.Kick(chassis, target, modifiers);
+            await LocomotionSeam.Kick(chassis, target, modifiers, LocomotionSeam.LauncherShare);
         return TRUE;
     }
 
