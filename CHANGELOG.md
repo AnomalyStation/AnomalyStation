@@ -22,6 +22,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The map editor frames a raised cobweb where it hangs, not the floor under it.
 - Sunlit walls in rooms two or more decks high no longer have a dark strip where one deck meets the next.
 - Sunlight on a wall under a ceiling no longer comes and goes as you walk toward it.
+- The game no longer keeps every finished round in memory, which made it grow by about 1 GB with each round you played.
 - Security records: a new crime's Create button wakes as soon as its name has three letters, instead of staying grey until something else changes.
 
 ## [1.32.0-pre-alpha] - 2026-12-27

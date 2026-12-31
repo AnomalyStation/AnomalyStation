@@ -45,6 +45,13 @@ public sealed class MaptextRenderer
         return _collector.Collect(textures.TablesOf(replica), appearance, rootOffset: true);
     }
 
+    /// <summary>Lets go of the replica (its round is over): this renderer lives as long as the client.</summary>
+    public void ForgetReplica()
+    {
+        _replica = null;
+        _collector.Clear();
+    }
+
     /// <summary>
     /// Draws the maptexts of <paramref name="appearance"/> on <paramref name="target"/> (call inside its <c>_Draw</c>). <paramref name="iconLowerLeft"/> is
     /// the root icon's lower left corner in the target's coordinates and <paramref name="scale"/> the size of a map pixel in the target's. Each

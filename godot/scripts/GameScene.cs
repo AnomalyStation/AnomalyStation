@@ -735,6 +735,8 @@ public partial class GameScene : Node3D
         App.Instance.VersionTagInset = Vector2.Zero;
         App.Instance.HudTextScale = null; // the version tag goes back to the screen's own size
         App.Instance.ScreenshotWhere = null;
+        App.Instance.SummaryProvider = null;
+        Hud.Maptext.MaptextRenderer.Shared.ForgetReplica();
         _playJoining?.Dispose(); // a round the map editor was starting
         _playStarting?.Dispose();
         TeardownInteraction();
