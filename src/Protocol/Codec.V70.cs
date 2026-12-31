@@ -2,8 +2,8 @@ namespace Anomaly.Protocol;
 
 // Version 70 (MessagesV70.cs, docs/ai/specs/protocol.md section 71):
 //
-//   BuildPreview (server to client, State): [u8 id = 28] [u8 set 0|1] then if set: [str(256) icon] [str(256) state] [u8 dir 0..10]
-//                                           [u32 colour RGBA] [i8 pixel x] [i8 pixel y]
+//   BuildPreview (server to client, State): [u8 id = 28] [u8 set 0|1, version 148: | 2 when the held thing builds on empty tiles] then if set:
+//                                           [str(256) icon] [str(256) state] [u8 dir 0..10] [u32 colour RGBA] [i8 pixel x] [i8 pixel y]
 //                                           version 71: [cell] (version 70: [u8 reach])
 //
 // Every rule of the earlier codecs holds: TryDecode never throws, and a message that decodes encodes back to the same bytes.
@@ -21,7 +21,7 @@ public static partial class Codec
     {
         var w = new WireWriter(destination);
         w.WriteMessageId(MessageId.BuildPreview);
-        w.WriteByte(m.IsSet ? (byte)1 : (byte)0);
+        w.WriteByte((byte)((m.IsSet ? 1 : 0) | (m.OnEmpty ? 2 : 0)));
         if (m.IsSet)
         {
             if (m.Dir > 10)
@@ -47,12 +47,13 @@ public static partial class Codec
         {
             var r = new WireReader(message);
             r.ReadMessageId();
-            byte set = r.ReadByte();
-            if (set > 1)
-                throw Bad("a BuildPreview set flag is not 0 or 1");
-            if (set == 0)
+            byte flags = r.ReadByte();
+            if (flags > 3)
+                throw Bad("a BuildPreview with unknown flags");
+            bool onEmpty = (flags & 2) != 0;
+            if ((flags & 1) == 0)
             {
-                value = BuildPreviewMessage.None;
+                value = BuildPreviewMessage.None with { OnEmpty = onEmpty };
             }
             else
             {
@@ -66,7 +67,7 @@ public static partial class Codec
                 uint color = r.ReadUInt32();
                 sbyte px = (sbyte)r.ReadByte(), py = (sbyte)r.ReadByte();
                 ReadCell(ref r, out int x, out int y, out int z);
-                value = new BuildPreviewMessage(icon, state, dir, color, px, py, x, y, z);
+                value = new BuildPreviewMessage(icon, state, dir, color, px, py, x, y, z, onEmpty);
             }
             r.ExpectEnd();
             return true;

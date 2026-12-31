@@ -8,8 +8,9 @@ namespace Anomaly.Client.Render;
 // D320 (DV352): the build ghost. What the held tool would build (BuildPreviewMessage: the RPD's next pipe, later the other construction and
 // crafting tools) is drawn on the aimed tile (BuildGhostPlacement) as tg's picture lying flat on the floor, tinted and pulsing so it reads
 // as a preview and not a placed thing. It turns with the build's direction (Shift and the wheel on the RPD).
+// An empty tile aimed at with a thing to build with (WorldPicker.EmptyTile) is outlined at once, faintly where a click would build nothing.
 
-/// <summary>A translucent, pulsing picture of the next build on one tile; hidden when there is nothing to show.</summary>
+/// <summary>The outline of one tile, with a translucent, pulsing picture of the next build on it; hidden when there is nothing to show.</summary>
 public partial class BuildGhost : MeshInstance3D
 {
     private const float Lift = 0.05f; // metres over the floor: above the floor's decals (pipes, wires)
@@ -21,14 +22,15 @@ public partial class BuildGhost : MeshInstance3D
         uniform vec4 tint : source_color = vec4(1.0);
         uniform vec4 glow : source_color = vec4(0.45, 0.85, 1.0, 1.0);
         uniform vec2 shift; // tg's pixel shift in UV (east +x, north -y)
+        uniform float pictured = 1.0; // 0: the outline alone, faint
         void fragment() {
             vec2 uv = UV - shift;
             bool inside = uv.x >= 0.0 && uv.x <= 1.0 && uv.y >= 0.0 && uv.y <= 1.0;
-            vec4 c = inside ? texture(picture, uv) * tint : vec4(0.0);
+            vec4 c = inside ? texture(picture, uv) * tint * pictured : vec4(0.0);
             float pulse = 0.5 + 0.5 * sin(TIME * 6.0);
             // the tile's outline: where it goes even when the picture is thin
             float edge = min(min(UV.x, 1.0 - UV.x), min(UV.y, 1.0 - UV.y)) < 0.035 ? 1.0 : 0.0;
-            float a = max(c.a * (0.6 + 0.35 * pulse), edge * (0.35 + 0.45 * pulse));
+            float a = max(c.a * (0.6 + 0.35 * pulse), edge * mix(0.3, 0.35 + 0.45 * pulse, pictured));
             ALBEDO = c.a > 0.0 ? mix(c.rgb, glow.rgb, 0.2 + 0.25 * pulse) : glow.rgb;
             ALPHA = a;
         }
@@ -47,28 +49,21 @@ public partial class BuildGhost : MeshInstance3D
         Visible = false;
     }
 
-    /// <summary>Shows <paramref name="preview"/> on tile (<paramref name="x"/>, <paramref name="y"/>, <paramref name="z"/>), or hides the ghost when <paramref name="show"/> is false.</summary>
-    public void Show(BuildPreviewMessage preview, bool show, int x, int y, int z, IconLibrary icons)
+    /// <summary>Outlines a tile (null: none), with the picture of <paramref name="preview"/> on it if that is what a click there builds (null: nothing).</summary>
+    public void Show((int X, int Y, int Z)? tile, BuildPreviewMessage preview, IconLibrary icons)
     {
-        if (!show || preview is not { IsSet: true } || icons == null)
-        {
-            Visible = false;
+        Visible = tile != null;
+        if (tile is not var (x, y, z))
             return;
-        }
-        if (!Equals(preview, _shown) || !_pictured)
+        if (preview != null && icons != null && (!Equals(preview, _shown) || !_pictured))
         {
             _shown = preview;
             _pictured = TryPicture(preview, icons); // an icon still loading is tried again next frame
         }
-        if (!_pictured)
-        {
-            Visible = false;
-            return;
-        }
+        _material.SetShaderParameter("pictured", preview != null && _pictured ? 1f : 0f);
         // tg's picture lies with its top to the north (the plane's -Z, its V = 0) and its right to the east; the shader shifts it by pixel_x
         // east and pixel_y north inside the tile's outline
         Position = new Vector3(TileSpace.WorldX(x), TileSpace.WorldY(z) + Lift, TileSpace.WorldZ(y));
-        Visible = true;
     }
 
     private bool TryPicture(BuildPreviewMessage preview, IconLibrary icons)

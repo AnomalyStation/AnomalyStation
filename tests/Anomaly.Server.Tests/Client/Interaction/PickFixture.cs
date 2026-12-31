@@ -53,6 +53,11 @@ internal sealed class PickFixture : IPickWorld
 
     public bool LevelAbove(int x, int y, int z) => z < Levels;
 
+    /// <summary>Which tiles have nothing built on them; none unless it is set.</summary>
+    public Func<int, int, int, bool> IsEmptyAt { get; init; } = (_, _, _) => false;
+
+    public bool IsEmpty(int x, int y, int z) => IsEmptyAt(x, y, z);
+
     /// <summary>How often a pick asked for the things that move: the client looks through everything it draws for that.</summary>
     public int Collected { get; private set; }
 

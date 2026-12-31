@@ -4538,8 +4538,13 @@ debug right, and a client without them is told so once.
 
 Tests: `Protocol/ProtocolV147Tests`, `Integration/OpenSpaceGameplayTests`.
 
+## 152. Version 148 (what is built on empty tiles)
 
+No new messages. The first byte of `BuildPreview` (sections 71 and 72) has two bits: 1, a picture and its tile follow, as before; 2, the thing in the active hand builds on tiles of open space (rods, floor tiles, an RCD
+that builds floors or walls, a pipe dispenser that builds), whatever its holder aims at now. Any other bit is malformed. With the second bit the client picks an empty tile where a look into open space meets nothing,
+outlines it, hovers it as any other target, and sends a plain left click there; the server's answer to that hover is the picture.
 
+Tests: `Protocol/ProtocolV70Tests`, `Client/Interaction/EmptyTilePickTests`, `Integration/SpaceBuildingGameplayTests`.
 
 
 

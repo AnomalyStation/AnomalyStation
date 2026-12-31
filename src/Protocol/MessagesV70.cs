@@ -6,13 +6,15 @@ namespace Anomaly.Protocol;
 //   build, as a picture the client draws as a ghost on the aimed tile (the RPD's pipe; later the other construction tools).
 // Version 71 (D320): the preview names the tile a click at what the player hovers would build on (the server decides it: reach, a free
 // pipe layer, nothing taken or reprogrammed), in place of version 70's reach; the client draws it only while it aims at that tile.
+// Version 148: the message also says that the held thing builds on empty tiles, so that the client aims at one where a look meets nothing.
 
 /// <summary>
 /// Version 70: what the held tool would build: tg's picture (<see cref="Icon"/> file, <see cref="State"/>, BYOND <see cref="Dir"/>) multiplied
 /// by <see cref="Color"/> (RGBA) and shifted by <see cref="PixelX"/>, <see cref="PixelY"/> tg pixels, on tile (<see cref="X"/>, <see cref="Y"/>,
-/// <see cref="Z"/>) (version 71). <see cref="None"/> (no icon): nothing to show.
+/// <see cref="Z"/>) (version 71). <see cref="None"/> (no icon): nothing to show. <see cref="OnEmpty"/> (version 148): the thing in hand builds on
+/// tiles of open space (rods, floor tiles, a building tool), whatever is aimed at now.
 /// </summary>
-public sealed record BuildPreviewMessage(string Icon, string State, byte Dir, uint Color, sbyte PixelX, sbyte PixelY, int X, int Y, int Z)
+public sealed record BuildPreviewMessage(string Icon, string State, byte Dir, uint Color, sbyte PixelX, sbyte PixelY, int X, int Y, int Z, bool OnEmpty = false)
 {
     /// <summary>No preview.</summary>
     public static readonly BuildPreviewMessage None = new(null, null, 0, 0, 0, 0, 0, 0, 0);

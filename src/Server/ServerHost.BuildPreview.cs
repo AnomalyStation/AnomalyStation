@@ -16,12 +16,15 @@ public sealed partial class ServerHost
         if (s.Client?.mob is mob m && m.gc_destroyed == null)
         {
             using (World.Enter()) // after the tick: tg's procs read the ambient world (GLOB)
-                preview = m.get_active_held_item() is obj_item held && held.gc_destroyed == null ? held.build_preview(m) : null;
+            {
+                if (m.get_active_held_item() is obj_item { gc_destroyed: null } held)
+                    (preview, now) = (held.build_preview(m), now with { OnEmpty = held.builds_on_empty(m) });
+            }
         }
         if (preview is BuildPreview p && !string.IsNullOrEmpty(p.Icon) && p.Place is turf place && place.gc_destroyed == null)
         {
             now = new BuildPreviewMessage(Cut(p.Icon), Cut(p.State ?? ""), (byte)Math.Clamp(p.Dir, 0, 10), Rgba(p.Color),
-                (sbyte)Math.Clamp(p.PixelX, -128, 127), (sbyte)Math.Clamp(p.PixelY, -128, 127), (int)place.x, (int)place.y, (int)place.z);
+                (sbyte)Math.Clamp(p.PixelX, -128, 127), (sbyte)Math.Clamp(p.PixelY, -128, 127), (int)place.x, (int)place.y, (int)place.z, now.OnEmpty);
         }
         if (now == s.BuildPreview)
             return;

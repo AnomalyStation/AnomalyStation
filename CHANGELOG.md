@@ -18,6 +18,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - In open space the GPS also shows how far over or under you a signal is.
 - A server on MetaStation Tall starts a quarter faster and takes 0.9 GB less memory with 100 players.
 - The dev menu's View tab shows the blocks of tiles that the server keeps in open space.
+- Build in open space: with rods, floor tiles, an RCD or a pipe dispenser in hand, an outline shows where the next piece goes.
 - How fast a hull breach empties a room and how hard the air pushes people, creatures, items and objects are server settings and dev menu sliders.
 - How far a hand reaches is a server setting (`HAND_REACH`), and a slider in the dev menu's Physics tab changes it while you play.
 

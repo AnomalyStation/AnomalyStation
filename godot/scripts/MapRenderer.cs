@@ -3794,8 +3794,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     public bool HasCeilingAt(int x, int y, int z) => _replica?.CeilingAt(x, y, z).Exists ?? (_drawn != null && IndexOf(x, y, z) is >= 0 and var i && _drawn[i].Ceiling.Exists);
 
     /// <summary>D325: true when the cell is open space (nothing drawn) over a level linked under it: the world pick goes on down.</summary>
-    public bool OpenBelow(int x, int y, int z)
-        => _replica != null && z > 1 && InMap(x, y, z) && _replica.IsLinkedBelow(z) && KindOf(_replica.TurfTypeIndexAt(x, y, z)) == TurfKind.Void;
+    public bool OpenBelow(int x, int y, int z) => z > 1 && IsEmptyAt(x, y, z) && _replica.IsLinkedBelow(z);
+
+    /// <summary>True when nothing is built on the tile: space, or the open space between two decks.</summary>
+    public bool IsEmptyAt(int x, int y, int z) => _replica != null && InMap(x, y, z) && KindOf(_replica.TurfTypeIndexAt(x, y, z)) == TurfKind.Void;
 
     /// <summary>The edge of its tile a curtain is drawn to hang on; 0 for any other thing.</summary>
     public byte CurtainFace(long entityId)

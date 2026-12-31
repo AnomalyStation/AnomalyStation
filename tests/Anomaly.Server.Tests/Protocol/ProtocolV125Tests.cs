@@ -12,7 +12,7 @@ public class ProtocolV125Tests
     {
         Assert.True(ProtocolVersion.Current >= 125);
         Assert.Equal(35, (int)ActionKind.Language);
-        Assert.Equal(ActionKind.Language, ActionKinds.Last);
+        Assert.True(ActionKinds.Last >= ActionKind.Language);
         Assert.Equal(new byte[] { 10, 7, 35, 1 }, Codec.Encode(Language(true))); // id 10, seq 7, kind 35, another language
         Assert.Equal(new byte[] { 10, 7, 35, 0 }, Codec.Encode(Language(false)));
         Assert.True(Codec.TryDecode(Codec.Encode(Language(true)), out ActionMessage back, out ProtocolError error), error.ToString());

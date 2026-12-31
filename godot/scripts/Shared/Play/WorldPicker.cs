@@ -45,6 +45,9 @@ public interface IPickWorld
 
     /// <summary>D325: true when a level stands on <paramref name="z"/>: the turf over the cell is its ceiling.</summary>
     bool LevelAbove(int x, int y, int z) => false;
+
+    /// <summary>True for a tile that a floor can be built on: space, or the open space between two decks.</summary>
+    bool IsEmpty(int x, int y, int z) => false;
 }
 
 /// <summary>
@@ -52,7 +55,7 @@ public interface IPickWorld
 /// from the eye, stopped by the first wall (whose face is itself a hit). The server decides reach (D40); this only chooses what is under the
 /// crosshair, and tg's <c>icon-x</c>/<c>icon-y</c> of the point.
 /// </summary>
-public sealed class WorldPicker : IWorldPicker
+public sealed partial class WorldPicker : IWorldPicker
 {
     /// <summary>How far the crosshair looks, in metres: as far as the server shows a client the world (<c>InterestOptions.FarTiles</c>).</summary>
     public const double Range = 128.0;

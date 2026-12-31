@@ -6,7 +6,8 @@ namespace Anomaly.Server.Tests.Protocol;
 /// <summary>
 /// Protocol versions 70 and 71 (D320, docs/ai/specs/protocol.md sections 71 and 72): the MouseWheel action (a mouse action whose button is the
 /// turn) and the BuildPreview message with its tile round-trip; a preview without an icon, past tg's dirs or off the map is refused. The
-/// ghost shows only while the crosshair aims at the preview's tile (a turf or a thing on it).
+/// ghost shows only while the crosshair aims at the preview's tile (a turf or a thing on it). Version 148: the message also tells whether the held thing builds on
+/// empty tiles, with a picture or without.
 /// </summary>
 public class ProtocolV70Tests
 {
@@ -20,7 +21,8 @@ public class ProtocolV70Tests
         Assert.True(Codec.TryDecode(buffer.AsSpan(0, n), out ActionMessage back, out ProtocolError error), error.ToString());
         Assert.Equal(wheel, back);
 
-        foreach (BuildPreviewMessage m in new[] { BuildPreviewMessage.None, new BuildPreviewMessage("icons/obj/pipes_n_cables/pipe_item.dmi", "pump", 4, 0xFF0000FF, 0, -5, 200, 31, 2) })
+        var pump = new BuildPreviewMessage("icons/obj/pipes_n_cables/pipe_item.dmi", "pump", 4, 0xFF0000FF, 0, -5, 200, 31, 2);
+        foreach (BuildPreviewMessage m in new[] { BuildPreviewMessage.None, pump, BuildPreviewMessage.None with { OnEmpty = true }, pump with { OnEmpty = true, X = -490 } })
         {
             Assert.True(Codec.TryDecode(Codec.Encode(m), out BuildPreviewMessage got, out error), error.ToString());
             Assert.Equal(m, got);
@@ -29,7 +31,7 @@ public class ProtocolV70Tests
         foreach (BuildPreviewMessage bad in new[] { good with { Dir = 11 }, good with { X = Limits.MinTile - 1 }, good with { Y = Limits.MaxTile + 1 }, good with { Z = Limits.MaxMapLevels + 1 } })
             Assert.Throws<ProtocolException>(() => Codec.Encode(bad));
         Assert.False(Codec.TryDecode(new byte[] { (byte)MessageId.BuildPreview, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1, 1, 1 }, out BuildPreviewMessage _, out _)); // an empty icon
-        Assert.False(Codec.TryDecode(new byte[] { (byte)MessageId.BuildPreview, 2 }, out BuildPreviewMessage _, out _));
+        Assert.False(Codec.TryDecode(new byte[] { (byte)MessageId.BuildPreview, 4 }, out BuildPreviewMessage _, out _));
     }
 
     [Fact]

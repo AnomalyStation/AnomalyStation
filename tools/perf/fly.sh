@@ -21,6 +21,7 @@
 #   tools/perf/fly.sh --space --legs tall        136 m straight up, across the station up there, down the far side and back 80 m under it,
 #                                                looking at it all the time (3 minutes)
 #   tools/perf/fly.sh --space --legs ruin        from 200 m away to the ruin nearest to the station, over it and back under it (1.5 to 2 minutes)
+#   tools/perf/fly.sh --space --legs build       round a place 1 km from everything where a hut is built meanwhile, a piece every 0.6 s (45 s)
 #
 # Output in DIR: server.log, client.log, fly.tracy (open it in tracy-profiler) and summary.txt (each leg's frame times and the
 # longest frames with their zones).
@@ -34,6 +35,7 @@ ROW=127
 LEG=80
 STILL=false
 SPACE=false
+PIECES=()
 LEGS=short
 GODOT=${GODOT:-godot-mono}
 TRACY_TOOLS=${TRACY_TOOLS:-}
@@ -106,6 +108,22 @@ if [ "$SPACE" = true ]; then
     set -- --camera=first --quality=medium "$@"
     START="tp me 24 14 2002"
     case "$LEGS" in short | tall) START="tp me 24 110 2002" ;; esac
+    if [ "$LEGS" = build ]; then
+        START="tp me -492 92 1950"
+        AT=10
+        piece() { PIECES+=("--dev-after=$AT,spawn $1 $2 $3 1950"); AT=$(awk "BEGIN { print $AT + 0.6 }"); }
+        for x in 482 483 484 485 486; do for y in 98 99 100 101 102; do piece /turf/open/floor/plating -$x $y; done; done
+        for x in 482 483 484 485 486; do piece /turf/closed/wall -$x 98; piece /turf/closed/wall -$x 102; done
+        for y in 99 100 101; do piece /turf/closed/wall -486 $y; done
+        piece /obj/structure/window/reinforced/fulltile -482 99
+        piece /obj/machinery/door/airlock/public/glass -482 100
+        piece /obj/structure/window/reinforced/fulltile -482 101
+        for y in 99 100 101; do piece /turf/open/floor/iron -484 $y; done
+        piece /obj/machinery/light/directional/north -484 101
+        piece /obj/structure/table -485 99
+        piece /obj/machinery/computer/crew -485 101
+        piece /obj/structure/closet/crate -483 99
+    fi
     if [ "$LEGS" = ruin ]; then
         # where the server put the ruins of space, and of those the one nearest to the station's middle: its middle, its level and half its width
         read -r RUIN_X RUIN_Y RUIN_Z RUIN_HALF <<< "$(sed -nE 's/^Successfully placed .* ruin \((-?[0-9]+),(-?[0-9]+),([0-9]+) to (-?[0-9]+),(-?[0-9]+),[0-9]+\).*/\1 \2 \3 \4 \5/p' "$OUT/server.log" |
@@ -127,6 +145,7 @@ if [ "$SPACE" = true ]; then
             round) leg 0 58.5; leg -90 61.8; leg 180 58.5; leg 90 61.8 ;;
             over) KEYS="$KEYS,$END:SPACE+"; at 2; KEYS="$KEYS,$END:SPACE-"; leg -45 83 ;;
             tall) KEYS="$KEYS,$END:yaw=0"; hold 0 SPACE 20; hold -45 D 61.8; hold 0 CTRL 32; hold 45 A 61.8; hold 0 SPACE 12 ;;
+            build) for _ in 1 2; do leg 0 5.5; leg -90 5.5; leg 180 5.5; leg 90 5.5; done ;;
             ruin) leg -90 "$NEAR"; hold 0 SPACE 2; leg -90 "$ACROSS"; hold 0 CTRL 4; leg 90 "$ACROSS"; hold 0 SPACE 2; leg 90 "$NEAR" ;;
             *) echo "unknown leg $l" >&2; exit 2 ;;
         esac
@@ -134,7 +153,7 @@ if [ "$SPACE" = true ]; then
 fi
 # shellcheck disable=SC2086 # GODOT_ARGS is a list of words
 ANOMALY_TRACY="$TRACY_ENV" "$GODOT" ${GODOT_ARGS:-} --path godot --resolution "$SIZE" -- --windowed --connect=127.0.0.1:"$PORT" --name="Fly$(date +%s)x$$" \
-    --token-store="$OUT/token.txt" "$@" "--dev-after=2,god me" "--dev-after=3,$START" "--keys=$KEYS" --quit-after="$(awk "BEGIN { print $END + 14 }")" > "$OUT/client.log" 2>&1
+    --token-store="$OUT/token.txt" "$@" "--dev-after=2,god me" "--dev-after=3,$START" ${PIECES[@]+"${PIECES[@]}"} "--keys=$KEYS" --quit-after="$(awk "BEGIN { print $END + 14 }")" > "$OUT/client.log" 2>&1
 
 if [ -n "$CAPTURE" ]; then
     wait $CAPTURE

@@ -62,6 +62,7 @@ public partial class GameScene
     private string _shotType;
     private Vector2? _gunBlocked;
     private ClickTarget _target;
+    private PickHit _emptyAim; // the empty tile that the thing in hand would build on, none when the crosshair is on something
     private ClickTarget _darkCell; // third person: the cell under the crosshair that the mob cannot see, for a shot only (nothing names it to the player)
     private readonly MouseOwner _mouse = new(); // D282: cursor mode and the pointer
     private bool _throwModeOn;
@@ -620,11 +621,15 @@ public partial class GameScene
             double metres = WorldPicker.Nearest(TileSpace.WorldX(ox), -TileSpace.WorldZ(oy), _session.Camera.EyeHeight + _eyeLift, z, LiftedPick.ForReach(_hit, _feed.Replica, _hitShape), _hitShape, out System.Numerics.Vector3 nearest);
             reach = metres <= _feed.Replica?.Own.HandReach;
             _aimed = double.IsFinite(metres) ? (new Vector3(nearest.X, nearest.Y + TileSpace.WorldY(z), nearest.Z), metres) : null;
-            // D320: the held tool's next build on the aimed tile; the server names the tile, none where a click would not build
-            BuildPreviewMessage preview = _feed.BuildPreview;
-            _buildGhost?.Show(preview, BuildGhostPlacement.Shows(preview, _hit), preview.X, preview.Y, preview.Z, _ghostIcons);
             GunSightMessage gun = _feed.GunSight;
             PickHit point = _spillSurface;
+            // with a thing in hand that builds on empty tiles, a plain left click goes to the one that is outlined
+            BuildPreviewMessage preview = _feed.BuildPreview;
+            _emptyAim = preview.OnEmpty && !_throwModeOn && PreviewModifiers() == ClickModifiers.None && _feed.Replica != null
+                ? _picker.EmptyTile(thirdPerson ? EyeRay(ray, ox, oy, z, point) : ray, exclude, _feed.Replica.Own.HandReach) : default;
+            // D320: the held tool's next build on the aimed tile; the server names the tile, none where a click would not build
+            bool builds = BuildGhostPlacement.Shows(preview, _emptyAim.IsHit ? _emptyAim : _hit);
+            _buildGhost?.Show(builds ? (preview.X, preview.Y, preview.Z) : _emptyAim.IsHit ? (_emptyAim.X, _emptyAim.Y, _emptyAim.Z) : null, builds ? preview : null, _ghostIcons);
             (_shotType, _shotWorld.PickExclude) = (gun.Glass ? ShotLook.BeamPath : null, exclude);
             if (gun.Glass && point.Id != 0 && _feed.Replica?.TryGet(point.Id, out ReplicaEntity pane) == true && ShotLook.IsGlass(pane.TypePath)) // a beam goes on to what is behind it
                 point = ahead ? _shotPicker.PickAhead(ray, exclude, lead) : _shotPicker.PickOrCell(ray, exclude, lead);
@@ -639,11 +644,12 @@ public partial class GameScene
             _aim = null;
             _darkCell = default;
             _throwRay = null;
-            _buildGhost?.Show(null, false, 0, 0, 0, null);
+            _emptyAim = default;
+            _buildGhost?.Show(null, null, null);
         }
         if (_session.MouseHeld != ClickButton.None)
             _session.MouseDrag(ClickTarget.Of(_hit), HeldModifiers(), _aim, now); // version 34: the held button's aim (tg's full auto follows it)
-        _target = ClickTarget.Of(_hit);
+        _target = ClickTarget.Of(_emptyAim.IsHit ? _emptyAim : _hit);
         _targetUnderCrosshair = _hit.Kind == TargetKind.Entity ? _hit.Id : 0;
         // The hover: a thing or a cell under the crosshair (tg's screentip names a turf too: its hints carry the wall's or floor's name; while
         // throwing, a cell's hint is the throw).
@@ -706,7 +712,7 @@ public partial class GameScene
         // Version 17: while dragging in cursor mode, the world thing under the pointer (where the drag would land) is outlined.
         PickShape dragShape = null;
         PickHit dragOver = _drag.Dragging && camera != null ? PointerWorldPick(camera, out dragShape) : default;
-        if (aiming && (_hit.Kind is TargetKind.Turf or TargetKind.Ceiling ? _options.HighlightTile : _hit.Kind == TargetKind.Entity && _options.HighlightThing))
+        if (aiming && !_emptyAim.IsHit && (_hit.Kind is TargetKind.Turf or TargetKind.Ceiling ? _options.HighlightTile : _hit.Kind == TargetKind.Entity && _options.HighlightThing))
             _highlight.Show(_hit, _hitShape, camera.GlobalTransform.Basis, now);
         else if (dragOver.Kind == TargetKind.Entity && !PointerHud().IsSet)
             _highlight.Show(dragOver, dragShape, camera.GlobalTransform.Basis, now);
@@ -1040,7 +1046,7 @@ public partial class GameScene
                 AimedAtWorld(); // DV2040: a gun fires along the crosshair into the dark too
             return;
         }
-        SendClick(_target, button, modifiers, carryShortcut: carryShortcut);
+        SendClick(button == ClickButton.Left ? _target : ClickTarget.Of(_hit), button, modifiers, carryShortcut: carryShortcut); // (an RCD's right click takes down the wall aimed at)
     }
 
     private bool OrbitZoomable(bool shift) => _rig.Mode == CameraMode.Orbit && !shift
@@ -1703,7 +1709,7 @@ public partial class GameScene
 
     private void BeginSecondary(MouseButton button, ClickModifiers modifiers)
     {
-        _rightTarget = _target;
+        _rightTarget = ClickTarget.Of(_hit);
         _rightModifiers = modifiers;
         _secondaryButton = button;
         _worldSource = _options.InventoryList ? WorldMenuSource.Capture(_feed.Replica, _rightTarget) : default;

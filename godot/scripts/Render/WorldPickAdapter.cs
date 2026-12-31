@@ -93,6 +93,8 @@ public sealed class WorldPickAdapter : IPickWorld
     public bool FloorHidden(int x, int y, int z) => _map.FloorHidden(x, y, z);
 
     public bool LevelAbove(int x, int y, int z) => (PickTopLevel == 0 || z < PickTopLevel) && _map.LevelAbove(z);
+
+    public bool IsEmpty(int x, int y, int z) => _map.IsEmptyAt(x, y, z);
 }
 
 /// <summary>

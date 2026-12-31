@@ -81,7 +81,8 @@ station's centre instead of flying.
 `tools/perf/fly.sh --space` is the flight in space: MetaStation Tall, the client's code compiled as in a release, along the
 station's hull, round its corner and in over the roof (75 s; `--legs round,over` is the long one, once round the hull and across
 the whole roof, five and a half minutes; `--legs tall` goes 136 m up, across the station up there and back 80 m under it, three
-minutes). Its `summary.txt` holds the frame times, the hitches (a
+minutes; `--legs ruin` to the ruin nearest to the station and round it, two minutes; `--legs build` round a place 1 km out where a
+hut is built meanwhile). Its `summary.txt` holds the frame times, the hitches (a
 frame of more than 33 ms that takes over twice as long as those around it) and whether the flight kept to the limits: no frame
 over 50 ms, at most 5 hitches a minute, no correction of the prediction. For the server's side fly bots round the station:
 `Anomaly.Tools.Bots --bots 100 --behaviour mixed --flying 20` against a server with dev commands.

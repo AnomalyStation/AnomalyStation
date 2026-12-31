@@ -335,7 +335,8 @@ public static class ProtocolVersion
     /// Version 146 (docs/ai/specs/protocol.md section 150; no new messages): the air flow of a cell (<see cref="Airflow"/>) goes any way, not one of six, in two bytes.
     /// Version 147 (docs/ai/specs/protocol.md section 151; MessagesV147.cs): the dev menu's drawing of the blocks the server keeps, <see cref="ActionKind.DevBlockProbe"/> and
     /// <see cref="DevBlockReport"/>.
-    public const ushort Current = 147;
+    /// Version 148 (docs/ai/specs/protocol.md section 152; no new messages): <see cref="BuildPreviewMessage.OnEmpty"/>, whether the thing in hand builds on empty tiles.
+    public const ushort Current = 148;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;
