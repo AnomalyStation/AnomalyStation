@@ -16,7 +16,6 @@
   "items": {
     "/obj/item/clothing/head/helmet/space": "helmet",
     "/obj/item/clothing/head/helmet/space/beret": "none",
-    "/obj/item/clothing/head/helmet/space/pirate": "none",
     "/obj/item/clothing/head/helmet/space/santahat": "none",
     "/obj/item/clothing/head/mod": "helmet"
   }
