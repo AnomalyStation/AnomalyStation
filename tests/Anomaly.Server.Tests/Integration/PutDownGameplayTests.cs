@@ -7,6 +7,8 @@ using Anomaly.Net;
 using Anomaly.Protocol;
 using Anomaly.Server.Tests.M3Maps.R4;
 using static Anomaly.Core.Tg.Builtins;
+using static Anomaly.Core.Tg.Defines;
+using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Server.Tests.Integration;
 
@@ -115,6 +117,54 @@ public class PutDownGameplayTests
         {
             Assert.Null(r.Mob.get_active_held_item());
             Assert.Same(locate(2, 4, 2), r.Wrench.loc); // tg's drop
+        }
+    }
+
+    [Fact]
+    public void ASurgicalToolOverAPatientIsDroppedAndOnlyAClickOperates()
+    {
+        obj_structure_table_optable table = null;
+        mob_living_carbon_human patient = null;
+        obj_item_scalpel scalpel = null;
+        using var r = new Room(15, w =>
+        {
+            table = Dm.@new<obj_structure_table_optable>((turf)locate(3, 4, 2));
+            patient = Dm.@new<mob_living_carbon_human>(table.loc);
+            Waiting.NoSleep(table.buckle_mob(patient, force: Dm.TRUE));
+        });
+        var texts = new List<string>();
+        r.Alice.Client.ServerTextReceived += t => texts.Add(t.Html);
+        obj_item_bodypart chest;
+        using (r.W.World.Enter())
+        {
+            Assert.Same(patient, table.patient);
+            Assert.True(HAS_TRAIT(patient, TRAIT_READY_TO_OPERATE));
+            chest = (obj_item_bodypart)patient.get_bodypart(BODY_ZONE_CHEST);
+            qdel(r.Wrench);
+            scalpel = Dm.@new<obj_item_scalpel>(r.Mob.loc);
+            Assert.True(Dm.truthy(Waiting.NoSleep(r.Mob.put_in_active_hand(scalpel))));
+        }
+
+        ShotAim aim = r.AimAt(3, 4, FlightSeam.TableTopPixels / 16.0);
+        Assert.True(r.Alice.Session.PutDown(new ClickTarget(TargetKind.Entity, patient.dm_id, 0, 0, 0, 16, 16), aim));
+        r.W.Run(100); // longer than the incision takes
+        using (r.W.World.Enter())
+        {
+            Assert.Null(r.Mob.get_active_held_item());
+            Assert.Same(locate(2, 4, 2), scalpel.loc); // tg's drop, at the feet
+            Assert.DoesNotContain(texts, t => t.Contains("You begin to"));
+            Assert.False(LIMB_HAS_SURGERY_STATE(chest, SURGERY_SKIN_CUT));
+            Assert.Equal(0f, Dm.num(patient.get_brute_loss()));
+            Assert.True(Dm.truthy(Waiting.NoSleep(r.Mob.put_in_active_hand(scalpel))));
+        }
+
+        // tg's table_place_act: a click on the table with the same tool operates on its patient
+        Assert.True(r.Alice.Session.Click(new ClickTarget(TargetKind.Entity, table.dm_id, 0, 0, 0, 16, 16, AimZone.Chest), ClickButton.Left, ClickModifiers.None, aim));
+        r.W.Run(100);
+        using (r.W.World.Enter())
+        {
+            Assert.Same(scalpel, r.Mob.get_active_held_item());
+            Assert.True(LIMB_HAS_SURGERY_STATE(chest, SURGERY_SKIN_CUT), string.Join(" | ", texts));
         }
     }
 }

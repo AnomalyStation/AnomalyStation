@@ -48,7 +48,9 @@ public static partial class ClientSeam
             && TryReadAim(modifiers, out double east, out double north, out double up, out double yaw, out double pitch) && Dm.truthy(await spot.Adjacent(user)))
         {
             obj_structure_table table = Dm.locate<obj_structure_table>(spot);
-            if (table != null && !Dm.truthy(table.is_flipped))
+            // tables_racks.dm:1032: an operating table takes no surgical tool while a patient is on it, a click there operates; the drop key only drops
+            bool operates = table is obj_structure_table_optable { patient: not null } && Dm.truthy(Dm.bitand(item.item_flags, SURGICAL_TOOL));
+            if (table != null && !Dm.truthy(table.is_flipped) && !operates)
             {
                 // tg's placing on a table, its click's pixel the crosshair's point on the top
                 (int ox, int oy) = PixelOffsetOn(spot, east, north, up, yaw, pitch, FlightSeam.TableTopPixels);
