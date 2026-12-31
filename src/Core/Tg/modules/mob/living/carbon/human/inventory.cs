@@ -625,6 +625,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
             if (!QDELETED(this))
                 await update_suit_storage();
         }
+        EyeCover.Refresh(this); // DEVIATION(DV1765): the slot is empty only now, after the coverage was refreshed
         return dot;
     }
 

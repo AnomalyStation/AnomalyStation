@@ -1080,6 +1080,12 @@ public sealed class PlayOptions
     /// <summary>The minimap's area codes and hover text, per cent of their size (50 to 400; Settings > Sizes): in a small window they shrink with the panel (a player's report, 2026-11-14).</summary>
     public int MinimapTextPercent { get; set; } = 100;
 
+    /// <summary>The navigation compass of the helmets that have one (<see cref="NavCompass"/>).</summary>
+    public bool Compass { get; set; } = true;
+
+    /// <summary>The compass's size before HUD scaling, 50 to 300 per cent of <see cref="NavCompass.BaseSide"/>.</summary>
+    public int CompassSizePercent { get; set; } = 100;
+
     /// <summary>D138: the FPS and the connection's numbers at the top right (F4, the dev menu's View tab); on by default (the owner, 2026-10-18).</summary>
     public bool ShowStats { get; set; } = true;
 
@@ -2027,6 +2033,8 @@ public sealed class PlayOptions
         sb.Append("minimap_zoom=").Append(MinimapZoomPercent.ToString(c)).Append('\n');
         sb.Append("minimap_size=").Append(MinimapSizePercent.ToString(c)).Append('\n');
         sb.Append("minimap_text=").Append(MinimapTextPercent.ToString(c)).Append('\n');
+        sb.Append("compass=").Append(Compass ? "true" : "false").Append('\n');
+        sb.Append("compass_size=").Append(CompassSizePercent.ToString(c)).Append('\n');
         sb.Append("highlight_tile=").Append(HighlightTile ? "true" : "false").Append('\n');
         sb.Append("highlight_thing=").Append(HighlightThing ? "true" : "false").Append('\n');
         sb.Append("target_hologram_scope=").Append(TargetHologram.ToString().ToLowerInvariant()).Append('\n');
@@ -2261,6 +2269,16 @@ public sealed class PlayOptions
                     return true;
                 }
                 problem = "expected 50 to 400";
+                return false;
+            case "compass":
+                return TryBool(value, v => Compass = v, out problem);
+            case "compass_size":
+                if (int.TryParse(value, NumberStyles.None, c, out int compassSize) && compassSize >= 50 && compassSize <= 300)
+                {
+                    CompassSizePercent = compassSize;
+                    return true;
+                }
+                problem = "expected 50 to 300";
                 return false;
             case "highlight_tile":
                 return TryBool(value, v => HighlightTile = v, out problem);

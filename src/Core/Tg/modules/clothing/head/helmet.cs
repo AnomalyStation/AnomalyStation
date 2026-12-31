@@ -105,6 +105,7 @@ public partial class obj_item_clothing_head_helmet_sec : obj_item_clothing_head_
             Dm.combine(ref flags_cover, HEADCOVERSEYES);
             playsound(this, SFX_VISOR_UP, 20, TRUE, -1);
         }
+        EyeCover.Refresh(loc as mob_living_carbon); // DEVIATION(DV1765)
         update_appearance();
         return CLICK_ACTION_SUCCESS;
     }

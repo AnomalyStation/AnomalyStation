@@ -9,6 +9,7 @@ crosshair-tooltips-minimap-text-and-dev = Crosshair, tooltips, minimap text and 
 crosshair-size = Crosshair size
 tooltip-beside-the-cursor = Tooltip beside the cursor
 minimap-text-size = Minimap text size
+compass-size = Helmet compass size
 dev-windows-scale = Dev windows scale
 developer-window-size = Developer window size →
 status-and-indicators = Status and indicators

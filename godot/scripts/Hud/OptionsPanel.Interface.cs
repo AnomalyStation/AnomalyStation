@@ -73,6 +73,7 @@ public partial class OptionsPanel
         details.AddChild(BaseSlider(Tx.tooltip_beside_the_cursor.Text, PlayOptions.MinPartScale, PlayOptions.MaxPartScale, 5,
             () => options.TipScalePercent, v => options.TipScalePercent = v, "%"));
         details.AddChild(BaseSlider(Tx.minimap_text_size.Text, 50, 400, 10, () => options.MinimapTextPercent, v => options.MinimapTextPercent = v, "%"));
+        details.AddChild(BaseSlider(Tx.compass_size.Text, 50, 300, 10, () => options.CompassSizePercent, v => options.CompassSizePercent = v, "%"));
         var developer = BaseSlider(Tx.dev_windows_scale.Text, 50, 400, 10, () => options.DevUiScalePercent, v => options.DevUiScalePercent = v, "%");
         details.AddChild(developer);
         _developerSizeLink = SizeLink(Tx.developer_window_size.Text, expand, developer);

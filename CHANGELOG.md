@@ -7,6 +7,11 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Added
+
+- Space helmets and sealed MODsuit helmets show their rim around the first-person view; it slides down when put on and up when taken off.
+- Those helmets have a 3D compass: where you look, where you move and how fast. Its size is in the settings; drag it to move it.
+
 ### Fixed
 
 - Wall lamps no longer shine through their wall as bright circles on the floor and ceiling behind it on low graphics.
