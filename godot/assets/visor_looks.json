@@ -1,0 +1,23 @@
+{
+  // What the first-person view looks like through a thing worn over the eyes (a helmet, a mask, glasses).
+  // docs/guides/visor-looks.md explains this file.
+  //
+  // "looks": each look's name and:
+  //   "picture": a picture in assets/ui/visors, transparent where one sees through.
+  //   "size": how large the picture is, in screens: 2 leaves half a screen of it beyond each edge.
+  //   "on", "off": how it comes and goes: "slide_down", "slide_up", "fade" or "none".
+  //   "seconds": how long that takes.
+  //   "compass": true shows the navigation compass while the thing is worn.
+  "looks": {
+    "helmet": { "picture": "helmet.png", "size": 2, "on": "slide_down", "off": "slide_up", "seconds": 0.75, "compass": true }
+  },
+  // "items": which look an item has, by its type path. A subtype has its nearest listed parent's look; "none" gives it none.
+  // A MODsuit helmet's path ends with the suit's skin: /obj/item/clothing/head/mod/engineering.
+  "items": {
+    "/obj/item/clothing/head/helmet/space": "helmet",
+    "/obj/item/clothing/head/helmet/space/beret": "none",
+    "/obj/item/clothing/head/helmet/space/pirate": "none",
+    "/obj/item/clothing/head/helmet/space/santahat": "none",
+    "/obj/item/clothing/head/mod": "helmet"
+  }
+}

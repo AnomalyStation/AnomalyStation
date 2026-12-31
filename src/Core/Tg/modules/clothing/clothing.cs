@@ -929,6 +929,7 @@ public partial class obj_item_clothing : obj_item
         if (Dm.truthy(_listen_lookup?[COMSIG_CLOTHING_VISOR_TOGGLE]))
             _SendSignal(COMSIG_CLOTHING_VISOR_TOGGLE, Dm.list(this, up));
         update_appearance(); //most of the time the sprite changes
+        EyeCover.Refresh(loc as mob_living_carbon); // DEVIATION(DV1765)
     }
 
     // tg: code/modules/clothing/clothing.dm:603

@@ -136,6 +136,7 @@ public partial class OptionsPanel
         details.AddChild(HudSwitch(Tx.show_chat.Text, () => hud.ShowChat, shown => hud.ShowChat = shown));
         details.AddChild(Tip(Check(Tx.show_minimap.Text, options.Minimap, v => options.Minimap = v),
             Tx.drag_the_map_to_look_around_drag.Text));
+        details.AddChild(Tip(Check(Tx.show_compass.Text, options.Compass, v => options.Compass = v), Tx.space_helmets_have_a_compass.Text));
         details.AddChild(PageLink(Tx.chat.Text, Tx.chat_placement_and_highlights.Text));
         AddInteractionRows(Group(ui, "hud.interaction", Tx.menus_and_interaction.Text, true), options);
         var dock = new VBoxContainer();

@@ -21,6 +21,8 @@ tooltip-beside-the-cursor = Подсказка у курсора
 # machine draft
 minimap-text-size = Размер текста миникарты
 # machine draft
+compass-size = Размер компаса шлема
+# machine draft
 dev-windows-scale = Масштаб окон разработчика
 # machine draft
 developer-window-size = Размер окон разработчика →

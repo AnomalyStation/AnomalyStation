@@ -255,6 +255,8 @@ public partial class GameScene : Node3D
     private PlayOptions _options;
     private HudLayer _hudLayer;
     private ScreenEffectsOverlay _screenEffects; // D290
+    private VisorOverlay _visor; // the view through a worn helmet, mask or glasses
+    private CompassPanel _compass;
     private Hud.BodyMarker _bodyMarker; // DV54: where a ghost's body lies (protocol version 23)
     private Render.MesonLayer _mesonLayer; // protocol version 31: the turfs of SEE_TURFS (the mesons) through the walls
     private (float R, float G, float B) _lightFloor;
@@ -528,6 +530,8 @@ public partial class GameScene : Node3D
         AddChild(effects);
         _screenEffects = new ScreenEffectsOverlay();
         effects.AddChild(_screenEffects);
+        _visor = new VisorOverlay();
+        effects.AddChild(_visor);
         _hudLayer = new HudLayer { Name = "HealthHud", Layer = 2 };
         AddChild(_hudLayer);
         MenuStyle.StyleLayer(_hudLayer);
@@ -582,6 +586,9 @@ public partial class GameScene : Node3D
         // the size the panel gives itself there (MinimapPanel.Follow), for the stat panel's first place under it
         float minimapSide = MinimapPanel.Side * _options.MinimapSizePercent / 100f * screen.Y / 1080f;
         _minimapFirstPlace = new HudRect(0.25f * tile, MinimapTop * tile, minimapSide, minimapSide);
+        _compass = new CompassPanel();
+        ui.AddChild(_compass);
+        _compass.Bind(_options, new WindowChrome(_compass, "compass", _options, SaveOptions));
         _minimapWindow = new MinimapWindow();
         _minimapWindow.Bind(ui, _options, SaveOptions);
         _minimapWindow.Icons = _ghostIcons; // tg's sprites (null until the icons are loaded, which set it then)
@@ -1200,6 +1207,16 @@ public partial class GameScene : Node3D
         float windowScale = PixelFontGrid.Snap(_options.WindowScaleFor(GetViewport().GetVisibleRect().Size.Y));
         SyncLobbyChat();
         _screenEffects?.Update(InLobby ? null : _feed.Replica, _options.FullscreenStrength, (float)delta);
+        Vector2 screenSize = GetViewport().GetVisibleRect().Size;
+        // beside the docked HUD's bar the visor reaches the view's further edge, evenly on both sides of the crosshair
+        var viewArea = new Rect2(Vector2.Zero, screenSize);
+        if (_hudLayer.Dock is DockedLayout docked)
+        {
+            float half = Math.Max(docked.ViewMiddleX - docked.World.Left, docked.World.Right - docked.ViewMiddleX);
+            viewArea = new Rect2(docked.ViewMiddleX - half, 0f, 2f * half, screenSize.Y);
+        }
+        _visor?.Update(InLobby ? null : _feed.Replica, _rig.Mode == CameraMode.FirstPerson && !observing && !EditorOn, viewArea, _rig.Yaw, _rig.Pitch, _options.HeadBob,
+            _options.FullscreenStrength, (float)delta);
         if (_tguiHost != null)
             _tguiHost.Opacity = _options.WindowOpacity;
         using (Dev.FrameProbe.Scope("GameScene/tgui.Update"))
@@ -1271,6 +1288,7 @@ public partial class GameScene : Node3D
         // Use this frame's rectangles for both display and input, including during a live pane drag.
         _minimap.Docked = _hudLayer.Dock is DockedLayout dock ? new Rect2(dock.Minimap.Left, dock.Minimap.Top, dock.Minimap.Width, dock.Minimap.Height) : null;
         _minimap.Follow(_feed, hasOwn, pose.Z, pose.X, pose.Y, _rig.Yaw, _minimapMobs ? _feed.MinimapMobs : null);
+        _compass.Follow(hasOwn ? own : 0, pose.X, pose.Y, pose.Z, _rig.Yaw, _rig.Pitch, _visor.Compass, CompassCorner(), (float)delta);
         _minimapWindow.Follow(_feed); // version 113: tg's minimap display, while the own mob has one open
         UpdateChatWindow(windowScale);
         _session.HandsNow(_hudLayer.ActiveHand, _hudLayer.HeldItem, _hudLayer.CombatOn); // a new held item or combat mode: fresh hints without a new look
@@ -1922,6 +1940,18 @@ public partial class GameScene : Node3D
     // prediction, the player and the server's last text.
     private RenderPose _statsPose;
     private bool _statsHasOwn;
+
+    // the compass's first place: the view's top right, under the version, the ping and the numbers where these stand in the view
+    private Vector2 CompassCorner()
+    {
+        Vector2 view = GetViewport().GetVisibleRect().Size;
+        HudMetrics metrics = _options.HudMetricsAt(view.X, view.Y);
+        float top = UiTokens.TopRoom(metrics), margin = UiTokens.ScreenMargin * UiTokens.HudUnit(metrics);
+        if (_hudLayer.Dock is not DockedLayout dock)
+            return new Vector2(view.X - 48f * metrics.TextScale, Math.Max(top, _statsCorner.Bottom + margin)); // left of the alerts' column, as the numbers
+        bool numbersInView = _statsCorner.RightEdge > dock.World.Left && _statsCorner.RightEdge <= dock.World.Right;
+        return new Vector2(dock.World.Right - margin, numbersInView ? Math.Max(top, _statsCorner.Bottom + margin) : top);
+    }
 
     // D138: the debug HUD key's (F3) corner, drawn by the game's UI: the FPS, then the server's numbers as this client sees them.
     private void UpdateStatsCorner()

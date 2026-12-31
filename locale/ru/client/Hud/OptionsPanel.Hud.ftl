@@ -81,6 +81,10 @@ show-minimap = Показывать миникарту
 # machine draft
 drag-the-map-to-look-around-drag = Перетаскивайте карту, чтобы осмотреться, край, чтобы переместить её, и колесо для масштаба.
 # machine draft
+show-compass = Показывать компас шлема
+# machine draft
+space-helmets-have-a-compass = Космические шлемы показывают, куда вы смотрите, куда движетесь и с какой скоростью. В режиме курсора компас можно перетащить.
+# machine draft
 chat = Чат
 # machine draft
 chat-placement-and-highlights = Размещение чата и подсветка →

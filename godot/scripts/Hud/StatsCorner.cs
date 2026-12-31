@@ -36,6 +36,11 @@ public partial class StatsCorner : Control
     /// <summary>DV790: where the readout's lines must end, screen pixels from the top (the docked Info band's bottom edge): a line that would pass it is not drawn; 0: no bound.</summary>
     public float BottomEdge { get; set; }
 
+    /// <summary>Where the last drawn text ended, screen pixels from the top; 0 while hidden.</summary>
+    public float Bottom => Visible ? _bottom : 0f;
+
+    private float _bottom;
+
     private int Px(float px) => Math.Max(1, (int)Math.Round(px * TextScale));
 
     public override void _Ready()
@@ -94,5 +99,6 @@ public partial class StatsCorner : Control
             DrawString(font, at, line, HorizontalAlignment.Left, -1, lineSize, new Color(0.85f, 0.95f, 0.85f));
             y += lineHeight;
         }
+        _bottom = y - font.GetAscent(fontSize);
     }
 }

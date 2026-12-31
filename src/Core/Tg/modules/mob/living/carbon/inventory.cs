@@ -173,6 +173,7 @@ public partial class mob_living_carbon : mob_living
         Dm.combine(ref covered_slots, Dm.bitor(item.flags_inv, item.transparent_protection));
         if (pre_coverage != obscured_slots)
             await item_coverage_changed(Dm.bitand(obscured_slots, Dm.bitnot(pre_coverage)), Dm.bitand(pre_coverage, Dm.bitnot(obscured_slots)));
+        EyeCover.Refresh(this); // DEVIATION(DV1765)
     }
 
     /**
@@ -577,6 +578,7 @@ public partial class mob_living_carbon : mob_living
 
         if (pre_coverage != obscured_slots)
             Waiting.NoSleep(item_coverage_changed(Dm.bitand(obscured_slots, Dm.bitnot(pre_coverage)), Dm.bitand(pre_coverage, Dm.bitnot(obscured_slots))));
+        EyeCover.Refresh(this); // DEVIATION(DV1765)
     }
 
     // tg: code/modules/mob/living/carbon/inventory.dm:379
