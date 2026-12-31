@@ -250,6 +250,80 @@ public class WaySearchTests
         Assert.True(Finds());
     }
 
+    // The same things elsewhere.
+    private sealed class Moved(ICollisionView view, int east, int north, int up) : ICollisionView
+    {
+        public int LevelHeight => view.LevelHeight;
+        public bool IsSolid(int x, int y, int z) => view.IsSolid(x - east, y - north, z - up);
+        public bool IsOutsideMap(int x, int y, int z) => view.IsOutsideMap(x - east, y - north, z - up);
+        public WalkTile ShapeAt(int x, int y, int z) => view.ShapeAt(x - east, y - north, z - up);
+        public bool IsLinkedBelow(int z) => view.IsLinkedBelow(z - up);
+        public TileEdges EdgesOf(int x, int y, int z) => view.EdgesOf(x - east, y - north, z - up);
+
+        // (a way leads past everything that stands still, and not past bodies)
+        public void GatherCapsules(int x, int y, int z, int range, long exclude, List<CapsuleObstacle> into)
+        {
+        }
+    }
+
+    [Theory]
+    [InlineData(-300, -7, 0)]
+    [InlineData(-16_383, 16_360, 4_000)]
+    [InlineData(5_000, -9, 16_380)]
+    public void FarOffTheWaysAreTheSame(int east, int north, int up)
+    {
+        int found = 0;
+        for (int seed = 0; seed < 12; seed++)
+        {
+            LevelsView view = Clutter(seed);
+            view[2, 2, 1] = view[2, 2, 3] = view[18, 18, 1] = view[10, 10, 1] = WalkTile.Empty;
+            view[10, 10, 2] = view[10, 10, 3] = new WalkTile([], open: true);
+            // one flies up through the holes, the other jumps down
+            bool flies = seed % 2 == 0;
+            (int from, int to) = flies ? (1, 3) : (3, 1);
+            view[18, 18, to] = WalkTile.Empty;
+            var who = new Walker { Flies = flies, Drops = true };
+            WaySearch near = Search(view, who, At(2, 2, from), To(18, 18, to)), far = Search(new Moved(view, east, north, up), who, At(2 + east, 2 + north, from + up), To(18 + east, 18 + north, to + up));
+            Assert.Equal((near.Found, near.Visited), (far.Found, far.Visited));
+            Assert.Equal(near.Way.Select(p => p with { X = p.X + east * T, Y = p.Y + north * T, Z = p.Z + up }), far.Way);
+            found += far.Found ? 1 : 0;
+        }
+        Assert.InRange(found, 6, 12);
+    }
+
+    [Fact]
+    public void WhatIsBuiltInOpenSpaceIsSeenAtOnceAndWhatWasThereIsForgotten()
+    {
+        var view = new LevelsView();
+        for (int z = 1; z <= 3; z++)
+            for (int y = 1; y <= 20; y++)
+                for (int x = 1; x <= 20; x++)
+                    view.Space(x, y, z);
+        var grid = new WayGrid(view);
+        List<WayPoint> Way()
+        {
+            var search = new WaySearch(grid, new Walker { Flies = true }, At(6, 4, 2), 0, To(10, 4, 2), 100 * T, 100_000);
+            int budget = int.MaxValue;
+            search.Go(ref budget);
+            Assert.True(search.Found);
+            return search.Way;
+        }
+        Assert.All(Way(), p => Assert.Equal(4 * T, p.Y)); // straight
+        for (int y = 1; y <= 8; y++)
+            for (int z = 1; z <= 3; z++)
+                view.Wall(8, y, z);
+        Assert.Contains(Way(), p => MotionMath.TileOf(p.Y) > 8); // round the end of the wall
+        // a gap in it, half a tile wide, whose sides are kept with the places beside them
+        view[8, 4, 2] = new WalkTile([], through: true);
+        view.Box(8, 4, 2, T, south: 0);
+        grid.Forget(8, 4, 2);
+        Assert.DoesNotContain(Way(), p => MotionMath.TileOf(p.Y) > 8);
+        // the box goes, and nothing is left there
+        view[8, 4, 2] = new WalkTile([], through: true);
+        grid.Forget(8, 4, 2);
+        Assert.All(Way(), p => Assert.Equal(4 * T, p.Y));
+    }
+
     // A room full of things of all sizes, some of them on one tile, with walls, stairs and holes on three levels.
     private static LevelsView Clutter(int seed, int walls = 10, int things = 25)
     {

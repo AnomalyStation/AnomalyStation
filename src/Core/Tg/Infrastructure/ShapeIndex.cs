@@ -82,7 +82,7 @@ public sealed class ShapeIndex
     /// <summary>What is in the way of bodies on a tile, and whose it is: a box's <see cref="WalkBox.Thing"/> n is the n-th of the things.</summary>
     public sealed record Ground(WalkTile Boxes, IReadOnlyList<atom_movable> Things)
     {
-        public static readonly Ground Empty = new(WalkTile.Empty, []), Wall = new(WalkTile.Wall, []), Space = new(new WalkTile([], through: true), []);
+        public static readonly Ground Empty = new(WalkTile.Empty, []), Wall = new(WalkTile.Wall, []), Space = new(WalkTile.Space, []);
     }
 
     private static IReadOnlyList<Solid> Nothing => [];
@@ -112,7 +112,7 @@ public sealed class ShapeIndex
         _around = AtomShapes.Around(world);
         CeilingSystem.Of(world).Changed += (x, y, z) =>
         {
-            if (_hints != null && MapView.TurfAt(_world, x, y, z + 1) is turf_open_space)
+            if (_hints != null && MapView.Ask(_world, x, y, z + 1) is turf_open_space)
                 Reopen((x, y, z)); // (the roof under open space)
         };
     }
@@ -186,7 +186,7 @@ public sealed class ShapeIndex
     /// <summary>What is in the way of bodies on a tile, without the loose things (<see cref="Loose"/>).</summary>
     public Ground WalkAt(int x, int y, int z)
     {
-        if (MapView.TurfAt(_world, x, y, z) is not { } cell || Dm.truthy(cell.density))
+        if (MapView.Ask(_world, x, y, z) is not { } cell || Dm.truthy(cell.density))
             return Ground.Wall;
         IReadOnlyList<Solid> there = At(x, y, z);
         if (there.Count == 0 && cell is not turf_open_openspace)
@@ -202,18 +202,20 @@ public sealed class ShapeIndex
 
     // Whether one who comes onto the tile falls to the level below (tg's can_z_move down: zPassOut of the one tile, zPassIn of the other).
     private bool IsHole(turf cell, int x, int y, int z)
-        => cell is turf_open_openspace && !Dm.truthy(cell.force_no_gravity) && LinkedBelow(z) && MapView.TurfAt(_world, x, y, z - 1) is turf_open below
+        => cell is turf_open_openspace && !Dm.truthy(cell.force_no_gravity) && LinkedBelow(z) && MapView.Ask(_world, x, y, z - 1) is turf_open below
             && !Holds(cell, Defines.BLOCK_Z_OUT_DOWN) && !Holds(below, Defines.BLOCK_Z_IN_DOWN);
 
     // Whether one who flies gets through the tile to the level below, and back up: tg's zPassOut of the one tile and zPassIn of the other, both ways at once.
     private bool IsThrough(turf cell, int x, int y, int z)
-        => cell is turf_open_openspace or turf_open_space && LinkedBelow(z) && MapView.TurfAt(_world, x, y, z - 1) is turf_open below
-            && (cell is turf_open_openspace or turf_open_space_openspace || !Roofed(_world, below))
+        => cell is turf_open_openspace or turf_open_space && LinkedBelow(z) && MapView.Ask(_world, x, y, z - 1) is turf_open below
+            && (cell is turf_open_openspace or turf_open_space_openspace || !Roofed(_world, below, x, y, z - 1))
             && !Holds(cell, Defines.BLOCK_Z_OUT_DOWN | Defines.BLOCK_Z_IN_UP) && !Holds(below, Defines.BLOCK_Z_IN_DOWN | Defines.BLOCK_Z_OUT_UP);
 
     /// <summary>Whether a turf under plain space has a roof over it (a room of the station), which keeps the levels apart. Space has none.</summary>
-    internal static bool Roofed(World world, turf below)
-        => below is not turf_open_space && CeilingSystem.Of(world) is not { Initialized: true } || CeilingSystem.Of(world).At((int)below.x, (int)below.y, (int)below.z).Exists;
+    internal static bool Roofed(World world, turf below) => Roofed(world, below, (int)below.x, (int)below.y, (int)below.z);
+
+    private static bool Roofed(World world, turf below, int x, int y, int z)
+        => below is not turf_open_space && CeilingSystem.Of(world) is not { Initialized: true } || CeilingSystem.Of(world).At(x, y, z).Exists;
 
     internal static bool Holds(turf cell, int flag)
     {
@@ -261,7 +263,7 @@ public sealed class ShapeIndex
         Solid now = Find(door), then = Shape(door, AtomShapes.ProbeOf(_world), shut ? 1f : 0f);
         foreach ((int x, int y, int z) in (now?.Tiles ?? []).Union(then?.Tiles ?? []))
         {
-            if (MapView.TurfAt(_world, x, y, z) is not { } cell || Dm.truthy(cell.density))
+            if (MapView.Ask(_world, x, y, z) is not { } cell || Dm.truthy(cell.density))
                 continue;
             List<Solid> there = At(x, y, z).Where(s => s.Thing != door).ToList();
             if (then != null)
@@ -422,7 +424,7 @@ public sealed class ShapeIndex
     private void Reopen((int X, int Y, int Z) tile)
     {
         for (int z = tile.Z; z <= tile.Z + 1; z++)
-            if (MapView.TurfAt(_world, tile.X, tile.Y, z) != null)
+            if (MapView.Ask(_world, tile.X, tile.Y, z) != null)
             {
                 _grounds.Remove((tile.X, tile.Y, z));
                 Reshape((tile.X, tile.Y, z));
@@ -635,7 +637,7 @@ public sealed class ShapeIndex
         if (stairs.terminator_mode != obj_structure_stairs.STAIR_TERMINATOR_AUTOMATIC)
             return stairs.terminator_mode == obj_structure_stairs.STAIR_TERMINATOR_YES ? dir : (byte)0;
         (int nx, int ny) = TileFaces.Neighbour((int)on.x, (int)on.y, dir);
-        if (MapView.TurfAt(_world, nx, ny, (int)on.z) is not { } next)
+        if (MapView.Ask(_world, nx, ny, (int)on.z) is not { } next)
             return 0;
         foreach (atom thing in next.dm_held)
             if (thing is obj_structure_stairs more && (byte)Dm.num(more.dir) == dir)

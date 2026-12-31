@@ -63,6 +63,8 @@ public static partial class LocomotionSeam
         public bool MayEnter(int x, int y, int z)
         {
             turf cell = MapView.TurfAt(world, x, y, z);
+            if (cell == null)
+                return MapView.IsUnmade(world, x, y, z); // (nothing is there, and space is safe to cross)
             if (!IsSafe(c.Mob, cell) || ReferenceEquals(cell, Loop?.avoid))
                 return false;
             foreach (atom thing in cell.dm_held)
@@ -171,7 +173,7 @@ public static partial class LocomotionSeam
                 if (IS_EVLOGGING() || search.Found && Dm.truthy(loop?._listen_lookup?[COMSIG_MOVELOOP_JPS_FINISHED_PATHING]))
                     tiles = TilesOf(world, WhoOf(world, seam, c), from, height, search.Way, end);
                 else if (search.Found && loop != null)
-                    tiles = Dm.list(MapView.TurfAt(world, to.X, to.Y, to.Z)); // (nobody looks at the others)
+                    tiles = Dm.list(locate(to.X, to.Y, to.Z)); // (nobody looks at the others)
                 search.Way.Insert(0, from);
                 (w.Way, w.At, w.WayTo, w.Climbs, w.LookAt) = (search.Found || loop == null ? search.Way : null, 1, to, false, 0);
             }

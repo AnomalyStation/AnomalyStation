@@ -238,7 +238,7 @@ public sealed class EchoView
             };
             if (mark == EchoMark.None)
                 continue;
-            if (image.TurfX != 0)
+            if (image.OnTurf)
                 _marks[(image.TurfX, image.TurfY, image.TurfZ)] = mark;
             else if (replica.TryGet(image.AttachedTo != 0 ? image.AttachedTo : image.Holder, out ReplicaEntity holder))
                 _marks[(holder.State.X, holder.State.Y, holder.State.Z)] = mark;

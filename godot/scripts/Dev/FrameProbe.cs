@@ -8,7 +8,8 @@ using Godot;
 namespace Anomaly.Client.Dev;
 
 /// <summary>
-/// A hitch probe (env <c>ANOMALY_FRAMEPROBE=1</c>, threshold in ms by <c>ANOMALY_FRAMEPROBE_MS</c>, default 40): the per-frame time of named
+/// A hitch probe (env <c>ANOMALY_FRAMEPROBE=1</c>, threshold in ms by <c>ANOMALY_FRAMEPROBE_MS</c>, default 40; the summary leaves out the first
+/// <c>ANOMALY_FRAMEPROBE_SKIP</c> seconds after the world is shown, default 0): the per-frame time of named
 /// script sections, and for every frame longer than the threshold one log line with the sections, the engine's process time and the
 /// rest (rendering, uploads, pipeline compiles). With the Tracy profiler on (<see cref="Tracy"/>) every section is a zone and each frame
 /// sends the frame mark and the engine's counters as plots. Off, every call is one branch.
@@ -17,6 +18,7 @@ public static class FrameProbe
 {
     public static readonly bool On = System.Environment.GetEnvironmentVariable("ANOMALY_FRAMEPROBE") == "1";
     private static readonly double ThresholdMs = double.TryParse(System.Environment.GetEnvironmentVariable("ANOMALY_FRAMEPROBE_MS"), out double t) ? t : 40;
+    private static readonly double SkipSeconds = double.TryParse(System.Environment.GetEnvironmentVariable("ANOMALY_FRAMEPROBE_SKIP"), out double s) ? s : 0;
     private static readonly Dictionary<string, (double Ms, int Count)> Sections = new();
     private static long _frameStart;
     private static ulong _frame;
@@ -121,7 +123,8 @@ public static class FrameProbe
                 sb.Append("; pipelines ");
                 for (int i = 0; i < PipelineMonitors.Length; i++)
                     sb.Append(i == 0 ? "" : "/").Append((long)Performance.GetMonitor(PipelineMonitors[i]) - _framePipelines[i]);
-                sb.Append($", jit {(System.Runtime.JitInfo.GetCompilationTime(currentThread: true) - _frameJit).TotalMilliseconds:0.0} ms");
+                sb.Append($", jit {(System.Runtime.JitInfo.GetCompilationTime(currentThread: true) - _frameJit).TotalMilliseconds:0.0} ms")
+                    .Append($" ({System.Runtime.JitInfo.GetCompiledMethodCount(currentThread: true) - _frameJitMethods} methods, {System.Runtime.JitInfo.GetCompiledMethodCount()} in all)");
                 sb.Append($", gc pause {(GC.GetTotalPauseDuration() - _frameGcPause).TotalMilliseconds:0.0} ms");
                 GD.Print(sb.ToString());
             }
@@ -130,6 +133,7 @@ public static class FrameProbe
         for (int i = 0; i < PipelineMonitors.Length; i++)
             _framePipelines[i] = (long)Performance.GetMonitor(PipelineMonitors[i]);
         _frameJit = System.Runtime.JitInfo.GetCompilationTime(currentThread: true);
+        _frameJitMethods = System.Runtime.JitInfo.GetCompiledMethodCount(currentThread: true);
         _frameGcPause = GC.GetTotalPauseDuration();
         if (_frame > 60) // the join's frames left out, as in the summary
             foreach (var kv in Sections)
@@ -145,6 +149,7 @@ public static class FrameProbe
     private static readonly Dictionary<string, double> RunSections = new();
     private static readonly long[] _framePipelines = new long[5];
     private static TimeSpan _frameJit, _frameGcPause;
+    private static long _frameJitMethods;
 
     private static long _tracyFrameStart;
     private static TimeSpan _jit, _gcPause;
@@ -212,7 +217,7 @@ public static class FrameProbe
     /// <summary>Records the last frame's wall time for <see cref="Summary"/> (not <c>_Process</c>'s delta, which Godot clamps at about 140 ms) and the draw calls.</summary>
     public static void Record()
     {
-        if (!On)
+        if (!On || _shownAt != 0 && Stopwatch.GetElapsedTime(_shownAt).TotalSeconds < SkipSeconds)
             return;
         FrameMs.Add((float)_lastFrameMs);
         FrameDraws.Add((int)Performance.GetMonitor(Performance.Monitor.RenderTotalDrawCallsInFrame));
@@ -239,7 +244,7 @@ public static class FrameProbe
     // The bytes each section allocated since the world was shown (nested sections count in their parents too), and the process's
     // and the main thread's totals at that moment: where the garbage of a steady round comes from.
     private static readonly Dictionary<string, long> RunAllocated = new();
-    private static long _allocatedAtShow, _mainAllocatedAtShow;
+    private static long _allocatedAtShow, _mainAllocatedAtShow, _shownAt;
 
     /// <summary>The world was shown (the loading screen gone): the summary counts the frames from here.</summary>
     public static void Restart()
@@ -247,6 +252,7 @@ public static class FrameProbe
         if (!On)
             return;
         GD.Print($"[frameprobe] the world is shown after {_frame} frames of loading; the summary counts from here");
+        _shownAt = Stopwatch.GetTimestamp();
         RunAllocated.Clear();
         _allocatedAtShow = GC.GetTotalAllocatedBytes();
         _mainAllocatedAtShow = GC.GetAllocatedBytesForCurrentThread();
@@ -262,7 +268,7 @@ public static class FrameProbe
 
     /// <summary>
     /// The whole run's frames (tools/perf/walk.sh reads it): the frame time percentiles and maximum, the frames over 33, 50 and 100 ms,
-    /// the draw calls' median and maximum; the first 60 frames (the join) are left out.
+    /// the hitches (<see cref="Shared.Dev.FrameHitches"/>), the draw calls' median and maximum; the first 60 frames (the join) are left out.
     /// </summary>
     public static string Summary()
     {
@@ -280,6 +286,7 @@ public static class FrameProbe
         double seconds = 0;
         foreach (float f in ms)
             seconds += f / 1000.0;
+        int hitches = Anomaly.Client.Shared.Dev.FrameHitches.Count(ms);
         ms.Sort();
         draws.Sort();
         float At(double q) => ms[Math.Min(ms.Count - 1, (int)(q * ms.Count))];
@@ -289,7 +296,7 @@ public static class FrameProbe
         string sections = string.Join(" ", RunSections.Where(kv => !kv.Key.Contains(' ')).OrderByDescending(kv => kv.Value).Take(14)
             .Select(kv => string.Create(c, $"{kv.Key}={kv.Value / ms.Count:0.00}")));
         return string.Create(c,
-            $"frames={ms.Count} seconds={seconds:0.0} avg_fps={ms.Count / seconds:0.0} p50_ms={At(0.5):0.0} p95_ms={At(0.95):0.0} p99_ms={At(0.99):0.0} max_ms={ms[^1]:0.0} over33={Over(33)} over50={Over(50)} over100={Over(100)} draws_p50={draws[draws.Count / 2]} draws_max={draws[^1]} gpu_p50_ms={Median(FrameGpuMs):0.00} render_cpu_p50_ms={Median(FrameRenderCpuMs):0.00} primitives_p50={Median(FramePrimitives)} shadow_draws_p50={Median(FrameShadowDraws)} first60_max_ms={first:0.0} {Memory()} | per frame: {sections} | {Allocated()}");
+            $"frames={ms.Count} seconds={seconds:0.0} avg_fps={ms.Count / seconds:0.0} p50_ms={At(0.5):0.0} p95_ms={At(0.95):0.0} p99_ms={At(0.99):0.0} max_ms={ms[^1]:0.0} over33={Over(33)} over50={Over(50)} over100={Over(100)} hitches={hitches} hitches_a_minute={hitches / seconds * 60:0.0} draws_p50={draws[draws.Count / 2]} draws_max={draws[^1]} gpu_p50_ms={Median(FrameGpuMs):0.00} render_cpu_p50_ms={Median(FrameRenderCpuMs):0.00} primitives_p50={Median(FramePrimitives)} shadow_draws_p50={Median(FrameShadowDraws)} first60_max_ms={first:0.0} {Memory()} | per frame: {sections} | {Allocated()}");
     }
 
     // MB allocated since the world was shown: by the whole process, by the main thread, and by the sections that allocated most.

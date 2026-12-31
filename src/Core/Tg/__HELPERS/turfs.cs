@@ -202,7 +202,8 @@ public static partial class GlobalProcs
         //Now to find a box from center location and make that our destination.
         float width = (b2xerror - b1xerror) + 1;
         float height = (b2yerror - b1yerror) + 1;
-        foreach (turf current_turf in Dm.each_cast<turf>(CORNER_BLOCK_OFFSET(center, width, height, b1xerror, b1yerror)))
+        foreach (turf current_turf in Dm.each_cast<turf>(OpenSpace.Block( // (tg: CORNER_BLOCK_OFFSET(center, width, height, b1xerror, b1yerror))
+            center.x + b1xerror, center.y + b1yerror, center.z, center.x + (width - 1) + b1xerror, center.y + (height - 1) + b1yerror)))
         {
             if (Dm.truthy(density_check) && Dm.truthy(current_turf.density))
                 continue;//If density was specified.

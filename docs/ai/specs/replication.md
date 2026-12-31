@@ -335,6 +335,13 @@ join is built from them and agrees with the Deltas that follow.
   open, marks every cell, so whatever the init changed after the rebuild goes out like any hinted cell. A client that joined
   before a size change keeps a grid of the old size (no world changes its size after joins open in M3).
 
+- **One table for all of it, and only for what is there** (since version 145, `Replicator.Cells.cs`). What the clients have of a tile is one
+  `TileState`, and the tiles are rows of `Cells<TileState>` over the replicator's own `MapCells`: the levels that are stored whole, then blocks
+  of 16 x 16 tiles of open space. A block comes with the first of its tiles that is other than plain space; the other tiles of it are plain
+  then, on the client as here (protocol.md section 149). A changed tile where there is no block waits in `_dirtyOpen` instead of `_dirtyCells`.
+  Read again it is mostly plain, because a flier made it, and then nothing is said of it and no block comes. The sweep goes over the rows
+  there are. A join leaves out the blocks in which all is plain again.
+
 - **Solidity** is the one predicate the controller uses (`ILocomotionView.IsSolid` = `LocomotionSeam.IsSolid`: outside the map, a dense
   turf, or a dense non-mob movable on the tile). **Turf appearance** is the turf interned like any atom (public table).
 - **Which cells are re-read.** A dense non-mob movable that spawned, despawned, moved or changed its `density` marks the cell it left
@@ -682,7 +689,7 @@ moved (tg's states are 0.25 moles apart): each change is a cell and its levels, 
 ## 16. Version 6 (D141: the air flow around each player)
 
 Not part of the shared Delta: the air flow is per session. `AirflowFeed` (`src/Server/Replication/AirflowFeed.cs`) is the sink of
-the core's `AirflowSeam`: during SSair's pressure pass it records each turf's level and direction (key `z << 16 | y << 8 | x`, no
+the core's `AirflowSeam`: during SSair's pressure pass it records each turf's level and direction (key `TileKey.Of`, no
 map size needed) and at the pass's end publishes the cycle (its version moves only when the cycle differs from the last). After
 each tick, after the Deltas and the joins, `ServerHost.SendAirflow` builds every joined session's update (`AirflowFeed.Build`)
 from the session's `AirflowView` (what that client has): the published cells within `AIRFLOW_RADIUS` tiles (default 20, 0 turns

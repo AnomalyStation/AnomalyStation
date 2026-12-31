@@ -42,6 +42,15 @@ public partial class turf : atom
     // Whether the turf is a cell of its world's map grid.
     internal bool dm_on_grid => _z != 0;
 
+    // Open space (MapGrid.Open.cs). The tile lies in it, or at the edge of a field with open space behind: what is built here gets a rim.
+    internal bool dm_in_space;
+
+    // The tile was made because something needed it: its loc is its area, which does not list it, and it goes once nothing needs it.
+    internal bool dm_alone;
+
+    // The tile went, but keeps its coordinates: a reference to it still names the place (MapGrid.Back).
+    internal bool dm_dropped;
+
     internal int dm_grid_x => (int)_x;
     internal int dm_grid_y => (int)_y;
     internal int dm_grid_z => (int)_z;
@@ -75,6 +84,7 @@ public partial class turf : atom
         }
         if (initial_loc is turf old && old.dm_on_grid)
         {
+            if (old.dm_dropped) old = grid.Back(old);
             grid.Replace(old, this);
             // TURF-IDENTITY: the area's per-z turf lists hold the location in BYOND, so the old turf's entries name this one
             old.dm_replace_listed_turf(this);

@@ -77,8 +77,9 @@ public static class ActionLimits
     /// <summary>Dev commands from a player's console and the dev menu's map tools (a click spawns, deletes or changes the air: the owner, 2026-10-13).</summary>
     public static readonly RateLimit Dev = new(8, 8);
 
-    /// <summary>Version 5: the dev menu's gas probes (<see cref="Anomaly.Protocol.ActionKind.DevGasProbe"/>, twice a second while its gas overlay is on).</summary>
-    public static readonly RateLimit DevProbe = new(4, 4);
+    /// <summary>The dev menu's probes (version 5's <see cref="Anomaly.Protocol.ActionKind.DevGasProbe"/> and version 147's <see cref="Anomaly.Protocol.ActionKind.DevBlockProbe"/>,
+    /// each twice a second while its drawing is on).</summary>
+    public static readonly RateLimit DevProbe = new(8, 8);
 
     // ---- protocol version 4 (M4a contracts; the session buckets and their use are M4a P6's) ----
 

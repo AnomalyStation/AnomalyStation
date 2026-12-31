@@ -58,14 +58,14 @@ public partial class obj_machinery_telecomms_receiver : obj_machinery_telecomms
     // tg: code/game/machinery/telecomms/machines/receiver.dm:42
     public virtual bool check_receive_level(datum_signal_subspace signal = null)
     {
-        if (Dm.@in(z, signal.levels))
+        if (Dm.@in(OpenSpace.Deck(z), signal.levels))
             return true;
 
         foreach (obj_machinery_telecomms_hub linked_hub in Dm.each<obj_machinery_telecomms_hub>(links))
         {
             foreach (obj_machinery_telecomms_relay linked_relay in Dm.each<obj_machinery_telecomms_relay>(linked_hub.links))
             {
-                if (linked_relay.can_receive(signal) && Dm.@in(linked_relay.z, signal.levels))
+                if (linked_relay.can_receive(signal) && Dm.@in(OpenSpace.Deck(linked_relay.z), signal.levels))
                     return true;
             }
         }

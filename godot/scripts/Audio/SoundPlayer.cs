@@ -407,7 +407,7 @@ public partial class SoundPlayer : Node
         var play = new SoundEvent
         {
             Kind = SoundKind.Play, Channel = channel, File = file, Volume = (byte)Math.Clamp(heard * 2f, 0f, 200f),
-            Positional = true, X = (byte)Math.Clamp(x, 0, 255), Y = (byte)Math.Clamp(y, 0, 255), Z = z, Frequency = pitch,
+            Positional = true, X = x, Y = y, Z = z, Frequency = pitch,
         };
         Run(Mixer.Apply(new[] { play }, App.NowSeconds, listener));
     }
@@ -471,8 +471,7 @@ public partial class SoundPlayer : Node
         Camera3D camera = _camera?.Invoke();
         if (camera == null) return null;
         Vector3 p = camera.GlobalPosition;
-        return new ListenerTile(p.X / TileSpace.TileSize + 0.5f, -p.Z / TileSpace.TileSize + 0.5f,
-            (int)Math.Floor(p.Y / TileSpace.LevelHeight) + 1);
+        return new ListenerTile(p.X / TileSpace.TileSize + 0.5f, -p.Z / TileSpace.TileSize + 0.5f, TileSpace.LevelAt(p.Y));
     }
 
     private static Vector3 AtListener(Camera3D camera) =>

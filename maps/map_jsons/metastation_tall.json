@@ -3,6 +3,7 @@
 	"map_name": "MetaStation Tall",
 	"map_path": "map_files/MetaStation_Tall",
 	"map_file": "MetaStation_Tall.dmm",
+	"open_space": true,
 	"shuttles": {
 		"cargo": "cargo_box",
 		"ferry": "ferry_fancy",

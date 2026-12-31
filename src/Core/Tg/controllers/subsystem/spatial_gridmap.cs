@@ -188,6 +188,66 @@ public partial class datum_controller_subsystem_spatial_grid : datum_controller_
         remove_from_pre_init_queue(movable_being_deleted, null);
     }
 
+    // DEVIATION(DV2052): tg makes all cells of a level when the level comes. Open space has no edge where they would end, so there a cell is
+    // made when something enters it or listens to it, and goes when nothing does; `grids_by_z_level` keeps those of the fields. And it has thousands of
+    // levels, so a cell there is about as high as it is wide: it holds what is on OPEN_CELL_LEVELS of them.
+    [NotHashed] // (what is in a cell is where the things are)
+    private readonly Dictionary<(float X, float Y, float Z), datum_spatial_grid_cell> open_cells = new();
+
+    // How many of them each level has: a search that reaches over many levels passes by the empty ones.
+    [NotHashed]
+    private readonly Dictionary<float, int> open_cells_on = new();
+
+    private const int OPEN_CELL_LEVELS = 16;
+
+    /// <summary>
+    /// The level whose cells a level's things are in: itself, or in open space, which has cells of many levels, the lowest of these. Two levels are in the same cells when this is
+    /// the same for both.
+    /// </summary>
+    internal static float cell_level(float z)
+        => MapGrid.Current.Map.GridOf((int)z) is { } grid && !grid.HasField((int)z) ? z - (z - grid.Low) % OPEN_CELL_LEVELS : z;
+
+    // The cell with these indexes; in open space it is made, or null when nobody needed it yet and `make` is false.
+    private datum_spatial_grid_cell cell_at(float x_index, float y_index, float z_index, bool make)
+    {
+        if (grids_by_z_level[z_index] is DmList { Count: > 0 } grid_level && x_index >= 1 && y_index >= 1 && x_index <= cells_on_x_axis && y_index <= cells_on_y_axis)
+            return ((DmList)grid_level[y_index])[x_index] as datum_spatial_grid_cell;
+        z_index = cell_level(z_index);
+        if (!open_cells.TryGetValue((x_index, y_index, z_index), out datum_spatial_grid_cell cell) && make)
+        {
+            open_cells[(x_index, y_index, z_index)] = cell = Dm.@new<datum_spatial_grid_cell>(x_index, y_index, z_index);
+            open_cells_on[z_index] = open_cells_on.GetValueOrDefault(z_index) + 1;
+        }
+        return cell;
+    }
+
+    // How many cells open space has now (diagnostics).
+    internal int open_cell_count => open_cells.Count;
+
+    // Lets go of the cells of open space that nothing is in or listens to (who keeps a cell, as tg's cell trackers do, listens to it).
+    internal void drop_idle_cells()
+    {
+        foreach (((float, float, float) place, datum_spatial_grid_cell cell) in open_cells)
+        {
+            if (cell._listen_lookup == null && length(cell.client_contents) == 0 && length(cell.hearing_contents) == 0 && length(cell.atmos_contents) == 0
+                && length(cell.dynamic_light_sources) == 0)
+            {
+                open_cells.Remove(place);
+                if (--open_cells_on[place.Item3] == 0)
+                    open_cells_on.Remove(place.Item3);
+            }
+        }
+    }
+
+    // The first and the last cell of a level on both axes.
+    private (float West, float South, float East, float North) cell_bounds(float z_index)
+    {
+        if (MapGrid.Current.Map.GridOf((int)z_index) == null)
+            return (1, 1, cells_on_x_axis, cells_on_y_axis);
+        (int west, int south, int east, int north) = MapGrid.Current.Bounds((int)z_index);
+        return (GET_SPATIAL_INDEX(west), GET_SPATIAL_INDEX(south), GET_SPATIAL_INDEX(east), GET_SPATIAL_INDEX(north));
+    }
+
     ///creates the spatial grid for a new z level
     // tg: code/controllers/subsystem/spatial_gridmap.dm:172
     [SignalHandler]
@@ -196,6 +256,8 @@ public partial class datum_controller_subsystem_spatial_grid : datum_controller_
         DmList new_cell_grid = Dm.list();
 
         Dm.append(ref grids_by_z_level, Dm.list(new_cell_grid));
+        if (!MapGrid.Current.Map.HasField((int)z_level.z_value))
+            return; // open space: cell_at makes each cell when it is needed
 
         for (float y = 1, y__end = cells_on_y_axis; y <= y__end; y++)
         {
@@ -242,6 +304,9 @@ public partial class datum_controller_subsystem_spatial_grid : datum_controller_
         for (float z_level = 1, z_level__end = length(grids_by_z_level); z_level <= z_level__end; z_level++)
         {
             DmList z_level_gridmap = grids_by_z_level[z_level] as DmList;
+
+            if (!MapGrid.Current.Map.HasField((int)z_level))
+                continue; // open space: cell_at makes each cell when it is needed
 
             for (float cell_row_for_expanded_y_axis = 1, cell_row_for_expanded_y_axis__end = cells_on_y_axis; cell_row_for_expanded_y_axis <= cell_row_for_expanded_y_axis__end; cell_row_for_expanded_y_axis++)
             {
@@ -291,51 +356,80 @@ public partial class datum_controller_subsystem_spatial_grid : datum_controller_
     // tg: code/controllers/subsystem/spatial_gridmap.dm:237
     public virtual object orthogonal_range_search(atom center = null, object type = null, object range = null)
     {
-        DmList dot = null;
         turf center_turf = get_turf(center);
+        return orthogonal_range_search_at(center_turf.x, center_turf.y, center_turf.z, type, range);
+    }
 
-        float center_x = center_turf.x;//used inside the macros
-        float center_y = center_turf.y;
+    // The same round a place that nobody may have needed a tile for: open space has none there.
+    internal DmList orthogonal_range_search_at(float center_x, float center_y, float center_z, object type, object range)
+    {
+        DmList dot = Dm.list();
+        if (cell_level(center_z) != center_z || grids_by_z_level[center_z] is not DmList { Count: > 0 } && MapGrid.Current.Map.GridOf((int)center_z) != null)
+            return open_range_search(center_x, center_y, center_z, type, Dm.num(range));
 
-        dot = Dm.list();
-
-        //technically THIS list only contains lists, but inside those lists are grid cell datums and we can go without a SINGLE var init if we do this
-        DmList grid_level = grids_by_z_level[center_turf.z] as DmList;
+        (float west, float south, float east, float north) = cell_bounds(center_z);
 
         object sw__1 = type;
         if (Dm.eq(sw__1, SPATIAL_GRID_CONTENTS_TYPE_CLIENTS))
         {
-            for (float row = max(GET_SPATIAL_INDEX(center_y - Dm.num(range)), 1), row__end = min(GET_SPATIAL_INDEX(center_y + Dm.num(range)), cells_on_y_axis); row <= row__end; row++)
+            for (float row = max(GET_SPATIAL_INDEX(center_y - Dm.num(range)), south), row__end = min(GET_SPATIAL_INDEX(center_y + Dm.num(range)), north); row <= row__end; row++)
             {
-                for (float x_index = max(GET_SPATIAL_INDEX(center_x - Dm.num(range)), 1), x_index__end = min(GET_SPATIAL_INDEX(center_x + Dm.num(range)), cells_on_x_axis); x_index <= x_index__end; x_index++)
+                for (float x_index = max(GET_SPATIAL_INDEX(center_x - Dm.num(range)), west), x_index__end = min(GET_SPATIAL_INDEX(center_x + Dm.num(range)), east); x_index <= x_index__end; x_index++)
                 {
 
-                    Dm.append(ref dot, ((datum_spatial_grid_cell)((DmList)grid_level[row])[x_index]).client_contents);
+                    if (cell_at(x_index, row, center_z, false) is { } cell)
+                        Dm.append(ref dot, cell.client_contents);
                 }
             }
         }
 
         else if (Dm.eq(sw__1, SPATIAL_GRID_CONTENTS_TYPE_HEARING))
         {
-            for (float row = max(GET_SPATIAL_INDEX(center_y - Dm.num(range)), 1), row__end = min(GET_SPATIAL_INDEX(center_y + Dm.num(range)), cells_on_y_axis); row <= row__end; row++)
+            for (float row = max(GET_SPATIAL_INDEX(center_y - Dm.num(range)), south), row__end = min(GET_SPATIAL_INDEX(center_y + Dm.num(range)), north); row <= row__end; row++)
             {
-                for (float x_index = max(GET_SPATIAL_INDEX(center_x - Dm.num(range)), 1), x_index__end = min(GET_SPATIAL_INDEX(center_x + Dm.num(range)), cells_on_x_axis); x_index <= x_index__end; x_index++)
+                for (float x_index = max(GET_SPATIAL_INDEX(center_x - Dm.num(range)), west), x_index__end = min(GET_SPATIAL_INDEX(center_x + Dm.num(range)), east); x_index <= x_index__end; x_index++)
                 {
 
-                    Dm.append(ref dot, ((datum_spatial_grid_cell)((DmList)grid_level[row])[x_index]).hearing_contents);
+                    if (cell_at(x_index, row, center_z, false) is { } cell)
+                        Dm.append(ref dot, cell.hearing_contents);
                 }
             }
         }
 
         else if (Dm.eq(sw__1, SPATIAL_GRID_CONTENTS_TYPE_ATMOS))
         {
-            for (float row = max(GET_SPATIAL_INDEX(center_y - Dm.num(range)), 1), row__end = min(GET_SPATIAL_INDEX(center_y + Dm.num(range)), cells_on_y_axis); row <= row__end; row++)
+            for (float row = max(GET_SPATIAL_INDEX(center_y - Dm.num(range)), south), row__end = min(GET_SPATIAL_INDEX(center_y + Dm.num(range)), north); row <= row__end; row++)
             {
-                for (float x_index = max(GET_SPATIAL_INDEX(center_x - Dm.num(range)), 1), x_index__end = min(GET_SPATIAL_INDEX(center_x + Dm.num(range)), cells_on_x_axis); x_index <= x_index__end; x_index++)
-                    Dm.append(ref dot, ((datum_spatial_grid_cell)((DmList)grid_level[row])[x_index]).atmos_contents);
+                for (float x_index = max(GET_SPATIAL_INDEX(center_x - Dm.num(range)), west), x_index__end = min(GET_SPATIAL_INDEX(center_x + Dm.num(range)), east); x_index <= x_index__end; x_index++)
+                {
+                    if (cell_at(x_index, row, center_z, false) is { } cell)
+                        Dm.append(ref dot, cell.atmos_contents);
+                }
             }
         }
 
+        return dot;
+    }
+
+    // The search of a level of open space without a field: its cells hold the things of other levels as well.
+    private DmList open_range_search(float center_x, float center_y, float center_z, object type, float range)
+    {
+        DmList dot = Dm.list();
+        if (!open_cells_on.ContainsKey(cell_level(center_z)))
+            return dot;
+        for (float y_index = GET_SPATIAL_INDEX(center_y - range), y_end = GET_SPATIAL_INDEX(center_y + range); y_index <= y_end; y_index++)
+        {
+            for (float x_index = GET_SPATIAL_INDEX(center_x - range), x_end = GET_SPATIAL_INDEX(center_x + range); x_index <= x_end; x_index++)
+            {
+                if (cell_at(x_index, y_index, center_z, false) is not { } cell)
+                    continue;
+                DmList contents = Dm.eq(type, SPATIAL_GRID_CONTENTS_TYPE_CLIENTS) ? cell.client_contents as DmList
+                    : Dm.eq(type, SPATIAL_GRID_CONTENTS_TYPE_HEARING) ? cell.hearing_contents as DmList : cell.atmos_contents as DmList;
+                foreach (atom_movable found in Dm.each<atom_movable>(contents))
+                    if (get_turf(found)?.z == center_z)
+                        dot.Add(found);
+            }
+        }
         return dot;
     }
 
@@ -347,7 +441,7 @@ public partial class datum_controller_subsystem_spatial_grid : datum_controller_
         if (!Dm.truthy(target_turf))
             return null;
 
-        return ((DmList)((DmList)grids_by_z_level[target_turf.z])[GET_SPATIAL_INDEX(target_turf.y)])[GET_SPATIAL_INDEX(target_turf.x)];
+        return cell_at(GET_SPATIAL_INDEX(target_turf.x), GET_SPATIAL_INDEX(target_turf.y), target_turf.z, true);
     }
 
     ///get all grid cells intersecting the bounding box around center with sides of length 2 * range
@@ -362,28 +456,27 @@ public partial class datum_controller_subsystem_spatial_grid : datum_controller_
     public virtual object get_cells_in_bounds(atom center = null, object range_x = null, object range_y = null)
     {
         turf center_turf = get_turf(center);
+        return get_cells_in_bounds_at(center_turf.x, center_turf.y, center_turf.z, range_x, range_y);
+    }
 
-        float center_x = center_turf.x;
-        float center_y = center_turf.y;
-
+    // The same round a place that nobody may have needed a tile for: open space has none there.
+    internal DmList get_cells_in_bounds_at(float center_x, float center_y, float center_z, object range_x, object range_y)
+    {
         DmList intersecting_grid_cells = Dm.list();
 
+        (float west, float south, float east, float north) = cell_bounds(center_z);
         //the minimum x and y cell indexes to test
-        float min_x = max(GET_SPATIAL_INDEX(center_x - Dm.num(range_x)), 1);
-        float min_y = max(GET_SPATIAL_INDEX(center_y - Dm.num(range_y)), 1);//calculating these indices only takes around 2 microseconds
+        float min_x = max(GET_SPATIAL_INDEX(center_x - Dm.num(range_x)), west);
+        float min_y = max(GET_SPATIAL_INDEX(center_y - Dm.num(range_y)), south);//calculating these indices only takes around 2 microseconds
 
         //the maximum x and y cell indexes to test
-        float max_x = min(GET_SPATIAL_INDEX(center_x + Dm.num(range_x)), cells_on_x_axis);
-        float max_y = min(GET_SPATIAL_INDEX(center_y + Dm.num(range_y)), cells_on_y_axis);
-
-        DmList grid_level = grids_by_z_level[center_turf.z] as DmList;
+        float max_x = min(GET_SPATIAL_INDEX(center_x + Dm.num(range_x)), east);
+        float max_y = min(GET_SPATIAL_INDEX(center_y + Dm.num(range_y)), north);
 
         for (float row = min_y, row__end = max_y; row <= row__end; row++)
         {
-            DmList grid_row = grid_level[row] as DmList;
-
             for (float x_index = min_x, x_index__end = max_x; x_index <= x_index__end; x_index++)
-                Dm.append(ref intersecting_grid_cells, grid_row[x_index]);
+                Dm.append(ref intersecting_grid_cells, cell_at(x_index, row, center_z, true)); // (whoever listens to a cell needs it before anything enters it)
         }
 
         return intersecting_grid_cells;
@@ -502,7 +595,7 @@ public partial class datum_controller_subsystem_spatial_grid : datum_controller_
         float y_index = GET_SPATIAL_INDEX(target_turf.y);
         float z_index = target_turf.z;
 
-        datum_spatial_grid_cell intersecting_cell = ((DmList)((DmList)grids_by_z_level[z_index])[y_index])[x_index] as datum_spatial_grid_cell;
+        datum_spatial_grid_cell intersecting_cell = cell_at(x_index, y_index, z_index, true);
         foreach (object type in Dm.each(spatial_grid_categories[new_target.spatial_grid_key]))
         {
             object sw__1 = type;
@@ -547,7 +640,7 @@ public partial class datum_controller_subsystem_spatial_grid : datum_controller_
         float y_index = GET_SPATIAL_INDEX(target_turf.y);
         float z_index = target_turf.z;
 
-        datum_spatial_grid_cell intersecting_cell = ((DmList)((DmList)grids_by_z_level[z_index])[y_index])[x_index] as datum_spatial_grid_cell;
+        datum_spatial_grid_cell intersecting_cell = cell_at(x_index, y_index, z_index, true);
         object sw__1 = exclusive_type;
         if (Dm.eq(sw__1, SPATIAL_GRID_CONTENTS_TYPE_CLIENTS))
         {
@@ -599,7 +692,7 @@ public partial class datum_controller_subsystem_spatial_grid : datum_controller_
         float y_index = GET_SPATIAL_INDEX(target_turf.y);
         float z_index = target_turf.z;
 
-        datum_spatial_grid_cell intersecting_cell = ((DmList)((DmList)grids_by_z_level[z_index])[y_index])[x_index] as datum_spatial_grid_cell;
+        datum_spatial_grid_cell intersecting_cell = cell_at(x_index, y_index, z_index, true);
         foreach (object type in Dm.each(spatial_grid_categories[old_target.spatial_grid_key]))
         {
             object sw__1 = type;
@@ -647,7 +740,7 @@ public partial class datum_controller_subsystem_spatial_grid : datum_controller_
         float y_index = GET_SPATIAL_INDEX(target_turf.y);
         float z_index = target_turf.z;
 
-        datum_spatial_grid_cell intersecting_cell = ((DmList)((DmList)grids_by_z_level[z_index])[y_index])[x_index] as datum_spatial_grid_cell;
+        datum_spatial_grid_cell intersecting_cell = cell_at(x_index, y_index, z_index, true);
 
         object sw__1 = exclusive_type;
         if (Dm.eq(sw__1, SPATIAL_GRID_CONTENTS_TYPE_CLIENTS))
@@ -832,6 +925,16 @@ public partial class datum_controller_subsystem_spatial_grid : datum_controller_
                             force_remove_from_cell(to_remove, cell);
                     }
                 }
+            }
+        }
+
+        foreach (datum_spatial_grid_cell cell in open_cells.Values)
+        {
+            if (Dm.@in(to_remove, Dm.bitor(Dm.bitor(cell.hearing_contents, cell.client_contents), cell.atmos_contents)))
+            {
+                Dm.append(ref containing_cells, cell);
+                if (Dm.truthy(remove_from_cells))
+                    force_remove_from_cell(to_remove, cell);
             }
         }
 

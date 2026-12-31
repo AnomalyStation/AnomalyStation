@@ -127,13 +127,21 @@ public sealed partial class MapGrid
         return cells;
     }
 
+    /// <summary>The <see cref="AppearanceRuns"/> expanded, one index per cell in the order of <see cref="Runs"/> (an empty list of runs is all zero). Throws <see cref="InvalidOperationException"/> when the runs do not fit.</summary>
+    public uint[] ExpandAppearances()
+    {
+        var cells = new uint[SentCellCount];
+        Expand(AppearanceRuns, cells.Length, Limits.MaxAppearanceTableEntries, (start, count, value) => Array.Fill(cells, (uint)value, start, count), "appearance");
+        return cells;
+    }
+
     private static void Expand(List<TurfRun> runs, int length, int maxValue, Action<int, int, int> fill, string what)
     {
         if (runs.Count == 0) return;
         int next = 0;
         foreach (TurfRun run in runs)
         {
-            if (run.Count < 0 || run.Count > length - next || run.TypeIndex < 0 || run.TypeIndex > maxValue)
+            if (run.Count < 1 || run.Count > length - next || run.TypeIndex < 0 || run.TypeIndex > maxValue)
                 throw new InvalidOperationException("the MapGrid " + what + " runs do not fit the map");
             fill(next, run.Count, run.TypeIndex);
             next += run.Count;

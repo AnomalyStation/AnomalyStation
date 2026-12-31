@@ -24,8 +24,8 @@ public partial class CellCoordinates : Node3D
     /// <summary>True for the cells that get no label (walls).</summary>
     public Func<int, int, int, bool> Skip { get; set; }
 
-    /// <summary>The map's size (cells outside it get no label).</summary>
-    public (int Width, int Height) MapSize { get; set; }
+    /// <summary>The first and the last cell of the level both ways (cells outside it get no label).</summary>
+    public (int West, int South, int East, int North) Bounds { get; set; }
 
     /// <summary>Labels the cells around <paramref name="centre"/> (only when it or the radius changed).</summary>
     public void Show((int X, int Y, int Z) centre)
@@ -39,7 +39,7 @@ public partial class CellCoordinates : Node3D
         {
             for (int x = centre.X - Radius; x <= centre.X + Radius; x++)
             {
-                if (x < 1 || y < 1 || x > MapSize.Width || y > MapSize.Height || (Skip?.Invoke(x, y, centre.Z) ?? false))
+                if (x < Bounds.West || y < Bounds.South || x > Bounds.East || y > Bounds.North || (Skip?.Invoke(x, y, centre.Z) ?? false))
                     continue;
                 Label3D label = LabelAt(used++);
                 label.Text = x + "," + y;

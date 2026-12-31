@@ -1,4 +1,5 @@
 using Anomaly.Core.DmShim;
+using Anomaly.Core.Kernel;
 
 namespace Anomaly.Core.Tg;
 
@@ -15,16 +16,18 @@ public static class LinkedLevels
         var offsets = new List<int>();
         if (center == null || range <= 0)
             return offsets;
-        turf up = center, down = center;
+        World world = World.Current;
+        (int x, int y, int z) = ((int)center.x, (int)center.y, (int)center.z);
+        bool up = true, down = true;
         for (int d = 1; d <= range; d++)
         {
-            up = up == null ? null : GlobalProcs.GET_TURF_ABOVE(up) as turf;
-            down = down == null ? null : GlobalProcs.GET_TURF_BELOW(down) as turf;
-            if (up != null)
+            up = up && OpenSpace.GoesOn(world, x, y, z + d - 1, 1);
+            down = down && OpenSpace.GoesOn(world, x, y, z - d + 1, -1);
+            if (up)
                 offsets.Add(d);
-            if (down != null)
+            if (down)
                 offsets.Add(-d);
-            if (up == null && down == null)
+            if (!up && !down)
                 break;
         }
         return offsets;

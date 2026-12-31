@@ -150,11 +150,11 @@ public sealed partial class ReplicaWorld
     /// </summary>
     public void GuessDoorOpening(long door, int x, int y, int z, uint passableFrom)
     {
-        if (_map == null || IsOutsideMap(x, y, z))
+        if (IsOutsideMap(x, y, z))
             return;
         _doorGuess[door] = new DoorGuess(door, x, y, z, passableFrom);
         ClearPassable(x, y, z);
-        _cellGuess[CellIndex(x, y, z)] = (passableFrom, GroundAt(x, y, z).Opened());
+        _cellGuess[(x, y, z)] = (passableFrom, GroundAt(x, y, z).Opened());
     }
 
     /// <summary>The guessed icon state of a door (<see cref="DoorOpeningState"/>), or null when none is guessed.</summary>
@@ -172,20 +172,10 @@ public sealed partial class ReplicaWorld
     }
 
     /// <summary>Drops the passable guess of a cell.</summary>
-    public void ClearPassable(int x, int y, int z)
-    {
-        if (_map != null && !IsOutsideMap(x, y, z))
-            _cellGuess.Remove(CellIndex(x, y, z));
-    }
+    public void ClearPassable(int x, int y, int z) => _cellGuess.Remove((x, y, z));
 
     /// <summary>Whether the server's state (without the guesses) has the cell blocking capsules.</summary>
-    public bool IsSolidServer(int x, int y, int z)
-    {
-        if (_map == null || x < 1 || y < 1 || z < 1 || x > _map.Width || y > _map.Height || z > _map.Levels)
-            return true;
-        int i = CellIndex(x, y, z);
-        return _solid != null && (_solid[i >> 3] & (1 << (i & 7))) != 0;
-    }
+    public bool IsSolidServer(int x, int y, int z) => !TryGetTile(x, y, z, out TileState tile) || tile.Solid;
 
     // A Snapshot (a resynchronisation) drops every guess: the hidden entities it still has come back, the guessed screen entries show the server's.
     private void ResetGuesses()

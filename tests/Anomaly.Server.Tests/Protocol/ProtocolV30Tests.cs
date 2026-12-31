@@ -35,11 +35,12 @@ public class ProtocolV30Tests
     }
 
     [Theory]
-    [InlineData(5, 0, 1)]
-    [InlineData(0, 5, 1)]
     [InlineData(5, 5, 0)]
-    [InlineData(-1, 5, 1)]
-    public void APartialOrNegativeTileIsRefusedOnTheWire(int x, int y, int z)
+    [InlineData(5, 5, -1)]
+    [InlineData(5, 5, Limits.MaxMapLevels + 1)]
+    [InlineData(Limits.MaxTile + 1, 5, 1)]
+    [InlineData(5, Limits.MinTile - 1, 1)]
+    public void ATileWithoutALevelOrOutsideTheLimitsIsRefusedOnTheWire(int x, int y, int z)
     {
         Delta d = Msg.Delta(9);
         d.Own.ImagesAdded.Add(new ImageEntry(1, TableRef.Public(1), 0) { TurfX = x, TurfY = y, TurfZ = z });
@@ -52,11 +53,11 @@ public class ProtocolV30Tests
         Delta d = Msg.Delta(9);
         d.Own.ImagesAdded.Add(new ImageEntry(1, TableRef.Public(1), 0) { TurfX = 1, TurfY = 1, TurfZ = 1 });
         byte[] ok = Codec.Encode(d);
-        d.Own.ImagesAdded.Clear();
-        d.Own.ImagesAdded.Add(new ImageEntry(1, TableRef.Public(1), 0) { TurfX = Limits.MaxMapSize + 1, TurfY = 1, TurfZ = 1 });
-        byte[] tooFar = Codec.Encode(d); // the sender does not check the map's limits: the reader does
         Assert.True(Codec.TryDecode(ok, out Delta _, out ProtocolError _));
-        Assert.False(Codec.TryDecode(tooFar, out Delta _, out ProtocolError error));
+        // [z 1] [x 1] [y 1]: the level past the last instead
+        int at = ok.AsSpan().LastIndexOf(new byte[] { 1, 1, 1 });
+        byte[] tooHigh = [.. ok[..at], 0x81, 0x80, 0x01, 1, 1, .. ok[(at + 3)..]];
+        Assert.False(Codec.TryDecode(tooHigh, out Delta _, out ProtocolError error));
         Assert.Equal(ProtocolError.BadValue, error);
     }
 

@@ -466,11 +466,13 @@ public partial class EntityLayer : Node3D
         _hideOwn = hideOwn;
         Camera3D camera = GetViewport()?.GetCamera3D();
         double viewerX = 0, viewerY = 0;
+        int viewerZ = TileSpace.GroundLevel;
         bool hasViewer = camera != null;
         if (hasViewer)
         {
             Vector3 eye = camera.GlobalPosition;
             _eyeWorld = eye;
+            viewerZ = TileSpace.LevelAt(eye.Y);
             viewerX = eye.X / TileSpace.TileSize + 0.5;
             viewerY = -eye.Z / TileSpace.TileSize + 0.5;
             Vector3 right = camera.GlobalTransform.Basis.X;
@@ -479,7 +481,7 @@ public partial class EntityLayer : Node3D
         }
         _nearCamera = hasViewer;
         using (Dev.FrameProbe.Scope("entities/AddPending"))
-            AddPending(viewerX, viewerY);
+            AddPending(viewerX, viewerY, viewerZ);
         DropLanded();
 
         // DV46: where the own body is drawn and the own mob's server tile, for the particles of the own body (NearEyeFade.OwnShift).
@@ -3065,7 +3067,7 @@ public partial class EntityLayer : Node3D
             _pending[entity.Id] = entity;
     }
 
-    private void AddPending(double viewerX, double viewerY)
+    private void AddPending(double viewerX, double viewerY, int viewerZ)
     {
         if (_pending.Count == 0)
             return;
@@ -3079,8 +3081,9 @@ public partial class EntityLayer : Node3D
         _pending.Values.CopyTo(_pendingOrder, 0);
         for (int i = 0; i < count; i++)
         {
-            double dx = _pendingOrder[i].State.X - viewerX, dy = _pendingOrder[i].State.Y - viewerY;
-            _pendingDistance[i] = dx * dx + dy * dy;
+            EntityState at = _pendingOrder[i].State;
+            double dx = at.X - viewerX, dy = at.Y - viewerY, dz = at.Z - viewerZ; // (a level is as high as a tile is wide)
+            _pendingDistance[i] = dx * dx + dy * dy + dz * dz;
         }
         // Each distance once and the runtime's key sort: a comparison delegate over a few thousand pending things took the editor's Debug
         // build past the budget alone, so one thing was built a frame and the queue only grew (performance.md section 5).

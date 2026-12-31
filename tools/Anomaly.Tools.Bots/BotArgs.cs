@@ -5,7 +5,7 @@ using System.Globalization;
 
 namespace Anomaly.Tools.Bots;
 
-/// <summary>The names of the behaviours on the command line: <c>wander</c>, <c>rest</c>, <c>shove</c>, <c>mixed</c>, <c>idle</c>, <c>churn</c>, <c>tour</c>, <c>fiddle</c> and <c>abuse-&lt;mode&gt;</c>.</summary>
+/// <summary>The names of the behaviours on the command line: <c>wander</c>, <c>rest</c>, <c>shove</c>, <c>mixed</c>, <c>idle</c>, <c>churn</c>, <c>tour</c>, <c>fly</c>, <c>fiddle</c> and <c>abuse-&lt;mode&gt;</c>.</summary>
 public static class BotBehaviourNames
 {
     private static readonly (string Name, BotBehaviour Behaviour)[] Names =
@@ -17,6 +17,7 @@ public static class BotBehaviourNames
         ("idle", BotBehaviour.Idle),
         ("churn", BotBehaviour.Churn),
         ("tour", BotBehaviour.Tour),
+        ("fly", BotBehaviour.Fly),
         ("abuse-flood", BotBehaviour.Flood),
         ("abuse-malformed", BotBehaviour.Malformed),
         ("abuse-oversized", BotBehaviour.Oversized),
@@ -92,13 +93,14 @@ public static class BotBehaviourNames
 public static class BotArgs
 {
     public static readonly string Usage =
-        "Usage: Anomaly.Tools.Bots [--host H] [--port P] [--bots N] [--minutes M] [--behaviour B] [--predict] [--seed S]\n"
+        "Usage: Anomaly.Tools.Bots [--host H] [--port P] [--bots N] [--minutes M] [--behaviour B] [--flying N] [--predict] [--seed S]\n"
         + "                       [--name-prefix X] [--report FILE] [--reconnect] [--join-timeout S] [--ramp N] [--status-every S]\n"
         + "  --host H           server address (default 127.0.0.1)\n"
         + "  --port P           server UDP port (default 7777)\n"
         + "  --bots N           number of bots, 1 to 2000 (default 10)\n"
         + "  --minutes M        run length in minutes, a decimal is fine; 0 runs until Ctrl+C (default 1)\n"
         + "  --behaviour B      " + string.Join(" | ", BotBehaviourNames.All) + " (default wander)\n"
+        + "  --flying N         the first N bots fly rounds of the station in open space instead (a server with dev commands; default 0)\n"
         + "  --predict          every bot predicts its own capsule with the motion core (the headless prediction client)\n"
         + "  --seed S           seed of the bots' random choices (default 1)\n"
         + "  --name-prefix X    the bots are named X001, X002, ... (default Bot; at most " + BotRunnerOptions.MaxNamePrefixChars + " characters)\n"
@@ -118,6 +120,7 @@ public static class BotArgs
         string host = "127.0.0.1";
         int port = 7777;
         int bots = 10;
+        int flying = 0;
         double minutes = 1;
         BotBehaviour behaviour = BotBehaviour.Wander;
         ulong seed = 1;
@@ -172,6 +175,10 @@ public static class BotArgs
                 case "--bots":
                     if (!Take(args, ref i, name, inline, out value, out error)) return null;
                     if (!int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out bots) || bots < 1 || bots > 2000) return Fail("--bots must be 1 to 2000, got '" + value + "'", out error);
+                    break;
+                case "--flying":
+                    if (!Take(args, ref i, name, inline, out value, out error)) return null;
+                    if (!int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out flying)) return Fail("--flying must be 0 or more, got '" + value + "'", out error);
                     break;
                 case "--minutes":
                     if (!Take(args, ref i, name, inline, out value, out error)) return null;
@@ -231,6 +238,7 @@ public static class BotArgs
             Host = host,
             Port = port,
             Bots = bots,
+            Flying = flying,
             Minutes = minutes,
             Behaviour = behaviour,
             Seed = seed,

@@ -42,7 +42,7 @@ public class JetpackAtAnAirlockGameplayTests(ITestOutputHelper output)
             foreach (int compass in new[] { 221, 250, 270, 300 })
             {
                 using (w.World.Enter())
-                    Waiting.NoSleep(me.forceMove(locate(197, 114, 1)));
+                    Waiting.NoSleep(me.forceMove(locate(197, 114, OpenSpace.GroundLevel(w.World))));
                 p.Keys = MoveKeys.None;
                 w.Run(Second, _ => p.Session.CameraFrame(RealHeadlessWorld.TickSeconds));
                 wrong = 0;

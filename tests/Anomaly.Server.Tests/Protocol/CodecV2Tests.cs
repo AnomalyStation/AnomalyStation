@@ -432,11 +432,11 @@ public class CodecV2Tests
         }
 
         Encodes(WithMotion(m => m with { Z = 0 }));
-        Encodes(WithMotion(m => m with { X = -1 }));
-        Encodes(WithMotion(m => m with { X = 256 * 300 }));
+        Encodes(WithMotion(m => m with { X = Limits.MinPosSubunits - 1 }));
+        Encodes(WithMotion(m => m with { X = Limits.MaxPosSubunits + 1 }));
         Encodes(WithMotion(m => m with { Posture = (Posture)2 }));
         Encodes(WithMotion(m => m with { Driver = (MotionDriver)9 }));
-        Encodes(WithMotion(m => m with { Slide = new Slide(5, 0, 0) }));
+        Encodes(WithMotion(m => m with { Slide = new Slide(5, Limits.MaxPosSubunits + 1, 0) }));
         OwnBlock o = Good();
         o.Params = o.Params with { TilesPerTick = float.NaN };
         Encodes(o);
@@ -559,6 +559,7 @@ public class CodecV2Tests
         {
             r.VarUInt(0).VarUInt(3).VarUInt(3).VarUInt(1);
             r.VarUInt(0).VarUInt(0).VarUInt(0); // version 110: a whole map, not a growth
+            r.VarUInt(0); // version 145: no open space
             r.VarUInt(1).String("/t").VarUInt(1).VarUInt(9).VarUInt(0);
             tail(r);
             r.VarUInt(0).VarUInt(0).VarUInt(0).Bytes(0, 0, 0, 0); // version 3: no flag runs, no base lights, no base-light runs, no starlight
@@ -641,9 +642,9 @@ public class CodecV2Tests
         EntityState capsule = Msg.State(1) with { HasPos = true, PosX = 256, PosY = 256 };
         foreach (EntityState bad in new[]
                  {
-                     capsule with { PosX = 0 }, capsule with { PosX = 127 }, capsule with { PosY = 256 * 255 + 128 }, capsule with { PosX = -5 },
+                     capsule with { PosX = Limits.MinPosSubunits - 1 }, capsule with { PosY = Limits.MaxPosSubunits + 1 }, capsule with { PosX = int.MinValue },
                      // version 100 (DV690) defines bits 6 and 7, so 255 is a valid byte now; a turned side on a standing body or face up without a fixed side is not
-                     capsule with { PosX = 70000 }, Msg.State(1) with { Posture = 64 }, Msg.State(1) with { Posture = 128 | 1 }, Msg.State(1) with { Posture = 254 },
+                     capsule with { PosX = int.MaxValue }, Msg.State(1) with { Posture = 64 }, Msg.State(1) with { Posture = 128 | 1 }, Msg.State(1) with { Posture = 254 },
                      Msg.State(1) with { Appearance = new TableRef(1, true) }, Msg.State(1) with { Appearance = TableRef.Public((uint)Limits.MaxAppearanceTableEntries + 1) },
                  })
         {
@@ -651,7 +652,7 @@ public class CodecV2Tests
         }
 
         Delta WithChange(EntityChange c) => Msg.Delta(5, changed: new[] { c });
-        Assert.Throws<ProtocolException>(() => Codec.Encode(WithChange(new EntityChange { Id = 1, Mask = NetField.Pos, PosX = 0, PosY = 256 })));
+        Assert.Throws<ProtocolException>(() => Codec.Encode(WithChange(new EntityChange { Id = 1, Mask = NetField.Pos, PosX = Limits.MinPosSubunits - 1, PosY = 256 })));
         Assert.Throws<ProtocolException>(() => Codec.Encode(WithChange(new EntityChange { Id = 1, Mask = NetField.Posture, Posture = 64 })));
         Assert.Throws<ProtocolException>(() => Codec.Encode(WithChange(new EntityChange { Id = 1, Mask = NetField.Appearance, Appearance = new TableRef(2, true) })));
         Assert.Throws<ProtocolException>(() => Codec.Encode(WithChange(new EntityChange { Id = 1, Mask = NetField.LastMoveTick, LastMoveTick = 6 })));
@@ -728,11 +729,17 @@ public class CodecV2Tests
         Msg.AssertEqual(d, decoded);
 
         var zero = Msg.Delta(10);
-        zero.SolidChanged.Add(new CellSolidChange(0, 1, 1, true));
+        zero.SolidChanged.Add(new CellSolidChange(1, 1, 0, true));
         Assert.Throws<ProtocolException>(() => Codec.Encode(zero));
         var high = Msg.Delta(10);
         high.SolidChanged.Add(new CellSolidChange(1, 1, Limits.MaxMapLevels + 1, true));
         Assert.Throws<ProtocolException>(() => Codec.Encode(high));
+        foreach ((int x, int y) in new[] { (Limits.MinTile - 1, 1), (1, Limits.MaxTile + 1) })
+        {
+            var far = Msg.Delta(10);
+            far.SolidChanged.Add(new CellSolidChange(x, y, 1, true));
+            Assert.Throws<ProtocolException>(() => Codec.Encode(far));
+        }
         var priv = Msg.Delta(10);
         priv.TurfAppearanceChanged.Add(new CellAppearanceChange(1, 1, 1, new TableRef(1, true)));
         Assert.Throws<ProtocolException>(() => Codec.Encode(priv));

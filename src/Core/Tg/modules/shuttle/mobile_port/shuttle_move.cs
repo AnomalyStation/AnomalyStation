@@ -326,7 +326,7 @@ public partial class obj_docking_port_mobile : obj_docking_port
             await CHECK_TICK_ASYNC();
             var old_turf = (turf)old_turfs[i];
             object old_move_mode = old_turfs[old_turf];
-            var old_ceiling = get_step_multiz(old_turf, UP) as turf;
+            var old_ceiling = GET_TURF_ABOVE(old_turf) as turf; // (tg: get_step_multiz)
             if (old_ceiling != null) // check if a ceiling was generated previously
             {
                 // remove old ceiling
@@ -340,7 +340,7 @@ public partial class obj_docking_port_mobile : obj_docking_port
             var new_turf = (turf)turf.dm_identity((turf)new_turfs[i]);
             await new_turf.afterShuttleMove((turf)turf.dm_identity(old_turf), rotation); //turfs
             new_turf = (turf)turf.dm_identity(new_turf);
-            var new_ceiling = get_step_multiz(new_turf, UP) as turf; // check if a ceiling is needed
+            var new_ceiling = GET_TURF_ABOVE(new_turf) as turf; // check if a ceiling is needed (tg: get_step_multiz)
             if (new_ceiling != null)
             {
                 // generate ceiling

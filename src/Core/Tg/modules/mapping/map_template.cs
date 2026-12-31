@@ -224,7 +224,7 @@ public partial class datum_map_template : datum
     {
         foreach (turf turf in Dm.each<turf>(affected_turfs))
         {
-            var ceiling = get_step_multiz(turf, UP) as turf;
+            var ceiling = GET_TURF_ABOVE(turf) as turf; // (tg: get_step_multiz)
             if (ceiling != null)
             {
                 if (ceiling is turf_open_openspace || ceiling is turf_open_space_openspace)

@@ -447,18 +447,6 @@ public static partial class GlobalProcs
         if (!Dm.truthy(map_load_z_cutoff))
             return;
         area global_area = GLOB.areas_by_type[world.area] as area; // We're guaranteed to be touching the global area, so we'll just do this
-        // LISTASSERTLEN(global_area.turfs_by_zlevel, map_load_z_cutoff, list()) (__HELPERS/_lists.dm:114), expanded inline (rules 11.1 (e))
-        if (Dm.lt(length(global_area.turfs_by_zlevel), map_load_z_cutoff))
-        {
-            float _OLD_LENGTH = length(global_area.turfs_by_zlevel);
-            global_area.turfs_by_zlevel.len = Dm.num(map_load_z_cutoff);
-            /* Convert the optional argument to a if check */
-            foreach (object _USELESS_VAR in Dm.each(Dm.list(Dm.list())))
-            {
-                for (float _INDEX_TO_ASSIGN_TO = _OLD_LENGTH + 1, _INDEX_TO_ASSIGN_TO__end = Dm.num(map_load_z_cutoff); _INDEX_TO_ASSIGN_TO <= _INDEX_TO_ASSIGN_TO__end; _INDEX_TO_ASSIGN_TO++)
-                    global_area.turfs_by_zlevel[_INDEX_TO_ASSIGN_TO] = Dm.list();
-            }
-        }
         for (float zlevel = 1, zlevel__end = Dm.num(map_load_z_cutoff); zlevel <= zlevel__end; zlevel++)
         {
             DmList to_add = block(
@@ -466,7 +454,9 @@ public static partial class GlobalProcs
                 world.maxx, world.maxy, zlevel
             );
 
-            Dm.append_at(global_area.turfs_by_zlevel, zlevel, to_add);
+            // (a level that is open space alone has none of the new tiles: OpenSpace.ListOf)
+            if (to_add.len > 0)
+                Dm.append(OpenSpace.ListOf(global_area.turfs_by_zlevel, zlevel), to_add);
         }
     }
 
@@ -481,25 +471,15 @@ public static partial class GlobalProcs
         if (!Dm.truthy(map_load_z_cutoff))
             return;
         area global_area = GLOB.areas_by_type[world.area] as area; // We're guaranteed to be touching the global area, so we'll just do this
-        // LISTASSERTLEN(global_area.turfs_by_zlevel, map_load_z_cutoff, list()) (__HELPERS/_lists.dm:114), expanded inline (rules 11.1 (e))
-        if (Dm.lt(length(global_area.turfs_by_zlevel), map_load_z_cutoff))
-        {
-            float _OLD_LENGTH = length(global_area.turfs_by_zlevel);
-            global_area.turfs_by_zlevel.len = Dm.num(map_load_z_cutoff);
-            /* Convert the optional argument to a if check */
-            foreach (object _USELESS_VAR in Dm.each(Dm.list(Dm.list())))
-            {
-                for (float _INDEX_TO_ASSIGN_TO = _OLD_LENGTH + 1, _INDEX_TO_ASSIGN_TO__end = Dm.num(map_load_z_cutoff); _INDEX_TO_ASSIGN_TO <= _INDEX_TO_ASSIGN_TO__end; _INDEX_TO_ASSIGN_TO++)
-                    global_area.turfs_by_zlevel[_INDEX_TO_ASSIGN_TO] = Dm.list();
-            }
-        }
         for (float zlevel = 1, zlevel__end = Dm.num(map_load_z_cutoff); zlevel <= zlevel__end; zlevel++)
         {
             DmList to_add = block(
                 1, old_maxy + 1, zlevel,
                 world.maxx, world.maxy, zlevel
             );
-            Dm.append_at(global_area.turfs_by_zlevel, zlevel, to_add);
+            // (a level that is open space alone has none of the new tiles: OpenSpace.ListOf)
+            if (to_add.len > 0)
+                Dm.append(OpenSpace.ListOf(global_area.turfs_by_zlevel, zlevel), to_add);
         }
     }
 

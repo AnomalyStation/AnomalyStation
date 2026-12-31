@@ -86,8 +86,8 @@ public class CodecV4Tests
         Refused(Click(TargetKind.Entity, -1));
         Refused(Click(TargetKind.Entity, 5, x: 3));                                    // and no turf
         Refused(Click(TargetKind.Turf, 5, 3, 3, 1));                                   // a turf has no id
-        Refused(Click(TargetKind.Turf, x: 0, y: 3, z: 1));
-        Refused(Click(TargetKind.Turf, x: 3, y: 256, z: 1));
+        Refused(Click(TargetKind.Turf, x: Limits.MinTile - 1, y: 3, z: 1));
+        Refused(Click(TargetKind.Turf, x: 3, y: Limits.MaxTile + 1, z: 1));
         Refused(Click(TargetKind.Turf, x: 3, y: 3, z: 0));
         Refused(Click(TargetKind.Turf, x: 3, y: 3, z: Limits.MaxMapLevels + 1));
         Refused(Click(TargetKind.None));                                               // no target at all
@@ -118,8 +118,8 @@ public class CodecV4Tests
                      Craft(r => r.VarUInt(1).Byte(4).Byte(0).VarUInt(5).Byte(1).Byte(0).Byte(0).Byte(0)),                  // target kind none
                      Craft(r => r.VarUInt(1).Byte(4).Byte(5).VarUInt(5).Byte(1).Byte(0).Byte(0).Byte(0)),                  // target kind 5
                      Craft(r => r.VarUInt(1).Byte(4).Byte(255).VarUInt(5).Byte(1).Byte(0).Byte(0).Byte(0)),
-                     Craft(r => r.VarUInt(1).Byte(4).Byte(2).Byte(0).Byte(5).VarUInt(1).Byte(1).Byte(0).Byte(0).Byte(0)),  // turf x 0
-                     Craft(r => r.VarUInt(1).Byte(4).Byte(2).Byte(5).Byte(0).VarUInt(1).Byte(1).Byte(0).Byte(0).Byte(0)),  // turf y 0
+                     Craft(r => r.VarUInt(1).Byte(4).Byte(2).Byte(0).VarInt(5).Byte(5).VarUInt(1).Byte(1).Byte(0).Byte(0).Byte(0)), // turf x 5 in the form of one outside a field
+                     Craft(r => r.VarUInt(1).Byte(4).Byte(2).Byte(5).Byte(0).VarInt(Limits.MaxTile + 1).VarUInt(1).Byte(1).Byte(0).Byte(0).Byte(0)), // turf y past the last
                      Craft(r => r.VarUInt(1).Byte(4).Byte(2).Byte(5).Byte(5).VarUInt(0).Byte(1).Byte(0).Byte(0).Byte(0)),  // turf z 0
                      Craft(r => r.VarUInt(1).Byte(4).Byte(2).Byte(5).Byte(5).VarUInt(Limits.MaxMapLevels + 1).Byte(1).Byte(0).Byte(0).Byte(0)), // turf z over the levels
                      Craft(r => r.VarUInt(1).Byte(4).Byte(1).VarUInt(5).Byte(1).Byte(0).Byte(33).Byte(1)),                 // icon-x 33
@@ -279,7 +279,7 @@ public class CodecV4Tests
         turfAndId.Target = 4;
         Refused(turfAndId);
         var outside = Hints(TargetKind.Turf, "x");
-        outside.TurfX = 0;
+        outside.TurfX = Limits.MinTile - 1;
         Refused(outside);
         Refused(Hints(TargetKind.Entity, new string('n', Limits.MaxContextNameBytes + 1)));
         Refused(Hints(TargetKind.Entity, "x", new ContextHint(ClickButton.None, ClickModifiers.None, "a")));
@@ -375,9 +375,9 @@ public class CodecV4Tests
         int n = Codec.EncodeOwnBlock(own, buffer);
         // flags (images, bit 3), depth 0, version 43's actions done and flags (0, 0), 2 added: id 1 (zigzag 2), private ref 1 (3), attached 4000, version 27's holder 4000 and its
         // name "tank" (length + 1 = 5); id +2 (4), public ref 1 (2), 0, holder 0, no name (0); 1 changed: id 2 (4), private ref 2 (5),
-        // long.MaxValue, holder 0, no name; 2 removed: 9 (18) and +1 (2). Version 30 ends each image with its turf's x, y and z (0, 0, 0 for none); version 35 adds the override flag (0).
-        byte[] expectedStart = { 8, 0, 0, 0, 0, 2, 2, 3, 0xA0, 0x1F, 0xA0, 0x1F, 5, (byte)'t', (byte)'a', (byte)'n', (byte)'k', 0, 0, 0, 0, 4, 2, 0, 0, 0, 0, 0, 0, 0,
-            1, 4, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x7F, 0, 0, 0, 0, 0, 0, 2, 18, 2 };
+        // long.MaxValue, holder 0, no name; 2 removed: 9 (18) and +1 (2). Version 145 ends each image with its turf's z (0 for none), x and y; version 35 adds the override flag (0).
+        byte[] expectedStart = { 8, 0, 0, 0, 0, 2, 2, 3, 0xA0, 0x1F, 0xA0, 0x1F, 5, (byte)'t', (byte)'a', (byte)'n', (byte)'k', 0, 0, 4, 2, 0, 0, 0, 0, 0,
+            1, 4, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x7F, 0, 0, 0, 0, 2, 18, 2 };
         Assert.Equal(expectedStart, buffer.AsSpan(0, n).ToArray());
 
         Snapshot s = SnapshotWith(null);

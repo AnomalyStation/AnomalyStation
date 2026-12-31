@@ -116,7 +116,7 @@ public static class PointGeometry
         {
             while (Dm.num(column.z) < ownZ)
             {
-                column = GET_TURF_ABOVE(column) as turf;
+                column = OpenSpace.Above(column);
                 if (column == null || !istransparentturf(column))
                     return false;
             }
@@ -127,7 +127,7 @@ public static class PointGeometry
                 return false;
             while (Dm.num(column.z) > ownZ)
             {
-                column = GET_TURF_BELOW(column) as turf;
+                column = OpenSpace.Below(column);
                 if (column == null || Dm.num(column.z) > ownZ && !istransparentturf(column))
                     return false;
             }

@@ -1140,7 +1140,7 @@ public partial class atom : datum
 
         area turf_area = gravity_turf.loc as area;
 
-        return (Dm.num(!Dm.truthy(gravity_turf.force_no_gravity) && !Dm.truthy(Dm.bitand(turf_area.area_flags, NO_GRAVITY))) is var and__1 && !Dm.truthy(and__1) ? and__1 : (SSmapping.gravity_by_z_level[gravity_turf.z] is var or__1 && Dm.truthy(or__1) ? or__1 : (object)turf_area.default_gravity));
+        return (Dm.num(!Dm.truthy(gravity_turf.force_no_gravity) && !Dm.truthy(Dm.bitand(turf_area.area_flags, NO_GRAVITY))) is var and__1 && !Dm.truthy(and__1) ? and__1 : (SSmapping.gravity_by_z_level[OpenSpace.Deck(gravity_turf.z)] is var or__1 && Dm.truthy(or__1) ? or__1 : (object)turf_area.default_gravity));
     }
 
     /**

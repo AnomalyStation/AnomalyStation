@@ -53,30 +53,23 @@ public partial class LookLayer : CanvasLayer
             _ => Godot.Environment.ToneMapper.Linear,
         };
         // the fog fades the far geometry into the background's dark; the stars through the windows stay
-        environment.FogEnabled = options.FogTiles > 0;
+        environment.FogEnabled = true;
         environment.FogMode = Godot.Environment.FogModeEnum.Depth;
         environment.FogLightColor = environment.BackgroundColor;
         environment.FogLightEnergy = 1f;
-        environment.FogDensity = 1f;
         environment.FogSkyAffect = 0f;
         environment.FogSunScatter = 0f;
         environment.FogAerialPerspective = 0f;
         environment.FogDepthCurve = 1f;
-        ApplyFogReach(environment, options, 1f);
         environment.GlowIntensity = BaseGlowIntensity * options.BloomPercent / 100f;
         environment.GlowHdrThreshold = options.BloomThresholdPercent / 100f;
     }
 
-    /// <summary>
-    /// D361: where the dark distance fog starts and ends under the view's <paramref name="zoom"/> (a zoomed view sees further:
-    /// <see cref="ScopeZoom.FogTiles"/>).
-    /// </summary>
-    public static void ApplyFogReach(Godot.Environment environment, PlayOptions options, float zoom)
+    /// <summary>The darkness in the distance as <see cref="ScopeZoom.Fog"/> has it; its share fades it in and out, so that no shader is made anew for it.</summary>
+    public static void ApplyFog(Godot.Environment environment, (float Start, float End, float Share) fog)
     {
         if (environment == null)
             return;
-        (float start, float end) = ScopeZoom.FogTiles(options.FogTiles, zoom);
-        environment.FogDepthBegin = start * TileSpace.TileSize;
-        environment.FogDepthEnd = end * TileSpace.TileSize;
+        (environment.FogDepthBegin, environment.FogDepthEnd, environment.FogDensity) = fog;
     }
 }

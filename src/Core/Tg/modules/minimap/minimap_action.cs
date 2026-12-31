@@ -111,12 +111,13 @@ public partial class datum_action_minimap : datum_action
     // tg: code/modules/minimap/minimap_action.dm:85
     public virtual object get_anchor_z_level(object current_z_level = null)
     {
-        return fixed_z_level == null ? current_z_level : fixed_z_level;
+        return fixed_z_level == null ? OpenSpace.DeckOf(current_z_level) : fixed_z_level; // DEVIATION(DV2056): the nearest level of the station
     }
 
     // tg: code/modules/minimap/minimap_action.dm:89
     public virtual object get_opening_display_z_level(object anchor_z_level = null, object current_z_level = null)
     {
+        current_z_level = OpenSpace.DeckOf(current_z_level);
         DmList connected_levels = SSmapping.get_connected_levels(anchor_z_level);
         if (Dm.truthy(length(connected_levels)) && Dm.truthy(connected_levels.Find(current_z_level)))
             return current_z_level;

@@ -176,10 +176,10 @@ public static class BlobJelly
     }
 
     /// <summary>
-    /// The cell texture: <paramref name="width"/> by <paramref name="height"/> × <paramref name="levels"/> texels of <see cref="TexelBytes"/>, level z
-    /// in rows <c>(z - 1) × height</c> up, tile (x, y) at column x - 1, row y - 1 of its level. Per blob tile: red its shell's height as a share
-    /// of <paramref name="top"/>, green 255 on a strong blob, blue its <see cref="BareSides"/>, alpha 255; everything else zero. Tiles off the
-    /// map or its levels are left out. Written into <paramref name="into"/> (cleared first; a new array when it is null or the wrong size).
+    /// The cell texture: <paramref name="width"/> by <paramref name="height"/> × <paramref name="levels"/> texels of <see cref="TexelBytes"/>, tile (x, y) at column x - 1 and row
+    /// y - 1 of its level's layer (<see cref="LayerOf"/>), each wrapping round: a map may go on for thousands of tiles and levels, a blob does not. Per blob tile: red its shell's
+    /// height as a share of <paramref name="top"/>, green 255 on a strong blob, blue its <see cref="BareSides"/>, alpha 255; everything else zero. Written into
+    /// <paramref name="into"/> (cleared first; a new array when it is null or the wrong size).
     /// </summary>
     public static byte[] PackCells(IEnumerable<KeyValuePair<(int X, int Y, int Z), CarpetCell>> cells, int width, int height, int levels,
         Func<int, int, int, bool> wallAt, float top, byte[] into = null)
@@ -199,16 +199,21 @@ public static class BlobJelly
         {
             (int x, int y, int z) = kv.Key;
             CarpetCell cell = kv.Value;
-            if (!cell.IsBlob || x < 1 || y < 1 || z < 1 || x > width || y > height || z > levels)
+            if (!cell.IsBlob)
                 continue;
-            WriteTexel(into, x, y, z, width, height, cell, (nx, ny) => blob.Contains((nx, ny, z)), (nx, ny) => wallAt(nx, ny, z), top);
+            WriteTexel(into, x, y, z, width, height, levels, cell, (nx, ny) => blob.Contains((nx, ny, z)), (nx, ny) => wallAt(nx, ny, z), top);
         }
         return into;
     }
 
-    private static void WriteTexel(byte[] into, int x, int y, int z, int width, int height, CarpetCell cell, Func<int, int, bool> isBlob, Func<int, int, bool> wallAt, float top)
+    /// <summary>The layer of the cell texture that has level <paramref name="z"/>, of <paramref name="levels"/>.</summary>
+    public static int LayerOf(int z, int levels) => Wrapped(z - TileSpace.GroundLevel, levels);
+
+    private static int Wrapped(int at, int size) => (at % size + size) % size;
+
+    private static void WriteTexel(byte[] into, int x, int y, int z, int width, int height, int levels, CarpetCell cell, Func<int, int, bool> isBlob, Func<int, int, bool> wallAt, float top)
     {
-        int at = (((z - 1) * height + (y - 1)) * width + (x - 1)) * TexelBytes;
+        int at = ((LayerOf(z, levels) * height + Wrapped(y - 1, height)) * width + Wrapped(x - 1, width)) * TexelBytes;
         if (!cell.IsBlob)
         {
             Array.Clear(into, at, TexelBytes);
@@ -223,7 +228,7 @@ public static class BlobJelly
     /// <summary>
     /// <see cref="PackCells"/> again for the cells that changed only: each changed cell's texel and its eight neighbours' (whose bare
     /// neighbours it is), read from <paramref name="cellAt"/>, written into <paramref name="into"/> (the same layout, already packed). Returns
-    /// the levels written, the layers to send.
+    /// the levels written, whose layers are to be sent.
     /// </summary>
     public static HashSet<int> RepackCells(byte[] into, IEnumerable<(int X, int Y, int Z)> changed, Func<int, int, int, CarpetCell> cellAt, int width, int height, int levels,
         Func<int, int, int, bool> wallAt, float top)
@@ -232,16 +237,14 @@ public static class BlobJelly
         var touched = new HashSet<int>();
         foreach ((int cx, int cy, int z) in changed)
         {
-            if (z < 1 || z > levels)
-                continue;
             for (int dy = -1; dy <= 1; dy++)
             {
                 for (int dx = -1; dx <= 1; dx++)
                 {
                     int x = cx + dx, y = cy + dy;
-                    if (x < 1 || y < 1 || x > width || y > height || !done.Add((x, y, z)))
+                    if (!done.Add((x, y, z)))
                         continue;
-                    WriteTexel(into, x, y, z, width, height, cellAt(x, y, z), (nx, ny) => cellAt(nx, ny, z).IsBlob, (nx, ny) => wallAt(nx, ny, z), top);
+                    WriteTexel(into, x, y, z, width, height, levels, cellAt(x, y, z), (nx, ny) => cellAt(nx, ny, z).IsBlob, (nx, ny) => wallAt(nx, ny, z), top);
                     touched.Add(z);
                 }
             }
@@ -256,7 +259,7 @@ public static class BlobJelly
     /// </summary>
     public static bool IsInside(Func<int, int, int, CarpetCell> cellAt, Vector3 point, float levelHeight, Func<int, int, int, bool> wallAt = null)
     {
-        int z = (int)MathF.Floor(point.Y / levelHeight) + 1;
+        int z = (int)MathF.Floor(point.Y / levelHeight) + TileSpace.GroundLevel;
         int x = (int)MathF.Floor(point.X / TileSpace.TileSize) + 1, y = (int)MathF.Floor(-point.Z / TileSpace.TileSize) + 1;
         CarpetCell cell = cellAt(x, y, z);
         if (!cell.IsBlob)

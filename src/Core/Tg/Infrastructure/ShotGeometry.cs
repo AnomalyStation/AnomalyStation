@@ -205,7 +205,7 @@ public static class ShotGeometry
         if (!down && CeilingSystem.Of(World.Current).At((int)Dm.num(here.x), (int)Dm.num(here.y), (int)Dm.num(here.z)).Exists)
             return false;
         object dir = down ? DOWN : UP;
-        if ((down ? GET_TURF_BELOW(here) : GET_TURF_ABOVE(here)) is not turf next)
+        if ((down ? OpenSpace.Below(here) : OpenSpace.Above(here)) is not turf next)
             return false;
         // DEVIATION(DV525): a ladder's hole is a floor tg only draws see-through (ladders.dm make_base_transparent); the 3D client cuts the hatch's
         // opening out of it (DV397), and a shot through that opening goes on, down or up
@@ -353,7 +353,7 @@ public static class ShotGeometry
     {
         height = 0;
         dir = 0;
-        if (t == null || GET_TURF_ABOVE(t) is not turf)
+        if (t == null || GET_TURF_ABOVE(t) is not turf && !OpenSpace.IsOver(t))
             return false;
         foreach (obj_structure_stairs stairs in Dm.each<obj_structure_stairs>(t))
         {
@@ -395,7 +395,7 @@ public static class ShotGeometry
         if (p.dm_origin_h <= CeilingPixels)
             return;
         if (p.loc is turf here && !CeilingSystem.Of(World.Current).At((int)Dm.num(here.x), (int)Dm.num(here.y), (int)Dm.num(here.z)).Exists
-            && Dm.num(here.zPassOut(UP)) != 0 && GET_TURF_ABOVE(here) is turf above && Dm.num(above.zPassIn(UP)) != 0)
+            && Dm.num(here.zPassOut(UP)) != 0 && OpenSpace.Above(here) is turf above && Dm.num(above.zPassIn(UP)) != 0)
         {
             p.starting = above;
             await p.forceMove(above);

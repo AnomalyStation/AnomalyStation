@@ -502,7 +502,7 @@ public sealed class PlaySession : IDisposable
     /// </summary>
     public static ShotAim AimOf(in PickRay ray, double far = 0)
     {
-        static int Coordinate(double metres) => (int)Math.Clamp(Math.Round((metres / TileSpace.TileSize + 0.5) * 256.0), 0, Limits.MaxAimCoordinate);
+        static int Coordinate(double metres) => (int)Math.Clamp(Math.Round((metres / TileSpace.TileSize + 0.5) * 256.0), Limits.MinAimCoordinate, Limits.MaxAimCoordinate);
         double length = Math.Sqrt(ray.DirEast * ray.DirEast + ray.DirNorth * ray.DirNorth + ray.DirUp * ray.DirUp);
         double up = length > 1e-9 ? ray.DirUp / length : 0;
         double yaw = Math.Atan2(ray.DirEast, ray.DirNorth) / (2 * Math.PI);
@@ -624,7 +624,7 @@ public sealed class PlaySession : IDisposable
     {
         if (!KeybindingNames.IsValid(name))
             return;
-        bool turf = tile is { } t && t.X >= 1 && t.X <= Limits.MaxMapSize && t.Y >= 1 && t.Y <= Limits.MaxMapSize && t.Z >= 1 && t.Z <= Limits.MaxMapLevels;
+        bool turf = tile is { } t && t.X is >= Limits.MinTile and <= Limits.MaxTile && t.Y is >= Limits.MinTile and <= Limits.MaxTile && t.Z is >= 1 and <= Limits.MaxMapLevels;
         Send(Make(ActionKind.NamedKeybinding, text: name) with
         {
             KeyUp = up,
@@ -921,6 +921,10 @@ public sealed class PlaySession : IDisposable
 
     /// <summary>Version 24: chat link clicks sent.</summary>
     public int TopicsSent { get; private set; }
+
+    /// <summary>The dev menu's drawing of the blocks: asks the server which it keeps round a tile (<see cref="DevBlockReport"/>).</summary>
+    public void DevBlockProbe(int x, int y, int z) =>
+        Send(MakeTargeted(ActionKind.DevBlockProbe, new ClickTarget(TargetKind.Turf, 0, x, y, z), ClickButton.None, ClickModifiers.None));
 
     /// <summary>M4b slice 3 (the dev menu's gas overlay): asks the server for the air around the cell (<see cref="DevGasReport"/>).</summary>
     public void DevGasProbe(int x, int y, int z) =>

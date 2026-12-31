@@ -290,7 +290,7 @@ public partial class obj_machinery_announcement_system : obj_machinery
             return true;
         // Keep updated with broadcasting.dm (/datum/signal/subspace/vocal/New)
         // FFF (For Future Feature): think about adding radio relay support. Maybe implementing /datum/signal/subspace/aas_event or something similar.
-        return Dm.@in(z, SSmapping.get_connected_levels(source_turf));
+        return Dm.@in(OpenSpace.Deck(z), SSmapping.get_connected_levels(source_turf));
     }
 
     /// Compiles the announcement message with the provided variables. Announcement line is optional.

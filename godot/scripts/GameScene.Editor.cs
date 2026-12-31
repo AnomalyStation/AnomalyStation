@@ -835,7 +835,7 @@ public partial class GameScene
         if (replica == null)
             return false;
         int x = Mathf.FloorToInt(eye.X / TileSpace.TileSize) + 1, y = Mathf.FloorToInt(-eye.Z / TileSpace.TileSize) + 1;
-        int level = Math.Max(1, 1 + Mathf.FloorToInt(eye.Y / TileSpace.LevelHeight));
+        int level = Math.Max(1, TileSpace.LevelAt(eye.Y));
         for (int z = level; z <= _editor.Document.Levels; z++)
         {
             if (replica.CeilingAt(x, y, z).Sealed)

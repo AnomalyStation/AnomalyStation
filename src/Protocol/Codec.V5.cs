@@ -1,3 +1,5 @@
+using Anomaly.Core.Motion;
+
 namespace Anomaly.Protocol;
 
 // M4b slice 3 (MessagesV5.cs). The version-5 layout behind the existing entry points (docs/ai/specs/protocol.md section 15):
@@ -9,7 +11,7 @@ namespace Anomaly.Protocol;
 //     [count >= 1] { [cell] [gases] }*                                the cells whose gas changed (gases may be empty)
 //   [gases] = [count <= 16] { [u8 kind 1..kinds] [u8 level 1..80] }*
 //
-//   DevGasReport (server to client, Control): [u8 id = 12] [u8 x0 1..255] [u8 y0 1..255] [varuint z 1..16]
+//   DevGasReport (server to client, Control): [u8 id = 12] [tile x0 in one byte] [tile y0 in one byte] [varuint z] (tiles: Codec.V145.cs)
 //     [u8 width 1..15] [u8 height 1..15] [count <= 32] { [str(48) id] [str(48) name] [u32 rgb] }*
 //     then width x height cells: [u8 kind 0..3] and, for an open or space cell: [f32 pressure] [f32 temperature]
 //     [count <= 32] { [u8 gas] [f32 moles] }*
@@ -89,9 +91,10 @@ public static partial class Codec
         }
 
         w.WriteCount(m.GasCells.Count, cells);
+        MapCells map = m.Cells;
         foreach (CellGasChange c in m.GasCells)
         {
-            if (c.X > m.Width || c.Y > m.Height || c.Z > m.Levels)
+            if (!map.Holds(c.X, c.Y, c.Z))
                 throw Bad("a MapGrid gas cell outside the map");
             WriteCell(ref w, c.X, c.Y, c.Z);
             WriteGases(ref w, c.Gases, m.GasKinds.Count, false);
@@ -106,10 +109,11 @@ public static partial class Codec
             m.GasKinds.Add(r.ReadString(Limits.MaxGasKindBytes) ?? throw Bad("a null gas kind"));
         int n = r.ReadCount(cells, MinGasCellBytes + 2);
         m.GasCells.Capacity = n;
+        MapCells map = m.Cells;
         for (int i = 0; i < n; i++)
         {
             ReadCell(ref r, out int x, out int y, out int z);
-            if (x > m.Width || y > m.Height || z > m.Levels)
+            if (!map.Holds(x, y, z))
                 throw Bad("a MapGrid gas cell outside the map");
             m.GasCells.Add(new CellGasChange(x, y, z, ReadGases(ref r, kinds, false)));
         }
@@ -160,15 +164,13 @@ public static partial class Codec
             throw new ArgumentNullException(nameof(message));
         var w = new WireWriter(destination);
         w.WriteMessageId(MessageId.DevGasReport);
-        if (message.X0 < 1 || message.X0 > Limits.MaxMapSize || message.Y0 < 1 || message.Y0 > Limits.MaxMapSize || message.Z < 1 || message.Z > Limits.MaxMapLevels)
-            throw Bad("a dev gas report outside the map's range");
         if (message.Width < 1 || message.Width > DevGasSide || message.Height < 1 || message.Height > DevGasSide)
             throw Bad("a dev gas report of a size outside 1.." + DevGasSide);
         if (message.Cells.Count != message.Width * message.Height)
             throw Bad("a dev gas report whose cells do not fill it");
-        w.WriteByte((byte)message.X0);
-        w.WriteByte((byte)message.Y0);
-        w.WriteVarUInt((ulong)message.Z);
+        WriteByteTile(ref w, message.X0, "a dev gas report's x");
+        WriteByteTile(ref w, message.Y0, "a dev gas report's y");
+        w.WriteVarUInt(CheckLevel(message.Z));
         w.WriteByte((byte)message.Width);
         w.WriteByte((byte)message.Height);
         w.WriteCount(message.Gases.Count, Limits.MaxDevGases);
@@ -225,10 +227,7 @@ public static partial class Codec
         {
             var r = new WireReader(message);
             r.ReadMessageId();
-            var result = new DevGasReport { X0 = r.ReadByte(), Y0 = r.ReadByte() };
-            if (result.X0 < 1 || result.Y0 < 1)
-                throw Bad("a dev gas report outside the map's range");
-            result.Z = ReadRanged(ref r, 1, Limits.MaxMapLevels, "a dev gas report z");
+            var result = new DevGasReport { X0 = ReadByteTile(ref r, "a dev gas report's x"), Y0 = ReadByteTile(ref r, "a dev gas report's y"), Z = ReadLevel(ref r, "a dev gas report's level") };
             result.Width = r.ReadByte();
             result.Height = r.ReadByte();
             if (result.Width < 1 || result.Width > DevGasSide || result.Height < 1 || result.Height > DevGasSide)

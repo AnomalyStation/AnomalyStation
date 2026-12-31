@@ -1,5 +1,6 @@
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
 using Anomaly.Core.Tg;
 using Anomaly.Protocol;
 
@@ -16,10 +17,10 @@ namespace Anomaly.Server.Replication;
 /// <summary>What a session was sent of the air flow (the host keeps one per session, <see cref="Session.Airflow"/>).</summary>
 public sealed class AirflowView
 {
-    internal readonly Dictionary<int, byte> Sent = new(); // key (AirflowFeed.Key) to the byte the client has
-    internal readonly Dictionary<int, byte> SentVents = new(); // version 7: the floor devices' bytes the client has
+    internal readonly Dictionary<long, byte> Sent = new(); // the cell (TileKey) to the byte the client has
+    internal readonly Dictionary<long, byte> SentVents = new(); // version 7: the floor devices' bytes the client has
     internal int Version = -1;
-    internal int CenterKey = -1;
+    internal long CenterKey = -1;
     internal bool Pending; // the last update hit the cell cap: the rest goes in the next one
 
     /// <summary>Cells the client has a flow for.</summary>
@@ -38,12 +39,12 @@ public sealed class AirflowFeed : IAirflowSink
     /// <summary>The level steps a cell's flow must move before a client hears of it (its direction or a start or an end always counts).</summary>
     public const int LevelHysteresis = 2;
 
-    private Dictionary<int, byte> _building = new();
-    private Dictionary<int, byte> _published = new();
-    private readonly Dictionary<int, float> _ventBuilding = new(); // signed kPa summed over the cell's devices this cycle
-    private Dictionary<int, byte> _ventPublished = new();
+    private Dictionary<long, byte> _building = new();
+    private Dictionary<long, byte> _published = new();
+    private readonly Dictionary<long, float> _ventBuilding = new(); // signed kPa summed over the cell's devices this cycle
+    private Dictionary<long, byte> _ventPublished = new();
     private readonly List<AirflowVent> _ventChanges = new();
-    private readonly List<(int Key, byte Cell)> _changes = new();
+    private readonly List<(long Key, byte Cell)> _changes = new();
 
     /// <param name="radius">The half side of each session's interest square in tiles (ServerConfig.AirflowRadius).</param>
     public AirflowFeed(int radius)
@@ -64,11 +65,6 @@ public sealed class AirflowFeed : IAirflowSink
     /// <summary>Installs the sink in <paramref name="world"/> (the host, before the world runs).</summary>
     public void Attach(World world) => AirflowSeam.Install(world, this);
 
-    /// <summary>The key of a cell (x and y 1..255, z 1..16): independent of the map's size.</summary>
-    public static int Key(int x, int y, int z) => (z << 16) | (y << 8) | x;
-
-    private static (int X, int Y, int Z) Unkey(int key) => (key & 0xFF, (key >> 8) & 0xFF, key >> 16);
-
     void IAirflowSink.Flow(turf_open turf, float difference, int direction) =>
         Record((int)Dm.num(turf.x), (int)Dm.num(turf.y), (int)Dm.num(turf.z), difference, direction);
 
@@ -80,8 +76,8 @@ public sealed class AirflowFeed : IAirflowSink
     /// <summary>A floor device moved gas on a cell this cycle: the pressure it makes in the cell's air, positive out of the device (several devices on one cell add up).</summary>
     public void RecordVent(int x, int y, int z, float kpa)
     {
-        if (!float.IsFinite(kpa) || x < 1 || y < 1 || z < 1 || x > Limits.MaxMapSize || y > Limits.MaxMapSize || z > Limits.MaxMapLevels) return;
-        int key = Key(x, y, z);
+        if (!float.IsFinite(kpa) || !Limits.IsTile(x, y, z)) return;
+        long key = TileKey.Of(x, y, z);
         _ventBuilding[key] = _ventBuilding.GetValueOrDefault(key) + kpa;
     }
 
@@ -94,15 +90,15 @@ public sealed class AirflowFeed : IAirflowSink
         AirflowDir dir = Airflow.DirOfByond(direction);
         int level = Airflow.LevelOfKpa(difference);
         if (dir == AirflowDir.None || level == 0) return;
-        if (x < 1 || y < 1 || z < 1 || x > Limits.MaxMapSize || y > Limits.MaxMapSize || z > Limits.MaxMapLevels) return;
-        _building[Key(x, y, z)] = Airflow.Pack(dir, level);
+        if (!Limits.IsTile(x, y, z)) return;
+        _building[TileKey.Of(x, y, z)] = Airflow.Pack(dir, level);
     }
 
     /// <summary>The cycle's end: what was recorded since the last end becomes the published flow.</summary>
     public void EndCycle()
     {
-        var vents = new Dictionary<int, byte>();
-        foreach ((int key, float kpa) in _ventBuilding)
+        var vents = new Dictionary<long, byte>();
+        foreach ((long key, float kpa) in _ventBuilding)
         {
             int level = Airflow.LevelOfKpa(Math.Abs(kpa));
             if (level > 0) vents[key] = AirflowVents.Pack(kpa > 0 ? AirflowVentKind.Out : AirflowVentKind.In, level);
@@ -115,10 +111,10 @@ public sealed class AirflowFeed : IAirflowSink
         _ventPublished = vents;
     }
 
-    private static bool Same(Dictionary<int, byte> a, Dictionary<int, byte> b)
+    private static bool Same(Dictionary<long, byte> a, Dictionary<long, byte> b)
     {
         if (a.Count != b.Count) return false;
-        foreach ((int key, byte cell) in a)
+        foreach ((long key, byte cell) in a)
         {
             if (!b.TryGetValue(key, out byte other) || other != cell) return false;
         }
@@ -133,7 +129,7 @@ public sealed class AirflowFeed : IAirflowSink
     public AirflowUpdate Build(AirflowView view, int x, int y, int z)
     {
         ArgumentNullException.ThrowIfNull(view);
-        int center = z < 1 ? 0 : Key(x, y, z);
+        long center = z < 1 ? 0 : TileKey.Of(x, y, z);
         if (!view.Pending && view.Version == Version && view.CenterKey == center) return null;
         view.Version = Version;
         view.CenterKey = center;
@@ -141,14 +137,14 @@ public sealed class AirflowFeed : IAirflowSink
         _changes.Clear();
         if (z >= 1)
         {
-            foreach ((int key, byte cell) in _published)
+            foreach ((long key, byte cell) in _published)
             {
                 if (!Near(key, x, y, z)) continue;
                 view.Sent.TryGetValue(key, out byte had);
                 if (Differs(had, cell)) _changes.Add((key, cell));
             }
         }
-        foreach ((int key, byte _) in view.Sent)
+        foreach ((long key, byte _) in view.Sent)
         {
             if (z < 1 || !Near(key, x, y, z) || !_published.ContainsKey(key)) _changes.Add((key, Airflow.Clear));
         }
@@ -157,27 +153,27 @@ public sealed class AirflowFeed : IAirflowSink
         _ventChanges.Clear();
         if (z >= 1)
         {
-            foreach ((int key, byte cell) in _ventPublished)
+            foreach ((long key, byte cell) in _ventPublished)
             {
                 if (!Near(key, x, y, z)) continue;
                 view.SentVents.TryGetValue(key, out byte had);
                 if (VentDiffers(had, cell)) _ventChanges.Add(VentAt(key, cell));
             }
         }
-        foreach ((int key, byte _) in view.SentVents)
+        foreach ((long key, byte _) in view.SentVents)
         {
             if (z < 1 || !Near(key, x, y, z) || !_ventPublished.ContainsKey(key)) _ventChanges.Add(VentAt(key, Airflow.Clear));
         }
         bool ventsCut = _ventChanges.Count > Limits.MaxAirflowVents;
         if (ventsCut)
         {
-            _ventChanges.Sort((a, b) => Distance(Key(a.X, a.Y, a.Z), x, y, z).CompareTo(Distance(Key(b.X, b.Y, b.Z), x, y, z)));
+            _ventChanges.Sort((a, b) => Distance(TileKey.Of(a.X, a.Y, a.Z), x, y, z).CompareTo(Distance(TileKey.Of(b.X, b.Y, b.Z), x, y, z)));
             _ventChanges.RemoveRange(Limits.MaxAirflowVents, _ventChanges.Count - Limits.MaxAirflowVents);
         }
         foreach (AirflowVent vent in _ventChanges)
         {
-            if (vent.Cell == Airflow.Clear) view.SentVents.Remove(Key(vent.X, vent.Y, vent.Z));
-            else view.SentVents[Key(vent.X, vent.Y, vent.Z)] = vent.Cell;
+            if (vent.Cell == Airflow.Clear) view.SentVents.Remove(TileKey.Of(vent.X, vent.Y, vent.Z));
+            else view.SentVents[TileKey.Of(vent.X, vent.Y, vent.Z)] = vent.Cell;
         }
 
         if (_changes.Count == 0)
@@ -203,16 +199,16 @@ public sealed class AirflowFeed : IAirflowSink
         view.Pending = cut || packed < _changes.Count || ventsCut;
         for (int i = 0; i < packed; i++)
         {
-            (int key, byte cell) = _changes[i];
+            (long key, byte cell) = _changes[i];
             if (cell == Airflow.Clear) view.Sent.Remove(key);
             else view.Sent[key] = cell;
         }
         return update;
     }
 
-    private static AirflowVent VentAt(int key, byte cell)
+    private static AirflowVent VentAt(long key, byte cell)
     {
-        (int vx, int vy, int vz) = Unkey(key);
+        (int vx, int vy, int vz) = TileKey.PlaceOf(key);
         return new AirflowVent(vx, vy, vz, cell);
     }
 
@@ -234,29 +230,29 @@ public sealed class AirflowFeed : IAirflowSink
         return Math.Abs(Airflow.LevelOf(had) - Airflow.LevelOf(now)) >= LevelHysteresis;
     }
 
-    private bool Near(int key, int x, int y, int z)
+    private bool Near(long key, int x, int y, int z)
     {
-        (int cx, int cy, int cz) = Unkey(key);
+        (int cx, int cy, int cz) = TileKey.PlaceOf(key);
         return Math.Abs(cx - x) <= Radius && Math.Abs(cy - y) <= Radius && Math.Abs(cz - z) <= 1;
     }
 
-    private static int Distance(int key, int x, int y, int z)
+    private static int Distance(long key, int x, int y, int z)
     {
-        (int cx, int cy, int cz) = Unkey(key);
+        (int cx, int cy, int cz) = TileKey.PlaceOf(key);
         return Math.Max(Math.Max(Math.Abs(cx - x), Math.Abs(cy - y)), Math.Abs(cz - z));
     }
 
     // The changes (sorted by key: level, row, column) as runs of rows; a gap of up to MaxRunGap cells stays in a run as
     // Unchanged bytes. Stops before a run or a cell past the message's caps: `packed` is how many changes went in (a prefix).
-    private static AirflowUpdate Pack(List<(int Key, byte Cell)> changes, out int packed)
+    private static AirflowUpdate Pack(List<(long Key, byte Cell)> changes, out int packed)
     {
         var update = new AirflowUpdate();
         var cells = new List<byte>();
         int runX0 = 0, runY = 0, runZ = 0, lastX = 0, total = 0;
         packed = 0;
-        foreach ((int key, byte cell) in changes)
+        foreach ((long key, byte cell) in changes)
         {
-            (int x, int y, int z) = Unkey(key);
+            (int x, int y, int z) = TileKey.PlaceOf(key);
             bool extend = cells.Count > 0 && z == runZ && y == runY && x - lastX - 1 <= MaxRunGap && x - runX0 < Limits.MaxAirflowRunCells
                 && total + (x - lastX) <= Limits.MaxAirflowCells;
             if (!extend)

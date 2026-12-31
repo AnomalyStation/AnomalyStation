@@ -163,7 +163,7 @@ public partial class datum_action_cooldown_mob_cooldown_guardian_bluespace_beaco
             target.balloon_alert(source, I18n.T(Tx.it_wont_budge));
             return FALSE;
         }
-        if ((beacon.z != target.z) && !Dm.@in(target.z, SSmapping.get_connected_levels(beacon.z)))
+        if ((beacon.z != target.z) && !Dm.@in(OpenSpace.Deck(target.z), SSmapping.get_connected_levels(beacon.z)))
         {
             target.balloon_alert(source, I18n.T(Tx.too_far_from_beacon));
             return FALSE;

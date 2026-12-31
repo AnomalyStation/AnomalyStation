@@ -261,7 +261,7 @@ public partial class turf : atom
         if (Dm.truthy(Dm.bitand(flags, CHANGETURF_GENERATE_SHUTTLE_CEILING)))
         {
             // TURF-IDENTITY: tg steps up from src; the new turf stands on its coordinates
-            turf above = get_step_multiz(new_turf, UP) as turf;
+            turf above = GET_TURF_ABOVE(new_turf) as turf; // (tg: get_step_multiz)
             if (above != null)
             {
                 if (!(above is turf_open_floor_engine_hull_ceiling || Dm.truthy(above.depth_to_find_baseturf(typeof(turf_open_floor_engine_hull_ceiling)))))

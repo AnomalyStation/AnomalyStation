@@ -2,6 +2,7 @@ using Godot;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.Light;
+using Anomaly.Core.Motion;
 using Anomaly.Protocol;
 
 namespace Anomaly.Client.Render;
@@ -24,8 +25,8 @@ public partial class GasLayer : Node3D
     // DEVIATION(DV32): tg's overlay stack is seen once from above; here its opacity is reached over this many tiles of gas.
     private const float TilesToOpacity = 4f;
 
-    private readonly Dictionary<int, Cell> _cells = new();
-    private readonly List<int> _gone = new();
+    private readonly Dictionary<long, Cell> _cells = new(); // by place (TileKey)
+    private readonly List<long> _gone = new();
     private ReplicaWorld _replica;
     private IconLibrary _icons;
     private readonly Dictionary<int, (Color Color, float Coverage)> _kinds = new();
@@ -33,7 +34,6 @@ public partial class GasLayer : Node3D
     private MultiMesh _multimesh;
     private float[] _buffer = Array.Empty<float>();
     private bool _dirty;
-    private int _width, _height;
     private int _sightVersion = -1;
 
     /// <summary>Third person (FovMask): the haze of a cell with nothing in the own mob's sight is not drawn (its chunk is not either, so the shade has no surface to cover it). Null: every cell.</summary>
@@ -75,7 +75,7 @@ public partial class GasLayer : Node3D
     {
         color = new Color(0, 0, 0);
         opacity = 0f;
-        if (_width < 1 || _height < 1 || !_cells.TryGetValue(Key(x, y, z), out Cell cell) || cell.Density <= 0) return false;
+        if (!_cells.TryGetValue(TileKey.Of(x, y, z), out Cell cell) || cell.Density <= 0) return false;
         color = cell.Color;
         opacity = 1f - MathF.Exp(-cell.Density * TilesToOpacity * TileSpace.TileSize);
         return true;
@@ -111,7 +111,7 @@ public partial class GasLayer : Node3D
         _replica.MapGrown -= OnMapGrown;
     }
 
-    // Version 110: the map grew in the round; the new cells' gases came with it (and a wider map moved every cell's key).
+    // Version 110: the map grew in the round; the new cells' gases came with it.
     private void OnMapGrown(MapGrowth growth) => Reload();
 
     /// <summary>Takes every cell from the replica again (after a map arrived).</summary>
@@ -119,8 +119,6 @@ public partial class GasLayer : Node3D
     {
         _cells.Clear();
         if (_replica?.Map == null) return;
-        _width = _replica.Map.Width;
-        _height = _replica.Map.Height;
         foreach ((int x, int y, int z, GasLevel[] gases) in _replica.GasCells)
             Take(x, y, z, gases, fade: false);
         _dirty = true;
@@ -129,11 +127,6 @@ public partial class GasLayer : Node3D
     private void OnGasChanged(IReadOnlyList<(int X, int Y, int Z)> cells)
     {
         if (_replica.Map == null) return;
-        if (_replica.Map.Width != _width || _replica.Map.Height != _height)
-        {
-            Reload();
-            return;
-        }
         foreach ((int x, int y, int z) in cells)
             Take(x, y, z, _replica.GasAt(x, y, z), fade: true);
         _dirty = true;
@@ -143,7 +136,7 @@ public partial class GasLayer : Node3D
     // alpha times how much of the tile its sprite covers.
     private void Take(int x, int y, int z, GasLevel[] gases, bool fade)
     {
-        int key = Key(x, y, z);
+        long key = TileKey.Of(x, y, z);
         Color color = new(0, 0, 0, 0);
         float clear = 1f; // the share of light the stack lets through
         foreach (GasLevel gas in gases)
@@ -189,7 +182,7 @@ public partial class GasLayer : Node3D
         }
         float k = 1f - MathF.Exp(-FadePerSecond * (float)delta);
         _gone.Clear();
-        foreach ((int key, Cell cell) in _cells)
+        foreach ((long key, Cell cell) in _cells)
         {
             if (cell.Density == cell.TargetDensity && cell.Color == cell.TargetColor) continue;
             cell.Density += (cell.TargetDensity - cell.Density) * k;
@@ -202,7 +195,7 @@ public partial class GasLayer : Node3D
             if (cell.Density <= 0 && cell.TargetDensity <= 0) _gone.Add(key);
             _dirty = true;
         }
-        foreach (int key in _gone)
+        foreach (long key in _gone)
             _cells.Remove(key);
         if (_dirty)
             Upload();
@@ -260,8 +253,6 @@ public partial class GasLayer : Node3D
         _kinds[kind] = look;
         return look;
     }
-
-    private int Key(int x, int y, int z) => (x - 1) + (y - 1) * _width + (z - 1) * _width * _height;
 
     private static ShaderMaterial Material()
     {

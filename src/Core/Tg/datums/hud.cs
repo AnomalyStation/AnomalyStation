@@ -105,11 +105,7 @@ public partial class datum_atom_hud : datum
     {
         await base.New(__extra);
         Dm.append(ref GLOB.all_huds, this);
-        for (float z_level = 1; z_level <= world.maxz; z_level++)
-        {
-            Dm.append(ref hud_atoms, Dm.list(Dm.list()));
-            Dm.append(ref hud_users, Dm.list(Dm.list()));
-        }
+        sync_z_levels(); // tg: a list for each level, 1 to world.maxz
         if (LAZYLEN(hud_icons) != 0)
             hud_icons = (DmList)string_list(hud_icons);
 
@@ -145,20 +141,18 @@ public partial class datum_atom_hud : datum
     // without that signal (the toy rooms of the tests) would index past them, so every entry point first grows them to maxz.
     private void sync_z_levels()
     {
-        while (Dm.length(hud_atoms) < world.maxz)
-        {
-            Dm.append(ref hud_atoms, Dm.list(Dm.list()));
-            Dm.append(ref hud_users, Dm.list(Dm.list()));
-        }
+        OpenSpace.ListEachLevel(hud_atoms, world.maxz);
+        OpenSpace.ListEachLevel(hud_users, world.maxz);
     }
+
+    // the lists of level z, which a level of open space gets when something first needs them
+    private DmList atoms_of(float z) => OpenSpace.ListOf(hud_atoms, z);
+
+    private DmList users_of(float z) => OpenSpace.ListOf(hud_users, z);
 
     // tg: code/datums/hud.dm:104
     [SignalHandler]
-    public virtual void add_z_level_huds()
-    {
-        Dm.append(ref hud_atoms, Dm.list(Dm.list()));
-        Dm.append(ref hud_users, Dm.list(Dm.list()));
-    }
+    public virtual void add_z_level_huds() => sync_z_levels();
 
     ///returns a list of all hud atoms in the given z level and linked lower z levels (because hud users in higher z levels can see below)
     // tg: code/datums/hud.dm:110
@@ -174,7 +168,7 @@ public partial class datum_atom_hud : datum
         }
 
         DmList result = Dm.list();
-        Dm.append(ref result, hud_atoms[z_level]);
+        Dm.append(ref result, atoms_of(Dm.num(z_level)));
 
         float max_number_of_linked_z_levels_i_care_to_support_here = 10;
 
@@ -185,7 +179,7 @@ public partial class datum_atom_hud : datum
             if (Dm.truthy(lower_z_level_exists))
             {
                 z_level = Dm.num(z_level) - 1;
-                Dm.append(ref result, hud_atoms[z_level]);
+                Dm.append(ref result, atoms_of(Dm.num(z_level)));
                 max_number_of_linked_z_levels_i_care_to_support_here--;
                 continue;
             }
@@ -208,7 +202,7 @@ public partial class datum_atom_hud : datum
         }
 
         DmList result = Dm.list();
-        Dm.append(ref result, hud_users[z_level]);
+        Dm.append(ref result, users_of(Dm.num(z_level)));
 
         float max_number_of_linked_z_levels_i_care_to_support_here = 10;
 
@@ -219,7 +213,7 @@ public partial class datum_atom_hud : datum
             if (Dm.truthy(upper_level_exists))
             {
                 z_level = Dm.num(z_level) + 1;
-                Dm.append(ref result, hud_users[z_level]);
+                Dm.append(ref result, users_of(Dm.num(z_level)));
                 max_number_of_linked_z_levels_i_care_to_support_here--;
                 continue;
             }
@@ -249,7 +243,7 @@ public partial class datum_atom_hud : datum
             turf their_turf = get_turf(new_viewer);
             if (!Dm.truthy(their_turf))
                 return;
-            ((DmList)hud_users[their_turf.z])[new_viewer] = TRUE;
+            users_of(their_turf.z)[new_viewer] = TRUE;
 
             if (Dm.num(next_time_allowed[new_viewer]) > world.time)
             {
@@ -298,7 +292,7 @@ public partial class datum_atom_hud : datum
 
             turf their_turf = get_turf(former_viewer);
             if (Dm.truthy(their_turf))
-                Dm.remove_at(hud_users, their_turf.z, former_viewer);
+                Dm.remove(users_of(their_turf.z), former_viewer);
 
             if (Dm.truthy(queued_to_see[former_viewer]))
                 Dm.remove(ref queued_to_see, former_viewer);
@@ -328,7 +322,7 @@ public partial class datum_atom_hud : datum
         if (!Dm.truthy(atom_turf))
             return TRUE;
 
-        Dm.combine_at(hud_atoms, atom_turf.z, new_hud_atom);
+        Dm.combine(atoms_of(atom_turf.z), new_hud_atom);
 
         foreach (mob mob_to_show in Dm.each_cast<mob>(get_hud_users_for_z_level(atom_turf.z)))
         {
@@ -361,7 +355,7 @@ public partial class datum_atom_hud : datum
         if (!Dm.truthy(atom_turf))
             return TRUE;
 
-        Dm.remove_at(hud_atoms, atom_turf.z, hud_atom_to_remove);
+        Dm.remove(atoms_of(atom_turf.z), hud_atom_to_remove);
 
         return TRUE;
     }
@@ -433,14 +427,14 @@ public partial class datum_atom_hud : datum
         {
             if (Dm.truthy(hud_users_all_z_levels[moved_atom]))
             {
-                Dm.remove_at(hud_users, old_turf.z, moved_atom);
+                Dm.remove(users_of(old_turf.z), moved_atom);
 
                 remove_all_atoms_from_single_hud(moved_atom as mob, get_hud_atoms_for_z_level(old_turf.z) as DmList);
             }
 
             if (Dm.truthy(hud_atoms_all_z_levels[moved_atom]))
             {
-                Dm.remove_at(hud_atoms, old_turf.z, moved_atom);
+                Dm.remove(atoms_of(old_turf.z), moved_atom);
 
                 //this wont include moved_atom since its removed
                 remove_atom_from_all_huds(get_hud_users_for_z_level(old_turf.z) as DmList, moved_atom);
@@ -451,14 +445,14 @@ public partial class datum_atom_hud : datum
         {
             if (Dm.truthy(hud_users_all_z_levels[moved_atom]))
             {
-                ((DmList)hud_users[new_turf.z])[moved_atom] = TRUE; //hud users is associative, hud atoms isn't
+                users_of(new_turf.z)[moved_atom] = TRUE; //hud users is associative, hud atoms isn't
 
                 add_all_atoms_to_single_mob_hud(moved_atom as mob, get_hud_atoms_for_z_level(new_turf.z) as DmList);
             }
 
             if (Dm.truthy(hud_atoms_all_z_levels[moved_atom]))
             {
-                Dm.combine_at(hud_atoms, new_turf.z, moved_atom);
+                Dm.combine(atoms_of(new_turf.z), moved_atom);
 
                 add_atom_to_all_mob_huds(get_hud_users_for_z_level(new_turf.z) as DmList, moved_atom);
             }
@@ -476,7 +470,7 @@ public partial class datum_atom_hud : datum
         // handle removing hud images from the old z-level
         if (Dm.truthy(old_turf) && Dm.truthy(hud_users_all_z_levels[user])) // old_turf can be null if we tried to look through the ceiling or through the floor
         {
-            Dm.remove_at(hud_users, old_turf.z, user);
+            Dm.remove(users_of(old_turf.z), user);
 
             remove_all_atoms_from_single_hud(user as mob, get_hud_atoms_for_z_level(old_turf.z) as DmList);
         }
@@ -484,7 +478,7 @@ public partial class datum_atom_hud : datum
         // handle adding hud images from the new z-level
         if (Dm.truthy(hud_users_all_z_levels[user]))
         {
-            ((DmList)hud_users[new_turf.z])[user] = TRUE;
+            users_of(new_turf.z)[user] = TRUE;
 
             add_all_atoms_to_single_mob_hud(user as mob, get_hud_atoms_for_z_level(new_turf.z) as DmList);
         }
@@ -627,7 +621,7 @@ public partial class datum_atom_hud : datum
         if (!Dm.truthy(hud_atom_turf))
             return;
 
-        if (Dm.truthy(((DmList)hud_users[hud_atom_turf.z])[hud_user]))
+        if (Dm.truthy(users_of(hud_atom_turf.z)[hud_user]))
             add_atom_to_single_mob_hud(hud_user, hidden_atom);
     }
 

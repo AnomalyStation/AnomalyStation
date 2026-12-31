@@ -1814,7 +1814,7 @@ public static class DevCommands
         if (Dm.truthy(target.incorporeal_move))
         {
             turf start = get_turf(target);
-            if ((up ? GET_TURF_ABOVE(start) : GET_TURF_BELOW(start)) is not turf next)
+            if ((up ? OpenSpace.Above(start) : OpenSpace.Below(start)) is not turf next)
                 return Inv($"{Label(target)}: no level {(up ? "above" : "below")}");
             Waiting.Detach(target.zMove(up ? Dm.UP : Dm.DOWN, next, Dm.bitor(Dm.bitor(ZMOVE_FLIGHT_FLAGS, ZMOVE_FEEDBACK), ZMOVE_IGNORE_OBSTACLES)));
             return Inv($"{Label(target)}: {(up ? "up" : "down")} to level {next.z}");

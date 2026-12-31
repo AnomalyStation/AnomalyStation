@@ -120,6 +120,11 @@ internal static class Distances
     /// <summary>How much higher (tiles) a level is than another one of the same stack; infinite when they do not lie over each other.</summary>
     internal static float Rise(World world, int from, int to)
     {
+        MapCells map = MapGrid.Current.Map;
+        if (map.GridOf(from) is { } grid) // (all levels of a grid of open space lie over each other, and no other one does)
+            return grid.Holds(to) ? (to - from) * LevelHeight.Of(world).Metres / TileSpace.TileSize : float.PositiveInfinity;
+        if (map.GridOf(to) != null)
+            return float.PositiveInfinity;
         DmList levels = SSmapping?.multiz_levels;
         for (int z = Math.Min(from, to); z < Math.Max(from, to); z++)
             if (z < 1 || levels == null || z > levels.Count || levels[z] is not DmList links || !Dm.truthy(links[Defines.Z_LEVEL_UP]))
@@ -142,15 +147,25 @@ internal static class Distances
         }
     }
 
-    /// <summary>Adds the turfs of some other levels that are within n tiles of a turf.</summary>
-    internal static void AddLevels(World world, DmList turfs, turf center, float n, IEnumerable<int> levels)
+    /// <summary>Adds the turfs of some other levels that are within n tiles of a turf; with <paramref name="all"/> also those of open space that nobody needed yet.</summary>
+    internal static void AddLevels(World world, DmList turfs, turf center, float n, IEnumerable<int> levels, bool all = false)
     {
         foreach (int z in levels)
         {
             float rise = Rise(world, (int)center.z, z);
-            foreach (turf near in Dm.each<turf>(GlobalProcs.RANGE_TURFS(n, Builtins.locate(center.x, center.y, z))))
-                if (IsAround(near.dm_grid_x - center.x, near.dm_grid_y - center.y, n, rise))
-                    turfs.Add(near);
+            MapGrid grid = MapGrid.Current;
+            int around = (int)MathF.Ceiling(n);
+            for (int dy = -around; dy <= around; dy++)
+            {
+                for (int dx = -around; dx <= around; dx++)
+                {
+                    if (!IsAround(dx, dy, n, rise))
+                        continue;
+                    (int x, int y) = (center.dm_grid_x + dx, center.dm_grid_y + dy);
+                    if ((all ? grid.Make(x, y, z) : grid.TurfAt(x, y, z)) is { } near)
+                        turfs.Add(near);
+                }
+            }
         }
     }
 

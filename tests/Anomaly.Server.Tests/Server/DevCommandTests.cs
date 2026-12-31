@@ -273,7 +273,9 @@ public class DevCommandTests
         Assert.True(DevCommandLine.TryParse("gas air", out DevCommand a, out _));
         Assert.Equal((DevVerb.Gas, Defines.OPENTURF_DEFAULT_ATMOS, (int?)null), (a.Verb, a.Mix, a.X));
         Assert.True(DevCommandLine.TryParse("gas vacuum 5 6", out DevCommand v, out _));
-        Assert.Equal((Defines.AIRLESS_ATMOS, 5, 6, 1), (v.Mix, v.X.Value, v.Y.Value, v.Z.Value));
+        Assert.Equal((Defines.AIRLESS_ATMOS, 5, 6, (int?)null), (v.Mix, v.X.Value, v.Y.Value, v.Z)); // (the station's lowest level, wherever that lies)
+        Assert.True(DevCommandLine.TryParse("gas vacuum -5 300 900", out DevCommand far, out _)); // (open space goes on below zero)
+        Assert.Equal((-5, 300, 900), (far.X.Value, far.Y.Value, far.Z.Value));
         Assert.True(DevCommandLine.TryParse("gas o2=22;n2=82;TEMP=293.15 5 6 1", out DevCommand g, out _));
         Assert.Equal("o2=22;n2=82;TEMP=293.15", g.Mix);
         Assert.True(DevCommandLine.TryParse("spawn /mob/living/carbon/human 7 8", out DevCommand sw, out _));
@@ -322,9 +324,9 @@ public class DevCommandTests
         Assert.False(DevCommandLine.TryParse("mount #42 3 4 up", out _, out _));
         Assert.False(DevCommandLine.TryParse("mount #42 north", out _, out _));
         Assert.True(DevCommandLine.TryParse("del 3 4", out DevCommand de2, out _));
-        Assert.Equal((DevVerb.Delete, 3, 4, 1), (de2.Verb, de2.X.Value, de2.Y.Value, de2.Z.Value));
+        Assert.Equal((DevVerb.Delete, 3, 4, (int?)null), (de2.Verb, de2.X.Value, de2.Y.Value, de2.Z));
         Assert.True(DevCommandLine.TryParse("air add Plasma -2.5 3 4", out DevCommand ai, out _));
-        Assert.Equal((DevVerb.Air, "add", "plasma", -2.5f, 3, 4, 1, 0), (ai.Verb, ai.Mode, ai.Mix, ai.Number, ai.X.Value, ai.Y.Value, ai.Z.Value, ai.Radius));
+        Assert.Equal((DevVerb.Air, "add", "plasma", -2.5f, 3, 4, (int?)null, 0), (ai.Verb, ai.Mode, ai.Mix, ai.Number, ai.X.Value, ai.Y.Value, ai.Z, ai.Radius));
         Assert.True(DevCommandLine.TryParse("air remove co2 3 4 1 7", out DevCommand ai2, out _));
         Assert.Equal(("remove", "co2", 7), (ai2.Mode, ai2.Mix, ai2.Radius));
         Assert.True(DevCommandLine.TryParse("air temp 500 3 4 1 2", out DevCommand ai3, out _));
@@ -335,14 +337,14 @@ public class DevCommandTests
         Assert.True(DevCommandLine.TryParse("breach me", out DevCommand br, out _));
         Assert.Equal((DevVerb.Breach, "me", (int?)null), (br.Verb, br.Who, br.X));
         Assert.True(DevCommandLine.TryParse("BREACH 3 4", out DevCommand br2, out _));
-        Assert.Equal((DevVerb.Breach, (string)null, 3, 4, 1), (br2.Verb, br2.Who, br2.X.Value, br2.Y.Value, br2.Z.Value));
+        Assert.Equal((DevVerb.Breach, (string)null, 3, 4, (int?)null), (br2.Verb, br2.Who, br2.X.Value, br2.Y.Value, br2.Z));
         Assert.True(DevCommandLine.TryParse("patch 3 4 1", out DevCommand pa, out _));
         Assert.Equal((DevVerb.Patch, 3, 4), (pa.Verb, pa.X.Value, pa.Y.Value));
         // M4b slice 2: valve takes WHO or a map position like breach; airmode takes WHO and a mode's short name
         Assert.True(DevCommandLine.TryParse("valve me", out DevCommand va, out _));
         Assert.Equal((DevVerb.Valve, "me"), (va.Verb, va.Who));
         Assert.True(DevCommandLine.TryParse("valve 3 4", out DevCommand va2, out _));
-        Assert.Equal((DevVerb.Valve, 3, 4, 1), (va2.Verb, va2.X.Value, va2.Y.Value, va2.Z.Value));
+        Assert.Equal((DevVerb.Valve, 3, 4, (int?)null), (va2.Verb, va2.X.Value, va2.Y.Value, va2.Z));
         Assert.True(DevCommandLine.TryParse("airmode me Siphon", out DevCommand am, out _));
         Assert.Equal((DevVerb.AirMode, "me", "siphon"), (am.Verb, am.Who, am.Mode));
         // M4b slice 3: ignite takes WHO or a map position like breach
@@ -352,13 +354,13 @@ public class DevCommandTests
         Assert.Equal((DevVerb.Ignite, 3, 4, 1), (ig2.Verb, ig2.X.Value, ig2.Y.Value, ig2.Z.Value));
         // M5x slice 1: explode X Y [Z] DEV HEAVY LIGHT [FLASH FLAME]: the count of numbers tells whether Z and FLASH FLAME are given
         Assert.True(DevCommandLine.TryParse("explode 47 155 0 1 3", out DevCommand ex, out _));
-        Assert.Equal((DevVerb.Explode, 47, 155, 1), (ex.Verb, ex.X.Value, ex.Y.Value, ex.Z.Value));
+        Assert.Equal((DevVerb.Explode, 47, 155, (int?)null), (ex.Verb, ex.X.Value, ex.Y.Value, ex.Z));
         Assert.Equal(new[] { 0f, 1f, 3f }, ex.Ranges[..3]);
         Assert.True(float.IsNaN(ex.Ranges[3]) && float.IsNaN(ex.Ranges[4]), "tg's defaults for flash and flame");
         Assert.True(DevCommandLine.TryParse("explode 47 155 2 0 1 3", out DevCommand ex2, out _));
         Assert.Equal((2, 0f, 1f, 3f), (ex2.Z.Value, ex2.Ranges[0], ex2.Ranges[1], ex2.Ranges[2]));
         Assert.True(DevCommandLine.TryParse("explode 47 155 1 2 3 4 5", out DevCommand ex3, out _));
-        Assert.Equal((1, 1f, 2f, 3f, 4f, 5f), (ex3.Z.Value, ex3.Ranges[0], ex3.Ranges[1], ex3.Ranges[2], ex3.Ranges[3], ex3.Ranges[4]));
+        Assert.Equal(((int?)null, 1f, 2f, 3f, 4f, 5f), (ex3.Z, ex3.Ranges[0], ex3.Ranges[1], ex3.Ranges[2], ex3.Ranges[3], ex3.Ranges[4]));
         Assert.True(DevCommandLine.TryParse("explode 47 155 1 0 1 3 0 2", out DevCommand ex4, out _));
         Assert.Equal((1, 0f, 2f), (ex4.Z.Value, ex4.Ranges[3], ex4.Ranges[4]));
     }
@@ -427,9 +429,10 @@ public class DevCommandTests
     [InlineData("breath me -1", "N must be")]
     [InlineData("gas", "usage: gas")]
     [InlineData("gas air 5", "usage: gas")]
-    [InlineData("gas air 0 5", "not a map position")]
-    [InlineData("gas air 5 999", "not a map position")]
-    [InlineData("gas air 5 5 99", "z level")]
+    [InlineData("gas air -20000 5", "not a map position")]
+    [InlineData("gas air 5 20000", "not a map position")]
+    [InlineData("gas air 5 5 20000", "z level")]
+    [InlineData("gas air 5 5 0", "z level")]
     [InlineData("gas o2=22;n2=82 TEMP", "usage: gas")]
     [InlineData("gas o2=22/n2=82", "may hold only letters")]
     [InlineData("spawn /datum/gas/plasma", "is not an /obj, /mob or /turf type path")]
@@ -469,7 +472,7 @@ public class DevCommandTests
     [InlineData("givecontrol #12 Bob delete delete", "usage: givecontrol WHO PLAYER [delete] [force]")]
     [InlineData("breach", "usage: breach WHO")]
     [InlineData("breach 3 4 1 2", "usage: breach WHO")]
-    [InlineData("patch 0 4", "not a map position")]
+    [InlineData("patch 99999 4", "not a map position")]
     [InlineData("valve", "usage: valve WHO")]
     [InlineData("airmode me", "usage: airmode WHO MODE")]
     [InlineData("airmode me flood", "is not an air alarm mode")]
@@ -729,7 +732,7 @@ public class DevCommandTests
     public void AreaPowerParsesAndSetsTheAreasChannelAsItsApcDoes()
     {
         Assert.True(DevCommandLine.TryParse("areapower 5 6 light off", out DevCommand a, out _));
-        Assert.Equal((DevVerb.AreaPower, 5, 6, 1, "light off"), (a.Verb, a.X.Value, a.Y.Value, a.Z.Value, a.Mode));
+        Assert.Equal((DevVerb.AreaPower, 5, 6, (int?)null, "light off"), (a.Verb, a.X.Value, a.Y.Value, a.Z, a.Mode));
         Assert.True(DevCommandLine.TryParse("AreaPower 5 6 2 ALL on", out DevCommand b, out _));
         Assert.Equal((2, "all on"), (b.Z.Value, b.Mode));
         Assert.False(DevCommandLine.TryParse("areapower 5 6 lights off", out _, out string badChannel));
@@ -759,7 +762,7 @@ public class DevCommandTests
     {
         // emp X Y [Z] HEAVY LIGHT: 4 or 5 numbers (adminfun.dm:29-42)
         Assert.True(DevCommandLine.TryParse("emp 5 6 2 4", out DevCommand a, out _));
-        Assert.Equal((DevVerb.Emp, 5, 6, 1), (a.Verb, a.X.Value, a.Y.Value, a.Z.Value));
+        Assert.Equal((DevVerb.Emp, 5, 6, (int?)null), (a.Verb, a.X.Value, a.Y.Value, a.Z));
         Assert.Equal(new[] { 2f, 4f }, a.Ranges);
         Assert.True(DevCommandLine.TryParse("EMP 5 6 2 3 7", out DevCommand b, out _));
         Assert.Equal(2, b.Z.Value);
@@ -788,10 +791,10 @@ public class DevCommandTests
     {
         // irradiate X Y [Z] INTENSITY [THRESHOLD]: with 4 numbers a last one under 1 is the threshold
         Assert.True(DevCommandLine.TryParse("irradiate 5 6 3", out DevCommand a, out _));
-        Assert.Equal((DevVerb.Irradiate, 5, 6, 1), (a.Verb, a.X.Value, a.Y.Value, a.Z.Value));
+        Assert.Equal((DevVerb.Irradiate, 5, 6, (int?)null), (a.Verb, a.X.Value, a.Y.Value, a.Z));
         Assert.Equal(new[] { 3f, Defines.RAD_MEDIUM_INSULATION }, a.Ranges);
         Assert.True(DevCommandLine.TryParse("irradiate 5 6 3 0.5", out DevCommand b, out _));
-        Assert.Equal(1, b.Z.Value);
+        Assert.Null(b.Z);
         Assert.Equal(new[] { 3f, 0.5f }, b.Ranges);
         Assert.True(DevCommandLine.TryParse("irradiate 5 6 2 4", out DevCommand c, out _));
         Assert.Equal(2, c.Z.Value);
@@ -823,7 +826,7 @@ public class DevCommandTests
     public void RechargeParsesAndFillsTheSmesAtAPlaceOrEverywhere()
     {
         Assert.True(DevCommandLine.TryParse("recharge 5 6", out DevCommand a, out _));
-        Assert.Equal((DevVerb.Recharge, 5, 6, 1, null), (a.Verb, a.X.Value, a.Y.Value, a.Z.Value, a.Mode));
+        Assert.Equal((DevVerb.Recharge, 5, 6, (int?)null, null), (a.Verb, a.X.Value, a.Y.Value, a.Z, a.Mode));
         Assert.True(DevCommandLine.TryParse("RECHARGE 5 6 2", out DevCommand b, out _));
         Assert.Equal(2, b.Z.Value);
         Assert.True(DevCommandLine.TryParse("recharge all", out DevCommand c, out _));
@@ -860,7 +863,7 @@ public class DevCommandTests
     {
         // smcrystal X Y [Z] power N | damage N | status
         Assert.True(DevCommandLine.TryParse("smcrystal 5 6 power 1500", out DevCommand a, out _));
-        Assert.Equal((DevVerb.SmCrystal, 5, 6, 1, "power", 1500f), (a.Verb, a.X.Value, a.Y.Value, a.Z.Value, a.Mode, a.Number));
+        Assert.Equal((DevVerb.SmCrystal, 5, 6, (int?)null, "power", 1500f), (a.Verb, a.X.Value, a.Y.Value, a.Z, a.Mode, a.Number));
         Assert.True(DevCommandLine.TryParse("smcrystal 5 6 2 damage 40", out DevCommand b, out _));
         Assert.Equal((2, "damage", 40f), (b.Z.Value, b.Mode, b.Number));
         Assert.True(DevCommandLine.TryParse("smcrystal 5 6 status", out DevCommand c, out _));
@@ -890,11 +893,11 @@ public class DevCommandTests
     {
         // smdelam X Y [Z] [cascade|singularity|tesla|explosive]
         Assert.True(DevCommandLine.TryParse("smdelam 5 6", out DevCommand a, out _));
-        Assert.Equal((DevVerb.SmDelam, 5, 6, 1, (string)null), (a.Verb, a.X.Value, a.Y.Value, a.Z.Value, a.Mode));
+        Assert.Equal((DevVerb.SmDelam, 5, 6, (int?)null, (string)null), (a.Verb, a.X.Value, a.Y.Value, a.Z, a.Mode));
         Assert.True(DevCommandLine.TryParse("smdelam 5 6 2 singularity", out DevCommand b, out _));
         Assert.Equal((2, "singularity"), (b.Z.Value, b.Mode));
         Assert.True(DevCommandLine.TryParse("smdelam 5 6 tesla", out DevCommand c, out _));
-        Assert.Equal((1, "tesla"), (c.Z.Value, c.Mode));
+        Assert.Equal(((int?)null, "tesla"), (c.Z, c.Mode));
         Assert.False(DevCommandLine.TryParse("smdelam 5", out _, out string usage));
         Assert.Contains("usage: smdelam", usage);
         Assert.False(DevCommandLine.TryParse("smdelam 5 6 1 2", out _, out _));
@@ -918,7 +921,7 @@ public class DevCommandTests
     {
         // zap X Y [Z] POWER: 3 or 4 numbers (energy_ball.dm:204)
         Assert.True(DevCommandLine.TryParse("zap 5 6 1000000", out DevCommand a, out _));
-        Assert.Equal((DevVerb.Zap, 5, 6, 1, 1000000f), (a.Verb, a.X.Value, a.Y.Value, a.Z.Value, a.Number));
+        Assert.Equal((DevVerb.Zap, 5, 6, (int?)null, 1000000f), (a.Verb, a.X.Value, a.Y.Value, a.Z, a.Number));
         Assert.True(DevCommandLine.TryParse("ZAP 5 6 2 4e6", out DevCommand b, out _));
         Assert.Equal((2, 4e6f), (b.Z.Value, b.Number));
         Assert.False(DevCommandLine.TryParse("zap 5 6", out _, out string usage));

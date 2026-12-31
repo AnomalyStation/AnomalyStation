@@ -95,7 +95,8 @@ public class ProtocolV13Tests
                      new SoundEvent { Kind = SoundKind.Stop, Channel = 1, Repeat = true },
                      new SoundEvent { Kind = SoundKind.Stop, Channel = 1, Volume = 1 },
                      new SoundEvent { Kind = SoundKind.Update, Channel = 1, Path = 1 },
-                     Play(1) with { Positional = true, X = 0, Y = 1, Z = 1 },
+                     Play(1) with { Positional = true, X = Limits.MinTile - 1, Y = 1, Z = 1 },
+                     Play(1) with { Positional = true, X = 1, Y = Limits.MaxTile + 1, Z = 1 },
                      Play(1) with { Positional = true, X = 1, Y = 1, Z = Limits.MaxMapLevels + 1 },
                      Play(1) with { X = 3 },
                      Play(1) with { Frequency = float.NaN },
@@ -143,9 +144,9 @@ public class ProtocolV13Tests
         Assert.Equal(ProtocolError.BadValue, Refusal(Raw(0x00, 7, 0, 0x81, 0x80, 0x04, 28, 0, 0, 0))); // path index 65537
         Assert.Equal(ProtocolError.BadValue, Refusal(Raw(0x00, 7, 0, 1, 201, 0, 0, 0))); // volume 100.5
         Assert.Equal(ProtocolError.BadValue, Refusal(Raw(0x00, 7, 0, 1, 28, 0, 0, 27))); // environment 26
-        Assert.Equal(ProtocolError.BadValue, Refusal(Raw(0x10, 7, 0, 1, 28, 0, 0, 0, 0, 5, 1))); // x 0
-        Assert.Equal(ProtocolError.BadValue, Refusal(Raw(0x10, 7, 0, 1, 28, 0, 0, 0, 5, 0, 1))); // y 0
-        Assert.Equal(ProtocolError.BadValue, Refusal(Raw(0x10, 7, 0, 1, 28, 0, 0, 0, 5, 5, (byte)(Limits.MaxMapLevels + 1)))); // z over the levels
+        Assert.Equal(ProtocolError.BadValue, Refusal(Raw(0x10, 7, 0, 1, 28, 0, 0, 0, 0, 10, 5, 1))); // x 5 in the form of one outside a field
+        Assert.Equal(ProtocolError.BadValue, Refusal(Raw(0x10, 7, 0, 1, 28, 0, 0, 0, 5, 0, 0x82, 0x80, 0x02, 1))); // y 16385
+        Assert.Equal(ProtocolError.BadValue, Refusal(Raw(0x10, 7, 0, 1, 28, 0, 0, 0, 5, 5, 0x81, 0x80, 0x01))); // z 16385
         Assert.Equal(ProtocolError.BadValue, Refusal(Raw(0x20, 7, 0, 1, 28, 0, 0, 0, 0x00, 0x00, 0xC0, 0x7F))); // a NaN frequency
         Assert.Equal(ProtocolError.BadValue, Refusal(Raw(0x20, 7, 0, 1, 28, 0, 0, 0, 0, 0, 0, 0))); // a frequency of 0 flagged
         Assert.Equal(ProtocolError.BadValue, Refusal(Raw(0x40, 7, 0, 1, 28, 0, 0, 0, 0, 0, 0x80, 0xBF))); // offset -1

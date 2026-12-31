@@ -291,7 +291,8 @@ public partial class GameScene : Node3D
     private string _appliedQuality;
     private RenderPreset _appliedGraphics;
     private float _viewDistance = 100f;
-    private float _fogReach = 1f; // D361: the reach the distance fog was last drawn back by
+    private (float Start, float End, float Share) _fog; // the darkness in the distance as it was last set
+    private float _inOpen; // 1 while the camera is in open space, eased
     private readonly DevConsoleModel _consoleModel = new();
 
     private AutoWalker _walker;
@@ -432,6 +433,7 @@ public partial class GameScene : Node3D
         _light.LampStrength = EnvFloat("ANOMALY_LAMP", _light.LampStrength);
         _light.SunStrength = EnvFloat("ANOMALY_SUN", _light.SunStrength);
         _light.SkyGain = EnvFloat("ANOMALY_SKY", _light.SkyGain);
+        _light.HullLight = EnvFloat("ANOMALY_HULL_LIGHT", _light.HullLight);
         _light.FillShare = EnvFloat("ANOMALY_FILL", _light.FillShare);
         AddChild(_light);
         // DV62: the gases in the beams' fog, and the beams tinted by them.
@@ -1113,11 +1115,13 @@ public partial class GameScene : Node3D
         _rig.OrbitOffset = new Vector3(_options.OrbitOffset.X, _options.OrbitOffset.Y, _options.OrbitOffset.Z);
         (_rig.OrbitMinDistance, _rig.OrbitMaxDistance) = (_options.OrbitMinDistance, _options.OrbitMaxDistance * (OrbitFar ? FarCameraReach : 1f));
         // D361: and every zoom (a scope, binoculars, farsight) draws the dark distance fog back by as much, easing with it
+        _inOpen = Mathf.MoveToward(_inOpen, _light.InOpen ? 1f : 0f, (float)delta * 2f);
         float fogReach = ScopeZoom.Reach(_scopeZoom) * (OrbitFar && _rig.Mode == CameraMode.Orbit ? FarCameraReach : 1f); // (the far camera's, as far back as it goes)
-        if (fogReach != _fogReach && !EditorOn)
+        var fog = ScopeZoom.Fog(_options.FogTiles, fogReach, _rig.Camera.Far, _inOpen);
+        if (fog != _fog && !EditorOn)
         {
-            Render.LookLayer.ApplyFogReach(Quality.Environment, _options, fogReach);
-            _fogReach = fogReach;
+            Render.LookLayer.ApplyFog(Quality.Environment, fog);
+            _fog = fog;
         }
         _session.Camera.BodyEye = OwnBodyEye(own, ghost || observing, pose); // D346: a possessed corgi, a mouse or a cyborg sees from its own height
         _session.Camera.Kick.Scale = _viewModel?.RecoilScale ?? 1f; // DV96: the held gun's own recoil tuning
@@ -1296,8 +1300,8 @@ public partial class GameScene : Node3D
         _hudLayer.DarkenBehindHands(_handsDarkness, _handsShown);
         // Use this frame's rectangles for both display and input, including during a live pane drag.
         _minimap.Docked = _hudLayer.Dock is DockedLayout dock ? new Rect2(dock.Minimap.Left, dock.Minimap.Top, dock.Minimap.Width, dock.Minimap.Height) : null;
-        _minimap.Follow(_feed, hasOwn, pose.Z, pose.X, pose.Y, _rig.Yaw, _minimapMobs ? _feed.MinimapMobs : null);
-        _compass.Follow(hasOwn ? own : 0, pose.X, pose.Y, pose.Z, _rig.Yaw, _rig.Pitch, _visor.Compass, CompassCorner(), (float)delta);
+        int deck = _feed.Replica?.Map == null ? pose.Z : _feed.Replica.Cells.DeckOf(pose.Z); // over or under the station: its nearest level
+        _minimap.Follow(_feed, hasOwn, deck, pose.X, pose.Y, _rig.Yaw, _minimapMobs ? _feed.MinimapMobs : null);
         _minimapWindow.Follow(_feed); // version 113: tg's minimap display, while the own mob has one open
         UpdateChatWindow(windowScale);
         _session.HandsNow(_hudLayer.ActiveHand, _hudLayer.HeldItem, _hudLayer.CombatOn); // a new held item or combat mode: fresh hints without a new look
@@ -1628,7 +1632,7 @@ public partial class GameScene : Node3D
         _look?.Configure(_options);
         _outline?.Configure(_options.OutlineWidth, _options.OutlinePercent / 100f);
         Render.LookLayer.ApplyEnvironment(Quality.Environment, _options);
-        _fogReach = 1f; // the environment's fog is the unzoomed one again: the frame's zoom sets it back
+        _fog = default; // the next frame sets it
         if (EditorOn && Quality.Environment != null)
             Quality.Environment.FogEnabled = false; // the map editor looks at a map from far above: the game's distance fog would hide it
     }

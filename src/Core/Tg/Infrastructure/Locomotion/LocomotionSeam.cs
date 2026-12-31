@@ -308,7 +308,7 @@ public static partial class LocomotionSeam
     private static bool IsSolid(World world, int x, int y, int z, bool loose)
     {
         ArgumentNullException.ThrowIfNull(world);
-        turf cell = MapView.TurfAt(world, x, y, z);
+        turf cell = MapView.Ask(world, x, y, z);
         if (cell == null)
             return true; // outside the map
         if (Dm.truthy(cell.density))

@@ -153,13 +153,11 @@ public sealed class WaySearch
 
     // ---- places ----
 
-    private static long Key(int x, int y, int z, int place) => (((long)z << 12 | (uint)x & 0xFFF) << 12 | (uint)y & 0xFFF) << PlaceBits | (uint)place;
+    private static long Key(int x, int y, int z, int place) => TileKey.Of(x, y, z) << PlaceBits | (uint)place;
 
-    private static int XOf(long key) => (int)(key >> 12 + PlaceBits) & 0xFFF;
+    private static (int X, int Y, int Z) TileOf(long key) => TileKey.PlaceOf(key >> PlaceBits);
 
-    private static int YOf(long key) => (int)(key >> PlaceBits) & 0xFFF;
-
-    private static int ZOf(long key) => (int)(key >> 24 + PlaceBits);
+    private static int ZOf(long key) => TileOf(key).Z;
 
     private static int PlaceOf(long key) => (int)(key & PlaceMask);
 
@@ -225,7 +223,7 @@ public sealed class WaySearch
 
     private void Visit(long key, in Node node)
     {
-        (int x, int y, int z, int place) = (XOf(key), YOf(key), ZOf(key), PlaceOf(key));
+        ((int x, int y, int z), int place) = (TileOf(key), PlaceOf(key));
         switch (place)
         {
             case Start:

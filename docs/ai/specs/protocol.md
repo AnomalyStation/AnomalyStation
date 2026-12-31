@@ -4476,22 +4476,60 @@ No new messages. The shot of a gun held in a hand starts at the gun and flies to
 
 Tests: `Protocol/ProtocolV144Tests`, `Client/Interaction/GunWayTests`, `Integration/LaserGunAimGameplayTests`; Core `M7x/HeldGunTests`.
 
+## 149. Version 145 (open space)
+
+No new messages. A level may be part of a **grid of open space** (`Anomaly.Core.Motion.TileGrid`; `docs/ai/specs/endless-space.md` sections 3.2 to 3.4): it goes on past the tiles 1 to 255 of a level that is stored
+whole (a **field**), below zero too, and most of its levels have no field at all. A tile there that nobody built on is **plain space** on both sides and costs nothing. All others come in **blocks** of 16 x 16 tiles
+of one level (`BlockAt`; tile 16 b + 1 is the first of block b, for negative b as well).
+
+**Coordinates.** x and y go from `Limits.MinTile` (-16383) to `Limits.MaxTile` (16384), z from 1 to `Limits.MaxMapLevels` (16384). Whether this map has such a tile the replica checks, as ever. In a field they take as
+many bytes as before, and every value has one form only; another one is malformed:
+
+- a tile's x or y as a varuint: `[varuint]` from 1 on; below 1 `[u8 0] [varuint how far below 0]`;
+- a tile's x or y in one byte (the targets of the client's actions, airflow, sounds, the gas report): `[u8 1..255]`, else `[u8 0] [varint]`;
+- a position in 1/256 tile: `[u16 x] [u16 y]` in a field, else `[u16 0xFFFF] [varint x] [varint y]`;
+- a thing that is in the middle of its tile again (version 133) has the position `[u16 0]`, no longer 0, 0, which is a place now (`EntityChange.NoPlace`);
+- an image on a tile (version 58) starts with its z, 0 for none, and then has x and y.
+
+**MapGrid.**
+
+- After the size it was grown from (version 110) come the grids: `[count <= 256] { [varuint lowest level] [varuint levels - 1] [varuint fields] [varuint first field's level - the lowest, with fields]
+  [west] [south] [east] [north] [varuint rim] }*`, from the lowest levels up, no level in two. The rim is how many tiles round what is built the server keeps; the client does not need it.
+- With grids, the blocks follow: `[count <= 16384] { [varint x] [varint y] [varuint z] }*`.
+- The runs, the solidity bits and the lists of the message are then about the tiles of the fields, level by level as ever, and behind them those of the blocks, each in rows from the south-west. A block some of whose tiles
+  lie in a field, or past the end of its grid, has them all the same; nobody reads them.
+- With grids, the message ends with what plain space is like: `[varuint turf type] [varuint appearance] [varuint flags] [varuint base light] [varuint shape]`. On the lowest level of a grid its shape is 0 whatever is said
+  here: nobody gets through it to the level below, which is another grid's (`TileState.On`).
+- `LinkedBelowLevels` (version 76) names only levels outside the grids: within one every level stands on the one below.
+- At most `Limits.MaxMapFields` (80) levels are stored whole.
+
+**In the round.**
+
+- A block has no message of its own. The first change of one of its tiles in a Delta (the tile named by its place) adds it, all its other tiles plain; a ceiling of version 44 over such a tile adds it as well. Deltas are
+  reliable and in order, so a client has every tile of a block before a body is where it matters. The two sides may number the blocks differently; nothing on the wire names a number.
+- The server says nothing of a tile that is plain, also when the simulation made one there for a flier, and leaves a block out of a join in which all is plain again. A client keeps its blocks until the next join.
+- A growth (version 110) may bring grids: its list of them starts with those the client has. It never has blocks; what is built in a new grid already comes with the Delta.
+- A thing in flight (version 81) may be one tile past `Limits.MinTile` and `Limits.MaxTile`, as it might be one past the map before.
+- The minimap (versions 67, 68, 112, 113) still shows the tiles 1 to 255 of a level: who or what is beyond them is left out of its messages.
+
+Tests: `Protocol/ProtocolV145Tests`, `Replication/OpenSpaceReplicationTests`; Core `Motion/MapCellsTests`, `Space/OpenSpaceTests`.
 
 
 
 
 
+## 151. Version 147 (the blocks the server keeps, for the dev menu)
 
+A dev view: while the dev menu draws the blocks of tiles, the client asks twice a second which of them the server has round the camera's tile. As with the gas probe (version 5), it takes `DEV_COMMANDS` or an admin's
+debug right, and a client without them is told so once.
 
+- **`ActionKind.DevBlockProbe` (36)**, client to server: an action with a tile for its target and nothing else, in the same bytes as `DevGasProbe`.
+- **`DevBlockReport` (id 53)**, server to client, Control: `[varint x] [varint y] [varuint z]`, the block of that tile, then `[count <= 3185] { [u16 place] [u8 kind] [varuint tiles] [varuint built] }*`, the blocks
+  with at least one real tile within `Limits.DevBlockRadius` (3) blocks to each side and `Limits.DevBlockLevels` (32) levels up and down, as far as those stand on each other. The place is `((levels up + 32) * 7 + blocks north + 3) * 7 + blocks east + 3`;
+  the blocks come in its order. The kinds: 0, a part of a level that is stored whole; 1, something is built in the block; 2, only the rim of what is built beside it; 3, no block is kept there, its tiles were made for
+  what is there now. `tiles` (1 to 256) of the block are real, on `built` of them something is built.
 
-
-
-
-
-
-
-
-
+Tests: `Protocol/ProtocolV147Tests`, `Integration/OpenSpaceGameplayTests`.
 
 
 

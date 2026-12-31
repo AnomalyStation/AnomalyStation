@@ -182,7 +182,7 @@ public partial class obj_item_radio_intercom : obj_item_radio
         if (!Dm.eq(levels, RADIO_NO_Z_LEVEL_RESTRICTION))
         {
             turf position = get_turf(this);
-            if (position == null || !Dm.@in(position.z, levels))
+            if (position == null || !Dm.@in(OpenSpace.Deck(position.z), levels))
                 return FALSE;
         }
 

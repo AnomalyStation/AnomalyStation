@@ -1,3 +1,4 @@
+using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Tg;
@@ -17,8 +18,9 @@ public sealed partial class ServerHost
 
     private void SendMinimap(Session s) => SendMinimapOf(s, ViewedLevelOf(s));
 
-    // The level the client draws its minimap of: that of the mob it looks from (client.eye: the AI's camera eye, an observed mob), else the own mob's
-    private static int ViewedLevelOf(Session s) => (TurfOf(s.Client?.eye as mob) ?? TurfOf(s.Client?.mob)) is turf t ? (int)t.z : 0;
+    // The level the client draws its minimap of: that of the mob it looks from (client.eye: the AI's camera eye, an observed mob), else the own mob's;
+    // out in the space under or over a station, the nearest of the station's own levels
+    private int ViewedLevelOf(Session s) => (TurfOf(s.Client?.eye as mob) ?? TurfOf(s.Client?.mob)) is turf t ? OpenSpace.Deck(World, (int)t.z) : 0;
 
     // A level's minimap, once a join: the level the session looks at, or the level tg's display shows (version 113)
     private void SendMinimapOf(Session s, int z)
@@ -35,6 +37,9 @@ public sealed partial class ServerHost
         if (bytes != null)
             Send(s, Channel.State, bytes);
     }
+
+    // The picture ends where a level that is stored whole does; open space goes on past it.
+    private static bool IsOnMinimap(int x, int y) => x is >= 1 and <= Limits.MaxMapSize && y is >= 1 and <= Limits.MaxMapSize;
 
     // tg's get_turf, read raw outside the world
     private static turf TurfOf(object thing)
@@ -61,7 +66,7 @@ public sealed partial class ServerHost
         {
             if (message.Mobs.Count >= Limits.MaxMinimapMobs)
                 break;
-            if (ReferenceEquals(m, own) || TurfOf(m) is not turf at || (int)at.z != z)
+            if (ReferenceEquals(m, own) || TurfOf(m) is not turf at || OpenSpace.Deck(World, (int)at.z) != z || !IsOnMinimap((int)at.x, (int)at.y))
                 continue;
             string name = m.name ?? "";
             message.Mobs.Add(new MinimapMob((int)at.x, (int)at.y, !string.IsNullOrEmpty(m.ckey), name.Length > 32 ? name[..32] : name)); // 32 chars fit the name cap's bytes
@@ -85,7 +90,7 @@ public sealed partial class ServerHost
             return;
         var message = new MinimapBlipsMessage { Z = z };
         if (tags.Count > 0)
-            foreach (MinimapBlipView blip in MinimapSeam.BlipsOn(World, tags, z, Limits.MaxMinimapBlips))
+            foreach (MinimapBlipView blip in MinimapSeam.BlipsOn(World, tags, z, Limits.MaxMinimapBlips).Where(b => IsOnMinimap(b.X, b.Y)))
                 message.Blips.Add(new MinimapBlip(blip.X, blip.Y, blip.Icon, blip.State, blip.Large, blip.Name.Length > 32 ? blip.Name[..32] : blip.Name)); // 32 chars fit the name cap's bytes
         else if (s.MinimapBlipsSent == null)
             return; // never shown any: nothing to clear

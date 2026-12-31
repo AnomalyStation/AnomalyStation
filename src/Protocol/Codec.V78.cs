@@ -28,9 +28,7 @@ public static partial class Codec
             w.WriteCount(own.StaticChunks.Count, Limits.MaxStaticChunks);
             foreach (StaticChunk chunk in own.StaticChunks)
             {
-                w.WriteVarUInt(CheckCoordinate(chunk.X, Limits.MaxMapSize, "a static chunk's x"));
-                w.WriteVarUInt(CheckCoordinate(chunk.Y, Limits.MaxMapSize, "a static chunk's y"));
-                w.WriteVarUInt(CheckCoordinate(chunk.Z, Limits.MaxMapLevels, "a static chunk's z"));
+                WriteCell(ref w, chunk.X, chunk.Y, chunk.Z);
                 w.WriteUInt64(chunk.Obscured);
             }
         }
@@ -71,11 +69,11 @@ public static partial class Codec
                     throw Bad("a view area of no screen object or map, or of both, or an empty rectangle");
                 w.WriteVarUInt((ulong)area.ScreenId);
                 w.WriteString(area.Map ?? "", Limits.MaxPopupNameBytes + 4);
-                w.WriteVarUInt(CheckCoordinate(area.X1, Limits.MaxMapSize, "a view area's x1"));
-                w.WriteVarUInt(CheckCoordinate(area.Y1, Limits.MaxMapSize, "a view area's y1"));
-                w.WriteVarUInt(CheckCoordinate(area.X2, Limits.MaxMapSize, "a view area's x2"));
-                w.WriteVarUInt(CheckCoordinate(area.Y2, Limits.MaxMapSize, "a view area's y2"));
-                w.WriteVarUInt(CheckCoordinate(area.Z, Limits.MaxMapLevels, "a view area's z"));
+                WriteTile(ref w, area.X1, "a view area's x1");
+                WriteTile(ref w, area.Y1, "a view area's y1");
+                WriteTile(ref w, area.X2, "a view area's x2");
+                WriteTile(ref w, area.Y2, "a view area's y2");
+                w.WriteVarUInt(CheckLevel(area.Z));
             }
         }
 
@@ -95,9 +93,7 @@ public static partial class Codec
             own.StaticChunks = new List<StaticChunk>(count);
             for (int i = 0; i < count; i++)
             {
-                int x = ReadRanged(ref r, 1, Limits.MaxMapSize, "a static chunk's x");
-                int y = ReadRanged(ref r, 1, Limits.MaxMapSize, "a static chunk's y");
-                int z = ReadRanged(ref r, 1, Limits.MaxMapLevels, "a static chunk's z");
+                ReadCell(ref r, out int x, out int y, out int z);
                 own.StaticChunks.Add(new StaticChunk(x, y, z, r.ReadUInt64()));
             }
         }
@@ -141,11 +137,9 @@ public static partial class Codec
             {
                 long screen = ReadNonNegativeLong(ref r, "a view area's screen object");
                 string map = r.ReadString(Limits.MaxPopupNameBytes + 4) ?? "";
-                int x1 = ReadRanged(ref r, 1, Limits.MaxMapSize, "a view area's x1");
-                int y1 = ReadRanged(ref r, 1, Limits.MaxMapSize, "a view area's y1");
-                int x2 = ReadRanged(ref r, 1, Limits.MaxMapSize, "a view area's x2");
-                int y2 = ReadRanged(ref r, 1, Limits.MaxMapSize, "a view area's y2");
-                int z = ReadRanged(ref r, 1, Limits.MaxMapLevels, "a view area's z");
+                int x1 = ReadTile(ref r, "a view area's x1"), y1 = ReadTile(ref r, "a view area's y1");
+                int x2 = ReadTile(ref r, "a view area's x2"), y2 = ReadTile(ref r, "a view area's y2");
+                int z = ReadLevel(ref r, "a view area's level");
                 if ((screen == 0) == (map.Length == 0) || x1 > x2 || y1 > y2)
                     throw Bad("a view area of no screen object or map, or of both, or an empty rectangle");
                 own.ViewAreas.Add(new ViewArea(screen, map.Length == 0 ? null : map, x1, y1, x2, y2, z));

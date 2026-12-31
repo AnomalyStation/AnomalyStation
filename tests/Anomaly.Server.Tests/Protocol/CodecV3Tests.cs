@@ -141,7 +141,7 @@ public class CodecV3Tests
         d.NewTurfTypes.Add("/turf");
         Assert.Throws<ProtocolException>(() => Codec.Encode(d));
         d = Base();
-        d.CellFlagsChanged.Add(new CellFlagsChange(0, 1, 1, 0)); // outside the map's range
+        d.CellFlagsChanged.Add(new CellFlagsChange(1, 1, 0, 0)); // outside the map's range
         Assert.Throws<ProtocolException>(() => Codec.Encode(d));
         d = Base();
         for (int i = 0; i < Limits.MaxCellChangesPerDelta; i++) d.CellFlagsChanged.Add(new CellFlagsChange(1 + i % 255, 1 + i / 255 % 255, 1, 1));

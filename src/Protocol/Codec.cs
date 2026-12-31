@@ -23,7 +23,7 @@ namespace Anomaly.Protocol;
 /// connection: <see cref="EncodeDeltaBody(Delta)"/> (once per tick) and <see cref="EncodeDelta(long, uint, long, ReadOnlySpan{byte}, Span{byte})"/>
 /// (per connection: the header, then the body copied).</description></item>
 /// </list>
-/// The encoder validates what it writes with the decoder's own rules (a coordinate outside <c>1..MaxMapSize</c>, a direction
+/// The encoder validates what it writes with the decoder's own rules (a coordinate outside <c>MinTile..MaxTile</c>, a direction
 /// that is none of the eight, a glide that is NaN, an id that is not positive), so a server never emits a message that a
 /// decoder refuses; a sender bug is a <see cref="ProtocolException"/> at the encoder, not a desync at the client.
 /// </summary>
@@ -54,8 +54,8 @@ public static partial class Codec
     private const int MinTurfRunBytes = 2;
 
     // The most bytes one list item takes, for the size estimates (ids at 10 bytes, every count at its widest).
-    private const int MaxEntityStateFixedBytes = MaxLooseBytes + 10 + 5 + 5 + 5 + 5 + 1 + 10 + 4 + 10 + 1 + 2 + 2 + 1 + 1 + 5 + MaxLightBytes + 1 + 5 + 10 + 10 + MaxShotBytes + MaxRideBytes + MaxTramBytes + MaxFlightBytes + 5 + 10 + 1;
-    private const int MaxEntityChangeFixedBytes = MaxLooseBytes + 10 + 5 + 5 + 5 + 5 + 1 + 10 + 4 + 10 + 2 + 2 + 1 + 1 + 5 + MaxLightBytes + 1 + 10 + MaxShotBytes + MaxRideBytes + MaxTramBytes + MaxFlightBytes + 5 + 10 + 1;
+    private const int MaxEntityStateFixedBytes = MaxLooseBytes + 10 + 5 + 5 + 5 + 5 + 1 + 10 + 4 + 10 + 1 + MaxPosBytes + 1 + 1 + 5 + MaxLightBytes + 1 + 5 + 10 + 10 + MaxShotBytes + MaxRideBytes + MaxTramBytes + MaxFlightBytes + 5 + 10 + 1;
+    private const int MaxEntityChangeFixedBytes = MaxLooseBytes + 10 + 5 + 5 + 5 + 5 + 1 + 10 + 4 + 10 + MaxPosBytes + 1 + 1 + 5 + MaxLightBytes + 1 + 10 + MaxShotBytes + MaxRideBytes + MaxTramBytes + MaxFlightBytes + 5 + 10 + 1;
     private const int MaxDespawnBytes = 10;
     private const int MaxTurfRunBytes = 5 + 5;
 
@@ -261,7 +261,7 @@ public static partial class Codec
         foreach (string type in message.TurfTypes)
             size += 10 + MaxUtf8(type, Limits.MaxTypePathBytes);
         return size + (long)message.Runs.Count * MaxTurfRunBytes + (long)message.AppearanceRuns.Count * MaxTurfRunBytes
-            + (message.SolidBits?.Length ?? 0) + MaxMapGridV3Size(message) + MaxMapGridV127Size(message) + MaxMapGridV5Size(message) + CeilingBytes(message.Ceilings) + NoParallaxBytes(message) + LinkedBelowBytes(message) + MapLookBytes(message) + WallHeightBytes + TurfLightBytes(message.TurfLights);
+            + (message.SolidBits?.Length ?? 0) + MaxOpenSpaceBytes(message) + MaxMapGridV3Size(message) + MaxMapGridV127Size(message) + MaxMapGridV5Size(message) + CeilingBytes(message.Ceilings) + NoParallaxBytes(message) + LinkedBelowBytes(message) + MapLookBytes(message) + WallHeightBytes + TurfLightBytes(message.TurfLights);
     }
 
     public static int Encode(MapGrid message, Span<byte> destination)
@@ -272,7 +272,6 @@ public static partial class Codec
             throw Bad("a MapGrid level count outside 1.." + Limits.MaxMapLevels);
         CheckNonNegative(message.Tick, "a MapGrid tick");
         CheckGrownFrom(message);
-        int cells = message.SentCellCount;
         var w = new WireWriter(destination);
         w.WriteMessageId(MessageId.MapGrid);
         w.WriteVarUInt((ulong)message.Tick);
@@ -283,6 +282,9 @@ public static partial class Codec
         w.WriteVarUInt((ulong)message.GrownFromWidth);
         w.WriteVarUInt((ulong)message.GrownFromHeight);
         w.WriteVarUInt((ulong)message.GrownFromLevels);
+        WriteGrids(ref w, message); // version 145
+        int cells = message.SentCellCount;
+        MapCells map = message.Cells;
         w.WriteCount(message.TurfTypes.Count, Limits.MaxTypeTableEntries);
         foreach (string type in message.TurfTypes)
         {
@@ -335,15 +337,16 @@ public static partial class Codec
         WriteMapGridV127(ref w, message, cells);
         WriteMapGridV5(ref w, message, cells);
         foreach (var c in message.Ceilings)
-            if (c.X > message.Width || c.Y > message.Height || c.Z > message.Levels) throw Bad("ceiling outside map");
+            if (!map.Holds(c.X, c.Y, c.Z)) throw Bad("ceiling outside map");
         WriteCeilings(ref w, message.Ceilings, cells);
         WriteNoParallax(ref w, message);
         WriteLinkedBelow(ref w, message);
         WriteMapLook(ref w, message);
         WriteWallHeight(ref w, message);
         foreach (TurfLightChange c in message.TurfLights) // version 96
-            if (c.X > message.Width || c.Y > message.Height || c.Z > message.Levels) throw Bad("a turf light outside the map");
+            if (!map.Holds(c.X, c.Y, c.Z)) throw Bad("a turf light outside the map");
         WriteTurfLights(ref w, message.TurfLights, 2 * cells, false);
+        WritePlain(ref w, message); // version 145
         return Finish(ref w, Limits.MaxOutboundMessageBytes);
     }
 
@@ -352,7 +355,8 @@ public static partial class Codec
     {
         if (m.GrownFromWidth == 0 && m.GrownFromHeight == 0 && m.GrownFromLevels == 0) return;
         if (m.GrownFromWidth < 1 || m.GrownFromHeight < 1 || m.GrownFromLevels < 1
-            || m.GrownFromWidth > m.Width || m.GrownFromHeight > m.Height || m.GrownFromLevels > m.Levels || m.SentCellCount == 0)
+            || m.GrownFromWidth > m.Width || m.GrownFromHeight > m.Height || m.GrownFromLevels > m.Levels
+            || (m.GrownFromWidth, m.GrownFromHeight, m.GrownFromLevels) == (m.Width, m.Height, m.Levels))
             throw Bad("a MapGrid grown from a size that is not smaller than its own");
     }
 
@@ -376,7 +380,9 @@ public static partial class Codec
             grid.GrownFromHeight = ReadRanged(ref r, 0, grid.Height, "a MapGrid grown-from height");
             grid.GrownFromLevels = ReadRanged(ref r, 0, grid.Levels, "a MapGrid grown-from level count");
             CheckGrownFrom(grid);
+            ReadGrids(ref r, grid); // version 145
             int cells = grid.SentCellCount;
+            MapCells map = grid.Cells;
             int typeCount = r.ReadCount(Limits.MaxTypeTableEntries, MinStringBytes);
             grid.TurfTypes.Capacity = typeCount;
             for (int i = 0; i < typeCount; i++)
@@ -433,14 +439,15 @@ public static partial class Codec
             ReadMapGridV5(ref r, grid, cells);
             ReadCeilings(ref r, grid.Ceilings, cells);
             foreach (var c in grid.Ceilings)
-                if (c.X > grid.Width || c.Y > grid.Height || c.Z > grid.Levels) throw Bad("ceiling outside map");
+                if (!map.Holds(c.X, c.Y, c.Z)) throw Bad("ceiling outside map");
             ReadNoParallax(ref r, grid);
             ReadLinkedBelow(ref r, grid);
             ReadMapLook(ref r, grid);
             ReadWallHeight(ref r, grid);
             ReadTurfLights(ref r, grid.TurfLights, 2 * cells, false); // version 96
             foreach (TurfLightChange c in grid.TurfLights)
-                if (c.X > grid.Width || c.Y > grid.Height || c.Z > grid.Levels) throw Bad("a turf light outside the map");
+                if (!map.Holds(c.X, c.Y, c.Z)) throw Bad("a turf light outside the map");
+            ReadPlain(ref r, grid); // version 145
             r.ExpectEnd();
             value = grid;
             return true;
@@ -956,7 +963,7 @@ public static partial class Codec
             WriteId(ref w, e.Id, previous, strictlyIncreasing);
             previous = e.Id;
             WriteType(ref w, e.Type);
-            WriteCoordinates(ref w, e.X, e.Y, e.Z);
+            WriteCell(ref w, e.X, e.Y, e.Z);
             CheckDir(e.Dir);
             w.WriteByte(e.Dir);
             w.WriteString(e.Name, Limits.MaxEntityNameBytes);
@@ -1026,9 +1033,7 @@ public static partial class Codec
             long id = ReadId(ref r, previous, strictlyIncreasing);
             previous = id;
             int type = ReadType(ref r, typeLimit);
-            int x = ReadRanged(ref r, 1, Limits.MaxMapSize, "an entity x");
-            int y = ReadRanged(ref r, 1, Limits.MaxMapSize, "an entity y");
-            int z = ReadRanged(ref r, 1, Limits.MaxMapLevels, "an entity z");
+            ReadCell(ref r, out int x, out int y, out int z);
             byte dir = r.ReadByte();
             CheckDir(dir);
             string name = r.ReadString(Limits.MaxEntityNameBytes);
@@ -1189,11 +1194,11 @@ public static partial class Codec
         if ((mask & NetField.Yaw) != 0)
             w.WriteByte(change.Yaw);
         if ((mask & NetField.X) != 0)
-            w.WriteVarUInt(CheckCoordinate(change.X, Limits.MaxMapSize, "x"));
+            WriteTile(ref w, change.X, "an entity's x");
         if ((mask & NetField.Y) != 0)
-            w.WriteVarUInt(CheckCoordinate(change.Y, Limits.MaxMapSize, "y"));
+            WriteTile(ref w, change.Y, "an entity's y");
         if ((mask & NetField.Z) != 0)
-            w.WriteVarUInt(CheckCoordinate(change.Z, Limits.MaxMapLevels, "z"));
+            w.WriteVarUInt(CheckLevel(change.Z));
         if ((mask & NetField.Dir) != 0)
         {
             CheckDir(change.Dir);
@@ -1310,11 +1315,11 @@ public static partial class Codec
         if ((mask & NetField.Yaw) != 0)
             change.Yaw = r.ReadByte();
         if ((mask & NetField.X) != 0)
-            change.X = ReadRanged(ref r, 1, Limits.MaxMapSize, "an entity x");
+            change.X = ReadTile(ref r, "an entity's x");
         if ((mask & NetField.Y) != 0)
-            change.Y = ReadRanged(ref r, 1, Limits.MaxMapSize, "an entity y");
+            change.Y = ReadTile(ref r, "an entity's y");
         if ((mask & NetField.Z) != 0)
-            change.Z = ReadRanged(ref r, 1, Limits.MaxMapLevels, "an entity z");
+            change.Z = ReadLevel(ref r, "an entity's level");
         if ((mask & NetField.Dir) != 0)
         {
             change.Dir = r.ReadByte();
@@ -1465,20 +1470,6 @@ public static partial class Codec
         if (type >= (ulong)limit)
             throw Bad("a type index outside the table");
         return (int)type;
-    }
-
-    private static void WriteCoordinates(ref WireWriter w, int x, int y, int z)
-    {
-        w.WriteVarUInt(CheckCoordinate(x, Limits.MaxMapSize, "x"));
-        w.WriteVarUInt(CheckCoordinate(y, Limits.MaxMapSize, "y"));
-        w.WriteVarUInt(CheckCoordinate(z, Limits.MaxMapLevels, "z"));
-    }
-
-    private static ulong CheckCoordinate(int value, int max, string axis)
-    {
-        if (value < 1 || value > max)
-            throw Bad("an entity " + axis + " of " + value + " is outside 1.." + max);
-        return (ulong)value;
     }
 
     // The eight BYOND directions, and 0 for an atom that has none.

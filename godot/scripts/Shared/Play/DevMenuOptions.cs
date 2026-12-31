@@ -37,6 +37,10 @@ public sealed class DevMenuOptions
     public bool CellCoordinates { get; set; }
     public int CellCoordinatesRadius { get; set; } = 6;
 
+    /// <summary>The frames of the blocks of tiles the server keeps, and whether they are seen through the walls.</summary>
+    public bool Blocks { get; set; }
+    public bool BlocksThroughWalls { get; set; }
+
     public bool Ceiling { get; set; } = true;
     public bool Fullbright { get; set; }
     public bool MinimapMobs { get; set; } // D315: the minimap's trackers
@@ -113,6 +117,8 @@ public sealed class DevMenuOptions
         Line("gas_overlay_label_radius", GasOverlayLabelRadius.ToString(c));
         Line("cell_coordinates", B(CellCoordinates));
         Line("cell_coordinates_radius", CellCoordinatesRadius.ToString(c));
+        Line("blocks", B(Blocks));
+        Line("blocks_through_walls", B(BlocksThroughWalls));
         Line("ceiling", B(Ceiling));
         Line("fullbright", B(Fullbright));
         Line("minimap_mobs", B(MinimapMobs));
@@ -184,6 +190,8 @@ public sealed class DevMenuOptions
             case "gas_overlay_label_radius": return Int(value, 0, 7, v => GasOverlayLabelRadius = v, out problem);
             case "cell_coordinates": return Bool(value, v => CellCoordinates = v, out problem);
             case "cell_coordinates_radius": return Int(value, 0, 15, v => CellCoordinatesRadius = v, out problem);
+            case "blocks": return Bool(value, v => Blocks = v, out problem);
+            case "blocks_through_walls": return Bool(value, v => BlocksThroughWalls = v, out problem);
             case "ceiling": return Bool(value, v => Ceiling = v, out problem);
             case "fullbright": return Bool(value, v => Fullbright = v, out problem);
             case "minimap_mobs": return Bool(value, v => MinimapMobs = v, out problem);

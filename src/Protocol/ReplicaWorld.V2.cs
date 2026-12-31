@@ -47,9 +47,6 @@ public sealed partial class ReplicaWorld
     private readonly List<string> _privateStrings = new();
     private readonly List<AppearanceEntry> _privateAppearances = new();
 
-    // The map's cells as the replica has them: a copy of the MapGrid's solidity bits and the turf appearances, then the Delta's changes.
-    private byte[] _solid;
-    private uint[] _turfAppearance;
     private long _maxTurfAppearance;
     private readonly List<(int X, int Y, int Z)> _cellsChanged = new();
 
@@ -114,9 +111,8 @@ public sealed partial class ReplicaWorld
 
     // ---- the map (MapGrid version 2 and the Delta's cell changes) ----
 
-    /// <summary>Whether the cell blocks capsules (the MapGrid's bit, then the <see cref="Delta.SolidChanged"/> records); outside the map: true.</summary>
     /// <summary>True outside the map (and before MapGrid): the edge a noclip capsule stops at.</summary>
-    public bool IsOutsideMap(int x, int y, int z) => _map == null || x < 1 || y < 1 || z < 1 || x > _map.Width || y > _map.Height || z > _map.Levels;
+    public bool IsOutsideMap(int x, int y, int z) => !_cells.Holds(x, y, z);
 
     /// <summary>
     /// DV534: whether a lattice or a catwalk (<c>/obj/structure/lattice</c>) stands on the cell, which tg's <c>get_spacemove_backup</c> holds on
@@ -140,25 +136,11 @@ public sealed partial class ReplicaWorld
     private long _latticeTick = long.MinValue;
     private int _latticeCount = -1;
 
-    public bool IsSolid(int x, int y, int z)
-    {
-        if (_map == null || x < 1 || y < 1 || z < 1 || x > _map.Width || y > _map.Height || z > _map.Levels)
-            return true;
-        int i = CellIndex(x, y, z);
-        if (GuessAt(i) != null) // version 43: an airlock the client guessed open
-            return false;
-        return _solid != null && (_solid[i >> 3] & (1 << (i & 7))) != 0;
-    }
+    /// <summary>Whether the cell blocks capsules (the MapGrid's bit, then the <see cref="Delta.SolidChanged"/> records); outside the map: true.</summary>
+    public bool IsSolid(int x, int y, int z) => GuessAt(x, y, z) == null && IsSolidServer(x, y, z); // (version 43: a guess is an airlock that the client takes for open)
 
     /// <summary>The cell's turf appearance (MapGrid's runs, then <see cref="Delta.TurfAppearanceChanged"/>).</summary>
-    public TableRef TurfAppearance(int x, int y, int z)
-    {
-        if (_map == null || _turfAppearance == null || x < 1 || y < 1 || z < 1 || x > _map.Width || y > _map.Height || z > _map.Levels)
-            return TableRef.None;
-        return TableRef.Public(_turfAppearance[CellIndex(x, y, z)]);
-    }
-
-    private int CellIndex(int x, int y, int z) => (x - 1) + (y - 1) * _map.Width + (z - 1) * _map.Width * _map.Height;
+    public TableRef TurfAppearance(int x, int y, int z) => TryGetTile(x, y, z, out TileState tile) ? TableRef.Public(tile.Appearance) : TableRef.None;
 
     private Action<IReadOnlyList<(int X, int Y, int Z)>> _cellsChangedHandlers;
 
@@ -169,56 +151,22 @@ public sealed partial class ReplicaWorld
         remove => _cellsChangedHandlers -= value;
     }
 
-    // MapGrid version 2: the replica keeps its own copy of the cells, so a Delta changes it and the MapGrid object stays as received.
-    private void TakeMapCells(MapGrid grid)
-    {
-        int cells = grid.CellCount;
-        _solid = new byte[(cells + 7) / 8];
-        if (grid.SolidBits != null && grid.SolidBits.Length == _solid.Length)
-            Array.Copy(grid.SolidBits, _solid, _solid.Length);
-        else if (grid.SolidBits != null && grid.SolidBits.Length != 0)
-            throw Bad("the map's solidity bits are " + grid.SolidBits.Length + " bytes, the map needs " + _solid.Length);
-        _turfAppearance = null;
-        _maxTurfAppearance = 0;
-        if (grid.AppearanceRuns.Count > 0)
-        {
-            _turfAppearance = new uint[cells];
-            long next = 0;
-            foreach (TurfRun run in grid.AppearanceRuns)
-            {
-                if (run.Count < 1 || run.Count > cells - next || run.TypeIndex < 0 || run.TypeIndex > Limits.MaxAppearanceTableEntries)
-                    throw Bad("a map appearance run does not fit the map");
-                Array.Fill(_turfAppearance, (uint)run.TypeIndex, (int)next, run.Count);
-                next += run.Count;
-                _maxTurfAppearance = Math.Max(_maxTurfAppearance, run.TypeIndex);
-            }
-
-            if (next != cells)
-                throw Bad("the map appearance runs cover " + next + " of " + cells + " cells");
-        }
-    }
-
     private void ApplyCellChanges(Delta delta)
     {
         _cellsChanged.Clear();
         foreach (CellSolidChange c in delta.SolidChanged)
         {
-            CheckCell(c.X, c.Y, c.Z);
-            int i = CellIndex(c.X, c.Y, c.Z);
-            if (c.Solid)
-                _solid[i >> 3] |= (byte)(1 << (i & 7));
-            else
-                _solid[i >> 3] &= (byte)~(1 << (i & 7));
+            ref TileState tile = ref Changed(c.X, c.Y, c.Z);
+            tile = tile with { Solid = c.Solid };
             _cellsChanged.Add((c.X, c.Y, c.Z));
         }
 
         foreach (CellAppearanceChange c in delta.TurfAppearanceChanged)
         {
-            CheckCell(c.X, c.Y, c.Z);
             if (c.Appearance.Private || c.Appearance.Index > _appearances.Count)
                 throw Bad("a turf appearance change names an entry the table does not have");
-            _turfAppearance ??= new uint[_map.CellCount];
-            _turfAppearance[CellIndex(c.X, c.Y, c.Z)] = c.Appearance.Index;
+            ref TileState tile = ref Changed(c.X, c.Y, c.Z);
+            tile = tile with { Appearance = c.Appearance.Index };
             _maxTurfAppearance = Math.Max(_maxTurfAppearance, c.Appearance.Index);
             _cellsChanged.Add((c.X, c.Y, c.Z));
         }
@@ -228,12 +176,6 @@ public sealed partial class ReplicaWorld
         ApplyCeilings(delta);
         ApplyTurfLights(delta); // version 96
         SunAzimuth = delta.SunAzimuth;
-    }
-
-    private void CheckCell(int x, int y, int z)
-    {
-        if (_map == null || x < 1 || y < 1 || z < 1 || x > _map.Width || y > _map.Height || z > _map.Levels)
-            throw Bad("a cell change at " + x + "," + y + "," + z + " is outside the map");
     }
 
     // ---- the tables' updates ----

@@ -49,15 +49,16 @@ public sealed class ByondView
         Array.Fill(_vis2, Absent, 0, n);
         _w = w;
         _stride = stride;
+        // (what a map holds of a level is a rectangle: with two opposite corners of the window it holds all of it)
+        bool whole = cells.Holds(cx - range, cy - range, z) && cells.Holds(cx + range, cy + range, z);
         for (int x = 0; x < w; x++)
         {
             int tx = cx - range + x;
-            bool columnPresent = tx >= 1 && tx <= cells.MaxX;
             for (int y = 0; y < w; y++)
             {
                 int ty = cy - range + y;
                 int i = (x + 1) * stride + y + 1;
-                bool present = columnPresent && ty >= 1 && ty <= cells.MaxY;
+                bool present = whole || cells.Holds(tx, ty, z);
                 if (!present)
                 {
                     _opaque[i] = false;

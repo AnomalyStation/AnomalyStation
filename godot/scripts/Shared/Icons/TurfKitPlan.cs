@@ -39,34 +39,27 @@ public static class TurfKitPlan
     /// </summary>
     public static List<TurfGroup> Build(MapGrid map, Func<int, int, int, TableRef> appearanceOf)
     {
-        ushort[] cells = map.ExpandCells();
+        ushort[] types = map.ExpandCells();
         var kinds = new TurfKind[map.TurfTypes.Count];
         for (int i = 0; i < kinds.Length; i++)
             kinds[i] = TurfStyle.Classify(map.TurfTypes[i]);
 
         var groups = new List<TurfGroup>();
         var byKey = new Dictionary<(TurfKind, uint, int), TurfGroup>();
-        int index = 0;
-        for (int z = 1; z <= map.Levels; z++)
+        foreach ((int x, int y, int z, int cell) in map.Cells.All())
         {
-            for (int y = 1; y <= map.Height; y++)
+            int type = types[map.Cells.RowOf(cell)];
+            if (type >= kinds.Length || kinds[type] == TurfKind.Void)
+                continue;
+            TableRef appearance = appearanceOf == null ? TableRef.None : appearanceOf(x, y, z);
+            var key = (kinds[type], appearance.Index, appearance.IsNone ? type : -1);
+            if (!byKey.TryGetValue(key, out TurfGroup group))
             {
-                for (int x = 1; x <= map.Width; x++, index++)
-                {
-                    int type = cells[index];
-                    if (type >= kinds.Length || kinds[type] == TurfKind.Void)
-                        continue;
-                    TableRef appearance = appearanceOf == null ? TableRef.None : appearanceOf(x, y, z);
-                    var key = (kinds[type], appearance.Index, appearance.IsNone ? type : -1);
-                    if (!byKey.TryGetValue(key, out TurfGroup group))
-                    {
-                        group = new TurfGroup { Kind = kinds[type], Appearance = appearance, TypeIndex = key.Item3, FirstType = type };
-                        byKey[key] = group;
-                        groups.Add(group);
-                    }
-                    group.Cells.Add((x, y, z));
-                }
+                group = new TurfGroup { Kind = kinds[type], Appearance = appearance, TypeIndex = key.Item3, FirstType = type };
+                byKey[key] = group;
+                groups.Add(group);
             }
+            group.Cells.Add((x, y, z));
         }
         return groups;
     }

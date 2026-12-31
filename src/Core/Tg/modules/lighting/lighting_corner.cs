@@ -36,6 +36,9 @@ public partial class datum_lighting_corner : datum
 
         // Alright. We're gonna take a set of coords, and from them do a loop clockwise
         // To build out the turfs adjacent to us. This is pretty fast
+        // (those that are there: open space keeps none that nobody needs, and gives one that comes later its corners, OpenSpace.ShareCorners)
+        turf locate(float X, float Y, float Z) => MapGrid.Current.TurfAt((int)X, (int)Y, (int)Z);
+        turf get_step(turf from, float direction) => Builtins.get_made_step(from, direction);
         turf process_next = locate(x, y, z);
         if (process_next != null)
         {

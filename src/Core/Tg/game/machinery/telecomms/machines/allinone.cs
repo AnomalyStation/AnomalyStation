@@ -46,7 +46,7 @@ public partial class obj_machinery_telecomms_allinone : obj_machinery_telecomms
             return;
         if (!Dm.truthy(on) || !is_freq_listening(signal))  // has to be on to receive messages
             return;
-        if (!Dm.truthy(syndicate) && !Dm.@in(z, signal.levels) && !Dm.@in(RADIO_NO_Z_LEVEL_RESTRICTION, signal.levels))  // has to be syndicate or on the right level
+        if (!Dm.truthy(syndicate) && !Dm.@in(OpenSpace.Deck(z), signal.levels) && !Dm.@in(RADIO_NO_Z_LEVEL_RESTRICTION, signal.levels))  // has to be syndicate or on the right level
             return;
 
         DmList freq_info = frequency_infos[Dm.text("[]", signal.frequency)] as DmList;

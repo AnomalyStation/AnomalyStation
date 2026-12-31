@@ -209,7 +209,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         foreach (object tag in Dm.each(list))
         {
             // DEVIATION(DV1731): a camera on another level of the same multi-z stack is a neighbour too (a tall room's upper half)
-            if (list[tag] is not obj_machinery_camera target || !Dm.@in(target.z, SSmapping.get_connected_levels(get_turf(from))) || target == from)
+            if (list[tag] is not obj_machinery_camera target || !Dm.@in(OpenSpace.Deck(target.z), SSmapping.get_connected_levels(get_turf(from))) || target == from)
                 continue;
             float x = target.x - from.x, y = target.y - from.y;
             float squared = x * x + y * y;

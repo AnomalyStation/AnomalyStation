@@ -589,7 +589,7 @@ public partial class mob_living : mob
                 if (player_mob.stat != DEAD) //not dead, not important
                     continue;
                 // DEVIATION(DV1729): a ghost on another level of the speaker's stack is in range too (get_dist counts the levels)
-                if (!Dm.@in(player_mob.z, SSmapping.get_connected_levels(get_turf(this))) || get_dist(player_mob, this) > 7) //they're out of range of normal hearing
+                if (!Dm.@in(OpenSpace.Deck(player_mob.z), SSmapping.get_connected_levels(get_turf(this))) || get_dist(player_mob, this) > 7) //they're out of range of normal hearing
                 {
                     if (is_speaker_whispering)
                     {

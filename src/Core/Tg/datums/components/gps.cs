@@ -141,7 +141,7 @@ public partial class datum_component_gps_item : datum_component_gps
         if (tagged_turf != null)
         {
             tagged_turf.color = rgb(rand(0, 255), rand(0, 255), rand(0, 255)); // RANDOM_COLOUR
-            tagged_turf.maptext = MAPTEXT(Dm.text("[],[],[]", tagged_turf.x, tagged_turf.y, tagged_turf.z));
+            tagged_turf.maptext = MAPTEXT(Dm.text("[],[],[]", tagged_turf.x, tagged_turf.y, OpenSpace.Shown(tagged_turf.z)));
             LAZYOR(ref tagged, tagged_turf);
         }
     }
@@ -276,7 +276,7 @@ public partial class datum_component_gps_item : datum_component_gps
 
         turf curr = get_turf((atom)parent);
         data["currentArea"] = Dm.text("[]", get_area_name(curr, TRUE));
-        data["currentCoords"] = Dm.text("[], [], []", curr.x, curr.y, curr.z);
+        data["currentCoords"] = Dm.text("[], [], []", curr.x, curr.y, OpenSpace.Shown(curr.z));
 
         DmList signals = Dm.list();
         data["signals"] = Dm.list();
@@ -290,7 +290,7 @@ public partial class datum_component_gps_item : datum_component_gps
                 continue;
             DmList signal = Dm.list();
             signal["entrytag"] = gps.gpstag; //Name or 'tag' of the GPS
-            signal["coords"] = Dm.text("[], [], []", pos.x, pos.y, pos.z);
+            signal["coords"] = Dm.text("[], [], []", pos.x, pos.y, OpenSpace.Shown(pos.z));
             // Distance is calculated for the same z-level only, and direction is calculated for crosslinked/neighboring and same z-levels.
             if (pos.z == curr.z)
             {

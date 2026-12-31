@@ -135,7 +135,7 @@ public partial class ParticleEmitter : MultiMeshInstance3D
         int n = Math.Min(particles.Count, _sim.Cap);
         // DEVIATION(DV913): tg's particles are flat on a top-down map; here a rising one stays under the ceiling over its emitter (MapRenderer.CeilingOver)
         float ceiling = CeilingOver?.Invoke(origin) ?? float.PositiveInfinity;
-        float floor = Mathf.Floor(origin.Y / TileSpace.LevelHeight) * TileSpace.LevelHeight;
+        float floor = TileSpace.WorldY(TileSpace.LevelAt(origin.Y));
         Vector3 low = origin, high = origin;
         float reach = 0f;
         for (int i = 0; i < n; i++)

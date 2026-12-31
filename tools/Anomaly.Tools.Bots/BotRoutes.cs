@@ -25,6 +25,9 @@ public interface IRouteMap : ISolidity
 
     /// <summary>The tile's turf is space (<c>/turf/open/space</c>): tg's <c>Process_Spacemove</c> holds a mob there, so a route never enters it.</summary>
     bool IsSpace(int x, int y, int z);
+
+    /// <summary>The tile's turf is a hole to the level below (<c>/turf/open/openspace</c>), as over the station's roof.</summary>
+    bool IsOpenAir(int x, int y, int z) => false;
 }
 
 /// <summary><see cref="IRouteMap"/> over a <see cref="ReplicaWorld"/>: MapGrid version 3's faces and turf types, the entities' types for the doors.</summary>
@@ -60,6 +63,12 @@ public sealed class ReplicaRouteMap : IRouteMap
     {
         string type = _replica.TurfTypeAt(x, y, z);
         return type != null && type.StartsWith(SpacePrefix, StringComparison.Ordinal);
+    }
+
+    public bool IsOpenAir(int x, int y, int z)
+    {
+        string type = _replica.TurfTypeAt(x, y, z);
+        return type != null && type.StartsWith("/turf/open/openspace", StringComparison.Ordinal);
     }
 
     /// <summary>Re-reads the door tiles from the entities when at least <paramref name="every"/> updates passed since the last time.</summary>

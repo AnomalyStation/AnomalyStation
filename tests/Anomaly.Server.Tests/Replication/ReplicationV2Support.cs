@@ -80,13 +80,13 @@ internal sealed class V2Run
     /// <summary>The oracle's scan of the last tick.</summary>
     public SortedDictionary<long, EntityViewV2> Truth { get; private set; }
 
-    public V2Run(ReplicationWorld world, int sweepDivisor = 64, int minSweep = 32, int cellSweep = 16, int screenSweep = 20)
+    public V2Run(ReplicationWorld world, int sweepDivisor = 64, int minSweep = 32, int cellSweep = 16, int screenSweep = 20, InterestOptions interest = null)
     {
         World = world;
         Replicator = new Replicator(new ReplicatorOptions
         {
             SweepDivisor = sweepDivisor, MinSweepPerTick = minSweep, CellSweepPerTick = cellSweep, ScreenSweepPeriodTicks = screenSweep,
-            Locomotion = Locomotion,
+            Locomotion = Locomotion, Interest = interest,
         });
         Replicator.Attach(world.World);
         Truth = Oracle.Scan(world.World, Locomotion);
@@ -125,6 +125,11 @@ internal sealed class V2Run
         {
             if (s.JoinedTick >= tick) continue;
             PrivateFrame own = Replicator.BuildPrivate(tick, Inputs(s));
+            if (frame.MapGrowth is { Length: > 0 } growth) // version 110: before the Delta, as the host sends it
+            {
+                s.Bytes.Add(growth);
+                Wire.Apply(s.Replica, growth);
+            }
             int need = Codec.MaxDeltaHeaderBytes + frame.Body.Length + own.Bytes.Length;
             if (_buffer.Length < need) _buffer = new byte[need * 2];
             int length = Codec.EncodeDelta(tick, s.LastInputSeq, s.Avatar.dm_id, frame.Body.Span, own.Bytes.Span, _buffer);
@@ -360,26 +365,31 @@ internal static class V2Views
             && m.invisibility > Defines.SEE_INVISIBLE_LIVING && m.invisibility <= eye.see_invisible;
     }
 
-    /// <summary>The cells a replica holds against the world's (solidity by the plain predicate, the turf appearance as text).</summary>
-    public static List<string> CellDifferences(ReplicaWorld replica, World world)
+    /// <summary>The cells a replica holds against the world's (solidity by the plain predicate, the turf appearance as text): the first level, all of it.</summary>
+    public static List<string> CellDifferences(ReplicaWorld replica, World world) => CellDifferences(replica, world, 1, 1, replica.Map.Width, replica.Map.Height, 1);
+
+    /// <summary>The same for a part of a level, which may be open space.</summary>
+    public static List<string> CellDifferences(ReplicaWorld replica, World world, int west, int south, int east, int north, int z)
     {
         var differences = new List<string>();
-        int size = replica.Map.Width;
-        for (int y = 1; y <= replica.Map.Height; y++)
+        for (int y = south; y <= north; y++)
         {
-            for (int x = 1; x <= size; x++)
+            for (int x = west; x <= east; x++)
             {
-                bool solid = DenseSolidity.IsSolid(world, x, y, 1);
-                if (replica.IsSolid(x, y, 1) != solid) differences.Add($"cell {x},{y} solid: replica {replica.IsSolid(x, y, 1)}, world {solid}");
-                turf t = MapView.TurfAt(world, x, y, 1);
+                bool solid = DenseSolidity.IsSolid(world, x, y, z);
+                if (replica.IsSolid(x, y, z) != solid) differences.Add($"cell {x},{y},{z} solid: replica {replica.IsSolid(x, y, z)}, world {solid}");
+                turf t = MapView.Ask(world, x, y, z);
                 string expected = AppearanceText.Of(t, true, keepDir: true); // (a turf keeps its dir: it has no Dir field of its own)
-                string have = AppearanceText.Of(replica, replica.TurfAppearance(x, y, 1));
-                if (expected != have) differences.Add($"cell {x},{y} appearance: replica {have}, world {expected}");
+                string have = AppearanceText.Of(replica, replica.TurfAppearance(x, y, z));
+                if (expected != have) differences.Add($"cell {x},{y},{z} appearance: replica {have}, world {expected}");
                 // Version 3: the faces, the opacity and the starlight against the raw predicates (the same ones the replicator reads).
-                TileEdges faces = LocomotionSeam.FacesOf(world, x, y, 1);
-                if (replica.FacesOf(x, y, 1) != faces) differences.Add($"cell {x},{y} faces: replica {replica.FacesOf(x, y, 1)}, world {faces}");
-                if (replica.IsOpaque(x, y, 1) != CellState.IsOpaque(world, x, y, 1)) differences.Add($"cell {x},{y} opaque: replica {replica.IsOpaque(x, y, 1)}");
-                if (replica.IsStarlit(x, y, 1) != CellState.IsStarlit(world, x, y, 1)) differences.Add($"cell {x},{y} starlit: replica {replica.IsStarlit(x, y, 1)}");
+                TileEdges faces = LocomotionSeam.FacesOf(world, x, y, z);
+                if (replica.FacesOf(x, y, z) != faces) differences.Add($"cell {x},{y},{z} faces: replica {replica.FacesOf(x, y, z)}, world {faces}");
+                if (replica.IsOpaque(x, y, z) != CellState.IsOpaque(world, x, y, z)) differences.Add($"cell {x},{y},{z} opaque: replica {replica.IsOpaque(x, y, z)}");
+                if (replica.IsStarlit(x, y, z) != CellState.IsStarlit(world, x, y, z)) differences.Add($"cell {x},{y},{z} starlit: replica {replica.IsStarlit(x, y, z)}");
+                if (replica.TurfTypeAt(x, y, z) != (t == null ? null : AtomShapes.PathOf(t.GetType()))) differences.Add($"cell {x},{y},{z} type: replica {replica.TurfTypeAt(x, y, z)}");
+                WalkTile shape = ShapeIndex.Of(world).WalkAt(x, y, z).Boxes, held = replica.ShapeAt(x, y, z);
+                if (!held.Equals(shape)) differences.Add($"cell {x},{y},{z} shape: replica {held.Boxes.Length} boxes, through {held.Through}, world {shape.Boxes.Length} boxes, through {shape.Through}");
             }
         }
 

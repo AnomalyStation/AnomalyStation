@@ -6,10 +6,11 @@ namespace Anomaly.Tools.Bots;
 /// <param name="MoveX">East.</param>
 /// <param name="MoveY">North.</param>
 /// <param name="Yaw">A compass bearing, 65536 per turn, 0 north, clockwise.</param>
-public readonly record struct BotWish(sbyte MoveX, sbyte MoveY, ushort Yaw)
+/// <param name="MoveZ">Up, for a body that flies.</param>
+public readonly record struct BotWish(sbyte MoveX, sbyte MoveY, ushort Yaw, sbyte MoveZ = 0)
 {
     /// <summary>True when the wish vector is zero.</summary>
-    public bool IsStill => MoveX == 0 && MoveY == 0;
+    public bool IsStill => MoveX == 0 && MoveY == 0 && MoveZ == 0;
 
     /// <summary>The wish toward the compass bearing <paramref name="turns"/> (0 to 1, 0 north, clockwise) at <paramref name="speed"/> of 127.</summary>
     public static BotWish Toward(double turns, int speed)

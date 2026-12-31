@@ -59,8 +59,6 @@ public static partial class LocomotionSeam
     private static turf PullsTo(World world, Force force)
         => force.PullSpeed > 0f && world.Tick <= force.PullUntil && world.Objects.TryGet(force.PullBy, out object by) && by is atom centre && !QDELETED(centre) ? get_turf(centre) : null;
 
-    private static long WindKey(int x, int y, int z) => ((long)z << 40) | ((long)y << 20) | (uint)x;
-
     private static bool Cardinal(byte dir) => dir == MotionDir.North || dir == MotionDir.South || dir == MotionDir.East || dir == MotionDir.West;
 
     /// <summary>
@@ -78,7 +76,7 @@ public static partial class LocomotionSeam
         else if (!Cardinal(dir))
             return;
         if (dir != MotionDir.None)
-            Seam.Of(world).NextWinds[WindKey((int)turf.x, (int)turf.y, (int)turf.z)] = (dir, turf.pressure_difference);
+            Seam.Of(world).NextWinds[TileKey.Of((int)turf.x, (int)turf.y, (int)turf.z)] = (dir, turf.pressure_difference);
     }
 
     /// <summary>SSair finished a pass over <c>high_pressure_delta</c>: its wind is the wind until the next pass ends.</summary>
@@ -110,7 +108,7 @@ public static partial class LocomotionSeam
             return upright;
         if (force == null || moving.loc is not turf on)
             return true;
-        long key = WindKey((int)on.x, (int)on.y, (int)on.z);
+        long key = TileKey.Of((int)on.x, (int)on.y, (int)on.z);
         seam.Winds[key] = seam.NextWinds[key] = (dir, difference); // a push outside a pass (a test, an admin) blows its tile at once
         float waitTicks = Math.Max(1f, Dm.num(SSair?.wait) / MotionMath.TickDeciseconds); // a tile a pass at 100
         force.WindSpeed = Math.Clamp(moveProb, 0f, body ? MaxWindProb : 100f) / 100f / waitTicks * scale * MotionMath.SubunitsPerTile;
@@ -294,7 +292,7 @@ public static partial class LocomotionSeam
     private static (double X, double Y, double Z) WindOn(Seam seam, atom_movable moving, Force force, int x, int y, int z, double least, out bool sure)
     {
         sure = false;
-        if (!(force.WindSpeed > 0f) || force.WindCycle < seam.WindCycles - 1 || !seam.Winds.TryGetValue(WindKey(x, y, z), out (byte Dir, float Difference) wind))
+        if (!(force.WindSpeed > 0f) || force.WindCycle < seam.WindCycles - 1 || !seam.Winds.TryGetValue(TileKey.Of(x, y, z), out (byte Dir, float Difference) wind))
             return default;
         float chance = moving.pressure_resistance > 0 ? wind.Difference / moving.pressure_resistance * 75 - 25 : 100;
         if (chance <= 25) // PROBABILITY_OFFSET

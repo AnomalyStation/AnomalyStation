@@ -523,6 +523,8 @@ public class PlayOptionsTests
         options.Dev.GasOverlayOpacityPercent = 70;
         options.Dev.CellCoordinates = true;
         options.Dev.CellCoordinatesRadius = 9;
+        options.Dev.Blocks = true;
+        options.Dev.BlocksThroughWalls = true;
         options.Dev.Ceiling = false;
         options.Dev.Physics = PhysicsLayers.Both | PhysicsLayers.Reach;
         options.Dev.PhysicsRadius = 8;

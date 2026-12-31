@@ -12,6 +12,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - The dev menu's Physics tab draws collision shapes, reach, paths, creatures' ways and corrections in the world, and lists the server's costs.
 - Infinite ammo for a player: a check box in the dev menu's Player tab, or `infiniteammo WHO` in the console.
 - In open space fine dust streaks past you as you fly, so you see which way and how fast you drift.
+- Space has no floor and no ceiling: fly over and under MetaStation Tall, and in and out through a hole in its roof.
+- The dev menu's View tab shows the blocks of tiles that the server keeps in open space.
 - How far a hand reaches is a server setting (`HAND_REACH`), and a slider in the dev menu's Physics tab changes it while you play.
 
 ### Changed
@@ -131,6 +133,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - What is thrown or pulled off a table starts from its top instead of the floor, and what comes down on one no longer jumps onto it.
 - Shots and clicks pass between the legs of a table instead of hitting the table there.
 - In third person whoever flies goes down too, by looking steeply down, not only up.
+- The first shuttle that moves in a round no longer makes your game stutter.
+- A kind of wall or floor that was not on the map before no longer makes your game stutter when somebody builds it or a shuttle brings it.
 
 ## [1.32.0-pre-alpha] - 2026-12-27
 

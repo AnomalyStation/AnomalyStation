@@ -62,7 +62,7 @@ public partial class obj_machinery_telecomms : obj_machinery
             if (amount != 0 && send_count >= amount)
                 break;
             turf filtered_home = get_turf(filtered_machine);
-            if (!Dm.@in(filtered_home.z, connected_zs) && !Dm.truthy(long_range_link) && !Dm.truthy(filtered_machine.long_range_link))
+            if (!Dm.@in(OpenSpace.Deck(filtered_home.z), connected_zs) && !Dm.truthy(long_range_link) && !Dm.truthy(filtered_machine.long_range_link))
                 continue;
 
             send_count++;
@@ -125,7 +125,7 @@ public partial class obj_machinery_telecomms : obj_machinery
             if (telecomms_machine == this)
                 continue;
             turf their_home = get_turf(telecomms_machine);
-            if (!(Dm.truthy(long_range_link) && Dm.truthy(telecomms_machine.long_range_link)) && !(GET_CARDINAL_DIST(this, telecomms_machine) <= 20 || Dm.@in(their_home.z, connected_zs)))
+            if (!(Dm.truthy(long_range_link) && Dm.truthy(telecomms_machine.long_range_link)) && !(GET_CARDINAL_DIST(this, telecomms_machine) <= 20 || Dm.@in(OpenSpace.Deck(their_home.z), connected_zs)))
                 continue;
             if (!Dm.truthy(length(Dm.bitand(telecomms_machine.autolinkers, autolinkers))))
                 continue;

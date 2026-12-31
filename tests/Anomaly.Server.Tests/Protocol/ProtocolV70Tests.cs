@@ -26,7 +26,7 @@ public class ProtocolV70Tests
             Assert.Equal(m, got);
         }
         var good = new BuildPreviewMessage("a.dmi", "s", 2, 0xFFFFFFFF, 0, 0, 10, 10, 1);
-        foreach (BuildPreviewMessage bad in new[] { good with { Dir = 11 }, good with { X = 0 }, good with { Y = Limits.MaxMapSize + 1 }, good with { Z = Limits.MaxMapLevels + 1 } })
+        foreach (BuildPreviewMessage bad in new[] { good with { Dir = 11 }, good with { X = Limits.MinTile - 1 }, good with { Y = Limits.MaxTile + 1 }, good with { Z = Limits.MaxMapLevels + 1 } })
             Assert.Throws<ProtocolException>(() => Codec.Encode(bad));
         Assert.False(Codec.TryDecode(new byte[] { (byte)MessageId.BuildPreview, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1, 1, 1 }, out BuildPreviewMessage _, out _)); // an empty icon
         Assert.False(Codec.TryDecode(new byte[] { (byte)MessageId.BuildPreview, 2 }, out BuildPreviewMessage _, out _));

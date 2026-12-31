@@ -444,7 +444,7 @@ public partial class MapRenderer
     private bool OpenSide(int x, int y, int z, byte side)
     {
         (int dx, int dy) = WallMounts.Step(side);
-        return InMap(x + dx, y + dy, z) && !_wall[CellIndex(x + dx, y + dy, z)];
+        return InMap(x + dx, y + dy, z) && !IsClosedAt(x + dx, y + dy, z);
     }
 
     private IEnumerable<byte> OpenSides(int x, int y, int z)

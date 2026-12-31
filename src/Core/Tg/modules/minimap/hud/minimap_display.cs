@@ -272,7 +272,7 @@ public partial class atom_movable_screen_minimap_display : atom_movable_screen
         float? closest_blip_distance = null;
         foreach (atom_movable_screen_minimap_element_blip blip in Dm.each<atom_movable_screen_minimap_element_blip>(visible_minimap_elements))
         {
-            if (blip.track_target == null || !Dm.eq(blip.track_target.z, minimap.z))
+            if (blip.track_target == null || !Dm.eq(OpenSpace.Deck(blip.track_target.z), minimap.z))
                 continue;
             if (!Dm.truthy(length(blip.name)))
                 continue;
@@ -321,11 +321,12 @@ public partial class atom_movable_screen_minimap_display : atom_movable_screen
     public virtual void on_z_level_change(mob source = null, params object[] __extra)
     {
         turf mob_loc = get_turf(source);
-        if (mob_loc == null || !Dm.eq(mob_loc.z, minimap.z))
+        object mob_z = OpenSpace.DeckOf(mob_loc?.z); // DEVIATION(DV2056): out in the space over or under a station one sees its nearest level's map
+        if (mob_loc == null || !Dm.eq(mob_z, minimap.z))
         {
             if (fixed_z_level == null)
             {
-                Waiting.Detach(resolve_and_change_z_level(mob_loc?.z)); // INVOKE_ASYNC(src, PROC_REF(resolve_and_change_z_level), mob_loc.z)
+                Waiting.Detach(resolve_and_change_z_level(mob_z)); // INVOKE_ASYNC(src, PROC_REF(resolve_and_change_z_level), mob_loc.z)
                 return;
             }
             remove_blip(locator_blip_tag);
@@ -389,7 +390,7 @@ public partial class atom_movable_screen_minimap_display : atom_movable_screen
         if (blip.track_target == null)
             return;
         turf blip_turf = get_turf(blip.track_target);
-        if (!Dm.eq(blip_turf?.z, minimap.z))
+        if (!Dm.eq(OpenSpace.DeckOf(blip_turf?.z), minimap.z))
             return;
         blip.start_tracking_target();
         show_minimap_element(blip);

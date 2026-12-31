@@ -228,15 +228,15 @@ public class CodecTests
     [Fact]
     public void MapGridOfTheLargestMapIsOneRunOrAMillionRuns()
     {
-        int cells = Limits.MaxMapSize * Limits.MaxMapSize * Limits.MaxMapLevels;
-        MapGrid one = Msg.FlatMap(Limits.MaxMapSize, Limits.MaxMapSize, Limits.MaxMapLevels);
+        int cells = Limits.MaxMapSize * Limits.MaxMapSize * Limits.MaxMapFields;
+        MapGrid one = Msg.FlatMap(Limits.MaxMapSize, Limits.MaxMapSize, Limits.MaxMapFields);
         byte[] bytes = Codec.Encode(one);
         Assert.True(Codec.TryDecode(bytes, out MapGrid decoded, out _));
         Msg.AssertEqual(one, decoded);
         Assert.Equal(cells, decoded.ExpandCells().Length);
 
         // Alternating types: the most runs a map can have.
-        var many = new MapGrid { Tick = 1, Width = Limits.MaxMapSize, Height = Limits.MaxMapSize, Levels = Limits.MaxMapLevels };
+        var many = new MapGrid { Tick = 1, Width = Limits.MaxMapSize, Height = Limits.MaxMapSize, Levels = Limits.MaxMapFields };
         many.TurfTypes.AddRange(new[] { "/turf/a", "/turf/b" });
         for (int i = 0; i < cells; i++)
             many.Runs.Add(new TurfRun(1, i & 1));
@@ -273,7 +273,7 @@ public class CodecTests
     {
         Assert.Throws<ProtocolException>(() => Codec.Encode(Msg.Map(0, 1, 1, new[] { Floor }, new TurfRun(1, 0))));
         Assert.Throws<ProtocolException>(() => Codec.Encode(Msg.Map(256, 1, 1, new[] { Floor }, new TurfRun(256, 0))));
-        Assert.Throws<ProtocolException>(() => Codec.Encode(Msg.Map(1, 1, Limits.MaxMapLevels + 1, new[] { Floor }, new TurfRun(Limits.MaxMapLevels + 1, 0))));
+        Assert.Throws<ProtocolException>(() => Codec.Encode(Msg.Map(1, 1, Limits.MaxMapFields + 1, new[] { Floor }, new TurfRun(Limits.MaxMapFields + 1, 0))));
         Assert.Throws<ProtocolException>(() => Codec.Encode(Msg.Map(2, 2, 1, new[] { Floor }, new TurfRun(3, 0))));
         Assert.Throws<ProtocolException>(() => Codec.Encode(Msg.Map(2, 2, 1, new[] { Floor }, new TurfRun(5, 0))));
         Assert.Throws<ProtocolException>(() => Codec.Encode(Msg.Map(2, 2, 1, new[] { Floor }, new TurfRun(0, 0), new TurfRun(4, 0))));
@@ -284,6 +284,7 @@ public class CodecTests
         {
             r.VarUInt(0).VarUInt((ulong)w).VarUInt((ulong)h).VarUInt((ulong)l);
             r.VarUInt(0).VarUInt(0).VarUInt(0); // version 110: a whole map, grown from nothing
+            r.VarUInt(0); // version 145: no open space
             r.VarUInt((ulong)types.Length);
             foreach (string t in types) r.String(t);
             r.VarUInt((ulong)runs.Length);
@@ -305,7 +306,7 @@ public class CodecTests
                  {
                      Craft(0, 2, 1, new[] { Floor }, (0, 0)),
                      Craft(256, 2, 1, new[] { Floor }, (512, 0)),
-                     Craft(2, 2, Limits.MaxMapLevels + 1, new[] { Floor }, (4 * (Limits.MaxMapLevels + 1), 0)),
+                     Craft(2, 2, Limits.MaxMapFields + 1, new[] { Floor }, (4 * (Limits.MaxMapFields + 1), 0)),
                      Craft(2, 2, 1, new[] { Floor }, (3, 0)),
                      Craft(2, 2, 1, new[] { Floor }, (5, 0)),
                      Craft(2, 2, 1, new[] { Floor }, (0, 0), (4, 0)),
@@ -386,7 +387,7 @@ public class CodecTests
         Assert.Throws<ProtocolException>(() => Codec.Encode(Msg.Snapshot(1, 0, 0, new string[] { null })));
         foreach (EntityState bad in new[]
                  {
-                     Msg.State(1, x: 0), Msg.State(1, x: 256), Msg.State(1, y: 0), Msg.State(1, y: 256), Msg.State(1, z: 0), Msg.State(1, z: Limits.MaxMapLevels + 1),
+                     Msg.State(1, x: Limits.MinTile - 1), Msg.State(1, x: Limits.MaxTile + 1), Msg.State(1, y: Limits.MinTile - 1), Msg.State(1, y: Limits.MaxTile + 1), Msg.State(1, z: 0), Msg.State(1, z: Limits.MaxMapLevels + 1),
                      Msg.State(1, dir: 3), Msg.State(1, dir: 16), Msg.State(1, dir: 255), Msg.State(1, glide: float.NaN), Msg.State(1, glide: float.PositiveInfinity),
                      Msg.State(1, glide: -1f), Msg.State(1, glide: Limits.MaxGlideSize + 1), Msg.State(1, lastMove: -1), Msg.State(1, type: -1),
                  })
@@ -623,7 +624,7 @@ public class CodecTests
         Assert.Throws<ProtocolException>(() => Codec.Encode(Msg.Delta(1, changed: new[] { new EntityChange { Id = 4, Mask = NetField.Id | NetField.X, X = 3 } })));
         Assert.Throws<ProtocolException>(() => Codec.Encode(Msg.Delta(1, changed: new[] { new EntityChange { Id = 4, Mask = NetField.Type } })));
         Assert.Throws<ProtocolException>(() => Codec.Encode(Msg.Delta(1, changed: new[] { new EntityChange { Id = 4, Mask = NetField.OwnMob } })));
-        Assert.Throws<ProtocolException>(() => Codec.Encode(Msg.Delta(1, changed: new[] { new EntityChange { Id = 4, Mask = NetField.X, X = 0 } })));
+        Assert.Throws<ProtocolException>(() => Codec.Encode(Msg.Delta(1, changed: new[] { new EntityChange { Id = 4, Mask = NetField.X, X = Limits.MinTile - 1 } })));
         Assert.Throws<ProtocolException>(() => Codec.Encode(Msg.Delta(1, changed: new[] { new EntityChange { Id = 4, Mask = NetField.GlideSize, GlideSize = float.NaN } })));
         Assert.Throws<ProtocolException>(() => Codec.Encode(Msg.Delta(1, changed: new[] { new EntityChange { Id = 4, Mask = NetField.Dir, Dir = 7 } })));
         Assert.Throws<ProtocolException>(() => Codec.Encode(Msg.Delta(1, firstNewType: -1)));
@@ -813,7 +814,9 @@ public class CodecTests
         Assert.Equal(MessageId.EntityNames, entityNames);
         Assert.True(Codec.TryPeekId(new byte[] { 52 }, out MessageId gunReady)); // version 138
         Assert.Equal(MessageId.GunReady, gunReady);
-        Assert.False(Codec.TryPeekId(new byte[] { 53 }, out _));
+        Assert.True(Codec.TryPeekId(new byte[] { 53 }, out MessageId devBlocks)); // version 147
+        Assert.Equal(MessageId.DevBlockReport, devBlocks);
+        Assert.False(Codec.TryPeekId(new byte[] { 54 }, out _));
         Assert.False(Codec.TryPeekId(new byte[] { 255 }, out _));
 
         // Each decoder refuses every other message as WrongMessage, an unknown id as UnknownMessage, and nothing as Truncated.

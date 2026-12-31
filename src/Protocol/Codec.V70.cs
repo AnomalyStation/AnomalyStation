@@ -4,7 +4,7 @@ namespace Anomaly.Protocol;
 //
 //   BuildPreview (server to client, State): [u8 id = 28] [u8 set 0|1] then if set: [str(256) icon] [str(256) state] [u8 dir 0..10]
 //                                           [u32 colour RGBA] [i8 pixel x] [i8 pixel y]
-//                                           version 71: [varuint x 1..255] [varuint y 1..255] [varuint z 1..16] (version 70: [u8 reach])
+//                                           version 71: [cell] (version 70: [u8 reach])
 //
 // Every rule of the earlier codecs holds: TryDecode never throws, and a message that decodes encodes back to the same bytes.
 
@@ -26,17 +26,13 @@ public static partial class Codec
         {
             if (m.Dir > 10)
                 throw Bad("a BuildPreview dir over 10");
-            if (m.X is < 1 or > Limits.MaxMapSize || m.Y is < 1 or > Limits.MaxMapSize || m.Z is < 1 or > Limits.MaxMapLevels)
-                throw Bad("a BuildPreview tile outside the map");
             w.WriteString(m.Icon, Limits.MaxBuildPreviewTextBytes);
             w.WriteString(m.State ?? "", Limits.MaxBuildPreviewTextBytes);
             w.WriteByte(m.Dir);
             w.WriteUInt32(m.Color);
             w.WriteByte((byte)m.PixelX);
             w.WriteByte((byte)m.PixelY);
-            w.WriteVarUInt((ulong)m.X);
-            w.WriteVarUInt((ulong)m.Y);
-            w.WriteVarUInt((ulong)m.Z);
+            WriteCell(ref w, m.X, m.Y, m.Z);
         }
         return Finish(ref w, Limits.MaxOutboundMessageBytes);
     }
@@ -69,9 +65,7 @@ public static partial class Codec
                     throw Bad("a BuildPreview dir over 10");
                 uint color = r.ReadUInt32();
                 sbyte px = (sbyte)r.ReadByte(), py = (sbyte)r.ReadByte();
-                int x = ReadRanged(ref r, 1, Limits.MaxMapSize, "a BuildPreview tile's x");
-                int y = ReadRanged(ref r, 1, Limits.MaxMapSize, "a BuildPreview tile's y");
-                int z = ReadRanged(ref r, 1, Limits.MaxMapLevels, "a BuildPreview tile's z");
+                ReadCell(ref r, out int x, out int y, out int z);
                 value = new BuildPreviewMessage(icon, state, dir, color, px, py, x, y, z);
             }
             r.ExpectEnd();

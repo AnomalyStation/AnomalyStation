@@ -128,7 +128,7 @@ public partial class obj_item_jacobs_ladder : obj_item
         object last_ladder = null;
         for (float i = 1, i__end = world.maxz; i <= i__end; i++)
         {
-            if (Dm.truthy(is_centcom_level(i)) || Dm.truthy(is_reserved_level(i)) || Dm.truthy(is_away_level(i)))
+            if (Dm.truthy(is_centcom_level(i)) || Dm.truthy(is_reserved_level(i)) || Dm.truthy(is_away_level(i)) || OpenSpace.IsPastDecks(i))
                 continue;
             turf new_loc = locate(ladder_x, ladder_y, i);
             last_ladder = Dm.@new<obj_structure_ladder_unbreakable_jacob>(new_loc, null, last_ladder);

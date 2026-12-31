@@ -11,6 +11,10 @@
          Debug build is the one played from the editor and from a plain dotnet build. Stepping through it in a debugger is less
          exact for it (inlined methods, locals optimized away); build with -p:Optimize=false for a debugging session. -->
     <Optimize>true</Optimize>
+    <!-- .NET compiles a method quickly first and well later. One with a loop that runs long in its very first call is compiled well in the middle of that call, while the frame waits:
+         25 ms in the frame in which a shuttle moves. So methods with loops are compiled well at once, most of them ahead on another thread (scripts/Render/CodeWarmUp.cs).
+         Written to the runtimeconfig, which an exported game reads; the installed engine does not (there DOTNET_TC_QuickJitForLoops=0 does the same). -->
+    <TieredCompilationQuickJitForLoops>false</TieredCompilationQuickJitForLoops>
     <!-- The interface's text keys (docs/ai/specs/localization.md 3.3): one class of keys in this namespace per file of locale/en/client. -->
     <AnomalyTextKeysNamespace>Anomaly.Client.Texts</AnomalyTextKeysNamespace>
   </PropertyGroup>

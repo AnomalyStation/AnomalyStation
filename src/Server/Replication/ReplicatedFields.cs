@@ -26,7 +26,7 @@ public static class ReplicatedFields
 {
     /// <summary>
     /// The entity predicate: a registered <c>/atom/movable</c> whose raw <c>loc</c> is a turf within the protocol's map range
-    /// (x and y 1 to <see cref="Limits.MaxMapSize"/>, z 1 to <see cref="Limits.MaxMapLevels"/>) and whose <c>invisibility</c>
+    /// (<see cref="Limits.IsTile(int, int, int)"/>) and whose <c>invisibility</c>
     /// is at most <see cref="MaxLayerInvisibility"/> (version 22; version 3 used <see cref="MaxEntityInvisibility"/>, version 2 tg's
     /// <c>INVISIBILITY_ABSTRACT</c>); one above <see cref="MaxEntityInvisibility"/> is in the observer layer (<see cref="LayerOf"/>). A
     /// movable in nullspace or inside another atom has no coordinates: it is not an entity (despawned on the wire).
@@ -136,7 +136,7 @@ public static class ReplicatedFields
         // DEVIATION(DV24): tg replicates what the viewer's see_invisible shows. The shared body carries what every viewer (a
         // living mob, 25) sees; version 22 adds the observer layer up to a ghost's sight (60), sent per viewer (LayerOf).
         if (obj is atom_movable m && m.loc is turf t && m.invisibility <= MaxLayerInvisibility && (mapMarkers || !IsMapTimeOnly(m))
-            && t.x >= 1 && t.x <= Limits.MaxMapSize && t.y >= 1 && t.y <= Limits.MaxMapSize && t.z >= 1 && t.z <= Limits.MaxMapLevels)
+            && Limits.IsTile((int)t.x, (int)t.y, (int)t.z))
         {
             movable = m;
             on = t;
@@ -183,7 +183,7 @@ public static class ReplicatedFields
             return false;
         if (host is turf t)
         {
-            if (!(t.x >= 1 && t.x <= Limits.MaxMapSize && t.y >= 1 && t.y <= Limits.MaxMapSize && t.z >= 1 && t.z <= Limits.MaxMapLevels))
+            if (!Limits.IsTile((int)t.x, (int)t.y, (int)t.z))
                 return false;
             on = t;
         }
@@ -518,8 +518,8 @@ public static class ReplicatedFields
         }
         double turns = ((angle % 360.0) + 360.0) % 360.0 / 360.0;
         return new ShotState(
-            (int)Math.Clamp(Math.Round(x), 0, Limits.MaxShotCoordinate),
-            (int)Math.Clamp(Math.Round(y), 0, Limits.MaxShotCoordinate),
+            (int)Math.Clamp(Math.Round(x), Limits.MinShotCoordinate, Limits.MaxShotCoordinate),
+            (int)Math.Clamp(Math.Round(y), Limits.MinShotCoordinate, Limits.MaxShotCoordinate),
             (short)Math.Clamp(Math.Round(h * 16.0), short.MinValue, short.MaxValue),
             (short)Math.Clamp(Math.Round(slope * 4096.0), short.MinValue, short.MaxValue),
             (ushort)((int)Math.Round(turns * 65536.0) & 0xFFFF));

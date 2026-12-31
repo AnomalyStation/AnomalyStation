@@ -36,21 +36,23 @@ public class DoorCellLightTests
         // A wall row at y = 5 with a closed door at (5, 5) (its plane along x: face NORTH); a lamp in the north room, the south room dark.
         var cells = new ArrayCells(9, 9);
         cells.Fill(1, 5, 9, 5, true);
-        var grid = new LightGrid(cells, 1);
-        grid.SetSource(1, 5, 7, new LightState(3f, 1f, 0xFFFFFFFFu, true, 360f, 0, TgLightMath.LightingHeight, 0f, 0f, TgLightMath.ComplexLight));
-        var texels = new byte[10 * 10];
-        DoorCellLight.Fill(texels, cells, 1, (x, y, _) => x == 5 && y == 5 ? North : (byte)0);
-        Assert.Equal(254, texels[5 * 10 + 5]);
-        Assert.Equal(0, texels[5 * 10 + 4]); // the wall beside it
-        byte code = (byte)((texels[5 * 10 + 5] / 255f * 2f) + 0.5f);
+        var pages = new LightPages(cells);
+        pages.Look(5, 5, 1, 1, 1);
+        pages.SetSource(1, 5, 7, 1, new LightState(3f, 1f, 0xFFFFFFFFu, true, 360f, 0, TgLightMath.LightingHeight, 0f, 0f, TgLightMath.ComplexLight));
+        pages.Update();
+        static byte FaceAt(int x, int y, int z) => x == 5 && y == 5 ? North : (byte)0;
+        byte texel = DoorCellLight.Texel(cells, 5, 5, 1, FaceAt);
+        Assert.Equal(254, texel);
+        Assert.Equal(0, DoorCellLight.Texel(cells, 4, 5, 1, FaceAt)); // the wall beside it
+        byte code = (byte)((texel / 255f * 2f) + 0.5f);
 
         // The leaf's two faces, a hair south and north of the tile's middle (corner units: tile (5, 5) covers 4 to 5).
-        float before = Red(grid, 4.5f, 4.45f);
+        float before = Red(pages, 4.5f, 4.45f);
         (float sx, float sy) = DoorCellLight.SamplePoint(4.5f, 4.45f, code);
         (float nx, float ny) = DoorCellLight.SamplePoint(4.5f, 4.55f, code);
         Assert.True(before > 0.1f, $"before the fix the dark face took {before} of the room's light");
-        Assert.Equal(0f, Red(grid, sx, sy));
-        Assert.True(Red(grid, nx, ny) > before, "the lit face reads the room's corners");
+        Assert.Equal(0f, Red(pages, sx, sy));
+        Assert.True(Red(pages, nx, ny) > before, "the lit face reads the room's corners");
     }
 
     [Fact]
@@ -62,19 +64,17 @@ public class DoorCellLightTests
         cells.Fill(5, 1, 5, 9, true);
         cells.SetOpaqueThing(5, 5);
         cells.SetOpaqueThing(2, 2); // smoke in the open: its neighbours say nothing, it closes north
-        var texels = new byte[10 * 10];
-        DoorCellLight.Fill(texels, cells, 1, (_, _, _) => 0);
-        Assert.Equal(DoorCellLight.SnapX * 127, texels[5 * 10 + 5]);
-        Assert.Equal(DoorCellLight.SnapY * 127, texels[2 * 10 + 2]);
-        Assert.Equal(0, texels[4 * 10 + 5]); // the wall beside it
+        Assert.Equal(DoorCellLight.SnapX * 127, DoorCellLight.Texel(cells, 5, 5, 1, (_, _, _) => 0));
+        Assert.Equal(DoorCellLight.SnapY * 127, DoorCellLight.Texel(cells, 2, 2, 1, (_, _, _) => 0));
+        Assert.Equal(0, DoorCellLight.Texel(cells, 5, 4, 1, (_, _, _) => 0)); // the wall beside it
     }
 
     // The include's bilinear blend of the four corners around the point.
-    private static float Red(LightGrid grid, float px, float py)
+    private static float Red(LightPages pages, float px, float py)
     {
         int i = (int)MathF.Floor(px), j = (int)MathF.Floor(py);
         float fx = px - i, fy = py - j;
-        float At(int a, int b) => grid.LightAt(a, b, out _).R;
+        float At(int a, int b) => pages.LightAt(a, b, 1).R;
         return (At(i, j) * (1 - fx) + At(i + 1, j) * fx) * (1 - fy) + (At(i, j + 1) * (1 - fx) + At(i + 1, j + 1) * fx) * fy;
     }
 }

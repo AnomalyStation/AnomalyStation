@@ -20,7 +20,12 @@ public static class CellState
     public static bool IsOpaque(World world, int x, int y, int z)
     {
         ArgumentNullException.ThrowIfNull(world);
-        turf cell = MapView.TurfAt(world, x, y, z);
+        return IsOpaque(MapView.Ask(world, x, y, z));
+    }
+
+    /// <summary>The same of a turf (<see cref="MapView.Ask"/>); true for null, which is outside the map.</summary>
+    public static bool IsOpaque(turf cell)
+    {
         if (cell == null)
             return true; // outside the map
         if (Dm.truthy(cell.opacity))
@@ -37,9 +42,15 @@ public static class CellState
     public static bool IsStarlit(World world, int x, int y, int z)
     {
         ArgumentNullException.ThrowIfNull(world);
+        return IsStarlit(MapView.TurfAt(world, x, y, z));
+    }
+
+    /// <summary>The same of a turf.</summary>
+    public static bool IsStarlit(turf cell)
+    {
         // tg: code/game/turfs/open/space/space.dm:117 enable_starlight(): set_light(l_on = TRUE, ...) on a space turf next to non-space
         // (update_starlight); the port reads the result, the turf's light_on.
-        return MapView.TurfAt(world, x, y, z) is turf_open_space space && Dm.truthy(space.light_on);
+        return cell is turf_open_space space && Dm.truthy(space.light_on);
     }
 
     /// <summary>
@@ -49,7 +60,12 @@ public static class CellState
     public static uint BaseLightOf(World world, int x, int y, int z)
     {
         ArgumentNullException.ThrowIfNull(world);
-        turf cell = MapView.TurfAt(world, x, y, z);
+        return BaseLightOf(MapView.Ask(world, x, y, z));
+    }
+
+    /// <summary>The same of a turf.</summary>
+    public static uint BaseLightOf(turf cell)
+    {
         if (cell == null || cell.dm_loc_raw is not area a)
             return 0;
         float alpha = a.base_lighting_alpha;
@@ -115,8 +131,14 @@ public static class CellState
     public static void GasOf(World world, int x, int y, int z, List<(string State, int Level)> into)
     {
         ArgumentNullException.ThrowIfNull(world);
+        GasOf(MapView.TurfAt(world, x, y, z), into);
+    }
+
+    /// <summary>The same of a turf.</summary>
+    public static void GasOf(turf cell, List<(string State, int Level)> into)
+    {
         into.Clear();
-        if (MapView.TurfAt(world, x, y, z) is not turf_open open || open.atmos_overlay_types == null)
+        if (cell is not turf_open open || open.atmos_overlay_types == null)
             return;
         DmList overlays = open.atmos_overlay_types;
         for (int i = 1; i <= overlays.len; i++)

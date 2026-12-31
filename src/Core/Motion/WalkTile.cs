@@ -56,6 +56,9 @@ public sealed class WalkTile : IEquatable<WalkTile>
     /// <summary>Nothing in the way.</summary>
     public static readonly WalkTile Empty = new([]);
 
+    /// <summary>Open space: nothing in the way, and those who fly get through it to the levels above and below.</summary>
+    public static readonly WalkTile Space = new([], through: true);
+
     /// <summary>A wall: the whole tile.</summary>
     public static readonly WalkTile Wall = new([new WalkBox(-Half, -Half, Half, Half, 0, Full)]);
 

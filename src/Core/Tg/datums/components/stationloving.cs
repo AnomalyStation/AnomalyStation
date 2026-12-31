@@ -190,7 +190,7 @@ public partial class datum_component_stationloving : datum_component
         var destination_turf = get_turf(atom_to_check) as turf;
         if (destination_turf == null)
             return false;
-        if (Dm.truthy(is_station_level(destination_turf.z)))
+        if (Dm.truthy(is_station_level(destination_turf.z)) && OpenSpace.IsRoundStation(destination_turf))
             return true;
         if (Dm.truthy(atom_to_check.onSyndieBase()))
             return true;

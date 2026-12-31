@@ -194,10 +194,10 @@ public partial class datum_proximity_monitor_advanced : datum_proximity_monitor
         DmList local_edge_turfs = Dm.list();
         turf center = get_turf(host);
         if (Dm.gt(current_range, 0))
-            Dm.append(ref local_field_turfs, RANGE_TURFS(Dm.num(current_range) - 1, center));
+            Dm.append(ref local_field_turfs, OpenSpace.RangeTurfs(Dm.num(current_range) - 1, center)); // (tg: RANGE_TURFS; a field lies on every tile there)
         if (Dm.gt(current_range, 1))
         {
-            local_edge_turfs = Dm.sub(RANGE_TURFS(current_range, center), local_field_turfs) as DmList;
+            local_edge_turfs = Dm.sub(OpenSpace.RangeTurfs(current_range, center), local_field_turfs) as DmList;
             dm_add_levels(local_edge_turfs, center);
         }
         return Dm.list(Dm.kv(FIELD_TURFS_KEY, local_field_turfs), Dm.kv(EDGE_TURFS_KEY, local_edge_turfs));

@@ -42,6 +42,7 @@ public sealed partial class Bot
         _seenCounters = default;
         _actionFloodKind = 0;
         _planned.Clear();
+        ResetFlight();
     }
 
     // ---- acting ----
@@ -74,6 +75,10 @@ public sealed partial class Bot
             case BotBehaviour.Churn:
                 Drive();
                 if (UpdateCount >= _churnAt) BeginLeave(Leave.Churn);
+                break;
+
+            case BotBehaviour.Fly:
+                Fly();
                 break;
 
             case BotBehaviour.Flood:
@@ -183,23 +188,7 @@ public sealed partial class Bot
             Stats.TourDoorPressTicks = _driver.Tour.DoorPressTicks;
         }
 
-        if (_predictor == null)
-        {
-            PushFrame(wish);
-            SendRing();
-        }
-        else
-        {
-            int due = _clock.Advance(1.0 / UpdatesPerSecond);
-            OwnState state = Replica.Own;
-            for (int i = 0; i < due; i++)
-            {
-                MotionInput frame = _predictor.Push(wish.MoveX, wish.MoveY, wish.Yaw, MotionInputFlags.None, state.Params, _view);
-                _frameSeq = frame.Seq;
-                Stats.FramesSent++;
-            }
-            if (due > 0) SendPredictorFrames();
-        }
+        SendWish(wish);
 
         for (int i = 0; i < _planned.Count; i++)
         {
@@ -207,6 +196,26 @@ public sealed partial class Bot
             if (action.Kind == ActionKind.Click && action.Button == ClickButton.Right) Stats.ShovesSent++;
             SendAction(new ActionMessage(_frameSeq, action.Kind, action.Target, action.Button, ClickModifiers.None, null));
         }
+    }
+
+    /// <summary>Sends the update's wish: one frame, or for a predicting bot as many as its clock makes due (two, one or none).</summary>
+    private void SendWish(BotWish wish)
+    {
+        if (_predictor == null)
+        {
+            PushFrame(wish);
+            SendRing();
+            return;
+        }
+        int due = _clock.Advance(1.0 / UpdatesPerSecond);
+        OwnState state = Replica.Own;
+        for (int i = 0; i < due; i++)
+        {
+            MotionInput frame = _predictor.Push(wish.MoveX, wish.MoveY, wish.Yaw, MotionInputFlags.None, state.Params, _view, moveZ: wish.MoveZ);
+            _frameSeq = frame.Seq;
+            Stats.FramesSent++;
+        }
+        if (due > 0) SendPredictorFrames();
     }
 
     // ---- what the bot sees ----
@@ -282,7 +291,7 @@ public sealed partial class Bot
     /// <summary>Gives the wish the next seq and puts it in the ring of the newest frames (a bot that does not predict).</summary>
     private void PushFrame(BotWish wish)
     {
-        var frame = new MotionInput(++_frameSeq, wish.MoveX, wish.MoveY, wish.Yaw, MotionInputFlags.None);
+        var frame = new MotionInput(++_frameSeq, wish.MoveX, wish.MoveY, wish.Yaw, MotionInputFlags.None, wish.MoveZ);
         if (_ringCount == _ring.Length)
         {
             Array.Copy(_ring, 1, _ring, 0, _ring.Length - 1);

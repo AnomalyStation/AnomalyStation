@@ -322,7 +322,7 @@ public partial class datum_component_pellet_cloud : datum_component
         if (Dm.num(radius) < 1)
             return;
 
-        DmList all_the_turfs_were_gonna_lacerate = RANGE_TURFS(radius, A).Copy();
+        DmList all_the_turfs_were_gonna_lacerate = OpenSpace.RangeTurfs(radius, A).Copy(); // (tg: RANGE_TURFS; it flies to every tile there)
         all_the_turfs_were_gonna_lacerate.Remove(RANGE_TURFS(Dm.num(radius) - 1, A));
         num_pellets = all_the_turfs_were_gonna_lacerate.len + pellet_delta;
 

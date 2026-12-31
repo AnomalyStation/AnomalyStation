@@ -56,6 +56,8 @@ public sealed partial class ServerHost
             _replicator.RereadMap(); // M3 R4: the map as the init left it, for the first join (replication.md 8)
             JoinWaiting(world); // D306
             _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"joins open at tick {world.Tick} (the Master initialized; {(_config.Lobby ? "the lobby" : "no lobby: the round is in progress")})"));
+            if (MapView.CellsOf(world).Grids.Count > 0)
+                _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"status open space: {MapView.OpenSpaceStored(world).Blocks} blocks kept, {MapView.OpenTurfs(world).Count()} tiles"));
             _out.WriteLine(string.Create(CultureInfo.InvariantCulture,
                 $"status boot: heap {GC.GetTotalMemory(false) / (1024 * 1024)} MB, working set {Environment.WorkingSet / (1024 * 1024)} MB, gc gen0 {GC.CollectionCount(0)} gen1 {GC.CollectionCount(1)} gen2 {GC.CollectionCount(2)} pause {GC.GetTotalPauseDuration().TotalMilliseconds:0} ms, server gc {System.Runtime.GCSettings.IsServerGC}, latency {System.Runtime.GCSettings.LatencyMode} | inits (ms): ")
                 + string.Join(", ", Profiler.Inits.OrderByDescending(i => i.Ms).Take(12).Select(i => string.Create(CultureInfo.InvariantCulture, $"{i.Name} {i.Ms:0}"))));
@@ -566,6 +568,9 @@ public sealed partial class ServerHost
             case ActionKind.DevGasProbe:
                 ApplyDevGasProbe(s, command);
                 break;
+            case ActionKind.DevBlockProbe: // version 147
+                ApplyDevBlockProbe(s, command);
+                break;
             case ActionKind.Topic:
                 // version 24 (D154): a chat link the session was sent (the intake's check); tg's /client/Topic and the src's Topic
                 _clients.Topic(s.Client, command.Text);
@@ -682,7 +687,8 @@ public sealed partial class ServerHost
                 return true;
             case TargetKind.Ceiling:
             case TargetKind.Turf:
-                if (x < 1 || x > Limits.MaxMapSize || y < 1 || y > Limits.MaxMapSize || z < 1 || z > Limits.MaxMapLevels)
+                // (far out in open space nothing is made for one who only names a place there)
+                if (here == null || !Limits.IsTile(x, y, z) || Math.Max(Math.Max(Math.Abs(x - Dm.num(here.x)), Math.Abs(y - Dm.num(here.y))), Math.Abs(z - Dm.num(here.z))) > SightRange)
                     return false;
                 turf cell = locate(x, y, z);
                 if (cell == null || !InViewOf(here, cell))
@@ -727,6 +733,8 @@ public sealed partial class ServerHost
     private static bool OnOneStack(turf here, turf there)
     {
         float target = Dm.num(there.z);
+        if (MapView.CellsOf(World.Current).GridOf((int)here.z) is { } grid) // (in open space nobody may have needed the tiles between the two yet)
+            return grid.Holds((int)target);
         bool up = target > Dm.num(here.z);
         for (turf t = here; t != null; t = (up ? GET_TURF_ABOVE(t) : GET_TURF_BELOW(t)) as turf)
         {

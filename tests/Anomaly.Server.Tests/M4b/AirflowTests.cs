@@ -55,8 +55,8 @@ public class AirflowTests
         // 1 id + 1 run count + per run z, y, x0, count and one byte per cell + 1 vent count (none)
         Assert.Equal(1 + 1 + (4 + 3) + (4 + 1) + 1, bytes.Length);
 
-        // a run past its row's end, a level-0 direction, a truncated message, no cells
-        Assert.Throws<ProtocolException>(() => Codec.Encode(One(new AirflowRun(254, 1, 1, new byte[3]))));
+        // a run past the last tile there may be, a level-0 direction, a truncated message, no cells
+        Assert.Throws<ProtocolException>(() => Codec.Encode(One(new AirflowRun(Limits.MaxTile - 1, 1, 1, new byte[3]))));
         byte[] bad = Codec.Encode(One(new AirflowRun(1, 1, 1, new byte[] { Airflow.Clear })));
         bad[^2] = 1 << 5; // the cell (the last byte is version 7's vent count)
         Assert.False(Codec.TryDecode(bad, out AirflowUpdate _, out ProtocolError error));

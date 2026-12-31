@@ -45,7 +45,7 @@ render_mode unshaded, depth_draw_never, depth_test_disabled, cull_disabled, blen
 uniform sampler2D scene_depth : hint_depth_texture, filter_nearest, repeat_disable;
 uniform sampler2D coverage : filter_nearest, repeat_disable;
 uniform sampler2D sheet : filter_nearest, repeat_disable;
-uniform ivec3 map_size;
+uniform ivec3 coverage_map; // the chunks each way and the levels the picture has, and the lowest of these
 uniform vec2 cell_size;
 uniform bool blind = true;
 uniform bool inside_solid = false;
@@ -57,12 +57,13 @@ void vertex() {
 bool covered(vec3 world) {
     ivec2 tile = ivec2(floor(vec2(world.x, -world.z) / cell_size.x)) + ivec2(1);
     int level = int(floor((world.y + 0.001) / cell_size.y));
-    if (tile.x < 1 || tile.y < 1 || tile.x > map_size.x || tile.y > map_size.y || level < 0 || level >= map_size.z) {
+    if (tile.x < 1 || tile.y < 1 || level < coverage_map.z || level >= coverage_map.z + coverage_map.y) {
         return false;
     }
     ivec2 chunk = tile / 8;
     ivec2 within = tile - max(chunk * 8, ivec2(1));
-    ivec2 at = ivec2(chunk.x * 8 + within.y, level * (map_size.y / 8 + 1) + chunk.y);
+    chunk &= ivec2(coverage_map.x - 1);
+    ivec2 at = ivec2(chunk.x * 8 + within.y, (level & (coverage_map.y - 1)) * coverage_map.x + chunk.y);
     int bits = int(round(texelFetch(coverage, at, 0).r * 255.0));
     return (bits & (1 << within.x)) != 0;
 }
@@ -160,10 +161,10 @@ void fragment() {
             Publish(null, Vector4.Zero);
             return;
         }
-        var (width, height, levels) = map.Size;
+        var picture = new Vector3I(MesonView.CoverageChunks, MesonView.CoverageLevels, MesonView.CoverageFrom(level) - TileSpace.GroundLevel);
         bool blind = insideSolid || !canSee || coverage == null || _replica.StaticChunks.Count == 0;
-        Publish(coverage, new Vector4(width, height, levels, blind ? -1f : TileSpace.LevelHeight));
-        _guardMaterial.SetShaderParameter("map_size", new Vector3I(width, height, levels));
+        Publish(coverage, new Vector4(picture.X, picture.Y, picture.Z, blind ? -1f : TileSpace.LevelHeight));
+        _guardMaterial.SetShaderParameter("coverage_map", picture);
         _guardMaterial.SetShaderParameter("blind", blind);
         _guardMaterial.SetShaderParameter("inside_solid", insideSolid);
         if (coverage != null)

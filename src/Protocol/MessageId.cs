@@ -181,4 +181,7 @@ public enum MessageId : byte
     /// <summary>Version 138: <see cref="Anomaly.Protocol.GunReadyMessage"/>: server to client, State channel (what the next pull of the own gun's trigger does, after the
     /// tick's Delta when it changes, for the own shot at the press).</summary>
     GunReady = 52,
+
+    /// <summary>Version 147: <see cref="Anomaly.Protocol.DevBlockReport"/>: server to client, Control channel (the answer to a <see cref="ActionKind.DevBlockProbe"/>).</summary>
+    DevBlockReport = 53,
 }

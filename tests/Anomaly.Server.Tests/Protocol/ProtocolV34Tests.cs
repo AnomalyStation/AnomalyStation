@@ -8,7 +8,7 @@ namespace Anomaly.Server.Tests.Protocol;
 /// </summary>
 public class ProtocolV34Tests
 {
-    internal static ShotAim RandomAim(Random rng) => new(rng.Next(0, Limits.MaxAimCoordinate + 1), rng.Next(0, Limits.MaxAimCoordinate + 1),
+    internal static ShotAim RandomAim(Random rng) => new(rng.Next(Limits.MinAimCoordinate, Limits.MaxAimCoordinate + 1), rng.Next(Limits.MinAimCoordinate, Limits.MaxAimCoordinate + 1),
         (ushort)rng.Next(0, 65536), (ushort)rng.Next(0, 65536), (short)rng.Next(-ShotAim.MaxPitch, ShotAim.MaxPitch + 1));
 
     internal static ActionMessage RandomMouse(Random rng)
@@ -27,7 +27,7 @@ public class ProtocolV34Tests
         };
     }
 
-    internal static ShotState RandomShot(Random rng) => new(rng.Next(0, Limits.MaxShotCoordinate + 1), rng.Next(0, Limits.MaxShotCoordinate + 1),
+    internal static ShotState RandomShot(Random rng) => new(rng.Next(Limits.MinShotCoordinate, Limits.MaxShotCoordinate + 1), rng.Next(Limits.MinShotCoordinate, Limits.MaxShotCoordinate + 1),
         (short)rng.Next(short.MinValue, short.MaxValue + 1), (short)rng.Next(short.MinValue, short.MaxValue + 1), (ushort)rng.Next(0, 65536));
 
     [Fact]
@@ -92,7 +92,7 @@ public class ProtocolV34Tests
         var click = new ActionMessage(1, ActionKind.Click, 9, ClickButton.Left, ClickModifiers.None, null) { TargetKind = TargetKind.Entity };
         Assert.Throws<ProtocolException>(() => Codec.Encode(click with { Aim = new ShotAim(0, 0, 0, 0, ShotAim.MaxPitch + 1) }));
         Assert.Throws<ProtocolException>(() => Codec.Encode(click with { Aim = new ShotAim(Limits.MaxAimCoordinate + 1, 0, 0, 0, 0) }));
-        Assert.Throws<ProtocolException>(() => Codec.Encode(click with { Aim = new ShotAim(-1, 0, 0, 0, 0) }));
+        Assert.Throws<ProtocolException>(() => Codec.Encode(click with { Aim = new ShotAim(Limits.MinAimCoordinate - 1, 0, 0, 0, 0) }));
         var hover = new ActionMessage(1, ActionKind.Hover, 9, ClickButton.None, ClickModifiers.None, null) { TargetKind = TargetKind.Entity };
         Assert.Throws<ProtocolException>(() => Codec.Encode(hover with { Aim = new ShotAim(0, 0, 0, 0, 0) }));
         var mouse = new ActionMessage(1, ActionKind.MouseDown, 0, ClickButton.Left, ClickModifiers.None, null);

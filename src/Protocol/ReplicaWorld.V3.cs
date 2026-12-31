@@ -11,24 +11,19 @@ public sealed partial class ReplicaWorld
 {
     // ---- the cells (MapGrid version 3 and the Delta's cell changes) ----
 
-    private ushort[] _flags;
-    private ushort[] _baseLightCells;
-    private int[] _turfTypeCells;
     private readonly List<BaseLight> _baseLights = new();
     private readonly List<string> _turfTypes = new();
     private LightState _starlight;
     private readonly List<ReplicaEntity> _lightScratch = new();
 
-    private bool InMap(int x, int y, int z) => _map != null && x >= 1 && y >= 1 && z >= 1 && x <= _map.Width && y <= _map.Height && z <= _map.Levels;
-
     /// <summary>The cell's flags byte (<see cref="CellFlags"/>: MapGrid's runs, then <see cref="Delta.CellFlagsChanged"/>); outside the map: 0.</summary>
-    public ushort CellFlagsAt(int x, int y, int z) => InMap(x, y, z) && _flags != null ? _flags[CellIndex(x, y, z)] : (ushort)0;
+    public ushort CellFlagsAt(int x, int y, int z) => TryGetTile(x, y, z, out TileState tile) ? tile.Flags : (ushort)0;
 
     /// <summary>The cell's blocked faces (<see cref="CellFlags.FacesOf"/> of <see cref="CellFlagsAt"/>): what <see cref="CollisionView"/>'s <c>EdgesOf</c> returns from version 3 on.</summary>
     public TileEdges FacesOf(int x, int y, int z) => CellFlags.FacesOf(CellFlagsAt(x, y, z));
 
     /// <summary>Whether the cell blocks light (<see cref="CellFlags.Opaque"/>); outside the map: true.</summary>
-    public bool IsOpaque(int x, int y, int z) => !InMap(x, y, z) || (CellFlagsAt(x, y, z) & CellFlags.Opaque) != 0;
+    public bool IsOpaque(int x, int y, int z) => !TryGetTile(x, y, z, out TileState tile) || (tile.Flags & CellFlags.Opaque) != 0;
 
     /// <summary>Whether the cell is a starlit space cell (<see cref="CellFlags.Starlight"/>), a light source with <see cref="Starlight"/>'s values.</summary>
     public bool IsStarlit(int x, int y, int z) => (CellFlagsAt(x, y, z) & CellFlags.Starlight) != 0;
@@ -37,7 +32,7 @@ public sealed partial class ReplicaWorld
     public IReadOnlyList<BaseLight> BaseLights => _baseLights;
 
     /// <summary>The cell's base-light index (0: none; MapGrid's runs, then <see cref="Delta.BaseLightChanged"/>).</summary>
-    public int BaseLightIndexAt(int x, int y, int z) => InMap(x, y, z) && _baseLightCells != null ? _baseLightCells[CellIndex(x, y, z)] : 0;
+    public int BaseLightIndexAt(int x, int y, int z) => TryGetTile(x, y, z, out TileState tile) ? tile.BaseLight : 0;
 
     /// <summary>The starlight values (<see cref="MapGrid.Starlight"/>, then <see cref="Delta.StarlightChanged"/>).</summary>
     public LightState Starlight => _starlight;
@@ -46,58 +41,20 @@ public sealed partial class ReplicaWorld
     public IReadOnlyList<string> TurfTypes => _turfTypes;
 
     /// <summary>The cell's turf type path (MapGrid's runs, then <see cref="Delta.TurfTypeChanged"/>); outside the map: null.</summary>
-    public string TurfTypeAt(int x, int y, int z) => InMap(x, y, z) && _turfTypeCells != null ? _turfTypes[_turfTypeCells[CellIndex(x, y, z)]] : null;
+    public string TurfTypeAt(int x, int y, int z) => TryGetTile(x, y, z, out TileState tile) ? _turfTypes[tile.TypeIndex] : null;
 
     /// <summary>The cell's index in <see cref="TurfTypes"/>; outside the map: -1.</summary>
-    public int TurfTypeIndexAt(int x, int y, int z) => InMap(x, y, z) && _turfTypeCells != null ? _turfTypeCells[CellIndex(x, y, z)] : -1;
-
-    // The replica keeps its own copy of the version-3 cells (a Delta changes it; the MapGrid object stays as received).
-    private void TakeMapCellsV3(MapGrid grid)
-    {
-        int cells = grid.CellCount;
-        try
-        {
-            _flags = grid.FlagRuns.Count == 0 ? new ushort[cells] : grid.ExpandFlags();
-            _baseLightCells = grid.BaseLightRuns.Count == 0 ? new ushort[cells] : grid.ExpandBaseLights();
-        }
-        catch (InvalidOperationException e)
-        {
-            throw Bad(e.Message);
-        }
-
-        foreach (ushort f in _flags)
-            if ((f & ~CellFlags.All) != 0)
-                throw Bad("a map cell flags byte sets bits that are not defined");
-        if (grid.BaseLights.Count > Limits.MaxBaseLightEntries)
-            throw Bad("a map base-light table over " + Limits.MaxBaseLightEntries + " entries");
-        foreach (ushort index in _baseLightCells)
-            if (index > grid.BaseLights.Count)
-                throw Bad("a map base-light index outside the table");
-        _baseLights.Clear();
-        _baseLights.AddRange(grid.BaseLights);
-        _turfTypes.Clear();
-        _turfTypes.AddRange(grid.TurfTypes);
-        _turfTypeCells = new int[cells];
-        long next = 0;
-        foreach (TurfRun run in grid.Runs)
-        {
-            Array.Fill(_turfTypeCells, run.TypeIndex, (int)next, run.Count);
-            next += run.Count;
-        }
-
-        _starlight = grid.Starlight;
-        TakeShapes(grid);
-    }
+    public int TurfTypeIndexAt(int x, int y, int z) => TryGetTile(x, y, z, out TileState tile) ? tile.TypeIndex : -1;
 
     private void ApplyCellChangesV3(Delta delta)
     {
         ApplyShapeChanges(delta);
         foreach (CellFlagsChange c in delta.CellFlagsChanged)
         {
-            CheckCell(c.X, c.Y, c.Z);
             if ((c.Flags & ~CellFlags.All) != 0)
                 throw Bad("a cell flags change sets bits that are not defined");
-            _flags[CellIndex(c.X, c.Y, c.Z)] = c.Flags;
+            ref TileState tile = ref Changed(c.X, c.Y, c.Z);
+            tile = tile with { Flags = c.Flags };
             _cellsChanged.Add((c.X, c.Y, c.Z));
         }
 
@@ -112,10 +69,10 @@ public sealed partial class ReplicaWorld
 
         foreach (CellBaseLightChange c in delta.BaseLightChanged)
         {
-            CheckCell(c.X, c.Y, c.Z);
             if (c.BaseLight > _baseLights.Count)
                 throw Bad("a base-light change names an entry the table does not have");
-            _baseLightCells[CellIndex(c.X, c.Y, c.Z)] = c.BaseLight;
+            ref TileState tile = ref Changed(c.X, c.Y, c.Z);
+            tile = tile with { BaseLight = c.BaseLight };
             _cellsChanged.Add((c.X, c.Y, c.Z));
         }
 
@@ -131,10 +88,10 @@ public sealed partial class ReplicaWorld
 
         foreach (CellTurfTypeChange c in delta.TurfTypeChanged)
         {
-            CheckCell(c.X, c.Y, c.Z);
             if (c.TypeIndex < 0 || c.TypeIndex >= _turfTypes.Count)
                 throw Bad("a turf type change names an entry the table does not have");
-            _turfTypeCells[CellIndex(c.X, c.Y, c.Z)] = c.TypeIndex;
+            ref TileState tile = ref Changed(c.X, c.Y, c.Z);
+            tile = tile with { TypeIndex = c.TypeIndex };
             _cellsChanged.Add((c.X, c.Y, c.Z));
         }
 

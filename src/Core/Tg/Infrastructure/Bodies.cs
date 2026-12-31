@@ -119,7 +119,7 @@ public sealed class Bodies
 
     /// <summary>Whether a body at a point of a level may reach into <paramref name="level"/>: it is on it, or under a hole in its floor.</summary>
     internal static bool ReachesInto(World world, int level, double x, double y, int z)
-        => z == level || z == level - 1 && MapView.TurfAt(world, TileOf(x), TileOf(y), z) is turf under && FlightSeam.OpensUp(under);
+        => z == level || z == level - 1 && FlightSeam.OpensUp(world, TileOf(x), TileOf(y), z);
 
     /// <summary>
     /// How high over its level's floor (tile pixels) the thing under an absolute point holds a body, as the client draws it: the stairs' flight, a table or what else one

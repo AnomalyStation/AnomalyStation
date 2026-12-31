@@ -24,9 +24,7 @@ public sealed class WorldPickAdapter : IPickWorld
     /// <summary>The own mob's id: never a hit.</summary>
     public long PickExclude { get; set; }
 
-    public int Width => _map.Size.Width;
-
-    public int Height => _map.Size.Height;
+    public (int West, int South, int East, int North) Bounds(int z) => _map.BoundsOf(z);
 
     public int Levels => _map.Size.Levels;
 

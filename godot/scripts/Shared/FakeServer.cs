@@ -506,8 +506,8 @@ public sealed partial class FakeServer
             Volume = 34,
             Environment = 0,
             Positional = true,
-            X = (byte)x,
-            Y = (byte)y,
+            X = x,
+            Y = y,
             Z = Math.Max(1, player.Motion.Z),
             Frequency = 32000 + (int)(_tick * 7919 % 23001),
         });

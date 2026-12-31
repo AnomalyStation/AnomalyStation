@@ -104,7 +104,7 @@ public partial class atom_movable_screen_minimap_element_blip : atom_movable_scr
     public virtual async DmTask update_minimap()
     {
         turf target_turf = get_turf(track_target);
-        minimap = await get_minimap_for_z(target_turf.z);
+        minimap = await get_minimap_for_z(OpenSpace.Deck(target_turf.z));
         update_blip();
     }
 
@@ -115,7 +115,7 @@ public partial class atom_movable_screen_minimap_element_blip : atom_movable_scr
         if (track_target == null)
             return;
         turf target_turf = get_turf(track_target);
-        if (minimap == null || !Dm.eq(minimap.z, target_turf?.z))
+        if (minimap == null || !Dm.eq(minimap.z, OpenSpace.DeckOf(target_turf?.z)))
             Waiting.Detach(update_minimap()); // INVOKE_ASYNC(src, PROC_REF(update_minimap))
         else
             update_blip();

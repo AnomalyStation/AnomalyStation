@@ -403,9 +403,9 @@ public readonly record struct ConsoleCommand(ConsoleVerb Verb, IReadOnlyList<str
     /// <summary>The words from <paramref name="first"/> on, joined by spaces (a reason, a note's text).</summary>
     public string Rest(int first) => string.Join(' ', Args.Skip(first));
 
-    /// <summary>The <c>X Y [Z]</c> at <paramref name="first"/> (Z defaults to 1); valid after a successful parse.</summary>
-    public (int X, int Y, int Z) CoordinatesAt(int first)
-        => (Int(Args[first]), Int(Args[first + 1]), Args.Count > first + 2 ? Int(Args[first + 2]) : 1);
+    /// <summary>The <c>X Y [Z]</c> at <paramref name="first"/> (Z defaults to <paramref name="ground"/>, the station's lowest level); valid after a successful parse.</summary>
+    public (int X, int Y, int Z) CoordinatesAt(int first, int ground)
+        => (Int(Args[first]), Int(Args[first + 1]), Args.Count > first + 2 ? Int(Args[first + 2]) : ground);
 
     /// <summary>The kick reason: the words after the target, or null.</summary>
     public string KickReason => Args.Count > 1 ? string.Join(' ', Args.Skip(1)) : null;
@@ -471,13 +471,13 @@ public readonly record struct ConsoleCommand(ConsoleVerb Verb, IReadOnlyList<str
             case ConsoleVerb.Spawn:
                 if (args.Length != 1 && args.Length != 3 && args.Length != 4) { error = "usage: spawn TYPE [X Y [Z]]"; return false; }
                 if (!args[0].StartsWith('/')) { error = $"spawn: '{args[0]}' is not a type path (for example /obj/item)"; return false; }
-                if (args.Length > 1 && !Coordinates(args, 1, out error)) return false;
+                if (args.Length > 1 && !IsPlace(args, out error)) return false;
                 break;
             case ConsoleVerb.Teleport:
                 // two words: onto a player or a #id; a bare number is half a coordinate, not an id
                 if (args.Length == 2 && !args[1].All(char.IsAsciiDigit)) break;
                 if (args.Length != 3 && args.Length != 4) { error = "usage: teleport NAME|ID X Y [Z], or teleport NAME|ID TO_NAME|#ID"; return false; }
-                if (!Coordinates(args, 1, out error)) return false;
+                if (!IsPlace(args, out error)) return false;
                 break;
             case ConsoleVerb.Kick:
                 if (args.Length < 1) { error = "usage: kick NAME|ID [REASON]"; return false; }
@@ -530,19 +530,21 @@ public readonly record struct ConsoleCommand(ConsoleVerb Verb, IReadOnlyList<str
         return true;
     }
 
-    private static bool Coordinates(string[] args, int first, out string error)
+    // Whether the words from the second on are the X, the Y and perhaps the Z of a tile.
+    private static bool IsPlace(string[] args, out string error)
     {
         error = null;
-        for (int i = first; i < args.Length; i++)
+        for (int i = 1; i < args.Length; i++)
         {
-            if (!int.TryParse(args[i], NumberStyles.None, CultureInfo.InvariantCulture, out int v) || v < 1 || v > Limits.MaxMapSize)
+            (int low, int high) = i == 3 ? (1, Limits.MaxMapLevels) : (Limits.MinTile, Limits.MaxTile);
+            if (!int.TryParse(args[i], NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int v) || v < low || v > high)
             {
-                error = $"'{args[i]}' is not a map coordinate (1 to {Limits.MaxMapSize})";
+                error = $"'{args[i]}' is not a map coordinate ({low} to {high})";
                 return false;
             }
         }
         return true;
     }
 
-    private static int Int(string text) => int.Parse(text, NumberStyles.None, CultureInfo.InvariantCulture);
+    private static int Int(string text) => int.Parse(text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture);
 }

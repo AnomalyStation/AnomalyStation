@@ -23,9 +23,10 @@ public partial class LightRoomDemo : Node3D
         public readonly bool[,] Space = new bool[60, 30];
         public int MaxX => 59;
         public int MaxY => 29;
-        public bool IsOpaque(int x, int y, int z) => x < 1 || y < 1 || x > MaxX || y > MaxY || Opaque[x, y];
+        public bool Holds(int x, int y, int z) => x >= 1 && y >= 1 && x <= MaxX && y <= MaxY && z == 1;
+        public bool IsOpaque(int x, int y, int z) => !Holds(x, y, z) || Opaque[x, y];
         public uint BaseLight(int x, int y, int z) => 0u;
-        public bool IsSpaceTurf(int x, int y, int z) => x < 1 || y < 1 || x > MaxX || y > MaxY || Space[x, y];
+        public bool IsSpaceTurf(int x, int y, int z) => !Holds(x, y, z) || Space[x, y];
     }
 
     private const string ShaderCode = @"
@@ -120,7 +121,7 @@ void fragment() {
         // The gases' fog (DV62): no gas until a gas view fills the pocket.
         _gasFog = new Anomaly.Client.Render.GasFog();
         AddChild(_gasFog);
-        _gasFog.AttachCells(_cells.MaxX, _cells.MaxY, 1, _cells, _camera);
+        _gasFog.AttachCells(1, _cells, _camera);
 
         Input.MouseMode = _shotsDir == null ? Input.MouseModeEnum.Captured : Input.MouseModeEnum.Visible;
         Place(3.5f, 10f, -90f, 0f);
@@ -275,7 +276,7 @@ void fragment() {
             {
                 string path = System.IO.Path.Combine(_shotsDir, views[_shot].Name + ".png");
                 GetViewport().GetTexture().GetImage().SavePng(path);
-                GD.Print("light-room: saved " + path + " grid sources " + _layer.GridOf(1)?.SourceCount + " shadowed " + _layer.ShadowedLightCount + " layer " + _layer.ProcessMicros.ToString("F1") + " us/frame, frame " + (Performance.GetMonitor(Performance.Monitor.TimeProcess) * 1000).ToString("F2") + " ms");
+                GD.Print("light-room: saved " + path + " grid sources " + _layer.GridSources + " shadowed " + _layer.ShadowedLightCount + " layer " + _layer.ProcessMicros.ToString("F1") + " us/frame, frame " + (Performance.GetMonitor(Performance.Monitor.TimeProcess) * 1000).ToString("F2") + " ms");
                 _shot++;
             }
 

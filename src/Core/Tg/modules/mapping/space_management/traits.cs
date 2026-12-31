@@ -93,7 +93,8 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
         DmList final_return = Dm.list();
         foreach (datum_space_level level in Dm.each<datum_space_level>(z_list))
         {
-            if (Dm.truthy(level_has_all_traits(level.z_value, traits)))
+            // (as in z_trait_levels, only a station's own levels stand for it, not the space under and over them)
+            if (Dm.truthy(level_has_all_traits(level.z_value, traits)) && !OpenSpace.IsPastDecks(level.z_value))
                 Dm.append(ref final_return, level.z_value);
         }
         return final_return;

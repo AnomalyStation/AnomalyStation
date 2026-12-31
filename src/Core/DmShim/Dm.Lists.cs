@@ -24,6 +24,20 @@ public static partial class Dm
     }
 
     /// <summary>
+    /// Not a DM proc: the first position from <paramref name="from"/> on whose item is a list with something in it, 0 when there is none. For a list that holds
+    /// a list for every level of the map, most of which are empty.
+    /// </summary>
+    public static float next_filled(DmList lists, float from)
+    {
+        if (lists == null)
+            return 0;
+        for (int i = Math.Max((int)from, 1); i <= lists._count; i++)
+            if (lists._items[i - 1] is DmList { _count: > 0 })
+                return i;
+        return 0;
+    }
+
+    /// <summary>
     /// DM <c>alist(A=a, B=b, ...)</c> (BYOND 516, BYOND ref <c>/proc/alist</c>; rules 6.1): a <see cref="DmList"/> in
     /// alist mode, where a number used as a key is a key, not an index, and keys are unique. The port keeps
     /// insertion order. A plain item is a key with a null value.

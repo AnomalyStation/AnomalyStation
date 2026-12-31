@@ -8,7 +8,6 @@ namespace Anomaly.Protocol;
 public sealed partial class ReplicaWorld
 {
     private readonly List<WalkTile> _shapes = new();
-    private ushort[] _shapeCells;
 
     /// <summary>The table of shapes so far (number 1 is element 0).</summary>
     public IReadOnlyList<WalkTile> Shapes => _shapes;
@@ -22,40 +21,13 @@ public sealed partial class ReplicaWorld
     // What is fixed on the cell: a guess that holds for GuessFrame, else the server's word; outside the map a wall.
     private WalkTile GroundAt(int x, int y, int z)
     {
-        if (!InMap(x, y, z))
+        if (!TryGetTile(x, y, z, out TileState tile))
             return WalkTile.Wall;
-        int cell = CellIndex(x, y, z);
-        if (GuessAt(cell) is { } guess)
+        if (GuessAt(x, y, z) is { } guess)
             return guess;
-        if (_coming.Count > 0 && _coming.TryGetValue(cell, out (WalkTile Shape, long Tick) coming) && TickOfFrame(GuessFrame) >= coming.Tick)
+        if (_coming.Count > 0 && _coming.TryGetValue((x, y, z), out (WalkTile Shape, long Tick) coming) && TickOfFrame(GuessFrame) >= coming.Tick)
             return coming.Shape;
-        return _shapeCells != null && _shapeCells[cell] > 0 ? _shapes[_shapeCells[cell] - 1] : WalkTile.Of(IsSolidServer(x, y, z), FacesOf(x, y, z));
-    }
-
-    private void TakeShapes(MapGrid grid)
-    {
-        _shapeCells = ShapesOf(grid, grid.CellCount);
-        _shapes.Clear();
-        _shapes.AddRange(grid.Shapes);
-    }
-
-    private static ushort[] ShapesOf(MapGrid grid, int cells)
-    {
-        if (grid.Shapes.Count > Limits.MaxShapeEntries)
-            throw Bad("a map's table of shapes over " + Limits.MaxShapeEntries + " entries");
-        ushort[] numbers;
-        try
-        {
-            numbers = grid.ShapeRuns.Count == 0 ? new ushort[cells] : grid.ExpandShapes();
-        }
-        catch (InvalidOperationException e)
-        {
-            throw Bad(e.Message);
-        }
-        foreach (ushort number in numbers)
-            if (number > grid.Shapes.Count)
-                throw Bad("a map cell's shape outside the table");
-        return numbers;
+        return tile.Shape > 0 ? _shapes[tile.Shape - 1] : WalkTile.Of(tile.Solid, CellFlags.FacesOf(tile.Flags));
     }
 
     private void ApplyShapeChanges(Delta delta)
@@ -70,31 +42,32 @@ public sealed partial class ReplicaWorld
         }
         foreach (CellShapeChange c in delta.CellShapeChanged)
         {
-            CheckCell(c.X, c.Y, c.Z);
             if (c.Shape > _shapes.Count || c is { In: > 0, Shape: 0 })
                 throw Bad("a cell's shape is one the table does not have");
             if (c.In == 0)
             {
-                _shapeCells[CellIndex(c.X, c.Y, c.Z)] = c.Shape;
+                ref TileState tile = ref Changed(c.X, c.Y, c.Z);
+                tile = tile with { Shape = c.Shape };
                 continue;
             }
-            _coming[CellIndex(c.X, c.Y, c.Z)] = (_shapes[c.Shape - 1], delta.Tick + c.In);
+            CheckCell(c.X, c.Y, c.Z);
+            _coming[(c.X, c.Y, c.Z)] = (_shapes[c.Shape - 1], delta.Tick + c.In);
             ClearPassable(c.X, c.Y, c.Z); // the server knows better than a guess when a door opens
         }
         if (_coming.Count > 0)
-            foreach (int cell in _coming.Where(c => c.Value.Tick <= delta.Tick).Select(c => c.Key).ToArray())
+            foreach ((int, int, int) cell in _coming.Where(c => c.Value.Tick <= delta.Tick).Select(c => c.Key).ToArray())
                 _coming.Remove(cell);
     }
 
     // What the server says cells will be, and from which tick on: until the Delta of that tick, which has what they are.
-    private readonly Dictionary<int, (WalkTile Shape, long Tick)> _coming = new();
+    private readonly Dictionary<(int X, int Y, int Z), (WalkTile Shape, long Tick)> _coming = new();
 
     // ---- guesses ----
 
     // What the client takes a cell for from a frame on: that of a door it opens.
-    private readonly Dictionary<int, (uint From, WalkTile Shape)> _cellGuess = new();
+    private readonly Dictionary<(int X, int Y, int Z), (uint From, WalkTile Shape)> _cellGuess = new();
 
     // The guess that holds at GuessFrame; null for none.
-    private WalkTile GuessAt(int cell)
-        => _cellGuess.Count > 0 && _cellGuess.TryGetValue(cell, out (uint From, WalkTile Shape) guess) && GuessFrame >= guess.From ? guess.Shape : null;
+    private WalkTile GuessAt(int x, int y, int z)
+        => _cellGuess.Count > 0 && _cellGuess.TryGetValue((x, y, z), out (uint From, WalkTile Shape) guess) && GuessFrame >= guess.From ? guess.Shape : null;
 }

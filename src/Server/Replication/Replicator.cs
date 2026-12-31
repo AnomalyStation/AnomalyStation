@@ -109,37 +109,7 @@ public sealed partial class Replicator : IReplicator
     // The public appearance, resource and string tables (version 2).
     private readonly AppearanceTables _public = new(false);
 
-    // The map's cells: the solidity bit and the public turf appearance of every tile, as the clients have them.
-    private int _width, _height, _levels;
-    private byte[] _cellSolid;
-    private uint[] _cellAppearance;
-    private bool[] _cellMarked;
-    private readonly List<int> _dirtyCells = new();
-    private int _cellCursor;
-
-    // Version 3: the flags byte, the base-light index and the turf type of every tile as the clients have them, with the
-    // append-only base-light and turf type tables (a Delta extends them; a join sends them whole).
-    private ushort[] _cellFlags;
-    private ushort[] _cellBase;
-    private int[] _cellTurfType;
-    private readonly List<BaseLight> _baseLights = new();
-    private readonly Dictionary<uint, int> _baseLightIndex = new(); // rgba -> table index (1-based)
-    private readonly List<string> _turfTypePaths = new();
-    private readonly Dictionary<Type, int> _turfTypeIndex = new();
     private (float Range, float Power, uint Rgba) _starlight;
-    private int _baseLightsBefore, _turfTypesBefore;
-    // Version 127: the number of every tile's shape as the clients have it, in an append-only table of shapes.
-    private ushort[] _cellShape;
-    private readonly List<WalkTile> _shapes = new();
-    private readonly Dictionary<WalkTile, ushort> _shapeNumbers = new();
-    private int _shapesBefore;
-    // Version 5: the gas every tile shows as the clients have it (null: none), the fixed table of gas kinds (tg's gas overlay
-    // icon states) and the scratch list of a cell's overlays.
-    private GasLevel[][] _cellGas;
-    private LightState[] _cellLight; // version 96: the light of each tile's own turf (TurfLightOf)
-    private readonly List<string> _gasKinds = new();
-    private readonly Dictionary<string, int> _gasKindIndex = new();
-    private readonly List<(string State, int Level)> _gasScratch = new();
     private readonly List<int> _cellPollSlots = new(); // entities that open and close (doors): their cell flags are polled every tick
     private readonly List<atom_movable> _cellPollAtoms = new(); // the atom of each, in the same order: the poll reads it without a registry lookup
     private readonly HashSet<long> _hits = new(); // the entities tg showed an attack visual on since the last read (HitEffectSeam)
@@ -227,7 +197,7 @@ public sealed partial class Replicator : IReplicator
     }
 
     /// <summary>The longest time, in ticks, between two looks at one map cell by the cell sweep (0 when it is off).</summary>
-    public int CellSweepPeriodTicks => _cellSweep == 0 || _cellSolid == null ? 0 : (CellCount + _cellSweep - 1) / _cellSweep;
+    public int CellSweepPeriodTicks => _cellSweep == 0 || _tiles == null ? 0 : (_tiles.Count + _cellSweep - 1) / _cellSweep;
 
     // ---- IReplicator ----
 
@@ -657,110 +627,6 @@ public sealed partial class Replicator : IReplicator
 
     // ---- the messages, before encoding (tests and the measurement harness read them too) ----
 
-    /// <summary>
-    /// The map as the world has it now (<see cref="MapView"/>): size and the run-length turf types, x fastest, then y, then
-    /// z; and (version 2) the turf appearance runs and the solidity bits the replicator keeps current.
-    /// </summary>
-    public MapGrid ReadMapGrid()
-    {
-        EnsureAttached();
-        EnsureOutsideWorld();
-        return ReadMap(null);
-    }
-
-    /// <summary>
-    /// Version 110: the growth MapGrid of the cells outside <paramref name="growth"/>'s old box, as the tables hold them; the tables and the
-    /// level lists whole (tests read it; the replicator sends it when the world grows).
-    /// </summary>
-    public MapGrid ReadMapGrowth(MapGrowth growth)
-    {
-        EnsureAttached();
-        EnsureOutsideWorld();
-        return ReadMap(growth);
-    }
-
-    // The map from the tables: every cell (growth null, a join's), or only the new cells of a growth.
-    private MapGrid ReadMap(MapGrowth? growth)
-    {
-        var grid = new MapGrid
-        {
-            Tick = _stateTick,
-            Width = MapView.Width(_world),
-            Height = MapView.Height(_world),
-            Levels = MapView.Levels(_world),
-        };
-        if (growth is MapGrowth g)
-            (grid.GrownFromWidth, grid.GrownFromHeight, grid.GrownFromLevels) = (g.OldWidth, g.OldHeight, g.OldLevels);
-        int[] sent = growth?.NewCells().ToArray();
-        int SentCount(int all) => sent?.Length ?? all;
-        int At(int k) => sent == null ? k : sent[k];
-        bool Sent(int x, int y, int z) => !grid.WasHeld(x, y, z);
-        // The turf types come from the persistent table (the clients' table plus every Delta's additions): index order is the
-        // replicator's, so a late joiner and a client that joined earlier agree on every TurfTypeChanged index.
-        grid.TurfTypes.AddRange(_turfTypePaths);
-        if (_cellTurfType != null && CellCount == grid.CellCount)
-        {
-            AddRuns(grid.Runs, SentCount(_cellTurfType.Length), k => _cellTurfType[At(k)]);
-        }
-        else
-        {
-            if (grid.TurfTypes.Count == 0) grid.TurfTypes.Add(AtomShapes.PathOf(typeof(turf)));
-            grid.Runs.Add(new TurfRun(grid.SentCellCount, 0));
-        }
-
-        if (_cellSolid != null && CellCount == grid.CellCount)
-        {
-            if (sent == null)
-                grid.SolidBits = (byte[])_cellSolid.Clone();
-            else
-            {
-                grid.SolidBits = new byte[(sent.Length + 7) / 8];
-                for (int k = 0; k < sent.Length; k++)
-                    if ((_cellSolid[sent[k] >> 3] & (1 << (sent[k] & 7))) != 0)
-                        grid.SolidBits[k >> 3] |= (byte)(1 << (k & 7));
-            }
-            AddRuns(grid.AppearanceRuns, SentCount(_cellAppearance.Length), k => (int)_cellAppearance[At(k)]);
-            AddRuns(grid.FlagRuns, SentCount(_cellFlags.Length), k => _cellFlags[At(k)]);
-            grid.BaseLights.AddRange(_baseLights);
-            AddRuns(grid.BaseLightRuns, SentCount(_cellBase.Length), k => _cellBase[At(k)]);
-            grid.Shapes.AddRange(_shapes);
-            AddRuns(grid.ShapeRuns, SentCount(_cellShape.Length), k => _cellShape[At(k)]);
-            for (int k = 0; k < SentCount(_cellGas.Length); k++)
-            {
-                int i = At(k);
-                if (_cellGas[i] == null) continue;
-                grid.GasCells.Add(new CellGasChange(i % _width + 1, i / _width % _height + 1, i / (_width * _height) + 1, _cellGas[i]));
-            }
-            for (int k = 0; k < SentCount(_cellLight.Length); k++)
-            {
-                int i = At(k);
-                if (!_cellLight[i].IsNone)
-                    grid.TurfLights.Add(new TurfLightChange(i % _width + 1, i / _width % _height + 1, i / (_width * _height) + 1, false, _cellLight[i]));
-            }
-        }
-        grid.GasKinds.AddRange(_gasKinds);
-        foreach (var entry in _ceilingShadow.OrderBy(e => e.Key.Z).ThenBy(e => e.Key.Y).ThenBy(e => e.Key.X))
-            if (Sent(entry.Key.X, entry.Key.Y, entry.Key.Z))
-                grid.Ceilings.Add(entry.Value);
-        foreach (var entry in _ceilingLight.OrderBy(e => e.Key.Z).ThenBy(e => e.Key.Y).ThenBy(e => e.Key.X))
-            if (entry.Key.X <= grid.Width && entry.Key.Y <= grid.Height && entry.Key.Z <= grid.Levels && Sent(entry.Key.X, entry.Key.Y, entry.Key.Z))
-                grid.TurfLights.Add(new TurfLightChange(entry.Key.X, entry.Key.Y, entry.Key.Z, true, entry.Value));
-
-        grid.Starlight = StarlightState(_starlight);
-        // read raw, outside the world's step (protocol 60): the levels with tg's ZTRAIT_NOPARALLAX (Lavaland)
-        DmList levels = MapView.LevelsOf(_world);
-        for (int z = 1; z <= Math.Min(grid.Levels, levels?.Count ?? 0); z++)
-            if (levels[z] is datum_space_level level && Dm.truthy(level.traits?[ZTRAIT_NOPARALLAX]))
-                grid.NoParallaxLevels.Add(z);
-        // protocol 76 (D325): the levels that stand on the level below them (tg's ZTRAIT_DOWN), the multi-z stacks
-        for (int z = 2; z <= Math.Min(grid.Levels, levels?.Count ?? 0); z++)
-            if (MapView.LinkedBelow(levels, z))
-                grid.LinkedBelowLevels.Add(z);
-        grid.Look = MapLookOf(_world);
-        grid.WallHeightMillimetres = LevelHeight.Of(_world).Millimetres; // protocol 91: the clients build their world with it
-        return grid;
-    }
-
     // Protocol 87: the map's own sky and sun, when its json sets them (MapSettings); null: the game's own.
     private static MapLook MapLookOf(World world)
     {
@@ -774,17 +640,6 @@ public sealed partial class Replicator : IReplicator
             Image = picture != null && picture.Length <= Limits.MaxSkyImageBytes && Codec.IsPicture(picture) ? picture : Array.Empty<byte>(),
             Sun = s.Sun, SunColour = MapSettings.Rgb(s.SunColour), SunEnergy = s.SunEnergy, SunSize = s.SunSize, SunElevation = s.SunElevation,
         };
-    }
-
-    private static void AddRuns(List<TurfRun> runs, int count, Func<int, int> valueAt)
-    {
-        int runStart = 0;
-        for (int i = 1; i <= count; i++)
-        {
-            if (i < count && valueAt(i) == valueAt(runStart)) continue;
-            runs.Add(new TurfRun(i - runStart, valueAt(runStart)));
-            runStart = i;
-        }
     }
 
     // Version 96: the light a turf gives by its own light vars (a light floor, a circuit floor, lava), switched on; none for tg's starlight
@@ -1177,8 +1032,8 @@ public sealed partial class Replicator : IReplicator
             Name = s.WireName,
             GlideSize = s.Glide,
             LastMoveTick = s.LastMoveTick,
-            PosX = s.PosMode ? s.PosX : 0, // (version 133: 0, 0 for a thing that is in the middle of its tile again)
-            PosY = s.PosMode ? s.PosY : 0,
+            PosX = s.PosMode ? s.PosX : EntityChange.NoPlace, // (version 133: none for a thing that is in the middle of its tile again)
+            PosY = s.PosMode ? s.PosY : EntityChange.NoPlace,
             Height = s.Height,
             Yaw = s.Yaw,
             Posture = s.Posture,
@@ -1301,8 +1156,7 @@ public sealed partial class Replicator : IReplicator
         return tracks == null ? own : new EntityAnimation { Tracks = tracks.ToArray() };
     }
 
-    private const int MinPos = MotionMath.SubunitsPerTile / 2;
-    private const int MaxPos = Limits.MaxMapSize * MotionMath.SubunitsPerTile + MotionMath.SubunitsPerTile / 2 - 1;
+    private const int MinPos = Limits.MinPosSubunits, MaxPos = Limits.MaxPosSubunits;
 
     private void Spawn(long id, atom_movable movable, turf on, long tick, bool record, bool visual = false, long visHost = 0)
     {
@@ -1619,196 +1473,7 @@ public sealed partial class Replicator : IReplicator
         _shapesBefore = _shapes.Count;
     }
 
-    // ---- the map's cells ----
-
-    private int CellCount => _width * _height * _levels;
-
-    // rebuild: a later one (UpdateCells, the first map of a world attached before it had one) drops the cells marked for the old size. No client holds a cell of it
-    // yet, so what it adds to the tables goes out with a joiner's MapGrid, which has them whole, and not in the Delta of the tick: a station has more new shapes than
-    // one Delta may bring.
-    private void BuildCells(bool rebuild = false)
-    {
-        _spaceBuilt = false; // M10 slice C: the interest's indexes are built again from the new cells
-        if (rebuild)
-        {
-            _dirtyCells.Clear();
-            _cellCursor = 0;
-            _cellSolid = null;
-            _cellAppearance = null;
-            _cellMarked = null;
-            _cellFlags = null;
-            _cellBase = null;
-            _cellTurfType = null;
-            _cellGas = null;
-            _cellShape = null;
-        }
-        _width = MapView.Width(_world);
-        _height = MapView.Height(_world);
-        _levels = MapView.Levels(_world);
-        int cells = CellCount;
-        if (_width < 1 || _height < 1 || _levels < 1 || _width > Limits.MaxMapSize || _height > Limits.MaxMapSize || _levels > Limits.MaxMapLevels)
-        {
-            _width = _height = _levels = 0;
-            return;
-        }
-        _cellSolid = new byte[(cells + 7) / 8];
-        _cellAppearance = new uint[cells];
-        _cellMarked = new bool[cells];
-        _cellFlags = new ushort[cells];
-        _cellBase = new ushort[cells];
-        _cellTurfType = new int[cells];
-        _cellGas = new GasLevel[cells][];
-        _cellLight = new LightState[cells];
-        _cellShape = new ushort[cells];
-        ShapeIndex.Of(_world).TakeReshaped(); // (every cell is read below)
-        ShapeIndex.Of(_world).TakeStirred(); // (and every entity has been read)
-        if (_gasKindIndex.Count == 0)
-        {
-            IReadOnlyList<string> kinds = CellState.GasKinds();
-            for (int k = 0; k < kinds.Count && k < Limits.MaxGasKinds; k++)
-            {
-                _gasKinds.Add(kinds[k]);
-                _gasKindIndex[kinds[k]] = k + 1;
-            }
-        }
-        if (!rebuild) _starlight = CellState.Starlight(_world); // a rebuild leaves the change to BuildDelta's StarlightChanged
-        int i = 0;
-        for (int z = 1; z <= _levels; z++)
-            for (int y = 1; y <= _height; y++)
-                for (int x = 1; x <= _width; x++, i++)
-                    ReadCell(i, x, y, z);
-        if (_turfTypePaths.Count == 0) _turfTypePaths.Add(AtomShapes.PathOf(typeof(turf)));
-        _baseLightsBefore = _baseLights.Count;
-        _turfTypesBefore = _turfTypePaths.Count;
-        _shapesBefore = _shapes.Count;
-    }
-
-    // Reads the cell's state from the world into the tables (a cell the clients do not have yet: BuildCells, GrowCells).
-    private void ReadCell(int i, int x, int y, int z)
-    {
-        bool solid = _locomotion.IsSolid(_world, x, y, z);
-        if (solid) _cellSolid[i >> 3] |= (byte)(1 << (i & 7));
-        turf cell = MapView.TurfAt(_world, x, y, z);
-        _cellAppearance[i] = cell == null ? 0 : _public.InternTop(cell, true); // (a turf has no Dir field of its own: its appearance keeps it)
-        _cellFlags[i] = FlagsOf(x, y, z);
-        _cellBase[i] = (ushort)BaseLightIndexOf(CellState.BaseLightOf(_world, x, y, z));
-        _cellTurfType[i] = TurfTypeIndexOf(cell?.GetType() ?? typeof(turf));
-        _cellGas[i] = GasOf(x, y, z);
-        _cellLight[i] = TurfLightOf(cell);
-        _cellShape[i] = ShapeNumberOf(x, y, z, solid, _cellFlags[i]);
-    }
-
-    // Version 110: the world grew in the round (tg's SSmapping.add_new_zlevel, an admin's Load Away Mission; world.increase_max_x/y for a
-    // map wider than the world) and the tables have cells the clients hold. tg never takes a level away (a reservation reuses its own), so
-    // the map only grows; a size that shrank, or the first map of a world attached before it had one, is read again whole (BuildCells).
-    private bool CanGrowCells()
-    {
-        int width = MapView.Width(_world), height = MapView.Height(_world), levels = MapView.Levels(_world);
-        return _cellSolid != null && _width > 0 && _height > 0 && _levels > 0
-            && width >= _width && height >= _height && levels >= _levels
-            && width <= Limits.MaxMapSize && height <= Limits.MaxMapSize && levels <= Limits.MaxMapLevels;
-    }
-
-    // Version 110: the tables keep every cell the clients hold, laid out for the new size with its pending marks, and read the new cells
-    // from the world; the growth MapGrid of the new cells (with the tables whole) goes to the joined clients before this tick's Delta,
-    // which then carries only what changes after it.
-    private void GrowCells()
-    {
-        var growth = new MapGrowth(_width, _height, _levels, MapView.Width(_world), MapView.Height(_world), MapView.Levels(_world));
-        _cellSolid = growth.RelayBits(_cellSolid);
-        _cellAppearance = growth.Relay(_cellAppearance);
-        _cellMarked = growth.Relay(_cellMarked);
-        _cellFlags = growth.Relay(_cellFlags);
-        _cellBase = growth.Relay(_cellBase);
-        _cellTurfType = growth.Relay(_cellTurfType);
-        _cellGas = growth.Relay(_cellGas);
-        _cellLight = growth.Relay(_cellLight);
-        _cellShape = growth.Relay(_cellShape);
-        for (int k = 0; k < _dirtyCells.Count; k++)
-            _dirtyCells[k] = growth.Relocate(_dirtyCells[k]);
-        _cellCursor = growth.Relocate(Math.Min(_cellCursor, _width * _height * _levels - 1));
-        (_width, _height, _levels) = (growth.Width, growth.Height, growth.Levels);
-        foreach (int i in growth.NewCells())
-            ReadCell(i, i % _width + 1, i / _width % _height + 1, i / (_width * _height) + 1);
-        _spaceBuilt = false; // M10 slice C: the interest's indexes are built again for the new size
-        _growthBytes = _encoder.EncodeMapGrid(ReadMap(growth)); // (its tick is the Delta's: BuildDelta set the state tick before the cells)
-        // the growth carries the tables whole, so the Delta adds only what comes after it
-        _baseLightsBefore = _baseLights.Count;
-        _turfTypesBefore = _turfTypePaths.Count;
-        _shapesBefore = _shapes.Count;
-    }
-
-    // The flags of a tile (CellFlags): the faces LocomotionSeam gives the controller, tg's opacity, starlight.
-    private ushort FlagsOf(int x, int y, int z)
-    {
-        int flags = (int)_locomotion.FacesOf(_world, x, y, z) & CellFlags.Faces;
-        if (CellState.IsOpaque(_world, x, y, z)) flags |= CellFlags.Opaque;
-        if (CellState.IsStarlit(_world, x, y, z)) flags |= CellFlags.Starlight;
-        return (ushort)flags;
-    }
-
-    // Version 5: the gas a tile shows (CellState.GasOf: tg's gas overlays of the turf), null for none.
-    private GasLevel[] GasOf(int x, int y, int z)
-    {
-        CellState.GasOf(_world, x, y, z, _gasScratch);
-        if (_gasScratch.Count == 0) return null;
-        int n = Math.Min(_gasScratch.Count, Limits.MaxGasesPerCell);
-        var gases = new GasLevel[n];
-        int used = 0;
-        for (int k = 0; k < n; k++)
-        {
-            if (!_gasKindIndex.TryGetValue(_gasScratch[k].State, out int kind)) continue;
-            gases[used++] = new GasLevel((byte)kind, (byte)_gasScratch[k].Level);
-        }
-        if (used == 0) return null;
-        return used == n ? gases : gases[..used];
-    }
-
-    private static bool SameGas(GasLevel[] a, GasLevel[] b)
-    {
-        if (a == null || b == null) return a == b;
-        return a.AsSpan().SequenceEqual(b);
-    }
-
-    // The base-light table index (1-based, 0 for none) of an rgba; a new value extends the table (false at the cap: 0, no light).
-    private int BaseLightIndexOf(uint rgba)
-    {
-        if (rgba == 0) return 0;
-        if (_baseLightIndex.TryGetValue(rgba, out int index)) return index;
-        if (_baseLights.Count >= Limits.MaxBaseLightEntries) return 0;
-        _baseLights.Add(new BaseLight(rgba));
-        index = _baseLights.Count;
-        _baseLightIndex.Add(rgba, index);
-        return index;
-    }
-
-    // The number of a tile's shape: 0 for one that is as its solid bit and its faces say (most tiles), and once the table is full.
-    private ushort ShapeNumberOf(int x, int y, int z, bool solid, ushort flags)
-    {
-        WalkTile shape = _locomotion.ShapeAt(_world, x, y, z);
-        return shape.Equals(WalkTile.Of(solid, CellFlags.FacesOf(flags))) ? (ushort)0 : ShapeNumberOf(shape);
-    }
-
-    private ushort ShapeNumberOf(WalkTile shape)
-    {
-        if (_shapeNumbers.TryGetValue(shape, out ushort number)) return number;
-        if (_shapes.Count >= Limits.MaxShapeEntries) return 0;
-        _shapes.Add(shape);
-        number = (ushort)_shapes.Count;
-        _shapeNumbers.Add(shape, number);
-        return number;
-    }
-
-    // The turf type table index of a tile's runtime type; a new type extends the table (-1 at the cap).
-    private int TurfTypeIndexOf(Type type)
-    {
-        if (_turfTypeIndex.TryGetValue(type, out int index)) return index;
-        if (_turfTypePaths.Count >= Limits.MaxTurfTypeEntries) return -1;
-        index = _turfTypePaths.Count;
-        _turfTypePaths.Add(AtomShapes.PathOf(type));
-        _turfTypeIndex.Add(type, index);
-        return index;
-    }
+    // ---- what an entity is to its tile ----
 
     // What an entity adds to its cell's state (the flags, solidity): see Examine.
     private static int CellKeyOf(atom_movable m, bool isMob)
@@ -1839,157 +1504,6 @@ public sealed partial class Replicator : IReplicator
         foreach (string prefix in CellPollPrefixes)
             if (path.StartsWith(prefix, StringComparison.Ordinal)) return true;
         return false;
-    }
-
-    private void MarkCell(int x, int y, int z)
-    {
-        if (_cellMarked == null || x < 1 || y < 1 || z < 1 || x > _width || y > _height || z > _levels) return;
-        int i = (x - 1) + (y - 1) * _width + (z - 1) * _width * _height;
-        if (_cellMarked[i]) return;
-        _cellMarked[i] = true;
-        _dirtyCells.Add(i);
-    }
-
-    private void MarkTurf(turf t)
-    {
-        _mapChanged = true;
-        MarkCell((int)t.x, (int)t.y, (int)t.z);
-    }
-
-    // M3 R4: the map's size as the tables have it no longer matches the world's (a map loaded after Attach: SSmapping loads
-    // the station in the Master's init, after the host attached the replicator to the booted world, so Attach saw no map;
-    // or a level added later). The tables are rebuilt from the world; the table entries they add go into this Delta.
-    private bool MapSizeChanged()
-        => MapView.Width(_world) != _width || MapView.Height(_world) != _height || MapView.Levels(_world) != _levels;
-
-    /// <summary>
-    /// M3 R4: re-read every cell of the map at the next <see cref="BuildDelta"/> (<see cref="IReplicator.RereadMap"/>): each
-    /// cell is marked, so its differences from the tables go out in the Deltas (capped as hinted cells are) and the join map
-    /// follows them.
-    /// </summary>
-    public void RereadMap() => _rereadPending = true;
-
-    private bool _rereadPending;
-
-    // Re-reads the marked cells and a slice of the cell sweep; returns the number of cell changes put into the Delta.
-    private int UpdateCells()
-    {
-        if (MapSizeChanged())
-        {
-            if (CanGrowCells())
-                GrowCells(); // version 110: the joined clients get the new cells in a growth MapGrid before this Delta
-            else
-                BuildCells(rebuild: true);
-            _mapChanged = true;
-            _rereadPending = false;
-        }
-        if (_cellSolid == null) return 0;
-        if (_rereadPending)
-        {
-            _rereadPending = false;
-            for (int i = 0; i < _cellMarked.Length; i++)
-            {
-                if (_cellMarked[i]) continue;
-                _cellMarked[i] = true;
-                _dirtyCells.Add(i);
-            }
-        }
-        foreach ((int x, int y, int z) in ShapeIndex.Of(_world).TakeReshaped())
-            MarkCell(x, y, z);
-        int changes = 0;
-        foreach ((int x, int y, int z, WalkTile shape, long tick) in ShapeIndex.Of(_world).TakeComing())
-            if (tick - _delta.Tick is > 0 and <= byte.MaxValue and var ahead && _shapes.Count - _shapesBefore < Limits.MaxNewShapesPerDelta && ShapeNumberOf(shape) is > 0 and var number)
-            {
-                _delta.CellShapeChanged.Add(new CellShapeChange(x, y, z, number, (byte)ahead));
-                changes++;
-            }
-        for (int n = 0; n < _cellSweep; n++)
-        {
-            if (_cellCursor >= CellCount) _cellCursor = 0;
-            int i = _cellCursor++;
-            if (_cellMarked[i]) continue;
-            _cellMarked[i] = true;
-            _dirtyCells.Add(i);
-        }
-        if (_dirtyCells.Count == 0) return changes;
-        _dirtyCells.Sort();
-        int done = 0;
-        for (; done < _dirtyCells.Count && changes < Limits.MaxCellChangesPerDelta - 8 && _delta.NewTurfTypes.Count < Limits.MaxNewTurfTypesPerDelta
-            && _shapes.Count - _shapesBefore < Limits.MaxNewShapesPerDelta; done++)
-        {
-            int i = _dirtyCells[done];
-            _cellMarked[i] = false;
-            int x = i % _width + 1, y = i / _width % _height + 1, z = i / (_width * _height) + 1;
-            bool solid = _locomotion.IsSolid(_world, x, y, z);
-            bool wasSolid = (_cellSolid[i >> 3] & (1 << (i & 7))) != 0;
-            if (solid != wasSolid)
-            {
-                _cellSolid[i >> 3] ^= (byte)(1 << (i & 7));
-                _delta.SolidChanged.Add(new CellSolidChange(x, y, z, solid));
-                changes++;
-            }
-            turf cell = MapView.TurfAt(_world, x, y, z);
-            uint appearance = cell == null ? 0 : _public.InternTop(cell, true);
-            if (appearance != _cellAppearance[i])
-            {
-                _cellAppearance[i] = appearance;
-                _delta.TurfAppearanceChanged.Add(new CellAppearanceChange(x, y, z, TableRef.Public(appearance)));
-                changes++;
-            }
-
-            ushort flags = FlagsOf(x, y, z);
-            if (flags != _cellFlags[i])
-            {
-                bool opacity = ((flags ^ _cellFlags[i]) & CellFlags.Opaque) != 0;
-                _cellFlags[i] = flags;
-                if (opacity) OnOpacityChanged(x, y, z, i); // M10 slice C: the rooms' links
-                _delta.CellFlagsChanged.Add(new CellFlagsChange(x, y, z, flags));
-                changes++;
-            }
-
-            int baseIndex = BaseLightIndexOf(CellState.BaseLightOf(_world, x, y, z));
-            if (baseIndex != _cellBase[i])
-            {
-                _cellBase[i] = (ushort)baseIndex;
-                _delta.BaseLightChanged.Add(new CellBaseLightChange(x, y, z, (ushort)baseIndex));
-                changes++;
-            }
-
-            int typeIndex = TurfTypeIndexOf(cell?.GetType() ?? typeof(turf));
-            if (typeIndex >= 0 && typeIndex != _cellTurfType[i])
-            {
-                _cellTurfType[i] = typeIndex;
-                _delta.TurfTypeChanged.Add(new CellTurfTypeChange(x, y, z, typeIndex));
-                changes++;
-            }
-
-            GasLevel[] gas = GasOf(x, y, z);
-            if (!SameGas(gas, _cellGas[i]))
-            {
-                _cellGas[i] = gas;
-                _delta.CellGasChanged.Add(new CellGasChange(x, y, z, gas ?? Array.Empty<GasLevel>()));
-                changes++;
-            }
-
-            LightState light = TurfLightOf(cell);
-            if (light != _cellLight[i])
-            {
-                _cellLight[i] = light;
-                _delta.TurfLightChanged.Add(new TurfLightChange(x, y, z, false, light));
-                changes++;
-            }
-
-            ushort shape = ShapeNumberOf(x, y, z, solid, flags);
-            if (shape != _cellShape[i])
-            {
-                _cellShape[i] = shape;
-                _delta.CellShapeChanged.Add(new CellShapeChange(x, y, z, shape));
-                changes++;
-            }
-        }
-        _dirtyCells.RemoveRange(0, done); // what did not fit this Delta stays marked for the next
-        if (changes > 0) _mapChanged = true;
-        return changes;
     }
 
     // ---- the shadow of one entity ----
@@ -2059,7 +1573,7 @@ public sealed partial class Replicator : IReplicator
         public int MobListIndex; // position in the polled list, -1 for a non-mob
         public byte Layer; // version 22: 0 the shared body, 1 the observer layer (Replicator.Layer.cs)
         public int Area; // M10 slice C: the interest's index of the entity's area, -1 for none (Replicator.Interest.cs)
-        public int Chunk; // M10 slice C: the entity's chunk key, -1 off the map
+        public long Chunk; // M10 slice C: the entity's chunk key, -1 off the map
         public float Invisibility; // version 22: the atom's invisibility as last read (a layer entity's viewers)
         public FieldStamps ChangedAt;
     }
@@ -2218,7 +1732,7 @@ public sealed partial class Replicator : IReplicator
             {
                 if (chunks[(float)i] is not datum_camerachunk chunk || !_staticChunks.Add(chunk)) continue;
                 int cx = (int)(chunk.x ?? 0), cy = (int)(chunk.y ?? 0);
-                if (cx < 1 || cy < 1 || cx > Limits.MaxMapSize || cy > Limits.MaxMapSize) continue;
+                if (!Limits.IsTile(cx, cy)) continue;
                 // every level the chunk covers has a mask, so a level whose tiles are all seen clears its static
                 DmList turfs = chunk.turfs;
                 if (turfs != null)
@@ -2331,7 +1845,7 @@ public sealed partial class Replicator : IReplicator
 
         private static void Widen(turf t, ref int x1, ref int y1, ref int x2, ref int y2, ref int z)
         {
-            if (t == null || t.x < 1 || t.y < 1 || t.x > Limits.MaxMapSize || t.y > Limits.MaxMapSize || t.z < 1 || t.z > Limits.MaxMapLevels) return;
+            if (t == null || t.z < 1) return;
             if (z == 0) z = (int)t.z;
             if (t.z != z) return;
             x1 = Math.Min(x1, (int)t.x);
@@ -2624,7 +2138,7 @@ public sealed partial class Replicator : IReplicator
                 string holderName = holderAtom == null || string.IsNullOrEmpty(holderAtom.name) ? null : ServerHost.Truncate(holderAtom.name, Limits.MaxImageHolderNameBytes);
                 // Version 30 (DV75): an image on a turf (tg's T-ray pulse, image(loc = get_turf(O))) names the tile it is drawn on.
                 int turfX = 0, turfY = 0, turfZ = 0;
-                if ((unseen_host ? host_turf : img.loc as turf) is turf onTurf && onTurf.x >= 1 && onTurf.x <= Limits.MaxMapSize && onTurf.y >= 1 && onTurf.y <= Limits.MaxMapSize && onTurf.z >= 1 && onTurf.z <= Limits.MaxMapLevels)
+                if ((unseen_host ? host_turf : img.loc as turf) is turf onTurf && onTurf.z >= 1)
                     (turfX, turfY, turfZ) = ((int)onTurf.x, (int)onTurf.y, (int)onTurf.z);
                 bool overridden = img.@override != 0f;
                 bool known = _imageShadow.TryGetValue(id, out ImageShadow shadow);

@@ -357,6 +357,8 @@ public static partial class GlobalProcs
                 Dm.append(ref messages, Dm.text("<b>[]</b>: Unmanaged (out of bounds)", z));
                 continue;
             }
+            if (OpenSpace.IsPastDecks(z))
+                continue; // (the thousands of levels of open space say nothing of their own)
             var level = z_list[z] as datum_space_level;
             if (level == null)
             {

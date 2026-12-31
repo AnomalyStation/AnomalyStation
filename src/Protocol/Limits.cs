@@ -87,14 +87,40 @@ public static class Limits
     /// <summary>The most entity records (spawned, changed or despawned) one Snapshot or Delta may hold.</summary>
     public const int MaxEntitiesPerMessage = 262144;
 
-    /// <summary>The largest map width and height (tg maps are at most 255 x 255, D23).</summary>
+    /// <summary>The largest width and height of a level that is stored whole (tg maps are at most 255 x 255, D23); open space goes on round it (<see cref="MinTile"/>).</summary>
     public const int MaxMapSize = 255;
 
     /// <summary>
-    /// The most z levels of a world: a map's own (at most 64, <c>MapDocument.MaxLevels</c>: the map editor makes no more) and the levels a round adds to
+    /// The most levels of a world that are stored whole: a map's own (at most 64, <c>MapDocument.MaxLevels</c>: the map editor makes no more) and the levels a round adds to
     /// them (CentCom, the mining levels, the reserved ones).
     /// </summary>
-    public const int MaxMapLevels = 80;
+    public const int MaxMapFields = 80;
+
+    // ---- protocol version 145 (open space, MessagesV145.cs) ----
+
+    /// <summary>The highest level of a world: nearly all of them are open space, of which only what is built is stored.</summary>
+    public const int MaxMapLevels = 16384;
+
+    /// <summary>The farthest tile west or south that a grid of open space may reach; a map's own tiles start at 1.</summary>
+    public const int MinTile = -16383;
+
+    /// <summary>The farthest tile east or north that a grid of open space may reach.</summary>
+    public const int MaxTile = 16384;
+
+    /// <summary>The most bytes of a tile's x or y that takes one byte inside a field.</summary>
+    internal const int MaxByteTileBytes = 4;
+
+    /// <summary>Whether some map may have a tile at (<paramref name="x"/>, <paramref name="y"/>); whether this one has is another question.</summary>
+    public static bool IsTile(int x, int y) => x is >= MinTile and <= MaxTile && y is >= MinTile and <= MaxTile;
+
+    /// <summary>The same with its level.</summary>
+    public static bool IsTile(int x, int y, int z) => IsTile(x, y) && z is >= 1 and <= MaxMapLevels;
+
+    /// <summary>The most grids of open space of a map (<see cref="MapGrid.Grids"/>).</summary>
+    public const int MaxMapGrids = 256;
+
+    /// <summary>The most blocks of open space of a map with something in them (<see cref="MapGrid.Blocks"/>).</summary>
+    public const int MaxMapBlocks = 16384;
 
     /// <summary>Version 87: the most bytes of a map's sky picture (<see cref="MapLook.Image"/>).</summary>
     public const int MaxSkyImageBytes = 4 * 1024 * 1024;
@@ -208,8 +234,11 @@ public static class Limits
     /// <summary>The largest capsule radius the private block may carry, in tiles.</summary>
     public const float MaxCapsuleRadius = 4f;
 
-    /// <summary>The largest coordinate of <see cref="NetField.Pos"/> in 1/256 tile (the map's edge plus a tile: 256 * 256).</summary>
-    public const int MaxPosSubunits = (MaxMapSize + 1) * 256;
+    /// <summary>The smallest coordinate of <see cref="NetField.Pos"/> in 1/256 tile: the edge of the farthest tile.</summary>
+    public const int MinPosSubunits = MinTile * 256 - 128;
+
+    /// <summary>The largest coordinate of <see cref="NetField.Pos"/> in 1/256 tile.</summary>
+    public const int MaxPosSubunits = MaxTile * 256 + 127;
 
     // ---- protocol version 3 (M3 contracts; P5 may tune a default and record it in protocol.md, never remove a cap) ----
 
@@ -304,8 +333,17 @@ public static class Limits
     public const int MaxDevGasTextBytes = 48;
 
     /// <summary>The largest <see cref="DevGasReport"/> on the wire.</summary>
-    public const int MaxDevGasReportBytes = 1 + 1 + 1 + 5 + 1 + 1 + 1 + MaxDevGases * (2 * (5 + MaxDevGasTextBytes) + 4)
+    public const int MaxDevGasReportBytes = 1 + 2 * MaxByteTileBytes + 5 + 1 + 1 + 1 + MaxDevGases * (2 * (5 + MaxDevGasTextBytes) + 4)
         + (2 * DevGasProbeRadius + 1) * (2 * DevGasProbeRadius + 1) * (1 + 4 + 4 + 1 + MaxDevGases * 5);
+
+    /// <summary>Version 147: how many blocks each way, and how many levels up and down, a <see cref="DevBlockReport"/> reaches.</summary>
+    public const int DevBlockRadius = 3, DevBlockLevels = 32;
+
+    /// <summary>The most blocks of a <see cref="DevBlockReport"/>.</summary>
+    public const int MaxDevBlocks = (2 * DevBlockRadius + 1) * (2 * DevBlockRadius + 1) * (2 * DevBlockLevels + 1);
+
+    /// <summary>The largest <see cref="DevBlockReport"/> on the wire.</summary>
+    public const int MaxDevBlockReportBytes = 1 + 3 * 5 + 5 + MaxDevBlocks * (2 + 1 + 2 + 2);
 
     // ---- protocol version 6 (the airflow streams, MessagesV6.cs) ----
 
@@ -322,7 +360,7 @@ public static class Limits
     public const int MaxAirflowVents = 512;
 
     /// <summary>The largest <see cref="AirflowUpdate"/> on the wire: the id, the run count, every run's header (z, y, x0, count) and the cells, then the vent count and every vent (z, y, x, byte).</summary>
-    public const int MaxAirflowBytes = 1 + 2 + MaxAirflowRuns * (1 + 1 + 1 + 2) + MaxAirflowCells + 2 + MaxAirflowVents * 4;
+    public const int MaxAirflowBytes = 1 + 2 + MaxAirflowRuns * (3 + 2 * MaxByteTileBytes + 2) + MaxAirflowCells + 2 + MaxAirflowVents * (3 + 2 * MaxByteTileBytes + 1);
 
     // ---- protocol version 9 (animate(), MessagesV9.cs) ----
 
@@ -383,7 +421,7 @@ public static class Limits
     public const float MaxSoundOffset = 36000f;
 
     /// <summary>The largest <see cref="Sounds"/> message: the id, the paths (count, first, each string) and the events (head, channel, path, volume, muffle, occlusion, environment, x, y, z, frequency, offset).</summary>
-    public const int MaxSoundsBytes = 1 + 1 + 5 + MaxSoundPaths * (2 + MaxSoundPathBytes) + 1 + MaxSoundEvents * (1 + 2 + 5 + 4 + 1 + 1 + 5 + 4 + 4);
+    public const int MaxSoundsBytes = 1 + 1 + 5 + MaxSoundPaths * (2 + MaxSoundPathBytes) + 1 + MaxSoundEvents * (1 + 2 + 5 + 4 + 2 * MaxByteTileBytes + 5 + 4 + 4);
 
     // ---- protocol version 15 (tg's radial menu, MessagesV15.cs) ----
 
@@ -517,11 +555,17 @@ public static class Limits
 
     // ---- protocol version 34 (M7x slice A, MessagesV34.cs) ----
 
-    /// <summary>Version 34: the largest east or north of a <see cref="ShotAim"/>, 1/256 tile: one tile past the map's edge.</summary>
-    public const int MaxAimCoordinate = (MaxMapSize + 1) * 256;
+    /// <summary>Version 145: the smallest east or north of a <see cref="ShotAim"/>, 1/256 tile: one tile past the farthest one.</summary>
+    public const int MinAimCoordinate = (MinTile - 1) * 256;
 
-    /// <summary>Version 34: the largest <see cref="ShotState.OriginX"/> or <see cref="ShotState.OriginY"/>, tile pixels: one tile past the map's edge.</summary>
-    public const int MaxShotCoordinate = (MaxMapSize + 1) * 32;
+    /// <summary>Version 34: the largest east or north of a <see cref="ShotAim"/>.</summary>
+    public const int MaxAimCoordinate = (MaxTile + 1) * 256;
+
+    /// <summary>Version 145: the smallest <see cref="ShotState.OriginX"/> or <see cref="ShotState.OriginY"/>, tile pixels: one tile past the farthest one.</summary>
+    public const int MinShotCoordinate = (MinTile - 1) * 32;
+
+    /// <summary>Version 34: the largest <see cref="ShotState.OriginX"/> or <see cref="ShotState.OriginY"/>.</summary>
+    public const int MaxShotCoordinate = (MaxTile + 1) * 32;
 
     /// <summary>
     /// Version 34: <see cref="ActionKind.MouseDrag"/>, the aim while a button is held (the client sends at most one per <c>MouseDragInterval</c>,
@@ -605,8 +649,8 @@ public static class Limits
     /// <summary>Version 42: the largest <see cref="MotionMessage"/>, under the unreliable channel's single packet (Anomaly.Net's 1023 bytes).</summary>
     public const int MaxMotionBytes = 1000;
 
-    /// <summary>Version 42: the most bytes one <see cref="MotionEntry"/> takes (an id step of up to 10 bytes, the position's 4, the yaw's 1, the height's 3).</summary>
-    public const int MaxMotionEntryBytes = 18;
+    /// <summary>Version 42: the most bytes one <see cref="MotionEntry"/> takes (an id step of up to 10 bytes, the position's 4, or 10 far out in open space, the yaw's 1, the height's 3).</summary>
+    public const int MaxMotionEntryBytes = 24;
 
     /// <summary>
     /// Version 42: for how many ticks after it last changed the server names a capsule mob's position again, so that a lost Motion is covered

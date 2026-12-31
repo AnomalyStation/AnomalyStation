@@ -11,7 +11,7 @@ public static partial class Codec
     private const byte OwnV136Reach = 64; // of the same byte: [varuint centimetres] follows it (MessagesV136.cs)
 
     private const int MaxLooseBytes = 3 + 1 + 3;
-    private const int MaxThingBytes = 10 + 3 + 3 + 1 + 5 + 3 * 5 + 1 + 9 * 3 + 4 + 3 + 1 + 3 + 3; // id, x, y, parts, level, speeds, a flow, a slide's end and ticks, radius, passes, height
+    private const int MaxThingBytes = 10 + 5 + 5 + 1 + 5 + 3 * 5 + 1 + 9 * 3 + MaxPosBytes + 3 + 1 + 3 + 3; // id, x, y, parts, level, speeds, a flow, a slide's end and ticks, radius, passes, height
 
     private const byte ThingLevel = 1, ThingSpeeds = 2, ThingSlides = 4, ThingFloats = 8, ThingLies = 16, ThingBody = 32, ThingPassesFlaps = 64, ThingWeightless = 128;
 
@@ -54,23 +54,21 @@ public static partial class Codec
         return shape == 0 ? default : new LooseBody(shape, r.ReadByte(), (ushort)ReadRanged(ref r, 0, ushort.MaxValue, "a loose body's pass flags"));
     }
 
-    // A changed place: 0, 0 says that the entity has none of its own any more, it is in the middle of its tile.
+    // A changed place, or [u16 0] for an entity that has none of its own any more: it is in the middle of its tile.
     private static void WritePlace(ref WireWriter w, int x, int y)
     {
-        if ((x | y) != 0)
-        {
+        if (x != EntityChange.NoPlace)
             WritePos(ref w, x, y);
-            return;
-        }
-        w.WriteUInt16(0);
-        w.WriteUInt16(0);
+        else
+            w.WriteUInt16(0);
     }
 
     private static void ReadPlace(ref WireReader r, out int x, out int y)
     {
-        (x, y) = (r.ReadUInt16(), r.ReadUInt16());
-        if ((x | y) != 0)
-            CheckPos(x, y);
+        x = y = EntityChange.NoPlace;
+        ushort first = r.ReadUInt16();
+        if (first != 0)
+            ReadPos(ref r, first, out x, out y);
     }
 
     private static void WriteThings(ref WireWriter w, OwnBlock own)
@@ -93,7 +91,7 @@ public static partial class Codec
             w.WriteByte((byte)((at.Z != own.Motion.Z ? ThingLevel : 0) | (speeds ? ThingSpeeds : 0) | (at.Slide.Active ? ThingSlides : 0) | (thing.Floats ? ThingFloats : 0)
                 | (at.Posture == Posture.Lying ? ThingLies : 0) | (thing.Radius != 0 ? ThingBody : 0) | (thing.PassesFlaps ? ThingPassesFlaps : 0) | (weightless ? ThingWeightless : 0)));
             if (at.Z != own.Motion.Z)
-                w.WriteVarUInt(CheckCoordinate(at.Z, Limits.MaxMapLevels, "z"));
+                w.WriteVarUInt(CheckLevel(at.Z));
             if (speeds)
             {
                 w.WriteVarInt(CheckVelocity(at.VelX));
@@ -127,14 +125,12 @@ public static partial class Codec
         {
             long id = previous = ReadId(ref r, previous, true);
             long x = own.Motion.X + r.ReadVarInt(), y = own.Motion.Y + r.ReadVarInt();
-            if (x is < 0 or > ushort.MaxValue || y is < 0 or > ushort.MaxValue)
-                throw Bad("a taken thing's position is outside the map's range");
-            CheckPos((int)x, (int)y);
+            CheckPos(x, y);
             byte parts = r.ReadByte();
             var at = new MotionState { X = (int)x, Y = (int)y, Z = own.Motion.Z, Posture = (parts & ThingLies) != 0 ? Posture.Lying : Posture.Standing, Driver = (parts & ThingWeightless) != 0 ? MotionDriver.ZeroG : MotionDriver.Grounded };
             if ((parts & ThingLevel) != 0)
             {
-                at.Z = ReadRanged(ref r, 1, Limits.MaxMapLevels, "a taken thing's level");
+                at.Z = ReadLevel(ref r, "a taken thing's level");
                 if (at.Z == own.Motion.Z)
                     throw Bad("a taken thing names the own level");
             }

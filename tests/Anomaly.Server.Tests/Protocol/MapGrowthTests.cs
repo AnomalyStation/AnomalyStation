@@ -194,13 +194,6 @@ public class MapGrowthTests
         Assert.True(growth.Relaid);
         Assert.Equal(new[] { 2, 5, 6, 7, 8, 9, 10, 11 }, growth.NewCells());
         Assert.Equal(new[] { 1, 2, -1, 3, 4, -1, -1, -1, -1, -1, -1, -1 }, growth.Relay(new[] { 1, 2, 3, 4 }, -1));
-        Assert.Equal(4, growth.Relocate(3));
-        byte[] bits = growth.RelayBits(new byte[] { 0b1001 });
-        Assert.Equal(new byte[] { 0b10001, 0 }, bits);
-        var keyed = new Dictionary<int, string> { [1] = "b", [2] = "c" };
-        growth.Rekey(keyed);
-        Assert.Equal("b", keyed[1]);
-        Assert.Equal("c", keyed[3]);
         var levels = new MapGrowth(2, 2, 1, 2, 2, 3);
         Assert.False(levels.Relaid);
         Assert.Equal(new[] { 4, 5, 6, 7, 8, 9, 10, 11 }, levels.NewCells());

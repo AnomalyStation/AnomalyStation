@@ -78,6 +78,14 @@ first leg meets the station for the first time, the way back meets it again) and
 `GODOT_ARGS="--disable-vsync --max-fps 60"` takes the display's refresh out of the frame times, and `--still` stands at the
 station's centre instead of flying.
 
+`tools/perf/fly.sh --space` is the flight in space: MetaStation Tall, the client's code compiled as in a release, along the
+station's hull, round its corner and in over the roof (75 s; `--legs round,over` is the long one, once round the hull and across
+the whole roof, five and a half minutes; `--legs tall` goes 136 m up, across the station up there and back 80 m under it, three
+minutes). Its `summary.txt` holds the frame times, the hitches (a
+frame of more than 33 ms that takes over twice as long as those around it) and whether the flight kept to the limits: no frame
+over 50 ms, at most 5 hitches a minute, no correction of the prediction. For the server's side fly bots round the station:
+`Anomaly.Tools.Bots --bots 100 --behaviour mixed --flying 20` against a server with dev commands.
+
 ### Inside the engine
 
 What Godot itself does in a frame (culling, the renderer's passes, preparing meshes and materials again) shows only in a Godot built

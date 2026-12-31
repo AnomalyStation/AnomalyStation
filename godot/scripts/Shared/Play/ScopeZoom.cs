@@ -82,11 +82,12 @@ public static class ScopeZoom
     public static float Reach(float zoom) => ViewZoom.Reach(zoom);
 
     /// <summary>
-    /// Where the dark distance fog of <paramref name="fogTiles"/> (<see cref="PostLook.Fogs"/>) starts and where it is whole, in tiles, under
-    /// <paramref name="zoom"/>: both drawn back by the reach, so a 2x zoom sees twice as far before the dark.
+    /// The darkness in the distance: from where to where it grows (metres), and how much of it there is. One of <paramref name="fogTiles"/> (<see cref="PostLook.Fogs"/>) is drawn back by
+    /// the view's <paramref name="reach"/>, so a 2x zoom sees twice as far before the dark. Without one only the last tenth of what the camera draws (<paramref name="far"/>, metres) fades, so
+    /// that a long corridor has no hard end; and <paramref name="open"/> (0 to 1) takes that away for a viewer in open space, who sees the station against the stars.
     /// </summary>
-    public static (float Start, float End) FogTiles(int fogTiles, float zoom)
-        => (PostLook.FogStart(fogTiles) * Reach(zoom), fogTiles * Reach(zoom));
+    public static (float Start, float End, float Share) Fog(int fogTiles, float reach, float far, float open)
+        => fogTiles > 0 ? (PostLook.FogStart(fogTiles) * reach * TileSpace.TileSize, fogTiles * reach * TileSpace.TileSize, 1f) : (far * 0.9f, far, 1f - open);
 
     /// <summary>The first-person far plane, in metres, for the preset's <paramref name="viewDistance"/> under <paramref name="zoom"/>.</summary>
     public static float FarPlane(float viewDistance, float zoom) => viewDistance * Reach(zoom);

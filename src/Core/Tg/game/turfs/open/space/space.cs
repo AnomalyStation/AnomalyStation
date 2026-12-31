@@ -290,6 +290,9 @@ public partial class turf_open_space : turf_open
         return FALSE;
     }
 
+    // DEVIATION(DV2056): where space ends, far out, one comes in again from the opposite side: what was built there would be cut in two
+    public override object CanBuildHere() => OpenSpace.IsFarEnd(this) ? FALSE : base.CanBuildHere();
+
     // tg: code/game/turfs/open/space/space.dm:130  (M5 slice 4: rods and floor tiles on space)
     public override async DmTask<object> item_interaction(mob_living user = null, obj_item tool = null, DmList modifiers = null, params object[] __extra)
     {
@@ -396,7 +399,7 @@ public partial class turf_open_space : turf_open
 {
     // DEVIATION(DV2019): tg's plain space shuts a level off from the one under it (only its space/openspace does not); here one flies through it, and sees through it. What is
     // over a room is its roof, and only a hole in that opens it.
-    internal bool OpensDown => GET_TURF_BELOW(this) is turf_open below && !ShapeIndex.Roofed(World.Current, below);
+    internal bool OpensDown => GET_TURF_BELOW(this) is turf below ? below is turf_open && !ShapeIndex.Roofed(World.Current, below) : OpenSpace.IsUnder(this);
 
     public override object zPassIn(object direction = null)
         => Dm.eq(direction, UP) ? Dm.num(OpensDown && !ShapeIndex.Holds(this, BLOCK_Z_IN_UP)) : base.zPassIn(direction);

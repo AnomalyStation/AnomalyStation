@@ -14,7 +14,7 @@ public static partial class Codec
 
     // [u8 target kind: 1 entity, 2 turf, 3 screen, 4 ceiling]
     //   Entity, Screen: [varuint id >= 1]
-    //   Turf, Ceiling:  [u8 x 1..255] [u8 y 1..255] [varuint z 1..16]
+    //   Turf, Ceiling:  [tile x in one byte] [tile y in one byte] [varuint z] (Codec.V145.cs)
 
     private static void WriteTarget(ref WireWriter w, TargetKind kind, long target, int x, int y, int z, string what)
     {
@@ -33,12 +33,10 @@ public static partial class Codec
             case TargetKind.Turf:
                 if (target != 0)
                     throw Bad(what + " names a turf target and an id");
-                if (x < 1 || x > Limits.MaxMapSize || y < 1 || y > Limits.MaxMapSize || z < 1 || z > Limits.MaxMapLevels)
-                    throw Bad(what + " names a turf outside the map's range");
                 w.WriteByte((byte)kind);
-                w.WriteByte((byte)x);
-                w.WriteByte((byte)y);
-                w.WriteVarUInt((ulong)z);
+                WriteByteTile(ref w, x, what + "'s turf x");
+                WriteByteTile(ref w, y, what + "'s turf y");
+                w.WriteVarUInt(CheckLevel(z));
                 break;
             default:
                 throw Bad(what + " has no target of a known kind");
@@ -62,11 +60,9 @@ public static partial class Codec
             case TargetKind.Ceiling:
             case TargetKind.Turf:
                 kind = (TargetKind)kindByte;
-                x = r.ReadByte();
-                y = r.ReadByte();
-                z = ReadRanged(ref r, 1, Limits.MaxMapLevels, what + "'s turf z");
-                if (x < 1 || x > Limits.MaxMapSize || y < 1 || y > Limits.MaxMapSize)
-                    throw Bad(what + " names a turf outside the map's range");
+                x = ReadByteTile(ref r, what + "'s turf x");
+                y = ReadByteTile(ref r, what + "'s turf y");
+                z = ReadLevel(ref r, what + "'s turf z");
                 break;
             default:
                 throw Bad(what + " has an unknown target kind " + kindByte);
@@ -265,7 +261,7 @@ public static partial class Codec
 
     // ---- private images (the private block) ----
 
-    private const int MinImageBytes = 9; // version 27: and the holder and its name; version 30: and the turf's three coordinates; version 35: and the override flag
+    private const int MinImageBytes = 7; // version 27: and the holder and its name; version 30: and the turf's level; version 35: and the override flag
 
     private static long MaxImagesSize(OwnBlock own)
         => 3L * 5 + MaxImageListBytes(own.ImagesAdded) + MaxImageListBytes(own.ImagesChanged) + own.ImagesRemoved.Count * 10L;
@@ -313,12 +309,15 @@ public static partial class Codec
                 throw Bad("a private image held by a negative id");
             w.WriteVarUInt((ulong)e.Holder);
             w.WriteString(e.HolderName, Limits.MaxImageHolderNameBytes);
-            // version 30 (section 39): [varuint turf x] [varuint turf y] [varuint turf z], all 0 for none
-            if (e.TurfX < 0 || e.TurfY < 0 || e.TurfZ < 0 || (e.TurfX == 0) != (e.TurfY == 0) || (e.TurfX == 0) != (e.TurfZ == 0))
-                throw Bad("a private image on a turf names a partial or a negative position");
-            w.WriteVarUInt((ulong)e.TurfX);
-            w.WriteVarUInt((ulong)e.TurfY);
-            w.WriteVarUInt((ulong)e.TurfZ);
+            // version 30 (section 39): the turf; version 145: its level first, [varuint turf z, 0 for none] and else its x and y
+            if (e.TurfZ == 0 && (e.TurfX != 0 || e.TurfY != 0))
+                throw Bad("a private image on a turf without a level");
+            w.WriteVarUInt(e.TurfZ == 0 ? 0 : CheckLevel(e.TurfZ));
+            if (e.TurfZ != 0)
+            {
+                WriteTile(ref w, e.TurfX, "a private image's turf x");
+                WriteTile(ref w, e.TurfY, "a private image's turf y");
+            }
             // version 35 (section 44): [u8 override 0 or 1]
             w.WriteByte(e.Override ? (byte)1 : (byte)0);
         }
@@ -355,17 +354,14 @@ public static partial class Codec
             long attached = ReadNonNegativeLong(ref r, "a private image's attachment");
             long holder = ReadNonNegativeLong(ref r, "a private image's holder");
             string holderName = r.ReadString(Limits.MaxImageHolderNameBytes);
-            long turfX = ReadNonNegativeLong(ref r, "a private image's turf x");
-            long turfY = ReadNonNegativeLong(ref r, "a private image's turf y");
-            long turfZ = ReadNonNegativeLong(ref r, "a private image's turf z");
-            if ((turfX == 0) != (turfY == 0) || (turfX == 0) != (turfZ == 0) || turfX > Limits.MaxMapSize || turfY > Limits.MaxMapSize || turfZ > Limits.MaxMapLevels)
-                throw Bad("a private image names a turf outside the limits");
+            int turfZ = ReadRanged(ref r, 0, Limits.MaxMapLevels, "a private image's turf z");
+            int turfX = turfZ == 0 ? 0 : ReadTile(ref r, "a private image's turf x"), turfY = turfZ == 0 ? 0 : ReadTile(ref r, "a private image's turf y");
             byte overrideFlag = r.ReadByte();
             if (overrideFlag > 1)
                 throw Bad("a private image's override flag is " + overrideFlag);
             if (appearance.IsNone && overrideFlag == 0)
                 throw Bad("a private image names no appearance");
-            into.Add(new ImageEntry(id, appearance, attached) { Holder = holder, HolderName = holderName, TurfX = (int)turfX, TurfY = (int)turfY, TurfZ = (int)turfZ, Override = overrideFlag == 1 });
+            into.Add(new ImageEntry(id, appearance, attached) { Holder = holder, HolderName = holderName, TurfX = turfX, TurfY = turfY, TurfZ = turfZ, Override = overrideFlag == 1 });
         }
     }
 }

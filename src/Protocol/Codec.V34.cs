@@ -2,11 +2,11 @@ namespace Anomaly.Protocol;
 
 // Version 34 (M7x slice A, MessagesV34.cs, docs/ai/specs/protocol.md section 43):
 //
-//   aim (a Click's or a mouse action's, its modifiers byte bit 7): [varint east 0..65536] [varint north 0..65536] [u16 up mm] [u16 yaw]
+//   aim (a Click's or a mouse action's, its modifiers byte bit 7): [varint east] [varint north] [u16 up mm] [u16 yaw]
 //                                                                [i16 pitch -16384..16384] [varuint seen: the render tick, 1/16 tick (version 88)]
 //   MouseDown (15), MouseDrag (16), MouseUp (17): [u8 target kind 0..3] [target unless 0] [u8 button 1..3]
 //                                                [u8 modifiers: shift 1, ctrl 2, alt 4, bit 7 aim] [u8 icon-x 0..32] [u8 icon-y 0..32] [aim]
-//   entity record flags bit 7, change mask bit 16: a shot: [varint x 0..8192] [varint y 0..8192] [i16 height 1/16 px] [i16 slope 1/4096] [u16 angle]
+//   entity record flags bit 7, change mask bit 16: a shot: [varint x] [varint y] [i16 height 1/16 px] [i16 slope 1/4096] [u16 angle]
 //   CameraShake: a kind byte after the id (0 shake, 1 recoil)
 //
 // Every rule of the earlier codecs holds: TryDecode never throws, and a message that decodes encodes back to the same bytes.
@@ -34,7 +34,8 @@ public static partial class Codec
         long east = r.ReadVarInt(), north = r.ReadVarInt();
         ushort up = r.ReadUInt16(), yaw = r.ReadUInt16();
         short pitch = unchecked((short)r.ReadUInt16());
-        if (east < 0 || east > Limits.MaxAimCoordinate || north < 0 || north > Limits.MaxAimCoordinate || pitch < -ShotAim.MaxPitch || pitch > ShotAim.MaxPitch)
+        if (east < Limits.MinAimCoordinate || east > Limits.MaxAimCoordinate || north < Limits.MinAimCoordinate || north > Limits.MaxAimCoordinate
+            || pitch < -ShotAim.MaxPitch || pitch > ShotAim.MaxPitch)
             throw Bad("an aim out of range");
         ulong seen = r.ReadVarUInt();
         if (seen > long.MaxValue)
@@ -97,8 +98,7 @@ public static partial class Codec
 
     private static void WriteShot(ref WireWriter w, in ShotState shot)
     {
-        if (shot.OriginX < 0 || shot.OriginX > Limits.MaxShotCoordinate || shot.OriginY < 0 || shot.OriginY > Limits.MaxShotCoordinate)
-            throw Bad("a shot's origin outside the map");
+        CheckShotOrigin(shot.OriginX, shot.OriginY);
         w.WriteVarInt(shot.OriginX);
         w.WriteVarInt(shot.OriginY);
         w.WriteUInt16(unchecked((ushort)shot.OriginH));
@@ -109,9 +109,14 @@ public static partial class Codec
     private static ShotState ReadShot(ref WireReader r)
     {
         long x = r.ReadVarInt(), y = r.ReadVarInt();
-        if (x < 0 || x > Limits.MaxShotCoordinate || y < 0 || y > Limits.MaxShotCoordinate)
-            throw Bad("a shot's origin outside the map");
+        CheckShotOrigin(x, y);
         short height = unchecked((short)r.ReadUInt16()), slope = unchecked((short)r.ReadUInt16());
         return new ShotState((int)x, (int)y, height, slope, r.ReadUInt16());
+    }
+
+    private static void CheckShotOrigin(long x, long y)
+    {
+        if (x < Limits.MinShotCoordinate || x > Limits.MaxShotCoordinate || y < Limits.MinShotCoordinate || y > Limits.MaxShotCoordinate)
+            throw Bad("a shot's origin outside the range of a map");
     }
 }

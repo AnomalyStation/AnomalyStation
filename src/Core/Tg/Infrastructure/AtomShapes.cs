@@ -258,7 +258,7 @@ public static class AtomShapes
     internal static ModelPose.Surroundings Around(World world) => new()
     {
         LevelAbove = z => MapView.LinkedBelow(world, z + 1),
-        OpenAbove = (x, y, z) => KindOf(MapView.TurfAt(world, x, y, z + 1)) == TurfKind.Void && MapView.LinkedBelow(world, z + 1),
+        OpenAbove = (x, y, z) => KindOf(MapView.Ask(world, x, y, z + 1)) == TurfKind.Void && MapView.LinkedBelow(world, z + 1) && !CeilingSystem.Of(world).At(x, y, z).Exists,
         DeckLinked = (e, model, dz) => MapView.TurfAt(world, e.X, e.Y, e.Z + dz) is { } cell && cell.dm_held.Any(t => IsSeen(t) && ThingShapes.ModelOf(LookOf(t)) == model),
         SunTilt = SunTilt,
     };
@@ -294,7 +294,8 @@ public static class AtomShapes
                 Connects = (x, y, z) => Closed(x, y, z) || Holds(x, y, z, RenderKind.FullWindow) || Holds(x, y, z, RenderKind.Grille)
                     || Holds(x, y, z, RenderKind.Airlock) || Holds(x, y, z, RenderKind.PodDoor),
                 DoorFace = DoorFace,
-                OverOpenSpace = (x, y, z) => z > 1 && KindOf(MapView.TurfAt(_world, x, y, z)) == TurfKind.Void && MapView.LinkedBelow(_world, z),
+                OverOpenSpace = (x, y, z) => z > 1 && KindOf(MapView.Ask(_world, x, y, z)) == TurfKind.Void && MapView.LinkedBelow(_world, z),
+                HasCeiling = (x, y, z) => CeilingSystem.Of(_world).At(x, y, z).Exists,
                 IsFullWindow = (x, y, z) => Holds(x, y, z, RenderKind.FullWindow),
             };
         }

@@ -39,6 +39,8 @@ public class PassageTests(ITestOutputHelper output)
         {
             for (int z = 1; z <= MapView.Levels(w.World); z++)
             {
+                if (!MapView.CellsOf(w.World).HasField(z))
+                    continue; // the open space under and over the station
                 var level = new Level(w.World, z);
                 if (level.Empty)
                     continue;
@@ -136,8 +138,14 @@ public class PassageTests(ITestOutputHelper output)
                 ShapeBox tile = WalkShapes.Block(x, y);
                 if (!LocomotionSeam.BlocksFace(thing))
                 {
-                    field.Close(tile, radius);
-                    return;
+                    // (what is wider than a tile, like the gateway, stands on all that it covers)
+                    (int west, int south) = (x + (int)MathF.Floor(thing.bound_x / 32), y + (int)MathF.Floor(thing.bound_y / 32));
+                    for (int tx = west; tx < west + MathF.Ceiling(thing.bound_width / 32); tx++)
+                        for (int ty = south; ty < south + MathF.Ceiling(thing.bound_height / 32); ty++)
+                            field.Close(WalkShapes.Block(tx, ty), radius);
+                    if (thing.bound_width <= 32 && thing.bound_height <= 32)
+                        return;
+                    continue;
                 }
                 int dir = (int)thing.dir;
                 if ((dir & 1) != 0) field.Close(tile with { Z1 = tile.Z0 }, radius);

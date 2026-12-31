@@ -209,8 +209,10 @@ public partial class PhysicsView : MeshInstance3D
         (int low, int high) = LevelsAround(in f);
         ReplicaWorld replica = f.Session.Replica;
         for (int z = low; z <= high; z++)
-            for (int x = Math.Max(1, mx - Radius); x <= Math.Min(f.World.Width, mx + Radius); x++)
-                for (int y = Math.Max(1, my - Radius); y <= Math.Min(f.World.Height, my + Radius); y++)
+        {
+            (int west, int south, int east, int north) = f.World.Bounds(z);
+            for (int x = Math.Max(west, mx - Radius); x <= Math.Min(east, mx + Radius); x++)
+                for (int y = Math.Max(south, my - Radius); y <= Math.Min(north, my + Radius); y++)
                 {
                     if (Shown.HasFlag(PhysicsLayers.Walk))
                         DrawWalk(replica, x, y, z);
@@ -221,6 +223,7 @@ public partial class PhysicsView : MeshInstance3D
                     foreach (PickShape shape in _shapes)
                         DrawHit(shape, f.Look, TileSpace.WorldY(z));
                 }
+        }
         if (!Shown.HasFlag(PhysicsLayers.Hit))
             return;
         _shapes.Clear();

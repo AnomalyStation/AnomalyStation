@@ -194,14 +194,17 @@ public partial class turf : atom
     /// </summary>
     internal turf dm_replaced_by;
 
-    /// <summary>The datum itself, or for a replaced turf the turf now at its cell (the end of its <see cref="dm_replaced_by"/> links).</summary>
+    /// <summary>
+    /// The datum itself, or for a replaced turf the turf now at its cell (the end of its <see cref="dm_replaced_by"/> links); a tile of open
+    /// space that was dropped goes back to its place first (<see cref="MapGrid.Back"/>).
+    /// </summary>
     internal static datum dm_identity(datum d)
     {
         if (d is not turf t)
             return d;
         while (t.dm_replaced_by != null)
             t = t.dm_replaced_by;
-        return t;
+        return t.dm_dropped ? dm_identity(MapGrid.Of(World.Current).Back(t)) : t;
     }
 
     /// ChangeTurf passes the old signal tables here so initialization can update them directly.
@@ -413,30 +416,10 @@ public partial class turf : atom
             return;
 
         //move the turf
-        // LISTASSERTLEN(old_area.turfs_to_uncontain_by_zlevel, z, list()) (__HELPERS/_lists.dm:114), expanded inline (rules 11.1 (e))
-        if (length(old_area.turfs_to_uncontain_by_zlevel) < z)
-        {
-            float _OLD_LENGTH = length(old_area.turfs_to_uncontain_by_zlevel);
-            old_area.turfs_to_uncontain_by_zlevel.len = z;
-            /* Convert the optional argument to a if check */
-            foreach (object _USELESS_VAR in Dm.each(Dm.list(Dm.list())))
-            {
-                for (float _INDEX_TO_ASSIGN_TO = _OLD_LENGTH + 1, _INDEX_TO_ASSIGN_TO__end = z; _INDEX_TO_ASSIGN_TO <= _INDEX_TO_ASSIGN_TO__end; _INDEX_TO_ASSIGN_TO++)
-                    old_area.turfs_to_uncontain_by_zlevel[_INDEX_TO_ASSIGN_TO] = Dm.list();
-            }
-        }
-        // LISTASSERTLEN(new_area.turfs_by_zlevel, z, list()) (__HELPERS/_lists.dm:114), expanded inline (rules 11.1 (e))
-        if (length(new_area.turfs_by_zlevel) < z)
-        {
-            float _OLD_LENGTH = length(new_area.turfs_by_zlevel);
-            new_area.turfs_by_zlevel.len = z;
-            /* Convert the optional argument to a if check */
-            foreach (object _USELESS_VAR in Dm.each(Dm.list(Dm.list())))
-            {
-                for (float _INDEX_TO_ASSIGN_TO = _OLD_LENGTH + 1, _INDEX_TO_ASSIGN_TO__end = z; _INDEX_TO_ASSIGN_TO <= _INDEX_TO_ASSIGN_TO__end; _INDEX_TO_ASSIGN_TO++)
-                    new_area.turfs_by_zlevel[_INDEX_TO_ASSIGN_TO] = Dm.list();
-            }
-        }
+        // LISTASSERTLEN(old_area.turfs_to_uncontain_by_zlevel, z, list()) (__HELPERS/_lists.dm:114)
+        OpenSpace.ListOf(old_area.turfs_to_uncontain_by_zlevel, z);
+        // LISTASSERTLEN(new_area.turfs_by_zlevel, z, list()) (__HELPERS/_lists.dm:114)
+        OpenSpace.ListOf(new_area.turfs_by_zlevel, z);
         Dm.append_at(old_area.turfs_to_uncontain_by_zlevel, z, this);
         Dm.append_at(new_area.turfs_by_zlevel, z, this);
         Dm.append(new_area.contents, this);

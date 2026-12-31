@@ -67,14 +67,12 @@ public partial class datum_controller_subsystem_area_contents : datum_controller
         float total_to_clear = 0;
         foreach (area to_clear in Dm.each<area>(marked_for_clearing))
         {
-            for (int area_zlevel = 1; area_zlevel <= length(to_clear.turfs_to_uncontain_by_zlevel); area_zlevel++)
+            // the levels with nothing to clear are passed over (Dm.next_filled): a station with open space round it has thousands
+            for (float area_zlevel = Dm.next_filled(to_clear.turfs_to_uncontain_by_zlevel, 1); area_zlevel != 0; area_zlevel = Dm.next_filled(to_clear.turfs_to_uncontain_by_zlevel, area_zlevel + 1))
             {
-                if (Dm.truthy(length(to_clear.turfs_to_uncontain_by_zlevel[area_zlevel])))
-                {
-                    total_to_clear += length(to_clear.turfs_to_uncontain_by_zlevel[area_zlevel]);
-                    if (length(to_clear.turfs_by_zlevel) >= area_zlevel) //this should always be true, but stat_entry is no place for runtimes. fire() can handle that
-                        total_clearing_from += length(to_clear.turfs_by_zlevel[area_zlevel]);
-                }
+                total_to_clear += length(to_clear.turfs_to_uncontain_by_zlevel[area_zlevel]);
+                if (length(to_clear.turfs_by_zlevel) >= area_zlevel) //this should always be true, but stat_entry is no place for runtimes. fire() can handle that
+                    total_clearing_from += length(to_clear.turfs_by_zlevel[area_zlevel]);
             }
         }
         msg = Dm.text("\n  A:[] MR:[] TC:[] CF:[]", length(currentrun), length(marked_for_clearing), total_to_clear, total_clearing_from);
@@ -91,7 +89,7 @@ public partial class datum_controller_subsystem_area_contents : datum_controller
         while (Dm.truthy(length(currentrun)))
         {
             area test = currentrun[length(currentrun)] as area;
-            for (float area_zlevel = 1, area_zlevel__end = length(test.turfs_to_uncontain_by_zlevel); area_zlevel <= area_zlevel__end; area_zlevel++)
+            for (float area_zlevel = Dm.next_filled(test.turfs_to_uncontain_by_zlevel, 1); area_zlevel != 0; area_zlevel = Dm.next_filled(test.turfs_to_uncontain_by_zlevel, area_zlevel + 1))
             {
                 if (length(test.turfs_to_uncontain_by_zlevel[area_zlevel]) > ALLOWED_LOOSE_TURFS)
                 {
@@ -109,10 +107,8 @@ public partial class datum_controller_subsystem_area_contents : datum_controller
         {
             area clear = marked_for_clearing[length(marked_for_clearing)] as area;
 
-            for (float area_zlevel = 1, area_zlevel__end = length(clear.turfs_to_uncontain_by_zlevel); area_zlevel <= area_zlevel__end; area_zlevel++)
+            for (float area_zlevel = Dm.next_filled(clear.turfs_to_uncontain_by_zlevel, 1); area_zlevel != 0; area_zlevel = Dm.next_filled(clear.turfs_to_uncontain_by_zlevel, area_zlevel + 1))
             {
-                if (!Dm.truthy(length(clear.turfs_to_uncontain_by_zlevel[area_zlevel])))
-                    continue;
                 if (length(clear.turfs_by_zlevel) < area_zlevel)
                 {
                     stack_trace(Dm.text("[]([])'s turfs_by_zlevel is length [] but we are being asked to remove turfs from zlevel [] from it.", clear, clear.type, length(clear.turfs_by_zlevel), area_zlevel), "code/controllers/subsystem/area_contents.dm", 51);

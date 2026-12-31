@@ -1,9 +1,9 @@
 # Endless space: fly anywhere, build anywhere
 
-Status: nothing of it is built yet (2026-12-30). The owner's additions of the same day are worked in: a rim of real tiles round
-everything built (3.1), no darkness in the distance and a lit hull that is seen from afar (3.8), no hitches in flight (3.9), and
-what nobody watches (3.10). The ships of section 5 come after it, and every stage here keeps them in mind. Section 7 holds what
-was chosen.
+Status (2026-12-31): stages 1 and 2 are built, stage 3 is in work. The owner's additions of 2026-12-30 are worked in: a rim of real
+tiles round everything built (3.1), no darkness in the distance and a lit hull that is seen from afar (3.8), no hitches in flight
+(3.9), and what nobody watches (3.10). The ships of section 5 come after it, and every stage here keeps them in mind. Section 7 holds
+what was chosen. Sections 1 and 2 describe the world as it was before stage 1.
 
 The owner's wish: space without a floor, a ceiling or edges, as in Minecraft or Space Engineers. One flies in any direction
 and builds anywhere, and open space costs neither frames nor memory. Later one also flies ships by hand, each with a grid of
@@ -212,6 +212,10 @@ whole station in the picture: slow, but evenly so. Four took more than 50 ms, th
 | The things of a ruin one comes near | Today's queue: the nearest first, 150 a tick, 4 ms a frame |
 | The change between the full picture and the far hull | Both are there already, only one is shown |
 | The runtime's clean-up of its memory | Less to walk through; flying makes no more garbage than walking |
+| A picture of a wall or a floor that was not there before (a shuttle that moves brings a dozen) | Only it is sent to the graphics card, no longer the whole page of 2,048 pictures: 4 ms instead of 35 |
+| Code that runs for the first time: .NET compiles it then, 12 to 27 ms in the frame in which the arrivals shuttle moves | A thread of low priority compiles the code of a round while the game loads, 37,000 methods in 5 s |
+| A loop that runs long in its first call: .NET compiles it anew in the middle of that call, and the frame waits. 25 ms in the shuttle's frame, 46 in the first seconds | Methods with loops are compiled in full at once, most of them by the same thread (`TieredCompilationQuickJitForLoops` in the client's project). Nothing is left in these frames, and the others take as long as before |
+| What looks through open space level by level (what the crosshair is on, where a cobweb hangs): there are 2,000 empty ones on the way | It stops at the first ceiling and after a few levels |
 
 **The test** is a scripted flight, a new mode of `tools/perf/fly.sh`: round the station, over and under it, 200 m straight up, to a
 ruin and back, as far as the stage allows it. It runs at the end of every stage, and a stage that misses one of these is not done:
@@ -235,9 +239,38 @@ client and server on the same machine):
 | 100 bots, 20 flying: a tick's middle and 95 % | 18.8, 36.9 ms (mean of four windows of 10 s) | 18.1, 35.3 ms |
 | 100 bots, none flying, both servers in turn on the quiet machine: a tick's middle, its parts together | 9.2, 14.1 ms | 9.4, 14.2 ms |
 
-So stage 1 costs the server nothing that can be measured, and the client flies a little better. One frame of the flight is still over
-50 ms and the hitches are over their limit, as they were: the station seen whole (stage 5) and the light made anew at a level border
-(stage 2).
+So stage 1 costs the server nothing that can be measured, and the client flies a little better. One reservation: with 100 bots standing
+by, the server after stage 1 ran twice, and the table has the second run. In the first (12.2 ms in the middle) everything took a third
+longer alike, also what stage 1 does not touch, which looks like the machine and not like the stage.
+
+After stage 2 (2026-12-31), the same short flight with the client of stage 1 and with that of stage 2, one after the other on the same machine:
+
+| | Stage 1 | Stage 2 | Stage 2, loops compiled at once |
+|---|---|---|---|
+| Frame: middle, 95 %, 99 %, longest | 8.5, 15.6, 22.4, 54.7 ms | 8.5, 19.0, 26.1, 64.9 ms | 8.5, 18.2, 23.5, 40.3 ms |
+| Frames over 33 ms, over 50 ms | 11, 1 | 27, 1 | 13, none |
+| Hitches | 5.4 a minute | 4.6 a minute | 5.3 a minute |
+| Corrections | the one for the teleport | the same | the same |
+| The server after its start | 3.8 GB in memory | 3.8 GB | 3.7 GB |
+| The world built at the join, then loaded | 2.8 s, 2.5 s | 3.2 s, 2.2 s | 3.0 s, 2.2 s |
+
+The hitches are at their limit: 4 to 5 in one flight, 6 or 7 in the next with the same build. The slowest frames are 3 ms longer because the last leg shows more: it crosses the station 14 m over its roof with the whole of it in the picture (at most 5,084 draw calls), where the body of stage 1 went along the upper level, over which there was nothing (3,506). One frame was still over 50 ms in both, in which the arrivals shuttle moves, 10 s after the start: .NET compiled 21 ms of code in it. It is gone in the last column.
+A longer flight with that last build, the short one and then once across the roof (2.7 minutes, 16,000 frames): 8.5, 17.6, 24.5, 109.1 ms, 4.0 hitches a minute, four frames over
+50 ms. In three of the four the game's own code took less than 4 ms, no memory was cleaned up and nothing was compiled: the engine or the machine waited.
+
+The longer flights of stage 2:
+
+| | Frame: middle, 95 %, 99 %, longest | Over 33 ms, over 50 ms | Hitches a minute | Corrections |
+|---|---|---|---|---|
+| Straight up, across the station, down the far side, back under it (3 minutes) | 8.4, 15.2, 20.7, 74.4 ms | 5, 1 | 0.9 | the one for the teleport |
+| Once round the station (4 minutes) | 8.3, 9.5, 13.0, 78.1 ms | 4, 2 | 1.0 | the same |
+| Across the whole roof (1.5 minutes) | 9.1, 22.0, 29.4, 79.0 ms | 31, 1 | 3.4 | the same |
+
+They were flown before the last repairs: in all three the longest frame is the one in which the arrivals shuttle moves, 10 s after the
+start. The way up is 136 m, not 200.
+
+100 bots, 20 of them flying up to 12 m over and under the station: a tick's middle and 95 % 19.5 and 33.7 ms, against 18.1 and 35.3 after
+stage 1. Leaving the levels of the station costs nothing that can be told from the spread between runs.
 
 ### 3.10 What nobody watches
 

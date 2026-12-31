@@ -622,7 +622,7 @@ public static class DevCommandLine
                 bool turf = w[1].StartsWith("/turf/open/floor", StringComparison.Ordinal) && w[1].Length <= Anomaly.Core.Motion.CeilingState.MaxTurfLength;
                 if (!turf && w[1] is not ("none" or "lattice" or "catwalk" or "scrape" or "break" or "fix")) return Fail(usage, out error);
                 if (!int.TryParse(w[2], out int cx) || !int.TryParse(w[3], out int cy) || !int.TryParse(w[4], out int cz)
-                    || cx < 1 || cy < 1 || cz < 1 || cx > Limits.MaxMapSize || cy > Limits.MaxMapSize || cz > Limits.MaxMapLevels) return Fail(usage, out error);
+                    || !Limits.IsTile(cx, cy, cz)) return Fail(usage, out error);
                 int width = 1, height = 1;
                 if (w.Length == 7 && (!int.TryParse(w[5], out width) || !int.TryParse(w[6], out height)
                     || width < 1 || height < 1 || width > 16 || height > 16)) return Fail(usage, out error);
@@ -1668,16 +1668,16 @@ public static class DevCommandLine
     {
         x = y = z = null;
         error = null;
-        if (!Coordinate(w[first], out int cx) || !Coordinate(w[first + 1], out int cy)) return Fail($"'{w[first]} {w[first + 1]}' is not a map position (1 to {Limits.MaxMapSize})", out error);
-        int cz = 1;
-        if (w.Length > first + 2 && !int.TryParse(w[first + 2], NumberStyles.None, CultureInfo.InvariantCulture, out cz)) return Fail($"'{w[first + 2]}' is not a z level", out error);
-        if (cz < 1 || cz > Limits.MaxMapLevels) return Fail($"the z level is 1 to {Limits.MaxMapLevels}", out error);
+        if (!Coordinate(w[first], out int cx) || !Coordinate(w[first + 1], out int cy)) return Fail($"'{w[first]} {w[first + 1]}' is not a map position ({Limits.MinTile} to {Limits.MaxTile})", out error);
         x = cx;
         y = cy;
+        if (w.Length <= first + 2) return true; // the station's lowest level (ServerHost.RunDev)
+        if (!int.TryParse(w[first + 2], NumberStyles.None, CultureInfo.InvariantCulture, out int cz)) return Fail($"'{w[first + 2]}' is not a z level", out error);
+        if (cz < 1 || cz > Limits.MaxMapLevels) return Fail($"the z level is 1 to {Limits.MaxMapLevels}", out error);
         z = cz;
         return true;
     }
 
     private static bool Coordinate(string word, out int value)
-        => int.TryParse(word, NumberStyles.None, CultureInfo.InvariantCulture, out value) && value >= 1 && value <= Limits.MaxMapSize;
+        => int.TryParse(word, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out value) && Limits.IsTile(value, value);
 }

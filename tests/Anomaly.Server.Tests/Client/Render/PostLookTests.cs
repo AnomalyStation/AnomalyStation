@@ -10,8 +10,7 @@ public class PostLookTests
     public void TheLookHasTheOwnersDefaultsAndItsOptionsAreSaved()
     {
         var options = new PlayOptions();
-        // the owner's defaults (2026-10-31)
-        Assert.Equal((0, 100, 100, 0, 40, 40, 30, 50, 130, 1, 40), (options.Tonemap, options.SaturationPercent, options.ContrastPercent, options.SplitTonePercent,
+        Assert.Equal((0, 100, 100, 0, 0, 40, 30, 50, 130, 1, 40), (options.Tonemap, options.SaturationPercent, options.ContrastPercent, options.SplitTonePercent,
             options.FogTiles, options.GrainPercent, options.VignettePercent, options.BloomPercent, options.BloomThresholdPercent, options.OutlineWidth, options.OutlinePercent));
         options.Tonemap = 2;
         options.SaturationPercent = 80;
@@ -27,6 +26,14 @@ public class PostLookTests
         PlayOptions read = PlayOptions.Parse(options.ToText(), null);
         Assert.Equal((2, 80, 115, 40, 24, 30, 50, 150, 90, 2, 70), (read.Tonemap, read.SaturationPercent, read.ContrastPercent, read.SplitTonePercent,
             read.FogTiles, read.GrainPercent, read.VignettePercent, read.BloomPercent, read.BloomThresholdPercent, read.OutlineWidth, read.OutlinePercent));
+    }
+
+    [Fact]
+    public void TheDarknessInTheDistanceIsSwitchedOffOnceInAnOlderFile()
+    {
+        Assert.Equal(0, PlayOptions.Parse("options_version=14\nfog=40\n", null).FogTiles);
+        Assert.Equal(0, PlayOptions.Parse("fog=24\n", null).FogTiles);
+        Assert.Equal(40, PlayOptions.Parse("options_version=15\nfog=40\n", null).FogTiles); // chosen since
     }
 
     [Fact]

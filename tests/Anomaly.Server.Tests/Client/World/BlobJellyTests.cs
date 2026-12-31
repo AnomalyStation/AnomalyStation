@@ -74,17 +74,17 @@ public class BlobJellyTests
     }
 
     [Fact]
-    public void TilesOffTheMapOrItsLevelsAreLeftOutAndAReusedBufferIsCleared()
+    public void TheMapWrapsRoundTheTextureAndAReusedBufferIsCleared()
     {
         var first = new Dictionary<(int X, int Y, int Z), CarpetCell> { [(2, 2, 1)] = Blob() };
         byte[] buffer = BlobJelly.PackCells(first, 3, 3, 2, NoWalls, Top);
         var second = new Dictionary<(int X, int Y, int Z), CarpetCell>
         {
-            [(0, 1, 1)] = Blob(), [(4, 1, 1)] = Blob(), [(1, 4, 1)] = Blob(), [(1, 1, 3)] = Blob(), [(1, 1, 0)] = Blob(), [(3, 3, 2)] = Blob(),
+            [(3 + 3 * 100, 3 - 3 * 100, 2 + 2 * 1000)] = Blob(),
         };
         byte[] again = BlobJelly.PackCells(second, 3, 3, 2, NoWalls, Top, buffer);
         Assert.Same(buffer, again);
-        // the first tile is gone, only the one on the map is there
+        // the first tile is gone, only the second is there, where a tile a hundred textures nearer would be
         Assert.Equal(0, again[At(2, 2, 1, 3, 3) + 3]);
         Assert.Equal(new[] { At(3, 3, 2, 3, 3) + 3 }, Enumerable.Range(0, again.Length).Where(i => again[i] == 255 && i % 4 == 3));
         // a buffer of the wrong size is replaced
@@ -414,8 +414,8 @@ public class BlobJellyTests
         foreach (string uniform in new[] { "uniform sampler2DArray cells", "uniform vec3 cells_size", "uniform float shell_top", "uniform float level_height",
             "uniform float edge_round", "uniform vec4 glows[16]", "uniform int glow_count", "uniform float tile_size", "hint_depth_texture" })
             Assert.Contains(uniform, include);
-        Assert.Contains("_cellsTexture.UpdateLayer(Level(z - 1), z - 1);", layer);
-        foreach (string set in new[] { "Set(\"cells\", _cellsTexture);", "Set(\"cells_size\", new Vector3(w, h, levels));", "(\"shell_top\", JellyTop)",
+        Assert.Contains("_cellsTexture.UpdateLayer(Level(layer), layer);", layer);
+        foreach (string set in new[] { "Set(\"cells\", _cellsTexture);", "Set(\"cells_size\", new Vector3(CellsSide, CellsSide, CellsLevels));", "(\"shell_top\", JellyTop)",
             "(\"level_height\", TileSpace.LevelHeight)", "(\"edge_round\", BlobJelly.ShellEdge * TileSpace.TileSize)", "Set(\"glows\", _glows);", "Set(\"glow_count\", n);" })
             Assert.Contains(set, layer);
         Assert.Contains("private const int MaxGlows = 16;", layer);
@@ -425,7 +425,7 @@ public class BlobJellyTests
         foreach (string bit in new[] { "if ((bare & 2) != 0) { e *= jelly_profile(g.x); }", "if ((bare & 4) != 0) { e *= jelly_profile(f.y); }",
             "if ((bare & 8) != 0) { e *= jelly_profile(f.x); }", "if ((bare & 32) != 0) { e *= jelly_profile(length(vec2(g.x, f.y))); }",
             "if ((bare & 128) != 0) { e *= jelly_profile(length(vec2(f.x, g.y))); }",
-            "texelFetch(cells, ivec3(c, level), 0)" })
+            "texelFetch(cells, ivec3(c, level) & (ivec3(cells_size) - ivec3(1)), 0)" })
             Assert.Contains(bit, include);
         // from outside only the front faces are drawn; inside both, with the inside walk
         Assert.Contains("cull_back", outside);

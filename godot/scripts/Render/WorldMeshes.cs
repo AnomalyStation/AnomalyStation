@@ -120,4 +120,23 @@ public static class WorldMeshes
         occluder.SetArrays(vertices.ToArray(), indices.ToArray());
         return occluder;
     }
+
+    /// <summary>The occluder mesh of level sheets of cells, each at its height in metres.</summary>
+    public static ArrayOccluder3D SheetOccluder(IReadOnlyList<(WallBox Box, float Y)> sheets)
+    {
+        var vertices = new Vector3[sheets.Count * 4];
+        var indices = new int[sheets.Count * 6];
+        for (int n = 0; n < sheets.Count; n++)
+        {
+            (WallBox box, float y) = sheets[n];
+            float x0 = (box.MinX - 1) * TileSpace.TileSize, x1 = box.MaxX * TileSpace.TileSize;
+            float zNorth = -box.MaxY * TileSpace.TileSize, zSouth = -(box.MinY - 1) * TileSpace.TileSize;
+            int i = n * 4, j = n * 6;
+            (vertices[i], vertices[i + 1], vertices[i + 2], vertices[i + 3]) = (new(x0, y, zNorth), new(x1, y, zNorth), new(x1, y, zSouth), new(x0, y, zSouth));
+            (indices[j], indices[j + 1], indices[j + 2], indices[j + 3], indices[j + 4], indices[j + 5]) = (i, i + 1, i + 2, i, i + 2, i + 3);
+        }
+        var occluder = new ArrayOccluder3D();
+        occluder.SetArrays(vertices, indices);
+        return occluder;
+    }
 }

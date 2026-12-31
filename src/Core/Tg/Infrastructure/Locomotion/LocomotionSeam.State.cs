@@ -39,7 +39,7 @@ public static partial class LocomotionSeam
         // DV2024: what lies in the open crates and lockers, by their ids, and what came to one in this tick
         internal readonly SortedDictionary<long, Load> Loads = new();
         internal readonly List<(obj_item Item, atom_movable Into, bool Put)> Arrived = new();
-        // DV357: the wind of SSair's last finished pass over high_pressure_delta (WindKey: its direction and pressure difference),
+        // DV357: the wind of SSair's last finished pass over high_pressure_delta (by TileKey: its direction and pressure difference),
         // the pass in progress, and the passes finished
         internal SortedDictionary<long, (byte Dir, float Difference)> Winds = new(), NextWinds = new();
         internal long WindCycles;
@@ -504,7 +504,7 @@ public static partial class LocomotionSeam
 
         public bool IsSolid(int x, int y, int z) => LocomotionSeam.IsSolid(_world, x, y, z);
 
-        public bool IsOutsideMap(int x, int y, int z) => MapView.TurfAt(_world, x, y, z) == null;
+        public bool IsOutsideMap(int x, int y, int z) => MapView.Ask(_world, x, y, z) == null;
 
         public bool IsLinkedBelow(int z) => MapView.LinkedBelow(_world, z);
 

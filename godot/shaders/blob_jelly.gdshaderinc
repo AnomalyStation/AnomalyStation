@@ -16,7 +16,7 @@ uniform float level_height = 2.0;
 uniform float shell_top = 1.845; // the jelly's top over its floor (BlobJelly.ShellTop)
 uniform float edge_round = 0.6; // metres: how far in from a bare side the shell rounds down (BlobJelly.ShellEdge)
 uniform sampler2DArray cells : filter_nearest; // BlobJelly.PackCells, a layer a level: r height share, g strong, b bare sides, a blob
-uniform vec3 cells_size = vec3(1.0); // the map's width and height (tiles) and its levels
+uniform vec3 cells_size = vec3(1.0); // the tiles it has each way and its levels, powers of two: the map wraps round it
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest;
 uniform float vein_dark = 0.02; // a picture pixel darker than this (linear) is a vein (tg's clear pixels, grey 48, are 0.03: not veins)
 uniform float dent_depth = 0.3;
@@ -83,12 +83,9 @@ vec3 skin_picture(vec2 uv) {
 	return blob_albedo(uv, vec3(1.0));
 }
 
-// the texel of tile column c on level `level` (its layer); zero off the map
+// the texel of tile column c on level `level` (its layer)
 vec4 jelly_cell(ivec2 c, int level) {
-	if (c.x < 0 || c.y < 0 || c.x >= int(cells_size.x) || c.y >= int(cells_size.y) || level < 0 || level >= int(cells_size.z)) {
-		return vec4(0.0);
-	}
-	return texelFetch(cells, ivec3(c, level), 0);
+	return texelFetch(cells, ivec3(c, level) & (ivec3(cells_size) - ivec3(1)), 0);
 }
 
 #define JELLY_EDGE_SAMPLES 6

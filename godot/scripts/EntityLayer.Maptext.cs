@@ -155,7 +155,7 @@ public partial class EntityLayer
             at = new Vector3(TileSpace.WorldX(entity.State.X), TileSpace.WorldY(entity.State.Z), TileSpace.WorldZ(entity.State.Y));
             return true;
         }
-        if (image.TurfX != 0)
+        if (image.OnTurf)
         {
             at = new Vector3(TileSpace.WorldX(image.TurfX), TileSpace.WorldY(image.TurfZ), TileSpace.WorldZ(image.TurfY));
             return true;

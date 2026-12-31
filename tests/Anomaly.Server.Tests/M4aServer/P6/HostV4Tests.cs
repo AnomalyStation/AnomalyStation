@@ -279,8 +279,8 @@ public class HostV4Tests
     [InlineData(ActionKind.Click, TargetKind.Entity, 0L, 0, 0, 0, ClickButton.Left, (byte)0, (byte)0)]     // an entity without an id
     [InlineData(ActionKind.Click, TargetKind.Entity, 5L, 3, 0, 0, ClickButton.Left, (byte)0, (byte)0)]     // an id and a turf
     [InlineData(ActionKind.Click, TargetKind.Turf, 5L, 3, 3, 1, ClickButton.Left, (byte)0, (byte)0)]       // a turf and an id
-    [InlineData(ActionKind.Click, TargetKind.Turf, 0L, 0, 3, 1, ClickButton.Left, (byte)0, (byte)0)]       // x 0
-    [InlineData(ActionKind.Click, TargetKind.Turf, 0L, 3, 256, 1, ClickButton.Left, (byte)0, (byte)0)]     // y over the map
+    [InlineData(ActionKind.Click, TargetKind.Turf, 0L, Limits.MinTile - 1, 3, 1, ClickButton.Left, (byte)0, (byte)0)] // x past the last tile
+    [InlineData(ActionKind.Click, TargetKind.Turf, 0L, 3, Limits.MaxTile + 1, 1, ClickButton.Left, (byte)0, (byte)0)] // y past the last tile
     [InlineData(ActionKind.Click, TargetKind.Turf, 0L, 3, 3, 0, ClickButton.Left, (byte)0, (byte)0)]       // z 0
     [InlineData(ActionKind.Click, TargetKind.Turf, 0L, 3, 3, Limits.MaxMapLevels + 1, ClickButton.Left, (byte)0, (byte)0)]      // z over the levels
     [InlineData(ActionKind.Click, TargetKind.Entity, 5L, 0, 0, 0, ClickButton.Left, (byte)33, (byte)1)]    // icon-x over 32

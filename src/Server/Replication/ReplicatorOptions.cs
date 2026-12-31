@@ -119,8 +119,7 @@ public static class DenseSolidity
     /// <summary>Whether the tile (x, y, z) blocks capsules.</summary>
     public static bool IsSolid(World world, int x, int y, int z)
     {
-        if (x < 1 || y < 1 || z < 1 || x > MapView.Width(world) || y > MapView.Height(world) || z > MapView.Levels(world)) return true;
-        turf cell = MapView.TurfAt(world, x, y, z);
+        turf cell = MapView.Ask(world, x, y, z);
         if (cell == null || cell.density > 0) return true;
         DmList contents = cell.contents;
         for (int i = 1; i <= contents.Count; i++)

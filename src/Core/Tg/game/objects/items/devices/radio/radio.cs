@@ -452,7 +452,7 @@ public partial class obj_item_radio : obj_item
     public virtual void backup_transmission(datum_signal_subspace_vocal signal = null)
     {
         turf T = get_turf(this);
-        if (Dm.truthy(signal.data["done"]) && Dm.@in(T.z, signal.levels))
+        if (Dm.truthy(signal.data["done"]) && Dm.@in(OpenSpace.Deck(T.z), signal.levels))
             return;
 
         // Okay, the signal was never processed, send a mundane broadcast.
@@ -508,7 +508,7 @@ public partial class obj_item_radio : obj_item
         if (!Dm.eq(levels, RADIO_NO_Z_LEVEL_RESTRICTION))
         {
             turf position = get_turf(this);
-            if (position == null || !Dm.@in(position.z, levels))
+            if (position == null || !Dm.@in(OpenSpace.Deck(position.z), levels))
                 return FALSE;
         }
 

@@ -66,7 +66,7 @@ public static class OccluderPlanner
     public static (int X, int Y, int Z)? EyeChunk(System.Numerics.Vector3 eye, Func<int, int, int, bool> isWall)
     {
         (int x, int y, int z) = AiWallCrossing.LensCell(eye);
-        if (x < 1 || y < 1 || z < 1 || !isWall(x, y, z))
+        if (!isWall(x, y, z))
             return null;
         return (ChunkPlanner.ChunkIndex(x), ChunkPlanner.ChunkIndex(y), z);
     }

@@ -147,7 +147,10 @@ public partial class datum_controller_subsystem_weather : datum_controller_subsy
     public virtual void generate_holders(object z_min = null, object z_max = null)
     {
         for (int i = (int)Dm.num(z_min); i <= Dm.num(z_max); i++)
-            z_particles[i] = Dm.alist();
+        {
+            if (!OpenSpace.IsPastDecks(i)) // (the space under and over a station has no weather)
+                z_particles[i] = Dm.alist();
+        }
     }
 
     // tg: code/controllers/subsystem/weather.dm:94

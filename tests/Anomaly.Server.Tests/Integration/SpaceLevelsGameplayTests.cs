@@ -104,12 +104,12 @@ public class SpaceLevelsGameplayTests(ITestOutputHelper output)
         var me = (mob_living_carbon_human)w.MobOf(mina);
         w.Run(2 * Second);
         int bootRuntimes = w.World.RuntimeErrorCount;
-        int west = In(w, () => (int)((datum_space_level)((datum_space_level)SSmapping.z_list[1]).neigbours[TEXT_WEST]).z_value);
+        int west = In(w, () => (int)((datum_space_level)((datum_space_level)SSmapping.z_list[OpenSpace.GroundLevel(w.World)]).neigbours[TEXT_WEST]).z_value);
 
         const int y = 128;
         In(w, () =>
         {
-            Waiting.NoSleep(me.forceMove(locate(TRANSITIONEDGE + 6, y, 1)));
+            Waiting.NoSleep(me.forceMove(locate(TRANSITIONEDGE + 6, y, OpenSpace.GroundLevel(w.World))));
             return 0;
         });
         w.Run(Second);

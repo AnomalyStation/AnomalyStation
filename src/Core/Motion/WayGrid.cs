@@ -3,7 +3,7 @@ namespace Anomaly.Core.Motion;
 /// <summary>
 /// Where bodies find room (docs/ai/specs/real-3d-ways.md): a tile with nothing on it is one place, its middle; on any other each quarter of a quarter (0.5 m) has a
 /// place, the point of it farthest from everything solid, and how wide a body fits there. A tile is looked at when a way first leads to it, and kept until it or a tile
-/// beside it changes.
+/// beside it changes; of open space nothing is kept, since one who flies through it would leave tiles without end behind.
 /// </summary>
 public sealed class WayGrid
 {
@@ -21,9 +21,6 @@ public sealed class WayGrid
     /// <summary>The place of a cell, in subunits from the middle of its tile, and how far everything solid is from it.</summary>
     public readonly record struct Place(short X, short Y, short Room);
 
-    // The longest side of a map (tg's own limit is 255), and the most levels.
-    private const int Longest = 256, Levels = 64;
-
     private sealed class Tile(WalkTile shape, long seen)
     {
         internal readonly WalkTile Shape = shape;
@@ -32,8 +29,13 @@ public sealed class WayGrid
     }
 
     private readonly ICollisionView _view;
-    private readonly Tile[][] _tiles = new Tile[Levels][];
-    private readonly Tile _outside = new(WalkTile.Wall, long.MaxValue);
+
+    // The tiles by the block they are in (its TileKey), and the block that was asked for last: a search goes from tile to tile.
+    private readonly Dictionary<long, Tile[]> _blocks = new();
+    private long _lastKey = long.MinValue;
+    private Tile[] _last;
+
+    private readonly Tile _space = new(WalkTile.Space, long.MaxValue);
     private long _now;
 
     public WayGrid(ICollisionView view) => _view = view ?? throw new ArgumentNullException(nameof(view));
@@ -47,14 +49,25 @@ public sealed class WayGrid
     /// <summary>Something about the tile changed that bodies meet.</summary>
     public void Forget(int x, int y, int z)
     {
-        if ((uint)z >= Levels || _tiles[z] is not { } level)
-            return;
-        for (int ty = Math.Max(0, y - 1); ty <= Math.Min(Longest - 1, y + 1); ty++)
-            for (int tx = Math.Max(0, x - 1); tx <= Math.Min(Longest - 1, x + 1); tx++)
+        for (int ty = y - 1; ty <= y + 1; ty++)
+            for (int tx = x - 1; tx <= x + 1; tx++)
+            {
+                if (BlockOf(tx, ty, z) is not { } block)
+                    continue;
+                ref Tile tile = ref block[BlockAt.CellOf(tx, ty)];
                 if ((tx, ty) == (x, y))
-                    level[ty * Longest + tx] = null;
-                else if (level[ty * Longest + tx] is { } beside)
-                    beside.Cells = null;
+                    tile = null;
+                else if (tile != null)
+                    tile.Cells = null;
+            }
+    }
+
+    private Tile[] BlockOf(int x, int y, int z)
+    {
+        long key = TileKey.Of(BlockAt.Of(x), BlockAt.Of(y), z);
+        if (key != _lastKey && _blocks.TryGetValue(key, out Tile[] block))
+            (_lastKey, _last) = (key, block);
+        return key == _lastKey ? _last : null;
     }
 
     internal int LevelHeight => _view.LevelHeight;
@@ -64,9 +77,7 @@ public sealed class WayGrid
 
     private Tile At(int x, int y, int z)
     {
-        if ((uint)x >= Longest || (uint)y >= Longest || (uint)z >= Levels)
-            return _outside;
-        ref Tile tile = ref (_tiles[z] ??= new Tile[Longest * Longest])[y * Longest + x];
+        Tile tile = BlockOf(x, y, z)?[BlockAt.CellOf(x, y)];
         if (tile != null && _now - tile.Seen <= Trust)
             return tile;
         WalkTile shape = _view.ShapeAt(x, y, z);
@@ -75,9 +86,15 @@ public sealed class WayGrid
             tile.Seen = _now;
             return tile;
         }
-        if (tile != null)
-            Forget(x, y, z);
-        return tile = new Tile(shape, _now);
+        bool space = shape.Equals(WalkTile.Space);
+        if (tile != null || !space)
+            Forget(x, y, z); // (one that is seen for the first time may have been open space before)
+        if (space)
+            return _space;
+        long key = TileKey.Of(BlockAt.Of(x), BlockAt.Of(y), z);
+        if (!_blocks.TryGetValue(key, out Tile[] block))
+            _blocks[key] = block = new Tile[BlockAt.Cells];
+        return block[BlockAt.CellOf(x, y)] = new Tile(shape, _now);
     }
 
     /// <summary>

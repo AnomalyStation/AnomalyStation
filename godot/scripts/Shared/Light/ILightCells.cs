@@ -1,19 +1,48 @@
+using Anomaly.Core.Motion;
+
 namespace Anomaly.Client.Shared.Light;
 
 // Owner: M3 P7. Engine-free.
 
+/// <summary>What a tile has of the sky: a roof or something opaque hides it, it falls through a glass roof, or there is nothing between.</summary>
+public enum Sky : byte
+{
+    None,
+    Glass,
+    Open,
+}
+
 /// <summary>
-/// What the light grid reads of the map: the size, what blocks light, the area's base light and whether a cell is a space
+/// What the light reads of the map: which tiles there are, what blocks light, the area's base light and whether a tile is a space
 /// turf. <see cref="ReplicaLightCells"/> implements it over the replica; tests implement it over arrays.
-/// <see cref="LightGrid.Flush"/> calls <see cref="BaseLight"/> and <see cref="IsSpaceTurf"/> from several threads at once: they must only read.
+/// <see cref="LightPages.Update"/> calls it from several threads at once: it must only read.
 /// </summary>
 public interface ILightCells
 {
-    /// <summary>The map's width in tiles (tg's <c>world.maxx</c>); tiles are 1 to <see cref="MaxX"/>.</summary>
-    int MaxX { get; }
+    /// <summary>Whether the map has the tile. One outside it has no light and stops none.</summary>
+    bool Holds(int x, int y, int z);
 
-    /// <summary>The map's height in tiles (<c>world.maxy</c>).</summary>
-    int MaxY { get; }
+    /// <summary>
+    /// The blocks in which something may stand, on levels <paramref name="low"/> to <paramref name="high"/> and in columns <paramref name="west"/> to <paramref name="east"/> and
+    /// rows <paramref name="south"/> to <paramref name="north"/> of blocks; one may come twice. The default asks for every block of the box.
+    /// </summary>
+    IEnumerable<BlockAt> BlocksOn(int low, int high, int west, int south, int east, int north)
+    {
+        for (int z = low; z <= high; z++)
+            for (int y = south; y <= north; y++)
+                for (int x = west; x <= east; x++)
+                {
+                    var block = new BlockAt(x, y, z);
+                    if (Holds(block.West, block.South, z) || Holds(block.East, block.North, z) || Holds(block.West, block.North, z) || Holds(block.East, block.South, z))
+                        yield return block;
+                }
+    }
+
+    /// <summary>Whether something stands in the block: one of nothing but open space needs no light, whatever shines there.</summary>
+    bool Stands(BlockAt block) => true;
+
+    /// <summary>The next level under a tile of level <paramref name="z"/> that may have something there; 0 when there is none. Off multi-z maps there is none.</summary>
+    int NextUnder(int x, int y, int z) => 0;
 
     /// <summary>tg's <c>IS_OPAQUE_TURF</c> (replicated as <c>CellFlags.Opaque</c>).</summary>
     bool IsOpaque(int x, int y, int z);
@@ -24,29 +53,21 @@ public interface ILightCells
     /// </summary>
     bool IsWallTurf(int x, int y, int z) => IsOpaque(x, y, z);
 
-    /// <summary>The cell's area base light (<c>base_lighting_color</c> as 0xRRGGBB in the high bytes and <c>base_lighting_alpha</c> in the low byte, <see cref="Anomaly.Protocol.BaseLight"/>'s packing); 0 for none.</summary>
+    /// <summary>The cell's area base light (<c>base_lighting_color</c> as 0xRRGGBB in the high bytes and <c>base_lighting_alpha</c> in the low byte, <see cref="Anomaly.Protocol.BaseLight"/>), 0 for none.</summary>
     uint BaseLight(int x, int y, int z);
 
     /// <summary>Whether the cell's turf is a <c>/turf/open/space</c> type: the base light is not applied there (DV22).</summary>
     bool IsSpaceTurf(int x, int y, int z);
 
-    /// <summary>D288: whether nothing is over the cell (no opaque turf, no metal ceiling): the light of space reaches it (<see cref="SkyLight"/>). Without ceilings, an open space turf.</summary>
-    bool IsOpenToSky(int x, int y, int z) => !IsOpaque(x, y, z) && IsSpaceTurf(x, y, z);
+    /// <summary>Whether the tile shines with the light of the stars (<see cref="LightPages.Star"/>), as tg's space turfs beside the station do.</summary>
+    bool IsStarlit(int x, int y, int z) => false;
+
+    /// <summary>D288: what is between the tile and the sky: the light of space (<see cref="SkyLight"/>) reaches it through nothing or glass. Without ceilings, a space turf has the sky.</summary>
+    Sky SkyOver(int x, int y, int z) => !IsOpaque(x, y, z) && IsSpaceTurf(x, y, z) ? Sky.Open : Sky.None;
 
     /// <summary>D325: whether the cell is open space over the level below with nothing between (a room two levels high): its air is that room's.</summary>
     bool OpensBelow(int x, int y, int z) => false;
 
-    /// <summary>
-    /// <see cref="SkyLight.Fill"/> for the levels <paramref name="low"/> up of a multi-z stack at once, <c>levels[i]</c> being level <c>low + i</c>
-    /// (the top one the stack's top), in the tiles (<paramref name="x0"/>, <paramref name="y0"/>) to (<paramref name="x1"/>, <paramref name="y1"/>)
-    /// (clamped to the map; the default is all of it); this default fills them cell by cell.
-    /// </summary>
-    void FillSkyStack(byte[][] levels, int low, int x0 = 1, int y0 = 1, int x1 = int.MaxValue, int y1 = int.MaxValue)
-    {
-        int w = MaxX + 1;
-        for (int i = 0; i < levels.Length; i++)
-            for (int y = Math.Max(1, y0); y <= Math.Min(MaxY, y1); y++)
-                for (int x = Math.Max(1, x0); x <= Math.Min(MaxX, x1); x++)
-                    levels[i][y * w + x] = SkyLight.At(this, x, y, low + i);
-    }
+    /// <summary>Whether one sees through the floor of the cell to the level below: it opens there, or there is only glass between.</summary>
+    bool ShowsBelow(int x, int y, int z) => OpensBelow(x, y, z);
 }

@@ -14,12 +14,15 @@ namespace Anomaly.Core.Tg;
 
 public static partial class GlobalProcs
 {
+    // In open space these two give the tile only if it was made already, though get_step makes one: every tile asks for its neighbours
+    // above and below when it is made, so the tiles would pile up to both ends of space. Who goes there takes OpenSpace.Above and Below.
+
     /// Attempt to get the turf below the provided one according to Z traits
     // tg: code/__DEFINES/multiz.dm:2
     public static object GET_TURF_BELOW(object turf)
     {
         return (Dm.truthy(Dm.bitand(((turf)turf).turf_flags, RESERVATION_TURF)) ? ((datum_turf_reservation)SSmapping.get_reservation_from_turf((turf)turf))?.get_turf_below((turf)turf) :
-            (!Dm.truthy(turf) || !Dm.truthy(length(SSmapping.multiz_levels)) || !Dm.truthy(((DmList)SSmapping.multiz_levels[((atom)turf).z])[Z_LEVEL_DOWN])) ? null : (object)get_step(turf, DOWN));
+            (!Dm.truthy(turf) || !Dm.truthy(length(SSmapping.multiz_levels)) || !Dm.truthy(((DmList)SSmapping.multiz_levels[((atom)turf).z])[Z_LEVEL_DOWN])) ? null : (object)get_made_step(turf, DOWN));
     }
 
     /// Attempt to get the turf above the provided one according to Z traits
@@ -27,6 +30,6 @@ public static partial class GlobalProcs
     public static object GET_TURF_ABOVE(object turf)
     {
         return (Dm.truthy(Dm.bitand(((turf)turf).turf_flags, RESERVATION_TURF)) ? ((datum_turf_reservation)SSmapping.get_reservation_from_turf((turf)turf))?.get_turf_above((turf)turf) :
-            (!Dm.truthy(turf) || !Dm.truthy(length(SSmapping.multiz_levels)) || !Dm.truthy(((DmList)SSmapping.multiz_levels[((atom)turf).z])[Z_LEVEL_UP])) ? null : (object)get_step(turf, UP));
+            (!Dm.truthy(turf) || !Dm.truthy(length(SSmapping.multiz_levels)) || !Dm.truthy(((DmList)SSmapping.multiz_levels[((atom)turf).z])[Z_LEVEL_UP])) ? null : (object)get_made_step(turf, UP));
     }
 }

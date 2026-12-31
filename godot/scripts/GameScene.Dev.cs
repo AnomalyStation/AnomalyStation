@@ -27,6 +27,7 @@ public partial class GameScene
     private CellCoordinates _cellCoords;
     private bool _cellCoordsOn;
     private double _nextCoordsRefresh;
+    private BlockOverlay _blocks;
     private GasOverlay _gasOverlay;
     private GasLayer _gasLayer;
     private AirflowLayer _airflowLayer;
@@ -54,6 +55,8 @@ public partial class GameScene
         _cellCoords = new CellCoordinates { Name = "CellCoordinates", Visible = false };
         AddChild(_cellCoords);
         _cellCoords.Skip = (x, y, z) => _map.IsWallCell(x, y, z);
+        _blocks = new BlockOverlay { Visible = false };
+        AddChild(_blocks);
         _playerMarkers = new PlayerMarkers { Name = "PlayerMarkers" };
         AddChild(_playerMarkers);
         ApplyDevOptions(_options.Dev); // the saved settings first: the ANOMALY_ variables below (scripted shots) win
@@ -71,6 +74,7 @@ public partial class GameScene
         _imgui.Build += DrawDevUi;
         BuildDevTools(icons);
         _feed.DevGasReportReceived += OnGasReport;
+        _feed.DevBlockReportReceived += OnBlockReport;
         // ANOMALY_GAS_OVERLAY=mix|gas:ID|pressure|temperature: the overlay on from the start (for scripted shots; apps.md 2.17)
         string start = System.Environment.GetEnvironmentVariable("ANOMALY_GAS_OVERLAY");
         if (!string.IsNullOrEmpty(start))
@@ -138,6 +142,7 @@ public partial class GameScene
         _gasOverlay.LabelRadius = dev.GasOverlayLabelRadius;
         _cellCoordsOn = dev.CellCoordinates;
         _cellCoords.Radius = dev.CellCoordinatesRadius;
+        (_blocks.Visible, _blocks.ThroughWalls) = (dev.Blocks, dev.BlocksThroughWalls);
         _ceiling = dev.Ceiling;
         _fullbright = dev.Fullbright;
         _minimapMobs = dev.MinimapMobs;
@@ -185,6 +190,7 @@ public partial class GameScene
         dev.GasOverlayLabelRadius = _gasOverlay.LabelRadius;
         dev.CellCoordinates = _cellCoordsOn;
         dev.CellCoordinatesRadius = _cellCoords.Radius;
+        (dev.Blocks, dev.BlocksThroughWalls) = (_blocks.Visible, _blocks.ThroughWalls);
         dev.Ceiling = _ceiling;
         dev.Fullbright = _fullbright;
         dev.MinimapMobs = _minimapMobs;
@@ -228,7 +234,10 @@ public partial class GameScene
     private void TeardownDev()
     {
         if (_feed != null)
+        {
             _feed.DevGasReportReceived -= OnGasReport;
+            _feed.DevBlockReportReceived -= OnBlockReport;
+        }
         if (_imgui != null)
             _imgui.Build -= DrawDevUi;
     }
@@ -284,7 +293,13 @@ public partial class GameScene
             _gasOverlay.Take(report, App.NowSeconds);
     }
 
-    // Twice a second while the overlay is on: the air around the camera's cell.
+    private void OnBlockReport(DevBlockReport report)
+    {
+        if (_blocks.Visible)
+            _blocks.Take(report, App.NowSeconds);
+    }
+
+    // Twice a second while an overlay is on: the air, and the blocks of tiles, around the camera's cell.
     private (int X, int Y, int Z) _cameraCell;
 
     private void UpdateDev(double now, bool hasOwn, RenderPose pose)
@@ -296,11 +311,14 @@ public partial class GameScene
         _playerMarkers.Show(_playerMarkersOn ? _feed.MinimapMobs : null, pose.X, pose.Y, GetProcessDeltaTime());
         UpdateMobInfo(now);
         UpdatePortStatus(now);
-        if (!_gasOverlayOn || now < _nextProbeAt) return;
+        if (!_gasOverlayOn && !_blocks.Visible || now < _nextProbeAt) return;
         _nextProbeAt = now + ProbeSeconds;
         (int x, int y, int z) = _cameraCell;
-        if (_feed.Map != null && x >= 1 && y >= 1 && x <= _feed.Map.Width && y <= _feed.Map.Height)
+        if (_feed.Map == null || _feed.Replica.IsOutsideMap(x, y, z)) return;
+        if (_gasOverlayOn)
             _session.DevGasProbe(x, y, z);
+        if (_blocks.Visible)
+            _session.DevBlockProbe(x, y, z);
     }
 
     // The labels follow the camera's cell; once a second they are made again (a wall built or taken away).
@@ -313,7 +331,7 @@ public partial class GameScene
             _nextCoordsRefresh = now + 1.0;
             _cellCoords.Refresh();
         }
-        _cellCoords.MapSize = (_feed.Map.Width, _feed.Map.Height);
+        _cellCoords.Bounds = _map.BoundsOf(_cameraCell.Z);
         _cellCoords.Show(_cameraCell);
     }
 
@@ -324,7 +342,7 @@ public partial class GameScene
         int y = (int)Math.Floor(-eye.Z / TileSpace.TileSize) + 1;
         // the free camera is on the level it flies in (the owner, 2026-11-10: from one level to another), the other views on the own mob's
         // (the map editor's camera looks at the level that is edited, however high it flies)
-        int z = EditorOn ? _editorLevel : hasOwn && _rig.Mode != CameraMode.Free ? pose.Z : Math.Clamp((int)Math.Floor(eye.Y / TileSpace.LevelHeight) + 1, 1, Math.Max(1, _feed.Map?.Levels ?? 1));
+        int z = EditorOn ? _editorLevel : hasOwn && _rig.Mode != CameraMode.Free ? pose.Z : Math.Clamp(TileSpace.LevelAt(eye.Y), 1, Math.Max(1, _feed.Map?.Levels ?? 1));
         return (x, y, z);
     }
 
@@ -550,13 +568,15 @@ public partial class GameScene
                 _light.Dynamic = dynamic;
             if (dynamic)
             {
-                float lamp = _light.LampStrength, sun = _light.SunStrength, sky = _light.SkyGain;
+                float lamp = _light.LampStrength, sun = _light.SunStrength, sky = _light.SkyGain, hull = _light.HullLight;
                 if (ImGui.SliderFloat("Lamp energy per power", ref lamp, 0f, 8f, "%.2f"))
                     _light.LampStrength = lamp;
                 if (ImGui.SliderFloat("Sun energy", ref sun, 0f, 6f, "%.2f"))
                     _light.SunStrength = sun;
                 if (ImGui.SliderFloat("Stars and planet (ambient cube)", ref sky, 0f, 4f, "%.2f"))
                     _light.SkyGain = sky;
+                if (ImGui.SliderFloat("... on what stands outside, times", ref hull, 0f, 10f, "%.2f"))
+                    _light.HullLight = hull;
                 float fill = _light.FillShare;
                 if (ImGui.SliderFloat("Bounce (share of the light grid)", ref fill, 0f, 1f, "%.2f"))
                     _light.FillShare = fill;
@@ -564,7 +584,7 @@ public partial class GameScene
                 ImGui.SliderFloat("Flashlight turn sway (s, <0 lags)", ref FlashlightSway.TurnSeconds, -0.15f, 0.15f, "%.3f");
                 ImGui.SliderFloat("Flashlight turn sway max (deg)", ref FlashlightSway.TurnMaxDegrees, 0f, 20f, "%.1f");
                 ImGui.SliderFloat("Flashlight walk sway (deg)", ref FlashlightSway.WalkDegrees, 0f, 6f, "%.2f");
-                ImGui.TextDisabled(string.Create(CultureInfo.InvariantCulture, $"{_light.LampCount} lamps drawn, {_light.ShadowedLightCount} with shadows"));
+                ImGui.TextDisabled(string.Create(CultureInfo.InvariantCulture, $"{_light.LampCount} lamps drawn, {_light.ShadowedLightCount} with shadows; {_light.GridPages.Made} pages of tg's light, {_light.GridPages.Waiting} waiting"));
             }
             float strength = _light.Strength, cap = _light.Cap;
             if (ImGui.SliderFloat("Light strength", ref strength, 0f, 4f, "%.2f"))
@@ -589,6 +609,7 @@ public partial class GameScene
             (int cx, int cy, int cz) = _cameraCell;
             ImGui.TextDisabled(string.Create(CultureInfo.InvariantCulture, $"x,y of each floor cell (north up); you are at ({cx}, {cy}, {cz})"));
         }
+        DrawBlocksSettings();
         StatsCornerCheckbox();
         bool full = DisplayServer.WindowGetMode() is DisplayServer.WindowMode.Fullscreen or DisplayServer.WindowMode.ExclusiveFullscreen;
         if (ImGui.Checkbox("Fullscreen (" + KeyLabel(PlayAction.Fullscreen) + ")", ref full))
@@ -606,6 +627,38 @@ public partial class GameScene
             OnOptionsChanged();
         }
         DrawOrbitCameraSettings();
+    }
+
+    // The frames of the blocks of tiles the world is kept in (Dev/BlockOverlay.cs).
+    private void DrawBlocksSettings()
+    {
+        bool on = _blocks.Visible;
+        if (ImGui.Checkbox("Blocks of tiles the server keeps", ref on))
+        {
+            _blocks.Visible = on;
+            _nextProbeAt = 0;
+            _blocks.Clear();
+        }
+        if (!on)
+            return;
+        bool through = _blocks.ThroughWalls;
+        if (ImGui.Checkbox("Blocks: seen through the walls", ref through))
+            _blocks.ThroughWalls = through;
+        foreach (DevBlockKind kind in Enum.GetValues<DevBlockKind>())
+        {
+            (Color colour, string words) = BlockOverlay.KindOf(kind);
+            Swatch(colour, words);
+        }
+        DevBlockReport report = _blocks.Report;
+        if (report == null)
+        {
+            ImGui.TextDisabled("No answer yet (are the server's dev commands on?)");
+            return;
+        }
+        ImGui.TextDisabled(string.Create(CultureInfo.InvariantCulture,
+            $"{report.Blocks.Count} blocks within {Limits.DevBlockRadius} blocks and {Limits.DevBlockLevels} levels, {report.Blocks.Sum(b => b.Tiles)} real tiles; the camera's own:"));
+        int own = report.Blocks.FindIndex(b => b.At == report.Middle);
+        ImGui.TextDisabled(own < 0 ? "nothing is kept here: open space" : BlockOverlay.TextOf(report.Blocks[own]));
     }
 
     // The third-person camera's look offset and zoom range, kept in the options file for the next rounds (saved when a slider is let go).

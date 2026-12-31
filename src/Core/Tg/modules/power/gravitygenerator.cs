@@ -243,8 +243,8 @@ public partial class obj_machinery_gravity_generator_main : obj_machinery_gravit
     {
         turf our_turf = get_turf(this);
         // 9x9 block obtained from the bottom middle of the block
-        // CORNER_BLOCK_OFFSET(our_turf, 3, 3, -1, 0) (__DEFINES/turfs.dm:37), expanded inline (rules 11.1 (e))
-        DmList spawn_turfs = block(our_turf.x + -1, our_turf.y + 0, our_turf.z, our_turf.x + (3 - 1) + -1, our_turf.y + (3 - 1) + 0, our_turf.z);
+        // CORNER_BLOCK_OFFSET(our_turf, 3, 3, -1, 0) (__DEFINES/turfs.dm:37), expanded inline (rules 11.1 (e)); a part stands on every one of them
+        DmList spawn_turfs = OpenSpace.Block(our_turf.x + -1, our_turf.y + 0, our_turf.z, our_turf.x + (3 - 1) + -1, our_turf.y + (3 - 1) + 0);
         float count = 10;
         foreach (turf T in Dm.each<turf>(spawn_turfs))
         {

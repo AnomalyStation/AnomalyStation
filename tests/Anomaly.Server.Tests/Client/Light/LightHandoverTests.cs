@@ -10,20 +10,20 @@ public class LightHandoverTests
     {
         var sent = new SentUniforms();
         object texture = new();
-        Assert.True(sent.Take(LightGridUniforms.Grid, texture));
-        Assert.False(sent.Take(LightGridUniforms.Grid, texture));
-        Assert.True(sent.Take(LightGridUniforms.Cells, texture)); // each name of its own
-        Assert.True(sent.Take(LightGridUniforms.Grid, new object()));
-        Assert.True(sent.Take(LightGridUniforms.Grid, texture)); // the first one again after another
+        Assert.True(sent.Take(LightGridUniforms.Pages, texture));
+        Assert.False(sent.Take(LightGridUniforms.Pages, texture));
+        Assert.True(sent.Take(LightGridUniforms.Tiles, texture)); // each name of its own
+        Assert.True(sent.Take(LightGridUniforms.Pages, new object()));
+        Assert.True(sent.Take(LightGridUniforms.Pages, texture)); // the first one again after another
     }
 
     [Fact]
     public void AValueIsSentOnlyWhenItChanged()
     {
         var sent = new SentUniforms();
-        Assert.True(sent.Take(LightGridUniforms.GridSize, (256f, 2304f)));
-        Assert.False(sent.Take(LightGridUniforms.GridSize, (256f, 2304f)));
-        Assert.True(sent.Take(LightGridUniforms.GridSize, (128f, 2304f))); // another map size
+        Assert.True(sent.Take(LightGridUniforms.Window, (1f, 6f)));
+        Assert.False(sent.Take(LightGridUniforms.Window, (1f, 6f)));
+        Assert.True(sent.Take(LightGridUniforms.Window, (2f, 6f))); // the viewer is a block farther east
         Assert.True(sent.Take(LightGridUniforms.Strength, 0f));
         Assert.False(sent.Take(LightGridUniforms.Strength, 0f));
     }
@@ -33,10 +33,10 @@ public class LightHandoverTests
     {
         var sent = new SentUniforms();
         object texture = new();
-        sent.Take(LightGridUniforms.Grid, texture);
+        sent.Take(LightGridUniforms.Pages, texture);
         sent.Take(LightGridUniforms.Cap, 1.3f);
         sent.Clear();
-        Assert.True(sent.Take(LightGridUniforms.Grid, texture));
+        Assert.True(sent.Take(LightGridUniforms.Pages, texture));
         Assert.True(sent.Take(LightGridUniforms.Cap, 1.3f));
     }
 

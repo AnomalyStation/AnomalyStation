@@ -555,6 +555,9 @@ public enum ActionKind : byte
     /// Sent after the join and when the setting changes.
     /// </summary>
     Language = 35,
+
+    /// <summary>Version 147, a dev tool: the blocks of tiles the server keeps round the action's turf target, answered with a <see cref="DevBlockReport"/>.</summary>
+    DevBlockProbe = 36,
 }
 
 /// <summary>The mouse button of a click (tg's <c>params</c>: <c>button=left</c>, <c>right</c>, <c>middle</c>).</summary>
@@ -608,7 +611,7 @@ public readonly record struct ActionMessage(uint FrameSeq, ActionKind Kind, long
     public TargetKind EffectiveTargetKind => TargetKind != TargetKind.None ? TargetKind : (Kind is ActionKind.Click or ActionKind.Hover or ActionKind.DblClick or ActionKind.Throw or ActionKind.PutDown or ActionKind.ContextPick or ActionKind.Interact && Target > 0 ? TargetKind.Entity : TargetKind.None);
 
     /// <summary>Whether the kind names a target (a click, a hover; version 5: a dev gas probe, always a turf).</summary>
-    public bool IsTargeted => Kind is ActionKind.Click or ActionKind.Hover or ActionKind.DevGasProbe or ActionKind.Drop or ActionKind.DblClick or ActionKind.Throw or ActionKind.PutDown or ActionKind.ContextPick or ActionKind.Interact or ActionKind.NamedKeybinding || IsMouse;
+    public bool IsTargeted => Kind is ActionKind.Click or ActionKind.Hover or ActionKind.DevGasProbe or ActionKind.DevBlockProbe or ActionKind.Drop or ActionKind.DblClick or ActionKind.Throw or ActionKind.PutDown or ActionKind.ContextPick or ActionKind.Interact or ActionKind.NamedKeybinding || IsMouse;
 
     /// <summary>Version 34: a <see cref="ActionKind.MouseDown"/>, <see cref="ActionKind.MouseDrag"/> or <see cref="ActionKind.MouseUp"/> (their target may be none).</summary>
     public bool IsMouse => Kind is ActionKind.MouseDown or ActionKind.MouseDrag or ActionKind.MouseUp or ActionKind.MouseWheel; // version 70: the wheel
@@ -616,7 +619,7 @@ public readonly record struct ActionMessage(uint FrameSeq, ActionKind Kind, long
     /// <summary>Version 34: the camera's aim of a click or a mouse action (<see cref="ShotAim"/>, DV94), null when the client sent none.</summary>
     public ShotAim? Aim { get; init; }
 
-    /// <summary>Version 4: a turf target's x (1 to <see cref="Limits.MaxMapSize"/>), else 0.</summary>
+    /// <summary>Version 4: a turf target's x (<see cref="Limits.MinTile"/> to <see cref="Limits.MaxTile"/>), else 0.</summary>
     public int TurfX { get; init; }
 
     /// <summary>Version 4: a turf target's y.</summary>
@@ -672,7 +675,7 @@ public readonly record struct ActionMessage(uint FrameSeq, ActionKind Kind, long
     /// <summary>Version 17: the id of an entity or screen <see cref="OverKind"/>, else 0.</summary>
     public long OverTarget { get; init; }
 
-    /// <summary>Version 17: a turf <see cref="OverKind"/>'s x (1 to <see cref="Limits.MaxMapSize"/>), else 0.</summary>
+    /// <summary>Version 17: a turf <see cref="OverKind"/>'s x (<see cref="Limits.MinTile"/> to <see cref="Limits.MaxTile"/>), else 0.</summary>
     public int OverX { get; init; }
 
     /// <summary>Version 17: a turf <see cref="OverKind"/>'s y.</summary>

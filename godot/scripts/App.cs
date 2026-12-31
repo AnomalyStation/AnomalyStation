@@ -631,7 +631,7 @@ public partial class App : Node
         _captureWait = CaptureSettleFrames;
     }
 
-    // The preload (the sounds, the models and the sheets' bytes, on worker threads while the connect screen is up) starts once the first frame
+    // The preload (the sounds, the models and the sheets' bytes, on worker threads while the connect screen is up) and the code's warm-up start once the first frame
     // is drawn, so on a cold disk its reads do not compete with the ones the connect screen needs to show (the end of the boot picture).
     // The log line is the time the boot picture was on screen.
     private static void AfterFirstFrame()
@@ -647,6 +647,7 @@ public partial class App : Node
             RenderingServer.FramePostDraw -= first;
             GD.Print(string.Create(CultureInfo.InvariantCulture, $"[anomaly] first frame drawn {Time.GetTicksMsec() / 1000.0:0.00} s after the engine's start"));
             Render.AssetPreload.Start();
+            Render.CodeWarmUp.Start();
         };
         RenderingServer.FramePostDraw += first;
     }

@@ -243,10 +243,13 @@ public partial class datum_light_source : datum
     {
         float dot;
         float cx = C.x ?? 0, cy = C.y ?? 0, cz = C.z ?? 0;
+        float sheet = cz - c._turf_z + c._multiz_offset;
         if (cz == c._turf_z)
             dot = Dm.num(((DmList)c._sheet[cx - c._turf_x + c._range_offset])[cy - c._turf_y + c._range_offset]);
-        else
-            dot = Dm.num(((DmList)((DmList)c._multiz_sheet[cz - c._turf_z + c._multiz_offset])[cx - c._turf_x + c._range_offset])[cy - c._turf_y + c._range_offset]);
+        else if (sheet >= 1 && sheet <= c._multiz_sheet.len)
+            dot = Dm.num(((DmList)((DmList)c._multiz_sheet[sheet])[cx - c._turf_x + c._range_offset])[cy - c._turf_y + c._range_offset]);
+        else // something built in open space, past the station's own levels that the sheets are made for: reckoned like the sheets' entries
+            dot = Dm.num(falloff_at_coord(cx - c._turf_x + Dm.num(offset_x), cy - c._turf_y + Dm.num(offset_y), cz - c._turf_z, max(1, Dm.num(light_range)), light_dir, light_angle, light_height));
         dot *= c._light_power;
         float OLD = Dm.num(effect_str[C]);
 
@@ -405,6 +408,8 @@ public partial class datum_light_source : datum
     // GENERATE_MISSING_CORNERS(gen_for) and INSERT_CORNERS(insert_into, draw_from) (:356-380)
     private static void INSERT_CORNERS(DmList insert_into, turf draw_from)
     {
+        if (draw_from.dm_alone) // (open space with nothing built near it: no light is ever seen there, OpenSpace.ShareCorners)
+            return;
         if (!Dm.truthy(draw_from.lighting_corners_initialised))
         {
             // Keep in mind. Lighting corners accept the bottom left (northwest) set of cords to them as input
@@ -579,7 +584,8 @@ public partial class datum_light_source : datum
 
             turf below = GET_TURF_BELOW(T) as turf;
             turf previous = T;
-            while (below != null)
+            // (no further up or down than the light reaches; tg's stacks are lower than that)
+            for (float reach = working_range; below != null && reach > 0; reach--)
             {
                 // If we find a non transparent previous, end
                 if (!istransparentturf(previous))
@@ -596,7 +602,7 @@ public partial class datum_light_source : datum
             }
 
             turf above = GET_TURF_ABOVE(T) as turf;
-            while (above != null)
+            for (float reach = working_range; above != null && reach > 0; reach--)
             {
                 // If we find a non transparent turf, end
                 if (!istransparentturf(above) || above.directional_opacity == ALL_CARDINALS)

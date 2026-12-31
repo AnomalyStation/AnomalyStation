@@ -73,7 +73,7 @@ public partial class obj_item_lightreplacer : obj_item
             return NONE;
         // target not in range
         // DEVIATION(DV1727): a level of the user's own multi-z stack is in range too: in 3D the lamps of a tall room's upper level are in view
-        if (!Dm.eq(interacting_with.z, user.z) && !Dm.@in(interacting_with.z, SSmapping.get_connected_levels(get_turf(user))))
+        if (!Dm.eq(interacting_with.z, user.z) && !Dm.@in(OpenSpace.Deck(interacting_with.z), SSmapping.get_connected_levels(get_turf(user))))
             return NONE;
 
         //replace lights & stuff

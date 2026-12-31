@@ -42,7 +42,6 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     private readonly HashSet<StaticRecord> _looks = new(); // M4v: the things an animate() chain may move or tint now (StepLooks)
     private double _clock; // seconds of Update since the renderer started: the animations' clock
     private readonly HashSet<ChunkBatch> _dirty = new();
-    private bool[] _wall, _open;
     private int _width, _height, _levels;
     private TileKit _tileKit;
     private ImageTexture _aiBinaryGlyphs, _aiBinaryCoverage;
@@ -67,12 +66,19 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     private readonly Dictionary<(RenderKind, string, string), (string Icon, string State)?> _borderPictures = new();
     private WorldPlan _plan;
     private long _lastScannedTick = long.MinValue;
-    // The turfs as the tiles draw them (the turf type index and the appearance of each cell), the chunks whose tiles are
-    // to be made again, and each chunk's node of tiles and occluder.
-    private int[] _drawnType;
-    private TableRef[] _drawnLook;
-    private Anomaly.Core.Motion.CeilingState[] _drawnCeiling;
-    private TableRef[] _drawnCeilingLook;
+    // The turfs as the tiles draw them, for every cell the replica keeps (ReplicaWorld.Cells; nothing is drawn of open space where nobody built),
+    // the chunks whose tiles are to be made again, and each chunk's node of tiles and occluder.
+    private MapCells _cells;
+    private Cells<DrawnTile> _drawn;
+
+    private struct DrawnTile
+    {
+        public bool Wall, Open; // for the pick ray
+        public int Type; // the turf type index
+        public TableRef Look, CeilingLook;
+        public CeilingState Ceiling;
+    }
+
     private bool _pictures;
     private ArrayMesh _tileMesh;
     private readonly List<TurfKind> _kinds = new();
@@ -232,7 +238,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         {
             // DV916: the jelly's shell meets a wall, a closed door or a standing window at its full height and its lining covers them; an open
             // door or a broken window (its cell no longer solid on the server: a client's guess that a door opens is not taken) is bare floor to it. The wall is read from the replica's turf as it is now, not
-            // from the drawn walls (_wall), which follow a turf change only when its chunk is built again, frames later.
+            // from the drawn walls (DrawnTile.Wall), which follow a turf change only when its chunk is built again, frames later.
             AddChild(_carpet = new BlobCarpetLayer(replica, textures.Library)
             {
                 WallTest = (x, y, z) => InMap(x, y, z) && KindOf(_replica.TurfTypeIndexAt(x, y, z)) == TurfKind.Closed
@@ -241,8 +247,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         }
 
         // Which cells are walls, for the pick ray; the pictures of the tiles.
-        _wall = new bool[map.CellCount];
-        _open = new bool[map.CellCount];
+        _cells = replica?.Cells ?? map.Cells;
+        _drawn = new Cells<DrawnTile>(_cells);
         var chunkTiles = new Dictionary<ChunkPlan, List<(TileCell Tile, int Page, int Layer, int Side, Color Faces)>>();
         foreach (ChunkPlan chunk in _plan.Chunks)
         {
@@ -255,12 +261,12 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 if (tile.Shape == TileShape.Wall)
                 {
                     WallCount++;
-                    _wall[((tile.Z - 1) * _height + (tile.Y - 1)) * _width + (tile.X - 1)] = true;
+                    _drawn.Ref(IndexOf(tile.X, tile.Y, tile.Z)).Wall = true;
                 }
                 else if (tile.Shape == TileShape.Floor)
                 {
                     FloorCount++;
-                    _open[((tile.Z - 1) * _height + (tile.Y - 1)) * _width + (tile.X - 1)] = true;
+                    _drawn.Ref(IndexOf(tile.X, tile.Y, tile.Z)).Open = true;
                 }
             }
             chunkTiles[chunk] = list;
@@ -272,14 +278,14 @@ public partial class MapRenderer : Node3D, IStaticPropHost
 
         foreach (ChunkPlan chunk in _plan.Chunks)
         {
-            (float bx, float by, float bz, float sx, float sy, float sz) = chunk.Bounds(_width, _height);
-            var bounds = new Aabb(new Vector3(bx, by - 0.5f, bz), new Vector3(sx, sy + 1f, sz));
+            Aabb bounds = BoundsOf(chunk);
             var root = new Node3D { Name = $"Chunk_{chunk.ChunkX}_{chunk.ChunkY}_{chunk.Z}" };
             AddChild(root);
             var turfs = new Node3D { Name = "Turfs" };
             root.AddChild(turfs);
             AddTiles(turfs, chunkTiles[chunk], tileMesh, bounds, (chunk.ChunkX, chunk.ChunkY, chunk.Z));
             AddOccluder(turfs, chunk);
+            AddSkinOccluders(turfs, (chunk.ChunkX, chunk.ChunkY, chunk.Z), chunkTiles[chunk]);
             _turfNodes[(chunk.ChunkX, chunk.ChunkY, chunk.Z)] = turfs;
             _batches[(chunk.ChunkX, chunk.ChunkY, chunk.Z)] = new ChunkBatch(chunk, root, _quadMesh, _pieceMesh, _atlas?.Material, bounds, ModelMeshAt, ModelMaterialAt);
             yield return 0.26f + 0.06f * _batches.Count / _plan.Chunks.Count;
@@ -491,24 +497,19 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     {
         if (_replica == null)
             return;
-        ushort[] cells = map.ExpandCells();
-        _drawnType = new int[map.CellCount];
-        _drawnLook = new TableRef[map.CellCount];
-        _drawnCeiling = new Anomaly.Core.Motion.CeilingState[map.CellCount];
-        _drawnCeilingLook = new TableRef[map.CellCount];
-        foreach (var c in map.Ceilings) (_drawnCeiling[CellIndex(c.X, c.Y, c.Z)], _drawnCeilingLook[CellIndex(c.X, c.Y, c.Z)]) = (c.State, c.Look);
-        int i = 0;
-        for (int z = 1; z <= _levels; z++)
+        ushort[] types = map.ExpandCells();
+        foreach (var c in map.Ceilings)
         {
-            for (int y = 1; y <= _height; y++)
-            {
-                for (int x = 1; x <= _width; x++, i++)
-                {
-                    _drawnType[i] = cells[i];
-                    _drawnLook[i] = _pictures ? _replica.TurfAppearance(x, y, z) : TableRef.None;
-                    NoteTurf(x, y, z);
-                }
-            }
+            ref DrawnTile under = ref _drawn.Ref(IndexOf(c.X, c.Y, c.Z));
+            (under.Ceiling, under.CeilingLook) = (c.State, c.Look);
+        }
+        foreach ((int x, int y, int z, int i) in _cells.All())
+        {
+            ref DrawnTile tile = ref _drawn.Ref(i);
+            // (a block that a Delta added since the message has a number after those of its blocks)
+            tile.Type = _cells.RowOf(i) is var row && row < types.Length ? types[row] : map.Plain.TypeIndex;
+            tile.Look = _pictures ? _replica.TurfAppearance(x, y, z) : TableRef.None;
+            NoteTurf(x, y, z);
         }
         _replica.CellsChanged -= OnCellsChanged;
         _replica.CellsChanged += OnCellsChanged;
@@ -595,12 +596,12 @@ public partial class MapRenderer : Node3D, IStaticPropHost
 
     private void NoteTurf(int x, int y, int z)
     {
-        if (!InMap(x, y, z))
+        int i = IndexOf(x, y, z);
+        if (i < 0)
             return;
-        int i = CellIndex(x, y, z);
+        ref DrawnTile drawn = ref _drawn.Ref(i);
         TableRef look = _pictures ? _replica.TurfAppearance(x, y, z) : TableRef.None;
-        if (_replica.TurfTypeIndexAt(x, y, z) != _drawnType[i] || look != _drawnLook[i] || _replica.CeilingAt(x, y, z) != _drawnCeiling[i]
-            || _replica.CeilingLookAt(x, y, z) != _drawnCeilingLook[i])
+        if (_replica.TurfTypeIndexAt(x, y, z) != drawn.Type || look != drawn.Look || _replica.CeilingAt(x, y, z) != drawn.Ceiling || _replica.CeilingLookAt(x, y, z) != drawn.CeilingLook)
             _turfDirty.Add((ChunkPlanner.ChunkIndex(x), ChunkPlanner.ChunkIndex(y), z));
     }
 
@@ -614,6 +615,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         foreach ((int, int, int) key in _turfDirtyNow)
         {
             _turfDirty.Remove(key);
+            if (!_cells.Keeps(new BlockAt(key.Item1, key.Item2, key.Item3)))
+                continue; // open space beside a chunk that changed: there is nothing to draw
             if (!InRebuildSight(key.Item3) && !_feedTurfs.Includes(key))
             {
                 _turfDeferred.Add(key);
@@ -658,44 +661,47 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         chunk.Tiles.Clear();
         List<(int, int, int)> wallsChanged = null;
         int z = key.Z;
-        for (int y = chunk.MinY; y <= Math.Min(chunk.MinY + ChunkPlanner.ChunkSize - 1, _height); y++)
+        for (int y = chunk.MinY; y < chunk.MinY + ChunkPlanner.ChunkSize; y++)
         {
-            for (int x = chunk.MinX; x <= Math.Min(chunk.MinX + ChunkPlanner.ChunkSize - 1, _width); x++)
+            for (int x = chunk.MinX; x < chunk.MinX + ChunkPlanner.ChunkSize; x++)
             {
-                int i = CellIndex(x, y, z);
+                int i = IndexOf(x, y, z);
+                if (i < 0)
+                    continue;
+                ref DrawnTile drawn = ref _drawn.Ref(i);
                 int type = _replica.TurfTypeIndexAt(x, y, z);
                 TableRef look = _pictures ? _replica.TurfAppearance(x, y, z) : TableRef.None;
-                bool wasWall = _wall[i];
-                _drawnType[i] = type;
-                _drawnLook[i] = look;
-                _drawnCeiling[i] = _replica.CeilingAt(x, y, z);
-                _drawnCeilingLook[i] = _replica.CeilingLookAt(x, y, z);
+                bool wasWall = drawn.Wall;
+                drawn.Type = type;
+                drawn.Look = look;
+                drawn.Ceiling = _replica.CeilingAt(x, y, z);
+                drawn.CeilingLook = _replica.CeilingLookAt(x, y, z);
                 bool hatchAbove = _plan.Index.Holes.Contains((x, y, z + 1)); // DV397: the ceiling under a ladder's hatch has its opening
-                if (_drawnCeiling[i].Exists && KindOf(type) != TurfKind.Closed)
-                    chunk.Tiles.Add(new TileCell(x, y, z, TileShape.Ceiling, _pictures ? _drawnCeilingLook[i] : TableRef.None, type) { Ceiling = _drawnCeiling[i], Hatch = hatchAbove });
+                if (drawn.Ceiling.Exists && KindOf(type) != TurfKind.Closed)
+                    chunk.Tiles.Add(new TileCell(x, y, z, TileShape.Ceiling, _pictures ? drawn.CeilingLook : TableRef.None, type) { Ceiling = drawn.Ceiling, Hatch = hatchAbove });
                 else if (KindOf(type) is not TurfKind.Closed && z < _levels && _replica.IsLinkedBelow(z + 1) && KindOf(_replica.TurfTypeIndexAt(x, y, z + 1)) != TurfKind.Void
                     && TurfStyle.PlatingUnder(_replica.TurfTypes[_replica.TurfTypeIndexAt(x, y, z + 1)]))
                     chunk.Tiles.Add(ChunkPlanner.UnderLevelAbove(x, y, z, type) with { Hatch = hatchAbove }); // D325: the plating the floor above lies on, or a wall above stands on
-                if (_wall[i])
+                if (drawn.Wall)
                     WallCount--;
-                if (_open[i])
+                if (drawn.Open)
                     FloorCount--;
-                _wall[i] = _open[i] = false;
+                drawn.Wall = drawn.Open = false;
                 switch (KindOf(type))
                 {
                     case TurfKind.Closed:
                         chunk.Tiles.Add(new TileCell(x, y, z, TileShape.Wall, look, type) { Stack = ChunkPlanner.WallStack(ClosedAbove(x, y, z), ClosedAbove(x, y, z - 1)), Roofless = !Roofed(x, y, z), NearStack = ChunkPlanner.NearStackOf(x, y, z, ClosedAbove), Diagonals = (byte)BlockFaces.DiagonalsOf(x, y, z, JoinsWall) });
-                        _wall[i] = true;
+                        drawn.Wall = true;
                         WallCount++;
                         break;
                     case TurfKind.Open:
                         chunk.Tiles.Add(new TileCell(x, y, z, TileShape.Floor, look, type) { Hatch = _plan.Index.Holes.Contains((x, y, z)) });
 
-                        _open[i] = true;
+                        drawn.Open = true;
                         FloorCount++;
                         break;
                 }
-                if (wasWall != _wall[i])
+                if (wasWall != drawn.Wall)
                     (wallsChanged ??= new List<(int, int, int)>()).Add((x, y, z));
             }
         }
@@ -733,6 +739,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         }
         AddTiles(turfs, tiles, _tileMesh, batch.Bounds, key);
         AddOccluder(turfs, chunk);
+        AddSkinOccluders(turfs, key, tiles);
         _turfNodes[key] = turfs;
         if (_atlas != null)
         {
@@ -780,13 +787,17 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             (roofPage, roofLayer) = RoofLayer(over, roofPage, roofLayer);
             list.Add((tile with { Hull = HullFace.Roof }, roofPage, roofLayer, -1, default));
         }
-        // on a linked level the cell under draws that itself, as its ceiling: an underside at the same height would fight with it
-        if (LevelAbove(tile.Z - 1) || tile.Shape == TileShape.Floor && tile.TypeIndex >= 0 && tile.TypeIndex < _replica.TurfTypes.Count && TurfStyle.GlassFloor(_replica.TurfTypes[tile.TypeIndex]))
+        // on a linked level the cell under draws that itself, as its ceiling: an underside at the same height would fight with it. In open space there is no cell under before
+        // something stands near there (then this chunk is made again: DirtyAround)
+        if (LevelAbove(tile.Z - 1) && IndexOf(tile.X, tile.Y, tile.Z - 1) >= 0 || IsGlassFloor(tile))
             return;
         // the underside is the plating a floor tile is laid on and a wall stands on (ChunkPlanner.UnderLevelAbove)
         (int platingPage, int platingLayer) = _tileKit.LayerOf(ChunkPlanner.UnderLevelAbove(tile.X, tile.Y, tile.Z, tile.TypeIndex), _replica.TurfTypes);
         list.Add((tile with { Hull = HullFace.Underside }, platingPage, platingLayer, -1, default));
     }
+
+    private bool IsGlassFloor(TileCell tile)
+        => tile.Shape == TileShape.Floor && tile.TypeIndex >= 0 && tile.TypeIndex < _replica.TurfTypes.Count && TurfStyle.GlassFloor(_replica.TurfTypes[tile.TypeIndex]);
 
     // A ceiling's tile lies on its underside, the side the room sees: from outside the roof is the plating it is laid on. A lattice has no plating.
     private (int Page, int Layer) RoofLayer(TileCell ceiling, int page, int layer)
@@ -810,7 +821,24 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         return _kinds[type];
     }
 
-    private int CellIndex(int x, int y, int z) => ((z - 1) * _height + (y - 1)) * _width + (x - 1);
+    // Where the table has the cell; -1 outside the map and for open space where nobody built, which is neither a wall nor a floor.
+    private int IndexOf(int x, int y, int z)
+    {
+        int i = _cells.IndexOf(x, y, z);
+        if (i >= MapCells.FirstOfBlocks && _drawn.BlockCount < _cells.Blocks.Count)
+            _drawn.Follow(_cells, PlainTile);
+        return i;
+    }
+
+    // A tile of a block that a Delta has added, before what changed in it is noted.
+    private DrawnTile PlainTile => _replica?.Map is not { } map ? default : new DrawnTile { Type = map.Plain.TypeIndex, Look = _pictures ? TableRef.Public(map.Plain.Appearance) : TableRef.None };
+
+    // The box that a chunk's nodes are culled by.
+    private Aabb BoundsOf(ChunkPlan chunk)
+    {
+        (float x, float y, float z, float sx, float sy, float sz) = chunk.Bounds(_cells.BoundsOf(chunk.Z));
+        return new Aabb(new Vector3(x, y - 0.5f, z), new Vector3(sx, sy + 1f, sz));
+    }
 
     // A chunk's tiles, one MultiMesh per atlas page under the chunk's turfs node. A rebuilt chunk refills the MultiMeshes it has in place
     // (a page it no longer uses is emptied): a new MultiMesh per rebuild kept its engine RID until the GC freed the old one, so a singularity
@@ -841,8 +869,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         Span<float> v = stackalloc float[MultiMeshBuffer.Stride];
         // a glass floor is drawn as the glass ceilings are, blended (the owner, 2026-11-13: cut by the opaque floors' scissor, one glass floor was
         // solid and another was not there at all)
-        foreach (var page in tiles.GroupBy(t => (Page: t.Page, Glass: t.Tile.Shape == TileShape.Ceiling ? t.Tile.Ceiling.IsGlass
-            : t.Tile.Shape == TileShape.Floor && t.Tile.TypeIndex >= 0 && t.Tile.TypeIndex < _replica.TurfTypes.Count && TurfStyle.GlassFloor(_replica.TurfTypes[t.Tile.TypeIndex]))))
+        foreach (var page in tiles.GroupBy(t => (Page: t.Page, Glass: t.Tile.Shape == TileShape.Ceiling ? t.Tile.Ceiling.IsGlass : IsGlassFloor(t.Tile))))
         {
             var items = page.ToList();
             string name = "Tiles" + page.Key.Page + (page.Key.Glass ? Tx.glass.Text : "");
@@ -961,6 +988,85 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         old?.Dispose();
     }
 
+    // ---- the station's outer skin hides its rooms from a viewer outside ----
+
+    // What hides the rooms under a roof lies this far under it, in metres: the culler's picture is coarse, and what stands on the roof must not be taken for something behind it.
+    private const float RoofSheetUnder = 0.25f;
+
+    // ... and it works for a viewer who is this far over the roof: from nearer the things on it are seen at too flat an angle.
+    private const float RoofSheetFrom = 4f;
+
+    private sealed class SkinOccluders
+    {
+        public List<(WallBox Box, float Y)> Roofs = new(), Undersides = new();
+        public OccluderInstance3D Over, Under;
+    }
+
+    private readonly Dictionary<(int X, int Y, int Z), SkinOccluders> _skins = new();
+    private bool _ceilingShown = true, _hullShown = true;
+    private (int Over, int Under, bool On) _skinView = (int.MinValue, int.MaxValue, false);
+
+    // A chunk's sheets: under its roofs and its floors that are open to the sky, for who is over them, and at its undersides, for who is under them. From inside neither is there: the
+    // lamps under a ceiling lie over the roof's sheet.
+    private void AddSkinOccluders(Node3D root, (int X, int Y, int Z) key, List<(TileCell Tile, int Page, int Layer, int Side, Color Faces)> tiles)
+    {
+        HashSet<(int, int)> roofs = new(), floors = new(), undersides = new();
+        foreach ((TileCell tile, _, _, _, _) in tiles)
+        {
+            if (_tileKit.DiagonalTurnsOf(tile) >= 0)
+                continue; // (half a tile)
+            if (tile.Hull == HullFace.Roof)
+                roofs.Add((tile.X, tile.Y));
+            else if (tile.Hull == HullFace.Underside)
+                undersides.Add((tile.X, tile.Y));
+            else if (tile.Shape == TileShape.Floor && !tile.Hatch && !IsGlassFloor(tile) && !_replica.CeilingAt(tile.X, tile.Y, tile.Z).Exists && !TurfAbove(tile.X, tile.Y, tile.Z))
+                floors.Add((tile.X, tile.Y));
+        }
+        float floor = TileSpace.WorldY(key.Z);
+        List<(WallBox, float)> over = Sheets(roofs, floor + TileSpace.LevelHeight - RoofSheetUnder);
+        over.AddRange(Sheets(floors, floor - RoofSheetUnder));
+        List<(WallBox, float)> under = Sheets(undersides, floor - 0.015f);
+        if (!_skins.TryGetValue(key, out SkinOccluders skin))
+            _skins[key] = skin = new SkinOccluders();
+        Take(ref skin.Over, ref skin.Roofs, over, "RoofSheet", IsOverRoofs(key.Z));
+        Take(ref skin.Under, ref skin.Undersides, under, "UndersideSheet", IsUnderFloors(key.Z));
+
+        List<(WallBox, float)> Sheets(HashSet<(int, int)> cells, float y) => OccluderPlanner.Merge(cells, key.Z).ConvertAll(box => (box, y));
+
+        void Take(ref OccluderInstance3D node, ref List<(WallBox, float)> had, List<(WallBox, float)> now, string name, bool shown)
+        {
+            if (had.SequenceEqual(now))
+                return;
+            had = now;
+            if (node == null)
+                root.AddChild(node = new OccluderInstance3D { Name = name });
+            Occluder3D old = node.Occluder;
+            node.Occluder = now.Count > 0 ? WorldMeshes.SheetOccluder(now) : null;
+            node.Visible = shown;
+            old?.Dispose();
+        }
+    }
+
+    // The highest level whose roofs the eye is well over, and the lowest whose floors it is under; neither while the rooms are open to the view (the far camera's).
+    private bool IsOverRoofs(int z) => _skinView.On && z <= _skinView.Over;
+
+    private bool IsUnderFloors(int z) => _skinView.On && z >= _skinView.Under;
+
+    private void TurnSkinOccluders(float eye)
+    {
+        (int, int, bool) view = (TileSpace.LevelAt(eye - RoofSheetFrom) - 1, TileSpace.LevelAt(eye) + 1, _ceilingShown && _hullShown);
+        if (view == _skinView)
+            return;
+        _skinView = view;
+        foreach (((int, int, int Z) key, SkinOccluders skin) in _skins)
+        {
+            if (skin.Over != null && skin.Over.Visible != IsOverRoofs(key.Z))
+                skin.Over.Visible = !skin.Over.Visible;
+            if (skin.Under != null && skin.Under.Visible != IsUnderFloors(key.Z))
+                skin.Under.Visible = !skin.Under.Visible;
+        }
+    }
+
     // DEVIATION(DV1107): put the AI's Bitrunning digits on the covered wall turf the main camera actually draws.
     public bool UpdateAiBinaryWalls(bool enabled, double delta)
     {
@@ -1002,10 +1108,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         {
             _aiCoverageLevel = level;
             _aiBinaryVersion = _replica.StaticVersion;
-            int width = _width / 8 * 8 + 8, rows = _height / 8 + 1, height = rows * _levels;
-            if (_aiBinaryTexels?.Length != width * height)
-                _aiBinaryTexels = new byte[width * height];
-            MesonView.PackCameraCoverage(_replica.StaticChunks, width, rows, _aiBinaryTexels, z => _replica.SameStack(z, level));
+            const int width = MesonView.CoverageChunks * 8, rows = MesonView.CoverageChunks, height = rows * MesonView.CoverageLevels;
+            _aiBinaryTexels ??= new byte[width * height];
+            int from = MesonView.CoverageFrom(level);
+            MesonView.PackCameraCoverage(_replica.StaticChunks, width, rows, _aiBinaryTexels, z => z >= from && z < from + MesonView.CoverageLevels && _replica.SameStack(z, level));
             using Image image = Image.CreateFromData(width, height, false, Image.Format.R8, _aiBinaryTexels);
             if (_aiBinaryCoverage == null)
                 _aiBinaryCoverage = ImageTexture.CreateFromImage(image);
@@ -1029,7 +1135,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             Vector4 wall = fades[i];
             int x = FovMask.Cell(wall.X / TileSpace.TileSize + 0.5f);
             int y = FovMask.Cell(-wall.Z / TileSpace.TileSize + 0.5f);
-            int z = (int)MathF.Round(wall.Y / TileSpace.LevelHeight) + 1;
+            int z = TileSpace.LevelAt(wall.Y + TileSpace.LevelHeight * 0.5f);
             _aiOccludersNext.Add((ChunkPlanner.ChunkIndex(x), ChunkPlanner.ChunkIndex(y), z));
         }
         foreach (var chunk in _aiOccludersHidden)
@@ -1049,6 +1155,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     /// </summary>
     public void SetEyeOccluder(Vector3 eye)
     {
+        TurnSkinOccluders(eye.Y);
         (int, int, int)? at = _replica == null ? null : OccluderPlanner.EyeChunk(new(eye.X, eye.Y, eye.Z), IsWallCell);
         if (at == _eyeOccluder)
             return;
@@ -1153,6 +1260,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
 
     public void SetCeilingVisible(bool visible)
     {
+        _ceilingShown = visible;
         _tileKit?.SetParameter("ceilings", visible);
         _atlas?.Set("ceilings", visible); // the shots' dents on them
         _carpet?.SetCeilingVisible(visible); // DV916: the jelly blob's ceiling lining goes with the ceiling
@@ -1189,7 +1297,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     }
 
     /// <summary>Shows the station's outer skin (TileKitParts.Underside, Roof): the roof over the top ceilings and the underside of the lowest floors and walls.</summary>
-    public void SetHullVisible(bool visible) => _tileKit?.SetParameter("hull", visible);
+    public void SetHullVisible(bool visible)
+    {
+        _hullShown = visible;
+        _tileKit?.SetParameter("hull", visible);
+    }
 
     // ---- the static-versus-moving rule ----
 
@@ -1213,7 +1325,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         if (_records.TryGetValue(entity.Id, out StaticRecord known))
             return Claim(known, misses);
         PlanEntity p = ToPlan(entity);
-        if (p.X < 1 || p.Y < 1 || p.X > _width || p.Y > _height || p.Z < 1 || p.Z > _levels)
+        if (!InMap(p.X, p.Y, p.Z))
             return true;
         // A thing that spawns after the build joins what the plan knows (a window's arms, a door's face, a border corner); what is already drawn is not redrawn for it.
         _plan.Index.Add(p);
@@ -1540,11 +1652,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     private ChunkBatch NewBatch(int cx, int cy, int z)
     {
         var plan = _plan.Chunk(cx, cy, z);
-        (float bx, float by, float bz, float sx, float sy, float sz) = plan.Bounds(_width, _height);
         var root = new Node3D { Name = $"Chunk_{cx}_{cy}_{z}" };
         _sightVersion = -1; // SetSight decides whether the new chunk shows
         AddChild(root);
-        var batch = new ChunkBatch(plan, root, _quadMesh, _pieceMesh, _atlas?.Material, new Aabb(new Vector3(bx, by - 0.5f, bz), new Vector3(sx, sy + 1f, sz)), ModelMeshAt, ModelMaterialAt);
+        var batch = new ChunkBatch(plan, root, _quadMesh, _pieceMesh, _atlas?.Material, BoundsOf(plan), ModelMeshAt, ModelMaterialAt);
         _batches[(cx, cy, z)] = batch;
         return batch;
     }
@@ -1562,17 +1673,18 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         Connects = (x, y, z) => IsClosedAt(x, y, z) || _plan.Index.Windows.Contains((x, y, z)) || _plan.Index.Grilles.Contains((x, y, z)) || _plan.Index.FrameDoors.Contains((x, y, z)),
         DoorFace = (x, y, z) => _plan.Index.DoorFaces.TryGetValue((x, y, z), out byte face) ? face : (byte)0,
         OverOpenSpace = (x, y, z) => z > 1 && InMap(x, y, z) && _replica.IsLinkedBelow(z) && KindOf(_replica.TurfTypeIndexAt(x, y, z)) == TurfKind.Void,
+        HasCeiling = (x, y, z) => _replica.CeilingAt(x, y, z).Exists,
         Corners = _plan.Index.Corners,
         IsFullWindow = (x, y, z) => _plan.Index.Windows.Contains((x, y, z)),
         MountsOn = (x, y, z, face) => _plan.Index.MountsOn(x, y, z, face),
     };
 
-    private bool InMap(int x, int y, int z) => x >= 1 && y >= 1 && z >= 1 && x <= _width && y <= _height && z <= _levels;
+    private bool InMap(int x, int y, int z) => _cells.Holds(x, y, z);
 
-    private bool IsClosedAt(int x, int y, int z) => InMap(x, y, z) && _wall[((z - 1) * _height + (y - 1)) * _width + (x - 1)];
+    private bool IsClosedAt(int x, int y, int z) => IndexOf(x, y, z) is >= 0 and var i && _drawn[i].Wall;
 
     // An open floor cell (a sign in a wall cell faces one).
-    private bool IsOpenAt(int x, int y, int z) => InMap(x, y, z) && _open[((z - 1) * _height + (y - 1)) * _width + (x - 1)];
+    private bool IsOpenAt(int x, int y, int z) => IndexOf(x, y, z) is >= 0 and var i && _drawn[i].Open;
 
     // What a cell is to a door that decides which way to stand (DoorAxis).
     private CellClass ClassifyAt(int x, int y, int z)
@@ -3609,8 +3721,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
 
     // ---- picks ----
 
-    /// <summary>M4a P7: the map's size in tiles and levels (the world pick's frame).</summary>
+    /// <summary>The tiles that a level kept whole has each way, and the number of all levels.</summary>
     public (int Width, int Height, int Levels) Size => (_width, _height, _levels);
+
+    /// <summary>M4a P7: the first and the last tile of a level both ways (the world pick's frame).</summary>
+    public (int West, int South, int East, int North) BoundsOf(int z) => _cells.BoundsOf(z);
 
     /// <summary>M4a P7: true for a closed turf (a wall); a wall face is a hit of the world pick and stops its ray.</summary>
     public bool IsWallCell(int x, int y, int z) => IsClosedAt(x, y, z);
@@ -3666,7 +3781,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     }
 
     /// <summary>M4a P7: true when the cell is an open floor, which has a ceiling over it (space gets none, D116).</summary>
-    public bool HasCeilingAt(int x, int y, int z) => _replica?.CeilingAt(x, y, z).Exists ?? (InMap(x, y, z) && _drawnCeiling != null && _drawnCeiling[CellIndex(x, y, z)].Exists);
+    public bool HasCeilingAt(int x, int y, int z) => _replica?.CeilingAt(x, y, z).Exists ?? (_drawn != null && IndexOf(x, y, z) is >= 0 and var i && _drawn[i].Ceiling.Exists);
 
     /// <summary>D325: true when the cell is open space (nothing drawn) over a level linked under it: the world pick goes on down.</summary>
     public bool OpenBelow(int x, int y, int z)
@@ -3895,12 +4010,14 @@ public partial class MapRenderer : Node3D, IStaticPropHost
 
     private static readonly bool[] SecondTileWays = { false, true };
 
-    private IEnumerable<StaticRecord> PickRecords(int x, int y, int z, List<StaticRecord> here)
+    private List<StaticRecord> PickRecords(int x, int y, int z, List<StaticRecord> here)
     {
+        List<StaticRecord> found = _found;
+        found.Clear();
         if (here != null)
             foreach (StaticRecord record in here)
                 if (HungLevels(record) == 0)
-                    yield return record;
+                    found.Add(record);
 
         // A two-tile door is recorded on its own tile only: its second one, east or north of it, picks it too.
         foreach (bool north in SecondTileWays)
@@ -3909,23 +4026,15 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 continue;
             foreach (StaticRecord record in beside)
                 if (record.Model is { MultiTile: true } && ModelRules.SpansNorth(record.Entity.State.Dir) == north)
-                    yield return record;
+                    found.Add(record);
         }
 
         if (_reaching.TryGetValue((x, y, z), out List<StaticRecord> reaching))
-            foreach (StaticRecord record in reaching)
-                yield return record;
-
-        // A cobweb on a lower turf can hang here only through an open shaft.
-        for (int below = 1; below < z && OpenBelow(x, y, z - below + 1); below++)
-        {
-            if (!_byCell.TryGetValue((x, y, z - below), out List<StaticRecord> under))
-                continue;
-            foreach (StaticRecord record in under)
-                if (HungLevels(record) == below)
-                    yield return record;
-        }
+            found.AddRange(reaching);
+        return found;
     }
+
+    private readonly List<StaticRecord> _found = new(); // (one for all calls: a look into open space passes hundreds of tiles a frame)
 
     private static int HungLevels(StaticRecord record)
         => record.Model == null && record.ModelOverride == null ? LiftedPick.Levels(record.Placed, record.Entity?.TypePath) : 0;
@@ -3990,13 +4099,15 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     // How far (metres) a carried thing goes before the cells it reaches into are listed anew.
     private const float ReachSlack = 0.2f;
 
-    // Lists the thing in the cells beside its own that its model reaches into, so that a ray through them finds it.
+    // Lists the thing in the cells beside its own that its model reaches into, or a cobweb in the one it hangs in, so that a ray through them finds it.
     private void NoteReach(StaticRecord record)
     {
         record.ReachOffset = record.CarryOffset;
         foreach (var cell in record.Reach)
             _reaching[cell].Remove(record);
         record.Reach.Clear();
+        if (HungLevels(record) is > 0 and var up)
+            Reach((record.Cell.X, record.Cell.Y, record.Cell.Z + up));
         const float touch = 0.01f; // what ends at the tile's edge is not past it
         float swing = record.Hinged.Count > 0 ? 1f : 0f; // a door or a lid that opens later
         foreach (ShapePart part in PartsOf(record, record.Cell.Z, out _))
@@ -4007,13 +4118,17 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     for (int y = TileSpace.TileAt(-max.Z + touch - swing); y <= TileSpace.TileAt(-min.Z - touch + swing); y++)
                     {
                         var cell = (x, y, z);
-                        if (cell == record.Cell || record.Reach.Contains(cell))
-                            continue;
-                        record.Reach.Add(cell);
-                        if (!_reaching.TryGetValue(cell, out List<StaticRecord> there))
-                            _reaching[cell] = there = new List<StaticRecord>();
-                        there.Add(record);
+                        if (cell != record.Cell && !record.Reach.Contains(cell))
+                            Reach(cell);
                     }
+        }
+
+        void Reach((int, int, int) cell)
+        {
+            record.Reach.Add(cell);
+            if (!_reaching.TryGetValue(cell, out List<StaticRecord> there))
+                _reaching[cell] = there = new List<StaticRecord>();
+            there.Add(record);
         }
     }
 
@@ -4023,7 +4138,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     /// </summary>
     public float RayDistance(Vector3 origin, Vector3 direction, float maxDistance)
     {
-        if (_wall == null)
+        if (_drawn == null)
             return maxDistance;
         // Walk the grid cell by cell (Amanatides and Woo): cell (x, y) spans BYOND x - 0.5 .. x + 0.5, so with gx = world x / 2 + 1 the cell is floor(gx).
         double gx = origin.X / TileSpace.TileSize + 1.0, gy = -origin.Z / TileSpace.TileSize + 1.0;
@@ -4035,11 +4150,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         double tDeltaX = Math.Abs(dx) < 1e-12 ? double.MaxValue : 1.0 / Math.Abs(dx);
         double tDeltaY = Math.Abs(dy) < 1e-12 ? double.MaxValue : 1.0 / Math.Abs(dy);
         double t = 0;
-        for (int guard = 0; guard < _width + _height + 4 && t <= maxDistance; guard++)
+        int most = (int)Math.Min(4096f, maxDistance / TileSpace.TileSize * 2f) + 4; // (as many tiles as a ray of that length can cross)
+        for (int guard = 0; guard < most && t <= maxDistance; guard++)
         {
-            double y = origin.Y + t * direction.Y;
-            int level = (int)Math.Floor(y / TileSpace.LevelHeight) + 1;
-            if (cx >= 1 && cy >= 1 && cx <= _width && cy <= _height && level >= 1 && level <= _levels && _wall[((level - 1) * _height + (cy - 1)) * _width + (cx - 1)])
+            int level = TileSpace.LevelAt((float)(origin.Y + t * direction.Y));
+            if (IsClosedAt(cx, cy, level))
                 return (float)Math.Min(t, maxDistance);
             if (tNextX < tNextY)
             {
@@ -4055,7 +4170,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 tNextY += tDeltaY;
                 cy += stepY;
             }
-            if (cx < 0 || cy < 0 || cx > _width + 1 || cy > _height + 1)
+            (int west, int south, int east, int north) = _cells.BoundsOf(level);
+            if (cx < west - 1 || cy < south - 1 || cx > east + 1 || cy > north + 1)
                 break;
         }
         return maxDistance;

@@ -497,6 +497,9 @@ public partial class atom_movable : atom
                     await moved_mov.check_pulling(TRUE);
             }
         }
+        // DEVIATION(DV2056): the last level of open space leads on to the first; what comes there through the levels is free to go on only now (transfer_occupant)
+        if (loc == target && target is turf_open end && OpenSpace.IsLastLevel(end.z))
+            await end.transfer_occupant(this);
         return TRUE;
     }
 
@@ -978,9 +981,9 @@ public partial class atom_movable : atom
             float dx = newloc.x;
             float dy = newloc.y;
             float dz = newloc.z;
-            new_locs = block(
+            new_locs = OpenSpace.Block( // (tg: block)
                 dx, dy, dz,
-                dx + ceil(bound_width / 32), dy + ceil(bound_height / 32), dz
+                dx + ceil(bound_width / 32), dy + ceil(bound_height / 32)
             ); // If this is a multi-tile object then we need to predict the new locs and check if they allow our entrance.
             foreach (atom entering_loc in Dm.each_cast<atom>(new_locs))
             {
@@ -1274,7 +1277,7 @@ public partial class atom_movable : atom
 
         if (Dm.truthy(HAS_SPATIAL_GRID_CONTENTS(this)))
         {
-            if (Dm.truthy(old_turf) && Dm.truthy(new_turf) && (old_turf.z != new_turf.z
+            if (Dm.truthy(old_turf) && Dm.truthy(new_turf) && (old_turf.z != new_turf.z && datum_controller_subsystem_spatial_grid.cell_level(old_turf.z) != datum_controller_subsystem_spatial_grid.cell_level(new_turf.z)
                 || GET_SPATIAL_INDEX(old_turf.x) != GET_SPATIAL_INDEX(new_turf.x)
                 || GET_SPATIAL_INDEX(old_turf.y) != GET_SPATIAL_INDEX(new_turf.y)))
             {
@@ -1612,6 +1615,8 @@ public partial class atom_movable : atom
             return dot;
         dot = anchored;
         anchored = Dm.num(anchorvalue);
+        if (loc is turf { dm_in_space: true } space)
+            MapGrid.Current.Touch(space); // what is fixed in open space counts as built
         if (Dm.truthy(anchored) && Dm.truthy(pulledby))
             await pulledby.stop_pulling();
         if (Dm.truthy(this._listen_lookup?[COMSIG_MOVABLE_SET_ANCHORED]))
@@ -1704,9 +1709,9 @@ public partial class atom_movable : atom
                     float dx = destination.x;
                     float dy = destination.y;
                     float dz = destination.z;
-                    DmList new_locs = block(
+                    DmList new_locs = OpenSpace.Block( // (tg: block)
                         dx, dy, dz,
-                        dx + ROUND_UP(bound_width / ICON_SIZE_X), dy + ROUND_UP(bound_height / ICON_SIZE_Y), dz);
+                        dx + ROUND_UP(bound_width / ICON_SIZE_X), dy + ROUND_UP(bound_height / ICON_SIZE_Y));
                     if (Dm.truthy(old_area) && old_area != destarea)
                         await old_area.Exited(this, movement_dir);
                     foreach (atom left_loc in Dm.each_cast<atom>(Dm.sub(locs, new_locs)))

@@ -104,12 +104,9 @@ public sealed partial class CeilingSystem
         if (Initialized || MapView.Width(_world) == 0) return;
         Initialized = true;
         _world.AddPhase("ceiling supports", _ => RefreshSupport());
-        for (int z = 1; z <= MapView.Levels(_world); z++)
-        for (int y = 1; y <= MapView.Height(_world); y++)
-        for (int x = 1; x <= MapView.Width(_world); x++)
+        foreach (turf t in MapGrid.Of(_world).Turfs())
         {
-            turf t = MapView.TurfAt(_world, x, y, z);
-            if (t == null) continue;
+            (int x, int y, int z) = (t.dm_grid_x, t.dm_grid_y, t.dm_grid_z);
             if (!HasLevelAbove(t) && StartOf(t) is { Exists: true } start)
                 _cells[(x, y, z)] = start;
             else if (HasLevelAbove(t) && LaidUnderOf(t) is { Exists: true } laid)
@@ -160,6 +157,7 @@ public sealed partial class CeilingSystem
         if (previous == state) return true;
         if (state.Exists) _cells[(x, y, z)] = state;
         else _cells.Remove((x, y, z));
+        if (under.dm_in_space) MapGrid.Of(_world).Touch(under);
         _revisions[(x, y, z)] = _revisions.GetValueOrDefault((x, y, z)) + 1;
         UpdateExposure(x, y, z);
         if (previous.Exists != state.Exists)

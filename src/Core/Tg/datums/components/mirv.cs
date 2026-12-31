@@ -61,7 +61,7 @@ public partial class datum_component_mirv : datum_component
         if (Dm.num(radius) < 1)
             return;
         turf target_turf = get_turf(target);
-        foreach (turf shootat_turf in Dm.each<turf>(Dm.sub(RANGE_TURFS(radius, target), RANGE_TURFS(Dm.num(radius) - 1, target))))
+        foreach (turf shootat_turf in Dm.each<turf>(Dm.sub(OpenSpace.RangeTurfs(radius, target), RANGE_TURFS(Dm.num(radius) - 1, target))))
         {
             obj_projectile proj = Dm.@new(projectile_type, target_turf) as obj_projectile;
             //Shooting Code:

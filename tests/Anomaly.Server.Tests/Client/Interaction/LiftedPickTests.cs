@@ -24,6 +24,20 @@ public sealed class LiftedPickTests
         return placed;
     }
 
+    [Theory]
+    [InlineData(1, 0)] // a ceiling right over the web's own tile, and space over that
+    [InlineData(3, 2)] // a hall of three levels
+    [InlineData(0, 0)] // no ceiling anywhere: the sky
+    public void AWebHangsUnderTheFirstCeilingOverIt(int ceilingOf, int levelsUp)
+    {
+        int asked = 0;
+        var web = new PlanEntity(41, ChunkPlanner.CobwebType, 4, 5, 1, 2, TableRef.Public(1), 0, 0, LightState.None, "cobweb1", Plane: FloorLayers.GamePlane, Layer: 3.2f);
+        var probe = new PlanProbe { IsWall = (_, _, _) => false, OverOpenSpace = (_, _, _) => ++asked > 0, HasCeiling = (_, _, z) => z == ceilingOf };
+        Assert.True(ChunkPlanner.TryPlace(web, probe, out Placed placed));
+        Assert.Equal(levelsUp * TileSpace.LevelHeight, placed.Height);
+        Assert.InRange(asked, 0, 16);
+    }
+
     [Fact]
     public void AStandingWebAcrossASolidFloorIsNotPicked()
     {

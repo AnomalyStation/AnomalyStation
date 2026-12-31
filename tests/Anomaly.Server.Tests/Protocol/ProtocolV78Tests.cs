@@ -44,7 +44,7 @@ public class ProtocolV78Tests
 
         foreach (OwnBlock bad in new[]
         {
-            new OwnBlock { StaticChunks = new() { new(0, 1, 1, 1) } },
+            new OwnBlock { StaticChunks = new() { new(1, 1, 0, 1) } },
             new OwnBlock { Popups = new() { new("", "t", 10, 10) } },
             new OwnBlock { Popups = new() { new("p", "t", 0, 10) } },
             new OwnBlock { Verbs = new() { new("AI Commands", "Show Laws", "") } },

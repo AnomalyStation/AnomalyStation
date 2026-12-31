@@ -20,7 +20,7 @@ public static partial class Codec
             ValidateCeiling(c.State);
             if (c.Look.Private || c.Look.Index > (uint)Limits.MaxAppearanceTableEntries)
                 throw Bad("a ceiling names a private or out-of-table appearance");
-            WriteCoordinates(ref w, c.X, c.Y, c.Z);
+            WriteCell(ref w, c.X, c.Y, c.Z);
             w.WriteString(c.State.Turf ?? "", CeilingState.MaxTurfLength);
             w.WriteByte((byte)c.State.Lattice);
             w.WriteByte(c.State.Broken);
@@ -36,9 +36,7 @@ public static partial class Codec
         var seen = new HashSet<(int, int, int)>();
         for (int i = 0; i < count; i++)
         {
-            int x = ReadRanged(ref r, 1, Limits.MaxMapSize, "ceiling x");
-            int y = ReadRanged(ref r, 1, Limits.MaxMapSize, "ceiling y");
-            int z = ReadRanged(ref r, 1, Limits.MaxMapLevels, "ceiling z");
+            ReadCell(ref r, out int x, out int y, out int z);
             string turf = r.ReadString(CeilingState.MaxTurfLength) ?? throw Bad("null ceiling turf");
             var lattice = (CeilingLattice)r.ReadByte();
             byte broken = r.ReadByte();

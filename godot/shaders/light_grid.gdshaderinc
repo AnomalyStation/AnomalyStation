@@ -2,24 +2,26 @@
 // Contract: the M3 contracts step; body: M3 P7. Every world material of M3 P6 includes it and adds
 // ALBEDO * anomaly_grid_light(world_pos) to EMISSION. The globals are declared in project.godot's [shader_globals].
 
-global uniform sampler2DArray anomaly_light_grid; // D325: a layer for each level of the camera's multi-z stack, lowest first, as in the two below
-global uniform vec2 anomaly_light_grid_size;
-global uniform vec3 anomaly_light_grid_origin;
+global uniform sampler2DArray anomaly_light_pages; // LightPages.cs: the light of the tiles' corners, a layer for each block of 16 x 16 tiles near the viewer in which something stands
+global uniform sampler2DArray anomaly_light_tiles; // as many layers: per tile DoorCellLight's code * 127, and the sky over it: 0 none, a half through a glass roof, 1 with nothing between
+global uniform sampler2DArray anomaly_light_index; // which layer is which block's: a texel per block, a layer per level, wrapping round; 0 for open space, -1 for a block without a layer
+global uniform vec3 anomaly_light_window; // the first block each way and the first level that the index is for (levels are counted from the one at the origin's height)
+global uniform vec3 anomaly_light_stack; // the lowest and the highest level of the viewer's multi-z stack; z: 1 while a map view draws another one, which is lit by its own lamps alone
+global uniform vec3 anomaly_light_grid_origin; // the world place of the south-west corner of tile (1, 1), on the floor of the level that heights are counted from
 global uniform float anomaly_light_tile_metres;
 global uniform vec3 anomaly_light_ambient;
 global uniform float anomaly_light_strength;
+global uniform float anomaly_light_far_strength; // that where no lamps are drawn any more, and the grid is all the light there is
+global uniform vec4 anomaly_lamp_reach; // the eye, and how far from it the lamps are drawn
 global uniform float anomaly_light_cap; // the most a surface gets after the scale (tg: never brighter than its sprite); 0 for no cap
-global uniform vec3 anomaly_light_floor; // protocol 31: tg's lighting cutoff (the mesons' and night vision's), the least light a surface gets
-global uniform sampler2DArray anomaly_light_cells; // per tile (texel (x, y) = tile (x, y)): DoorCellLight's code * 127, 0 for most cells
-// D288: the light of space (SkyLight.cs): per tile 1 where the cell is open to the sky; the ambient cube's faces; how far the sun's shadow decides alone
-global uniform sampler2DArray anomaly_exterior;
+global uniform vec3 anomaly_light_floor; // protocol 31: tg's lighting cutoff (the mesons' and night vision's), the least light a surface gets, whatever the scale
+// D288: the light of space (SkyLight.cs): the ambient cube's faces, how much of it what stands outside gets; how far the sun's shadow decides alone
 global uniform vec3 anomaly_sky_up;
 global uniform vec3 anomaly_sky_side;
 global uniform vec3 anomaly_sky_down;
+global uniform float anomaly_hull_light;
 global uniform float anomaly_sun_reach;
 global uniform float anomaly_level_height;
-global uniform float anomaly_light_grid_levels; // D325: the levels of the camera's multi-z stack, the textures' layers
-global uniform float anomaly_light_stack_only; // D383: 1 while a map view draws another level (anomaly_on_stack)
 
 // The map editor's preview (docs/ai/specs/map-editor.md 5.9): what a tool is about to place is drawn in the highlight's light blue. The previewed
 // things' boxes (world metres) are the texels of anomaly_preview_boxes: (i, 0) a box's least corner and (i, 1) its greatest; the first's alpha is 1
@@ -72,44 +74,60 @@ bool anomaly_ghosted(vec3 world_pos, vec2 frag) {
 	return false;
 }
 
-// D325: which layer (the level of the stack, 0 the lowest) a point at world_pos reads.
-int anomaly_stack_layer(vec3 world_pos) {
-	float n = max(anomaly_light_grid_levels, 1.0);
-	return int(clamp(floor((world_pos.y - anomaly_light_grid_origin.y) / max(anomaly_level_height, 0.01)), 0.0, n - 1.0));
+// A place in the world as the grid has it whose light the pages hold: tiles east and north of the corner of its first tile, and levels over its first floor.
+vec3 anomaly_grid_place(vec3 world_pos) {
+	vec3 from = world_pos - anomaly_light_grid_origin;
+	return vec3(vec2(from.x, -from.z) / anomaly_light_tile_metres, from.y / max(anomaly_level_height, 0.01));
 }
 
-// D383: 1 for a point on the camera's stack; 0 for one off it while a map view draws another level, which the stack's grid and sky do
-// not light (the clamped layer would lend it the light of the stack's tiles under or over it): its own lamps light it.
-float anomaly_on_stack(vec3 world_pos) {
-	if (anomaly_light_stack_only <= 0.0) {
-		return 1.0;
+const int ANOMALY_OPEN_SPACE = -1; // nothing stands there: it needs no page
+const int ANOMALY_NO_LIGHT = -2; // the light there is not known: no page yet, or a level of another stack
+
+// The page of the block that a place (anomaly_grid_place) is in, or one of the two above; corner: the block's, in tiles.
+int anomaly_light_page(vec3 place, out ivec2 corner) {
+	ivec3 at = ivec3(floor(place));
+	ivec2 block = at.xy >> 4;
+	corner = block << 4;
+	int level = clamp(at.z, int(anomaly_light_stack.x), int(anomaly_light_stack.y)); // what stands out of the stack is lit as its nearest level
+	if (level != at.z && anomaly_light_stack.z > 0.5) {
+		return ANOMALY_NO_LIGHT;
 	}
-	float rel = (world_pos.y - anomaly_light_grid_origin.y) / max(anomaly_level_height, 0.01);
-	return rel >= -0.05 && rel <= max(anomaly_light_grid_levels, 1.0) + 0.05 ? 1.0 : 0.0;
+	at.z = level;
+	ivec3 from = ivec3(block, at.z) - ivec3(anomaly_light_window);
+	if (any(lessThan(from, ivec3(0))) || from.x > 31 || from.y > 31 || from.z > 255) {
+		return ANOMALY_OPEN_SPACE; // too far for a page
+	}
+	return int(texelFetch(anomaly_light_index, ivec3(block & ivec2(31), at.z & 255), 0).r) - 1;
 }
 
-// How open to the sky the cell a surface faces is (0 to 1): the cell half a tile along its normal, so a hull's outer face reads the space
-// before it and its inner face the room; blended between the four tile centres around that point.
-float anomaly_open_sky(vec3 world_pos, vec3 world_normal) {
-	vec3 q = world_pos + world_normal * (0.5 * anomaly_light_tile_metres);
-	vec2 t = vec2(q.x - anomaly_light_grid_origin.x, anomaly_light_grid_origin.z - q.z) / anomaly_light_tile_metres + vec2(0.5);
-	ivec2 size = textureSize(anomaly_exterior, 0).xy;
-	int layer = anomaly_stack_layer(world_pos);
+// How open to the sky the tile a surface faces is (0 to 1), and how much of that is without a glass roof: the tile half a tile along its normal, so a hull's outer face reads the
+// space before it and its inner face the room; blended between the four tile centres around that point.
+vec2 anomaly_sky_over(vec3 world_pos, vec3 world_normal) {
+	vec3 place = anomaly_grid_place(world_pos + vec3(world_normal.x, 0.0, world_normal.z) * (0.5 * anomaly_light_tile_metres));
+	ivec2 corner;
+	int page = anomaly_light_page(place, corner);
+	if (page < 0) {
+		return vec2(page == ANOMALY_OPEN_SPACE ? 1.0 : 0.0);
+	}
+	vec2 t = place.xy - vec2(corner) + vec2(0.5);
 	vec2 f = fract(t);
-	ivec2 c0 = clamp(ivec2(floor(t)), ivec2(0), size - ivec2(1));
-	ivec2 c1 = clamp(ivec2(floor(t)) + ivec2(1), ivec2(0), size - ivec2(1));
-	float s00 = texelFetch(anomaly_exterior, ivec3(c0.x, c0.y, layer), 0).r;
-	float s10 = texelFetch(anomaly_exterior, ivec3(c1.x, c0.y, layer), 0).r;
-	float s01 = texelFetch(anomaly_exterior, ivec3(c0.x, c1.y, layer), 0).r;
-	float s11 = texelFetch(anomaly_exterior, ivec3(c1.x, c1.y, layer), 0).r;
-	return mix(mix(s00, s10, f.x), mix(s01, s11, f.x), f.y);
+	ivec2 c = ivec2(floor(t));
+	vec4 sky = vec4(texelFetch(anomaly_light_tiles, ivec3(c, page), 0).g, texelFetch(anomaly_light_tiles, ivec3(c + ivec2(1, 0), page), 0).g,
+		texelFetch(anomaly_light_tiles, ivec3(c + ivec2(0, 1), page), 0).g, texelFetch(anomaly_light_tiles, ivec3(c + ivec2(1, 1), page), 0).g);
+	vec4 share = vec4((1.0 - f.x) * (1.0 - f.y), f.x * (1.0 - f.y), (1.0 - f.x) * f.y, f.x * f.y);
+	return vec2(dot(step(0.25, sky), share), dot(step(0.75, sky), share));
+}
+
+float anomaly_open_sky(vec3 world_pos, vec3 world_normal) {
+	return anomaly_sky_over(world_pos, world_normal).x;
 }
 
 // The light of space a surface gets (add ALBEDO times it to EMISSION): the stars and the planet as an ambient cube by the world normal, where the sky is open.
 vec3 anomaly_sky_light(vec3 world_pos, vec3 world_normal) {
-	float open = anomaly_open_sky(world_pos, world_normal) * anomaly_on_stack(world_pos);
+	vec2 sky = anomaly_sky_over(world_pos, world_normal);
 	vec3 n2 = world_normal * world_normal;
-	return open * (n2.y * (world_normal.y > 0.0 ? anomaly_sky_up : anomaly_sky_down) + (n2.x + n2.z) * anomaly_sky_side);
+	vec3 light = n2.y * (world_normal.y > 0.0 ? anomaly_sky_up : anomaly_sky_down) + (n2.x + n2.z) * anomaly_sky_side;
+	return light * (sky.x + sky.y * (anomaly_hull_light - 1.0));
 }
 
 // How much of the sun a surface may get: within anomaly_sun_reach of the camera its shadow decides (walls and ceilings shade it, windows let
@@ -126,38 +144,44 @@ float anomaly_sun_share_at(vec3 world_pos, vec3 world_normal, float view_distanc
 }
 
 // The light the grid gives a surface point at world_pos (metres): tg's lighting object blends the four corner values of a
-// tile bilinearly, and so does this. Corner (i, j) is the texel (i, j): the south-west corner of tile (i + 1, j + 1), at
-// world X = origin.x + i * tile and world Z = origin.z - j * tile (north is -Z). The corners are fetched one by one and
-// blended here, so the result does not depend on the sampler state a global texture gets.
+// tile bilinearly, and so does this. The corners are fetched one by one and blended here, so the result does not depend on the sampler state a
+// global texture gets. A page has the first corners and tiles of the blocks beside it: one page is enough for a point.
 vec3 anomaly_grid_light(vec3 world_pos) {
-	vec2 p = vec2(world_pos.x - anomaly_light_grid_origin.x, anomaly_light_grid_origin.z - world_pos.z) / anomaly_light_tile_metres;
-	ivec2 size = ivec2(anomaly_light_grid_size);
-	int layer = anomaly_stack_layer(world_pos); // D325: the point's own level of the stack
-	// A closed door's cell (DoorCellLight): the point reads the corners of the tile edge on its side of the door's plane, as a wall's face does.
-	// A face on the edge it shares with a door's cell (a wall's jamb) takes the door's code: floor(p) on that edge flips between the two cells
-	// pixel by pixel, and the wall's own blend would mix in the corners of the room behind the door.
-	float snap = 0.0;
-	for (int i = 0; i < 4 && snap == 0.0; i++) {
-		vec2 q = p + vec2(i % 2 == 0 ? -1e-3 : 1e-3, i < 2 ? -1e-3 : 1e-3);
-		snap = floor(texelFetch(anomaly_light_cells, ivec3(clamp(ivec2(floor(q)) + ivec2(1), ivec2(0), size - ivec2(1)), layer), 0).r * 2.0 + 0.5);
+	vec3 place = anomaly_grid_place(world_pos);
+	ivec2 corner;
+	int page = anomaly_light_page(place, corner);
+	if (page == ANOMALY_NO_LIGHT) {
+		return anomaly_light_ambient;
 	}
-	if (snap == 1.0) {
-		p.x = floor(p.x) + step(0.5, fract(p.x));
-	} else if (snap == 2.0) {
-		p.y = floor(p.y) + step(0.5, fract(p.y));
+	vec3 light = vec3(0.0);
+	if (page >= 0) {
+		vec2 p = place.xy - vec2(corner); // 0 to 16
+		// A closed door's cell (DoorCellLight): the point reads the corners of the tile edge on its side of the door's plane, as a wall's face does.
+		// A face on the edge it shares with a door's cell (a wall's jamb) takes the door's code: floor(p) on that edge flips between the two cells
+		// pixel by pixel, and the wall's own blend would mix in the corners of the room behind the door.
+		float snap = 0.0;
+		for (int i = 0; i < 4 && snap == 0.0; i++) {
+			vec2 q = p + vec2(i % 2 == 0 ? -1e-3 : 1e-3, i < 2 ? -1e-3 : 1e-3);
+			snap = floor(texelFetch(anomaly_light_tiles, ivec3(ivec2(floor(q)) + ivec2(1), page), 0).r * 2.0 + 0.5);
+		}
+		if (snap == 1.0) {
+			p.x = floor(p.x) + step(0.5, fract(p.x));
+		} else if (snap == 2.0) {
+			p.y = floor(p.y) + step(0.5, fract(p.y));
+		}
+		vec2 f = fract(p);
+		ivec2 c0 = ivec2(floor(p));
+		ivec2 c1 = min(c0 + ivec2(1), ivec2(16));
+		vec3 l00 = texelFetch(anomaly_light_pages, ivec3(c0.x, c0.y, page), 0).rgb;
+		vec3 l10 = texelFetch(anomaly_light_pages, ivec3(c1.x, c0.y, page), 0).rgb;
+		vec3 l01 = texelFetch(anomaly_light_pages, ivec3(c0.x, c1.y, page), 0).rgb;
+		vec3 l11 = texelFetch(anomaly_light_pages, ivec3(c1.x, c1.y, page), 0).rgb;
+		light = mix(mix(l00, l10, f.x), mix(l01, l11, f.x), f.y);
 	}
-	vec2 f = fract(p);
-	ivec2 c0 = clamp(ivec2(floor(p)), ivec2(0), size - ivec2(1));
-	ivec2 c1 = clamp(c0 + ivec2(1), ivec2(0), size - ivec2(1));
-	vec3 l00 = texelFetch(anomaly_light_grid, ivec3(c0.x, c0.y, layer), 0).rgb;
-	vec3 l10 = texelFetch(anomaly_light_grid, ivec3(c1.x, c0.y, layer), 0).rgb;
-	vec3 l01 = texelFetch(anomaly_light_grid, ivec3(c0.x, c1.y, layer), 0).rgb;
-	vec3 l11 = texelFetch(anomaly_light_grid, ivec3(c1.x, c1.y, layer), 0).rgb;
-	vec3 light = mix(mix(l00, l10, f.x), mix(l01, l11, f.x), f.y);
+	light *= mix(anomaly_light_strength, anomaly_light_far_strength, smoothstep(anomaly_lamp_reach.w - 10.0, anomaly_lamp_reach.w, distance(world_pos, anomaly_lamp_reach.xyz)));
 	light = max(light, anomaly_light_floor);
-	light *= anomaly_light_strength;
 	if (anomaly_light_cap > 0.0) {
 		light = min(light, vec3(anomaly_light_cap));
 	}
-	return light * anomaly_on_stack(world_pos) + anomaly_light_ambient;
+	return light + anomaly_light_ambient;
 }

@@ -150,6 +150,8 @@ public sealed partial class ServerHost
     private string RunDev(DevCommand dev, string line, mob requester)
     {
         string who = requester != null ? Dm.str(key_name(requester)) : ConsoleName;
+        if (dev.X != null)
+            dev = dev with { Z = dev.Z ?? OpenSpace.GroundLevel(World) };
         try
         {
             string reply = RunDevVerb(dev, requester);

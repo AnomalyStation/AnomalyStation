@@ -1,3 +1,4 @@
+using Anomaly.Core.Motion;
 using Anomaly.Protocol;
 
 namespace Anomaly.Client.Shared.Light;
@@ -13,18 +14,37 @@ public sealed class ReplicaLightCells : ILightCells
     private const string SpacePrefix = "/turf/open/space";
 
     private readonly ReplicaWorld _world;
-    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> _spaceTypes = new(); // read from several threads (LightGrid.Flush)
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> _spaceTypes = new(); // read from several threads (LightPages.Update)
 
-    public ReplicaLightCells(ReplicaWorld world, int maxX, int maxY)
+    public ReplicaLightCells(ReplicaWorld world) => _world = world;
+
+    public bool Holds(int x, int y, int z) => _world.Cells.Holds(x, y, z);
+
+    public IEnumerable<BlockAt> BlocksOn(int low, int high, int west, int south, int east, int north)
     {
-        _world = world;
-        MaxX = maxX;
-        MaxY = maxY;
+        MapCells map = _world.Cells;
+        for (int z = Math.Max(low, 1); z <= Math.Min(high, map.Levels); z++)
+            if (map.HasField(z))
+                for (int y = Math.Max(south, 0); y <= Math.Min(north, BlockAt.Of(map.Height)); y++)
+                    for (int x = Math.Max(west, 0); x <= Math.Min(east, BlockAt.Of(map.Width)); x++)
+                        yield return new BlockAt(x, y, z);
+        foreach (BlockAt block in map.Blocks)
+            if (block.Z >= low && block.Z <= high && block.X >= west && block.X <= east && block.Y >= south && block.Y <= north)
+                yield return block;
     }
 
-    public int MaxX { get; }
+    public bool Stands(BlockAt block)
+    {
+        for (int cell = 0; cell < BlockAt.Cells; cell++)
+        {
+            (int x, int y, int z) = block.At(cell);
+            if (_world.Cells.Holds(x, y, z) && !_world.IsPlain(x, y, z))
+                return true;
+        }
+        return false;
+    }
 
-    public int MaxY { get; }
+    public int NextUnder(int x, int y, int z) => _world.NextUnder(x, y, z);
 
     public bool IsOpaque(int x, int y, int z) => _world.IsOpaque(x, y, z);
 
@@ -37,52 +57,38 @@ public sealed class ReplicaLightCells : ILightCells
         return index <= table.Count ? table[index - 1].Rgba : 0u;
     }
 
-    public bool IsOpenToSky(int x, int y, int z)
+    public bool IsStarlit(int x, int y, int z) => _world.ReceivesExteriorLight(x, y, z);
+
+    public Sky SkyOver(int x, int y, int z)
     {
-        if (_world.IsOpaque(x, y, z) || !_world.CeilingAt(x, y, z).TransmitsLight)
-            return false;
+        CeilingState ceiling = _world.CeilingAt(x, y, z);
+        if (_world.IsOpaque(x, y, z) || !ceiling.TransmitsLight)
+            return Sky.None;
+        bool glass = ceiling.Exists;
         // D325: a cell under a level of its multi-z stack sees the sky only through open space (or space) all the way up
-        for (int up = z + 1; _world.IsLinkedBelow(up); up++)
+        for (int up = _world.NextOver(x, y, z); up != 0; up = _world.NextOver(x, y, up))
         {
-            if (_world.IsOpaque(x, y, up) || TurfStyle.Classify(_world.TurfTypeAt(x, y, up)) != TurfKind.Void || !_world.CeilingAt(x, y, up).TransmitsLight)
-                return false;
+            ceiling = _world.CeilingAt(x, y, up);
+            if (_world.IsOpaque(x, y, up) || !IsVoid(_world.TurfTypeAt(x, y, up)) || !ceiling.TransmitsLight)
+                return Sky.None;
+            glass |= ceiling.Exists;
         }
-        return true;
+        return glass ? Sky.Glass : Sky.Open;
     }
 
     public bool OpensBelow(int x, int y, int z)
         => _world.IsLinkedBelow(z) && !_world.IsOpaque(x, y, z) && IsVoid(_world.TurfTypeAt(x, y, z)) && !_world.CeilingAt(x, y, z - 1).Sealed;
 
-    /// <summary>
-    /// <see cref="IsOpenToSky"/> of every level of the stack in one pass down each column (the owner, 2026-11-15: filled level by level, each cell
-    /// looking up the whole stack, a 13-level stack froze the game for half a second at every change of level).
-    /// </summary>
-    public void FillSkyStack(byte[][] levels, int low, int x0 = 1, int y0 = 1, int x1 = int.MaxValue, int y1 = int.MaxValue)
+    public bool ShowsBelow(int x, int y, int z)
     {
-        int w = MaxX + 1, fromX = Math.Max(1, x0), toX = Math.Min(MaxX, x1), fromY = Math.Max(1, y0), toY = Math.Min(MaxY, y1);
-        void Row(int y)
-        {
-            for (int x = fromX; x <= toX; x++)
-            {
-                bool open = true; // nothing over this cell of the level below blocks the sky so far
-                for (int i = levels.Length - 1; i >= 0; i--)
-                {
-                    int z = low + i;
-                    bool clear = open && !_world.IsOpaque(x, y, z) && _world.CeilingAt(x, y, z).TransmitsLight;
-                    levels[i][y * w + x] = clear ? (byte)255 : (byte)0;
-                    open = clear && IsVoid(_world.TurfTypeAt(x, y, z));
-                }
-            }
-        }
-        // a whole stack (a new one in sight) by rows across the cores: each cell's column only reads the replica
-        if ((long)(toX - fromX + 1) * (toY - fromY + 1) >= 128 * 128)
-            System.Threading.Tasks.Parallel.For(fromY, toY + 1, Row);
-        else
-            for (int y = fromY; y <= toY; y++)
-                Row(y);
+        if (!_world.IsLinkedBelow(z) || _world.IsOpaque(x, y, z))
+            return false;
+        string type = _world.TurfTypeAt(x, y, z);
+        CeilingState under = _world.CeilingAt(x, y, z - 1);
+        return (IsVoid(type) || TurfStyle.GlassFloor(type)) && (!under.Exists || under.TransmitsLight);
     }
 
-    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> _voidTypes = new(); // read from several threads (FillSkyStack)
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> _voidTypes = new(); // read from several threads (LightPages.Update)
 
     private bool IsVoid(string type)
         => type == null ? TurfStyle.Classify(type) == TurfKind.Void : _voidTypes.GetOrAdd(type, static t => TurfStyle.Classify(t) == TurfKind.Void);

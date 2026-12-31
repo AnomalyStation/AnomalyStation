@@ -400,7 +400,7 @@ public sealed partial class FlightSeam
             }
             double tf = LiftTime(arc, body.Clock, lift, floor, down: true, rise);
             bool roofed = Roofed(here);
-            bool above = GET_TURF_ABOVE(here) is turf;
+            bool above = GET_TURF_ABOVE(here) is turf || OpenSpace.IsOver(here);
             double tc = roofed || !above && arc.Gravity == 0 ? LiftTime(arc, body.Clock, lift, arc.Gravity == 0 ? CeilingPixels - MobHeadroomPixels : CeilingOf(am), down: false) // (what may stay there stays in sight)
                 : above ? LiftTime(arc, body.Clock, lift, LevelPixels, down: false)
                 : double.PositiveInfinity; // nothing above (outside the station): nothing stops it, and gravity brings it back
@@ -533,7 +533,15 @@ public sealed partial class FlightSeam
         int z = (int)Dm.num(here?.z);
         if (z < 1 || z > Dm.num(length(SSmapping.multiz_levels)))
             return false; // a level tg's multi-z does not know (a test world's, nullspace): nothing above it
-        return GET_TURF_ABOVE(here) is turf && !Roofed(here);
+        return (GET_TURF_ABOVE(here) is turf || OpenSpace.IsOver(here)) && !Roofed(here);
+    }
+
+    /// <summary>The same by place, also for a tile of open space that nobody needed yet.</summary>
+    internal static bool OpensUp(World world, int x, int y, int z)
+    {
+        if (MapView.TurfAt(world, x, y, z) is { } here)
+            return OpensUp(here);
+        return OpenSpace.GoesOn(world, x, y, z, 1) && (MapView.TurfAt(world, x, y, z + 1) is not { } above || Dm.truthy(above.zPassIn(UP)));
     }
 
     // Whether the level above shuts the tile in: the port's ceiling (D295), or a floor of the level above that nothing passes
@@ -542,7 +550,7 @@ public sealed partial class FlightSeam
         if (CeilingSystem.Of(World.Current) is { Initialized: true } ceilings && ceilings.At((int)Dm.num(here.x), (int)Dm.num(here.y), (int)Dm.num(here.z)).Exists)
             return true;
         if (GET_TURF_ABOVE(here) is not turf above)
-            return false;
+            return OpenSpace.IsOver(here) && !Dm.truthy(here.zPassOut(UP));
         return !(Dm.truthy(here.zPassOut(UP)) && Dm.truthy(above.zPassIn(UP)));
     }
 
@@ -755,7 +763,7 @@ public sealed partial class FlightSeam
             return;
         }
         // open space under it: it goes on falling on the level below (tg's throw does not fall until it ends: can_z_move's ZMOVE_FALL_CHECKS)
-        if (lift <= Epsilon && OpenBelow(am, here) && GET_TURF_BELOW(here) is turf below)
+        if (lift <= Epsilon && OpenSpace.Below(here) is turf below && Dm.truthy(am.can_z_move(DOWN, here, below, 0)))
         {
             body.Bridging = true;
             try
@@ -809,7 +817,7 @@ public sealed partial class FlightSeam
         atom_movable am = body.Thing;
         (double x, double y, double lift) = body.Arc.At(body.Clock);
         (double vx, double vy, double vl) = body.Arc.VelocityAt(body.Clock);
-        if (!roofed && GET_TURF_ABOVE(here) is turf above && Dm.truthy(am.can_z_move(UP, here, above, 0)))
+        if (!roofed && OpenSpace.Above(here) is turf above && Dm.truthy(am.can_z_move(UP, here, above, 0)))
         {
             body.Bridging = true;
             try

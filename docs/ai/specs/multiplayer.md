@@ -211,7 +211,9 @@ off, and the replicator's unit-test harness keeps it off so the shared body's te
 - **The rooms' links** are counted per pair of areas from the opacity bit the cells already keep (`CellFlags.Opaque`): a door that opens
   or closes, a wall that falls, adds or removes its pairs, and a session recomputes its rooms when the links change.
 - **Indexes**: the entities by chunk and by area, kept on spawn, move and despawn; a session checks the entities of the chunks and rooms
-  that entered or left its sets, plus the tick's spawns and moves, so the per-tick cost follows the changes, not the map.
+  that entered or left its sets, plus the tick's spawns and moves, so the per-tick cost follows the changes, not the map. Since version
+  145 the chunks that lie on each other are one column, with only the levels in it where something is; a session has a set of columns
+  round its eye and a range of levels, so a stack of thousands of empty levels costs nothing.
 - **Measured** (`Integration/InterestGameplayTests`, MetaStation): a client in a corridor holds 5,764 of the map's 20,829 entities;
   Bob in a room it does not see, beyond the near chunks, never reaches it, not even walking (D40), and a light fixture behind the walls
   does; an opaque airlock keeps the room beyond out, opened it lets the room and Bob in, closed again they leave after the hold. 100

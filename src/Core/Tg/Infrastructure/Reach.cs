@@ -354,7 +354,7 @@ public static class Reach
             for (int dy = -1; dy <= 1; dy++)
             {
                 (int x, int y) = (TileSpace.TileAt(cross.X) + dx, TileSpace.TileAt(-cross.Z) + dy);
-                if (MapView.TurfAt(world, x, y, z + upper - 1) is not turf lower || !FlightSeam.OpensUp(lower))
+                if (!FlightSeam.OpensUp(world, x, y, z + upper - 1))
                     continue;
                 const float half = 0.95f;
                 var edge = new Vector3(Math.Clamp(cross.X, x * TileSpace.TileSize - 1 - half, x * TileSpace.TileSize - 1 + half), cross.Y,
@@ -401,7 +401,8 @@ public static class Reach
             Vector3 at = from + way * ((past + cut) / 2), entered = from + way * past;
             past = cut;
             int over = z + (int)MathF.Floor(at.Y / high);
-            if (MapView.TurfAt(world, TileSpace.TileAt(at.X), TileSpace.TileAt(-at.Z), over) is not turf cell)
+            (int x, int y) = (TileSpace.TileAt(at.X), TileSpace.TileAt(-at.Z));
+            if (MapView.Ask(world, x, y, over) is not turf cell)
                 return false;
             if (home == null)
                 home = cell;
@@ -410,7 +411,7 @@ public static class Reach
             level = over;
             if (cell != home && cell != goal && Dm.truthy(cell.density))
                 return false;
-            foreach (ShapeIndex.Solid solid in ShapeIndex.Of(world).At((int)cell.x, (int)cell.y, over))
+            foreach (ShapeIndex.Solid solid in ShapeIndex.Of(world).At(x, y, over))
                 if (solid.Thing != target && solid.Thing != reacher && Stops(reacher, solid, home, goal, new Vector3(from.X, from.Y - (over - z) * high, from.Z), way))
                     return false;
         }
@@ -419,7 +420,7 @@ public static class Reach
 
     // Whether the floor over a level is open where a line goes through it.
     private static bool OpensAt(World world, Vector3 at, int level)
-        => MapView.TurfAt(world, TileSpace.TileAt(at.X), TileSpace.TileAt(-at.Z), level) is turf lower && FlightSeam.OpensUp(lower);
+        => FlightSeam.OpensUp(world, TileSpace.TileAt(at.X), TileSpace.TileAt(-at.Z), level);
 
     // tg's ClickCross: a dense thing one cannot throw or click over is in the way, one of the two tiles' own only when it stands on the tile's border.
     private static bool Stops(atom_movable reacher, ShapeIndex.Solid solid, turf home, turf goal, Vector3 from, Vector3 way)

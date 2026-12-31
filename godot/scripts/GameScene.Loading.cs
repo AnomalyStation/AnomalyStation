@@ -59,6 +59,7 @@ public partial class GameScene
         _buildTextures = textures;
         _icons = textures.Library;
         AssetPreload.Watching = false; // (a new round's world loads: what it reads now is no miss)
+        TileSpace.GroundLevel = _feed.Replica?.Map == null ? 1 : _feed.Replica.Cells.GroundLevel; // before anything is placed in the world
         _building = _map.BuildSteps(_feed.Map, _feed.Replica, textures);
     }
 

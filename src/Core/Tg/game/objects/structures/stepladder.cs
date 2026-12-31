@@ -112,7 +112,7 @@ public partial class obj_structure_stepladder : obj_structure
     }
 
     /// <summary>The turf over the ladder, where its climber arrives.</summary>
-    public turf top_turf() => GET_TURF_ABOVE(get_turf(this)) as turf;
+    public turf top_turf() => OpenSpace.Above(get_turf(this));
 
     /// <summary>Whether someone climbs it or stands on its top: it is not rotated then (rotation.cs can_be_rotated).</summary>
     public bool occupied() => climbers > 0 || top_turf() is turf top && Dm.each<mob_living>(top).Any();

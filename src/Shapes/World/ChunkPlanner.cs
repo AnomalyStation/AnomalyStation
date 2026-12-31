@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Anomaly.Core.Motion;
 using Anomaly.Protocol;
 
 namespace Anomaly.Client.Shared.World;
@@ -159,12 +160,16 @@ public sealed class ChunkPlan
     /// <summary>The lowest BYOND y of the chunk.</summary>
     public int MinY => 1 + ChunkY * ChunkPlanner.ChunkSize;
 
-    /// <summary>The world-space box of the chunk (metres) from its first to its last cell and the level's floor to its ceiling, for the AABB of its nodes: (min x, min y, min z), (size x, size y, size z).</summary>
-    public (float MinX, float MinY, float MinZ, float SizeX, float SizeY, float SizeZ) Bounds(int mapWidth, int mapHeight)
+    /// <summary>
+    /// The world-space box of the chunk (metres) from its first to its last cell and the level's floor to its ceiling, for the AABB of its nodes: (min x, min y, min z), (size x, size y,
+    /// size z). It ends where the <paramref name="level"/> does (<see cref="MapCells.BoundsOf"/>).
+    /// </summary>
+    public (float MinX, float MinY, float MinZ, float SizeX, float SizeY, float SizeZ) Bounds((int West, int South, int East, int North) level)
     {
-        int maxX = Math.Min(mapWidth, MinX + ChunkPlanner.ChunkSize - 1), maxY = Math.Min(mapHeight, MinY + ChunkPlanner.ChunkSize - 1);
-        float x0 = (MinX - 1) * TileSpace.TileSize, x1 = maxX * TileSpace.TileSize;
-        float z0 = -maxY * TileSpace.TileSize, z1 = -(MinY - 1) * TileSpace.TileSize;
+        int minX = Math.Max(level.West, MinX), minY = Math.Max(level.South, MinY);
+        int maxX = Math.Min(level.East, MinX + ChunkPlanner.ChunkSize - 1), maxY = Math.Min(level.North, MinY + ChunkPlanner.ChunkSize - 1);
+        float x0 = (minX - 1) * TileSpace.TileSize, x1 = maxX * TileSpace.TileSize;
+        float z0 = -maxY * TileSpace.TileSize, z1 = -(minY - 1) * TileSpace.TileSize;
         float y0 = TileSpace.WorldY(Z);
         return (x0, y0, z0, x1 - x0, TileSpace.LevelHeight, z1 - z0);
     }
@@ -221,7 +226,7 @@ public sealed class WorldPlan
 
     /// <summary>The chunk that holds the cell, null when it has none.</summary>
     public ChunkPlan ChunkOf(int x, int y, int z)
-        => _byKey.TryGetValue(((x - 1) / ChunkPlanner.ChunkSize, (y - 1) / ChunkPlanner.ChunkSize, z), out ChunkPlan chunk) ? chunk : null;
+        => _byKey.TryGetValue((ChunkPlanner.ChunkIndex(x), ChunkPlanner.ChunkIndex(y), z), out ChunkPlan chunk) ? chunk : null;
 
     public int TileCount => Chunks.Sum(c => c.Tiles.Count);
 
@@ -388,6 +393,9 @@ public sealed class PlanProbe
     /// <summary>Whether the cell's turf is open space over the level below (a two-level station's upper half of a tall room); null: never.</summary>
     public Func<int, int, int, bool> OverOpenSpace { get; init; }
 
+    /// <summary>Whether a ceiling closes the cell off from the level above; null: never.</summary>
+    public Func<int, int, int, bool> HasCeiling { get; init; }
+
     /// <summary>
     /// M5 slice 5: a full-tile window in the cell (null: none known). Between two full-tile windows tg's own smoothing junction decides the arm (<see cref="WindowJunction"/>):
     /// an unanchored window is not smoothed with by its neighbours (icon_smoothing.dm:201), so it shows as loose.
@@ -407,11 +415,11 @@ public sealed class PlanProbe
 /// <summary>Plans the world's chunks.</summary>
 public static class ChunkPlanner
 {
-    /// <summary>Tiles per chunk side (scope 2i: 16 x 16, 256 chunks on Meta).</summary>
-    public const int ChunkSize = 16;
+    /// <summary>Tiles per chunk side: a chunk is one of the map's blocks (256 of them a level on Meta).</summary>
+    public const int ChunkSize = BlockAt.Tiles;
 
-    /// <summary>The chunk column of a BYOND x.</summary>
-    public static int ChunkIndex(int cell) => (cell - 1) / ChunkSize;
+    /// <summary>The chunk column of a BYOND x, or the row of a y.</summary>
+    public static int ChunkIndex(int cell) => BlockAt.Of(cell);
 
     /// <summary>The face a border piece stands on: its dir when that is a cardinal one, else SOUTH.</summary>
     public static byte BorderFace(PlanEntity e) => WallMounts.IsCardinal(e.Dir) ? e.Dir : ByondDirConst.South;
@@ -452,7 +460,8 @@ public static class ChunkPlanner
     {
         options ??= new PlanOptions();
         var plan = new WorldPlan(map.Width, map.Height, map.Levels);
-        ushort[] cells = map.ExpandCells();
+        ushort[] types = map.ExpandCells();
+        MapCells cells = map.Cells;
         var kinds = new TurfKind[map.TurfTypes.Count];
         for (int i = 0; i < kinds.Length; i++)
             kinds[i] = TurfStyle.Classify(map.TurfTypes[i]);
@@ -461,16 +470,18 @@ public static class ChunkPlanner
         PlanIndex index = plan.Index;
         foreach (PlanEntity e in entityList)
             index.Add(e);
-        bool InMap(int x, int y, int z) => x >= 1 && y >= 1 && z >= 1 && x <= map.Width && y <= map.Height && z <= map.Levels;
-        TurfKind KindAt(int x, int y, int z) => kinds[cells[(x - 1) + (y - 1) * map.Width + (z - 1) * map.Width * map.Height]];
+        bool InMap(int x, int y, int z) => cells.Holds(x, y, z);
+        // (the message has nothing of a tile of open space that is plain)
+        int TypeAt(int x, int y, int z) => cells.IndexOf(x, y, z) is >= 0 and var i ? types[cells.RowOf(i)] : map.Plain.TypeIndex;
+        TurfKind KindAt(int x, int y, int z) => TypeAt(x, y, z) is var type && type < kinds.Length ? kinds[type] : TurfKind.Void;
         bool IsClosedTurf(int x, int y, int z) => InMap(x, y, z) && KindAt(x, y, z) == TurfKind.Closed;
         bool IsOpenTurf(int x, int y, int z) => InMap(x, y, z) && KindAt(x, y, z) == TurfKind.Open;
         bool IsWall(int x, int y, int z) => IsClosedTurf(x, y, z) || index.Windows.Contains((x, y, z));
         byte[] solid = map.SolidBits;
         bool IsSolidBit(int x, int y, int z)
         {
-            int i = (x - 1) + (y - 1) * map.Width + (z - 1) * map.Width * map.Height;
-            return solid != null && (i >> 3) < solid.Length && (solid[i >> 3] & (1 << (i & 7))) != 0;
+            int i = cells.IndexOf(x, y, z) is >= 0 and var index ? cells.RowOf(index) : -1;
+            return i >= 0 && solid != null && (i >> 3) < solid.Length && (solid[i >> 3] & (1 << (i & 7))) != 0;
         }
         CellClass Classify(int x, int y, int z)
         {
@@ -485,7 +496,7 @@ public static class ChunkPlanner
             => IsClosedTurf(x, y, z) || index.Windows.Contains((x, y, z)) || index.Grilles.Contains((x, y, z)) || index.FrameDoors.Contains((x, y, z));
         foreach (KeyValuePair<(int X, int Y, int Z), byte> face in DoorAxis.ResolveAll(index.Doors.Where(d => InMap(d.X, d.Y, d.Z)), Classify))
             index.DoorFaces[face.Key] = face.Value;
-        bool OverOpenSpace(int x, int y, int z) => z > 1 && InMap(x, y, z) && map.LinkedBelowLevels.Contains(z) && KindAt(x, y, z) == TurfKind.Void;
+        bool OverOpenSpace(int x, int y, int z) => z > 1 && InMap(x, y, z) && map.IsLinkedBelow(z) && KindAt(x, y, z) == TurfKind.Void;
         // (the same rule as TryPlace's for a door straight above another, level by level upward so a stack of them follows the lowest)
         foreach ((int X, int Y, int Z) cell in index.DoorFaces.Keys.Where(c => OverOpenSpace(c.X, c.Y, c.Z)).OrderBy(c => c.Z).ToList())
         {
@@ -494,44 +505,36 @@ public static class ChunkPlanner
         }
 
         var ceilings = map.Ceilings.ToDictionary(c => (c.X, c.Y, c.Z));
-        int cellIndex = 0;
-        for (int z = 1; z <= map.Levels; z++)
+        // (a wall that does not smooth, tg's indestructible ones, joins nothing above or below, as it joins nothing along its row)
+        bool Joins(int x, int y, int z) => IsClosedTurf(x, y, z) && (options.Smooths == null || options.Smooths(x, y, z));
+        bool Stacked(int x, int y, int z) => z >= 1 && z < map.Levels && map.IsLinkedBelow(z + 1) && Joins(x, y, z) && Joins(x, y, z + 1);
+        foreach ((int x, int y, int z, int cell) in cells.All())
         {
-            for (int y = 1; y <= map.Height; y++)
+            int type = types[cells.RowOf(cell)];
+            TurfKind kind = type < kinds.Length ? kinds[type] : TurfKind.Void;
+            bool hatchAbove = index.Holes.Contains((x, y, z + 1)); // DV397: the ceiling under a ladder's hatch has its opening
+            if (options.Ceilings && kind != TurfKind.Closed)
             {
-                for (int x = 1; x <= map.Width; x++, cellIndex++)
-                {
-                    int type = cells[cellIndex];
-                    bool hatchAbove = index.Holes.Contains((x, y, z + 1)); // DV397: the ceiling under a ladder's hatch has its opening
-                    if (options.Ceilings && ceilings.TryGetValue((x, y, z), out var ceiling) && ceiling.State.Exists && kinds[type] != TurfKind.Closed)
-                        plan.Chunk(ChunkIndex(x), ChunkIndex(y), z).Tiles.Add(new TileCell(x, y, z, TileShape.Ceiling, ceiling.Look, type) { Ceiling = ceiling.State, Hatch = hatchAbove });
-                    else if (options.Ceilings && type < kinds.Length && kinds[type] != TurfKind.Closed && z < map.Levels && map.LinkedBelowLevels.Contains(z + 1)
-                        && cells[cellIndex + map.Width * map.Height] < map.TurfTypes.Count && TurfStyle.PlatingUnder(map.TurfTypes[cells[cellIndex + map.Width * map.Height]]))
-                        plan.Chunk(ChunkIndex(x), ChunkIndex(y), z).Tiles.Add(UnderLevelAbove(x, y, z, type) with { Hatch = hatchAbove });
-                    if (type >= kinds.Length || kinds[type] == TurfKind.Void)
-                        continue;
-                    ChunkPlan chunk = plan.Chunk(ChunkIndex(x), ChunkIndex(y), z);
-                    TableRef appearance = turfAppearance == null ? TableRef.None : turfAppearance(x, y, z);
-                    if (kinds[type] == TurfKind.Closed)
-                    {
-                        int level = map.Width * map.Height;
-                        bool roofed = z < map.Levels && map.LinkedBelowLevels.Contains(z + 1) && cells[cellIndex + level] < kinds.Length && TurfStyle.ShowsUnderside(kinds[cells[cellIndex + level]]);
-                        bool Closed(int cx, int cy, int cz) => cx >= 1 && cy >= 1 && cx <= map.Width && cy <= map.Height && cz >= 1 && cz <= map.Levels
-                            && cells[(cz - 1) * level + (cy - 1) * map.Width + (cx - 1)] is var t && t < kinds.Length && kinds[t] == TurfKind.Closed;
-                        // (a wall that does not smooth, tg's indestructible ones, joins nothing above or below, as it joins nothing along its row)
-                        bool Joins(int cx, int cy, int cz) => Closed(cx, cy, cz) && (options.Smooths == null || options.Smooths(cx, cy, cz));
-                        bool Stacked(int cx, int cy, int cz) => cz >= 1 && cz < map.Levels && map.LinkedBelowLevels.Contains(cz + 1) && Joins(cx, cy, cz) && Joins(cx, cy, cz + 1);
-                        bool above = Stacked(x, y, z), below = Stacked(x, y, z - 1);
-                        chunk.Tiles.Add(new TileCell(x, y, z, TileShape.Wall, appearance, type)
-                        {
-                            Stack = WallStack(above, below), Roofless = !roofed, NearStack = NearStackOf(x, y, z, Stacked), Diagonals = (byte)BlockFaces.DiagonalsOf(x, y, z, Joins),
-                        });
-                        continue;
-                    }
-                    chunk.Tiles.Add(new TileCell(x, y, z, TileShape.Floor, appearance, type) { Hatch = index.Holes.Contains((x, y, z)) });
-
-                }
+                if (ceilings.TryGetValue((x, y, z), out var ceiling) && ceiling.State.Exists)
+                    plan.Chunk(ChunkIndex(x), ChunkIndex(y), z).Tiles.Add(new TileCell(x, y, z, TileShape.Ceiling, ceiling.Look, type) { Ceiling = ceiling.State, Hatch = hatchAbove });
+                else if (z < map.Levels && map.IsLinkedBelow(z + 1) && TypeAt(x, y, z + 1) is var over && over < kinds.Length && TurfStyle.PlatingUnder(map.TurfTypes[over]))
+                    plan.Chunk(ChunkIndex(x), ChunkIndex(y), z).Tiles.Add(UnderLevelAbove(x, y, z, type) with { Hatch = hatchAbove });
             }
+            if (kind == TurfKind.Void)
+                continue;
+            ChunkPlan chunk = plan.Chunk(ChunkIndex(x), ChunkIndex(y), z);
+            TableRef appearance = turfAppearance == null ? TableRef.None : turfAppearance(x, y, z);
+            if (kind == TurfKind.Closed)
+            {
+                bool roofed = z < map.Levels && map.IsLinkedBelow(z + 1) && TurfStyle.ShowsUnderside(KindAt(x, y, z + 1));
+                bool above = Stacked(x, y, z), below = Stacked(x, y, z - 1);
+                chunk.Tiles.Add(new TileCell(x, y, z, TileShape.Wall, appearance, type)
+                {
+                    Stack = WallStack(above, below), Roofless = !roofed, NearStack = NearStackOf(x, y, z, Stacked), Diagonals = (byte)BlockFaces.DiagonalsOf(x, y, z, Joins),
+                });
+                continue;
+            }
+            chunk.Tiles.Add(new TileCell(x, y, z, TileShape.Floor, appearance, type) { Hatch = index.Holes.Contains((x, y, z)) });
         }
 
         var probe = new PlanProbe
@@ -543,6 +546,7 @@ public static class ChunkPlanner
             Connects = Connects,
             DoorFace = (x, y, z) => index.DoorFaces.TryGetValue((x, y, z), out byte face) ? face : (byte)0,
             OverOpenSpace = OverOpenSpace,
+            HasCeiling = (x, y, z) => ceilings.TryGetValue((x, y, z), out var over) && over.State.Exists,
             Corners = index.Corners,
             IsFullWindow = (x, y, z) => index.Windows.Contains((x, y, z)),
             MountsOn = index.MountsOn,
@@ -609,6 +613,9 @@ public static class ChunkPlanner
 
     internal const string CobwebType = "/obj/effect/decal/cleanable/cobweb";
 
+    /// <summary>How many levels up a cobweb is taken to its ceiling at most: what is open farther up is the sky, and there it stays on its own level.</summary>
+    internal const int TallestHall = 8;
+
     internal const string MorgueContentType = "/obj/effect/temp_visual/morgue_content";
 
     /// <summary>The farthest a billboard's pixel offset moves it from its tile's centre (metres): it stays inside its own tile, not in the wall beside it.</summary>
@@ -671,8 +678,13 @@ public static class ChunkPlanner
                 : item ? PlacedKind.Item : lift > 0f || PropKinds.RestsOnFloor(e.TypePath) ? PlacedKind.Resting : PlacedKind.Billboard;
             // A cobweb hangs under the ceiling: in a room open to the levels above (open space over its tile) it goes up with the ceiling.
             if (probe.OverOpenSpace != null && PropKinds.Is(e.TypePath, CobwebType))
-                for (int up = e.Z + 1; probe.OverOpenSpace(e.X, e.Y, up); up++)
-                    lift += TileSpace.LevelHeight;
+            {
+                int up = 0;
+                while (up <= TallestHall && probe.HasCeiling?.Invoke(e.X, e.Y, e.Z + up) != true && probe.OverOpenSpace(e.X, e.Y, e.Z + up + 1))
+                    up++;
+                if (up <= TallestHall)
+                    lift += up * TileSpace.LevelHeight;
+            }
             // (what slides into a morgue ends in the morgue's own tile)
             float most = e.TypePath == MorgueContentType ? TileSpace.TileSize : MaxGroundOffset;
             placed = new Placed(e.Id, standing, RenderKind.Billboard, e.X, e.Y, e.Z, e.Dir, 0, lift,

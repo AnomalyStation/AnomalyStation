@@ -118,10 +118,10 @@ public partial class turf : atom
             turf current_turf = (Dm.truthy(Dm.bitand(direction, Dm.bitor(UP, DOWN))) ?
                 (Dm.truthy(Dm.bitand(direction, UP)) ?
                     (Dm.truthy(z_traits[Z_LEVEL_UP]) ?
-                        (get_step(locate(x, y, z + 1), NONE) as turf) :
+                        (MapGrid.Current.TurfAt(dm_grid_x, dm_grid_y, dm_grid_z + 1) ?? OpenSpace.AirStep(this, UP)) :
                     null) :
                     (Dm.truthy(z_traits[Z_LEVEL_DOWN]) ?
-                        (get_step(locate(x, y, z - 1), NONE) as turf) :
+                        (MapGrid.Current.TurfAt(dm_grid_x, dm_grid_y, dm_grid_z - 1) ?? OpenSpace.AirStep(this, DOWN)) :
                     null)) :
                 (get_step(this, direction) as turf));
             if (!isopenturf(current_turf)) // not interested in you brother
@@ -167,7 +167,7 @@ public partial class turf : atom
         foreach (object direction_value in Dm.each(GLOB.cardinals_multiz))
         {
             float direction = Dm.num(direction_value);
-            turf current_turf = get_step_multiz(this, direction) as turf;
+            turf current_turf = OpenSpace.AirStep(this, direction); // (tg: get_step_multiz(src, direction))
             if (!isopenturf(current_turf)) // not interested in you brother
                 continue;
 
@@ -219,8 +219,8 @@ public partial class turf : atom
         foreach (object direction in Dm.each(GLOB.diagonals_multiz))
         {
             float matching_directions = 0;
-            turf checked_turf = get_step_multiz(current_location, direction) as turf;
-            if (checked_turf == null)
+            turf checked_turf = OpenSpace.MadeStep(current_location, Dm.num(direction)); // (tg: get_step_multiz; a tile that nobody made shares no air)
+            if (checked_turf == null || !Dm.truthy(checked_turf.atmos_adjacent_turfs))
                 continue;
 
             foreach (object check_direction in Dm.each(GLOB.cardinals_multiz))

@@ -54,7 +54,7 @@ public sealed partial class ReplicaWorld
         {
             if (e.Kind == SoundKind.Play && e.Path > table)
                 throw Bad("a sound play names path " + e.Path + " of a table of " + table);
-            if (e.Positional && !InMap(e.X, e.Y, e.Z))
+            if (e.Positional && IsOutsideMap(e.X, e.Y, e.Z))
                 throw Bad("a sound at " + e.X + "," + e.Y + "," + e.Z + " is outside the map");
         }
 

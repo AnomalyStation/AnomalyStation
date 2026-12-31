@@ -624,7 +624,7 @@ public static partial class LocomotionSeam
 
         public bool IsSolid(int x, int y, int z)
         {
-            turf cell = MapView.TurfAt(world, x, y, z);
+            turf cell = MapView.Ask(world, x, y, z);
             if (cell == null)
                 return true;
             if (Dm.truthy(cell.density) && !Lets(cell, cell))

@@ -430,7 +430,7 @@ public sealed partial class ServerHost
         turf target_turf;
         if (command.Args.Count > 1)
         {
-            var (x, y, z) = command.CoordinatesAt(1);
+            var (x, y, z) = command.CoordinatesAt(1, OpenSpace.GroundLevel(World));
             target_turf = locate(x, y, z);
         }
         else if (_consoleRequester != null && MobOf(_consoleRequester) is mob requester)
@@ -475,7 +475,7 @@ public sealed partial class ServerHost
             ApplyTeleportOnto(target, who, command.Args[1]);
             return;
         }
-        var (x, y, z) = command.CoordinatesAt(1);
+        var (x, y, z) = command.CoordinatesAt(1, OpenSpace.GroundLevel(World));
         turf where_we_droppin = locate(x, y, z);
         if (where_we_droppin == null)
         {

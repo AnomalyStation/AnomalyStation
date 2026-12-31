@@ -8,20 +8,16 @@ public class SkyLightTests
     [Fact]
     public void OnlyOpenSpaceIsOpenToTheSkyWithoutCeilings()
     {
-        var cells = new ArrayCells(4, 3);
-        cells.SetSpace(1, 1, true);  // open space
-        cells.SetSpace(2, 1, true);
-        cells.SetOpaque(2, 1, true); // an opaque thing in space
-        cells.SetOpaque(3, 1, true); // a wall
-        var texels = new byte[5 * 4];
-        texels[0] = 7; // stale data is cleared
-        SkyLight.Fill(texels, cells, 1);
-        Assert.Equal(255, texels[1 * 5 + 1]);
-        Assert.Equal(0, texels[1 * 5 + 2]);
-        Assert.Equal(0, texels[1 * 5 + 3]);
-        Assert.Equal(0, texels[1 * 5 + 4]); // a floor
-        Assert.Equal(0, texels[0]);
-        Assert.Equal(255, SkyLight.At(cells, 1, 1, 1));
+        var map = new ArrayCells(4, 3);
+        map.SetSpace(1, 1, true);  // open space
+        map.SetSpace(2, 1, true);
+        map.SetOpaque(2, 1, true); // an opaque thing in space
+        map.SetOpaque(3, 1, true); // a wall
+        ILightCells cells = map;
+        Assert.Equal(Sky.Open, cells.SkyOver(1, 1, 1));
+        Assert.Equal(Sky.None, cells.SkyOver(2, 1, 1));
+        Assert.Equal(Sky.None, cells.SkyOver(3, 1, 1));
+        Assert.Equal(Sky.None, cells.SkyOver(4, 1, 1)); // a floor
     }
 
     [Fact]

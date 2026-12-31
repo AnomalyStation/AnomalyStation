@@ -12,7 +12,7 @@ namespace Anomaly.Protocol;
 /// Version 34: the aim of a click or a mouse action, the first-person camera's ray: the eye's point and the crosshair's direction. The
 /// server trusts the point only near the mob (DV94); the direction is the player's own.
 /// </summary>
-/// <param name="East">The eye's east coordinate in 1/256 tile (Anomaly.Core.Motion's units: a tile's centre is 256 times its x), 0 to <see cref="Limits.MaxAimCoordinate"/>.</param>
+/// <param name="East">The eye's east coordinate in 1/256 tile (Anomaly.Core.Motion's units: a tile's centre is 256 times its x), <see cref="Limits.MinAimCoordinate"/> to <see cref="Limits.MaxAimCoordinate"/>.</param>
 /// <param name="North">The eye's north coordinate in 1/256 tile.</param>
 /// <param name="Up">The eye's height above its level's floor in millimetres.</param>
 /// <param name="Yaw">The direction's compass bearing, 65536 per turn clockwise from north (as <see cref="MotionInput.Yaw"/>).</param>
@@ -25,7 +25,7 @@ public readonly record struct ShotAim(int East, int North, ushort Up, ushort Yaw
     public const short MaxPitch = 16384;
 
     /// <summary>Whether the values are inside the wire's ranges.</summary>
-    public bool InRange => East >= 0 && East <= Limits.MaxAimCoordinate && North >= 0 && North <= Limits.MaxAimCoordinate && Pitch >= -MaxPitch && Pitch <= MaxPitch && Seen >= 0;
+    public bool InRange => East >= Limits.MinAimCoordinate && East <= Limits.MaxAimCoordinate && North >= Limits.MinAimCoordinate && North <= Limits.MaxAimCoordinate && Pitch >= -MaxPitch && Pitch <= MaxPitch && Seen >= 0;
 
     /// <summary>Version 88: <see cref="Seen"/> in ticks.</summary>
     public double SeenTicks => Seen / 16.0;
@@ -38,7 +38,7 @@ public readonly record struct ShotAim(int East, int North, ushort Up, ushort Yaw
 /// Version 34: where a projectile's 3D line runs (<see cref="NetField.Shot"/>), in tg's tile pixels (32 to a tile, heights too; a tile's centre
 /// is 32 times its x). The height at a map point p is <c>OriginH + Slope * |p - origin|</c>.
 /// </summary>
-/// <param name="OriginX">The line's start, east, in absolute tile pixels (0 to <see cref="Limits.MaxShotCoordinate"/>).</param>
+/// <param name="OriginX">The line's start, east, in absolute tile pixels (<see cref="Limits.MinShotCoordinate"/> to <see cref="Limits.MaxShotCoordinate"/>).</param>
 /// <param name="OriginY">The line's start, north.</param>
 /// <param name="OriginH">The height at the start above the level's floor, 1/16 pixel.</param>
 /// <param name="Slope">Height pixels per horizontal pixel, 1/4096.</param>

@@ -1,3 +1,5 @@
+using Anomaly.Core.Motion;
+
 namespace Anomaly.Protocol;
 
 // Owner: M1 P2 (contract: M1 contracts step), M2 P5 for version 2 (contract: M2 contracts step; the version-2 additions
@@ -75,20 +77,20 @@ public sealed partial class MapGrid
     /// <summary>BYOND <c>world.maxy</c>.</summary>
     public int Height { get; set; }
 
-    /// <summary>BYOND <c>world.maxz</c>, 1 to <see cref="Limits.MaxMapLevels"/>.</summary>
+    /// <summary>BYOND <c>world.maxz</c>, 1 to <see cref="Limits.MaxMapLevels"/>; at most <see cref="Limits.MaxMapFields"/> of them are stored whole, the others belong to <see cref="Grids"/>.</summary>
     public int Levels { get; set; }
 
     /// <summary>The turf types of this message (index to DM type path, for example <c>/turf/closed/indestructible</c>); a table local to the MapGrid, not the connection's entity type table.</summary>
     public List<string> TurfTypes { get; } = new();
 
     /// <summary>
-    /// The cells in BYOND's turf order, x fastest, then y, then z (x and y from 1), as runs; the counts add up to
-    /// <c>Width * Height * Levels</c>.
+    /// The cells in BYOND's turf order, x fastest, then y, then z (x and y from 1), as runs; since version 145 those of the levels that are
+    /// stored whole, then those of the <see cref="Blocks"/> in the order of <see cref="BlockAt.CellOf"/>. The counts add up to <see cref="CellCount"/>.
     /// </summary>
     public List<TurfRun> Runs { get; } = new();
 
-    /// <summary><c>Width * Height * Levels</c>: the number of cells the <see cref="Runs"/> cover.</summary>
-    public int CellCount => Width * Height * Levels;
+    /// <summary>The number of cells the <see cref="Runs"/> cover: <c>Width * Height</c> for each level that is stored whole, and those of the <see cref="Blocks"/>.</summary>
+    public int CellCount => Width * Height * FieldCount + Blocks.Count * BlockAt.Cells;
 
     // ---- protocol version 2 (M2 contracts; scope 2d, 2h; the encoding is M2 P5's) ----
 
@@ -109,13 +111,15 @@ public sealed partial class MapGrid
     /// <summary>Whether the cell (x, y, z) (from 1) is solid by <see cref="SolidBits"/>; outside the map: true.</summary>
     public bool IsSolid(int x, int y, int z)
     {
-        if (x < 1 || y < 1 || z < 1 || x > Width || y > Height || z > Levels) return true;
-        int i = (x - 1) + (y - 1) * Width + (z - 1) * Width * Height;
+        MapCells map = Cells;
+        int i = map.IndexOf(x, y, z);
+        if (i < 0) return !map.Holds(x, y, z);
+        i = map.RowOf(i);
         return i / 8 < SolidBits.Length && (SolidBits[i / 8] & (1 << (i % 8))) != 0;
     }
 
     /// <summary>
-    /// The runs expanded: one entry per cell in the order of <see cref="Runs"/> (x fastest, then y, then z), each the index
+    /// The runs expanded: one entry per cell in the order of <see cref="Runs"/>, each the index
     /// into <see cref="TurfTypes"/> (an addition of P2 for the client's mesh and for tests). Throws
     /// <see cref="InvalidOperationException"/> when the runs do not cover exactly <see cref="SentCellCount"/> cells (every cell of a whole map).
     /// </summary>
@@ -285,7 +289,10 @@ public struct EntityChange
 
     // ---- protocol version 2 (M2 contracts): see EntityState ----
 
-    /// <summary><see cref="NetField.Pos"/>, x in 1/256 tile; 0 with a y of 0 (version 133): the entity has no position of its own any more, it is in the middle of its tile.</summary>
+    /// <summary>The <see cref="PosX"/> and <see cref="PosY"/> of an entity that has no position of its own any more (version 133): it is in the middle of its tile.</summary>
+    public const int NoPlace = int.MinValue;
+
+    /// <summary><see cref="NetField.Pos"/>, x in 1/256 tile, or <see cref="NoPlace"/>.</summary>
     public int PosX;
 
     /// <summary><see cref="NetField.Pos"/>, y in 1/256 tile.</summary>

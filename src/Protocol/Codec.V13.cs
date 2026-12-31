@@ -10,7 +10,7 @@ namespace Anomaly.Protocol;
 //           [u16 channel 0..1024]   (0: a play on any free channel or a stop of every channel; an update names its channel)
 //           play:        [varuint path index 1..65536]
 //           play/update: [u8 volume, half units 0..200] [u8 muffle] [u8 occlusion] [u8 environment + 1, 0 none .. 26]
-//                        positional: [u8 x 1..255] [u8 y 1..255] [varuint z 1..16]
+//                        positional: [tile x in one byte] [tile y in one byte] [varuint z] (Codec.V145.cs)
 //                        frequency:  [f32, non-zero, magnitude <= 10^6]     offset: [f32, 0 < offset <= 36000]
 //
 // Every rule of the earlier codecs holds: TryDecode never throws, every count is capped before anything is allocated, and a
@@ -116,8 +116,8 @@ public static partial class Codec
         w.WriteByte(e.Environment);
         if (e.Positional)
         {
-            w.WriteByte(e.X);
-            w.WriteByte(e.Y);
+            WriteByteTile(ref w, e.X, "a sound's x");
+            WriteByteTile(ref w, e.Y, "a sound's y");
             w.WriteVarUInt((ulong)e.Z);
         }
         if (e.Frequency != 0)
@@ -146,7 +146,7 @@ public static partial class Codec
         if (e.Environment > Limits.MaxSoundEnvironment + 1)
             throw Bad("a sound environment byte of " + e.Environment);
         if (e.Positional)
-            CheckSoundTile(e.X, e.Y, e.Z);
+            CheckLevel(e.Z);
         else if (e.X != 0 || e.Y != 0 || e.Z != 0)
             throw Bad("a sound that is not positional with a source tile");
         if (e.Frequency != 0)
@@ -192,16 +192,9 @@ public static partial class Codec
         if (environment > Limits.MaxSoundEnvironment + 1)
             throw Bad("a sound environment byte of " + environment);
         bool positional = (head & SoundHeadPositional) != 0;
-        byte x = 0, y = 0;
-        int z = 0;
+        int x = 0, y = 0, z = 0;
         if (positional)
-        {
-            x = r.ReadByte();
-            y = r.ReadByte();
-            ulong level = r.ReadVarUInt();
-            z = level > int.MaxValue ? int.MaxValue : (int)level;
-            CheckSoundTile(x, y, z);
-        }
+            (x, y, z) = (ReadByteTile(ref r, "a sound's x"), ReadByteTile(ref r, "a sound's y"), ReadLevel(ref r, "a sound's level"));
         float frequency = 0, offset = 0;
         if ((head & SoundHeadFrequency) != 0)
         {
@@ -240,12 +233,6 @@ public static partial class Codec
             throw Bad("a sound channel " + channel + " over " + Limits.MaxSoundChannel);
         if (kind == SoundKind.Update && channel == 0)
             throw Bad("a sound update on channel 0");
-    }
-
-    private static void CheckSoundTile(int x, int y, int z)
-    {
-        if (x < 1 || x > Limits.MaxMapSize || y < 1 || y > Limits.MaxMapSize || z < 1 || z > Limits.MaxMapLevels)
-            throw Bad("a sound source tile outside the map's range");
     }
 
     private static void CheckSoundFrequency(float frequency)

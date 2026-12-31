@@ -395,11 +395,11 @@ public sealed partial class ServerHost
                 RateLimited(s);
                 return;
         }
-        if (action.Kind == ActionKind.DevGasProbe && !_config.DevCommandsEnabled && !HasRights(s, Anomaly.Core.Tg.Defines.R_DEBUG))
+        if (action.Kind is ActionKind.DevGasProbe or ActionKind.DevBlockProbe && !_config.DevCommandsEnabled && !HasRights(s, Anomaly.Core.Tg.Defines.R_DEBUG))
         {
             // the dev menu's gas overlay asks twice a second: told once that the server has no dev tools, then dropped; an admin
             // with tg's debug right sees it, as it types the gas dev commands (air, gas, ignite)
-            if (!s.DevProbeRefused) ReplyTo(s, "Dev commands are off on this server: no gas overlay.");
+            if (!s.DevProbeRefused) ReplyTo(s, "Dev commands are off on this server: no gas overlay and no drawing of the blocks.");
             s.DevProbeRefused = true;
             return;
         }
@@ -537,7 +537,7 @@ public sealed partial class ServerHost
                     case TargetKind.Ceiling:
                     case TargetKind.Turf:
                         if (action.Target != 0) { why = "an id on a turf target"; return false; }
-                        if (action.TurfX < 1 || action.TurfX > Limits.MaxMapSize || action.TurfY < 1 || action.TurfY > Limits.MaxMapSize || action.TurfZ < 1 || action.TurfZ > Limits.MaxMapLevels) { why = "a turf outside the map's range"; return false; }
+                        if (!Limits.IsTile(action.TurfX, action.TurfY, action.TurfZ)) { why = "a turf outside the map's range"; return false; }
                         break;
                     default:
                         why = "a click or hover without a target";
@@ -572,8 +572,9 @@ public sealed partial class ServerHost
                 if (action.IconX > Limits.MaxIconPixel || action.IconY > Limits.MaxIconPixel) { why = "an icon pixel over " + Limits.MaxIconPixel; return false; }
                 return true;
             case ActionKind.DevGasProbe:
-                if (action.EffectiveTargetKind != TargetKind.Turf) { why = "a dev gas probe whose target is not a turf"; return false; }
-                if (action.TurfX < 1 || action.TurfX > Limits.MaxMapSize || action.TurfY < 1 || action.TurfY > Limits.MaxMapSize || action.TurfZ < 1 || action.TurfZ > Limits.MaxMapLevels) { why = "a turf outside the map's range"; return false; }
+            case ActionKind.DevBlockProbe: // version 147
+                if (action.EffectiveTargetKind != TargetKind.Turf) { why = "a dev probe whose target is not a turf"; return false; }
+                if (!Limits.IsTile(action.TurfX, action.TurfY, action.TurfZ)) { why = "a turf outside the map's range"; return false; }
                 return true;
             case ActionKind.Keybinding:
                 if (action.Keybinding < KeybindingCode.SwapHands || action.Keybinding > KeybindingCode.Last) { why = "a keybinding code out of range"; return false; }
@@ -640,7 +641,7 @@ public sealed partial class ServerHost
             case TargetKind.Ceiling:
             case TargetKind.Turf:
                 if (id != 0) { why = "an id on a turf target"; return false; }
-                if (x < 1 || x > Limits.MaxMapSize || y < 1 || y > Limits.MaxMapSize || z < 1 || z > Limits.MaxMapLevels) { why = "a turf outside the map's range"; return false; }
+                if (!Limits.IsTile(x, y, z)) { why = "a turf outside the map's range"; return false; }
                 return true;
             default:
                 why = "a drop without a target";
@@ -665,7 +666,7 @@ public sealed partial class ServerHost
         {
             ActionKind.Click or ActionKind.Throw or ActionKind.PutDown => s.ClickBucket.Take(tick),
             ActionKind.DevCommand => s.DevBucket.Take(tick),
-            ActionKind.DevGasProbe => s.DevProbeBucket.Take(tick),
+            ActionKind.DevGasProbe or ActionKind.DevBlockProbe => s.DevProbeBucket.Take(tick),
             // A lost word of the pointer being caught again would leave the player's weapons dead: it takes only the overall bucket, as a release does.
             ActionKind.NamedKeybinding when action.Text == KeybindingNames.CursorFree => true,
             ActionKind.Keybinding or ActionKind.NamedKeybinding => s.KeybindingBucket.Take(tick), // version 109: a named one is a key too

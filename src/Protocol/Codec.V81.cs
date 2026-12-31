@@ -68,9 +68,9 @@ public static partial class Codec
         return arc;
     }
 
-    // Finite, on the map's scale (tiles under 4096, lifts within 64 levels), speeds under 64 tiles or levels a tick, no negative gravity or time (a NaN fails each of these)
+    // Finite, on the map's scale (a tile past the farthest ones that there are, lifts within 64 levels), speeds under 64 tiles or levels a tick, no negative gravity or time (a NaN fails each of these)
     private static bool FlightValues(float ahead, in FlightArc arc)
-        => Math.Abs(ahead) <= 1_000_000f && arc.X0 is >= -1 and <= 4096 && arc.Y0 is >= -1 and <= 4096 && Math.Abs(arc.Lift0) <= 2048
+        => Math.Abs(ahead) <= 1_000_000f && arc.X0 is >= Limits.MinTile - 1 and <= Limits.MaxTile + 1 && arc.Y0 is >= Limits.MinTile - 1 and <= Limits.MaxTile + 1 && Math.Abs(arc.Lift0) <= 2048
             && Math.Abs(arc.VX) <= 64 && Math.Abs(arc.VY) <= 64 && Math.Abs(arc.VLift) <= 2048 && arc.Gravity is >= 0 and <= 64
             && Math.Abs(arc.ToX) <= 64 && Math.Abs(arc.ToY) <= 64 && arc.RampTicks is >= 0 and <= 1_000_000f;
 }

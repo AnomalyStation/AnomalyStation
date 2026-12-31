@@ -2,6 +2,7 @@ using System.IO;
 using Anomaly.Client.Shared;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
 using Anomaly.Core.Tg;
 using Anomaly.Net;
 using Anomaly.Protocol;
@@ -207,10 +208,9 @@ public class MultizDebugBreachTests
             Assert.Equal(1f, body.z);
     }
 
-    // the owner (2026-11-15): climbing the stairs froze the client for half a second (each level's sky mask looked up the whole stack, refilled at
-    // every change of level); the one pass down each column gives every cell what IsOpenToSky says
+    // what each cell of the stack has of the sky, against a walk up its column level by level
     [Fact]
-    public void TheClientsOnePassSkyMaskOfTheStackIsEachCellsOwn()
+    public void TheClientKnowsWhichCellsOfTheStackSeeTheSky()
     {
         string maps = RepoMaps();
         if (maps == null)
@@ -219,24 +219,30 @@ public class MultizDebugBreachTests
         RealHeadlessWorld.Player p = w.Join("Skywatcher");
         w.Run(20);
         ReplicaWorld replica = p.Session.Replica;
-        var cells = new Anomaly.Client.Shared.Light.ReplicaLightCells(replica, replica.Map.Width, replica.Map.Height);
-        int width = cells.MaxX + 1, size = width * (cells.MaxY + 1);
-        var levels = Enumerable.Range(0, 13).Select(_ => new byte[size]).ToArray();
-        cells.FillSkyStack(levels, 1);
-        int open = 0;
-        for (int z = 1; z <= 13; z++)
-            for (int y = 1; y <= cells.MaxY; y++)
-                for (int x = 1; x <= cells.MaxX; x++)
+        var cells = new Anomaly.Client.Shared.Light.ReplicaLightCells(replica);
+        var seen = new Dictionary<Anomaly.Client.Shared.Light.Sky, int>();
+        for (int y = 1; y <= replica.Map.Height; y++)
+        {
+            for (int x = 1; x <= replica.Map.Width; x++)
+            {
+                var sky = Anomaly.Client.Shared.Light.Sky.Open; // over the top level there is nothing
+                for (int z = 13; z >= 1; z--)
                 {
-                    bool sky = cells.IsOpenToSky(x, y, z);
-                    Assert.True((levels[z - 1][y * width + x] == 255) == sky, $"({x},{y},{z})");
-                    open += sky ? 1 : 0;
+                    CeilingState ceiling = replica.CeilingAt(x, y, z);
+                    if (ceiling.Exists)
+                        sky = ceiling.TransmitsLight ? sky == Anomaly.Client.Shared.Light.Sky.None ? sky : Anomaly.Client.Shared.Light.Sky.Glass : Anomaly.Client.Shared.Light.Sky.None;
+                    if (cells.IsOpaque(x, y, z))
+                        sky = Anomaly.Client.Shared.Light.Sky.None;
+                    Assert.True(sky == cells.SkyOver(x, y, z), $"({x},{y},{z}): {cells.SkyOver(x, y, z)}, and {sky} by the walk up");
+                    seen[sky] = seen.GetValueOrDefault(sky) + 1;
+                    // the tile's own floor covers what is under it
+                    string turf = replica.TurfTypeAt(x, y, z);
+                    if (!turf.StartsWith("/turf/open/openspace", StringComparison.Ordinal) && !turf.StartsWith("/turf/open/space", StringComparison.Ordinal))
+                        sky = Anomaly.Client.Shared.Light.Sky.None;
                 }
-        Assert.True(open > 0);
-        // a column refilled alone writes only its own cells
-        foreach (byte[] level in levels)
-            Array.Clear(level);
-        cells.FillSkyStack(levels, 1, 28, 32, 28, 32);
-        Assert.Equal(levels.Sum(l => l.Count(b => b != 0)), Enumerable.Range(1, 13).Count(z => cells.IsOpenToSky(28, 32, z)));
+            }
+        }
+        Assert.True(seen.GetValueOrDefault(Anomaly.Client.Shared.Light.Sky.Open) > 0);
+        Assert.True(seen.GetValueOrDefault(Anomaly.Client.Shared.Light.Sky.None) > 0);
     }
 }

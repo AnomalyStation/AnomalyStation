@@ -72,11 +72,12 @@ public class FlashlightGameplayTests(ITestOutputHelper output)
 
             // The client's grid: the corridor two tiles ahead is lit, two tiles behind much less.
             ReplicaEntity mine = replica.Entities.Single(e => e.Id == p.Session.Replica.OwnEntity);
-            var grid = new LightGrid(new ReplicaLightCells(replica, replica.Map.Width, replica.Map.Height), z);
-            grid.SetSource(mine.Id, mine.State.X, mine.State.Y, mine.Light);
-            grid.Flush(out _, out _, out _, out _);
-            float ahead = Lum(grid, mine.State.X + 2 * dx, mine.State.Y);
-            float behind = Lum(grid, mine.State.X - 2 * dx, mine.State.Y);
+            var pages = new LightPages(new ReplicaLightCells(replica));
+            pages.SetSource(mine.Id, mine.State.X, mine.State.Y, z, mine.Light);
+            pages.Look(mine.State.X, mine.State.Y, z, z, z);
+            pages.Update();
+            float ahead = Lum(pages, mine.State.X + 2 * dx, mine.State.Y, z);
+            float behind = Lum(pages, mine.State.X - 2 * dx, mine.State.Y, z);
             output.WriteLine($"  the grid two tiles ahead {ahead:0.000}, behind {behind:0.000}");
             Assert.True(ahead > 0.3f, $"ahead {ahead}");
             Assert.True(ahead > behind * 1.5f, $"ahead {ahead}, behind {behind}");
@@ -201,13 +202,13 @@ public class FlashlightGameplayTests(ITestOutputHelper output)
     private static float Delta(float a, float b) => ((a - b) % 256f + 384f) % 256f - 128f;
 
     // The grid's light at a tile: the mean of its four corners' largest channel.
-    private static float Lum(LightGrid grid, int x, int y)
+    private static float Lum(LightPages pages, int x, int y, int z)
     {
         float sum = 0f;
         for (int i = x - 1; i <= x; i++)
             for (int j = y - 1; j <= y; j++)
             {
-                (float r, float g, float b) = grid.LightAt(i, j, out _);
+                (float r, float g, float b) = pages.LightAt(i, j, z);
                 sum += Math.Max(r, Math.Max(g, b));
             }
         return sum / 4f;

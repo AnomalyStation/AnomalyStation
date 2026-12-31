@@ -1,5 +1,6 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/spatial_grid/cell_tracker.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
+using System.Collections.Generic;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -104,21 +105,36 @@ public partial class datum_cell_tracker : datum
 
     /// Recalculates our member list, returns a list in the form list(new members, old members) for reaction
     /// Accepts the turf to use as our "center"
+    // Where the windows lay when the member list was last reckoned: the level, and the cells of their corners.
+    [NotHashed]
+    private (float, float, float, float, float, float, float, float, float) window = (-1f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f);
+
     // tg: code/modules/spatial_grid/cell_tracker.dm:82
     public virtual object recalculate_cells(turf center = null)
     {
         if (!Dm.truthy(center))
             throw Dm.CRASH("/datum/cell_tracker had an invalid location on refresh, ya done fucked", "code/modules/spatial_grid/cell_tracker.dm", 84);
+        // (while the corners of both windows stay in the same cells there is nothing new and nothing gone: most steps of whoever moves)
+        var now = (center.z, GET_SPATIAL_INDEX(center.x - Dm.num(inner_window_x_radius)), GET_SPATIAL_INDEX(center.x + Dm.num(inner_window_x_radius)),
+            GET_SPATIAL_INDEX(center.y - Dm.num(inner_window_y_radius)), GET_SPATIAL_INDEX(center.y + Dm.num(inner_window_y_radius)),
+            GET_SPATIAL_INDEX(center.x - Dm.num(outer_window_x_radius)), GET_SPATIAL_INDEX(center.x + Dm.num(outer_window_x_radius)),
+            GET_SPATIAL_INDEX(center.y - Dm.num(outer_window_y_radius)), GET_SPATIAL_INDEX(center.y + Dm.num(outer_window_y_radius)));
+        if (now == window)
+            return Dm.list(Dm.list(), Dm.list());
+        window = now;
         // This is a mild waste of cpu time. Consider optimizing by adding a new helper function to get just the space between two bounds
         // Assuming it ever becomes a real problem
         DmList inner_window = SSspatial_grid.get_cells_in_bounds(center, inner_window_x_radius, inner_window_y_radius) as DmList;
         DmList outer_window = SSspatial_grid.get_cells_in_bounds(center, outer_window_x_radius, outer_window_y_radius) as DmList;
         // DEVIATION(DV2028): the window has a height too: the same cells of the levels that are no farther over or under it
+        // (levels of open space share their cells: each cell once)
+        var levels = new HashSet<float> { datum_controller_subsystem_spatial_grid.cell_level(center.z) };
         foreach (int z in Distances.LevelsWithin(World.Current, (int)center.z, Dm.num(inner_window_x_radius)))
         {
-            turf level = locate(center.x, center.y, z);
-            Dm.append(ref inner_window, SSspatial_grid.get_cells_in_bounds(level, inner_window_x_radius, inner_window_y_radius));
-            Dm.append(ref outer_window, SSspatial_grid.get_cells_in_bounds(level, outer_window_x_radius, outer_window_y_radius));
+            if (!levels.Add(datum_controller_subsystem_spatial_grid.cell_level(z)))
+                continue;
+            Dm.append(ref inner_window, SSspatial_grid.get_cells_in_bounds_at(center.x, center.y, z, inner_window_x_radius, inner_window_y_radius));
+            Dm.append(ref outer_window, SSspatial_grid.get_cells_in_bounds_at(center.x, center.y, z, outer_window_x_radius, outer_window_y_radius));
         }
 
         DmList new_cells = Dm.sub(inner_window, member_cells) as DmList;

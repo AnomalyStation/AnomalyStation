@@ -1,5 +1,7 @@
 using Anomaly.Client.Shared;
+using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.World;
+using Anomaly.Core.Motion;
 using Anomaly.Protocol;
 
 namespace Anomaly.Server.Tests.Client.World;
@@ -272,12 +274,63 @@ public sealed class ChunkPlannerTests
     {
         MapGrid grid = Grid(20, 20, (x, y) => Floor);
         WorldPlan plan = ChunkPlanner.Plan(grid, null, Array.Empty<PlanEntity>());
-        (float minX, float minY, float minZ, float sx, float sy, float sz) = plan.ChunkOf(1, 1, 1).Bounds(20, 20);
+        (float minX, float minY, float minZ, float sx, float sy, float sz) = plan.ChunkOf(1, 1, 1).Bounds((1, 1, 20, 20));
         Assert.Equal((0f, 0f, -32f, 32f, WorldScale.WallHeight, 32f), (minX, minY, minZ, sx, sy, sz)); // one wall high: 2 m (D119)
         Assert.Equal(2f, sy);
         // The last chunk holds 4 x 4 tiles: 8 m, from x 32 and z -40.
-        (minX, _, minZ, sx, _, sz) = plan.ChunkOf(17, 17, 1).Bounds(20, 20);
+        (minX, _, minZ, sx, _, sz) = plan.ChunkOf(17, 17, 1).Bounds((1, 1, 20, 20));
         Assert.Equal((32f, -40f, 8f, 8f), (minX, minZ, sx, sz));
+    }
+
+    // Level 1 for itself, 2 to 4 a grid of open space with a field of 20 by 20 tiles on level 3; the tiles of the blocks that `turf` gives nothing for are plain space.
+    private static MapGrid OpenGrid(Func<int, int, int, string> turf, params BlockAt[] blocks)
+    {
+        var grid = new MapGrid { Width = 20, Height = 20, Levels = 4 };
+        grid.Grids.Add(new TileGrid(2, 4, 3, 3, -40, -40, 60, 60));
+        grid.Blocks.AddRange(blocks);
+        grid.TurfTypes.AddRange(new[] { Space, Floor, Wall });
+        for (int row = 0; row < grid.Cells.FieldCells + blocks.Length * BlockAt.Cells; row++)
+        {
+            (int x, int y, int z) = grid.Cells.At(grid.Cells.IndexAt(row));
+            grid.Runs.Add(new TurfRun(1, Math.Max(0, grid.TurfTypes.IndexOf(turf(x, y, z)))));
+        }
+        return grid;
+    }
+
+    [Fact]
+    public void WhatIsBuiltInOpenSpaceIsPlannedInItsOwnChunks()
+    {
+        // a wall two tiles west of the field's corner, a floor beside it, and a floor on the open level over the field
+        MapGrid grid = OpenGrid((x, y, z) => (x, y, z) switch { (-2, -1, 3) => Wall, (-1, -1, 3) or (30, 5, 4) => Floor, _ => null }, BlockAt.Of(-2, -1, 3), BlockAt.Of(30, 5, 4));
+        WorldPlan plan = ChunkPlanner.Plan(grid, null, new[] { Entity(1, "/obj/structure/closet", -1, -1) with { Z = 3 } });
+        ChunkPlan hut = plan.ChunkOf(-1, -1, 3);
+        Assert.Equal((-1, -1, 3), (hut.ChunkX, hut.ChunkY, hut.Z));
+        Assert.Equal(new[] { (-2, TileShape.Wall), (-1, TileShape.Floor) }, hut.Tiles.Where(t => t.Shape != TileShape.Ceiling).Select(t => (t.X, t.Shape)));
+        Assert.Equal((-1, -1, 3), (hut.Placed.Single().X, hut.Placed.Single().Y, hut.Placed.Single().Z));
+        Assert.Equal((-32f, 4f, 0f, 32f, 32f), hut.Bounds(grid.Cells.BoundsOf(3)) is var (x, y, z, sx, _, sz) ? (x, y, z, sx, sz) : default);
+        // the floor over the station is the underside of what is below it
+        Assert.Equal(TileShape.Floor, Assert.Single(plan.ChunkOf(30, 5, 4).Tiles).Shape);
+        Assert.Equal(new[] { hut, plan.ChunkOf(30, 5, 4) }.Length, plan.Chunks.Count(c => c.Tiles.Any(t => t.Shape != TileShape.Ceiling)));
+    }
+
+    [Fact]
+    public void AWallInOpenSpaceStandsOnTheOneUnderIt()
+    {
+        MapGrid grid = OpenGrid((x, y, z) => (x, y) == (5, 5) && z >= 3 ? Wall : null, BlockAt.Of(5, 5, 4));
+        WorldPlan plan = ChunkPlanner.Plan(grid, null, Array.Empty<PlanEntity>());
+        Assert.Equal(ChunkPlanner.WallStack(above: true, below: false), Assert.Single(plan.ChunkOf(5, 5, 3).Tiles, t => t.Shape == TileShape.Wall).Stack);
+        Assert.Equal(ChunkPlanner.WallStack(above: false, below: true), Assert.Single(plan.ChunkOf(5, 5, 4).Tiles, t => t.Shape == TileShape.Wall).Stack);
+    }
+
+    [Fact]
+    public void ABlockAcrossTheFieldsEdgeHasOnlyTheTilesPastIt()
+    {
+        // the field ends at 20 and the block goes on to 32: its first four columns are the field's, whatever the block says of them
+        MapGrid grid = OpenGrid((x, y, z) => z == 3 && y == 5 && x is >= 19 and <= 22 ? Floor : null, BlockAt.Of(21, 5, 3));
+        WorldPlan plan = ChunkPlanner.Plan(grid, null, Array.Empty<PlanEntity>());
+        Assert.Equal(new[] { 19, 20, 21, 22 }, plan.ChunkOf(20, 5, 3).Tiles.Where(t => t.Shape == TileShape.Floor).Select(t => t.X).Order());
+        TurfGroup floors = Assert.Single(TurfKitPlan.Build(grid, null));
+        Assert.Equal(new[] { (19, 5, 3), (20, 5, 3), (21, 5, 3), (22, 5, 3) }, floors.Cells.Order());
     }
 
     // the owner (2026-11-15): a glass floor's underside was plating, so from below a glass floor looked like the plating it replaced; (2026-11-17) and

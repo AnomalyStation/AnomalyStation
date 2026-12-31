@@ -185,11 +185,7 @@ public partial class datum_transport_controller_linear : datum_transport_control
     public virtual async DmTask order_platforms_by_z_level()
     {
         //contains nested lists for every z level in the world. why? because its really easy to sort
-        DmList platforms_by_z = Dm.list();
-        platforms_by_z.len = (int)Dm.num(world.maxz);
-
-        for (int z = 1; z <= Dm.num(world.maxz); z++)
-            platforms_by_z[z] = Dm.list();
+        DmList platforms_by_z = Dm.list(); // (OpenSpace.ListOf makes the list of a level that has a platform)
 
         foreach (obj_structure_transport_linear transport_module in Dm.each<obj_structure_transport_linear>(transport_modules.Copy()))
         {
@@ -199,7 +195,7 @@ public partial class datum_transport_controller_linear : datum_transport_control
                 continue;
             }
 
-            DmList z_list__1 = (DmList)platforms_by_z[(int)transport_module.z];
+            DmList z_list__1 = OpenSpace.ListOf(platforms_by_z, transport_module.z);
             Dm.append(ref z_list__1, transport_module);
         }
 

@@ -34,10 +34,10 @@ public class DevicesInReachTests(ITestOutputHelper output)
             mob_living_carbon_human who = Dm.@new<mob_living_carbon_human>(locate(1, 1, 1));
             ShapeIndex index = ShapeIndex.Of(w.World);
             (int width, int height) = (MapView.Width(w.World), MapView.Height(w.World));
-            for (int z = 1; z <= MapView.Levels(w.World); z++)
+            foreach (int z in Enumerable.Range(1, MapView.Levels(w.World)).Where(MapView.CellsOf(w.World).HasField))
                 for (int x = 1; x <= width; x++)
                     for (int y = 1; y <= height; y++)
-                        foreach (ShapeIndex.Solid solid in index.At(x, y, z))
+                        foreach (ShapeIndex.Solid solid in index.At(x, y, z).ToArray()) // (a copy: whoever stands on the level below makes a tile of space there)
                         {
                             atom_movable thing = solid.Thing;
                             if ((int)thing.x != x || (int)thing.y != y || solid.Hit.Count == 0 || thing is not (obj_machinery or obj_structure_extinguisher_cabinet or obj_structure_fireaxecabinet

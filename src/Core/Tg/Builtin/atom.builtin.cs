@@ -695,6 +695,8 @@ public partial class atom : datum, IDmAtom, IDmListOwner, IDmAppearance
         // BYOND puts a movable on a mapped area's first turf; turfs and areas are tested first (a turf joins its area at every map load)
         if (this is not turf && this is not area && value is area place && place.dm_lowest_turf() is turf first)
             value = first;
+        if (value is turf { dm_dropped: true } gone && grid != null)
+            value = grid.Back(gone); // a tile of open space that was dropped meanwhile
         if (ReferenceEquals(value, _loc)) return;
         if (this is area) return;               // BYOND ref /atom/var/loc: "For areas, this value is always null"
         if (this is turf && value == null) return; // BYOND ref /turf: "Turfs cannot be moved"; its loc is always an area
@@ -718,18 +720,46 @@ public partial class atom : datum, IDmAtom, IDmListOwner, IDmAppearance
         return true;
     }
 
+    /// <summary>
+    /// The raw move of a tile of open space that stands alone: its loc is its area, whose contents do not list it (an area of space holds
+    /// hundreds of thousands of turfs, and such a tile comes and goes); null takes it off again.
+    /// </summary>
+    internal void dm_set_loc_alone(area holder)
+    {
+        _loc = holder;
+        dm_engine()?.HintMoved(this);
+    }
+
+    /// <summary>Lists a turf that stood alone in this area's contents, as every other turf of the area is.</summary>
+    internal void dm_list_turf(turf t) => dm_keep(t);
+
     // `thing` arrives: appended at the end of the contents (arrival order, move-chain.md E1).
     private void dm_keep(atom thing)
     {
+        dm_note_arrival(thing);
         _dm_engine_writing = true;
         _contents.Add(thing);
         _dm_engine_writing = false;
         (_held ??= new HeldSet()).Add(thing);
     }
 
+    // What an arrival means in open space: a thing put on one of its tiles may be something built, and a tile is listed in its area from now on.
+    private void dm_note_arrival(atom thing)
+    {
+        if (this is turf { dm_in_space: true } space)
+        {
+            if (thing is obj) dm_engine()?.Touch(space);
+        }
+        else if (thing is turf listed)
+        {
+            listed.dm_alone = false;
+        }
+    }
+
     // `thing` leaves: the others keep their order.
     private void dm_forget(atom thing)
     {
+        if (thing is turf { dm_alone: true }) return; // it was never listed
         // M3 P2: while DM code has not edited the list since the last sync, the list is the held set in the same order, so
         // the atom's only occurrence is at its held position (no scan of an area's tens of thousands of turfs).
         int index = dm_contents_handed_out || _held == null ? -1 : _held.IndexOf(thing);
@@ -825,6 +855,7 @@ public partial class atom : datum, IDmAtom, IDmListOwner, IDmAppearance
             {
                 thing._loc?.dm_forget(thing);
                 thing._loc = this;
+                dm_note_arrival(thing);
                 grid?.HintMoved(thing);
             }
         }
@@ -877,7 +908,7 @@ public partial class atom : datum, IDmAtom, IDmListOwner, IDmAppearance
                 (already ??= new List<int>()).Add(i);
                 continue;
             }
-            if (ReferenceEquals(thing._loc, this) || (_held != null && _held.Contains(thing)) || !dm_can_hold(thing))
+            if (ReferenceEquals(thing._loc, this) && thing is not turf { dm_alone: true } || (_held != null && _held.Contains(thing)) || !dm_can_hold(thing))
                 return false;
             if (seen != null)
             {
@@ -904,6 +935,7 @@ public partial class atom : datum, IDmAtom, IDmListOwner, IDmAppearance
             var thing = (atom)list[i];
             thing._loc?.dm_forget(thing);
             thing._loc = this;
+            dm_note_arrival(thing);
             _held.Add(thing);
             grid?.HintMoved(thing);
         }
@@ -981,7 +1013,7 @@ public partial class atom : datum, IDmAtom, IDmListOwner, IDmAppearance
         float nx = axis == 0 ? value : on.dm_coord_raw(0);
         float ny = axis == 1 ? value : on.dm_coord_raw(1);
         float nz = axis == 2 ? value : on.dm_coord_raw(2);
-        turf destination = grid.TurfAt(nx, ny, nz);
+        turf destination = grid.Make(nx, ny, nz);
         if (destination != null) dm_set_loc(destination);
     }
 

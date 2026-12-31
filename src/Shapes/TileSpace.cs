@@ -8,7 +8,7 @@ namespace Anomaly.Client.Shared;
 /// <para>
 /// BYOND x grows to the east, y grows to the north, z is the level. Godot's X is east, Y is up and its default forward is
 /// -Z, so the map's north is -Z: a tile (x, y) has its centre at X = (x - 0.5) * 2, Z = -(y - 0.5) * 2. A level is
-/// <see cref="LevelHeight"/> above the one below. A mob's position is the tile centre at floor height: its capsule is
+/// <see cref="LevelHeight"/> above the one below; heights are counted from <see cref="GroundLevel"/>'s floor. A mob's position is the tile centre at floor height: its capsule is
 /// lifted by half its height by the renderer.
 /// </para>
 /// </summary>
@@ -38,11 +38,17 @@ public static class TileSpace
     /// <summary>Godot Z of a (possibly fractional) BYOND y (north is -Z).</summary>
     public static float WorldZ(float tileY) => -(tileY - 0.5f) * TileSize;
 
+    /// <summary>
+    /// The level whose floor is at height 0. A client playing on a map whose station has thousands of levels of open space under it counts from the station's lowest deck
+    /// (<c>MapCells.GroundLevel</c>), so that what is near it has small coordinates: a float has fewer digits left for the millimetres the farther out it is.
+    /// </summary>
+    public static int GroundLevel { get; set; } = 1;
+
     /// <summary>Godot Y of the floor of BYOND level <paramref name="z"/> (levels start at 1).</summary>
-    public static float WorldY(int z) => (z - 1) * LevelHeight;
+    public static float WorldY(int z) => (z - GroundLevel) * LevelHeight;
 
     /// <summary>The storey containing a world height, including its floor.</summary>
-    public static int LevelAt(float worldY) => (int)MathF.Floor(worldY / LevelHeight) + 1;
+    public static int LevelAt(float worldY) => (int)MathF.Floor(worldY / LevelHeight) + GroundLevel;
 
     /// <summary>The BYOND x or y of the tile a point lies in (<paramref name="metres"/> east or north of the map's corner).</summary>
     public static int TileAt(float metres) => (int)MathF.Floor(metres / TileSize) + 1;

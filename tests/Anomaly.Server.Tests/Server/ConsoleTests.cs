@@ -39,8 +39,8 @@ public class ConsoleTests
     [InlineData("spawn", "usage: spawn")]
     [InlineData("spawn obj 1 1", "not a type path")]
     [InlineData("spawn /obj 1", "usage: spawn")]
-    [InlineData("spawn /obj 0 5", "not a map coordinate")]
-    [InlineData("spawn /obj 5 999", "not a map coordinate")]
+    [InlineData("spawn /obj 99999 5", "not a map coordinate")]
+    [InlineData("spawn /obj 5 -99999", "not a map coordinate")]
     [InlineData("teleport Alice 5", "usage: teleport")]
     [InlineData("teleport Alice x 5", "not a map coordinate")]
     [InlineData("kick", "usage: kick")]
@@ -57,7 +57,9 @@ public class ConsoleTests
     public void ArgumentHelpers()
     {
         Assert.True(ConsoleCommand.TryParse("teleport Bob 3 4", out var c, out _));
-        Assert.Equal((3, 4, 1), c.CoordinatesAt(1));
+        Assert.Equal((3, 4, 2001), c.CoordinatesAt(1, 2001)); // (the station's lowest level, when none is named)
+        Assert.True(ConsoleCommand.TryParse("teleport Bob 3 4 5", out c, out _));
+        Assert.Equal((3, 4, 5), c.CoordinatesAt(1, 2001));
         Assert.True(ConsoleCommand.TryParse("kick Bob too  many words", out c, out _));
         Assert.Equal("too many words", c.KickReason);
         Assert.True(c.IsWorldCommand);

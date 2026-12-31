@@ -155,7 +155,7 @@ public static class AbusePayloads
     public static byte[] HoverOnEntity(uint frameSeq, long id)
         => Codec.Encode(new ActionMessage(frameSeq, ActionKind.Hover, id, ClickButton.None, ClickModifiers.None, null) { TargetKind = TargetKind.Entity });
 
-    /// <summary>A legal click on a turf of another level (z 2 to 16) at a random cell: no map the server runs has it in the mob's view, so the server drops it silently.</summary>
+    /// <summary>A legal click on a turf of another level (z 2 and up) at a random cell: no map the server runs has it in the mob's view, so the server drops it silently.</summary>
     public static byte[] ForgedTurfClick(uint frameSeq, BotRandom random)
         => Codec.Encode(new ActionMessage(frameSeq, ActionKind.Click, 0, ClickButton.Left, ClickModifiers.None, null)
         {

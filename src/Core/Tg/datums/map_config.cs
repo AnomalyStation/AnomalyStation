@@ -70,6 +70,10 @@ public static partial class GlobalProcs
 // tg: code/datums/map_config.dm:120
 public partial class datum_map_config : datum
 {
+    /// <summary>The space round the station goes on without a floor or a ceiling (<see cref="OpenSpace"/>); the port's own.</summary>
+    [NotHashed]
+    public bool open_space;
+
     /// <summary>DEVIATION(DV583): the map's deathmatch settings, the json's <c>deathmatch</c> object (docs/ai/specs/deathmatch); null on a map without one.</summary>
     public DmList deathmatch;
 
@@ -279,6 +283,9 @@ public partial class datum_map_config : datum
 
         if (Dm.@in("height_autosetup", J))
             height_autosetup = Dm.num(J["height_autosetup"]);
+
+        // DEVIATION(DV2056): the port's own setting: the space round the station goes on without a floor or a ceiling
+        open_space = Dm.truthy(J["open_space"]);
 
         DmList wilderness = J["wilderness"] as DmList;
         // If we got wilderness levels, fetch them from the config

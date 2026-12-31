@@ -17,17 +17,21 @@ public static partial class Builtins
     /// diagonals move in x and y, UP and DOWN in z (tg's <c>GET_TURF_ABOVE</c> steps with UP); opposite bits cancel, and
     /// Dir 0 gives Ref's own turf (tg's <c>get_turf</c>, __DEFINES/turfs.dm:79).
     /// </summary>
-    public static turf get_step(object Ref, float Dir)
+    public static turf get_step(object Ref, float Dir) => step_of(MapGrid.Current, Ref, Dir, out int x, out int y, out int z) ? MapGrid.Current.Make(x, y, z) : null;
+
+    /// <summary><see cref="get_step"/> that makes nothing: null for a tile of open space that nobody needed yet.</summary>
+    internal static turf get_made_step(object Ref, float Dir) => step_of(MapGrid.Current, Ref, Dir, out int x, out int y, out int z) ? MapGrid.Current.TurfAt(x, y, z) : null;
+
+    private static bool step_of(MapGrid grid, object Ref, float Dir, out int x, out int y, out int z)
     {
-        MapGrid grid = MapGrid.Current;
-        if (!grid.Position(Ref, out int x, out int y, out int z)) return null;
+        if (!grid.Position(Ref, out x, out y, out z)) return false;
         if (Dm.truthy(Dm.bitand(Dir, NORTH))) y += 1;
         if (Dm.truthy(Dm.bitand(Dir, SOUTH))) y -= 1;
         if (Dm.truthy(Dm.bitand(Dir, EAST))) x += 1;
         if (Dm.truthy(Dm.bitand(Dir, WEST))) x -= 1;
         if (Dm.truthy(Dm.bitand(Dir, UP))) z += 1;
         if (Dm.truthy(Dm.bitand(Dir, DOWN))) z -= 1;
-        return grid.TurfAt(x, y, z);
+        return true;
     }
 
     /// <summary>
@@ -227,15 +231,15 @@ public static partial class Builtins
                     return null;
                 while (parent[node] != (x, y))
                     node = parent[node];
-                return grid.TurfAt(node.X, node.Y, z);
+                return grid.Make(node.X, node.Y, z);
             }
             explored.Add(node);
             foreach ((int ox, int oy) in offsets)
             {
                 (int X, int Y) next = (node.X + ox, node.Y + oy);
-                if (next.X < 1 || next.X > grid.maxx || next.Y < 1 || next.Y > grid.maxy || steps[node] >= maxSteps || explored.Contains(next))
+                if (!grid.Map.Holds(next.X, next.Y, z) || steps[node] >= maxSteps || explored.Contains(next))
                     continue;
-                turf cell = grid.TurfAt(next.X, next.Y, z);
+                turf cell = grid.Ask(next.X, next.Y, z);
                 if (cell == null || Dm.truthy(cell.density))
                     continue;
                 // OpenDream's node for a turf already in the queue is a fresh one, so the queued node keeps its first parent
@@ -467,7 +471,7 @@ public static partial class Builtins
         }
         void add(view_tile tile)
         {
-            if (tile == null || tile.Vis == 0)
+            if (tile?.Turf == null || tile.Vis == 0)
                 return;
             if (Distances.IsAround(tile.DeltaX, tile.DeltaY, n))
                 result.Add(tile.Turf);
@@ -525,12 +529,12 @@ public static partial class Builtins
             yield break;
         view_tile[,] tiles = view_box(grid, eye_x, eye_y, eye_z, width, height);
         view_tile middle = tiles[width / 2, height / 2];
-        if (middle != null && middle.Vis != 0)
+        if (middle?.Turf != null && middle.Vis != 0)
             yield return middle.Turf;
         foreach ((int x, int y) in dantom_spiral(width / 2, height / 2, width, height))
         {
             view_tile tile = tiles[x, y];
-            if (tile != null && tile.Vis != 0)
+            if (tile?.Turf != null && tile.Vis != 0)
                 yield return tile.Turf;
         }
     }
@@ -659,7 +663,7 @@ public static partial class Builtins
                         continue;
                     ref byte tile = ref _known[(tx - _x + _around) * side + ty - _y + _around];
                     if (tile == 0)
-                        tile = is_opaque(_grid.TurfAt(tx, ty, _from.Z)) ? (byte)2 : (byte)1;
+                        tile = is_opaque(_grid.Ask(tx, ty, _from.Z)) ? (byte)2 : (byte)1;
                     if (tile == 2)
                         return false;
                 }
@@ -711,13 +715,16 @@ public static partial class Builtins
     // The atom's outermost turf (tg's get_turf, the builtin's own copy: Builtins does not see GlobalProcs).
     private static turf get_turf__builtin(atom a) => MapGrid.Current.Position(a, out int x, out int y, out int z) ? MapGrid.Current.TurfAt(x, y, z) : null;
 
-    /// <summary>BYOND <c>locate(X, Y, Z)</c>: the turf at those coordinates, null outside the map or at z 0 (move-chain.md E3, scope R5; coordinates are floored).</summary>
-    public static turf locate(float X, float Y, float Z) => MapGrid.Current.TurfAt(X, Y, Z);
+    /// <summary>
+    /// BYOND <c>locate(X, Y, Z)</c>: the turf at those coordinates, null outside the map or at z 0 (move-chain.md E3, scope R5; coordinates are
+    /// floored). A tile of open space that nobody needed yet is made, as <see cref="get_step"/> does: who names a place wants its turf.
+    /// </summary>
+    public static turf locate(float X, float Y, float Z) => MapGrid.Current.Make(X, Y, Z);
 
     // A map coordinate from a DM number (floored; a non-finite number is off the map).
     private static int Coord(float value) => float.IsFinite(value) ? (int)MathF.Floor(value) : 0;
 
-    // The turfs of the inclusive box, x fastest, then y, then z; cells outside the map are left out.
+    // The turfs of the inclusive box, x fastest, then y, then z; cells outside the map, and those of open space that nobody needed, are left out.
     private static DmList block_of(int x1, int y1, int z1, int x2, int y2, int z2)
     {
         MapGrid grid = MapGrid.Current;
@@ -726,11 +733,27 @@ public static partial class Builtins
         int start_x = Math.Min(x1, x2), end_x = Math.Max(x1, x2);
         int start_y = Math.Min(y1, y2), end_y = Math.Max(y1, y2);
         int start_z = Math.Min(z1, z2), end_z = Math.Max(z1, z2);
-        for (int z = Math.Max(start_z, 1); z <= Math.Min(end_z, grid.maxz); z++)
+        end_z = Math.Min(end_z, grid.maxz);
+        for (int z = Math.Max(start_z, 1); z <= end_z; z++)
         {
-            for (int y = Math.Max(start_y, 1); y <= Math.Min(end_y, grid.maxy); y++)
+            (int west, int south, int east, int north) = grid.Bounds(z);
+            (west, south, east, north) = (Math.Max(start_x, west), Math.Max(start_y, south), Math.Min(end_x, east), Math.Min(end_y, north));
+            if (west > east || south > north)
+                continue;
+            if (grid.Map.GridOf(z) is { } open)
             {
-                for (int x = Math.Max(start_x, 1); x <= Math.Min(end_x, grid.maxx); x++)
+                int top = Math.Min(open.High, end_z);
+                if ((long)(east - west + 1) * (north - south + 1) * (top - z + 1) > MapGrid.FewCells)
+                {
+                    foreach (turf cell in grid.TurfsOf(west, south, z, east, north, top))
+                        turfs.Add(cell);
+                    z = top;
+                    continue;
+                }
+            }
+            for (int y = south; y <= north; y++)
+            {
+                for (int x = west; x <= east; x++)
                 {
                     turf cell = grid.TurfAt(x, y, z);
                     if (cell != null) turfs.Add(cell);
@@ -829,14 +852,15 @@ public static partial class Builtins
             for (int vy = 0; vy < height; vy++)
             {
                 int dx = -(width / 2) + vx, dy = -(height / 2) + vy;
-                turf t = Distances.IsAround(dx, dy, cut) ? grid.TurfAt(eye_x + dx, eye_y + dy, eye_z) : null;
-                if (t == null)
+                bool around = Distances.IsAround(dx, dy, cut);
+                turf t = around ? grid.TurfAt(eye_x + dx, eye_y + dy, eye_z) : null;
+                if (t == null && !(around && grid.IsUnmade(eye_x + dx, eye_y + dy, eye_z)))
                 {
                     tiles[vx, vy] = null;
                     continue;
                 }
                 view_tile tile = tiles[vx, vy] ??= new view_tile();
-                (tile.Opaque, tile.DeltaX, tile.DeltaY, tile.Vis, tile.Vis2, tile.Turf) = (is_opaque(t), dx, dy, 0, 0, t);
+                (tile.Opaque, tile.DeltaX, tile.DeltaY, tile.Vis, tile.Vis2, tile.Turf) = (t != null && is_opaque(t), dx, dy, 0, 0, t);
             }
         }
         calculate_visibility(tiles);
@@ -864,7 +888,7 @@ public static partial class Builtins
         public bool Opaque;
         public int DeltaX, DeltaY;
         public int Vis, Vis2;
-        public turf Turf;
+        public turf Turf; // null for a tile of open space that nobody needed: one sees through it, and there is nothing to see
     }
 
     // OpenDream's ViewAlgorithm.CalculateVisibility, "as described by https://www.byond.com/forum/post/2130277#comment20659267",

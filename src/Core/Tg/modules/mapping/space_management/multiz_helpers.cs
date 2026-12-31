@@ -18,12 +18,12 @@ public static partial class GlobalProcs
         if (Dm.truthy(Dm.bitand(dir, UP)))
         {
             Dm.mask(ref dir, Dm.bitnot(UP));
-            return get_step(GET_TURF_ABOVE(us), Dm.num(dir));
+            return get_step(OpenSpace.Above(us), Dm.num(dir)); // (tg: GET_TURF_ABOVE(us))
         }
         if (Dm.truthy(Dm.bitand(dir, DOWN)))
         {
             Dm.mask(ref dir, Dm.bitnot(DOWN));
-            return get_step(GET_TURF_BELOW(us), Dm.num(dir));
+            return get_step(OpenSpace.Below(us), Dm.num(dir)); // (tg: GET_TURF_BELOW(us))
         }
         return get_step(@ref, Dm.num(dir));
     }
@@ -60,7 +60,7 @@ public static partial class GlobalProcs
     {
         turf us = get_turf(@ref);
         turf next = GET_TURF_BELOW(us) as turf;
-        while (Dm.truthy(next))
+        while (Dm.truthy(next) && !OpenSpace.IsPastDecks(next.z)) // (a station ends at its own levels, however far space goes on)
         {
             us = next;
             next = GET_TURF_BELOW(us) as turf;
@@ -74,7 +74,7 @@ public static partial class GlobalProcs
     {
         turf us = get_turf(@ref);
         turf next = GET_TURF_ABOVE(us) as turf;
-        while (Dm.truthy(next))
+        while (Dm.truthy(next) && !OpenSpace.IsPastDecks(next.z))
         {
             us = next;
             next = GET_TURF_ABOVE(us) as turf;

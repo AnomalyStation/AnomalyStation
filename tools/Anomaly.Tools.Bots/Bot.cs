@@ -46,6 +46,9 @@ public enum BotBehaviour : byte
     /// <summary>M3 P5. Walks a door-aware route to the nearest tile no bot has reached yet (a tour of the whole map), presses into closed doors so that tg's Bumped opens them, never enters space, and re-plans when it stands still.</summary>
     Tour,
 
+    /// <summary>Flies rounds of the station in open space with the dev commands' flight, at a new height after every corner (<see cref="FlightPlanner"/>).</summary>
+    Fly,
+
     /// <summary>M2 P6. Abuse: Action messages above <see cref="Limits.ActionRate"/> (dropped, and 600 drops in 200 ticks close the session as flooding).</summary>
     ActionFlood,
 

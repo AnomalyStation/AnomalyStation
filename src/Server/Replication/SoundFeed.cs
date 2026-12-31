@@ -48,7 +48,7 @@ public sealed class SoundView
     // or closed reaches the occlusion within half a second.
     internal long SearchTick = -1;
     internal (int X, int Y, int Z) SearchFrom;
-    internal readonly SearchedLevel[] Searched = new SearchedLevel[Limits.MaxMapLevels + 1];
+    internal readonly SearchedLevel[] Searched = new SearchedLevel[SearchedLevel.Side]; // the listener's level in the middle
     internal readonly PriorityQueue<(int X, int Y, int Z), float> Frontier = new();
 
     /// <summary>Entries of the session's path table (what its client was sent).</summary>
@@ -235,12 +235,13 @@ public sealed class SoundFeed : ISoundSink
             turf source = here;
             if (offset && float.IsFinite(s.x) && float.IsFinite(s.y) && float.IsFinite(s.z))
             {
-                DmWorldState world = DmWorldState.Current;
-                x = Math.Clamp((int)here.x + (int)MathF.Round(s.x), 1, Math.Min((int)world.maxx, Limits.MaxMapSize));
-                y = Math.Clamp((int)here.y + (int)MathF.Round(s.z), 1, Math.Min((int)world.maxy, Limits.MaxMapSize));
-                z = Math.Clamp((int)here.z + (int)MathF.Round(s.y / 5f), 1, Math.Min((int)world.maxz, Limits.MaxMapLevels));
+                World world = World.Current;
+                z = Math.Clamp((int)here.z + (int)MathF.Round(s.y / 5f), 1, MapView.Levels(world));
+                (int west, int south, int east, int north) = MapView.BoundsOf(world, z);
+                x = Math.Clamp((int)here.x + (int)MathF.Round(s.x), west, east);
+                y = Math.Clamp((int)here.y + (int)MathF.Round(s.z), south, north);
                 positional = true;
-                source = Builtins.locate(x, y, z) ?? here;
+                source = MapView.TurfAt(world, x, y, z) ?? here;
             }
             if (spatial && !s.port_pressure_unaffected) // playsound's pressure_affected = FALSE: no muffle (DV37)
                 muffle = ToByte(Muffle(here, source));
@@ -381,7 +382,7 @@ public sealed class SoundFeed : ISoundSink
             (view.SearchTick, view.SearchFrom) = (tick, from);
             Relax(view, from, 0f);
         }
-        if (Math.Abs(goal.X - from.X) > SearchedLevel.Reach || Math.Abs(goal.Y - from.Y) > SearchedLevel.Reach)
+        if (Math.Abs(goal.X - from.X) > SearchedLevel.Reach || Math.Abs(goal.Y - from.Y) > SearchedLevel.Reach || Math.Abs(goal.Z - from.Z) > SearchedLevel.Reach)
             return float.PositiveInfinity;
         SearchedLevel there = LevelOf(view, goal.Z);
         int end = Index(view, goal);
@@ -398,7 +399,7 @@ public sealed class SoundFeed : ISoundSink
         return there.Cost[end];
     }
 
-    private static SearchedLevel LevelOf(SoundView view, int z) => view.Searched[z] ??= new SearchedLevel();
+    private static SearchedLevel LevelOf(SoundView view, int z) => view.Searched[z - view.SearchFrom.Z + SearchedLevel.Reach] ??= new SearchedLevel();
 
     private static int Index(SoundView view, (int X, int Y, int Z) at)
         => (at.Y - view.SearchFrom.Y + SearchedLevel.Reach) * SearchedLevel.Side + at.X - view.SearchFrom.X + SearchedLevel.Reach;
@@ -554,8 +555,8 @@ public sealed class SoundFeed : ISoundSink
             Mute = s.Mute,
             Wait = s.Wait, // version 78
             Positional = s.Positional,
-            X = s.Positional ? (byte)s.X : (byte)0,
-            Y = s.Positional ? (byte)s.Y : (byte)0,
+            X = s.Positional ? s.X : 0,
+            Y = s.Positional ? s.Y : 0,
             Z = s.Positional ? s.Z : 0,
             Frequency = s.Frequency,
             Offset = s.Offset,

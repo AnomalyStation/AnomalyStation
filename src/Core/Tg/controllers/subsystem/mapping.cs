@@ -516,7 +516,7 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
     }
 
     // tg: code/controllers/subsystem/mapping.dm:403
-    public virtual async DmTask<object> LoadGroup(DmList errorList = null, object name = null, object path = null, object files = null, DmList traits = null, DmList default_traits = null, float? silent = null, float? height_autosetup = null)
+    public virtual async DmTask<object> LoadGroup(DmList errorList = null, object name = null, object path = null, object files = null, DmList traits = null, DmList default_traits = null, float? silent = null, float? height_autosetup = null, bool open_space = false)
     {
         silent ??= FALSE;
         height_autosetup ??= TRUE;
@@ -526,6 +526,7 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
         if (!islist(files))  // handle single-level maps
             files = Dm.list(files);
 
+        (int width, int height) = ((int)Dm.world.maxx, (int)Dm.world.maxy);
         // check that the total z count of all maps matches the list of traits
         float total_z = 0;
         DmList parsed_maps = Dm.list();
@@ -540,6 +541,7 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
                 continue;
             }
             parsed_maps[pm] = total_z;  // save the start Z of this file
+            (width, height) = (Math.Max(width, (int)Dm.num(bounds[MAP_MAXX])), Math.Max(height, (int)Dm.num(bounds[MAP_MAXY])));
             total_z += Dm.num(bounds[MAP_MAXZ]) - Dm.num(bounds[MAP_MINZ]) + 1;
         }
 
@@ -577,9 +579,10 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
         }
 
         // preload the relevant space_level datums
-        float start_z = Dm.world.maxz + 1;
+        // DEVIATION(DV2056): a station that has open space round it gets all of its levels at once, among those of the space under and over it
+        float start_z = open_space ? OpenSpace.AddRound((string)name, traits, width, height) : Dm.world.maxz + 1;
         float i2 = 0;
-        foreach (object level in Dm.each(traits))
+        foreach (object level in Dm.each(open_space ? null : traits))
         {
             await add_new_zlevel(Dm.text("[][]", name, Dm.truthy(i2) ? Dm.text(" []", i2 + 1) : ""), level, contain_turfs: FALSE);
             ++i2;
@@ -624,7 +627,8 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
         to_chat(world, span_boldannounce(announce));
         log_world(announce);
         // ZTRAITS_STATION (__DEFINES/maps.dm:134), expanded inline
-        await LoadGroup(FailedZs, "Station", current_map.map_path, current_map.map_file, current_map.traits as DmList, Dm.list(Dm.kv(ZTRAIT_LINKAGE, CROSSLINKED), Dm.kv(ZTRAIT_STATION, TRUE)), height_autosetup: current_map.height_autosetup);
+        await LoadGroup(FailedZs, "Station", current_map.map_path, current_map.map_file, current_map.traits as DmList, Dm.list(Dm.kv(ZTRAIT_LINKAGE, CROSSLINKED), Dm.kv(ZTRAIT_STATION, TRUE)), height_autosetup: current_map.height_autosetup, open_space: current_map.open_space);
+        station_start = OpenSpace.Deck(Dm.num(station_start)); // (its own lowest level, where open space goes on under it)
         // DEVIATION(DV932): whether the station has tg's open space around it (see StationEdgesInSpace)
         StationEdgesInSpace = Dm.world.maxx >= TgWorldSide && Dm.world.maxy >= TgWorldSide;
 
@@ -1116,7 +1120,7 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
 
         // Now we check if this plane is offset or not
         object below_offset = new_z.traits[ZTRAIT_DOWN];
-        if (Dm.truthy(below_offset))
+        if (Dm.truthy(below_offset) && !OpenSpace.Has(z_value)) // (OpenSpace.Stack answers for the levels of open space)
             update_plane_tracking(new_z);
 
         if (Dm.truthy(contain_turfs))
@@ -1151,16 +1155,7 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
 
     // LISTASSERTLEN(list, index, list()) (__HELPERS/_lists.dm:114) for the area lists here, expanded as turf.cs's
     // change_area expands it inline (rules 11.1 (e)): grow `list` to `index`, filling the new slots with new lists.
-    internal static void ListAssertLen(DmList list, float index)
-    {
-        if (length(list) < index)
-        {
-            float _OLD_LENGTH = length(list);
-            list.len = index;
-            for (float _INDEX_TO_ASSIGN_TO = _OLD_LENGTH + 1; _INDEX_TO_ASSIGN_TO <= index; _INDEX_TO_ASSIGN_TO++)
-                list[_INDEX_TO_ASSIGN_TO] = Dm.list();
-        }
-    }
+    internal static void ListAssertLen(DmList list, float index) => OpenSpace.ListOf(list, index);
 
     // tg: code/controllers/subsystem/mapping.dm:789
     public virtual void update_plane_tracking(datum_space_level update_with = null)
@@ -1219,7 +1214,8 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
         // tg's levels all come through add_new_zlevel (:757), so a map world never takes this branch
         if (!(z_level is float z) || z < 1 || z > z_level_to_stack.len)
             return z_level == null ? Dm.list() : Dm.list(z_level);
-        return z_level_to_stack[z_level] as DmList;
+        // DEVIATION(DV2056): a station with open space round it has thousands of levels linked with its own, which stand for them all (OpenSpace.Deck)
+        return OpenSpace.Stack(z) ?? z_level_to_stack[z_level] as DmList;
     }
 
     // tg: code/controllers/subsystem/mapping.dm:870

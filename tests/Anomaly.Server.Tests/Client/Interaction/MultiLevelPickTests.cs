@@ -27,6 +27,50 @@ public sealed class MultiLevelPickTests
     }
 
     [Fact]
+    public void ALookThroughManyLevelsOfSpaceAsksOnceForWhatMoves()
+    {
+        var world = new PickFixture { Levels = 60 };
+        for (int z = 2; z <= 60; z++)
+            world.Open.Add((5, 5, z));
+        PickShape Mob(long id, int z) => PickShape.StandingPicture(id, PickSurface.Billboard, 5, 5, z, PickFixture.CentreOf(5), PickFixture.CentreOf(5), 0,
+            SpriteRect.Of(32, 32, 0, 0), Raster.Solid(32, 32, 0xFFFFFFFF), 0, 0);
+        world.Moving.Add(Mob(9, 3));
+        world.Moving.Add(Mob(7, 12));
+        world.Moving.Add(Mob(1, 60)); // the viewer
+        // from the topmost level nearly straight down: the picture of the one on level 12 stands in the way, that of level 3 behind it
+        var picker = new WorldPicker(world);
+        double drop = 48 * 2.0 + 1.2 - 1.0; // from the eye to the middle of the picture on level 12
+        var ray = new PickRay(PickFixture.CentreOf(5) - 0.4, PickFixture.CentreOf(5) - 0.4, 1.2, 60, 0.4 / drop, 0.4 / drop, -1, WorldPicker.Range);
+        PickHit hit = picker.Pick(ray, exclude: 1);
+        Assert.Equal((7L, 12), (hit.Id, hit.Z));
+        Assert.Equal(1, world.Collected);
+        world.Moving.RemoveAt(1);
+        PickHit past = picker.Pick(ray, exclude: 1);
+        Assert.Equal((PickSurface.Floor, 1), (past.Surface, past.Z));
+        Assert.Equal(2, world.Collected);
+    }
+
+    [Fact]
+    public void ALookUpIntoEmptySpaceGoesThroughEachLevelTwiceAtMost()
+    {
+        const int levels = 64;
+        var world = new PickFixture { Levels = levels };
+        for (int z = 1; z <= levels; z++)
+        {
+            world.NoCeiling.Add((5, 5, z));
+            world.Open.Add((5, 5, z));
+        }
+        var ray = new PickRay(PickFixture.CentreOf(5), PickFixture.CentreOf(5), 1.2, 1, 0, 0, 1, WorldPicker.Range);
+        var picker = new WorldPicker(world) { EmptyCeilingsYield = true };
+        Assert.False(picker.Pick(ray, exclude: 0).IsHit);
+        Assert.InRange(world.LevelsLookedAt, levels, 2 * levels); // once for the things up there, once for what closes the way
+        world.Moving.Add(PickShape.StandingPicture(7, PickSurface.Billboard, 5, 5, 50, PickFixture.CentreOf(5), PickFixture.CentreOf(5), 0,
+            SpriteRect.Of(32, 32, 0, 0), Raster.Solid(32, 32, 0xFFFFFFFF), 0, 0));
+        ray = ray with { OriginNorth = ray.OriginNorth - 0.4, DirNorth = 0.4 / 98 }; // a picture that stands upright is met from its side
+        Assert.Equal((7L, 50), (picker.Pick(ray, exclude: 0).Id, picker.Pick(ray, exclude: 0).Z));
+    }
+
+    [Fact]
     public void LookingDownThroughOpenSpacePicksTheFloorOfTheLevelBelowAndWithoutItTheOwnFloor()
     {
         var world = new PickFixture { Levels = 2 };
@@ -49,6 +93,26 @@ public sealed class MultiLevelPickTests
         world.Walls.Add((4, 5, 2)); // entered at 6 m east, 0.2 m over level 2's floor
         PickHit wall = new WorldPicker(world).Pick(Ray(1, up: true), exclude: 0);
         Assert.Equal((PickSurface.Wall, 4, 5, 2), (wall.Surface, wall.X, wall.Y, wall.Z));
+    }
+
+    [Fact]
+    public void InOpenSpaceARayGoesOnPastTheFieldAndBelowZero()
+    {
+        // a wall at -6 on a level whose field starts at 1, seen from tile 3 looking west
+        var world = new PickFixture { Levels = 2, OpenTo = (-40, -40, 60, 60) };
+        world.Walls.Add((-6, 5, 1));
+        var west = new PickRay(PickFixture.CentreOf(3), PickFixture.CentreOf(5), 1.5, 1, -1, 0, 0, 30);
+        PickHit wall = new WorldPicker(world).Pick(west, exclude: 0);
+        Assert.Equal((PickSurface.Wall, -6, 5, 1), (wall.Surface, wall.X, wall.Y, wall.Z));
+        Assert.Equal(17, wall.Distance, 6); // half of tile 3 and the eight tiles 2 to -5
+        // the same from a place below zero, down onto the floor beside the wall
+        var down = new PickRay(PickFixture.CentreOf(-4), PickFixture.CentreOf(-2), 1.7, 1, 0.28, 0, -0.96, 30);
+        PickHit floor = new WorldPicker(world).Pick(down, exclude: 0);
+        Assert.Equal((PickSurface.Floor, -4, -2, 1), (floor.Surface, floor.X, floor.Y, floor.Z));
+        // nothing is hit out there: the click still has a turf, as far as tg's view
+        var up = new PickRay(PickFixture.CentreOf(-4), PickFixture.CentreOf(-2), 1.7, 2, -1, 0, 0, 30);
+        PickHit far = new WorldPicker(world).PickOrCell(up, exclude: 0);
+        Assert.Equal((PickSurface.Floor, -11, -2, 2), (far.Surface, far.X, far.Y, far.Z));
     }
 
     [Fact]

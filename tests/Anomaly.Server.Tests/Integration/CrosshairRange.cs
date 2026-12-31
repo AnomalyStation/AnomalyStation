@@ -111,6 +111,7 @@ internal abstract class CrosshairRange : IPickWorld, IDisposable
     private bool Floors => _place is Place.DownAHole or Place.UpAHole;
     public int Width => Floors ? 5 : 64 + 2 * Space;
     public int Height => Floors ? 5 : 9 + 2 * Space;
+    public (int West, int South, int East, int North) Bounds(int z) => (1, 1, Width, Height);
     public int Levels => Floors ? 2 : 1;
     public double WallHeight => WorldScale.WallHeight;
     public bool IsWallCell(int x, int y, int z) => locate(x, y, z) is turf_closed;

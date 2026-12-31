@@ -4,6 +4,7 @@ using Anomaly.Client.Render;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Play;
 using Anomaly.Client.Shared.World;
+using Anomaly.Core.Motion;
 using Anomaly.Protocol;
 
 namespace Anomaly.Client;
@@ -87,7 +88,7 @@ public partial class MapRenderer
             if (!_turfParticles.TryGetValue(cell, out ParticleGroup group))
                 _turfParticles[cell] = group = new ParticleGroup();
             var floor = new Vector3(TileSpace.WorldX(cell.x), TileSpace.WorldY(cell.z) + TurfParticleLift, TileSpace.WorldZ(cell.y));
-            group.Sync(_particleRoot, sources, floor, _textures, -(((long)cell.z << 40) | ((long)cell.y << 20) | (long)cell.x), CeilingOver);
+            group.Sync(_particleRoot, sources, floor, _textures, -TileKey.Of(cell.x, cell.y, cell.z), CeilingOver);
         }
         foreach (var cell in _turfParticles.Keys.Where(c => !_particleCells.Contains(c) && !_turfParticles[c].Live).ToList())
             _turfParticles.Remove(cell);
@@ -99,8 +100,9 @@ public partial class MapRenderer
     /// </summary>
     public float CeilingOver(Vector3 at)
     {
-        int x = Mathf.FloorToInt(at.X / TileSpace.TileSize) + 1, y = Mathf.FloorToInt(-at.Z / TileSpace.TileSize) + 1;
-        for (int z = 1 + Mathf.FloorToInt(at.Y / TileSpace.LevelHeight); _replica != null && InMap(x, y, z); z++)
+        const int climb = 16; // no particle lives long enough to rise past so many levels
+        int x = Mathf.FloorToInt(at.X / TileSpace.TileSize) + 1, y = Mathf.FloorToInt(-at.Z / TileSpace.TileSize) + 1, own = TileSpace.LevelAt(at.Y);
+        for (int z = own; _replica != null && z < own + climb && InMap(x, y, z); z++)
         {
             if (_replica.CeilingAt(x, y, z).Sealed || Roofed(x, y, z))
                 return TileSpace.WorldY(z) + WorldScale.WallHeight;
@@ -122,10 +124,8 @@ public partial class MapRenderer
     private void FindParticleCells()
     {
         _particleCellsFound = true;
-        for (int z = 1; z <= _levels; z++)
-            for (int y = 1; y <= _height; y++)
-                for (int x = 1; x <= _width; x++)
-                    NoteParticleCell(x, y, z);
+        foreach ((int x, int y, int z, _) in _cells.All())
+            NoteParticleCell(x, y, z);
     }
 
     private void NoteParticleCell(int x, int y, int z)

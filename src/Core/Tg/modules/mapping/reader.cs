@@ -881,17 +881,8 @@ public partial class datum_parsed_map : datum
         }
     }
 
-    // LISTASSERTLEN(list, index, list()) (__HELPERS/_lists.dm:114), expanded as turf.cs's change_area expands it inline.
-    private static void dm_list_assert_len(DmList list, float index)
-    {
-        if (length(list) < index)
-        {
-            float _OLD_LENGTH = length(list);
-            list.len = index;
-            for (float _INDEX_TO_ASSIGN_TO = _OLD_LENGTH + 1; _INDEX_TO_ASSIGN_TO <= index; _INDEX_TO_ASSIGN_TO++)
-                list[_INDEX_TO_ASSIGN_TO] = Dm.list();
-        }
-    }
+    // LISTASSERTLEN(list, index, list()) (__HELPERS/_lists.dm:114) of a list with a list for each level
+    private static void dm_list_assert_len(DmList list, float index) => OpenSpace.ListOf(list, index);
 
     ////////////////
     //Helpers procs

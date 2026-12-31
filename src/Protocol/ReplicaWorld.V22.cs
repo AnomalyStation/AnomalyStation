@@ -26,7 +26,7 @@ public sealed partial class ReplicaWorld
             if (!_byId.TryGetValue(change.Id, out ReplicaEntity entity))
                 throw Bad("layer entity " + change.Id + " changes but does not exist");
             LightState before = entity.Light;
-            entity.Change(change, tick, _map, _appearances.Count);
+            entity.Change(change, tick, _appearances.Count);
             if ((change.Mask & NetField.Light) != 0 && before != entity.Light)
                 NoteLight(entity);
         }

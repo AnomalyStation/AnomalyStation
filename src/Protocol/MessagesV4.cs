@@ -245,7 +245,7 @@ public readonly record struct ImageEntry(long Id, TableRef Appearance, long Atta
 
     /// <summary>
     /// Version 30 (DV75): the tile an image on a turf is drawn on (tg's <c>image(loc = get_turf(O))</c>, the T-ray scanner's pulse,
-    /// t_scanner.dm:57): its x, y and z, all 0 for an image that hangs on an entity or nothing. The client draws such an image like a
+    /// t_scanner.dm:57): its x, y and z, the z 0 for an image that hangs on an entity or nothing. The client draws such an image like a
     /// short-lived visual on that tile (<see cref="ReplicaWorld"/> makes it one).
     /// </summary>
     public int TurfX { get; init; }
@@ -253,8 +253,11 @@ public readonly record struct ImageEntry(long Id, TableRef Appearance, long Atta
     /// <summary>Version 30: the y of <see cref="TurfX"/>.</summary>
     public int TurfY { get; init; }
 
-    /// <summary>Version 30: the z of <see cref="TurfX"/>.</summary>
+    /// <summary>Version 30: the z of <see cref="TurfX"/>; 0 for an image that is on no turf.</summary>
     public int TurfZ { get; init; }
+
+    /// <summary>Whether the image is drawn on a turf.</summary>
+    public bool OnTurf => TurfZ != 0;
 
     /// <summary>
     /// Version 35 (M8 slice G, D187, DV114): BYOND's <c>image.override</c>. The client draws this image in place of the picture of the entity

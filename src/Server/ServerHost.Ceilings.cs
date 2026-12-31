@@ -1,5 +1,6 @@
 using Anomaly.Core.Motion;
 using Anomaly.Core.Tg;
+using Anomaly.Protocol;
 
 namespace Anomaly.Server;
 
@@ -10,7 +11,7 @@ public sealed partial class ServerHost
     private string EditCeilings(DevCommand command)
     {
         int x = command.X.Value, y = command.Y.Value, z = command.Z.Value;
-        if (x + command.Count - 1 > MapView.Width(World) || y + command.Radius - 1 > MapView.Height(World) || z > MapView.Levels(World))
+        if (!Limits.IsTile(x, y, z) || !MapView.CellsOf(World).Holds(x, y, z) || !MapView.CellsOf(World).Holds(x + command.Count - 1, y + command.Radius - 1, z))
             return "ceiling: rectangle is outside the map";
         var ceilings = CeilingSystem.Of(World);
         ceilings.Initialize();

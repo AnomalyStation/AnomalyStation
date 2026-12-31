@@ -45,7 +45,7 @@ public partial class obj_item_climbing_hook : obj_item
             return ITEM_INTERACT_BLOCKING;
 
         turf user_turf = get_turf(user);
-        turf trans_vertical = (target.z > user.z ? GET_TURF_ABOVE(user_turf) : GET_TURF_ABOVE(target)) as turf;
+        turf trans_vertical = OpenSpace.Above(target.z > user.z ? user_turf : target); // (tg: GET_TURF_ABOVE)
         // A runtime in tg: climbing with no level above the lower of the two has no hole to read.
         if (trans_vertical == null || Dm.truthy(target_blocked(target, trans_vertical)))
         {

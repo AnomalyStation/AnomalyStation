@@ -16,6 +16,9 @@ public sealed class BotRunnerOptions
 
     public int Bots { get; init; } = 10;
 
+    /// <summary>The first bots of the run that fly rounds of the station (<see cref="BotBehaviour.Fly"/>), whatever the others do.</summary>
+    public int Flying { get; init; }
+
     /// <summary>The length of the run in minutes, from the first connection; 0 runs until a stop request.</summary>
     public double Minutes { get; init; } = 1;
 
@@ -88,7 +91,7 @@ public sealed class BotRunner : IDisposable
             {
                 Name = options.NamePrefix + (index + 1).ToString("D3", System.Globalization.CultureInfo.InvariantCulture),
                 Seed = BotRandom.DeriveSeed(options.Seed, index),
-                Behaviour = options.Behaviour,
+                Behaviour = index < options.Flying ? BotBehaviour.Fly : options.Behaviour,
                 Coverage = _coverage,
                 Index = index,
                 Predict = options.Predict,

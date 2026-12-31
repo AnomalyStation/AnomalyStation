@@ -68,6 +68,7 @@ public class BotArgsTests
     [InlineData("rest", BotBehaviour.Rest)]
     [InlineData("shove", BotBehaviour.Shove)]
     [InlineData("mixed", BotBehaviour.Mixed)]
+    [InlineData("fly", BotBehaviour.Fly)]
     [InlineData("abuse-action-flood", BotBehaviour.ActionFlood)]
     [InlineData("abuse-forged-seq", BotBehaviour.ForgedSeq)]
     [InlineData("abuse-bad-action", BotBehaviour.BadAction)]

@@ -63,13 +63,25 @@ anomaly_ai_map={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)
 }
-anomaly_light_grid={
+anomaly_light_pages={
 "type": "sampler2DArray",
 "value": ""
 }
-anomaly_light_grid_size={
-"type": "vec2",
-"value": Vector2(1, 1)
+anomaly_light_tiles={
+"type": "sampler2DArray",
+"value": ""
+}
+anomaly_light_index={
+"type": "sampler2DArray",
+"value": ""
+}
+anomaly_light_window={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+anomaly_light_stack={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
 }
 anomaly_light_grid_origin={
 "type": "vec3",
@@ -86,6 +98,14 @@ anomaly_light_ambient={
 anomaly_light_strength={
 "type": "float",
 "value": 1.0
+}
+anomaly_light_far_strength={
+"type": "float",
+"value": 1.0
+}
+anomaly_lamp_reach={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
 }
 anomaly_self_south={
 "type": "sampler2D",
@@ -143,14 +163,6 @@ anomaly_light_floor={
 "type": "vec3",
 "value": Vector3(0, 0, 0)
 }
-anomaly_light_cells={
-"type": "sampler2DArray",
-"value": ""
-}
-anomaly_exterior={
-"type": "sampler2DArray",
-"value": ""
-}
 anomaly_sky_up={
 "type": "vec3",
 "value": Vector3(0, 0, 0)
@@ -171,13 +183,9 @@ anomaly_level_height={
 "type": "float",
 "value": 2.0
 }
-anomaly_light_grid_levels={
+anomaly_hull_light={
 "type": "float",
 "value": 1.0
-}
-anomaly_light_stack_only={
-"type": "float",
-"value": 0.0
 }
 anomaly_preview_boxes={
 "type": "sampler2D",

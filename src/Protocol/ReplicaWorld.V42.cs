@@ -27,7 +27,7 @@ public sealed partial class ReplicaWorld
         {
             if (!_byId.TryGetValue(e.Id, out ReplicaEntity entity))
                 continue;
-            CheckPosition(MotionMath.TileOf(e.PosX), MotionMath.TileOf(e.PosY), entity.State.Z, _map);
+            CheckPosition(MotionMath.TileOf(e.PosX), MotionMath.TileOf(e.PosY), entity.State.Z);
             entity.Move(e, motion.Tick);
             if (entity.IsLoose)
                 PlaceLoose(entity);

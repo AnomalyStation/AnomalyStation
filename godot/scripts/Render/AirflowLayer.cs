@@ -1,5 +1,6 @@
 using Godot;
 using Anomaly.Client.Shared;
+using Anomaly.Core.Motion;
 using Anomaly.Protocol;
 
 namespace Anomaly.Client.Render;
@@ -48,13 +49,12 @@ public partial class AirflowLayer : Node3D
 
     private ReplicaWorld _replica;
     private GasLayer _gas;
-    private readonly Dictionary<int, FlowCell> _cells = new();
-    private readonly Dictionary<int, Vent> _vents = new();
+    private readonly Dictionary<long, FlowCell> _cells = new(); // by place (TileKey), as the vents are
+    private readonly Dictionary<long, Vent> _vents = new();
     private readonly List<Hole> _holes = new();
     private readonly List<Stream> _streams = new();
     private readonly RandomNumberGenerator _rng = new();
     private bool _topologyDirty;
-    private int _width, _height;
     private MeshInstance3D _ribbons;
     private ArrayMesh _mesh;
     private MeshInstance3D _debug;
@@ -151,8 +151,8 @@ public partial class AirflowLayer : Node3D
         public float Head, Window, Age, Life, Alpha, Width;
         public Color Color;
         public int Hole;
-        public int SinkKey = -1; // the cell whose exit it goes out by: its hole again after the holes are rebuilt
-        public int VentKey = -1; // or the floor device's cell it comes out of or goes into
+        public long SinkKey = -1; // the cell whose exit it goes out by: its hole again after the holes are rebuilt
+        public long VentKey = -1; // or the floor device's cell it comes out of or goes into
         public int Hint; // the last point index found for the head
     }
 
@@ -217,8 +217,6 @@ public partial class AirflowLayer : Node3D
         _cells.Clear();
         _vents.Clear();
         if (_replica?.Map == null) return;
-        _width = _replica.Map.Width;
-        _height = _replica.Map.Height;
         foreach ((int x, int y, int z, byte cell) in _replica.AirflowCells)
             Take(x, y, z, cell);
         foreach ((int x, int y, int z, byte cell) in _replica.AirflowVentCells)
@@ -229,11 +227,6 @@ public partial class AirflowLayer : Node3D
     private void OnAirflowChanged(IReadOnlyList<(int X, int Y, int Z)> cells)
     {
         if (_replica.Map == null) return;
-        if (_replica.Map.Width != _width || _replica.Map.Height != _height)
-        {
-            Reload();
-            return;
-        }
         foreach ((int x, int y, int z) in cells)
         {
             Take(x, y, z, _replica.AirflowAt(x, y, z));
@@ -244,7 +237,7 @@ public partial class AirflowLayer : Node3D
 
     private void TakeVent(int x, int y, int z, byte cell)
     {
-        int key = Key(x, y, z);
+        long key = TileKey.Of(x, y, z);
         if (cell == Airflow.Clear)
         {
             _vents.Remove(key);
@@ -258,7 +251,7 @@ public partial class AirflowLayer : Node3D
 
     private void Take(int x, int y, int z, byte cell)
     {
-        int key = Key(x, y, z);
+        long key = TileKey.Of(x, y, z);
         if (cell == Airflow.Clear)
         {
             _cells.Remove(key);
@@ -270,10 +263,7 @@ public partial class AirflowLayer : Node3D
         flow.Kpa = Airflow.KpaOf(Airflow.LevelOf(cell));
     }
 
-    private int Key(int x, int y, int z) => (x - 1) + (y - 1) * _width + (z - 1) * _width * _height;
-
-    private FlowCell CellAt(int x, int y, int z) =>
-        x >= 1 && y >= 1 && z >= 1 && x <= _width && y <= _height && _cells.TryGetValue(Key(x, y, z), out FlowCell c) ? c : null;
+    private FlowCell CellAt(int x, int y, int z) => _cells.TryGetValue(TileKey.Of(x, y, z), out FlowCell c) ? c : null;
 
     private static (int Dx, int Dy) Delta(AirflowDir dir) => dir switch
     {
@@ -368,15 +358,15 @@ public partial class AirflowLayer : Node3D
         }
         void Union(int a, int b) => parent[Find(a)] = Find(b);
         var faceIndex = new Dictionary<Face, int>(ReferenceEqualityComparer.Instance);
-        var byOpen = new Dictionary<int, int>();
+        var byOpen = new Dictionary<long, int>();
         for (int i = 0; i < faces.Count; i++)
         {
             faceIndex[faces[i]] = i;
             Face f = faces[i];
             for (int ny = f.Oy - 1; ny <= f.Oy + 1; ny++)
                 for (int nx = f.Ox - 1; nx <= f.Ox + 1; nx++)
-                    if (byOpen.TryGetValue(OpenKey(nx, ny, f.Z), out int other)) Union(i, other);
-            byOpen.TryAdd(OpenKey(f.Ox, f.Oy, f.Z), i);
+                    if (byOpen.TryGetValue(TileKey.Of(nx, ny, f.Z), out int other)) Union(i, other);
+            byOpen.TryAdd(TileKey.Of(f.Ox, f.Oy, f.Z), i);
         }
         foreach (FlowCell c in _cells.Values)
             if (c.Exits != null)
@@ -445,8 +435,8 @@ public partial class AirflowLayer : Node3D
             hole.Bounds = bounds;
         }
         // the floor devices: each its own source of streams, within a little more than its reach
-        var ventHoles = new Dictionary<int, int>();
-        foreach ((int key, Vent vent) in _vents)
+        var ventHoles = new Dictionary<long, int>();
+        foreach ((long key, Vent vent) in _vents)
         {
             ventHoles[key] = _holes.Count;
             float reach = (VentReach(vent) + 0.5f) * TileSpace.TileSize;
@@ -489,8 +479,6 @@ public partial class AirflowLayer : Node3D
         }
         return exits[weights.Length - 1];
     }
-
-    private int OpenKey(int x, int y, int z) => (z << 18) ^ (y << 9) ^ x;
 
     private static Aabb CellBox(int x, int y, int z)
     {
@@ -684,7 +672,7 @@ public partial class AirflowLayer : Node3D
             Stream s = MakeStream(points, speeds, vent.Z);
             if (s.Points[0].DistanceTo(eye) > reach) continue;
             s.Hole = index;
-            s.VentKey = Key(vent.X, vent.Y, vent.Z);
+            s.VentKey = TileKey.Of(vent.X, vent.Y, vent.Z);
             s.Window = VentLengthScale * (0.35f + 0.8f * strength + _rng.RandfRange(0f, 0.3f)) * TileSpace.TileSize;
             s.Life = _rng.RandfRange(VentLifeMin, VentLifeMax);
             s.Alpha = 0.2f + 0.3f * strength; // a scrubber at its everyday work is a gentle draught, but one that is seen
@@ -759,7 +747,7 @@ public partial class AirflowLayer : Node3D
             Stream s = Trace(from, cell, PickExit(cell.Sink, from));
             if (s == null) continue;
             s.Hole = index;
-            s.SinkKey = Key(cell.Sink.X, cell.Sink.Y, cell.Sink.Z);
+            s.SinkKey = TileKey.Of(cell.Sink.X, cell.Sink.Y, cell.Sink.Z);
             float strength = Math.Clamp(cell.Kpa / 35f, 0f, 1f);
             s.Window = (0.6f + 1.8f * Math.Clamp(cell.Kpa / 40f, 0f, 1f) + _rng.RandfRange(0f, 0.4f)) * TileSpace.TileSize;
             s.Life = _rng.RandfRange(HoleLifeMin, HoleLifeMax);

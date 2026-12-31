@@ -3,6 +3,7 @@
 // engine state. Port machinery, not a DM type.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,17 +22,21 @@ namespace Anomaly.Core.Tg;
 /// It also holds the atoms whose contents list DM code wrote since the last <see cref="Sync"/> (Builtin/atom.builtin.cs:
 /// IDmListOwner), whose edits Sync applies.
 /// </para>
+/// <para>
+/// A level of open space (<see cref="Open"/>) gets no turfs when the map grows: MapGrid.Open.cs keeps only those of its tiles that
+/// something needs.
+/// </para>
 /// </summary>
-internal sealed class MapGrid
+internal sealed partial class MapGrid
 {
     private readonly World _world;
     private readonly DmWorldState _state;
 
-    // The size the grid has built and its cells, index (z - 1) * maxx * maxy + (y - 1) * maxx + (x - 1).
-    private int _maxx;
-    private int _maxy;
-    private int _maxz;
-    private turf[] _cells = Array.Empty<turf>();
+    // Which cells the grid keeps (the size it has built, the levels of open space) and their turfs; _fields is the part of _cells
+    // that holds the levels whose turfs are all there.
+    private MapCells _map = new MapCells(0, 0, 0);
+    private Cells<turf> _cells = new Cells<turf>(new MapCells(0, 0, 0));
+    private turf[] _fields = Array.Empty<turf>();
 
     // The world.area instance that holds the turfs of a grown map.
     private area _default_area;
@@ -78,11 +83,11 @@ internal sealed class MapGrid
     }
 
     /// <summary>The width, height and depth the grid has built (the world's maxx, maxy and maxz once attached).</summary>
-    internal int maxx => _maxx;
+    internal int maxx => _map.Width;
 
-    internal int maxy => _maxy;
+    internal int maxy => _map.Height;
 
-    internal int maxz => _maxz;
+    internal int maxz => _map.Levels;
 
     /// <summary>
     /// Creates the turfs of cells that the world's size has and the grid has not built yet (a size set before the grid
@@ -94,8 +99,8 @@ internal sealed class MapGrid
         int nx = Dim(_state.maxx);
         int ny = Dim(_state.maxy);
         int nz = Dim(_state.maxz);
-        if (nx > _maxx || ny > _maxy || nz > _maxz)
-            Grow(Math.Max(nx, _maxx), Math.Max(ny, _maxy), Math.Max(nz, _maxz));
+        if (nx > maxx || ny > maxy || nz > maxz)
+            Grow(Math.Max(nx, maxx), Math.Max(ny, maxy), Math.Max(nz, maxz));
         return this;
     }
 
@@ -106,7 +111,7 @@ internal sealed class MapGrid
         int nx = Dim(_state.maxx);
         int ny = Dim(_state.maxy);
         int nz = Dim(_state.maxz);
-        if (nx < _maxx || ny < _maxy || nz < _maxz)
+        if (nx < maxx || ny < maxy || nz < maxz)
         {
             // PORT: BYOND drops the turfs of a shrunk map; tg never shrinks it (scope R4), so the port refuses: the size
             // goes back (a direct write of the fields calls nothing) and the assignment is a runtime error.
@@ -114,7 +119,7 @@ internal sealed class MapGrid
             _state.maxy = old_maxy;
             _state.maxz = old_maxz;
             throw new DmRuntimeException(Dm.text("the map cannot shrink: world.maxx, maxy, maxz [], [], [] cannot become [], [], []",
-                _maxx, _maxy, _maxz, nx, ny, nz));
+                maxx, maxy, maxz, nx, ny, nz));
         }
         Grow(nx, ny, nz);
     }
@@ -122,28 +127,26 @@ internal sealed class MapGrid
     // BYOND map sizes are whole numbers of turfs.
     private static int Dim(float size) => size >= 1 && float.IsFinite(size) ? (int)MathF.Floor(size) : 0;
 
-    private int Index(int x, int y, int z) => (z - 1) * _maxx * _maxy + (y - 1) * _maxx + (x - 1);
-
-    // Grows the grid to (nx, ny, nz) and fills every new cell with a world.turf in world.area, x fastest, then y, then z.
+    // Grows the grid to (nx, ny, nz) and fills every new cell with a world.turf in world.area, x fastest, then y, then z. A new level of
+    // open space gets only its field, if it has one.
     private void Grow(int nx, int ny, int nz)
     {
-        int ox = _maxx;
-        int oy = _maxy;
-        int oz = _maxz;
-        if (nx == ox && ny == oy && nz == oz) return;
-        var cells = new turf[checked(nx * ny * nz)];
-        for (int z = 1; z <= oz; z++)
-        {
-            for (int y = 1; y <= oy; y++)
+        MapCells old = _map;
+        if (nx == old.Width && ny == old.Height && nz == old.Levels) return;
+        turf[] before = _fields;
+        MapCells map = old.Grown(nx, ny, nz, _grids);
+        var fields = new turf[checked(nx * ny * map.Fields)];
+        if (nx == old.Width && ny == old.Height)
+            Array.Copy(before, fields, before.Length);
+        else
+            for (int i = 0; i < before.Length; i++)
             {
-                for (int x = 1; x <= ox; x++)
-                    cells[(z - 1) * nx * ny + (y - 1) * nx + (x - 1)] = _cells[Index(x, y, z)];
+                (int x, int y, int z) = old.At(i);
+                fields[map.IndexOf(x, y, z)] = before[i];
             }
-        }
-        _cells = cells;
-        _maxx = nx;
-        _maxy = ny;
-        _maxz = nz;
+        _map = map;
+        _fields = fields;
+        _cells.ReplaceFields(fields);
 
         _growing++;
         try
@@ -152,11 +155,12 @@ internal sealed class MapGrid
             Type turf_type = null;
             for (int z = 1; z <= nz; z++)
             {
+                if (!map.HasField(z)) continue;
                 for (int y = 1; y <= ny; y++)
                 {
                     for (int x = 1; x <= nx; x++)
                     {
-                        if (x <= ox && y <= oy && z <= oz) continue;
+                        if (x <= old.Width && y <= old.Height && z <= old.Levels || TakeIntoField(old, x, y, z)) continue;
                         into ??= DefaultArea();
                         turf_type ??= TurfType();
                         CreateTurf(turf_type, x, y, z, into);
@@ -199,10 +203,12 @@ internal sealed class MapGrid
         return _default_area = (area)Dm.@new(type);
     }
 
-    // Creates the turf of one new cell. The turf takes the cell in its placement, before its New (TakeSlot).
-    private void CreateTurf(Type turf_type, int x, int y, int z, area into)
+    // Creates the turf of one new cell. The turf takes the cell in its placement, before its New (TakeSlot). In open space `keep` says
+    // that the tile is made for good.
+    private void CreateTurf(Type turf_type, int x, int y, int z, area into, bool keep = false)
     {
         _slot_set = true;
+        _slot_keep = keep;
         _slot_x = x;
         _slot_y = y;
         _slot_z = z;
@@ -241,7 +247,14 @@ internal sealed class MapGrid
     internal void Place(turf t, int x, int y, int z, area into)
     {
         t.dm_set_grid_coords(x, y, z);
-        _cells[Index(x, y, z)] = t;
+        int index = _map.IndexOf(x, y, z);
+        if (index < 0 || index >= MapCells.FirstOfBlocks)
+        {
+            PlaceInSpace(t, index, into);
+            return;
+        }
+        _fields[index] = t;
+        t.dm_in_space = AtOpenEdge(x, y, z);
         if (into != null) t.dm_set_loc(into);
     }
 
@@ -261,13 +274,34 @@ internal sealed class MapGrid
         int y = old.dm_grid_y;
         int z = old.dm_grid_z;
         replacement.dm_set_grid_coords(x, y, z);
-        _cells[Index(x, y, z)] = replacement;
+        int index = _map.IndexOf(x, y, z);
+        if (index >= 0)
+            _cells[index] = replacement;
+        else
+            _made[Key(x, y, z)] = replacement;
         old.dm_set_grid_coords(0, 0, 0);
         // TURF-IDENTITY: the old reference names the cell's turf from now on (turf.dm_identity), whatever replaced it: ChangeTurf,
         // its CHANGETURF_SKIP's bare new (spawn_rivers), a map generator's or the map reader's new
         old.dm_replaced_by = replacement;
+        bool alone = old.dm_alone;
         if (old.dm_loc_raw is area holder)
-            holder.dm_swap_held(old, replacement);
+        {
+            if (alone)
+            {
+                replacement.dm_set_loc_alone(holder);
+                old.dm_set_loc_alone(null);
+                _idle.Enqueue((replacement, _world.Time + IdleTime, false));
+            }
+            else
+            {
+                holder.dm_swap_held(old, replacement);
+            }
+        }
+        if (old.dm_in_space)
+        {
+            (replacement.dm_in_space, replacement.dm_alone) = (true, alone);
+            Touch(replacement);
+        }
         old.dm_move_contents_to(replacement);
         if (old.dm_id != 0 && _world.Objects.TryGet(old.dm_id, out object found) && ReferenceEquals(found, old))
         {
@@ -287,10 +321,12 @@ internal sealed class MapGrid
         return TurfAt((int)MathF.Floor(x), (int)MathF.Floor(y), (int)MathF.Floor(z));
     }
 
+    /// <summary>The turf of the cell if there is one: null outside the map, and in open space where nothing needed a tile yet (<see cref="Make(int, int, int)"/>, <see cref="Ask"/>).</summary>
     internal turf TurfAt(int x, int y, int z)
     {
-        if (x < 1 || y < 1 || z < 1 || x > _maxx || y > _maxy || z > _maxz) return null;
-        return _cells[Index(x, y, z)];
+        int index = _map.IndexOf(x, y, z);
+        if ((uint)index < (uint)_fields.Length) return _fields[index];
+        return index >= 0 ? _cells[index] : _made.Count == 0 ? null : _made.GetValueOrDefault(Key(x, y, z));
     }
 
     /// <summary>
@@ -303,7 +339,7 @@ internal sealed class MapGrid
         Sync();
         turf on = thing switch
         {
-            turf t => t,
+            turf t => t.dm_dropped ? Back(t) : t, // (who names a place that was dropped wants it back)
             area a => a.dm_lowest_turf(),
             atom m => OutermostTurf(m),
             _ => null,

@@ -73,16 +73,24 @@ public class ScopeZoomTests
         => Assert.Equal(reach, ScopeZoom.Reach(zoom), 3);
 
     [Theory]
-    [InlineData(40, 1f, 16f, 40f)] // the far fog, unzoomed: 16 to 40 tiles
-    [InlineData(40, 2f, 32f, 80f)] // a 2x scope doubles both
-    [InlineData(24, 1.2f, 10.8f, 28.8f)] // the medium fog (9 to 24 tiles) under farsight
-    [InlineData(16, 4f, 15f, 40f)] // the near fog through binoculars: 2.5 times (the cap)
-    [InlineData(0, 2f, 0f, 0f)] // the fog off stays off
+    [InlineData(40, 1f, 32f, 80f)] // the far fog, unzoomed: 16 to 40 tiles
+    [InlineData(40, 2f, 64f, 160f)] // a 2x scope doubles both
+    [InlineData(24, 1.2f, 21.6f, 57.6f)] // the medium fog (9 to 24 tiles) under farsight
+    [InlineData(16, 4f, 30f, 80f)] // the near fog through binoculars: 2.5 times (the cap)
     public void The_dark_distance_fog_draws_back_by_the_reach(int fogTiles, float zoom, float start, float end)
     {
-        (float s, float e) = ScopeZoom.FogTiles(fogTiles, zoom);
+        (float s, float e, float share) = ScopeZoom.Fog(fogTiles, ScopeZoom.Reach(zoom), 100f, 1f);
         Assert.Equal(start, s, 2);
         Assert.Equal(end, e, 2);
+        Assert.Equal(1f, share); // in the open too: it was chosen
+    }
+
+    [Fact]
+    public void Without_a_fog_only_the_end_of_what_is_drawn_fades_and_nothing_in_open_space()
+    {
+        Assert.Equal((90f, 100f, 1f), ScopeZoom.Fog(0, 1f, 100f, 0f));
+        Assert.Equal((90f, 100f, 0.75f), ScopeZoom.Fog(0, 2f, 100f, 0.25f));
+        Assert.Equal(0f, ScopeZoom.Fog(0, 1f, 100f, 1f).Share);
     }
 
     [Fact]
@@ -96,11 +104,11 @@ public class ScopeZoomTests
         for (int frame = 0; frame < 30; frame++)
         {
             zoom = ScopeZoom.Approach(zoom, 4f, 1f / 60f);
-            float end = ScopeZoom.FogTiles(40, zoom).End;
-            Assert.InRange(end, previous, 100f);
+            float end = ScopeZoom.Fog(40, ScopeZoom.Reach(zoom), 100f, 0f).End;
+            Assert.InRange(end, previous, 200f);
             previous = end;
         }
-        Assert.Equal(100f, previous, 1);
+        Assert.Equal(200f, previous, 1);
     }
 
     [Theory]

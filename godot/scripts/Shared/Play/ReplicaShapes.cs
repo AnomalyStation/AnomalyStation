@@ -40,7 +40,7 @@ public static class ReplicaShapes
     public static ModelPose.Surroundings Around(ReplicaWorld replica, Func<PlanEntity, ModelEntry, int, bool> deckLinked) => new()
     {
         LevelAbove = z => replica.IsLinkedBelow(z + 1),
-        OpenAbove = (x, y, z) => replica.IsLinkedBelow(z + 1) && TurfStyle.Classify(replica.TurfTypeAt(x, y, z + 1)) == TurfKind.Void,
+        OpenAbove = (x, y, z) => replica.IsLinkedBelow(z + 1) && TurfStyle.Classify(replica.TurfTypeAt(x, y, z + 1)) == TurfKind.Void && !replica.CeilingAt(x, y, z).Exists,
         DeckLinked = deckLinked,
         SunTilt = AtomShapes.SunTilt,
     };

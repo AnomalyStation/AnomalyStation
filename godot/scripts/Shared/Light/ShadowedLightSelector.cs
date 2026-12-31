@@ -19,7 +19,7 @@ public static class ShadowedLightSelector
     /// D302: the group of burning tiles a hotspot at this tile lights with: one lamp for each three by three tiles of the map.
     /// shortcut: a group ignores walls, so a fire across a wall may light only its own side's neighbours; split groups by room if a play test shows it.
     /// </summary>
-    public static long FireGroup(int x, int y) => ((long)(x / 3) << 32) | (uint)(y / 3);
+    public static long FireGroup(int x, int y) => ((long)Math.Floor(x / 3.0) << 32) | (uint)(int)Math.Floor(y / 3.0);
 
     /// <summary>
     /// The best <paramref name="budget"/> candidates by distance to the camera tile (<paramref name="camX"/>, <paramref name="camY"/>)
@@ -70,7 +70,7 @@ public static class ShadowedLightSelector
             int ty = (int)MathF.Round(y0 + dy * t);
             if (tx == endX && ty == endY)
                 return true;
-            if (tx >= 1 && ty >= 1 && tx <= cells.MaxX && ty <= cells.MaxY && cells.IsOpaque(tx, ty, z))
+            if (cells.Holds(tx, ty, z) && cells.IsOpaque(tx, ty, z))
                 return false;
         }
 

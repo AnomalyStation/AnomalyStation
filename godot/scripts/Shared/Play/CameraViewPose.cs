@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Linq;
 using Anomaly.Protocol;
 
 namespace Anomaly.Client.Shared;
@@ -44,6 +45,8 @@ public static class CameraViewPose
     /// <summary>The lowest and the highest level joined to level <paramref name="z"/>.</summary>
     public static (int Low, int High) StackOf(int z, MapGrid map)
     {
+        if (map.Cells.GridOf(z) is { } grid)
+            return (grid.Low, grid.High);
         int low = z, high = z;
         while (map.LinkedBelowLevels.Contains(low))
             low--;
@@ -63,11 +66,15 @@ public static class CameraViewPose
         if (map == null || eye.Z < 1 || eye.Z > map.Levels)
             return cells;
         var (low, high) = StackOf(eye.Z, map);
-        for (int z = low; z <= high; z++)
+        foreach (int z in chunks.Keys.Select(chunk => chunk.Z).Distinct()) // (of the thousands of levels of open space, those the net covers)
+        {
+            if (z < low || z > high)
+                continue;
             for (int y = Math.Max(1, eye.Y - EyeReach); y <= Math.Min(map.Height, eye.Y + EyeReach); y++)
                 for (int x = Math.Max(1, eye.X - EyeReach); x <= Math.Min(map.Width, eye.X + EyeReach); x++)
                     if (chunks.ContainsKey((ReplicaWorld.ChunkCoord(x), ReplicaWorld.ChunkCoord(y), z)) && !obscured(x, y, z))
                         cells.Add((x, y, z));
+        }
         return cells;
     }
 

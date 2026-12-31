@@ -67,7 +67,7 @@ public class ProtocolV133Tests
         MotionState there = MotionState.AtTile(5, 5, 1);
         foreach (OwnBlock bad in new[]
                  {
-                     Own(new TakenThing(7, there, 0, 5, false, false)), Own(new TakenThing(7, there, 0, 0, false, true)), Own(new TakenThing(7, there with { X = 5 }, 0, 0, false, false)),
+                     Own(new TakenThing(7, there, 0, 5, false, false)), Own(new TakenThing(7, there, 0, 0, false, true)), Own(new TakenThing(7, there with { X = Limits.MinPosSubunits - 1 }, 0, 0, false, false)),
                      Own(new TakenThing(7, there, 0, 0, false, false), new TakenThing(7, there, 0, 0, false, false)),
                      Own(Enumerable.Range(1, Limits.MaxTakenThings + 1).Select(i => new TakenThing(i, there, 0, 0, false, false)).ToArray()),
                  })
@@ -129,7 +129,7 @@ public class ProtocolV133Tests
         Assert.False(crate.HasPos);
 
         // bolted down it is the tile's again, back in the middle it has no place, and gone it is in nobody's way
-        replica.Apply(Msg.Delta(12, changed: [new EntityChange { Id = 20, Mask = NetField.X | NetField.Pos | NetField.Yaw, X = 7 }]));
+        replica.Apply(Msg.Delta(12, changed: [new EntityChange { Id = 20, Mask = NetField.X | NetField.Pos | NetField.Yaw, X = 7, PosX = EntityChange.NoPlace, PosY = EntityChange.NoPlace }]));
         Assert.Equal((false, 7 * 256), (crate.State.HasPos, crate.State.PosX));
         Assert.Equal(-60, replica.ShapeAt(7, 5, 1).Boxes[0].West);
         replica.Apply(Msg.Delta(13, changed: [new EntityChange { Id = 20, Mask = NetField.Loose }]));

@@ -129,7 +129,7 @@ public sealed partial class ReplicaWorld
             // Version 35 (DV114): an override image (BYOND's image.override) may draw nothing; it replaces the picture of the entity it hangs on.
             AppearanceEntry look = default;
             bool hasLook = !image.Appearance.IsNone && TryGetAppearance(image.Appearance, out look);
-            if ((image.TurfX == 0 && image.AttachedTo == 0) || (!hasLook && !image.Override))
+            if ((!image.OnTurf && image.AttachedTo == 0) || (!hasLook && !image.Override))
                 continue;
             string state = hasLook ? ResolveString(look.IconState) : null;
             if (state != null && state.StartsWith(ProgressBarStatePrefix, StringComparison.Ordinal))
@@ -138,7 +138,7 @@ public sealed partial class ReplicaWorld
             {
                 Appearance = image.Appearance,
                 IsVisual = true,
-                VisHost = image.TurfX == 0 ? image.AttachedTo : 0,
+                VisHost = image.OnTurf ? 0 : image.AttachedTo,
             };
             var entity = new ReplicaEntity(this, "/image", visual, _tick) { IsOverride = image.Override };
             _imageVisuals[image.Id] = entity;

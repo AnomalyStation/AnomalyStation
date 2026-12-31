@@ -154,7 +154,7 @@ public static partial class MinimapSeam
             {
                 if (blips.Count >= max)
                     return blips;
-                if (blip.track_target is not atom target || TurfOf(target) is not turf at || (int)at.z != z)
+                if (blip.track_target is not atom target || TurfOf(target) is not turf at || OpenSpace.Deck(world, (int)at.z) != z)
                     continue;
                 string icon = blip.icon is DmResource resource ? resource.Path : blip.icon as string;
                 blips.Add(new MinimapBlipView((int)at.x, (int)at.y, icon ?? "", blip.icon_state ?? "", Dm.truthy(blip.large), target.name ?? ""));

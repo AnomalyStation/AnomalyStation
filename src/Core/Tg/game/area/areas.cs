@@ -477,7 +477,7 @@ public partial class area : atom
         if (Dm.lt(length(turfs_by_zlevel), zlevel))
             return Dm.list();
 
-        return turfs_by_zlevel[zlevel];
+        return turfs_by_zlevel[zlevel] as DmList ?? Dm.list(); // (no list yet: a level of open space, OpenSpace.ListEachLevel)
     }
 
 
@@ -502,7 +502,8 @@ public partial class area : atom
         // We only actually add to contained turfs after large changes (Also the management subsystem)
         // Do your damndest to keep turfs out of /area/space as a stepping stone
         // That sucker gets HUGE and will make this take actual seconds
-        if (Dm.le(zlevel_to_clean, length(turfs_by_zlevel)) && Dm.le(zlevel_to_clean, length(turfs_to_uncontain_by_zlevel)))
+        // (nothing to take out of a level of open space without lists: OpenSpace.ListEachLevel)
+        if (Dm.le(zlevel_to_clean, length(turfs_by_zlevel)) && Dm.le(zlevel_to_clean, length(turfs_to_uncontain_by_zlevel)) && Dm.truthy(length(turfs_to_uncontain_by_zlevel[zlevel_to_clean])))
             Dm.remove_at(turfs_by_zlevel, zlevel_to_clean, turfs_to_uncontain_by_zlevel[zlevel_to_clean]);
 
         if (!Dm.truthy(_autoclean)) // Removes empty lists from the end of this list
@@ -532,7 +533,7 @@ public partial class area : atom
     // tg: code/game/area/areas.dm:354
     public virtual void cannonize_contained_turfs()
     {
-        for (float area_zlevel = 1, area_zlevel__end = length(turfs_to_uncontain_by_zlevel); area_zlevel <= area_zlevel__end; area_zlevel++)
+        for (float area_zlevel = Dm.next_filled(turfs_to_uncontain_by_zlevel, 1); area_zlevel != 0; area_zlevel = Dm.next_filled(turfs_to_uncontain_by_zlevel, area_zlevel + 1))
             cannonize_contained_turfs_by_zlevel(area_zlevel, _autoclean: FALSE);
 
         turfs_to_uncontain_by_zlevel = Dm.list();
@@ -543,7 +544,7 @@ public partial class area : atom
     // tg: code/game/area/areas.dm:362
     public virtual object has_contained_turfs()
     {
-        for (float area_zlevel = 1, area_zlevel__end = length(turfs_by_zlevel); area_zlevel <= area_zlevel__end; area_zlevel++)
+        for (float area_zlevel = Dm.next_filled(turfs_by_zlevel, 1); area_zlevel != 0; area_zlevel = Dm.next_filled(turfs_by_zlevel, area_zlevel + 1))
         {
             if (length(turfs_to_uncontain_by_zlevel) >= area_zlevel)
             {

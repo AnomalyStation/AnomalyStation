@@ -32,20 +32,6 @@ public static class DoorCellLight
         => cells.IsOpaque(x, y, z) ? (byte)(Code(true, Face(cells, x, y, z, doorFace)) * 127) : (byte)0;
 
     /// <summary>
-    /// Fills <paramref name="texels"/> (one byte per tile, (maxX + 1) x (maxY + 1), texel (x, y) = tile (x, y), row by row) for level <paramref name="z"/>:
-    /// the cell's <see cref="Texel"/>.
-    /// </summary>
-    public static void Fill(byte[] texels, ILightCells cells, int z, Func<int, int, int, byte> doorFace)
-    {
-        int w = cells.MaxX + 1;
-        Array.Clear(texels);
-        for (int y = 1; y <= cells.MaxY; y++)
-            for (int x = 1; x <= cells.MaxX; x++)
-                if (cells.IsOpaque(x, y, z))
-                    texels[y * w + x] = Texel(cells, x, y, z, doorFace);
-    }
-
-    /// <summary>
     /// The plane of an opaque cell: its door's; none for a wall; for a cell opaque by a thing in it (plastic flaps in a wall's gap, a shut curtain,
     /// smoke) the one a door there would take from its neighbours (<see cref="DoorAxis.Near"/>, NORTH when they do not say). Without it a lamp
     /// behind such a cell shone through it: its picture casts next to no shadow, and the lamp is drawn whenever it is among the shadowed ones.

@@ -52,7 +52,7 @@ public partial class datum_proximity_monitor_advanced_turret_tracking : datum_pr
     internal override void dm_add_levels(DmList turfs, turf center)
     {
         float range = Dm.num(current_range);
-        Distances.AddLevels(World.Current, turfs, center, range, Distances.LevelsWithin(World.Current, (int)center.z, range + Distances.Half));
+        Distances.AddLevels(World.Current, turfs, center, range, Distances.LevelsWithin(World.Current, (int)center.z, range + Distances.Half), all: true);
     }
 
     // tg: code/datums/proximity_monitor/fields/turret_tracking.dm:28

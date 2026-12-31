@@ -5,7 +5,7 @@ namespace Anomaly.Client.Shared.Light;
 // (Starfield) from below, on the cells nothing covers. It stands in for tg's starlight cells (and for six directional lights, which it
 // equals for unshadowed light at no per-light cost); the sun is a Godot light of its own.
 
-/// <summary>The colours of the light of space and the per-cell mask of where it reaches.</summary>
+/// <summary>The colours of the light of space; it reaches the tiles that are open to the sky (<see cref="ILightCells.SkyOver"/>).</summary>
 public static class SkyLight
 {
     /// <summary>tg's <c>COLOR_STARLIGHT</c> (#8589fa).</summary>
@@ -36,17 +36,4 @@ public static class SkyLight
     public const float AshUp = 0.3f, AshSide = 0.2f;
 
     private static (float, float, float) Scale((float R, float G, float B) c, float k) => (c.R * k, c.G * k, c.B * k);
-
-    /// <summary>A cell's mask byte: 255 where it is open to the sky (<see cref="ILightCells.IsOpenToSky"/>), else 0.</summary>
-    public static byte At(ILightCells cells, int x, int y, int z) => cells.IsOpenToSky(x, y, z) ? (byte)255 : (byte)0;
-
-    /// <summary>Fills <paramref name="texels"/> (<c>(MaxX + 1) * (MaxY + 1)</c> bytes, texel (x, y) is tile (x, y)) with level <paramref name="z"/>'s mask.</summary>
-    public static void Fill(byte[] texels, ILightCells cells, int z)
-    {
-        int w = cells.MaxX + 1;
-        Array.Clear(texels);
-        for (int y = 1; y <= cells.MaxY; y++)
-            for (int x = 1; x <= cells.MaxX; x++)
-                texels[y * w + x] = At(cells, x, y, z);
-    }
 }

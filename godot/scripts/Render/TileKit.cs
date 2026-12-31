@@ -26,7 +26,7 @@ public sealed class TileKit
     private readonly Dictionary<long, (int Page, int Layer)> _layers = new();
     private readonly Dictionary<(string Picture, int Page), int> _sideLayers = new();
     private readonly List<ShaderMaterial> _materials = new();
-    private readonly List<int> _uploaded = new(); // the layers of each page that its Texture2DArray has
+    private readonly List<PageTextures> _uploaded = new(); // each page as the graphics card has it
     private readonly Dictionary<string, Variant> _parameters = new();
     private readonly Dictionary<(int Page, int Layer), int> _groups = new();
     private readonly Dictionary<(int Page, int Layer), Image> _emissions = new(); // the layers whose picture has an emission mask (tg's emissive overlays), beside the picture's layer
@@ -142,7 +142,7 @@ public sealed class TileKit
         Image image = AppearanceTextures.ToImage(square);
         image.GenerateMipmaps();
         // Side pictures are few (a wall type's junctions that show): a page that is full still takes them (the engine's limit is 2048 layers, the page's own 1800 leaves room)
-        if (_pages[page].Count >= 2040)
+        if (_pages[page].Count >= MostLayers)
             return -1;
         _pages[page].Add(image);
         TexturedLayers++;
@@ -338,76 +338,96 @@ public sealed class TileKit
     }
 
     /// <summary>
-    /// Makes the Texture2DArrays and the materials once every tile has asked for its layer; called again after the map changed
-    /// (a turf replaced after the join), it remakes only the pages that gained layers, and a page's material stays the same.
+    /// Makes the Texture2DArrays and the materials once every tile has asked for its layer; called again after the map changed (a turf replaced after the join): the new
+    /// pictures go into the spare layers of their page, and a page's material stays the same.
     /// </summary>
     public void Finish()
     {
-        Shader shader = null;
         for (int i = 0; i < _pages.Count; i++)
         {
-            if (i < _materials.Count && _uploaded[i] == _pages[i].Count)
-                continue;
-            var array = new Texture2DArray();
-            var images = new Godot.Collections.Array<Image>();
-            foreach (Image image in _pages[i])
-                images.Add(image);
-            if (images.Count == 0)
-                images.Add(AppearanceTextures.ToImage(Raster.Solid(Side, Side, 0xFF00FFFF)));
-            Error error = array.CreateFromImages(images);
-            if (error != Error.Ok)
-                GD.PushError($"[anomaly] tile kit: Texture2DArray page {i} failed: {error}");
             if (i == _materials.Count)
             {
-                shader ??= GD.Load<Shader>("res://shaders/turf_kit.gdshader");
-                var material = new ShaderMaterial { Shader = shader };
+                var material = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/turf_kit.gdshader") };
                 foreach (KeyValuePair<string, Variant> parameter in _parameters)
                     material.SetShaderParameter(parameter.Key, parameter.Value);
                 _materials.Add(material);
-                _uploaded.Add(0);
+                _uploaded.Add(new PageTextures());
             }
-            _materials[i].SetShaderParameter("pictures", array);
-            if (_glassMaterials.TryGetValue(i, out var glassMaterial)) glassMaterial.SetShaderParameter("pictures", array);
-            _uploaded[i] = _pages[i].Count;
-            SetEmissionMasks(i);
+            List<Image> images = _pages[i];
+            PageTextures page = _uploaded[i];
+            if (page.Pictures != null && page.Filled == images.Count)
+                continue;
+            if (page.Pictures == null || images.Count > page.Room)
+            {
+                page.Room = Math.Max(images.Count, Math.Min(images.Count + SpareLayers, MostLayers));
+                page.Pictures = ArrayOf(page.Room, 0xFF00FFFF, images.Select((image, layer) => (layer, image)));
+                page.Masks = null; // (it has as many layers)
+                SetTexture(i, "pictures", page.Pictures);
+            }
+            else
+                for (int layer = page.Filled; layer < images.Count; layer++)
+                    page.Pictures.UpdateLayer(images[layer], layer);
+            SetEmissionMasks(i, page);
+            page.Filled = images.Count;
         }
     }
 
-    // The page's emission masks: one layer per picture, black where nothing glows; the shaders skip the array when no layer of the page has a mask.
-    private void SetEmissionMasks(int page)
+    // A page's textures. A picture that comes during the round (a wall built in a shape that the map had none of) takes one of the spare layers: the whole array made again took
+    // 30 ms of a frame.
+    private sealed class PageTextures
     {
-        var masked = new List<Image>(_pages[page].Count);
-        bool any = false;
-        for (int layer = 0; layer < _pages[page].Count; layer++)
-        {
-            if (_emissions.TryGetValue((page, layer), out Image mask))
-            {
-                any = true;
-                masked.Add(mask);
-            }
-            else
-            {
-                masked.Add(AppearanceTextures.ToImage(Raster.Solid(Side, Side, 0x000000FF)));
-            }
-        }
-        if (!any)
-            return;
-        foreach (Image image in masked)
-            if (image.GetMipmapCount() == 0)
-                image.GenerateMipmaps();
+        public Texture2DArray Pictures, Masks;
+        public int Room, Filled;
+    }
+
+    private const int SpareLayers = 128, MostLayers = 2040;
+
+    // An array of so many layers: the pictures in theirs, a plain colour in the others.
+    private static Texture2DArray ArrayOf(int layers, uint rest, IEnumerable<(int Layer, Image Picture)> pictures)
+    {
+        Image plain = AppearanceTextures.ToImage(Raster.Solid(Side, Side, rest));
+        plain.GenerateMipmaps();
+        var images = new Image[layers];
+        Array.Fill(images, plain);
+        foreach ((int layer, Image picture) in pictures)
+            images[layer] = picture;
         var array = new Texture2DArray();
-        var images = new Godot.Collections.Array<Image>();
-        foreach (Image image in masked)
-            images.Add(image);
-        if (array.CreateFromImages(images) != Error.Ok)
-            return;
-        _materials[page].SetShaderParameter("anomaly_emission_masks", array);
-        _materials[page].SetShaderParameter("anomaly_masked", true);
-        if (_glassMaterials.TryGetValue(page, out var glassMaterial))
+        Error error = array.CreateFromImages(new Godot.Collections.Array<Image>(images));
+        if (error != Error.Ok)
+            GD.PushError($"[anomaly] tile kit: a Texture2DArray of {layers} layers failed: {error}");
+        return array;
+    }
+
+    // The page's emission masks: one layer per picture, black where nothing glows; the shaders skip the array when no layer of the page has a mask.
+    private void SetEmissionMasks(int number, PageTextures page)
+    {
+        var masks = new List<(int Layer, Image Mask)>();
+        for (int layer = page.Masks == null ? 0 : page.Filled; layer < _pages[number].Count; layer++)
         {
-            glassMaterial.SetShaderParameter("anomaly_emission_masks", array);
-            glassMaterial.SetShaderParameter("anomaly_masked", true);
+            if (!_emissions.TryGetValue((number, layer), out Image mask))
+                continue;
+            if (mask.GetMipmapCount() == 0)
+                mask.GenerateMipmaps();
+            masks.Add((layer, mask));
         }
+        if (masks.Count == 0)
+            return;
+        if (page.Masks != null)
+        {
+            foreach ((int layer, Image mask) in masks)
+                page.Masks.UpdateLayer(mask, layer);
+            return;
+        }
+        page.Masks = ArrayOf(page.Room, 0x000000FF, masks);
+        SetTexture(number, "anomaly_emission_masks", page.Masks);
+        SetTexture(number, "anomaly_masked", true);
+    }
+
+    private void SetTexture(int page, string name, Variant value)
+    {
+        _materials[page].SetShaderParameter(name, value);
+        if (_glassMaterials.TryGetValue(page, out ShaderMaterial glass))
+            glass.SetShaderParameter(name, value);
     }
 
     /// <summary>The material of a page (after <see cref="Finish"/>).</summary>

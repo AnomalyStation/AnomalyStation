@@ -1211,7 +1211,7 @@ public partial class datum_objective_destroy : datum_objective
     public override object check_completion()
     {
         if (target?.current != null)
-            return Dm.num(target.current.stat == DEAD || target.current.z > 6 || !Dm.truthy(target.current.ckey)); //Borgs/brains/AIs count as dead for traitor objectives.
+            return Dm.num(target.current.stat == DEAD || OpenSpace.Number(target.current.z) > 6 || !Dm.truthy(target.current.ckey)); //Borgs/brains/AIs count as dead for traitor objectives.
         return TRUE;
     }
 

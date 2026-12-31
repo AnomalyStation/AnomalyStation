@@ -173,7 +173,7 @@ public static class ProtocolVersion
     /// Version 86 (DV503): the context hint action <see cref="ContextHintAction.Extra"/> and the <see cref="ActionKind.ContextPick"/> it sends, the
     /// radial's own entries that are no click (the table's Flip, which the right click no longer does).
     /// Version 87 (D336, the map editor's ME7; MessagesV87.cs): MapGrid ends with the map's own sky and sun (<see cref="MapLook"/>), when its
-    /// map json sets them; and a world has up to 80 levels (<see cref="Limits.MaxMapLevels"/>, 16 before), a map's own 64 and the levels a round adds.
+    /// map json sets them; and a world has up to 80 levels (<see cref="Limits.MaxMapFields"/>, 16 before), a map's own 64 and the levels a round adds.
     /// Version 88 (DV527): a <see cref="ShotAim"/> ends with the render tick the client drew the world at (<see cref="ShotAim.Seen"/>), so the
     /// server tests an aimed shot against the others where the shooter saw them (lag compensation).
     /// Version 89 (DV534): the own motion parameters end with a handhold flags byte (<c>HaltsAtHandhold</c>, <c>SteersByHandhold</c>): the client
@@ -330,7 +330,11 @@ public static class ProtocolVersion
     /// Version 143 (docs/ai/specs/protocol.md section 147; no new bytes): the solidity bits of the map (<see cref="MapGrid.SolidBits"/>) are without the loose things.
     /// Version 144 (docs/ai/specs/protocol.md section 148; no new messages): a click's aim says how far the point under the crosshair is (<see cref="ShotAim.Far"/>), and GunSight
     /// whether the gun's shots fly through glass, for the shots of held guns that start at the gun.
-    public const ushort Current = 144;
+    /// Version 145 (docs/ai/specs/protocol.md section 149; MessagesV145.cs): open space. Levels may go on past the 255 x 255 tiles that are stored whole, below zero too; of what
+    /// lies there <see cref="MapGrid"/> has only the blocks of 16 x 16 tiles in which something is not plain space. A tile without a tile is no longer told as 0, 0.
+    /// Version 147 (docs/ai/specs/protocol.md section 151; MessagesV147.cs): the dev menu's drawing of the blocks the server keeps, <see cref="ActionKind.DevBlockProbe"/> and
+    /// <see cref="DevBlockReport"/>.
+    public const ushort Current = 147;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

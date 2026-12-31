@@ -19,7 +19,7 @@ internal sealed class Openings
     private readonly World _world;
     private readonly MapGrid _grid;
     private readonly CeilingSystem _ceilings;
-    private byte[] _squares = []; // by lower level, row and column: 0 not looked at, 1 all shut, 2 open somewhere
+    private byte[][] _squares = []; // by lower level (null: not looked at), then row and column: 0 not looked at, 1 all shut, 2 open somewhere
     private int _wide, _long, _levels;
 
     private Openings(World world)
@@ -39,31 +39,36 @@ internal sealed class Openings
     internal void Stir(int x, int y, int lower)
     {
         if (lower >= 1 && lower < _levels && x >= 1 && y >= 1 && x <= _wide * Side && y <= _long * Side)
-            _squares[Square((x - 1) / Side, (y - 1) / Side, lower)] = 0;
+        {
+            if (_squares[lower] is { } known)
+                known[(y - 1) / Side * _wide + (x - 1) / Side] = 0;
+        }
     }
-
-    private int Square(int column, int row, int lower) => ((lower - 1) * _long + row) * _wide + column;
 
     /// <summary>Whether one sees from a tile of a level into the level over it: its floor is see-through there and no ceiling that shuts out light hangs under it.</summary>
     internal bool At(int x, int y, int lower)
-        => _grid.TurfAt(x, y, lower + 1) is { } upper && istransparentturf(upper) && (!_ceilings.Initialized || _ceilings.At(x, y, lower).TransmitsLight);
+        => (_grid.IsUnmade(x, y, lower + 1) || _grid.TurfAt(x, y, lower + 1) is { } upper && istransparentturf(upper))
+            && (!_ceilings.Initialized || _ceilings.At(x, y, lower).TransmitsLight);
 
     /// <summary>Whether there may be something open between a level and the one over it within so many tiles of a point; false when there is nothing.</summary>
     internal bool Any(int x, int y, int lower, float reach)
     {
         if (lower < 1 || lower >= _grid.maxz)
             return false;
+        int around = (int)reach + 1;
+        if (_grid.Map.GridOf(lower + 1) != null && (!_grid.Map.HasField(lower + 1) || x <= around || y <= around || x > _grid.maxx - around || y > _grid.maxy - around))
+            return true; // open space beside or in place of the field
         if (_levels != _grid.maxz || _wide != (_grid.maxx + Side - 1) / Side || _long != (_grid.maxy + Side - 1) / Side)
         {
             (_levels, _wide, _long) = (_grid.maxz, (_grid.maxx + Side - 1) / Side, (_grid.maxy + Side - 1) / Side);
-            _squares = new byte[_levels * _wide * _long];
+            _squares = new byte[_levels][];
         }
-        int around = (int)reach + 1;
+        byte[] squares = _squares[lower] ??= new byte[_wide * _long];
         for (int row = Math.Max(y - 1 - around, 0) / Side; row <= Math.Min(y - 1 + around, _grid.maxy - 1) / Side; row++)
         {
             for (int column = Math.Max(x - 1 - around, 0) / Side; column <= Math.Min(x - 1 + around, _grid.maxx - 1) / Side; column++)
             {
-                ref byte known = ref _squares[Square(column, row, lower)];
+                ref byte known = ref squares[row * _wide + column];
                 if (known == 0)
                     known = IsOpen(column, row, lower) ? (byte)2 : (byte)1;
                 if (known == 2)
@@ -98,7 +103,7 @@ internal sealed class Openings
         }
     }
 
-    private bool IsOpaque(int x, int y, int z) => _grid.TurfAt(x, y, z) is not { } tile || tile.directional_opacity == ALL_CARDINALS;
+    private bool IsOpaque(int x, int y, int z) => _grid.Ask(x, y, z) is not { } tile || tile.directional_opacity == ALL_CARDINALS;
 
     /// <summary>
     /// Whether a straight line between two points meets nothing one does not see through: no opaque tile between the first and the last, no floor or ceiling between the levels.
@@ -135,7 +140,10 @@ internal sealed class Openings
                     nextY = (y += stepY) == endY ? never : nextY + 1 / Math.Abs(dy);
             }
             if (crossed != null)
-                crossed.Add(_grid.TurfAt(x, y, z));
+            {
+                if (_grid.TurfAt(x, y, z) is { } tile)
+                    crossed.Add(tile);
+            }
             else if ((x != endX || y != endY || z != to.Z) && IsOpaque(x, y, z))
                 return false;
         }

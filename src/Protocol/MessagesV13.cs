@@ -60,9 +60,9 @@ public readonly record struct SoundEvent
     public bool Positional { get; init; }
 
     /// <summary>The source tile when <see cref="Positional"/>: the listener's turf moved by tg's x (east), z (north) and y / 5 (levels).</summary>
-    public byte X { get; init; }
+    public int X { get; init; }
 
-    public byte Y { get; init; }
+    public int Y { get; init; }
 
     public int Z { get; init; }
 

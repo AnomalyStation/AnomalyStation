@@ -602,7 +602,7 @@ public static partial class GlobalProcs
                 turf._SendSignal(COMSIG_TURF_ADDED_TO_SHUTTLE, Dm.list(turf, mobile_port));
             if (!Dm.truthy(turf.depth_to_find_baseturf(typeof(turf_baseturf_skipover_shuttle))))
                 continue;
-            turf new_ceiling = get_step_multiz(turf, UP) as turf; // check if a ceiling is needed
+            turf new_ceiling = GET_TURF_ABOVE(turf) as turf; // check if a ceiling is needed (tg: get_step_multiz)
             if (new_ceiling != null)
             {
                 // generate ceiling
@@ -671,7 +671,7 @@ public static partial class GlobalProcs
                 turf._SendSignal(COMSIG_TURF_ADDED_TO_SHUTTLE, Dm.list(turf, shuttle));
             if (Dm.truthy(turf.depth_to_find_baseturf(typeof(turf_baseturf_skipover_shuttle))))
             {
-                turf new_ceiling = get_step_multiz(turf, UP) as turf; // check if a ceiling is needed
+                turf new_ceiling = GET_TURF_ABOVE(turf) as turf; // check if a ceiling is needed (tg: get_step_multiz)
                 if (new_ceiling != null)
                 {
                     // generate ceiling

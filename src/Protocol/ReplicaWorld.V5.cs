@@ -6,7 +6,7 @@ namespace Anomaly.Protocol;
 public sealed partial class ReplicaWorld
 {
     private readonly List<string> _gasKinds = new();
-    private readonly Dictionary<int, GasLevel[]> _gasCells = new();
+    private readonly Dictionary<(int X, int Y, int Z), GasLevel[]> _gasCells = new();
     private readonly List<(int X, int Y, int Z)> _gasScratch = new();
     private Action<IReadOnlyList<(int X, int Y, int Z)>> _gasChangedHandlers;
 
@@ -14,18 +14,15 @@ public sealed partial class ReplicaWorld
     public IReadOnlyList<string> GasKinds => _gasKinds;
 
     /// <summary>The gas the cell shows (empty when none or outside the map).</summary>
-    public GasLevel[] GasAt(int x, int y, int z) =>
-        InMap(x, y, z) && _gasCells.TryGetValue(CellIndex(x, y, z), out GasLevel[] gases) ? gases : Array.Empty<GasLevel>();
+    public GasLevel[] GasAt(int x, int y, int z) => _gasCells.TryGetValue((x, y, z), out GasLevel[] gases) ? gases : Array.Empty<GasLevel>();
 
     /// <summary>Every cell that shows gas now.</summary>
     public IEnumerable<(int X, int Y, int Z, GasLevel[] Gases)> GasCells
     {
         get
         {
-            if (_map == null) yield break;
-            int w = _map.Width, h = _map.Height;
-            foreach (KeyValuePair<int, GasLevel[]> cell in _gasCells)
-                yield return (cell.Key % w + 1, cell.Key / w % h + 1, cell.Key / (w * h) + 1, cell.Value);
+            foreach (((int x, int y, int z), GasLevel[] gases) in _gasCells)
+                yield return (x, y, z, gases);
         }
     }
 
@@ -70,9 +67,8 @@ public sealed partial class ReplicaWorld
                 throw Bad("a gas level outside 1.." + Limits.MaxGasLevel);
         }
 
-        int i = CellIndex(c.X, c.Y, c.Z);
-        if (gases.Length == 0) _gasCells.Remove(i);
-        else _gasCells[i] = gases;
+        if (gases.Length == 0) _gasCells.Remove((c.X, c.Y, c.Z));
+        else _gasCells[(c.X, c.Y, c.Z)] = gases;
     }
 
     private void RaiseV5()

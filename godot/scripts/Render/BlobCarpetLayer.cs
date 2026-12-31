@@ -53,7 +53,8 @@ public partial class BlobCarpetLayer : Node3D
     // the cores and nodes it glows round, as last handed to the shader
     private byte[] _cells;
     private Texture2DArray _cellsTexture;
-    private (int W, int H, int Levels) _cellsShape;
+    // the texture's size: tiles each way and levels, wrapping round (powers of two, for the shader)
+    private const int CellsSide = 256, CellsLevels = 16;
     private readonly HashSet<(int X, int Y, int Z)> _cellsChanged = new();
     private bool _cellsDirty, _eyeInside;
     private readonly Vector4[] _glows = new Vector4[MaxGlows];
@@ -623,22 +624,20 @@ public partial class BlobCarpetLayer : Node3D
         return buffer;
     }
 
-    // The jelly's cells of every level (BlobJelly.PackCells) into its texture, one layer a level: all of it when the texture is made, then
-    // only the texels round the cells that changed (BlobJelly.RepackCells), and only the levels written are sent to the GPU (a level of
-    // 255 x 255 tiles is 254 KiB).
+    // The jelly's cells (BlobJelly.PackCells) into its texture, one layer a level: all of it when the texture is made, then only the texels round the cells that
+    // changed (BlobJelly.RepackCells), and only the layers written are sent to the GPU (256 KiB each).
     private void PaintCells()
     {
         if (_replica.Map == null)
             return;
         _cellsDirty = false;
-        int w = _replica.Map.Width, h = _replica.Map.Height, levels = Math.Max(1, _replica.Map.Levels);
-        int bytes = w * h * BlobJelly.TexelBytes;
-        Image Level(int index) => Image.CreateFromData(w, h, false, Image.Format.Rgba8, _cells.AsSpan(index * bytes, bytes).ToArray());
-        if (_cellsTexture == null || _cellsShape != (w, h, levels))
+        const int bytes = CellsSide * CellsSide * BlobJelly.TexelBytes;
+        Image Level(int index) => Image.CreateFromData(CellsSide, CellsSide, false, Image.Format.Rgba8, _cells.AsSpan(index * bytes, bytes).ToArray());
+        if (_cellsTexture == null)
         {
-            _cells = BlobJelly.PackCells(_byCell.Select(kv => KeyValuePair.Create(kv.Key, kv.Value.Look)), w, h, levels, WallAt3, JellyTop, _cells);
+            _cells = BlobJelly.PackCells(_byCell.Select(kv => KeyValuePair.Create(kv.Key, kv.Value.Look)), CellsSide, CellsSide, CellsLevels, WallAt3, JellyTop, _cells);
             var images = new Godot.Collections.Array<Image>();
-            for (int i = 0; i < levels; i++)
+            for (int i = 0; i < CellsLevels; i++)
                 images.Add(Level(i));
             _cellsTexture = new Texture2DArray();
             if (_cellsTexture.CreateFromImages(images) != Error.Ok)
@@ -647,14 +646,16 @@ public partial class BlobCarpetLayer : Node3D
                 _cellsTexture = null;
                 return;
             }
-            _cellsShape = (w, h, levels);
             Set("cells", _cellsTexture);
-            Set("cells_size", new Vector3(w, h, levels));
+            Set("cells_size", new Vector3(CellsSide, CellsSide, CellsLevels));
         }
         else
         {
-            foreach (int z in BlobJelly.RepackCells(_cells, _cellsChanged, (x, y, z) => _byCell.TryGetValue((x, y, z), out Tracked t) ? t.Look : default, w, h, levels, WallAt3, JellyTop))
-                _cellsTexture.UpdateLayer(Level(z - 1), z - 1);
+            foreach (int z in BlobJelly.RepackCells(_cells, _cellsChanged, (x, y, z) => _byCell.TryGetValue((x, y, z), out Tracked t) ? t.Look : default, CellsSide, CellsSide, CellsLevels, WallAt3, JellyTop))
+            {
+                int layer = BlobJelly.LayerOf(z, CellsLevels);
+                _cellsTexture.UpdateLayer(Level(layer), layer);
+            }
         }
         _cellsChanged.Clear();
     }

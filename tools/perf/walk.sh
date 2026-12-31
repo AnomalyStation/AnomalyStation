@@ -8,11 +8,11 @@
 #   tools/perf/walk.sh --optimize               (the client compiles optimized in every build now; the flag is kept for old command lines)
 #   tools/perf/walk.sh --at 45,133              start the walk and fly the bench at another tile (default the centre, 131,127)
 #   GODOT=/path/to/godot-mono tools/perf/walk.sh     the engine binary (default godot-mono on the PATH)
-#   tools/perf/walk.sh --map metastation_tall --tour    no random walk: a fixed teleport every 4 s through 14 tiles, levels 2 and 3 in turn
+#   tools/perf/walk.sh --map metastation_tall --tour    no random walk: a fixed teleport every 4 s through 14 tiles, the station's two levels in turn
 #                                                (the same frames every run, for comparing two builds)
 #   ANOMALY_FRAMEPROBE_MS=15 tools/perf/walk.sh     log every frame over 15 ms (default 50)
 #   GODOT_ARGS="--disable-vsync" tools/perf/walk.sh     the engine's own arguments (before the game's)
-#   tools/perf/walk.sh --map metastation_tall -- "--dev-after=40,tp me 131 127 3"     another map; level switches as extra dev commands
+#   tools/perf/walk.sh --map metastation_tall -- "--dev-after=40,tp me 131 127 2002"     another map; level switches as extra dev commands
 #
 # Output: DIR (default tools/perf/results/<UTC stamp>/), summary.txt is the file to read: the join's build time, the walk's
 # frames (the frame probe's summary line: p50/p95/p99/max frame time, frames over 33/50/100 ms, draw calls, memory at the end) and one bench line
@@ -76,10 +76,10 @@ TAG="$(date +%s)x$$"
 MOVE=("--dev-after=4,tp me ${AT%,*} ${AT#*,}" --autowalk --seed=11)
 if [ "$TOUR" = true ]; then
     MOVE=()
-    t=4; z=2
+    t=4; z=2001 # (MetaStation Tall's levels are 2001 and 2002)
     for at in 131,127 110,140 150,110 90,120 170,130 120,90 140,160 70,130 190,120 131,170 100,100 160,150 60,110 200,140; do
         MOVE+=("--dev-after=$t,tp me ${at%,*} ${at#*,} $z")
-        t=$((t + 4)); z=$((5 - z))
+        t=$((t + 4)); z=$((4003 - z))
     done
 fi
 if [ "$WALK" -gt 0 ]; then

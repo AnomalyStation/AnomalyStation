@@ -1371,10 +1371,8 @@ public sealed class PlayOptions
     /// <summary>D298: the colour grade's split toning (cool shadows, warm lights), 0 to 100 per cent.</summary>
     public int SplitTonePercent { get; set; }
 
-    // the owner's defaults (2026-10-31): far darkness, 40 per cent grain, a 30 per cent vignette, half the bloom, thin outlines at 40 per cent
-
-    /// <summary>D298: the dark distance fog, where it is whole in tiles (<see cref="PostLook.Fogs"/>; 0 off).</summary>
-    public int FogTiles { get; set; } = 40;
+    /// <summary>D298: the dark distance fog, where it is whole in tiles (<see cref="PostLook.Fogs"/>; 0 off, so that the station is seen from afar).</summary>
+    public int FogTiles { get; set; }
 
     /// <summary>D298: the film grain, 0 to 100 per cent.</summary>
     public int GrainPercent { get; set; } = 40;
@@ -1770,13 +1768,13 @@ public sealed class PlayOptions
     public const float MaxFov = 110f;
 
     /// <summary>
-    /// The options file's version (<c>options_version</c>): 14 since the F keys are the same in every preset (<see cref="UpgradeTo14"/>), 13 for HUD size migration (DV1098), 12 since the anatomical focus took V (<see cref="UpgradeTo12"/>), 11 since Classic TG's admin keys moved, 10 since D430's tg keybinding datums, 9 since DV918's blob keys, 8 since the bottom slots' keys, 7 since the actions menu's keys (6 since slice 4E's keys, 5 since DV422, 4 since D315's
+    /// The options file's version (<c>options_version</c>): 15 since the darkness in the distance is off, 14 since the F keys are the same in every preset (<see cref="UpgradeTo14"/>), 13 for HUD size migration (DV1098), 12 since the anatomical focus took V (<see cref="UpgradeTo12"/>), 11 since Classic TG's admin keys moved, 10 since D430's tg keybinding datums, 9 since DV918's blob keys, 8 since the bottom slots' keys, 7 since the actions menu's keys (6 since slice 4E's keys, 5 since DV422, 4 since D315's
     /// minimap size, 3 since D157, 2 since D137). A file without it (or older) that still has a default that was changed since gets the new one: the
     /// eye height of D120 (1.2 m) or D137 (1.5 m) becomes D157's 1.3 m, the dev menu on F8 moves to the | key, the minimap's first size (100 per cent)
     /// becomes 200, quick equip on E moves to R and the action buttons on the plain digits to Shift and the digits (<see cref="UpgradeTo6"/>), the
     /// scoreboard on K moves to Caps Lock and K opens the actions menu, and V and Shift+V no longer open the backpack and the belt (<see cref="UpgradeTo7"/>), and the slot keys take the belt hotbar's keys (<see cref="UpgradeTo8"/>), and the blob keys get their defaults where nothing they clash with holds them (<see cref="UpgradeTo9"/>), and Classic TG's admin keys move from tg's plain F keys to Shift (<see cref="UpgradeTo11"/>), and the anatomical focus gets V only where no other action of the file holds it (<see cref="UpgradeTo12"/>).
     /// </summary>
-    public const int FileVersion = 14;
+    public const int FileVersion = 15;
 
     /// <summary>The version the file was read with (<see cref="FileVersion"/> when new).</summary>
     public int ReadVersion { get; private set; } = FileVersion;
@@ -1851,6 +1849,8 @@ public sealed class PlayOptions
             Sizes.UpgradeTo13();
         if (ReadVersion < 14)
             UpgradeTo14();
+        if (ReadVersion < 15)
+            FogTiles = 0; // the old default hid the station from whoever is outside
         ReadVersion = FileVersion;
     }
 

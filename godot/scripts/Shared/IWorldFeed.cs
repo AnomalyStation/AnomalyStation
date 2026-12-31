@@ -120,6 +120,13 @@ public interface IWorldFeed
         remove { }
     }
 
+    /// <summary>Version 147 (the dev menu's drawing of the blocks): the answer to a <see cref="ActionKind.DevBlockProbe"/>. A feed that never raises it draws none.</summary>
+    event Action<DevBlockReport> DevBlockReportReceived
+    {
+        add { }
+        remove { }
+    }
+
     /// <summary>Protocol version 40: the radio prefixes of the worn headset's channels (the chat window's Radio list). A feed that never raises it lists none.</summary>
     event Action<IReadOnlyList<string>> RadioChannelsReceived
     {

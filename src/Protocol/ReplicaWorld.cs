@@ -144,7 +144,7 @@ public sealed partial class ReplicaWorld
     {
         if (grid == null) throw new ArgumentNullException(nameof(grid));
         if (grid.Width < 1 || grid.Width > Limits.MaxMapSize || grid.Height < 1 || grid.Height > Limits.MaxMapSize
-            || grid.Levels < 1 || grid.Levels > Limits.MaxMapLevels)
+            || grid.Levels < 1 || grid.Levels > Limits.MaxMapLevels || grid.FieldCount > Limits.MaxMapFields)
             throw Bad("a map size outside the limits");
         long covered = 0;
         foreach (TurfRun run in grid.Runs)
@@ -161,12 +161,11 @@ public sealed partial class ReplicaWorld
             Grow(grid); // version 110: the world grew in the round; what the replica holds stays
             return;
         }
-        TakeMapCells(grid);
+        TakeTiles(grid);
         _map = grid;
         _grownPending = null;
         TakeCeilings(grid);
         TakeTurfLights(grid); // version 96
-        TakeMapCellsV3(grid);
         TakeMapCellsV5(grid);
         TakeMapCellsV6();
         TakeMapCellsV13();
@@ -411,7 +410,7 @@ public sealed partial class ReplicaWorld
             if (!_byId.TryGetValue(change.Id, out ReplicaEntity entity))
                 throw Bad("entity " + change.Id + " changes but does not exist");
             LightState before = entity.Light;
-            entity.Change(change, delta.Tick, _map, _appearances.Count);
+            entity.Change(change, delta.Tick, _appearances.Count);
             if ((change.Mask & NetField.Light) != 0 && before != entity.Light)
                 NoteLight(entity);
         }
@@ -443,28 +442,15 @@ public sealed partial class ReplicaWorld
     {
         if (e.Type < 0 || e.Type >= typeCount)
             throw Bad("entity " + e.Id + " has type index " + e.Type + " in a table of " + typeCount);
-        CheckPosition(e.X, e.Y, e.Z, _map);
+        CheckPosition(e.X, e.Y, e.Z);
         if (e.Appearance.Private || e.Appearance.Index > appearanceCount)
             throw Bad("entity " + e.Id + " has appearance " + e.Appearance.Index + " in a table of " + appearanceCount);
         if (e.FlickAppearance.Private || e.FlickAppearance.Index > appearanceCount)
             throw Bad("entity " + e.Id + " flicks appearance " + e.FlickAppearance.Index + " in a table of " + appearanceCount);
         if (e.HasPos)
-            CheckPosition(MotionMath.TileOf(e.PosX), MotionMath.TileOf(e.PosY), e.Z, _map);
+            CheckPosition(MotionMath.TileOf(e.PosX), MotionMath.TileOf(e.PosY), e.Z);
         if ((e.Flags & ~EntityFlags.All) != 0)
             throw Bad("entity " + e.Id + " sets entity flag bits that are not defined");
-    }
-
-    internal static void CheckPosition(int x, int y, int z, MapGrid map)
-    {
-        if (map != null)
-        {
-            if (x < 1 || x > map.Width || y < 1 || y > map.Height || z < 1 || z > map.Levels)
-                throw Bad("a position " + x + "," + y + "," + z + " is outside the map");
-        }
-        else if (x < 1 || x > Limits.MaxMapSize || y < 1 || y > Limits.MaxMapSize || z < 1 || z > Limits.MaxMapLevels)
-        {
-            throw Bad("a position " + x + "," + y + "," + z + " is outside the limits");
-        }
     }
 
     private void Order()
@@ -744,17 +730,17 @@ public sealed partial class ReplicaEntity
     }
 
     /// <summary>Applies a Delta's change of this entity at <paramref name="tick"/>.</summary>
-    internal void Change(in EntityChange change, long tick, MapGrid map, int appearanceCount)
+    internal void Change(in EntityChange change, long tick, int appearanceCount)
     {
         NetField mask = change.Mask;
         int x = (mask & NetField.X) != 0 ? change.X : _state.X;
         int y = (mask & NetField.Y) != 0 ? change.Y : _state.Y;
         int z = (mask & NetField.Z) != 0 ? change.Z : _state.Z;
         if ((mask & (NetField.X | NetField.Y | NetField.Z)) != 0)
-            ReplicaWorld.CheckPosition(x, y, z, map);
-        bool placed = (mask & NetField.Pos) != 0 && (change.PosX | change.PosY) != 0; // (version 133: 0, 0 says that it has no place of its own any more)
+            _world.CheckPosition(x, y, z);
+        bool placed = (mask & NetField.Pos) != 0 && change.PosX != EntityChange.NoPlace;
         if (placed)
-            ReplicaWorld.CheckPosition(MotionMath.TileOf(change.PosX), MotionMath.TileOf(change.PosY), z, map);
+            _world.CheckPosition(MotionMath.TileOf(change.PosX), MotionMath.TileOf(change.PosY), z);
         if ((mask & NetField.Appearance) != 0 && (change.Appearance.Private || change.Appearance.Index > appearanceCount))
             throw new ProtocolException(ProtocolError.BadValue, "entity " + _state.Id + " changes to appearance " + change.Appearance.Index + " in a table of " + appearanceCount);
         if ((mask & NetField.Flick) != 0 && (change.FlickAppearance.Private || change.FlickAppearance.Index > appearanceCount))

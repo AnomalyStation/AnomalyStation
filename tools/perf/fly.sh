@@ -13,6 +13,13 @@
 #                                                (a Godot built with profiler=tracy and TRACY_EXPORTS: docs/testing.md)
 #   tools/perf/fly.sh --still                    no flight: as long standing at the station's centre, looking east (what hitches
 #                                                with no streaming at all)
+#   tools/perf/fly.sh --space                    the flight in space (docs/ai/specs/endless-space.md 3.9): MetaStation Tall, seed 1, the
+#                                                client's code compiled as in a release, along the hull, round its corner and in over the roof
+#                                                (75 s). summary.txt gets the hitches and whether the flight kept to the limits
+#   tools/perf/fly.sh --space --legs round,over  the long one, for the end of a stage: once round the hull (4 minutes), then across the
+#                                                whole roof (1.5 minutes)
+#   tools/perf/fly.sh --space --legs tall        136 m straight up, across the station up there, down the far side and back 80 m under it,
+#                                                looking at it all the time (3 minutes)
 #
 # Output in DIR: server.log, client.log, fly.tracy (open it in tracy-profiler) and summary.txt (each leg's frame times and the
 # longest frames with their zones).
@@ -25,6 +32,8 @@ PORT=7791
 ROW=127
 LEG=80
 STILL=false
+SPACE=false
+LEGS=short
 GODOT=${GODOT:-godot-mono}
 TRACY_TOOLS=${TRACY_TOOLS:-}
 TRACY_LIB=${ANOMALY_TRACY:-$ROOT/build/tracy/TracyClient.dll}
@@ -35,6 +44,8 @@ while [ $# -gt 0 ]; do
         --row) ROW=$2; shift 2 ;;
         --leg) LEG=$2; shift 2 ;;
         --still) STILL=true; shift ;;
+        --space) SPACE=true; shift ;;
+        --legs) LEGS=$2; shift 2 ;;
         --) shift; break ;;
         *) echo "unknown argument $1" >&2; exit 2 ;;
     esac
@@ -45,9 +56,18 @@ cd "$ROOT" || exit 1
 
 # the server into its own folder: a server already running from src/Server/bin keeps its files locked
 dotnet build src/Server -c Release --artifacts-path build/perf-server -v q -nologo > "$OUT/build.log" 2>&1 || { echo "server build failed: $OUT/build.log" >&2; exit 1; }
-dotnet build godot/Anomaly.Client.csproj -v q -nologo >> "$OUT/build.log" 2>&1 || { echo "client build failed: $OUT/build.log" >&2; exit 1; }
+if [ "$SPACE" = true ]; then
+    # the release's code in the installed engine, which loads the assemblies of bin/Debug: the next plain build of the client puts its own back there
+    BIN=godot/.godot/mono/temp/bin
+    dotnet build godot/Anomaly.Client.csproj -c ExportRelease -v q -nologo >> "$OUT/build.log" 2>&1 || { echo "client build failed: $OUT/build.log" >&2; exit 1; }
+    mkdir -p "$BIN/Debug" && cp -R "$BIN/ExportRelease/." "$BIN/Debug/" || exit 1
+    MAP=(--map metastation_tall --seed 1)
+else
+    dotnet build godot/Anomaly.Client.csproj -v q -nologo >> "$OUT/build.log" 2>&1 || { echo "client build failed: $OUT/build.log" >&2; exit 1; }
+    MAP=(--map metastation)
+fi
 
-dotnet build/perf-server/bin/Anomaly.Server/release/Anomaly.Server.dll --realtime --map metastation --port "$PORT" --no-lobby > "$OUT/server.log" 2>&1 &
+dotnet build/perf-server/bin/Anomaly.Server/release/Anomaly.Server.dll --realtime "${MAP[@]}" --port "$PORT" --no-lobby > "$OUT/server.log" 2>&1 &
 SERVER=$!
 CAPTURE=
 trap 'kill $SERVER 2>/dev/null; [ -n "$CAPTURE" ] && kill $CAPTURE 2>/dev/null' EXIT INT TERM
@@ -73,9 +93,36 @@ if [ "$STILL" = true ]; then
     START="tp me 131 $ROW"
     KEYS="5:yaw=-90,5:pitch=0"
 fi
+SIZE=1600x900
+if [ "$SPACE" = true ]; then
+    # MetaStation Tall's hull lies in x 30..228, y 21..206 of the levels 2001 and 2002 (2000 levels of space lie under them). A body flies 3.4 tiles a second,
+    # and as many levels.
+    SIZE=1280x720
+    GODOT_ARGS=${GODOT_ARGS:---disable-vsync}
+    # the join and the teleport to the start are not the flight
+    export ANOMALY_FRAMEPROBE=1 ANOMALY_FRAMEPROBE_MS=${ANOMALY_FRAMEPROBE_MS:-33} ANOMALY_FRAMEPROBE_SKIP=8
+    export DOTNET_TC_QuickJitForLoops=0 # as in a release (godot/Anomaly.Client.csproj): the installed engine does not read the game's own runtimeconfig
+    set -- --camera=first --quality=medium "$@"
+    START="tp me 24 14 2002"
+    case "$LEGS" in short | tall) START="tp me 24 110 2002" ;; esac
+    KEYS="5:pitch=0"
+    END=8
+    at() { END=$(awk "BEGIN { print $END + $1 }"); }
+    leg() { KEYS="$KEYS,$END:yaw=$1,$END:W+"; at "$2"; KEYS="$KEYS,$END:W-"; } # a leg: the view's yaw (0 north, 90 west), its seconds
+    hold() { KEYS="$KEYS,$END:pitch=$1,$END:$2+"; at "$3"; KEYS="$KEYS,$END:$2-"; } # a key held for some seconds with the view so far up (north)
+    for l in ${LEGS//,/ }; do
+        case "$l" in
+            short) leg 0 30; leg -90 15; KEYS="$KEYS,$END:SPACE+"; at 2; KEYS="$KEYS,$END:SPACE-"; leg -135 28 ;;
+            round) leg 0 58.5; leg -90 61.8; leg 180 58.5; leg 90 61.8 ;;
+            over) KEYS="$KEYS,$END:SPACE+"; at 2; KEYS="$KEYS,$END:SPACE-"; leg -45 83 ;;
+            tall) KEYS="$KEYS,$END:yaw=0"; hold 0 SPACE 20; hold -45 D 61.8; hold 0 CTRL 32; hold 45 A 61.8; hold 0 SPACE 12 ;;
+            *) echo "unknown leg $l" >&2; exit 2 ;;
+        esac
+    done
+fi
 # shellcheck disable=SC2086 # GODOT_ARGS is a list of words
-ANOMALY_TRACY="$TRACY_ENV" "$GODOT" ${GODOT_ARGS:-} --path godot --resolution 1600x900 -- --windowed --connect=127.0.0.1:"$PORT" --name="Fly$(date +%s)x$$" \
-    --token-store="$OUT/token.txt" "$@" "--dev-after=2,god me" "--dev-after=3,$START" "--keys=$KEYS" --quit-after=$((END + 25)) > "$OUT/client.log" 2>&1
+ANOMALY_TRACY="$TRACY_ENV" "$GODOT" ${GODOT_ARGS:-} --path godot --resolution "$SIZE" -- --windowed --connect=127.0.0.1:"$PORT" --name="Fly$(date +%s)x$$" \
+    --token-store="$OUT/token.txt" "$@" "--dev-after=2,god me" "--dev-after=3,$START" "--keys=$KEYS" --quit-after="$(awk "BEGIN { print $END + 14 }")" > "$OUT/client.log" 2>&1
 
 if [ -n "$CAPTURE" ]; then
     wait $CAPTURE
@@ -86,3 +133,21 @@ if [ -n "$CAPTURE" ]; then
     cat "$OUT/summary.txt"
 fi
 grep -h "client summary\|preload miss" "$OUT/client.log" | tail -5
+if [ "$SPACE" = true ]; then
+    FRAMES=$(grep -h "\[frameprobe\] summary" "$OUT/client.log")
+    CLIENT=$(grep -h "client summary" "$OUT/client.log")
+    [ -n "$FRAMES" ] && [ -n "$CLIENT" ] || { echo "the client left no summary: $OUT/client.log" >&2; exit 1; }
+    value() { grep -o " $2=[0-9.]*" <<< "$1" | head -1 | cut -d= -f2; }
+    {
+        grep -h "status boot" "$OUT/server.log" | cut -d'|' -f1
+        grep -h "the world is shown (" "$OUT/client.log"
+        echo "$FRAMES" | sed 's/ | .*//'
+        # the start's teleport is one correction (and two updates that differ), of a body that was moved: any other is a wrong prediction
+        for limit in "$FRAMES|over50|0" "$FRAMES|hitches_a_minute|5" "$CLIENT|corrections|1" "$CLIENT|snaps|1" "$CLIENT|mismatches|2"; do
+            name=${limit%|*}; name=${name##*|} # (the frame line has bars of its own)
+            [[ "$limit" == *" $name="* ]] || { echo "MISSED: no $name in the summary"; continue; }
+            got=$(value "$limit" "$name")
+            awk "BEGIN { exit !($got <= ${limit##*|}) }" && echo "ok: $name $got, at most ${limit##*|}" || echo "MISSED: $name $got, at most ${limit##*|}"
+        done
+    } | tee "$OUT/summary.txt"
+fi

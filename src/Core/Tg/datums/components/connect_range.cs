@@ -125,7 +125,7 @@ public partial class datum_component_connect_range : datum_component
 
         // Reconcile subscriptions even on the same turf: the container may have changed.
         DmList old_turfs = turfs;
-        turfs = RANGE_TURFS(range, current_turf);
+        turfs = OpenSpace.RangeTurfs(range, current_turf); // (tg: RANGE_TURFS; it listens to every tile there)
         (parent as datum_proximity_monitor)?.dm_add_levels(turfs, current_turf);
         unregister_signals(old_loc, Dm.sub(old_turfs, turfs) as DmList);
         if (loc_is_movable)

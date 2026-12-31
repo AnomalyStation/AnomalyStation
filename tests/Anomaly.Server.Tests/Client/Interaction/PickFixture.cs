@@ -15,6 +15,18 @@ internal sealed class PickFixture : IPickWorld
 
     public int Levels { get; init; } = 1;
 
+    /// <summary>The bounds of every level, when it goes on past <see cref="Width"/> and <see cref="Height"/> (open space).</summary>
+    public (int West, int South, int East, int North)? OpenTo { get; init; }
+
+    public (int West, int South, int East, int North) Bounds(int z)
+    {
+        LevelsLookedAt++;
+        return OpenTo ?? (1, 1, Width, Height);
+    }
+
+    /// <summary>How often a pick went through a level.</summary>
+    public int LevelsLookedAt { get; private set; }
+
     public double WallHeight => 2.0;
 
     public HashSet<(int X, int Y, int Z)> Walls { get; } = new();
@@ -41,7 +53,14 @@ internal sealed class PickFixture : IPickWorld
 
     public bool LevelAbove(int x, int y, int z) => z < Levels;
 
-    public void CollectMoving(in PickRay ray, List<PickShape> into) => into.AddRange(Moving);
+    /// <summary>How often a pick asked for the things that move: the client looks through everything it draws for that.</summary>
+    public int Collected { get; private set; }
+
+    public void CollectMoving(in PickRay ray, List<PickShape> into)
+    {
+        Collected++;
+        into.AddRange(Moving);
+    }
 
     public void CollectStatic(int x, int y, int z, List<PickShape> into)
     {

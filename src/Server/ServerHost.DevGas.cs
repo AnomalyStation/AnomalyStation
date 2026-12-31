@@ -28,11 +28,12 @@ public sealed partial class ServerHost
     private static DevGasReport BuildGasReport(int x, int y, int z)
     {
         World world = World.Current;
-        int width = MapView.Width(world), height = MapView.Height(world), levels = MapView.Levels(world);
-        if (z < 1 || z > levels || x < 1 || y < 1 || x > width || y > height) return null;
+        if (z < 1 || z > MapView.Levels(world)) return null;
+        (int west, int south, int east, int north) = MapView.BoundsOf(world, z);
+        if (x < west || y < south || x > east || y > north) return null;
         const int r = Limits.DevGasProbeRadius;
-        int x0 = Math.Max(1, x - r), y0 = Math.Max(1, y - r);
-        int x1 = Math.Min(width, x + r), y1 = Math.Min(height, y + r);
+        int x0 = Math.Max(west, x - r), y0 = Math.Max(south, y - r);
+        int x1 = Math.Min(east, x + r), y1 = Math.Min(north, y + r);
         var report = new DevGasReport { X0 = x0, Y0 = y0, Z = z, Width = x1 - x0 + 1, Height = y1 - y0 + 1 };
         var index = new Dictionary<Type, byte>();
         var amounts = new List<DevGasAmount>();
@@ -40,7 +41,7 @@ public sealed partial class ServerHost
         {
             for (int cx = x0; cx <= x1; cx++)
             {
-                turf cell = MapView.TurfAt(world, cx, cy, z);
+                turf cell = MapView.Ask(world, cx, cy, z);
                 if (cell is not turf_open open || open.air == null)
                 {
                     report.Cells.Add(new DevGasCell(cell == null ? DevCellKind.None : DevCellKind.Closed, 0, 0, Array.Empty<DevGasAmount>()));

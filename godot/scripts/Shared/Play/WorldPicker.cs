@@ -13,11 +13,10 @@ namespace Anomaly.Client.Shared;
 /// </summary>
 public interface IPickWorld
 {
-    /// <summary>The map's size in tiles and levels.</summary>
-    int Width { get; }
+    /// <summary>The first and the last tile of a level both ways: a ray ends where the level does.</summary>
+    (int West, int South, int East, int North) Bounds(int z);
 
-    int Height { get; }
-
+    /// <summary>The number of the map's levels.</summary>
     int Levels { get; }
 
     /// <summary>The height of the walls and the ceiling (D119).</summary>
@@ -67,6 +66,7 @@ public sealed class WorldPicker : IWorldPicker
     private readonly IPickWorld _world;
     private readonly List<PickShape> _shapes = new();
     private readonly List<PickShape> _inWall = new();
+    private readonly List<PickShape>[] _moving = new List<PickShape>[256]; // what moves, by its level (levels 256 apart share a list): a ray through open space passes many levels
 
     public WorldPicker(IPickWorld world) => _world = world ?? throw new ArgumentNullException(nameof(world));
 
@@ -169,9 +169,12 @@ public sealed class WorldPicker : IWorldPicker
         return ray;
     }
 
-    private PickHit Pick(in PickRay ray, long exclude, long skip, bool entitiesOnly, int depth)
+    // nothingAbove: a level below this one already looked for things on this level and those over it, and there are none (EmptyCeilingsYield)
+    private PickHit Pick(in PickRay ray, long exclude, long skip, bool entitiesOnly, int depth, bool nothingAbove = false)
     {
-        PickHit hit = PickGeometry(ray, exclude, skip, entitiesOnly, depth);
+        if (depth == 0)
+            CollectMoving(ray);
+        PickHit hit = PickGeometry(ray, exclude, skip, entitiesOnly, depth, nothingAbove);
         if (hit.Surface != PickSurface.Floor && LastShape is not { BelowPowder: true })
             return hit;
         // DEVIATION(DV983): the whole tile is covered at the threshold, including holes in the flour icon.
@@ -185,7 +188,17 @@ public sealed class WorldPicker : IWorldPicker
         return hit;
     }
 
-    private PickHit PickGeometry(in PickRay ray, long exclude, long skip, bool entitiesOnly, int depth)
+    private void CollectMoving(in PickRay ray)
+    {
+        _shapes.Clear();
+        _world.CollectMoving(ray, _shapes);
+        foreach (List<PickShape> level in _moving)
+            level?.Clear();
+        foreach (PickShape shape in _shapes)
+            (_moving[shape.TileZ & 255] ??= new List<PickShape>()).Add(shape);
+    }
+
+    private PickHit PickGeometry(in PickRay ray, long exclude, long skip, bool entitiesOnly, int depth, bool nothingAbove)
     {
         double wall = _world.WallHeight;
         double max = ray.MaxMetres;
@@ -216,7 +229,8 @@ public sealed class WorldPicker : IWorldPicker
         }
 
         _shapes.Clear();
-        _world.CollectMoving(ray, _shapes);
+        if (_moving[ray.Z & 255] is { } moving)
+            _shapes.AddRange(moving);
         int met = 0;
         double nearest = max; // the nearest thing so far: nothing far behind it is looked at
 
@@ -233,16 +247,17 @@ public sealed class WorldPicker : IWorldPicker
         // A ray that starts outside the map (the map editor's camera beside a small map) is walked from where it enters the map's rectangle: walked from its own
         // cell it left the walk at once, and passed through every wall and thing to the floor behind them.
         bool reaches = true;
-        if (cx < 0 || cy < 0 || cx > _world.Width + 1 || cy > _world.Height + 1)
+        (int west, int south, int east, int north) = _world.Bounds(ray.Z);
+        if (cx < west - 1 || cy < south - 1 || cx > east + 1 || cy > north + 1)
         {
             double t0 = 0, t1 = tLimit;
-            reaches = ClipToSpan(gx, dx, _world.Width + 2, ref t0, ref t1) && ClipToSpan(gy, dy, _world.Height + 2, ref t0, ref t1);
+            reaches = ClipToSpan(gx, dx, west - 1, east + 2, ref t0, ref t1) && ClipToSpan(gy, dy, south - 1, north + 2, ref t0, ref t1);
             if (reaches)
             {
                 tEnter = t0;
                 double at = t0 + 1e-6;
-                cx = Math.Clamp((int)Math.Floor(gx + dx * at), 0, _world.Width + 1);
-                cy = Math.Clamp((int)Math.Floor(gy + dy * at), 0, _world.Height + 1);
+                cx = Math.Clamp((int)Math.Floor(gx + dx * at), west - 1, east + 1);
+                cy = Math.Clamp((int)Math.Floor(gy + dy * at), south - 1, north + 1);
                 if (Math.Abs(dx) >= 1e-12)
                     tNextX = ((dx > 0 ? cx + 1 : cx) - gx) / dx;
                 if (Math.Abs(dy) >= 1e-12)
@@ -255,9 +270,9 @@ public sealed class WorldPicker : IWorldPicker
         bool wallTop = false;
         int wallX = 0, wallY = 0;
         int z = ray.Z;
-        for (int guard = 0; reaches && guard < _world.Width + _world.Height + 8; guard++)
+        for (int guard = 0; reaches && guard < east - west + north - south + 10; guard++)
         {
-            bool inMap = cx >= 1 && cy >= 1 && cx <= _world.Width && cy <= _world.Height;
+            bool inMap = cx >= west && cy >= south && cx <= east && cy <= north;
             if (inMap)
             {
                 if (_world.IsWallCell(cx, cy, z))
@@ -312,7 +327,7 @@ public sealed class WorldPicker : IWorldPicker
                 cy += stepY;
                 wallThroughX = false;
             }
-            if (cx < 0 || cy < 0 || cx > _world.Width + 1 || cy > _world.Height + 1)
+            if (cx < west - 1 || cy < south - 1 || cx > east + 1 || cy > north + 1)
                 break;
         }
         double tStop = wallHit ? Math.Min(Math.Max(tWall, tInWall), tLimit) : tLimit;
@@ -371,22 +386,24 @@ public sealed class WorldPicker : IWorldPicker
         {
             double e = ray.OriginEast + ray.DirEast * tLimit, n = ray.OriginNorth + ray.DirNorth * tLimit;
             int fx = PickGrid.CellOf(e), fy = PickGrid.CellOf(n);
-            if (fx >= 1 && fy >= 1 && fx <= _world.Width && fy <= _world.Height && !_world.IsWallCell(fx, fy, z))
+            if (fx >= west && fy >= south && fx <= east && fy <= north && !_world.IsWallCell(fx, fy, z))
             {
                 if (limitSurface == PickSurface.Floor && z > 1 && (_world.OpenBelow(fx, fy, z) || _world.FloorHidden(fx, fy, z)))
                     return Pick(ray with { Z = z - 1, OriginUp = ray.OriginUp + _world.LevelHeight }, exclude, skip, entitiesOnly, depth + 1);
                 // (a ceiling tool wants the empty ceiling itself, not what is above it: on a lower level the pick went on up to the next level's turf)
-                if (limitSurface == PickSurface.Ceiling && z < _world.Levels && EmptyCeilingsYield && AiCameraTarget == null && !_world.HasCeiling(fx, fy, z)
-                    && _world.LevelAbove(fx, fy, z) && _world.OpenBelow(fx, fy, z + 1))
+                // (once for all the levels over this one: in open space the ray goes up through a hundred)
+                if (limitSurface == PickSurface.Ceiling && z < _world.Levels && EmptyCeilingsYield && !entitiesOnly && !nothingAbove && AiCameraTarget == null
+                    && !_world.HasCeiling(fx, fy, z) && _world.LevelAbove(fx, fy, z) && _world.OpenBelow(fx, fy, z + 1))
                 {
                     PickHit above = Pick(ray with { Z = z + 1, OriginUp = ray.OriginUp - _world.LevelHeight }, exclude, skip, true, depth + 1);
                     if (above.IsHit)
                         return above;
+                    nothingAbove = true;
                 }
                 if (limitSurface == PickSurface.Ceiling && z < _world.Levels && !CeilingAt(fx, fy, z) && _world.LevelAbove(fx, fy, z))
                 {
                     if (_world.OpenBelow(fx, fy, z + 1) || _world.FloorHidden(fx, fy, z + 1))
-                        return Pick(ray with { Z = z + 1, OriginUp = ray.OriginUp - _world.LevelHeight }, exclude, skip, entitiesOnly, depth + 1);
+                        return Pick(ray with { Z = z + 1, OriginUp = ray.OriginUp - _world.LevelHeight }, exclude, skip, entitiesOnly, depth + 1, nothingAbove);
                     if (!entitiesOnly)
                         return new PickHit(_world.IsWallCell(fx, fy, z + 1) ? PickSurface.Wall : PickSurface.Floor, TargetKind.Turf, 0, fx, fy, z + 1, tLimit, e, n, 0,
                             PickGrid.PixelIn(e, fx), PickGrid.PixelIn(n, fy));
@@ -408,7 +425,7 @@ public sealed class WorldPicker : IWorldPicker
         {
             double e = ray.OriginEast + ray.DirEast * tLimit, n = ray.OriginNorth + ray.DirNorth * tLimit;
             int fx = PickGrid.CellOf(e), fy = PickGrid.CellOf(n);
-            if (fx < 1 || fy < 1 || fx > _world.Width || fy > _world.Height || _world.IsWallCell(fx, fy, z))
+            if (fx < west || fy < south || fx > east || fy > north || _world.IsWallCell(fx, fy, z))
                 return PickHit.None;
             if (limitSurface == PickSurface.Ceiling && !CeilingAt(fx, fy, z))
                 return PickHit.None;
@@ -417,12 +434,12 @@ public sealed class WorldPicker : IWorldPicker
         return PickHit.None;
     }
 
-    // The part of a ray's way (t0 to t1) on which one of its grid coordinates is inside 0..span; false when there is none.
-    private static bool ClipToSpan(double origin, double step, double span, ref double t0, ref double t1)
+    // The part of a ray's way (t0 to t1) on which one of its grid coordinates is inside from..to; false when there is none.
+    private static bool ClipToSpan(double origin, double step, double from, double to, ref double t0, ref double t1)
     {
         if (Math.Abs(step) < 1e-12)
-            return origin >= 0 && origin < span;
-        double a = (0 - origin) / step, b = (span - origin) / step;
+            return origin >= from && origin < to;
+        double a = (from - origin) / step, b = (to - origin) / step;
         (t0, t1) = (Math.Max(t0, Math.Min(a, b)), Math.Min(t1, Math.Max(a, b)));
         return t0 <= t1;
     }
@@ -482,7 +499,8 @@ public sealed class WorldPicker : IWorldPicker
                 t = tf;
         }
         double e = ray.OriginEast + ray.DirEast * t, n = ray.OriginNorth + ray.DirNorth * t;
-        int x = Math.Clamp(PickGrid.CellOf(e), 1, _world.Width), y = Math.Clamp(PickGrid.CellOf(n), 1, _world.Height);
+        (int west, int south, int east, int north) = _world.Bounds(ray.Z);
+        int x = Math.Clamp(PickGrid.CellOf(e), west, east), y = Math.Clamp(PickGrid.CellOf(n), south, north);
         // a wall cell the ray passed over (it rose out of the level before it) is still the click's turf: a gun fires along the aim whatever the target
         return new PickHit(_world.IsWallCell(x, y, ray.Z) ? PickSurface.Wall : PickSurface.Floor, TargetKind.Turf, 0, x, y, ray.Z, t, e, n, 0, PickGrid.PixelIn(e, x), PickGrid.PixelIn(n, y));
     }

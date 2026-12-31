@@ -119,7 +119,7 @@ public static partial class Codec
     // [u8 id = 10] [varuint frameSeq] [u8 kind] then by kind:
     //   Click (4):      [u8 target kind 1..3] [target] [u8 button] [u8 modifiers] [u8 icon-x 0..32] [u8 icon-y 0..32]
     //   Hover (7):      [u8 target kind 1..3] [target] [version 100: u8 aim zone 1..9 on an entity, absent for none (Codec.V100.cs)]
-    //                   target: Entity and Screen [varuint id >= 1]; Turf [u8 x 1..255] [u8 y 1..255] [varuint z 1..16]
+    //                   target: Entity and Screen [varuint id >= 1]; Turf [tile x in one byte] [tile y in one byte] [varuint z] (Codec.V145.cs)
     //   DevGasProbe (8, version 5): [target: a turf]
     //   Unhover (9, version 14): nothing
     //   RadialPick (10, version 15): [varuint menu id >= 1] [varuint element 0..16]
@@ -204,8 +204,9 @@ public static partial class Codec
                 w.WriteVarUInt((ulong)message.RadialElement);
                 break;
             case ActionKind.DevGasProbe:
+            case ActionKind.DevBlockProbe: // version 147
                 if (targetKind != TargetKind.Turf)
-                    throw Bad("a dev gas probe whose target is not a turf");
+                    throw Bad("a dev probe whose target is not a turf");
                 WriteTarget(ref w, targetKind, message.Target, message.TurfX, message.TurfY, message.TurfZ, "a dev gas probe");
                 break;
             case ActionKind.Drop:
@@ -446,9 +447,10 @@ public static partial class Codec
                     radialElement = (int)element;
                     break;
                 case ActionKind.DevGasProbe:
-                    ReadTarget(ref r, out targetKind, out target, out turfX, out turfY, out turfZ, "a dev gas probe");
+                case ActionKind.DevBlockProbe: // version 147
+                    ReadTarget(ref r, out targetKind, out target, out turfX, out turfY, out turfZ, "a dev probe");
                     if (targetKind != TargetKind.Turf)
-                        throw Bad("a dev gas probe whose target is not a turf");
+                        throw Bad("a dev probe whose target is not a turf");
                     break;
                 case ActionKind.Click:
                 case ActionKind.Throw: // version 81: a click's fields
@@ -644,7 +646,7 @@ public static partial class Codec
     private const int OwnFlagImages = 8; // version 4: the private images
     private const int OwnFlagsAll = 255; // version 22: OwnFlagLayer (16), Codec.V22.cs; version 23: OwnFlagBody (32), Codec.V23.cs; version 29: OwnFlagGamePlane (64), Codec.V29.cs; version 31: OwnFlagVision (128), Codec.V31.cs
 
-    private const int MaxMotionBytes = 48 + 7 + 6 + 28 + 110 + 55; // the state, a slide, a push and a flow; the parameters without and with the belts around, every part at its longest
+    private const int MaxMotionBytes = 48 + 7 + 6 + 28 + 110 + 55 + 2 * (MaxPosBytes - 4); // the state, a slide, a push and a flow; the parameters without and with the belts around, every part at its longest
     private const int MaxAppearanceFixedBytes = 5 + 5 + 5 + 1 + 4 + 80 + 1 + 4 + 5 + 10 + 10 + 24 + 5 + 1 + 5 + 5 + 5 + 5 + 5 + 5 + 5;
     private const int MaxScreenEntryFixedBytes = 10 + 5 + 5 + 1;
 
@@ -832,7 +834,7 @@ public static partial class Codec
     private static void WriteMotion(ref WireWriter w, in MotionState state, in MotionParams parameters, bool paramsOmitted)
     {
         WritePos(ref w, state.X, state.Y);
-        w.WriteVarUInt(CheckCoordinate(state.Z, Limits.MaxMapLevels, "z"));
+        w.WriteVarUInt(CheckLevel(state.Z));
         w.WriteUInt16(state.Yaw);
         if (state.Posture > Posture.Lying)
             throw Bad("an unknown posture " + (byte)state.Posture);
@@ -891,8 +893,8 @@ public static partial class Codec
         w.WriteVarUInt(parameters.GravityMask);
         if (parameters.GravityMask != 0)
         {
-            w.WriteVarUInt(CheckCoordinate(parameters.GravityX, Limits.MaxMapSize, "gravity x"));
-            w.WriteVarUInt(CheckCoordinate(parameters.GravityY, Limits.MaxMapSize, "gravity y"));
+            WriteTile(ref w, parameters.GravityX, "the gravity mask's x");
+            WriteTile(ref w, parameters.GravityY, "the gravity mask's y");
             w.WriteSingle(parameters.OtherTilesPerTick);
             w.WriteByte(parameters.OtherCanMove ? (byte)1 : (byte)0); // version 50: whether it steers on a weightless tile with nothing to push off
         }
@@ -949,8 +951,8 @@ public static partial class Codec
         w.WriteVarUInt((ulong)field.Speed);
         if (field.Active)
         {
-            w.WriteVarUInt(CheckCoordinate(field.X, Limits.MaxMapSize, what + " x"));
-            w.WriteVarUInt(CheckCoordinate(field.Y, Limits.MaxMapSize, what + " y"));
+            WriteTile(ref w, field.X, what + " x");
+            WriteTile(ref w, field.Y, what + " y");
             w.WriteVarUInt(field.W0);
             w.WriteVarUInt(field.W1);
             w.WriteVarUInt(field.W2);
@@ -962,7 +964,7 @@ public static partial class Codec
     {
         state = default;
         ReadPos(ref r, out state.X, out state.Y);
-        state.Z = ReadRanged(ref r, 1, Limits.MaxMapLevels, "the own z");
+        state.Z = ReadLevel(ref r, "the own level");
         state.Yaw = r.ReadUInt16();
         byte packed = r.ReadByte();
         state.Posture = (Posture)(packed & 1);
@@ -1042,8 +1044,8 @@ public static partial class Codec
         {
             if (gravityMask > MotionParams.GravityMaskAll)
                 throw Bad("a gravity mask of more than 7 x 7 tiles");
-            gravityX = ReadRanged(ref r, 1, Limits.MaxMapSize, "the gravity mask's x");
-            gravityY = ReadRanged(ref r, 1, Limits.MaxMapSize, "the gravity mask's y");
+            gravityX = ReadTile(ref r, "the gravity mask's x");
+            gravityY = ReadTile(ref r, "the gravity mask's y");
             otherTilesPerTick = r.ReadSingle();
             byte otherCanMoveByte = r.ReadByte(); // version 50
             if (otherCanMoveByte > 1)
@@ -1109,8 +1111,8 @@ public static partial class Codec
             return default;
         if (speed > (ulong)short.MaxValue)
             throw Bad("a belt speed outside a 16-bit range");
-        int x = ReadRanged(ref r, 1, Limits.MaxMapSize, "the belt field's x");
-        int y = ReadRanged(ref r, 1, Limits.MaxMapSize, "the belt field's y");
+        int x = ReadTile(ref r, "the belt field's x");
+        int y = ReadTile(ref r, "the belt field's y");
         return new BeltField(r.ReadVarUInt(), r.ReadVarUInt(), r.ReadVarUInt(), r.ReadVarUInt(), x, y, (short)speed);
     }
 
@@ -1844,29 +1846,6 @@ public static partial class Codec
         return (short)value;
     }
 
-    // ---- positions: u16 pairs in 1/256 tile, the tile inside the protocol's map range ----
-
-    private static void WritePos(ref WireWriter w, int x, int y)
-    {
-        CheckPos(x, y);
-        w.WriteUInt16((ushort)x);
-        w.WriteUInt16((ushort)y);
-    }
-
-    private static void ReadPos(ref WireReader r, out int x, out int y)
-    {
-        x = r.ReadUInt16();
-        y = r.ReadUInt16();
-        CheckPos(x, y);
-    }
-
-    private static void CheckPos(int x, int y)
-    {
-        if (x < 0 || x > ushort.MaxValue || y < 0 || y > ushort.MaxValue
-            || MotionMath.TileOf(x) < 1 || MotionMath.TileOf(x) > Limits.MaxMapSize || MotionMath.TileOf(y) < 1 || MotionMath.TileOf(y) > Limits.MaxMapSize)
-            throw Bad("a position of " + x + "," + y + " (1/256 tile) is outside the map's range");
-    }
-
     // ---- screen entries ----
 
     private static void WriteScreenEntries(ref WireWriter w, List<ScreenEntry> list)
@@ -1962,19 +1941,5 @@ public static partial class Codec
                 throw Bad("a turf appearance change names an entry outside its table");
             into.Add(new CellAppearanceChange(x, y, z, new TableRef((uint)index, false)));
         }
-    }
-
-    private static void WriteCell(ref WireWriter w, int x, int y, int z)
-    {
-        w.WriteVarUInt(CheckCoordinate(x, Limits.MaxMapSize, "x"));
-        w.WriteVarUInt(CheckCoordinate(y, Limits.MaxMapSize, "y"));
-        w.WriteVarUInt(CheckCoordinate(z, Limits.MaxMapLevels, "z"));
-    }
-
-    private static void ReadCell(ref WireReader r, out int x, out int y, out int z)
-    {
-        x = ReadRanged(ref r, 1, Limits.MaxMapSize, "a cell x");
-        y = ReadRanged(ref r, 1, Limits.MaxMapSize, "a cell y");
-        z = ReadRanged(ref r, 1, Limits.MaxMapLevels, "a cell z");
     }
 }

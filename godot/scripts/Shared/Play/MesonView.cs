@@ -48,7 +48,13 @@ public static class MesonView
         return replica.IsOpaque(x, y, z) ? MesonCell.Wall : MesonCell.Floor;
     }
 
-    // One byte per eight-tile camera row, with missing chunks left uncovered.
+    /// <summary>The chunks each way and the levels of the picture that <see cref="PackCameraCoverage"/> makes for the game: the map wraps round it (powers of two, for the shaders).</summary>
+    public const int CoverageChunks = 32, CoverageLevels = 16;
+
+    /// <summary>The lowest of the levels the picture has while the eye is on <paramref name="level"/>.</summary>
+    public static int CoverageFrom(int level) => level - CoverageLevels / 2;
+
+    // One byte per eight-tile camera row, with missing chunks left uncovered; a chunk's place and a level's wrap round.
     public static void PackCameraCoverage(IReadOnlyDictionary<(int X, int Y, int Z), ulong> chunks, int width, int chunkRows, Span<byte> texels,
         Func<int, bool> visibleLevel = null)
     {
@@ -56,10 +62,10 @@ public static class MesonView
         int levels = texels.Length / (width * chunkRows);
         foreach (var ((x, y, z), obscured) in chunks)
         {
-            int column = x / 8 * 8, row = y / 8;
-            if (column >= width || row >= chunkRows || z < 1 || z > levels || visibleLevel?.Invoke(z) == false)
+            if (visibleLevel?.Invoke(z) == false)
                 continue;
-            int index = ((z - 1) * chunkRows + row) * width + column;
+            int column = x / 8 % (width / 8) * 8, row = y / 8 % chunkRows, layer = ((z - TileSpace.GroundLevel) % levels + levels) % levels;
+            int index = (layer * chunkRows + row) * width + column;
             for (int i = 0; i < 8; i++)
                 texels[index + i] = (byte)(~obscured >> (8 * i));
         }

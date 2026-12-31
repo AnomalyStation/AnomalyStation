@@ -202,7 +202,7 @@ public sealed class PlannerSupportTests
     {
         // A ghost on 1 5, inside the map's outer wall, looking into the room: from inside that wall's occluder box Godot's
         // occlusion culling hid every mob and item behind it, so the box's chunk is the one left out.
-        var walls = new HashSet<(int, int, int)> { (1, 5, 1), (40, 70, 2) };
+        var walls = new HashSet<(int, int, int)> { (1, 5, 1), (40, 70, 2), (-3, 0, 2) };
         bool IsWall(int x, int y, int z) => walls.Contains((x, y, z));
         static System.Numerics.Vector3 Eye(float x, float y, int z)
             => new(TileSpace.WorldX(x), TileSpace.WorldY(z) + TileSpace.EyeHeight, TileSpace.WorldZ(y));
@@ -213,6 +213,7 @@ public sealed class PlannerSupportTests
         Assert.Null(OccluderPlanner.EyeChunk(Eye(2, 5, 1), IsWall));
         Assert.Equal((ChunkPlanner.ChunkIndex(40), ChunkPlanner.ChunkIndex(70), 2), OccluderPlanner.EyeChunk(Eye(40, 70, 2), IsWall));
         Assert.Null(OccluderPlanner.EyeChunk(Eye(40, 70, 1), IsWall)); // the same cell on the level below is no wall
+        Assert.Equal((-1, -1, 2), OccluderPlanner.EyeChunk(Eye(-3, 0, 2), IsWall)); // a wall that stands in open space, west and south of the station's field
     }
 
     [Fact]

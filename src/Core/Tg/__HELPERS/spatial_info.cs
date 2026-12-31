@@ -142,11 +142,9 @@ public static partial class GlobalProcs
         World world = World.Current;
         earshot sound = earshot.Of(source, range);
         Distances.TryPlace(world, source, out Distances.Place from);
-        void level(turf center)
+        void level(int z)
         {
-            if (center == null)
-                return;
-            foreach (atom_movable hearable in Dm.each<atom_movable>(SSspatial_grid.orthogonal_range_search(center, contents_type, sound.radius + 1)))
+            foreach (atom_movable hearable in Dm.each<atom_movable>(SSspatial_grid.orthogonal_range_search_at(center_turf.x, center_turf.y, z, contents_type, sound.radius + 1)))
             {
                 if (Reach.Outermost(hearable) is not atom_movable { dm_loc_raw: turf { dm_on_grid: true } on } outer)
                     continue;
@@ -155,9 +153,9 @@ public static partial class GlobalProcs
                     dot.Add(hearable);
             }
         }
-        level(center_turf);
+        level(center_turf.dm_grid_z);
         foreach (int z in sight ? sound.levels() : Distances.LevelsWithin(world, from.Z, sound.radius + Distances.Half))
-            level(locate(center_turf.x, center_turf.y, z));
+            level(z);
         return dot;
     }
 

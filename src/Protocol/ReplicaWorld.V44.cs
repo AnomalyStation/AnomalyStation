@@ -13,7 +13,7 @@ public sealed partial class ReplicaWorld
     public bool IsNoParallax(int z) => _map?.NoParallaxLevels.Contains(z) ?? false;
 
     /// <summary>Version 76 (D325): level <paramref name="z"/> stands on level z - 1 (tg's <c>ZTRAIT_DOWN</c>), one multi-z stack.</summary>
-    public bool IsLinkedBelow(int z) => _map?.LinkedBelowLevels.Contains(z) ?? false;
+    public bool IsLinkedBelow(int z) => _cells.IsLinkedBelow(z) || _map != null && _map.LinkedBelowLevels.Contains(z);
 
     /// <summary>
     /// Whether something is over the tile (x, y) of level <paramref name="z"/>: a ceiling of its own (D295: a block, a lattice or a catwalk), or the floor of the level standing on it:
@@ -32,6 +32,7 @@ public sealed partial class ReplicaWorld
     {
         if (a == b) return true;
         (int low, int high) = a < b ? (a, b) : (b, a);
+        if (_cells.GridOf(high) is { } grid) return grid.Holds(low);
         for (int z = high; z > low; z--)
             if (!IsLinkedBelow(z)) return false;
         return true;
@@ -89,7 +90,7 @@ public sealed partial class ReplicaWorld
                 && !type.StartsWith("/turf/open/openspace", StringComparison.Ordinal)))
             return false;
         // D325: under a level of its stack the cell has no ceiling of its own; the stars reach it only through space or open space all the way up
-        for (int up = z + 1; IsLinkedBelow(up); up++)
+        for (int up = NextOver(x, y, z); up != 0; up = NextOver(x, y, up))
         {
             if (IsOpaque(x, y, up) || !CeilingAt(x, y, up).TransmitsLight || TurfTypeAt(x, y, up) is not string above
                 || !above.StartsWith("/turf/open/space", StringComparison.Ordinal) && !above.StartsWith("/turf/open/openspace", StringComparison.Ordinal))
@@ -104,7 +105,7 @@ public sealed partial class ReplicaWorld
         _ceilingLooks.Clear();
         foreach (var c in grid.Ceilings)
         {
-            CheckCell(c.X, c.Y, c.Z);
+            Changed(c.X, c.Y, c.Z); // (a tile with a ceiling is not one that nobody built on, though all the rest of it may be plain space)
             if (!_ceilings.TryAdd((c.X, c.Y, c.Z), c.State)) throw Bad("duplicate ceiling");
             _ceilingLooks[(c.X, c.Y, c.Z)] = c.Look;
         }
@@ -113,7 +114,7 @@ public sealed partial class ReplicaWorld
     {
         foreach (var c in delta.Ceilings)
         {
-            CheckCell(c.X, c.Y, c.Z);
+            Changed(c.X, c.Y, c.Z);
             if (c.State.Exists) { _ceilings[(c.X, c.Y, c.Z)] = c.State; _ceilingLooks[(c.X, c.Y, c.Z)] = c.Look; }
             else { _ceilings.Remove((c.X, c.Y, c.Z)); _ceilingLooks.Remove((c.X, c.Y, c.Z)); }
             _cellsChanged.Add((c.X, c.Y, c.Z));

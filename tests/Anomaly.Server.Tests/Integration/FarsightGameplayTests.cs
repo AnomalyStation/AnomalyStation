@@ -71,7 +71,7 @@ public class FarsightGameplayTests(ITestOutputHelper output)
         Assert.True(Dm.truthy(spell.active));
         Assert.Equal(1.2f, zoom, 2);
         Assert.Equal(1.2f, In(w, () => ViewZoom.Of(aliceMob)), 2);
-        Assert.Equal(48f, ScopeZoom.FogTiles(40, zoom).End, 1); // the far fog: 40 tiles to 48
+        Assert.Equal(96f, ScopeZoom.Fog(40, ScopeZoom.Reach(zoom), 100f, 0f).End, 1); // the far fog: 40 tiles to 48
         Assert.True(ScopeZoom.FovDegrees(75f, zoom) < 75f);
 
         // the cooldown (8 s halved while active) runs out, and the second cast resets the view at once

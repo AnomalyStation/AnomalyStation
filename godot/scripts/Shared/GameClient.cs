@@ -150,6 +150,9 @@ public sealed class GameClient : IWorldFeed, IDisposable
     /// <summary>M4b slice 3: the air around a point (<see cref="MessageId.DevGasReport"/> on the Control channel, the answer to a DevGasProbe).</summary>
     public event Action<DevGasReport> DevGasReportReceived;
 
+    /// <summary>Version 147: the blocks of tiles the server keeps round a place (<see cref="MessageId.DevBlockReport"/>, the answer to a <see cref="ActionKind.DevBlockProbe"/>).</summary>
+    public event Action<DevBlockReport> DevBlockReportReceived;
+
     /// <summary>Version 38: the say window's messages from the server (<see cref="MessageId.SayModal"/>).</summary>
     public event Action<SayModalMessage> SayModalReceived;
 
@@ -547,6 +550,13 @@ public sealed class GameClient : IWorldFeed, IDisposable
                     DevGasReportReceived?.Invoke(gasReport);
                 else
                     Fail($"protocol error: bad DevGasReport ({error})");
+                break;
+
+            case MessageId.DevBlockReport:
+                if (Codec.TryDecode(message, out DevBlockReport blockReport, out error))
+                    DevBlockReportReceived?.Invoke(blockReport);
+                else
+                    Fail($"protocol error: bad DevBlockReport ({error})");
                 break;
 
             case MessageId.SayModal:
