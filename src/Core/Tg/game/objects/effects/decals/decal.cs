@@ -67,6 +67,8 @@ public partial class obj_effect_decal : obj_effect
         }
         while (isopenspaceturf(loc) && Dm.truthy(can_z_move(DOWN, z_move_flags: ZMOVE_ALLOW_ANCHORED)))
             Waiting.NoSleep(zMove(DOWN, z_move_flags: ZMOVE_ALLOW_ANCHORED));
+        if (HangsInAir)
+            return INITIALIZE_HINT_QDEL;
         Waiting.NoSleep(AddElement(typeof(datum_element_connect_loc), decal_move_connections));
         Waiting.NoSleep(AddElement(typeof(datum_element_force_move_pulled)));
         return dot;
@@ -89,9 +91,15 @@ public partial class obj_effect_decal : obj_effect
     // tg: code/game/objects/effects/decals/decal.dm:44
     public virtual void sanity_check_self(turf changed = null)
     {
-        if (changed == loc && Dm.truthy(NeverShouldHaveComeHere(changed)))
+        if (changed == loc && (isgroundlessturf(changed) || Dm.truthy(NeverShouldHaveComeHere(changed))))
             qdel(this);
     }
+
+    // DEVIATION(DV2062): a mark is part of its floor and goes with it, also where there is a level under the hole (tg leaves it in the hole then). None hangs in open space
+    // either, which has another level under it nearly everywhere here: only a lattice, a catwalk or the top of a wall holds one there.
+    internal virtual bool HangsInAir => NothingHolds(loc);
+
+    internal static bool NothingHolds(object place) => isgroundlessturf(place) && Dm.truthy(((turf)place).zPassOut(DOWN)) && GET_TURF_BELOW(place) is not turf_closed;
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

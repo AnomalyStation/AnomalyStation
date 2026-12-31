@@ -99,6 +99,8 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - From some distance over the station a part of it was not drawn, cut off along a straight line across the view.
+- Dirt, blood, markings, runes, weeds and webs go with the floor they are on instead of hanging in the air over a hole.
+- Machine frames and floor safes fall through a hole made under them instead of hanging over it.
 - A hole that is closed right after it was made no longer goes on draining the air of the room.
 - In third person, a grenade or rocket fired on an upper level leaves the launcher instead of starting high above the shooter.
 - A shot is drawn flying straight from the gun to where it hits, not landing below and beside the crosshair.

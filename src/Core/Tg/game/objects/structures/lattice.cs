@@ -57,6 +57,9 @@ public partial class obj_structure_lattice : obj_structure
         {
             foreach (object thing_that_falls in Dm.each(turfloc))
                 Waiting.NoSleep(turfloc.zFall(thing_that_falls as atom_movable));
+            foreach (obj thing in Dm.each<obj>(turfloc))
+                if (thing is obj_effect_decal mark ? mark.HangsInAir : turf.LiesOnFloor(thing) && obj_effect_decal.NothingHolds(turfloc)) // DEVIATION(DV2062)
+                    qdel(thing);
         }
 
         area turf_area = get_area(turfloc) as area;

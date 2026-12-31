@@ -30,6 +30,12 @@ public partial class obj_effect_decal_chempuff : obj_effect_decal
         return FALSE;
     }
 
+    internal override bool HangsInAir => false;
+
+    public override void sanity_check_self(turf changed = null)
+    {
+    }
+
     // tg: code/game/objects/effects/decals/chemspray.dm:19
     public override object Destroy(float? force = null)
     {

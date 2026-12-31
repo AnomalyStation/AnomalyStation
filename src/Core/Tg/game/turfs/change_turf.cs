@@ -247,7 +247,7 @@ public partial class turf : atom
                         callback.arguments[i__1] = new_turf;
             callback.InvokeAsync(new_turf);
         }
-        if (isgroundlessturf(new_turf) && !isgroundlessturf(this))
+        if (isgroundlessturf(new_turf) && !islava(new_turf) && !isgroundlessturf(this)) // (lava burns what it takes by itself)
             await DropUnsupportedFixtures(new_turf);
 
         if (Dm.truthy(new_baseturfs))
@@ -527,6 +527,7 @@ public partial class turf : atom
     // holopads and cables hanging in space (they read as space debris in 2D, as floating fixtures in the 3D view). They fall
     // apart as a falling wall mount does (atom_mounted.dm:104), and what stays of them is unanchored and drifts. A lattice or
     // a catwalk under them still holds them; wall mounts keep their wall.
+    // DEVIATION(DV2062): what lies flat on the floor or grows on it (runes, weeds, webs, rails, vines, trap marks) goes with it too.
     private static async DmTask DropUnsupportedFixtures(turf floor)
     {
         if (Dm.truthy(Dm.locate<obj_structure_lattice>(floor)))
@@ -534,7 +535,7 @@ public partial class turf : atom
         foreach (obj fixture in Dm.each<obj>(floor.contents))
         {
             if (QDELETED(fixture) || HAS_TRAIT(fixture, TRAIT_WALLMOUNTED)
-                || fixture is not (obj_machinery or obj_structure_cable or obj_structure_disposalpipe))
+                || fixture is not (obj_machinery or obj_structure_cable or obj_structure_disposalpipe) && !LiesOnFloor(fixture))
                 continue;
             if (InertSeam.IsInert(fixture) || InertSeam.HasUndeclaredOverride(fixture, "atom_deconstruct")
                 || InertSeam.HasUndeclaredOverride(fixture, "on_deconstruction"))
@@ -543,9 +544,23 @@ public partial class turf : atom
                 await fixture.deconstruct(FALSE);
         }
         foreach (obj left in Dm.each<obj>(floor.contents))
-            if (!QDELETED(left) && Dm.truthy(left.anchored) && !HAS_TRAIT(left, TRAIT_WALLMOUNTED) && left is obj_machinery or obj_structure_frame)
+            if (!QDELETED(left) && Dm.truthy(left.anchored) && !HAS_TRAIT(left, TRAIT_WALLMOUNTED) && left is obj_machinery or obj_structure_frame or obj_structure_safe_floor)
+            {
                 await left.set_anchored(FALSE);
+                await floor.zFall(left);
+            }
     }
+
+    // Whether a fixed thing is part of the floor it is on: tg draws it on the floor's plane, or it is one of the few that lie or grow there and are drawn above it.
+    // Not stairs, which stand, nor a pit's grate, which is there for the hole; marks (decals) have their own rule.
+    internal static bool LiesOnFloor(obj thing) => Dm.truthy(thing.anchored) && thing switch
+    {
+        obj_effect_decal or obj_structure_lattice or obj_structure_stairs or obj_structure_fake_stairs or obj_structure_pitgrate => false,
+        obj_structure_glowshroom shroom => Dm.truthy(shroom.floor), // (else it grows on a wall)
+        obj_structure_spacevine or obj_structure_trap or obj_structure_broken_flooring or obj_effect_mine => true,
+        obj_effect or obj_structure => Dm.eq(PLANE_TO_TRUE(thing.plane), FLOOR_PLANE),
+        _ => false,
+    };
 
     public virtual void AfterChange(object flags = null, object oldType = null) //called after a turf has been replaced in ChangeTurf()
     {

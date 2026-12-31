@@ -537,12 +537,13 @@ public partial class datum_controller_global_vars
     // tg: code/__DEFINES/is_helpers.dm:30  (GLOBAL_MANAGED(turfs_without_ground, typecacheof(list(...))), __DEFINES/__globals.dm:5)
     public virtual void InitGlobalturfs_without_ground()
     {
-        // GAP(lead): /turf/open/chasm, /turf/open/lava and /turf/open/openspace are not declared (chasms and lava with the
-        // planets, open space with multi-z, later milestones): no turf is one, so leaving them out of the typecache gives
-        // the same answers; /turf/open/space/openspace is a subtype of /turf/open/space, which typecacheof covers.
         turfs_without_ground = typecacheof(Dm.list(
             typeof(turf_open_space),
-            typeof(turf_open_water)
+            typeof(turf_open_chasm),
+            typeof(turf_open_lava),
+            typeof(turf_open_water),
+            typeof(turf_open_openspace),
+            typeof(turf_open_space_openspace)
             )) as DmList;
         Dm.append(ref gvars_datum_init_order, "turfs_without_ground");
     }

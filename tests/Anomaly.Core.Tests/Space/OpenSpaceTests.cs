@@ -666,6 +666,140 @@ public class OpenSpaceTests
         r.AssertNoRuntimes();
     }
 
+    // What lies or is painted on a floor goes with it, on the lowest level as on the one over it, over which the hole is open to the room below.
+    [Theory]
+    [InlineData(2003, typeof(turf_open_space_basic))]
+    [InlineData(2004, typeof(turf_open_openspace))]
+    [InlineData(2004, typeof(turf_open_space_basic))]
+    public void A_floor_takes_the_marks_on_it_along(int z, Type hole)
+    {
+        AudioRoom r = Station(seed: 91);
+        Build(r, 5, 5, z, typeof(turf_open_floor_iron));
+        r.Step(5);
+        Type[] kinds = [typeof(obj_effect_decal_cleanable_dirt), typeof(obj_effect_decal_cleanable_blood), typeof(obj_effect_decal_cleanable_crayon), typeof(obj_effect_decal_cleanable_ash),
+            typeof(obj_effect_decal_cleanable_glass), typeof(obj_effect_decal_cleanable_vomit), typeof(obj_effect_decal_remains_human), typeof(obj_effect_decal_remains_plasma)];
+        List<obj_effect_decal> marks = r.In(() =>
+        {
+            Dm.@new<obj_effect_turf_decal>(locate(5, 5, z));
+            return kinds.Select(kind => (obj_effect_decal)Dm.@new(kind, locate(5, 5, z))).ToList();
+        });
+        int Paint() => r.In(() => Dm.each<IDmAppearance>(((turf)locate(5, 5, z)).overlays).Count(o => Equals(o.icon_state, "warningline")));
+        r.Step(5);
+        Assert.Equal(1, Paint());
+
+        Build(r, 5, 5, z, typeof(turf_open_floor_plating));
+        r.Step(5);
+        r.In(() => Assert.All(marks, mark => Assert.False(QDELETED(mark), $"{mark.type} stays on the plating under the tile")));
+
+        Build(r, 5, 5, z, hole);
+        r.Step(5);
+        r.In(() =>
+        {
+            Assert.All(marks, mark => Assert.True(QDELETED(mark), $"{mark.type} hangs where the floor was"));
+        });
+        Assert.Equal(0, Paint());
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void What_lies_on_a_lattice_goes_with_it()
+    {
+        AudioRoom r = Station(seed: 94);
+        Build(r, 5, 5, 2004, typeof(turf_open_openspace));
+        r.Step(5);
+        var (catwalk, rune, trap) = r.In(() => (Dm.@new<obj_structure_lattice_catwalk>(locate(5, 5, 2004)), Dm.@new<obj_effect_rune_convert>(locate(5, 5, 2004)), Dm.@new<obj_structure_trap_stun>(locate(5, 5, 2004))));
+        r.Step(5);
+        r.In(() => Assert.False(QDELETED(rune) || QDELETED(trap), "the catwalk holds them"));
+        r.In(() => qdel(catwalk));
+        r.Step(5);
+        r.In(() => Assert.True(QDELETED(rune) && QDELETED(trap), "nothing holds them now"));
+        r.AssertNoRuntimes();
+    }
+
+    [Theory]
+    [InlineData(2003, typeof(turf_open_space_basic))]
+    [InlineData(2004, typeof(turf_open_openspace))]
+    [InlineData(2004, typeof(turf_open_space_basic))]
+    public void A_floor_takes_what_lies_flat_on_it_along(int z, Type hole)
+    {
+        AudioRoom r = Station(seed: 93);
+        Build(r, 5, 5, z, typeof(turf_open_floor_plating));
+        r.Step(5);
+        Type[] kinds = [typeof(obj_effect_rune_convert), typeof(obj_effect_heretic_rune_big), typeof(obj_effect_grand_rune), typeof(obj_effect_cosmic_rune), typeof(obj_structure_alien_weeds_node),
+            typeof(obj_structure_spider_stickyweb), typeof(obj_structure_spider_spikes), typeof(obj_structure_spacevine), typeof(obj_structure_glowshroom), typeof(obj_structure_trap_stun), typeof(obj_effect_mine_shrapnel),
+            typeof(obj_structure_minecart_rail), typeof(obj_structure_broken_flooring_pile), typeof(obj_structure_pipe_cleaner)];
+        var (flat, wall, stairs, safe) = r.In(() =>
+        {
+            List<obj> made = kinds.Select(kind => (obj)Dm.@new(kind, locate(5, 5, z))).ToList();
+            var shroom = Dm.@new<obj_structure_glowshroom>(locate(5, 5, z));
+            made.OfType<obj_structure_glowshroom>().Single().floor = 1;
+            shroom.floor = 0; // (it grows on the wall beside)
+            return (made, shroom, Dm.@new<obj_structure_stairs>(locate(5, 5, z)), Dm.@new<obj_structure_safe_floor>(locate(5, 5, z)));
+        });
+        r.Step(5);
+        r.In(() => Assert.All(flat, thing => Assert.False(QDELETED(thing), $"{thing.type} lies on the floor")));
+
+        Build(r, 5, 5, z, hole);
+        r.Step(5);
+        r.In(() =>
+        {
+            Assert.All(flat, thing => Assert.True(QDELETED(thing), $"{thing.type} hangs where the floor was"));
+            Assert.False(QDELETED(wall) || QDELETED(stairs), "a wall's mushroom and stairs do not lie on the floor");
+            Assert.False(QDELETED(safe), "a safe keeps what is in it");
+            Assert.False(Dm.truthy(safe.anchored), "and comes loose");
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Theory]
+    [InlineData(typeof(obj_structure_safe_floor))]
+    [InlineData(typeof(obj_structure_frame_machine))]
+    public void What_comes_loose_over_a_hole_falls(Type kind)
+    {
+        AudioRoom r = Station(seed: 95);
+        Build(r, 5, 5, 2003, typeof(turf_open_floor_iron));
+        Build(r, 5, 5, 2004, typeof(turf_open_floor_iron));
+        r.Step(5);
+        var thing = r.In(() => (obj)Dm.@new(kind, locate(5, 5, 2004)));
+        r.In(() =>
+        {
+            Waiting.NoSleep(thing.set_anchored(TRUE));
+            SSmapping.gravity_by_z_level[2004f] = 1f;
+            set_turf_to_area(locate(5, 5, 2004), Dm.@new<area_station_engineering>());
+        });
+        r.Step(5);
+        Build(r, 5, 5, 2004, typeof(turf_open_openspace));
+        r.Step(30);
+        r.In(() => Assert.Equal(2003f, Dm.num(thing.z)));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void A_mark_never_hangs_in_the_air()
+    {
+        AudioRoom r = Station(seed: 92);
+        Build(r, 5, 5, 2004, typeof(turf_open_openspace));
+        r.Step(5);
+        obj_effect_decal Spill() => r.In(() => Dm.@new<obj_effect_decal_cleanable_blood>(locate(5, 5, 2004)));
+        Assert.True(r.In(() => QDELETED(Spill())), "nothing is under the hole");
+
+        obj_structure_lattice_catwalk catwalk = r.In(() => Dm.@new<obj_structure_lattice_catwalk>(locate(5, 5, 2004)));
+        obj_effect_decal held = Spill();
+        Assert.Equal((false, 2004f), r.In(() => (QDELETED(held), held.z)));
+        r.In(() => qdel(catwalk));
+        r.Step(5);
+        Assert.True(r.In(() => QDELETED(held)), "the catwalk it lay on is gone");
+
+        Build(r, 5, 5, 2003, typeof(turf_open_floor_plating));
+        r.Step(5);
+        obj_effect_decal fallen = Spill();
+        Assert.Equal((false, 2003f), r.In(() => (QDELETED(fallen), fallen.z)));
+
+        // a puff of a spray bottle flies
+        Assert.False(r.In(() => QDELETED(Dm.@new<obj_effect_decal_chempuff>(locate(20, 5, 2003)))));
+        r.AssertNoRuntimes();
+    }
+
     [Fact]
     public void The_same_twice_gives_the_same_world()
     {
