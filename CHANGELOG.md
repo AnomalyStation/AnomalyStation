@@ -11,6 +11,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - The dev menu's Physics tab draws collision shapes, reach, paths, creatures' ways and corrections in the world, and lists the server's costs.
 - Infinite ammo for a player: a check box in the dev menu's Player tab, or `infiniteammo WHO` in the console.
+- In open space fine dust streaks past you as you fly, so you see which way and how fast you drift.
 - How far a hand reaches is a server setting (`HAND_REACH`), and a slider in the dev menu's Physics tab changes it while you play.
 
 ### Changed

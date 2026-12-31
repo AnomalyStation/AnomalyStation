@@ -408,6 +408,7 @@ public partial class GameScene : Node3D
         // D288: the sky is a starfield; the light is P7's layer: the sources as Godot lights, the sun and the light of space on what is open to it (D114's grid as the dev comparison).
         Starfield.Apply(GetNode<WorldEnvironment>("WorldEnvironment").Environment);
         Starfield.AddFlare(this);
+        AddChild(_dust = new SpaceDust());
         AddChild(_buildGhost = new BuildGhost { Name = "BuildGhost" }); // D320: the held tool's next build on the aimed tile
         _ghostIcons = textures.Library;
         if (_minimap != null)
@@ -777,6 +778,7 @@ public partial class GameScene : Node3D
     }
 
     private ShuttleFx _shuttleFx;
+    private SpaceDust _dust;
     private double _hyperspaceCheck;
     private Vector3? _hyperspaceFlow;
     private (int MinX, int MinY, int MaxX, int MaxY, int Z)? _hyperspaceShip;
@@ -1167,6 +1169,7 @@ public partial class GameScene : Node3D
             _rig.Rotation = new Vector3(_lensView.Pitch, _lensView.Yaw, 0f);
         }
         UpdateAiWallFade(delta);
+        _dust.Step(_feed.Replica, hasOwn && _rig.Mode != CameraMode.Free && !cameraEye ? feet : null, (int)pose.Z, _rig.Camera.GlobalPosition, delta);
         _map.SetEyeOccluder(_rig.Camera.GlobalPosition);
         _aiLensObstructed = aiOrbit && AiLensInsideSolid(_rig.Camera.GlobalPosition);
         Vector2 window = GetViewport().GetVisibleRect().Size; // DV786: the docked bar pushes the view (last frame's layout; the HUD is laid out after)
