@@ -1,6 +1,8 @@
 # Real 3D: collision shapes, real distances, free bodies
 
-Status: agreed with the owner on 2026-12-27 with the answers in section 10 (D483). Stages 0 to 8 are built and measured (stage 4: [real-3d-bodies.md](real-3d-bodies.md), stage 5: [real-3d-ways.md](real-3d-ways.md), stage 7: [real-3d-things.md](real-3d-things.md), stage 8: [real-3d-distances.md](real-3d-distances.md)) and are being play tested. The work is done in the branch `3d-enhancements`, apart from `main` and from the roadmap. The movement part builds on the
+Status: agreed with the owner on 2026-12-27 with the answers in section 10 (D483). Stages 0 to 8 are built and measured (stage 4: [real-3d-bodies.md](real-3d-bodies.md), stage 5: [real-3d-ways.md](real-3d-ways.md), stage 7: [real-3d-things.md](real-3d-things.md), stage 8: [real-3d-distances.md](real-3d-distances.md)). The owner's play tests up to 2026-12-30 are done and what they found is fixed. The work is done in the branch `3d-enhancements`, apart from `main` and from the roadmap.
+Left, in this order: one complete run of all tests on the final state, the whole-station ones included (since the last one only the pieces that a change touches were run), endless space
+([endless-space.md](endless-space.md)), jumping and sprinting (stage 9). Four questions are open (section 10). The movement part builds on the
 study [12-full-3d.md](../research/12-full-3d.md). New here: a shape for every object, creatures without a player, and their
 navigation.
 
@@ -560,6 +562,13 @@ the owner did not change. All of them can still be changed.
 | 7 | Where does this go on the roadmap? | Nowhere for now: separate work in its own branch |
 | 8 | Do levels still count for one who flies? | No: admins' flight, jetpacks, weightless people, wind, ghosts and the AI's eye go in any direction like a free camera, a singularity pulls through the levels, a push off a wall sends one where the camera looks, and Page Up and Page Down go (stage 6) |
 | 9 | May a crate be pushed onto a chair's tile? | No: things stop at furniture, also at what people walk through (built with stage 5) |
+
+Still open (asked on 2026-12-30):
+
+- Without gravity a wall within reach holds whoever fires, as in tg. Shall a shot push one in a narrow corridor too?
+- The hand's reach is 2 m by default. 2.3 m is recommended: nearly everything on the four straight tiles comes into reach then.
+- Shall floors and ceilings count as something to push off from without gravity? Only walls and solid things do.
+- Shall the wind carry people out into space through a hole in the roof? It is only drawn there.
 
 **What 2 m costs.** A table is 2 m deep, so the wall behind it is about 2.3 m from the eye of a person who stands at the table.
 With 2 m of reach 301 of MetaStation's 1,267 wall devices (alarms, buttons, power controllers, intercoms) and 212 of MetaStation
