@@ -221,6 +221,22 @@ client's scripted map applies the same catalog rule, and leaves a thing alone wh
   the light grid, the deny flash and the door's open fraction work as for the pieces, and an instance only pays for its own part's
   vertices (the shared piece mesh draws every part's vertices for every piece).
 
+## The golf cart (DV1747)
+
+The golf cart has no model file. Its body is built from tg's own pictures: `GolfCart.Faces` (engine-free, `Shared/World/GolfCart.cs`) lists its
+faces, each a part of one of the states of `golfcart_split.dmi` with its four corners in pixels from the cart's middle, and `GolfCartBody` makes a mesh
+of them for the front, the bed and the windshield. `EntityLayer.GolfCart.cs` places it once a frame, before any entity: midway between the places tg's
+cart and its bed are drawn at, along the line from the bed to the cart, so it glides round corners with them. Nothing of it asks where the eye is.
+
+- tg draws one part in several pictures: the windshield's posts are in the one from the side, the one from the front and the bed's. Each part is a face
+  once, on the lines of the side view, and faces that meet share their edge, where both pictures are opaque (`GolfCartTests` checks it on tg's icons).
+- The own eye in first person stays over the tile's middle; `GolfCart.RiderEye` moves it toward the seat or the bed. No other camera uses it.
+- The load is the one overlay of the cart that is not of its own icon (`GolfCart.Load`). `MapRenderer.ShowCargo` draws it with the model the catalog has
+  for its icon and state, under a node of its own that moves with the cart; a load without a model is its picture, standing on the bed.
+- A mob buckled on the tile of the cart is its driver, on the tile of the bed its passenger: drawn at the seat or on the bed, not at tg's pixel offset.
+- A click hits a box round that half of the body (`GolfCart.ClickBox`), which gives way to the people in it, and the aim outlines that half.
+- Its numbers are the static fields of `GolfCart`, with sliders in the developer panel's View tab.
+
 ## Tests
 
 `tests/Anomaly.Server.Tests/Client/Models/ModelTests.cs` builds every part of every catalog entry from the repository's files and checks the rules;

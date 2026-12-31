@@ -14,6 +14,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Changed
 
 - A ladder you build from rods stands on the side you are looking at, so you stand in front of it.
+- A golf cart is one solid body that keeps its shape from every side and turns only when it drives, with its load and its riders standing on it.
 ### Fixed
 
 - Machines on a running conveyor belt pass their output on along it: boulders reach the refinery, and a recycler no longer eats its own sheets.

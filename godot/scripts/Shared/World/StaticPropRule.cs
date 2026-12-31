@@ -64,6 +64,7 @@ public static class StaticPropRule
             || typePath.StartsWith(ParticlePrefix, StringComparison.Ordinal) || typePath.StartsWith(PointArrowPrefix, StringComparison.Ordinal) || typePath == MiningPingType || typePath == HologramType || typePath == NarsieType || ShotLook.KindOf(typePath) != ShotKind.None
             || typePath.StartsWith(FoamedMetalPrefix, StringComparison.Ordinal) || typePath.StartsWith(WoodenBarricadePrefix, StringComparison.Ordinal)
             || typePath.StartsWith("/obj/structure/barricade/security", StringComparison.Ordinal)
+            || GolfCart.IsFront(typePath) || GolfCart.IsBed(typePath) // DV1747: a body over both their tiles
             || typePath.StartsWith("/obj/projectile", StringComparison.Ordinal) || typePath.StartsWith("/obj/effect/projectile", StringComparison.Ordinal)
             || typePath.StartsWith("/obj/effect/ebeam", StringComparison.Ordinal)));
 

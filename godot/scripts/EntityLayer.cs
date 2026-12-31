@@ -466,6 +466,7 @@ public partial class EntityLayer : Node3D
         // DV46: where the own body is drawn and the own mob's server tile, for the particles of the own body (NearEyeFade.OwnShift).
         bool hasOwn = _entries.TryGetValue(ownId, out Entry ownEntry) && TryPose(ownEntry.Entity, renderTick, out _ownPose);
         FindInsets();
+        PlaceCarts(renderTick);
         _flatPictures.Clear();
         bool hasLoosePictures = false;
         int pictures = 0;
@@ -571,7 +572,19 @@ public partial class EntityLayer : Node3D
                 ? PlayerSpritePose.SupportCell(e.Entity.TypePath, e.Entity.State, pose, e.Entity.FlightAt(renderTick))
                 : null;
             e.CanRest = restCell.HasValue;
-            if (Rest != null && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath)
+            Cart ridden = CartUnder(e, pose, out Vector3 onCart, out bool onCartBed);
+            e.OnCart = ridden != null;
+            if (e.OnCart)
+            {
+                // DEVIATION(DV1747): a person on a golf cart sits in its seat or stands or lies on its bed, wherever the cart is drawn
+                position = onCart;
+                e.LiesOnTop = restCell.HasValue;
+                e.StandsAt = onCartBed && !e.LiesOnTop ? GolfCart.BedHeight : 0f;
+                e.Support = (PlayerSpritePose.CartBed, -(float)ridden.Place.Heading, Vector3.Zero);
+                if (e.Entity.Id == ownId)
+                    OwnCartSpot = position;
+            }
+            else if (Rest != null && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath)
                 && e.Ground.CanUseSupport(e.Entity.State, AtRest(pose, out int tx, out int ty), motion, out bool allowSlot)
                 && Rest(e.Entity.Id, tx, ty, pose.Z, out Vector3 rest, out bool onSlot) && (!onSlot || allowSlot))
             {
@@ -793,9 +806,9 @@ public partial class EntityLayer : Node3D
     public void RememberAimedHit(long id, Vector3 world, double now)
     {
         _aimedMelee[id] = (world, now);
-        if (_entries.TryGetValue(id, out Entry e) && e.Billboard != null)
+        if (_entries.TryGetValue(id, out Entry e) && (e.Billboard != null || e.Cart is { Drawn: true }))
         {
-            e.AimOffset = world - e.Billboard.GlobalPosition;
+            e.AimOffset = world - HitOrigin(e);
             e.AimAt = now;
         }
     }
@@ -1087,6 +1100,11 @@ public partial class EntityLayer : Node3D
             return UpdateSmoke(e);
         if (FoamVolume.Applies(e.Entity.TypePath))
             return UpdateFoam(e, now);
+        if (e.Cart is { Placed: true } cart && UpdateCart(e, cart, now))
+        {
+            ApplyHit(e, now);
+            return true;
+        }
         if (e.Entity.TypePath == BlastVolume.BlastType)
         {
             e.Blast ??= BlastVolume.Create(e.Node);
@@ -1317,7 +1335,7 @@ public partial class EntityLayer : Node3D
         bool looseItem = !e.IsVisual && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath);
         // A flat thing is ordered by its height over the floor (flatLift), as the batch's floor decals are: the rank's pull toward the eye would lift
         // it over the items and mobs on its tile (a floor-plane layer such as the alien weeds' ranks highest of all), by an amount that changes with the view
-        if (liesFlat || playerBody)
+        if (liesFlat || playerBody || e.OnCart) // (a rider is before or behind the parts of the cart's body by where he is)
             e.Billboard.SetDepthRank(0f, false);
         else if (!e.IsVisual && PoseSource.IsFreeRide(e.Entity))
         {
@@ -1345,7 +1363,7 @@ public partial class EntityLayer : Node3D
         // a body on a bed or a table lies across its top's middle: tg's lying pixel_y (-6, living.dm:750) pulls the 2D sprite onto the
         // table's drawn top, in 3D it put the body on the table's south edge
         int groundY = e.LiesOnTop ? 0 : root.PixelY;
-        if (hasRoot && (root.PixelX != 0 || groundY != 0) && e.Entity.State.Flight.IsNone)
+        if (hasRoot && (root.PixelX != 0 || groundY != 0) && e.Entity.State.Flight.IsNone && !e.OnCart)
             ground = new Vector3(root.PixelX * (TileSpace.TileSize / 32f) * offsetScale, 0f, -groundY * (TileSpace.TileSize / 32f) * offsetScale);
         if (e.VisualFlat)
         {
@@ -1392,7 +1410,7 @@ public partial class EntityLayer : Node3D
         }
         // a standing mob's own pixel_z (a stool's sitter, chair.dm:336) is height: the picture's drop to the floor would take it away
         e.SeatLift = 0f;
-        if (hasRoot && e.Mount == null && !e.IsVisual && !lying && e.Entity.IsMob() && root.PixelZ > 0)
+        if (hasRoot && e.Mount == null && !e.IsVisual && !lying && e.Entity.IsMob() && root.PixelZ > 0 && !e.OnCart)
         {
             e.SeatLift = RiderPose.SeatLiftPixels(root.PixelZ, e.Billboard.BottomTrim) * (TileSpace.TileSize / 32f) * scale;
             ground.Y += e.SeatLift;
@@ -2640,7 +2658,9 @@ public partial class EntityLayer : Node3D
             e.HitStart = now;
             Vector3 at;
             if (now - e.AimAt <= AimedHitSeconds)
-                at = e.Billboard.GlobalPosition + e.AimOffset;
+                at = HitOrigin(e) + e.AimOffset;
+            else if (e.Cart is { Drawn: true })
+                at = HitOrigin(e) + Vector3.Up * GolfCart.BedHeight;
             else
             {
                 SpriteRect rect = e.Billboard.Rect;
@@ -2814,6 +2834,11 @@ public partial class EntityLayer : Node3D
             double floor = TileSpace.WorldY(z);
             int tx = (int)Math.Round(e.Pose.X), ty = (int)Math.Round(e.Pose.Y);
             PickSurface surface = PickSurface.Billboard;
+            if (e.Cart is { Shown: true })
+            {
+                into.Add(CartShape(e));
+                continue;
+            }
             // DV247: a foamed metal wall drawn as a block is clicked anywhere on its tile's block (tg's 32-pixel opaque tile)
             if (e.Foam != null && e.Foam.Visible && FoamVolume.IsBlock(e.Entity.TypePath))
             {
@@ -3064,6 +3089,7 @@ public partial class EntityLayer : Node3D
         _entries[entity.Id] = entry;
         entry.ListIndex = _list.Count;
         _list.Add(entry);
+        NoteCart(entry);
     }
 
     private readonly List<Entry> _landing = new(); // deleted shots still flying to their last place (Remove)
@@ -3119,6 +3145,7 @@ public partial class EntityLayer : Node3D
             MobCount--;
         if (PropKinds.IsBedsheet(entity.TypePath))
             MapHost?.TakeSheet(entity.Id);
+        ForgetCart(entry);
         ReleaseTexts(entry);
         entry.Node.QueueFree();
     }
@@ -3317,6 +3344,8 @@ public partial class EntityLayer : Node3D
         public bool DrawnProne;
         public bool CanRest;
         public bool LiesOnTop; // lying on a bed's or a table's top (DV127): tg's lying pixel_y is not its ground offset
+        public bool OnCart; // DV1747: it rides a golf cart, whose seat or bed gives its place
+        public Cart Cart; // DV1747: the golf cart this is, or whose bed it is
         public Entry Mount; // DV890: the mob it rides this frame (version 103), null for none
         public float RiderLift; // DV890: how far its picture is raised on its mount (metres), 0 for none
         public float SeatLift; // how far a standing mob's picture is raised by its own pixel_z (metres; a stool's sitter), 0 for none
