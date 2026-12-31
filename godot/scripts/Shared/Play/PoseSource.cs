@@ -158,8 +158,8 @@ public sealed class PoseSource : IPoseSource
         // round trip behind
         if (track.Has && IsFreeRide(entity) && OwnRides(entity.Id))
         {
-            (float ox, float oy, _) = _own.RenderPosition(out track.Lift);
-            track.Pose = track.Pose with { X = ox, Y = oy };
+            (float ox, float oy, int oz) = _own.RenderPosition(out track.Lift);
+            track.Pose = track.Pose with { X = ox, Y = oy, Z = oz };
         }
         // DEVIATION(DV573): a mob buckled to an object is drawn where that object is drawn (a dragged bed and its patient, a wheelchair and its
         // rider move as one; the mob's own glide and the object's differ), the own one too, so the own eye rides with the seat

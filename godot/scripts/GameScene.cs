@@ -1448,11 +1448,17 @@ public partial class GameScene : Node3D
             BeginWalkHold(key.PhysicalKeycode); // DV871: the walk key held, not a switch
             return;
         }
-        if (!_modifierTap.Wait(name, action, KeyboardTaken || _rig.Mode == CameraMode.Free, ModifierTap.OtherModifiers(name, key.ShiftPressed, key.CtrlPressed, key.AltPressed, key.MetaPressed), (long)Input.GetMouseButtonMask()))
+        if (!_modifierTap.Wait(name, action, KeyboardTaken || _rig.Mode == CameraMode.Free, ModifierTap.OtherModifiers(name, key.ShiftPressed, key.CtrlPressed, key.AltPressed, key.MetaPressed), (long)Input.GetMouseButtonMask(), atOnce: NoClickWith()))
             RunKeyAction(action, name);
     }
 
     private readonly ModifierTap _modifierTap = new();
+
+    // Whether a Ctrl or Shift that goes down now is surely the flight's, not the first half of a click: the own body flies by itself and there is nothing at hand to pull or look at.
+    private bool NoClickWith()
+        => _session?.Prediction.Driven == true && !_mouse.CursorMode
+            && !(_target.Kind == TargetKind.Entity && _aimed is (_, double metres) && metres <= _feed.Replica?.Own.HandReach + 0.3);
+
     private bool _pressExtraShift, _pressExtraCtrl;
 
     // The action of a key press (key: the physical key's name), or of a lone Ctrl or Shift let go (ModifierTap).

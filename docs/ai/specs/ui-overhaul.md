@@ -193,7 +193,7 @@ keys their player changed; untouched keys follow the layout. The "Default now" c
 | Whisper (slice 4E) | none | FocusWhisperChatWindow: , | , (comma) |
 | Move the pulled thing (slice 4E) | none | MovePulledObject: Ctrl+right click | Ctrl+right click, with an empty hand and the cursor captured |
 | Point | Shift+middle click | Point: Shift+middle click | unchanged |
-| Up a level, down a level | Space, Ctrl | none; Ctrl is the modifier of pull and throw | Space and PageUp, Ctrl and PageDown (DV422). Ctrl alone acts when it is let go with nothing else pressed meanwhile, so Ctrl+E and Ctrl+left click do not also go down a level; Space never throws (DV1091) |
+| Up a level, down a level | Space, Ctrl | none; Ctrl is the modifier of pull and throw | Space and PageUp, Ctrl and PageDown (DV422). Ctrl alone acts when it is let go with nothing else pressed meanwhile, so Ctrl+E and Ctrl+left click do not also go down a level; who flies by themselves goes down from its press on, unless something at hand is under the crosshair, and may shoot on the way; Space never throws (DV1091) |
 | Resist, pray, give, push to talk, flashlight, scoreboard, the other function keys | B, P, G, N, L, K, F1 F2 F5 F9 F10, \ | none | unchanged |
 
 Later packages: 1 to 9 become the belt hotbar and the action buttons move to Shift+1 to 9 (package 3); E becomes world

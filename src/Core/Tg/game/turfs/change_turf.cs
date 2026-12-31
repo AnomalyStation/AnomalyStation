@@ -374,6 +374,7 @@ public partial class turf : atom
         // we need to update gravity for any mob on a tile that is being created or destroyed
         foreach (mob_living target in Dm.each<mob_living>(new_turf.contents))
             await target.refresh_gravity();
+        await OpeningWeight.Changed(new_turf); // DEVIATION(DV2063): and on the openings over it
 
         return new_turf;
     }

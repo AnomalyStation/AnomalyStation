@@ -95,7 +95,8 @@ public sealed class Bodies
     }
 
     /// <summary>
-    /// DEVIATION(DV2020): what a flier leaves behind it (a jetpack's trail, an exosuit's or a bike's flame) hangs where the flier is, not on the floor in the middle of the tile.
+    /// DEVIATION(DV2020): what a flier leaves behind it (a jetpack's trail, an exosuit's or a bike's flame) hangs where the flier is, not on the floor in the middle of the tile. It
+    /// is on the flier's tile or one beside it, on any level; made farther off, it stays where it was made.
     /// </summary>
     internal static void LeaveAt(atom_movable effect, atom flier)
     {
@@ -103,6 +104,8 @@ public sealed class Bodies
             return;
         (double x, double y, int z, _, double up) = PlaceOf(world, body);
         const double tile = ShotGeometry.PixelsPerTile;
+        if (Math.Abs(on.x - x / tile) > 2 || Math.Abs(on.y - y / tile) > 2 || Math.Abs(on.z - z) > 1)
+            return;
         FlightSeam.Glide(effect, FlightArc.Rest(world.Tick, (float)(x / tile), (float)(y / tile), (int)on.z, (float)Math.Max(0, up + (z - on.z) * ShotGeometry.CeilingPixels)));
     }
 

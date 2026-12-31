@@ -764,8 +764,12 @@ public class OpenSpaceTests
         r.In(() =>
         {
             Waiting.NoSleep(thing.set_anchored(TRUE));
-            SSmapping.gravity_by_z_level[2004f] = 1f;
-            set_turf_to_area(locate(5, 5, 2004), Dm.@new<area_station_engineering>());
+            var room = Dm.@new<area_station_engineering>();
+            foreach (float z in new[] { 2003f, 2004f }) // (a hole over a floor without weight has none either)
+            {
+                SSmapping.gravity_by_z_level[z] = 1f;
+                set_turf_to_area(locate(5, 5, z), room);
+            }
         });
         r.Step(5);
         Build(r, 5, 5, 2004, typeof(turf_open_openspace));
@@ -797,6 +801,32 @@ public class OpenSpaceTests
 
         // a puff of a spray bottle flies
         Assert.False(r.In(() => QDELETED(Dm.@new<obj_effect_decal_chempuff>(locate(20, 5, 2003)))));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void A_gateway_is_as_high_as_the_room_over_it()
+    {
+        AudioRoom r = Station(seed: 96);
+        CeilingSystem ceilings = CeilingSystem.Of(r.World);
+        obj_machinery_gateway_centerstation gate = r.In(() => Dm.@new<obj_machinery_gateway_centerstation>(locate(5, 5, 2003)));
+        float Top()
+        {
+            r.Step();
+            return r.In(() => ShapeIndex.Of(r.World).Find(gate).Hit.Max(part => part.Bounds().Max.Y));
+        }
+        Assert.Equal(5.95f, Top(), 0.1f); // three levels, with nothing over it
+
+        r.In(() => ceilings.Initialize());
+        r.In(() => Assert.True(ceilings.Set(5, 5, 2004, CeilingState.Of(CeilingState.Plating))));
+        Assert.Equal(3.95f, Top(), 0.1f);
+        Build(r, 6, 5, 2004, typeof(turf_open_floor_plating)); // (it is three tiles wide)
+        Assert.Equal(1.95f, Top(), 0.1f);
+
+        Build(r, 6, 5, 2004, typeof(turf_open_space_basic));
+        Assert.Equal(3.95f, Top(), 0.1f);
+        r.In(() => Assert.True(ceilings.Set(5, 5, 2004, default)));
+        Assert.Equal(5.95f, Top(), 0.1f);
         r.AssertNoRuntimes();
     }
 

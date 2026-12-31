@@ -98,6 +98,7 @@ public sealed class ShapeIndex
     private readonly HashSet<(int X, int Y, int Z)> _rebuilt = new(); // tiles whose floor or wall is a new one
     private readonly Dictionary<long, (int X, int Y, int Z)> _holders = new(); // what keeps one over a hole (a lattice, a ladder, a lift), and on which tile
     private readonly Dictionary<(int X, int Y, int Z), (WalkTile Shape, long Tick)> _coming = new(); // what tiles are about to be, and from which tick on
+    private readonly HashSet<long> _gateways = new(); // each as high as the room over it
     private LooseThings _loose;
     private readonly HashSet<long> _stirred = new(); // the loose things that moved or changed since the replicator last asked
     private readonly List<(int, int, int)> _reached = new(); // (of PlaceAt)
@@ -112,7 +113,10 @@ public sealed class ShapeIndex
         _around = AtomShapes.Around(world);
         CeilingSystem.Of(world).Changed += (x, y, z) =>
         {
-            if (_hints != null && MapView.Ask(_world, x, y, z + 1) is turf_open_space)
+            if (_hints == null)
+                return;
+            NoteGateways(x, y, z, _changed);
+            if (MapView.Ask(_world, x, y, z + 1) is turf_open_space)
                 Reopen((x, y, z)); // (the roof under open space)
         };
     }
@@ -383,6 +387,7 @@ public sealed class ShapeIndex
             _tiles.Clear();
             _grounds.Clear();
             _holders.Clear();
+            _gateways.Clear();
             _newest = 0;
         }
         for (long high = _world.Objects.HighestId; _newest < high;)
@@ -410,6 +415,7 @@ public sealed class ShapeIndex
         foreach ((int x, int y, int z) in _rebuilt)
         {
             NoteAround(x, y, z, beside);
+            NoteGateways(x, y, z, beside);
             Reopen((x, y, z));
         }
         foreach (long id in beside)
@@ -443,6 +449,17 @@ public sealed class ShapeIndex
         Note(x, y, z - 1);
         Note(x, y, z + 1);
     }
+
+    // A floor or a roof that comes or goes over a gateway makes it lower or higher (ModelMesh.GatewayScale).
+    private void NoteGateways(int x, int y, int z, HashSet<long> changed)
+    {
+        foreach (long id in _gateways)
+            if (_things.TryGetValue(id, out Solid gate) && z >= gate.On.z && z <= gate.On.z + 2 && Math.Abs(x - gate.On.x) <= 2 && Math.Abs(y - gate.On.y) <= 2)
+                changed.Add(id);
+    }
+
+    /// <summary>An opening has weight now, so that one falls through it, or none any more.</summary>
+    internal void Reopened(turf opening) => _rebuilt.Add(((int)opening.x, (int)opening.y, (int)opening.z));
 
     // A tile and the one above it may have a floor now, or none.
     private void Reopen((int X, int Y, int Z) tile)
@@ -486,6 +503,10 @@ public sealed class ShapeIndex
             _rides.Add(id);
         else
             _rides.Remove(id);
+        if (now?.Thing is obj_machinery_gateway)
+            _gateways.Add(id);
+        else
+            _gateways.Remove(id);
         if (now != null)
         {
             _things[id] = now;

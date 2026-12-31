@@ -254,6 +254,7 @@ public static partial class LocomotionSeam
         internal (long Thing, (int X, int Y, int Height) To, long Until)? Puts;
 
         internal bool Stood; // whether its feet were ever put onto what it stands on
+        internal bool Through; // whether it went through walls and floors at its last step
         internal FootPlace? Feet; // where they were when what is under them was last looked at; null: what is there now does not count as stepped on
 
         // DV2008: the side on which it presses what it bumps into (0: it bumps into nothing).

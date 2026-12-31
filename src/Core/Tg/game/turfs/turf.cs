@@ -432,6 +432,7 @@ public partial class turf : atom
 
         //changes to make after turf has moved
         on_change_area(old_area, new_area);
+        Waiting.NoSleep(OpeningWeight.Changed(this)); // DEVIATION(DV2063)
     }
 
     /// Allows for reactions to an area change without inherently requiring change_area() be called (I hate maploading)

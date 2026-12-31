@@ -878,7 +878,8 @@ public partial class GameScene
     private ClickModifiers PreviewModifiers()
     {
         ClickModifiers held = HeldModifiers();
-        PlayAction? action = _options.Bindings.ActionOfPress("MouseLeft", Input.IsPhysicalKeyPressed(Key.Shift), Input.IsPhysicalKeyPressed(Key.Ctrl));
+        PlayAction? action = _options.Bindings.ActionOfPress("MouseLeft", Input.IsPhysicalKeyPressed(Key.Shift) && !_modifierTap.HeldAlone("Shift"),
+            Input.IsPhysicalKeyPressed(Key.Ctrl) && !_modifierTap.HeldAlone("Ctrl"));
         return held != ClickModifiers.None || !KeyBindings.TakesModifiedMouse(action) ? held : KeyBindings.ModifiedClick(action.Value, false, false);
     }
 
@@ -2300,10 +2301,27 @@ public partial class GameScene
         }
     }
 
+    private bool _leftAsRight;
+
+    // The button of a press or a release. A Mac tells of the left button as the right one while Ctrl is held; what is down on the mouse itself says which it was.
+    private MouseButton ButtonOf(InputEventMouseButton told)
+    {
+        if (told.ButtonIndex != MouseButton.Right || !OS.HasFeature("macos"))
+            return told.ButtonIndex;
+        if (told.Pressed)
+            _leftAsRight = told.CtrlPressed && (DisplayServer.MouseGetButtonState() & (MouseButtonMask.Left | MouseButtonMask.Right)) == MouseButtonMask.Left;
+        return _leftAsRight ? MouseButton.Left : MouseButton.Right;
+    }
+
     // D292 (the owner, 2026-10-29): the cursor-mode key (Tab) or Esc in a text field goes back to the game, before the field takes it (the
     // chat switches its channel with Shift+Tab, DV224)
     public override void _Input(InputEvent @event)
     {
+        if (@event is InputEventMouseButton mouse)
+            mouse.ButtonIndex = ButtonOf(mouse);
+        // a Ctrl or Shift that flies the own body is no part of another press
+        if (@event is InputEventWithModifiers with && @event is InputEventKey or InputEventMouseButton)
+            (with.CtrlPressed, with.ShiftPressed) = (with.CtrlPressed && !_modifierTap.HeldAlone("Ctrl"), with.ShiftPressed && !_modifierTap.HeldAlone("Shift"));
         // ModifierTap: any key or button pressed while a lone Ctrl or Shift waits cancels its action (seen here, before a window or field takes it)
         if (@event is InputEventKey { Pressed: true, Echo: false } pressed)
             _modifierTap.AnyPress(pressed.PhysicalKeycode.ToString(), moves: _modifierTap.Waiting != null && MovesOwn(pressed.PhysicalKeycode.ToString()));

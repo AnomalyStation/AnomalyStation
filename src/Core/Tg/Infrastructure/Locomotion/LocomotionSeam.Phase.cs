@@ -95,6 +95,12 @@ public static partial class LocomotionSeam
             ForgetOldContacts(c, world.Tick);
             SyncPosture(c);
             Follow(seam, c); // a loc change tg made since the last phase: a shove, forceMove, a teleport, PushAM's follow
+            bool through = IsNoClip(mob);
+            if (c.Through && !through && c.OnGrid)
+                await StandWhereItLooks(world, seam, c);
+            c.Through = through;
+            if (QDELETED(mob))
+                return;
             if (!c.Stood && c.OnGrid)
                 (c.Stood, c.State.Height) = (true, MotionStep.RestHeight(seam.View, c.State.X, c.State.Y, c.State.Z, BodyOf(c), c.State.Posture == Posture.Lying)); // (a cat on a table)
             while (c.Recoils is { Count: > 0 } recoils && recoils.Peek().Tick <= world.Tick)

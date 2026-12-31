@@ -91,8 +91,9 @@ public static class SampleInterpolator
             if (u > 1.0)
                 u = 1.0;
             float yaw = LerpYaw(earlier.Yaw, later.Yaw, (float)u);
-            int climbed = later.Height - earlier.Height + (later.Z - earlier.Z) * level;
-            if (later.Z != earlier.Z && Math.Abs(climbed) > level * 3 / 4 || IsTeleport(earlier, later, options))
+            int climbed = Climb(earlier, later, level);
+            bool put = later.Z != earlier.Z && Math.Abs(climbed) > level * 3 / 4 && !(i + 2 < count && FliesOn(newestFirst[i + 2], earlier, later, level));
+            if (put || IsTeleport(earlier, later, options))
             {
                 // No motion between the two: the entity is where it was until the later sample's tick.
                 pose = new SampledPose(earlier.PosX / SubunitsPerTile, earlier.PosY / SubunitsPerTile, earlier.Z, yaw, earlier.Posture, false, earlier.Height / SubunitsPerTile);
@@ -112,6 +113,13 @@ public static class SampleInterpolator
     }
 
     private static readonly InterpolationOptions Default = new();
+
+    // How far up an entity went between two samples, over the levels' floors (1/256 tile).
+    private static int Climb(in PoseSample earlier, in PoseSample later, int level) => later.Height - earlier.Height + (later.Z - earlier.Z) * level;
+
+    // Whether a climb goes on from the one before it, about as fast: a body in flight, not one that was put on another level.
+    private static bool FliesOn(in PoseSample before, in PoseSample earlier, in PoseSample later, int level)
+        => Math.Abs(Climb(earlier, later, level) / (double)(later.Tick - earlier.Tick) - Climb(before, earlier, level) / (double)(earlier.Tick - before.Tick)) <= level / 2.0;
 
     private static bool IsTeleport(in PoseSample a, in PoseSample b, InterpolationOptions options)
     {

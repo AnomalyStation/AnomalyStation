@@ -69,15 +69,21 @@ public class ShapeAgreementTests(ITestOutputHelper output)
         Assert.True(different.Count == 0, string.Join(Environment.NewLine, different.OrderByDescending(d => d.Value.Count).Take(40).Select(d => $"{d.Value.Count} x {d.Key}, first {d.Value[0]}")));
         Assert.True(same > 5000);
 
-        Assert.Equal([], Stale(w.World));
+        AssertCurrent(w.World, "after the join");
         Change(w.World);
-        Assert.Equal([], Stale(w.World));
+        AssertCurrent(w.World, "after the changes");
         w.Run(100); // (airlocks shut again, the round goes on)
-        Assert.Equal([], Stale(w.World));
+        AssertCurrent(w.World, "five seconds later");
         List<string> others = BoxCollisionGameplayTests.Different(w, replica); // and the client's body collides with the same boxes
         w.Run(5);
         others = others.Intersect(BoxCollisionGameplayTests.Different(w, replica)).ToList(); // (the client is a tick behind: a rock that was dug through just now is no difference)
         Assert.True(others.Count == 0, string.Join(Environment.NewLine, others));
+    }
+
+    private static void AssertCurrent(World world, string when)
+    {
+        List<string> stale = Stale(world);
+        Assert.True(stale.Count == 0, $"{when}:{Environment.NewLine}{string.Join(Environment.NewLine, stale)}");
     }
 
     // What the index says of every thing on a turf, where that is not what the thing's own shape is now.

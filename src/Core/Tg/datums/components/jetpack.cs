@@ -149,10 +149,13 @@ public partial class datum_component_jetpack : datum_component
 
     // tg: code/datums/components/jetpack.dm:131
     [SignalHandler]
-    public virtual void move_react(mob source = null)
+    public virtual void move_react(mob source = null, atom old_loc = null)
     {
         if (!Dm.truthy(should_trigger(source)))
             return;
+        // DEVIATION(DV2020): one who flies to the level over or under theirs is put there, without the signal before a move: the tile they left is the one this names
+        if (trail != null && old_loc is turf left && left.z != source.z)
+            trail.oldposition = left;
 
         if (Dm.truthy(source.client.intended_direction) && Dm.truthy(Waiting.NoSleep(check_on_move.Invoke(TRUE)))) //You use jet when press keys. yes.
             trail?.generate_effect();

@@ -155,7 +155,7 @@ public static class DevCommands
             WithoutGodmode(body, () => Waiting.Detach(body.revive(ADMIN_HEAL_ALL, force_grab_ghost: Dm.TRUE)));
             return Inv($"{Label(body)}: revive(); {Health(body)}");
         }
-        turf at = get_turf(ghost);
+        turf at = LocomotionSeam.LooksFrom(World.Current, ghost);
         if (at == null) return "revive: the ghost is nowhere";
         mob_living_carbon_human human = SpawnHuman(at);
         string name = ghost.real_name as string;

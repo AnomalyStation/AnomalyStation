@@ -88,7 +88,7 @@ Open the belt like any other storage to see all its contents. The retired belt s
 | I | the inventory |
 | Ctrl+right click | move what you pull one step toward the tile under the crosshair (empty hand only) |
 | Shift+middle click | point |
-| hold Space / hold Ctrl | fly straight up / straight down: a ghost, the AI's eye, anyone with wings or without weight. The forward key flies where you look, from level to level as through a room (in the third person level, up when the view looks up and down when it looks steeply down). Ctrl counts once it has been held alone for a moment, so Ctrl+E and Ctrl+click do not also go down |
+| hold Space / hold Ctrl | fly straight up / straight down: a ghost, the AI's eye, anyone with wings or without weight. The forward key flies where you look, from level to level as through a room (in the third person level, up when the view looks up and down when it looks steeply down). With something in reach under the crosshair, or without a drive of your own, Ctrl counts once it has been held alone for a moment, so Ctrl+E and Ctrl+click do not also go down; on the way down you can shoot and use every other key |
 | Space / Ctrl at a ladder | climb up / down it. The Classic TG preset has these two keys on PageUp and PageDown |
 | Shift+Space | climb the table, rail or crate the crosshair points at (tg's climb, as the wheel's Climb); with nothing to climb it is Space. The setting "Up key climbs" lets plain Space climb too |
 | Tab | cursor mode: the mouse is free for the HUD and open windows; no weapon shoots or hits meanwhile |
@@ -165,7 +165,7 @@ turf WHO faces, or on the turf at those map coordinates.
 | `bleed WHO ZONE STACKS`, `blood WHO ML` | bleeding on a body part; the blood volume |
 | `analyze WHO` | tg's health scan, to you |
 | `spawn /mob/living/carbon/human [X Y [Z]]` | a dressed human without a player (a dummy to test on) |
-| `godmode WHO`, `fly WHO`, `noclip WHO`, `farcam WHO`, `god WHO` | no damage; moving without gravity; passing walls; the far third-person camera; all four at once |
+| `godmode WHO`, `fly WHO`, `noclip WHO`, `farcam WHO`, `god WHO` | no damage; moving without gravity; passing walls and floors (switched off with a floor between the feet and the eyes, one stands on that floor); the far third-person camera; all four at once |
 | `pilot WHO` | climb into the mech on or next to the target's tile at once, or out of the one it is in; an AI is uploaded into an AI-compatible mech. With no mech by it, the target sits on a ridden vehicle (a wheelchair, the janicart, a skateboard) or gets into a car next to it, and gets off or out of the one it is in |
 | `speedscale F` | everyone's movement speed times F (up to 4) |
 | `reach METRES` | how far everyone's hand reaches from the eye, 1 to 6 metres (2 by default; the Physics tab has a slider for it) |

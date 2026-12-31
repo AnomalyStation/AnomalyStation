@@ -47,9 +47,11 @@ public class ModifierTapTests
         Assert.False(tap.HeldAlone("Ctrl"));
 
         Assert.Null(Press(tap, "Ctrl", ctrl: true));
+        tap.Frame(0, keyDown: true, ModifierTap.HoldSeconds / 2);
+        tap.AnyPress("E"); // Ctrl+E interacts: there is no flight down
         tap.Frame(0, keyDown: true, 1);
-        tap.AnyPress("E"); // Ctrl+E interacts: the flight down ends
         Assert.False(tap.HeldAlone("Ctrl"));
+        Assert.Null(tap.Release("Ctrl", false));
         // walk and run on Shift is a press however long it is held, and any key with it is another press
         Assert.Null(Press(tap, "Shift", shift: true));
         tap.Frame(0, keyDown: true, 1);
@@ -57,6 +59,46 @@ public class ModifierTapTests
         Assert.Equal(PlayAction.ToggleMoveIntent, tap.Release("Shift", false));
         Assert.Null(Press(tap, "Shift", shift: true));
         tap.AnyPress("W", moves: true);
+        Assert.Null(tap.Release("Shift", false));
+    }
+
+    [Fact]
+    public void WhatIsPressedOnTheWayDownDoesNotEndTheFlight()
+    {
+        var tap = new ModifierTap();
+        Assert.Null(Press(tap, "Ctrl", ctrl: true));
+        tap.Frame(0, keyDown: true, ModifierTap.HoldSeconds);
+        tap.AnyPress("MouseLeft"); // a shot
+        tap.Frame(LeftButton, keyDown: true);
+        Assert.True(tap.HeldAlone("Ctrl"));
+        Assert.Equal(PlayAction.PrimaryClick, Keys.ActionOfPress("MouseLeft", shift: false, ctrl: !tap.HeldAlone("Ctrl")));
+        tap.AnyPress("E"); // and a hand's use
+        Assert.True(tap.HeldAlone("Ctrl"));
+        Assert.Null(Press(tap, "Shift", shift: true)); // walk and run stay as they are
+        Assert.True(tap.HeldAlone("Ctrl"));
+        Assert.Null(tap.Release("Shift", false));
+        Assert.True(tap.HeldAlone("Ctrl"));
+        Assert.Null(tap.Release("Ctrl", false));
+        Assert.False(tap.HeldAlone("Ctrl"));
+    }
+
+    [Fact]
+    public void WhereNoClickCanBeMeantCtrlFliesDownFromItsPressOn()
+    {
+        var tap = new ModifierTap();
+        tap.AnyPress("Ctrl");
+        Assert.True(tap.Wait("Ctrl", PlayAction.MoveDown, false, false, 0, atOnce: true));
+        Assert.True(tap.HeldAlone("Ctrl"));
+        tap.AnyPress("MouseLeft");
+        Assert.True(tap.HeldAlone("Ctrl"));
+        Assert.Equal(PlayAction.MoveDown, tap.Release("Ctrl", false)); // short: a press too, for a ladder
+        Assert.True(tap.Wait("Ctrl", PlayAction.MoveDown, false, false, 0, atOnce: true));
+        tap.Frame(0, keyDown: true, ModifierTap.HoldSeconds);
+        Assert.Null(tap.Release("Ctrl", false));
+        // it goes for the keys that fly only
+        Assert.True(tap.Wait("Shift", PlayAction.ToggleMoveIntent, false, false, 0, atOnce: true));
+        Assert.False(tap.HeldAlone("Shift"));
+        tap.AnyPress("MouseLeft");
         Assert.Null(tap.Release("Shift", false));
     }
 

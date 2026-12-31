@@ -24,7 +24,7 @@ public partial class turf_open_openspace : turf_open
         // tg: :29-30, PERFORM_ALL_TESTS(maptest_log_mapping) is FALSE in production (rules 1.7)
         RegisterSignal(this, COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZED_ON, nameof(on_atom_created));
         area our_area = loc as area;
-        if (our_area is area_space)
+        if (our_area is area_space || OpeningWeight.IsNone(this)) // DEVIATION(DV2063): a hole in the hull
             force_no_gravity = TRUE;
         return INITIALIZE_HINT_LATELOAD;
     }
@@ -253,6 +253,8 @@ public partial class turf_open_openspace : turf_open
     public override object CanAStarPass(object to_dir = null, datum_can_pass_info pass_info = null)
     {
         atom_movable our_movable = pass_info.requester_ref?.resolve() as atom_movable;
+        if (Dm.truthy(force_no_gravity)) // DEVIATION(DV2063): nobody falls there, but who walks floats off
+            return Dm.num(our_movable != null && OpeningWeight.Crosses(this, our_movable));
         if (Dm.truthy(our_movable) && !Dm.truthy(our_movable.can_z_move(DOWN, this, null, ZMOVE_FALL_FLAGS))) //If we can't fall here (flying/lattice), it's fine to path through
             return TRUE;
         return FALSE;
@@ -274,6 +276,8 @@ public partial class turf_open_openspace : turf_open
     // tg: code/game/turfs/open/openspace.dm:182
     public override object can_cross_safely(atom_movable crossing = null)
     {
+        if (Dm.truthy(force_no_gravity)) // DEVIATION(DV2063): as over space
+            return Dm.num(OpeningWeight.Crosses(this, crossing));
         return Dm.num(HAS_TRAIT(crossing, TRAIT_MOVE_FLYING) || !Dm.truthy(crossing.can_z_move(DOWN, this, z_move_flags: ZMOVE_FALL_FLAGS)));
     }
 }

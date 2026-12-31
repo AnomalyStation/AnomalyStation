@@ -22,22 +22,22 @@ namespace Anomaly.Server.Tests.Integration;
 /// </summary>
 public class OpenSpaceGameplayTests(ITestOutputHelper output)
 {
-    private const int Second = 20, Size = 24;
+    internal const int Second = 20, Size = 24;
 
     // Level 1 is the room one joins in; 2 to 12 are open space from -120 to 160, with the station's two decks on 6 and 7.
-    private const int Lowest = 2, LowerDeck = 6, UpperDeck = 7, Highest = 12;
+    internal const int Lowest = 2, LowerDeck = 6, UpperDeck = 7, Highest = 12;
 
-    private static RealHeadlessWorld Station(int latency = 0)
+    internal static RealHeadlessWorld Station(int latency = 0, int highest = Highest, float speed = 1f, int framesPerTick = 3)
     {
         var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 5, TimeoutSteps = 4000, MinLatencySteps = latency, MaxLatencySteps = latency },
-            new ServerConfig { Seed = 7, RoomWidth = Size, RoomHeight = Size, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = 1f, DevCommands = true }, strict: false);
+            new ServerConfig { Seed = 7, RoomWidth = Size, RoomHeight = Size, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = speed, DevCommands = true }, framesPerTick, strict: false);
         In(w, () =>
         {
             SSmapping.z_list = Dm.list(Dm.@new<datum_space_level>(1f, "room", Dm.list(Dm.kv(ZTRAIT_STATION, Dm.TRUE))));
             SSmapping.z_level_to_stack = Dm.list(Dm.list(1f));
             Dm.@new<area_space_nearstation>(); // (what is built in space belongs to it)
             Dm.world.turf = typeof(turf_open_space_basic);
-            OpenSpace.Add("Station", new TileGrid(Lowest, Highest, LowerDeck, UpperDeck, -120, -120, 160, 160));
+            OpenSpace.Add("Station", new TileGrid(Lowest, highest, LowerDeck, UpperDeck, -120, -120, 160, 160));
             SSatoms.InitializeAtoms(block(1, 1, LowerDeck, Dm.world.maxx, Dm.world.maxy, UpperDeck));
             // the decks: a hut of 7 by 7 tiles, open to space on one side, with a roof on the upper one's floor
             for (int x = 8; x <= 14; x++)
@@ -66,7 +66,7 @@ public class OpenSpaceGameplayTests(ITestOutputHelper output)
     }
 
     // A player with wings whom space does no harm, at a place in it.
-    private static mob_living_carbon_human Flier(RealHeadlessWorld w, RealHeadlessWorld.Player p, int x, int y, int z)
+    internal static mob_living_carbon_human Flier(RealHeadlessWorld w, RealHeadlessWorld.Player p, int x, int y, int z)
     {
         var me = (mob_living_carbon_human)w.MobOf(p);
         In(w, () =>

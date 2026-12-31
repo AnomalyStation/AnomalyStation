@@ -287,6 +287,9 @@ public sealed class OwnPrediction
     public bool Flies => _predictor != null
         && (FliesEye || !TileDriven && (_predictor.Predicted.Driver == MotionDriver.ZeroG || _params.NoClip || _params.Floats));
 
+    /// <summary>Whether what flies does so by itself (a lit jet, wings, a ghost, an eye); one who only floats pushes off what is near.</summary>
+    public bool Driven => Flies && (FliesEye || _params.Jet.Thrust > 0 || _params.NoClip || _params.Floats);
+
     /// <summary>
     /// One rendered frame. <paramref name="keys"/> are the held movement keys (view-relative) and <paramref name="godotYaw"/>
     /// the view's yaw (Godot's convention) for this frame; <paramref name="send"/> gets the message of every frame that came

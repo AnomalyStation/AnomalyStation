@@ -102,6 +102,11 @@ client's top-right corner, in its window title and in the first line of the serv
 - Dirt, blood, markings, runes, weeds and webs go with the floor they are on instead of hanging in the air over a hole.
 - Machine frames and floor safes fall through a hole made under them instead of hanging over it.
 - A hole that is closed right after it was made no longer goes on draining the air of the room.
+- Flying up or down fast, you, others and thrown things are drawn where they really are; shots and jetpack trails start at you, not far ahead.
+- A hole through both decks has no gravity any more: a jetpack takes you up through it, where you used to stop as if at an invisible ceiling.
+- Noclip switched off, or a ghost revived, with the feet a little under a floor: you stand on that floor, where your eyes are, not under it.
+- Ctrl takes a flier down at once, and a shot or another key no longer ends the descent.
+- On a Mac a click with Ctrl held counts as the left button's, no longer as the right one's.
 - In third person, a grenade or rocket fired on an upper level leaves the launcher instead of starting high above the shooter.
 - A shot is drawn flying straight from the gun to where it hits, not landing below and beside the crosshair.
 - The streak of a shot far away no longer gets so thin that you can hardly see it.
