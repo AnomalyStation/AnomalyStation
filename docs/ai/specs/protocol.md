@@ -3091,8 +3091,8 @@ The **PutDown action** (`ActionKind.PutDown`, 25, DV418): put what the active ha
 click's fields (the target, the icon pixel, the camera's aim) on a plain left click (any other button or a modifier is refused, as is a
 screen target). The server (`ClientSeam.PutDown`) runs tg's placing on an unflipped table in reach with the point where the aim meets its top
 as the click's pixel, puts the item on a free floor in reach at the aim's point (tg's `transfer_item_to_turf` with that pixel offset), and
-otherwise runs tg's `drop_item` keybinding (the feet). It takes the click's rate limit. The client sends it on its drop key (Q), and tg's
-drop key when the crosshair names nothing in the world.
+otherwise, and for a surgical tool over an operating table with a patient, runs tg's `drop_item` keybinding (the feet).
+It takes the click's rate limit. The client sends it on its drop key (Q), and tg's drop key when the crosshair names nothing in the world.
 
 Tests: `Protocol/ProtocolV82Tests`, `Integration/PutDownGameplayTests`.
 

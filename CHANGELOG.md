@@ -26,6 +26,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Sunlit walls in rooms two or more decks high no longer have a dark strip where one deck meets the next.
 - Sunlight on a wall under a ceiling no longer comes and goes as you walk toward it.
 - Security records: a new crime's Create button wakes as soon as its name has three letters, instead of staying grey until something else changes.
+- The drop key over a patient on an operating table drops the surgical tool at your feet instead of operating with it; a click still operates.
 - In a very long round the client no longer fails on every new look once its room for pictures is used up: a thing keeps the look it had.
 - A thing with a 3D model no longer vanishes for a moment while the texture of its new look is loaded for the first time.
 - When the graphics card has no room for more pictures, things keep the look they had instead of all turning into white squares.
