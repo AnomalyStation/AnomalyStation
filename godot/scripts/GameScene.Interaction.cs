@@ -1884,7 +1884,7 @@ public partial class GameScene
         GunKick kick = camera.Kick; // a fresh kick only: a gun with none (a mech's) kicks lightly
         HeldKick held = kick.SinceKick < HeldPose.KickFresh ? new HeldKick(kick.LastDegrees, kick.Heavy, kick.RollSide) : default;
         float lowered = _entities.OwnBodyInView ? LookDown.HeldLowered(_rig.Pitch, _rig.FovDegrees, _rig.Camera.Near, _rig.EyeUp) : 0f; // T5a
-        return new ViewModel.Holder(camera.BobAmount, camera.BobPhase, shakeX, shakeY, _dizzy, held, lowered);
+        return new ViewModel.Holder(camera.BobAmount, camera.BobPhase, shakeX, shakeY, _dizzy, held, lowered, _visor?.Hands ?? 0f);
     }
 
     // ---- keys ----

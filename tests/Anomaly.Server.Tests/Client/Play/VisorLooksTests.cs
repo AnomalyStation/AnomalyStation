@@ -32,6 +32,8 @@ public class VisorLooksTests
         Assert.NotNull(looks.Find("/obj/item/clothing/head/mod/engineering"));
         Assert.Null(looks.Find(Space + "/santahat/beardless")); // a hat that is a space helmet to the rules only
         Assert.Null(looks.Find("/obj/item/clothing/head/helmet/sec"));
+        Assert.Equal("welding.png", looks.Find("/obj/item/clothing/head/utility/hardhat/welding/orange").Picture);
+        Assert.Null(looks.Find("/obj/item/clothing/head/utility/hardhat/welding/atmos")); // covers the eyes with its visor up too
         Assert.Null(looks.Find(null));
     }
 
@@ -109,6 +111,35 @@ public class VisorLooksTests
         view.Step(next, 0.25f);
         Assert.Same(Fading, view.Slots[2].Look);
         Assert.Equal((0f, 0.75f), (view.Slots[2].Offset, view.Slots[2].Alpha));
+    }
+
+    [Fact]
+    public void A_mask_is_not_seen_under_a_helmet_that_is_in_place()
+    {
+        var view = new VisorView();
+        view.Step(new[] { null, Fading, null }, 1f);
+        Assert.Equal(1, view.Outermost);
+        var both = new[] { null, Fading, Sliding };
+        view.Step(both, 0.25f);
+        Assert.Equal(1, view.Outermost); // the helmet is still coming down over the mask
+        view.Step(both, 0.25f);
+        Assert.Equal(2, view.Outermost);
+        view.Step(new[] { null, Fading, null }, 0.1f);
+        Assert.Equal(1, view.Outermost); // and the mask is there again as it rises
+    }
+
+    [Fact]
+    public void The_held_things_rise_with_a_visor_that_has_a_lower_edge()
+    {
+        VisorLook welding = VisorLooks.Parse(File.ReadAllText(Path.Combine(Assets(), "visor_looks.json")), new()).Find("/obj/item/clothing/mask/gas/welding");
+        Assert.True(welding.Hands > 0f);
+        var view = new VisorView();
+        view.Step(new[] { null, welding, null }, welding.Seconds / 2f);
+        Assert.InRange(view.Hands, 0.001f, welding.Hands - 0.001f);
+        view.Step(new[] { null, welding, null }, welding.Seconds);
+        Assert.Equal(welding.Hands, view.Hands);
+        view.Step(new[] { null, welding, Sliding }, Sliding.Seconds); // hidden under the helmet, its edge is not there
+        Assert.Equal(0f, view.Hands);
     }
 
     [Fact]

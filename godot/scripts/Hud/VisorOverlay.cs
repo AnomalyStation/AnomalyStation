@@ -12,6 +12,9 @@ public partial class VisorOverlay : Control
 {
     public const string LooksPath = "res://assets/visor_looks.json", PicturesFolder = "res://assets/ui/visors/";
 
+    // a picture narrower than this is pixel art, drawn with hard pixels
+    private const int PixelArtBelow = 1280;
+
     private readonly VisorView _view = new();
     private readonly VisorSway _sway = new();
     private bool _sways;
@@ -21,6 +24,9 @@ public partial class VisorOverlay : Control
 
     /// <summary>The compass's light (<see cref="VisorView.Compass"/>).</summary>
     public Color Compass => _view.Compass is var (r, g, b, a) ? new Color(r, g, b, a) : default;
+
+    /// <summary>How much higher the held things are, in screen heights (<see cref="VisorView.Hands"/>).</summary>
+    public float Hands => Visible ? _view.Hands : 0f;
 
     public override void _Ready()
     {
@@ -34,7 +40,10 @@ public partial class VisorOverlay : Control
         foreach (string name in _looks.Pictures)
         {
             if (ResourceLoader.Exists(PicturesFolder + name))
-                _pictures[name] = GD.Load<Texture2D>(PicturesFolder + name);
+            {
+                var picture = GD.Load<Texture2D>(PicturesFolder + name);
+                _pictures[name] = picture.GetWidth() < PixelArtBelow ? new CanvasTexture { DiffuseTexture = picture, TextureFilter = TextureFilterEnum.Nearest } : picture;
+            }
             else
                 errors.Add($"there is no picture '{name}' in assets/ui/visors");
         }
@@ -59,8 +68,9 @@ public partial class VisorOverlay : Control
     public override void _Draw()
     {
         Vector2 sway = _sways ? new Vector2(_sway.X, _sway.Y) : Vector2.Zero;
-        foreach (VisorView.Slot slot in _view.Slots)
+        for (int i = _view.Outermost; i < _view.Slots.Length; i++)
         {
+            VisorView.Slot slot = _view.Slots[i];
             if (slot.Shown <= 0f || slot.Look?.Picture is not string name || !_pictures.TryGetValue(name, out Texture2D picture))
                 continue;
             // a picture as large as the view has nothing beyond its edges to show

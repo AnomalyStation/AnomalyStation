@@ -195,7 +195,7 @@ public static class Starfield
     /// </summary>
     public static void AddFlare(Node parent)
     {
-        _flare = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/sun_flare.gdshader"), RenderPriority = (int)Material.RenderPriorityMax };
+        _flare = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/sun_flare.gdshader"), RenderPriority = (int)Material.RenderPriorityMax - 3 };
         parent.AddChild(_flareNode = new MeshInstance3D
         {
             Name = "SunFlare",
