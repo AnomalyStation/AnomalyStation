@@ -234,7 +234,7 @@ public partial class HoverHighlight : Node3D
                     break;
                 case PickSurface.Ceiling:
                     size = new Vector3(2f, 0.03f, 2f);
-                    centre = new Vector3(cx, floor + wall - 0.02f, cz);
+                    centre = new Vector3(cx, floor + wall + (eyeHeight > floor + wall ? 0.04f : -0.02f), cz); // (a roof seen from above is marked on top)
                     break;
                 default:
                     // a floor seen from under it (the level below looking up at its underside, the ceiling there) is marked on that side

@@ -99,6 +99,9 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - Without gravity people and things that hit something hard bounce off it instead of stopping dead, and two drifting crates share their speed.
+- The dev menu's tools pick a roof you look down on, take Ctrl+click while you wear a jetpack, and the HUD's buttons work while the menu is open.
+- With noclip in third person the levels above yours are drawn again.
+- Many things that glow with radiation at once no longer make the game stutter.
 - After meteors or a big breach the server no longer gets slower and slower from all that drifts out into space.
 - Crates and people over a hole in the floor are pulled down through it instead of hanging over its middle.
 - A room under a newly built floor keeps its air, also when it was open to space before.

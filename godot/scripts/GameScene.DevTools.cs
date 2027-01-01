@@ -203,7 +203,7 @@ public partial class GameScene
 
         _toolOnMap = false;
         _toolArea.Visible = false;
-        if (!DevMenuHasMouse || _devTool == DevTool.None || _imgui.WantsMouse || _imgui.IsOverWindow(GetViewport().GetMousePosition()) || _rig.Camera == null || _feed.Map == null)
+        if (!DevToolInHand || _imgui.WantsMouse || PointerOnWindow() || PointerHud().IsSet || _rig.Camera == null || _feed.Map == null)
             return;
         if (!PickToolAt(GetViewport().GetMousePosition()))
             return;
@@ -259,6 +259,10 @@ public partial class GameScene
             if (!linked || front.Z < 1 || front.Z > _feed.Map.Levels)
                 return false;
             _toolCell = front;
+        }
+        else if (_toolHit.Kind == TargetKind.Ceiling && normal.Y < 0 && _devTool != DevTool.Delete && !BuildsCeiling)
+        {
+            _toolCell = (_toolHit.X, _toolHit.Y, _toolHit.Z + 1); // what is put on a roof stands on it, not in the room under it
         }
         else if (_toolHit.Surface == PickSurface.Wall && !onWall)
         {
@@ -320,7 +324,7 @@ public partial class GameScene
     // position (a scripted click is at the centre of the screen, wherever the mouse is).
     private bool TryDevToolClick(InputEventMouseButton button)
     {
-        if (!_devMenuOpen || _devTool == DevTool.None || _imgui.IsOverWindow(button.Position)) return false;
+        if (!DevToolInHand || _imgui.IsOverWindow(button.Position) || PointerOnWindow() || _hudPicker.PickScreen(button.Position.X, button.Position.Y).IsHit) return false; // (the HUD first)
         if (button.ButtonIndex == MouseButton.Right)
         {
             _devTool = DevTool.None;

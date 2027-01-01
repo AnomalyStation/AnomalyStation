@@ -44,7 +44,7 @@ public partial class GameScene : Node3D
     private BuildGhost _buildGhost;
     private IconLibrary _ghostIcons;
     // Third-person play (the owner, 2026-10-16): the own mob's line of sight and its shade (Space Station 14's FOV).
-    private int _hideAbove; // the own level in the third person: the levels above it are not drawn (0: all are)
+    private int _hideAbove; // the levels above this one are not drawn (the map editor; 0: all are)
     private Func<float, float, int, bool> _inView; // the entities' sight (the own stack, _hideAbove, the third person's field of view), made once
     private int _viewLevel; // the own mob's level, 0 without one
 
@@ -126,7 +126,10 @@ public partial class GameScene : Node3D
 
     private const float FarCameraReach = 10f;
 
-    private bool OrbitInRoom => OrbitCollides && !OrbitFar;
+    private bool OrbitInRoom => !OrbitFar && (OrbitCollides || !_ownRoofed);
+
+    // A roof or a floor is over the own tile: with noclip nothing keeps the camera under it, and from above it the roof over the own room is cut away.
+    private bool _ownRoofed;
 
     // DEVIATION(DV1107): dissolve only camera-covered wall turfs along the station AI's own orbit.
     private bool _aiWallCrossing, _aiWallFadeActive, _aiLensObstructed;
@@ -932,7 +935,7 @@ public partial class GameScene : Node3D
         // the roof and the underside: with the ceilings in the game (the third person's view from above sees into the rooms), by the Hull switch in the editor
         _map.SetHullVisible(EditorOn ? _editorHullOn : ceilingShown);
         // the far camera looks into every room of its own level: a one-level room's ceiling is the floor of the level above, cut with the ceilings
-        _map.SetFloorsAbove(_rig.Mode == CameraMode.Orbit && OrbitFar && !EditorOn && !ceilingShown ? TileSpace.WorldY(_ownZ) + WorldScale.WallHeight * 0.5f : 1e9f);
+        _map.SetFloorsAbove(_rig.Mode == CameraMode.Orbit && (OrbitFar || !OrbitCollides) && !EditorOn && !ceilingShown ? TileSpace.WorldY(_ownZ) + WorldScale.WallHeight * 0.5f : 1e9f);
         _map.RenderTick = _session.RenderTick; // M4v: the static props' animate() chains play at the entities' render tick
         using (Dev.FrameProbe.Scope("GameScene/map.Update"))
             _map.Update(dt, _session?.RenderTick ?? double.NaN);
@@ -1047,6 +1050,8 @@ public partial class GameScene : Node3D
 
         // Third-person play: what the own mob cannot see is shaded and not drawn (not for a ghost, nor in the free camera).
         _ownZ = pose.Z;
+        (int ownX, int ownY) = ((int)Math.Round(pose.X), (int)Math.Round(pose.Y));
+        _ownRoofed = hasOwn && (_map.HasCeilingAt(ownX, ownY, _ownZ) || _map.LevelAbove(_ownZ) && !_map.OpenBelow(ownX, ownY, _ownZ + 1));
         _fovOn = _rig.Mode == CameraMode.Orbit && hasOwn && !ghost && !cameraEye && _options.ThirdPersonFov;
         StepPlumbingMarkers(pose, hasOwn && !ghost);
         // the light and the gas fog are the own level's, whatever height the camera hangs at (third person and the free camera rise above the walls, a level's height);
@@ -1067,10 +1072,9 @@ public partial class GameScene : Node3D
         if (_fovOn)
             _fov.Update(_feed.Replica.IsOpaque, pose.X, pose.Y, pose.Z);
         _fovShadow.Apply(_fovOn ? _fov : null, 1f);
-        // in a near third person over the walls the levels above the own one are not drawn, so they do not cover it (its ceilings are already off); a camera
-        // that stays inside the room draws them all, a tall room's upper level too, and so does the far camera (a ghost's too, D441)
+        // in the game every level is drawn, in the third person too (roofs in its way are cut by SetFloorsAbove)
         // (the map editor: the levels above the edited one, unless it shows them, and the levels that are no part of its stack)
-        _hideAbove = EditorOn ? EditorHideAbove : _rig.Mode == CameraMode.Orbit && hasOwn && !cameraEye && !OrbitFar && !(OrbitInRoom && !ghost) ? (int)pose.Z : 0;
+        _hideAbove = EditorOn ? EditorHideAbove : 0;
         UpdateOtherEyes(EditorOn ? 0 : hasOwn ? (int)pose.Z : 0);
         _map.SetSight(_fovOn ? _fov : null, EditorOn ? _editorLevel : hasOwn ? pose.Z : 0, _hideAbove, _otherEyes, _otherEyesKey);
         if (_light != null)
@@ -1246,7 +1250,8 @@ public partial class GameScene : Node3D
             _escMenu.Show(escape.Data);
         }
         // the lobby has no view to give the mouse to: whatever captured it there (leaving the chat's input by Tab, Esc or a click) frees it again
-        if (_mouse.Windows(WindowsOpen || _hudLayer?.CompactStorage > 0 || InLobby, reopened: InLobby))
+        // (the dev menu with the mouse is a window too: the HUD takes clicks beside it)
+        if (_mouse.Windows(WindowsOpen || _hudLayer?.CompactStorage > 0 || InLobby || DevMenuHasMouse, reopened: InLobby || DevMenuHasMouse))
             CursorModeChanged();
         SyncMouse();
         _session.CursorFree(_mouse.CursorMode);
@@ -1448,7 +1453,7 @@ public partial class GameScene : Node3D
             BeginWalkHold(key.PhysicalKeycode); // DV871: the walk key held, not a switch
             return;
         }
-        if (!_modifierTap.Wait(name, action, KeyboardTaken || _rig.Mode == CameraMode.Free, ModifierTap.OtherModifiers(name, key.ShiftPressed, key.CtrlPressed, key.AltPressed, key.MetaPressed), (long)Input.GetMouseButtonMask(), atOnce: NoClickWith()))
+        if (!_modifierTap.Wait(name, action, KeyboardTaken || DevToolInHand || _rig.Mode == CameraMode.Free, ModifierTap.OtherModifiers(name, key.ShiftPressed, key.CtrlPressed, key.AltPressed, key.MetaPressed), (long)Input.GetMouseButtonMask(), atOnce: NoClickWith()))
             RunKeyAction(action, name);
     }
 

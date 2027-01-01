@@ -583,7 +583,7 @@ public partial class GameScene
         }
         UpdateThingsHere(); // ui-overhaul.md 18
         // a tgui window under the pointer takes it: the world behind the window is not hovered (no outline or tooltip of it over the window)
-        bool pointerAim = (firstPerson || thirdPerson) && _mouse.CursorMode && !panels && !_drag.Dragging && !PointerHud().IsSet && !PointerOnWindow();
+        bool pointerAim = (firstPerson || thirdPerson) && _mouse.CursorMode && !panels && !DevToolInHand && !_drag.Dragging && !PointerHud().IsSet && !PointerOnWindow();
         bool aiming = (firstPerson || thirdPerson) && !_mouse.CursorMode && !panels || pointerAim;
         _hit = default;
         _spillSurface = default;
@@ -1238,9 +1238,10 @@ public partial class GameScene
 
     // ---- drag and drop (protocol version 17; docs/ai/specs/interaction.md section 8) ----
 
-    // Whether the pointer is over a tgui window or the chat window (the control under it is one of theirs).
+    // Whether the pointer is over a tgui window or the chat window (the control under it is one of theirs), or a window of the dev menu.
     private bool PointerOnWindow() => GetViewport().GuiGetHoveredControl() is Control over
-        && (_tguiHost?.IsAncestorOf(over) == true || _chatWindow?.IsAncestorOf(over) == true);
+        && (_tguiHost?.IsAncestorOf(over) == true || _chatWindow?.IsAncestorOf(over) == true)
+        || DevMenuHasMouse && _imgui.IsOverWindow(GetViewport().GetMousePosition());
 
     // DV2044: whether a gun in the hand is surely fired at what is under the crosshair. A thing in reach may take the gun, open or answer, unless in combat mode; at the next one's
     // mouth the shot is a slow one. The server measures the reach from a place that may be a little off.
@@ -1957,7 +1958,7 @@ public partial class GameScene
             action = PlayAction.Inventory;
         if (action is PlayAction.Inventory && _hudLayer?.HumanHud != true)
             action = PlayAction.CursorMode; // another HUD has no inventory overlay: its inventory key is Tab's, as before
-        if (action is PlayAction.CursorMode && _devMenuOpen && !_mouse.CursorMode && !_cursorKeyLetGo)
+        if (action is PlayAction.CursorMode && _devMenuOpen && (_devMenuFocused || !_mouse.CursorMode) && !_cursorKeyLetGo)
         {
             ToggleDevMenuFocus(); // the owner (2026-11-10): the dev menu stays open, Tab gives the mouse to the game and back
             return;
@@ -2251,7 +2252,7 @@ public partial class GameScene
 
     private void ReleaseHeldCursor()
     {
-        if (MouseOwner.HoldReleaseCaptures(_mouse.CursorMode, InventoryShown || WindowsOpen, _drag.Pressed))
+        if (MouseOwner.HoldReleaseCaptures(_mouse.CursorMode, InventoryShown || WindowsOpen || DevMenuHasMouse, _drag.Pressed))
         {
             _cursorKeyLetGo = true;
             OnInteractionKey(PlayAction.CursorMode);

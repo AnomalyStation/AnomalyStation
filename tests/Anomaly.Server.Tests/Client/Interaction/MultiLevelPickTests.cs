@@ -83,6 +83,22 @@ public sealed class MultiLevelPickTests
     }
 
     [Fact]
+    public void ARoofSeenFromAboveIsTheHitAndNotTheRoomUnderIt()
+    {
+        var world = new PickFixture { Levels = 2 };
+        world.Open.Add((5, 5, 2));
+        world.Roofs.Add((5, 5, 1));
+        world.Moving.Add(PickShape.StandingPicture(7, PickSurface.Billboard, 5, 5, 1, PickFixture.CentreOf(5), PickFixture.CentreOf(5), 0,
+            SpriteRect.Of(32, 32, 0, 0), Raster.Solid(32, 32, 0xFFFFFFFF), 0, 0));
+        var picker = new WorldPicker(world);
+        PickHit roof = picker.Pick(Ray(2, up: false), exclude: 0);
+        Assert.Equal((TargetKind.Ceiling, PickSurface.Ceiling, 5, 5, 1), (roof.Kind, roof.Surface, roof.X, roof.Y, roof.Z));
+        Assert.False(picker.Pick(Ray(2, up: false), exclude: 0, entitiesOnly: true).IsHit);
+        picker.CeilingsHidden = true; // the far camera looks into the room
+        Assert.Equal(7, picker.Pick(Ray(2, up: false), exclude: 0).Id);
+    }
+
+    [Fact]
     public void LookingUpUnderALevelPicksItsTurfAndThroughItsOpenSpaceItsWall()
     {
         var world = new PickFixture { Levels = 2 };

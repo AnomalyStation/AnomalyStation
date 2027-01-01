@@ -93,7 +93,7 @@ public sealed partial class AppearanceCompositor
     private readonly Dictionary<(uint Index, bool Private, byte Dir, bool RootOffset, bool RootOpaque), Cached> _cache = new();
     private readonly Dictionary<(uint Index, bool Private), int> _dirs = new();
     private readonly Dictionary<(uint Index, bool Private, byte Dir, bool RootOffset, bool RootOpaque, long Filters), Cached> _animatedFilters = new();
-    private const int MaxAnimatedFilterPictures = 512;
+    private const int MaxAnimatedFilterPictures = 4096; // (a small item's picture is about 5 KB)
 
     public AppearanceCompositor(IconLibrary library) => _library = library;
 
@@ -276,7 +276,8 @@ public sealed partial class AppearanceCompositor
         return composed != null;
     }
 
-    // An animated filter's numbers rounded as the cache keys them: positions and sizes to a sixteenth, alpha whole, colours as they are.
+    // An animated filter's numbers rounded as the cache keys them: positions and sizes to a sixteenth, a colour as it is, but how opaque it is in 51 steps: the glow
+    // of hundreds of irradiated things at once (tg's rad_glow, 40 to 110 and back) is 15 pictures of each kind of thing, not 70.
     private static FilterEntry Rounded(FilterEntry f)
     {
         FilterEntry r = f.Copy();
@@ -286,7 +287,8 @@ public sealed partial class AppearanceCompositor
         r.Size = Q(r.Size);
         r.Offset = Q(r.Offset);
         r.Radius = Q(r.Radius);
-        r.Alpha = MathF.Round(r.Alpha);
+        r.Alpha = MathF.Round(r.Alpha / 5f) * 5f;
+        r.Rgba = (r.Rgba & 0xFFFFFF00u) | ((r.Rgba & 0xFF) + 2) / 5 * 5;
         if (r.ColorMatrix != null)
             for (int i = 0; i < r.ColorMatrix.Length; i++)
                 r.ColorMatrix[i] = MathF.Round(r.ColorMatrix[i] * 64f) / 64f;

@@ -171,10 +171,12 @@ public class CompositorFilterKindsTests
         TableRef root = _tables.Add("a.dmi", "square", e => e.Filters = outline);
         var animation = new EntityAnimation { Tracks = new[] { ProtocolV26Pulse(100) } };
         var compositor = new AppearanceCompositor(_library);
+        var pictures = new HashSet<ComposedRaster>(ReferenceEqualityComparer.Instance);
         int AlphaAt(double tick)
         {
             Assert.True(FilterPlayback.TryEvaluate(_tables, root, animation, tick, 20, out Dictionary<AppearanceEntry, IReadOnlyList<FilterEntry>> looks));
             Assert.True(compositor.TryCompose(_tables, root, ByondDir.South, 0, out ComposedRaster now, false, false, looks));
+            pictures.Add(now);
             return Alpha(now, 13, 15);
         }
         Assert.Equal(0, AlphaAt(100));
@@ -182,6 +184,9 @@ public class CompositorFilterKindsTests
         Assert.Equal(200, AlphaAt(130)); // the top
         Assert.InRange(AlphaAt(145), 95, 105);
         Assert.Equal(200, AlphaAt(190)); // the next round's top
+        for (double tick = 100; tick < 400; tick += 0.25)
+            AlphaAt(tick);
+        Assert.InRange(pictures.Count, 20, 41); // each shade is made once, however long it pulses
         Assert.True(compositor.TryCompose(_tables, root, ByondDir.South, 0, out ComposedRaster rest));
         Assert.Equal(0, Alpha(rest, 13, 15)); // without the animation: the appearance's value
     }

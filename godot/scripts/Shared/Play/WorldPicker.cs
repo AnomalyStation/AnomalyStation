@@ -391,6 +391,10 @@ public sealed partial class WorldPicker : IWorldPicker
             int fx = PickGrid.CellOf(e), fy = PickGrid.CellOf(n);
             if (fx >= west && fy >= south && fx <= east && fy <= north && !_world.IsWallCell(fx, fy, z))
             {
+                // a roof seen from above: the ceiling of the cell under it
+                if (limitSurface == PickSurface.Floor && z > 1 && !CeilingsHidden && _world.OpenBelow(fx, fy, z) && !_world.IsWallCell(fx, fy, z - 1) && _world.HasCeiling(fx, fy, z - 1))
+                    return entitiesOnly ? PickHit.None
+                        : new PickHit(PickSurface.Ceiling, TargetKind.Ceiling, 0, fx, fy, z - 1, tLimit, e, n, wall, PickGrid.PixelIn(e, fx), PickGrid.PixelIn(n, fy));
                 if (limitSurface == PickSurface.Floor && z > 1 && (_world.OpenBelow(fx, fy, z) || _world.FloorHidden(fx, fy, z)))
                     return Pick(ray with { Z = z - 1, OriginUp = ray.OriginUp + _world.LevelHeight }, exclude, skip, entitiesOnly, depth + 1);
                 // (a ceiling tool wants the empty ceiling itself, not what is above it: on a lower level the pick went on up to the next level's turf)

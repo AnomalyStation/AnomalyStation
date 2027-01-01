@@ -248,6 +248,9 @@ public partial class GameScene
     /// <summary>The dev menu is open and has the mouse: its windows and tools take the clicks, the pointer is free.</summary>
     private bool DevMenuHasMouse => _devMenuOpen && _devMenuFocused;
 
+    /// <summary>A map tool of the dev menu is at the pointer: it takes the clicks on the world, and Ctrl and Shift go with them.</summary>
+    private bool DevToolInHand => DevMenuHasMouse && _devTool != DevTool.None;
+
     // Tab with the dev menu open: the mouse and the keys go to the game, or back to the menu.
     private void ToggleDevMenuFocus()
     {

@@ -79,6 +79,7 @@ public class WorldPickerTests
     {
         var world = new PickFixture { Levels = 2 };
         world.Open.Add((3, 3, 2));
+        world.Roofs.Add((3, 3, 1));
         world.AddStatic(PickShape.BoxOf(31, PickSurface.StaticProp, 3, 3, 2, 4.2, 4.2, 0.2, 5.8, 5.8, 1, 2));
         var ray = new PickRay(5, 5, 1, 1, 0, 0, 1, WorldPicker.Range);
         var picker = new WorldPicker(world) { CeilingsHidden = true, PickEmptyCeilings = true };
@@ -87,7 +88,7 @@ public class WorldPickerTests
         Assert.Equal(31L, picker.Pick(ray, 0).Id);
         picker.CeilingsHidden = false;
         Assert.Equal(PickSurface.Ceiling, picker.Pick(ray, 0).Surface);
-        world.NoCeiling.Add((3, 3, 1));
+        world.Roofs.Clear();
         Assert.Equal(31L, picker.Pick(ray, 0).Id);
         picker.AiCameraTarget = null;
         Assert.Equal(PickSurface.Ceiling, picker.Pick(ray, 0).Surface);

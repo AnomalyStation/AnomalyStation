@@ -39,7 +39,10 @@ internal sealed class PickFixture : IPickWorld
 
     public bool IsWallCell(int x, int y, int z) => Walls.Contains((x, y, z));
 
-    public bool HasCeiling(int x, int y, int z) => !NoCeiling.Contains((x, y, z));
+    /// <summary>Cells with a ceiling under open space: a roof.</summary>
+    public HashSet<(int X, int Y, int Z)> Roofs { get; } = new();
+
+    public bool HasCeiling(int x, int y, int z) => Roofs.Contains((x, y, z)) || !NoCeiling.Contains((x, y, z)) && !Open.Contains((x, y, z + 1));
 
     /// <summary>D325: open space cells (their level stands on the one under them).</summary>
     public HashSet<(int X, int Y, int Z)> Open { get; } = new();
