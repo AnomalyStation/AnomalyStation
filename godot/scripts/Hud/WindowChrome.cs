@@ -113,19 +113,23 @@ public sealed class WindowChrome
         _at = _options.WindowPositions.TryGetValue(_name, out (int X, int Y) p) ? new Vector2(p.X, p.Y) : Saved(defaultPosition);
         if (_following == null)
         {
-            _following = _window.GetViewport();
-            _following.SizeChanged += Show;
+            // the screen outlives the window: it is followed only while the window is in the tree, so a window that is gone is not held by it,
+            // and one put back (a reparent) follows again
+            Follow();
+            _window.TreeEntered += Follow;
+            _window.TreeExiting += () => _following.SizeChanged -= Show;
         }
         Show();
     }
 
+    private void Follow()
+    {
+        _following = _window.GetViewport();
+        _following.SizeChanged += Show;
+    }
+
     private void Show()
     {
-        if (!GodotObject.IsInstanceValid(_window))
-        {
-            _following.SizeChanged -= Show; // the scene is gone (a reparent, as the lobby's, keeps it)
-            return;
-        }
         if (!_window.IsInsideTree())
             return;
         if (ScalesWithScreen)
