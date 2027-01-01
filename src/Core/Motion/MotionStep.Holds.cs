@@ -8,6 +8,9 @@ public static partial class MotionStep
     /// <summary>How far over its head and under its feet it reaches: half a metre, in subunits.</summary>
     public const int ArmLift = 64;
 
+    /// <summary>How far under its feet it reaches for a lattice: a metre, in subunits. It pulls itself down to that as it goes along.</summary>
+    public const int LatticeReach = MotionMath.SubunitsPerTile / 2;
+
     /// <summary>How near something has to be to stop a drift by itself: 0.15 m, in subunits.</summary>
     public const int DriftTouch = 19;
 
@@ -30,7 +33,7 @@ public static partial class MotionStep
         int feet = state.Height, head = feet + TallOf(in parameters, state.Posture == Posture.Lying);
         int side = MotionMath.Quantize(parameters.Radius), reach = side + (drifts ? DriftTouch : ArmReach), lift = drifts ? DriftTouch : ArmLift;
         int x = state.X - tileX * MotionMath.SubunitsPerTile, y = state.Y - tileY * MotionMath.SubunitsPerTile;
-        if (lattice && feet <= lift && Within(new WalkBox(-half, -half, half, half, 0, 0), x, y, drifts ? 0 : reach, drifts))
+        if (lattice && feet <= (drifts ? DriftTouch : LatticeReach) && Within(new WalkBox(-half, -half, half, half, 0, 0), x, y, drifts ? 0 : reach, drifts))
             return true;
         if (shape.Boxes.IsEmpty)
             return !lattice && Within(new WalkBox(-half, -half, half, half, 0, 0), x, y, reach, drifts); // (what has no box: the whole of its tile)

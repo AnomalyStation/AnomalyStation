@@ -511,6 +511,9 @@ public partial class mob : atom_movable
         return (mob_negates_gravity() is var or__1 && Dm.truthy(or__1) ? or__1 : base.has_gravity(gravity_turf));
     }
 
+    /// <summary>Whether the place alone gives this mob weight, whatever it wears (<see cref="mob_negates_gravity"/>).</summary>
+    internal object place_has_gravity(turf gravity_turf) => base.has_gravity(gravity_turf);
+
     /**
      * Does this mob ignore gravity
      */

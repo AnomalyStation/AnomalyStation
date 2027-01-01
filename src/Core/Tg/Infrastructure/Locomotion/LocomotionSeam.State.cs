@@ -201,8 +201,10 @@ public static partial class LocomotionSeam
 
         internal float Scaled(float worldScale) => Math.Min(worldScale * OwnSpeed, MaxSpeedScale);
 
-        // M10 slice J: GravityAround's mask, the tile and the tick it was taken on, and whether that tile was weightless.
+        // M10 slice J: GravityAround's masks, the tile and the tick they were taken on, and whether that tile was weightless and the mob wore magboots.
         internal ulong GravityMask;
+        internal ulong WeightBelow;
+        internal bool GravityBoots;
         internal turf GravityTile;
         internal bool GravityWeightless;
         internal long GravityTick;

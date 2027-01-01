@@ -431,7 +431,7 @@ public sealed class MotionPredictor
         int dy = (state.Slide.Active ? MotionMath.TileOf(state.Slide.TargetY) : state.TileY) - parameters.GravityY;
         if (Math.Abs(dx) > 3 || Math.Abs(dy) > 3)
             return parameters;
-        bool weightless = !state.Slide.Active && LeansOver(in state, view) ? state.Driver == MotionDriver.ZeroG : ((parameters.GravityMask >> ((dy + 3) * 7 + dx + 3)) & 1) != 0;
+        bool weightless = !state.Slide.Active && LeansOver(in state, view) ? state.Driver == MotionDriver.ZeroG : IsWeightless(in parameters, dx, dy, state.Z);
         if (weightless)
             state.Driver = MotionDriver.ZeroG;
         else if (state.Driver == MotionDriver.ZeroG)
@@ -499,13 +499,20 @@ public sealed class MotionPredictor
 
     // WeightAt for a body where it is, before its driver turns.
     private static bool? Weighs(in MotionParams parameters, in MotionState state, ICollisionView view)
-        => parameters.GravityMask != 0 && LeansOver(in state, view) ? state.Driver != MotionDriver.ZeroG : WeightAt(in parameters, state.TileX, state.TileY);
+        => parameters.GravityMask != 0 && LeansOver(in state, view) ? state.Driver != MotionDriver.ZeroG : WeightAt(in parameters, state.TileX, state.TileY, state.Z);
 
-    /// <summary>Whether a body has weight on the tile (x, y), as the mask of the parameters tells; null outside it.</summary>
-    public static bool? WeightAt(in MotionParams parameters, int x, int y)
+    /// <summary>Whether a body has weight on the tile (x, y, z), as the masks of the parameters tell; null outside them.</summary>
+    public static bool? WeightAt(in MotionParams parameters, int x, int y, int z)
     {
         int dx = x - parameters.GravityX, dy = y - parameters.GravityY;
-        return parameters.GravityMask == 0 || Math.Abs(dx) > 3 || Math.Abs(dy) > 3 ? null : ((parameters.GravityMask >> ((dy + 3) * 7 + dx + 3)) & 1) == 0;
+        return parameters.GravityMask == 0 || Math.Abs(dx) > 3 || Math.Abs(dy) > 3 ? null : !IsWeightless(in parameters, dx, dy, z);
+    }
+
+    // (a level that no mask is of is taken for the mob's own)
+    private static bool IsWeightless(in MotionParams parameters, int dx, int dy, int z)
+    {
+        int bit = (dy + 3) * 7 + dx + 3;
+        return parameters.WeightBelow != 0 && z == parameters.GravityZ - 1 ? ((parameters.WeightBelow >> bit) & 1) == 0 : ((parameters.GravityMask >> bit) & 1) != 0;
     }
 
     // DV177: the drift after a step that the body made itself: the step is an impulse along the way it went, also within a tile (the bridge's newtonian_move). Without weight it

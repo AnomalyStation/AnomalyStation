@@ -190,5 +190,7 @@ public static partial class LocomotionSeam
     /// <summary>Whether a tile has a floor to touch: its own, or the roof of the level below. The client's <c>ReplicaWorld.IsFloored</c> says the same.</summary>
     public static bool IsFloored(World world, int x, int y, int z)
         => MapView.TurfAt(world, x, y, z) is { } turf && turf is not (turf_open_openspace or turf_open_space)
-            || CeilingSystem.Of(world).At(x, y, z - 1).Exists && ShapeIndex.Of(world).LinkedBelow(z);
+            || HasRoofUnder(world, x, y, z);
+
+    private static bool HasRoofUnder(World world, int x, int y, int z) => CeilingSystem.Of(world).At(x, y, z - 1).Exists && ShapeIndex.Of(world).LinkedBelow(z);
 }

@@ -267,7 +267,8 @@ room. This holds for the admins' flight, jetpacks, weightless drift, ghosts, the
   in both views.
 - The head stays up; the body does not roll over (section 10).
 - Holding on goes by the real distance to a thing's shape (DV534): 1 m from the middle of the body, half a metre over the head and
-  under the feet, a lattice as a sheet at the floor's height. Who holds on pulls themself along by hand at half the walking speed
+  under the feet, a lattice as a sheet at the floor's height that is in reach from a metre over it. Over a lattice the keys lead along it
+  and down to it wherever one looks; only Space and Ctrl lead off it. Who holds on pulls themself along by hand at half the walking speed
   (DV2048); only magboots walk. A drift ends where the body touches something, not before, and whoever still holds the key goes on
   from there at once. In mid-air, with nothing in reach, no key moves anybody, up and down neither.
 - Pushing off needs something within reach, a wall, a machine or a lattice, and sends one to where one looks, at tg's speed. A

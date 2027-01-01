@@ -1,4 +1,5 @@
 using Anomaly.Client.Shared;
+using Anomaly.Core.Motion;
 
 namespace Anomaly.Server.Tests.Client.Play;
 
@@ -23,13 +24,18 @@ public class MoveWishTests
     }
 
     [Theory]
-    [InlineData(0, 0)]
-    [InlineData(29, 0)]
-    [InlineData(-29, 0)]
-    [InlineData(31, 31)]
-    [InlineData(-31, -31)]
-    public void OnALatticeAGlanceUpOrDownKeepsOneOnIt(double looks, double goes)
-        => Assert.Equal(goes * Math.PI / 180, MoveWish.LatticePitch(looks * Math.PI / 180), 6);
+    [InlineData(0)]
+    [InlineData(-85)]
+    [InlineData(60)]
+    public void AlongALatticeTheKeysLeadAlongItWhereverOneLooks(double looks)
+    {
+        double pitch = looks * Math.PI / 180;
+        Assert.Equal((0f, 1f, 0f), MoveWish.Crawl(new FlightKeys(MoveKeys.Forward, 0, pitch), 0));
+        (float east, float north, float up) = MoveWish.Crawl(new FlightKeys(MoveKeys.Forward, 0, pitch), MotionStep.LatticeReach);
+        Assert.True(east == 0 && north > 0.6f && up < -0.6f, $"along and down to it, not {(east, north, up)}");
+        Assert.Equal((0f, 0f, 1f), MoveWish.Crawl(new FlightKeys(MoveKeys.Up, 0, pitch), 20)); // the keys for it lead off it
+        Assert.Equal((0f, 0f, 0f), MoveWish.Crawl(new FlightKeys(MoveKeys.None, 0, pitch), 20));
+    }
 
     [Fact]
     public void LeftRightAndBackAreRelativeToTheView()

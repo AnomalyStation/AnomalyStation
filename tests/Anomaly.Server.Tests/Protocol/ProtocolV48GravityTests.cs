@@ -16,6 +16,8 @@ public class ProtocolV48GravityTests
         {
             MotionParams.DefaultRun,
             MotionParams.DefaultRun with { GravityMask = MotionParams.GravityMaskAll >> 1, GravityX = 39, GravityY = 118, OtherTilesPerTick = 0.417f },
+            MotionParams.DefaultRun with { GravityMask = MotionParams.AllWeigh, GravityX = 39, GravityY = 118, OtherTilesPerTick = 0.417f },
+            MotionParams.DefaultRun with { GravityMask = MotionParams.GravityMaskAll, GravityX = -39, GravityY = 118, WeightBelow = 1UL << 24 | 1, GravityZ = 2003 }, // version 149
         })
         {
             var own = new OwnBlock { HasMotion = true, Motion = MotionState.AtTile(39, 118, 1), Params = p };
@@ -28,7 +30,7 @@ public class ProtocolV48GravityTests
     [Fact]
     public void AMaskWiderThanSevenBySevenIsRefused()
     {
-        var own = new OwnBlock { HasMotion = true, Motion = MotionState.AtTile(5, 5, 1), Params = MotionParams.DefaultRun with { GravityMask = 1UL << 49, GravityX = 5, GravityY = 5 } };
+        var own = new OwnBlock { HasMotion = true, Motion = MotionState.AtTile(5, 5, 1), Params = MotionParams.DefaultRun with { GravityMask = MotionParams.AllWeigh | 1, GravityX = 5, GravityY = 5 } };
         Assert.False(Codec.TryDecode(Codec.Encode(new Delta { Tick = 4, Own = own }), out Delta _, out ProtocolError _));
     }
 }

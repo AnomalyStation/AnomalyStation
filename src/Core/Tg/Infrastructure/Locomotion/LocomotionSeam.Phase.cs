@@ -178,6 +178,7 @@ public static partial class LocomotionSeam
             // DEVIATION(DV69): zero gravity moves the capsule continuously too (the owner, 2026-10-19, amending D146): the wish as on a floor
             // while tg's gate lets it (Process_Spacemove: something to push off, a jetpack), else tg's drift (DriftOf); every crossing is still
             // tg's Move, whose Moved starts or turns the drift (newtonian_move), and a drift's crossings are its loop's moves.
+            CheckBoots(mob);
             bool weightless = UsesZeroG(mob);
             if (weightless)
                 c.State.Driver = MotionDriver.ZeroG;
@@ -1266,7 +1267,7 @@ public static partial class LocomotionSeam
         bool weightless = c.OnGrid && UsesZeroG(c.Mob), byHandhold = weightless && SteersByHandhold(c.Mob);
         bool able = PreviewCanMove(c.Mob, holding: !byHandhold);
         (short driftX, short driftY, short driftZ) = weightless ? DriftOf(c.Mob) : default;
-        (ulong mask, float otherSlowdown) = c.OnGrid && c.Mob.client != null ? GravityAround(c) : (0UL, 0f);
+        (ulong mask, ulong weightBelow, float otherSlowdown) = c.OnGrid && c.Mob.client != null ? GravityAround(c) : (0UL, 0UL, 0f);
         var here = c.Mob.loc as turf;
         float? intentSlowdown = SlowdownAfterIntentToggle(c.Mob, c.Slowdown);
         // (tg's FLOATING of one without weight ends where the floor has weight, which the client sees before this could tell it: its ZeroG driver flies it)
@@ -1281,7 +1282,7 @@ public static partial class LocomotionSeam
             Seam.Of(World.Current).Feel, BeltsAround(c), PassesFlaps: PassesFlaps(c.Mob), Passes: PassesOf(c.Mob),
             HaltsAtHandhold: (weightless || mask != 0) && HaltsAtHandhold(c.Mob), SteersByHandhold: byHandhold,
             Pulling: DraggedOf(World.Current, Seam.Of(World.Current), c.Mob) is not 0 and long dragged ? dragged : c.Mob.pulling?.dm_id ?? 0, TurnSeq: c.TurnSeq, TurnYaw: c.TurnYaw, DriftZ: driftZ, Tall: TallOf(c),
-            Jet: weightless || mask != 0 ? JetOf(c.Mob) : default), c.Mob);
+            Jet: weightless || mask != 0 ? JetOf(c.Mob) : default, WeightBelow: weightBelow, GravityZ: weightBelow == 0 ? 0 : (int)here.z), c.Mob);
     }
 
     // Protocol version 89: whether tg's drift of this mob, or the one its next push starts, halts where it can grab something (drift_handler.dm:153
@@ -1401,44 +1402,63 @@ public static partial class LocomotionSeam
     // flipped, which the jetpack's full speed hangs on). Nothing (0) when the 7 x 7 tiles are all alike.
     // M10 slice J: the mask's 48 has_gravity calls were a third of the server's allocation with 100 players, so it is kept while the
     // mob stays on its tile and that tile's gravity holds, for at most GravityReuseTicks (a floor breached beside it shows in half a second).
-    internal static (ulong Mask, float OtherSlowdown) GravityAround(Capsule c)
+    // Protocol version 149: of one without weight also the tiles of the level below that give it weight (WeightBelow), for its landing.
+    internal static (ulong Mask, ulong WeightBelow, float OtherSlowdown) GravityAround(Capsule c)
     {
         mob_living mob = c.Mob;
         if (mob.loc is not turf here || IsNoClip(mob) || Dm.truthy(mob.buckled)
             || HAS_TRAIT(mob, TRAIT_SPACEWALK) || Dm.truthy(Dm.bitand(mob.movement_type, FLYING)) || HAS_TRAIT(mob, TRAIT_FREE_FLOAT_MOVEMENT))
-            return (0UL, 0f);
+            return (0UL, 0UL, 0f);
         bool centre = !Dm.truthy(mob.has_gravity(here));
+        bool boots = HAS_TRAIT(mob, TRAIT_NEGATES_GRAVITY);
         long tick = World.CurrentOrNull?.Tick ?? 0;
-        if (!ReferenceEquals(here, c.GravityTile) || centre != c.GravityWeightless || tick < c.GravityTick || tick - c.GravityTick >= GravityReuseTicks)
+        if (!ReferenceEquals(here, c.GravityTile) || boots != c.GravityBoots || centre != c.GravityWeightless || tick < c.GravityTick || tick - c.GravityTick >= GravityReuseTicks)
         {
-            c.GravityMask = GravityMask(mob, here, centre);
+            int z = (int)here.z;
+            c.GravityMask = GravityMask(mob, here, z, centre);
+            c.WeightBelow = centre && ShapeIndex.Of(World.Current).LinkedBelow(z) ? ~GravityMask(mob, here, z - 1, centre) & MotionParams.GravityMaskAll : 0UL;
+            c.GravityBoots = boots;
             c.GravityTile = here;
             c.GravityWeightless = centre;
             c.GravityTick = tick;
         }
         ulong mask = c.GravityMask;
-        if (mask == 0 || mask == MotionParams.GravityMaskAll)
-            return (0UL, 0f);
+        // (where weight began or ended with this step the state goes out with the old driver: the client is told, or its next steps would keep it)
+        bool turned = centre ? c.State.Driver == MotionDriver.Grounded : c.State.Driver == MotionDriver.ZeroG;
+        if (!turned && (mask == 0 || mask == MotionParams.GravityMaskAll && c.WeightBelow == 0))
+            return (0UL, 0UL, 0f);
+        if (mask == 0)
+            mask = MotionParams.AllWeigh;
         object floating = centre ? Dm.bitand(mob.movement_type, ~(int)FLOATING) : Dm.bitor(mob.movement_type, FLOATING);
-        return (mask, SlowdownAs(mob, floating));
+        return (mask, c.WeightBelow, SlowdownAs(mob, floating));
     }
 
     private const int GravityReuseTicks = 10;
 
-    private static ulong GravityMask(mob_living mob, turf here, bool centre)
+    private static ulong GravityMask(mob_living mob, turf here, int z, bool centre)
     {
         ulong mask = 0;
         for (int dy = -3; dy <= 3; dy++)
         {
             for (int dx = -3; dx <= 3; dx++)
             {
-                bool weightless = dx == 0 && dy == 0 ? centre
-                    : locate(here.x + dx, here.y + dy, here.z) is turf t ? !Dm.truthy(mob.has_gravity(t)) : centre;
-                if (weightless)
+                if (dx == 0 && dy == 0 && z == (int)here.z ? centre : !HasWeightAt(mob, (int)here.x + dx, (int)here.y + dy, z, !centre))
                     mask |= 1UL << ((dy + 3) * 7 + dx + 3);
             }
         }
         return mask;
+    }
+
+    // Whether the mob would have weight on a tile. Magboots hold by the tile that they come onto, not by the one that they are on (DV2065).
+    private static bool HasWeightAt(mob_living mob, int x, int y, int z, bool now)
+    {
+        World world = World.Current;
+        bool boots = HAS_TRAIT(mob, TRAIT_NEGATES_GRAVITY);
+        if (boots && BootsHold(world, x, y, z))
+            return true;
+        if (MapView.TurfAt(world, x, y, z) is { } turf)
+            return Dm.truthy(boots ? mob.place_has_gravity(turf) : mob.has_gravity(turf));
+        return now && (!MapView.IsUnmade(world, x, y, z) || Dm.truthy(mob._listen_lookup?[COMSIG_ATOM_HAS_GRAVITY])); // (open space that nobody needed yet has none, but for who carries their own)
     }
 
     // tg's update_movespeed (_movespeed_modifier.dm:175) for another movement_type, without setting anything or sending its signal.

@@ -274,8 +274,20 @@ public sealed class OwnPrediction
     /// </summary>
     public bool Weightless => _predictor != null && !TileDriven && _predictor.Predicted.Driver == MotionDriver.ZeroG;
 
-    // Whether the own body holds on to a lattice under its feet.
-    private bool OnLattice => Weightless && !FliesEye && _params.SteersByHandhold && _predictor.Predicted is var own && own.Height <= MotionStep.ArmLift && _view.IsLattice(own.TileX, own.TileY, own.Z);
+    // Whether the own body pulls itself along a lattice: one under its feet, or one beside it that it still reaches, over a floor or past the lattice's end.
+    private bool Crawls(out int height)
+    {
+        height = 0;
+        if (!Weightless || Driven)
+            return false;
+        MotionState own = _predictor.Predicted;
+        height = own.Height;
+        for (int y = own.TileY - 1; y <= own.TileY + 1; y++)
+            for (int x = own.TileX - 1; x <= own.TileX + 1; x++)
+                if (_view.IsLattice(x, y, own.Z) && MotionStep.CanHold(in own, in _params, WalkTile.Empty, lattice: true, x, y, drifts: false))
+                    return true;
+        return false;
+    }
 
     /// <summary>The keys fly another thing than the own body: a camera eye it looks through.</summary>
     public bool FliesEye { get; set; }
@@ -307,7 +319,7 @@ public sealed class OwnPrediction
         _drawn = false;
         _yaw = MoveWish.CompassYaw(godotYaw);
         (float east, float north) = MoveWish.FromKeys(keys, godotYaw);
-        _wishNow = Flies && flight is { } flown ? MoveWish.Fly(OnLattice ? flown with { Pitch = MoveWish.LatticePitch(flown.Pitch) } : flown) : (east, north, 0f);
+        _wishNow = Flies && flight is { } flown ? Crawls(out int height) ? MoveWish.Crawl(in flown, height) : MoveWish.Fly(flown) : (east, north, 0f);
         _predictor.Decay((float)dtSeconds);
         double tick = TickSeconds;
         int due = _clock.Advance(dtSeconds);

@@ -562,6 +562,9 @@ public partial class turf : atom
         falling_from_move ??= FALSE;
         if (falling.dm_lies_in != null)
             return null; // DEVIATION(DV2024): it falls with what it lies in
+        // DEVIATION(DV2065): who loses what was under their boots floats, and nobody falls off what the boots hold on over space
+        if (falling is mob_living booted && LocomotionSeam.CheckBoots(booted) && this is turf_open_space)
+            return FALSE;
         object direction = DOWN;
         if (Dm.le(falling.has_gravity(), NEGATIVE_GRAVITY))
             direction = UP;

@@ -221,6 +221,283 @@ public class OpenSpaceGameplayTests(ITestOutputHelper output)
         return to > 0 ? reached : at;
     }
 
+    // Takes the wings off and puts magboots on, switched on.
+    private static obj_item_clothing_shoes_magboots Booted(RealHeadlessWorld w, mob_living_carbon_human me) => In(w, () =>
+    {
+        DevCommands.Fly(me);
+        if (me.shoes != null)
+            Waiting.Detach(me.dropItemToGround(me.shoes));
+        var worn = Dm.@new<obj_item_clothing_shoes_magboots>(me.loc);
+        Waiting.Detach(me.equip_to_slot_or_del(worn, ITEM_SLOT_FEET));
+        Waiting.Detach(worn.attack_self(me));
+        return worn;
+    });
+
+    // A path to the east in empty space over the station, from (8, 11): what lies on each tile of it, on the level over the last.
+    private const int PathLevel = UpperDeck + 2;
+
+    public enum Way
+    {
+        Catwalks, // plating, catwalks, plating, lattices: a solar field
+        Tops, // the tops of grilles, girders and walls, which stand on the level below
+    }
+
+    private static string Spot(MotionState s) => PredictionTrace.At(in s);
+
+    private static void Pave(Way path)
+    {
+        for (int x = 8; x <= 19; x++)
+            for (int y = 10; y <= 12; y++)
+            {
+                if (path == Way.Catwalks && x is <= 9 or 14)
+                    Lay(x, y, PathLevel, typeof(turf_open_floor_plating));
+                else if (path == Way.Catwalks)
+                    _ = x < 14 ? Dm.@new<obj_structure_lattice_catwalk>(locate(x, y, PathLevel)) : Dm.@new<obj_structure_lattice>(locate(x, y, PathLevel));
+                else if (x >= 16)
+                    Lay(x, y, PathLevel - 1, typeof(turf_closed_wall));
+                else
+                    _ = x < 12 ? Dm.@new<obj_structure_grille>(locate(x, y, PathLevel - 1)) : (obj_structure)Dm.@new<obj_structure_girder>(locate(x, y, PathLevel - 1));
+            }
+    }
+
+    [Theory]
+    [InlineData(Way.Catwalks, 0)]
+    [InlineData(Way.Catwalks, 3)]
+    [InlineData(Way.Tops, 0)]
+    [InlineData(Way.Tops, 3)]
+    public void In_magboots_one_walks_on_metal_over_nothing_and_off_its_end(Way path, int latency)
+    {
+        using RealHeadlessWorld w = Station(latency);
+        RealHeadlessWorld.Player p = w.Join("Zed", inputBufferTarget: latency > 0 ? 2 : 1);
+        In(w, () => Pave(path));
+        mob_living_carbon_human me = Flier(w, p, 11, 11, PathLevel + 1);
+        obj_item_clothing_shoes_magboots boots = Booted(w, me);
+        bool Held() => In(w, () => Dm.truthy(me.has_gravity()));
+        w.Run(Second);
+        Assert.False(Held());
+        var trace = new PredictionTrace(p) { Leg = "down onto it" };
+        In(w, () => Waiting.Detach(me.newtonian_move(0f, drift_force: 1f, dm_rise: -1f)));
+        w.Run(Second / 2);
+        trace.Forget(trace.Leg); // (nobody foresees the shove itself)
+        w.Run(3 * Second, _ => trace.Note());
+        MotionState at = State(w, me);
+        Assert.Equal((11, 11, PathLevel, 0), (at.TileX, at.TileY, at.Z, at.Height));
+        Assert.True(Held());
+
+        (trace.Leg, p.Yaw, p.Pitch, p.Keys) = ("along it", -Math.PI / 2, -0.7, MoveKeys.Forward); // east, with an eye on the way
+        for (int i = 0; i < 20 * Second && at.TileX < 19; i++)
+        {
+            w.Run(1, _ => trace.Note());
+            at = State(w, me);
+            Assert.True(at.TileX > 19 || at.Z == PathLevel && at.Height == 0 && Held(), $"came off at {PredictionTrace.At(in at)}");
+        }
+        trace.Leg = "off its end";
+        w.Run(2 * Second, _ => trace.Note());
+        p.Keys = MoveKeys.None;
+        w.Run(Second, _ => trace.Note());
+        at = State(w, me);
+        Assert.True(at.TileX > 21 && at.Z == PathLevel && !Held(), $"drifted to {PredictionTrace.At(in at)}");
+        output.WriteLine(trace.ToString());
+        Assert.Equal(0, trace.Faults);
+
+        // without the boots on it holds nobody
+        In(w, () => Waiting.Detach(me.forceMove(locate(11, 11, PathLevel))));
+        w.Run(Second);
+        Assert.True(Held());
+        In(w, () => Waiting.Detach(boots.attack_self(me)));
+        w.Run(2);
+        Assert.False(Held());
+        AssertNoRuntimes(w);
+    }
+
+    [Fact]
+    public void What_goes_from_under_magboots_lets_go_and_what_is_built_there_takes_hold()
+    {
+        using RealHeadlessWorld w = Station();
+        RealHeadlessWorld.Player p = w.Join("Zed", inputBufferTarget: 1);
+        mob_living_carbon_human me = Flier(w, p, 11, 11, PathLevel);
+        Booted(w, me);
+        bool Held() => In(w, () => Dm.truthy(me.has_gravity()));
+        w.Run(Second);
+        Assert.False(Held());
+        foreach (Type kind in new[] { typeof(obj_structure_lattice), typeof(obj_structure_lattice_catwalk) })
+        {
+            var under = In(w, () => (obj_structure)Dm.@new(kind, locate(11, 11, PathLevel)));
+            w.Run(1);
+            Assert.True(Held(), $"on {kind.Name} at {Spot(State(w, me))}, which is at {In(w, () => $"{under.x}, {under.y}, {under.z}, anchored {under.anchored}, gone {under.gc_destroyed}")}");
+            In(w, () => GlobalProcs.qdel(under));
+            w.Run(1);
+            Assert.False(Held(), $"without {kind.Name}");
+            MotionState at = State(w, me);
+            Assert.True((at.TileX, at.TileY, at.Z, at.Height) == (11, 11, PathLevel, 0), $"without {kind.Name} one floats where one was, not at {Spot(at)}");
+        }
+        // on top of what is as high as its level, not of what is lower
+        foreach ((Type kind, bool holds) in new[] { (typeof(obj_structure_grille), true), (typeof(obj_structure_girder), true), (typeof(obj_structure_safe), false), (typeof(obj_structure_rack), false) })
+        {
+            var under = In(w, () => (obj_structure)Dm.@new(kind, locate(11, 11, PathLevel - 1)));
+            w.Run(1);
+            MotionState at = State(w, me);
+            Assert.True(Held() == holds && (at.Z, at.Height) == (PathLevel, 0), $"over {kind.Name}: held {Held()} at {Spot(at)}");
+            In(w, () => GlobalProcs.qdel(under));
+            w.Run(1);
+            Assert.False(Held(), $"when {kind.Name} is gone");
+        }
+        AssertNoRuntimes(w);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(3)]
+    public void In_magboots_one_sets_up_a_solar_panel_from_the_lane_of_catwalks_beside_it(int latency)
+    {
+        using RealHeadlessWorld w = Station(latency);
+        RealHeadlessWorld.Player p = w.Join("Zed", inputBufferTarget: latency > 0 ? 2 : 1);
+        In(w, () => Pave(Way.Catwalks));
+        mob_living_carbon_human me = Flier(w, p, 9, 11, PathLevel); // (on the floor at the lane's near end, where the console stands)
+        Booted(w, me);
+        In(w, () => ADD_TRAIT(me, TRAIT_ADVANCEDTOOLUSER, "test"));
+        w.Run(Second);
+        void Hold(Func<turf, obj_item> make) => In(w, () =>
+        {
+            Waiting.Detach(me.drop_all_held_items());
+            Waiting.Detach(me.put_in_hands(make(me.loc as turf)));
+        });
+        void Click(atom target)
+        {
+            In(w, () => Waiting.Detach(me.ClickOn(target, "left=1")));
+            w.Run(Second);
+        }
+        turf At(int x) => In(w, () => locate(x, 11, PathLevel));
+        T On<T>(int x) where T : atom => In(w, () => Dm.locate<T>(locate(x, 11, PathLevel)));
+        var trace = new PredictionTrace(p) { Leg = "along the lane" };
+        void WalkTo(int x)
+        {
+            int way = Math.Sign(x - State(w, me).TileX), middle = x * 256;
+            (p.Yaw, p.Keys) = (-way * Math.PI / 2, way == 0 ? MoveKeys.None : MoveKeys.Forward);
+            for (int i = 0; i < 5 * Second && (middle - p.Session.Prediction.Predicted.X) * way > 20; i++)
+                w.Run(1, _ => trace.Note());
+            p.Keys = MoveKeys.None;
+            w.Run(Second / 2, _ => trace.Note());
+            MotionState at = State(w, me);
+            Assert.Equal((x, 11, PathLevel, 0), (at.TileX, at.TileY, at.Z, at.Height));
+        }
+
+        // a cable from the console to the panel, laid from the lane
+        Hold(on => Dm.@new<obj_item_stack_cable_coil>(on));
+        for (int x = 9; x <= 13; x++)
+        {
+            WalkTo(x);
+            Click(At(x));
+            Assert.NotNull(On<obj_structure_cable>(x));
+        }
+        Click(At(14));
+        Assert.NotNull(On<obj_structure_cable>(14));
+        // the panel, on the floor across the lane's end
+        var frame = In(w, () => Dm.@new<obj_item_solar_assembly>(At(14)));
+        Hold(on => Dm.@new<obj_item_wrench>(on));
+        Click(frame);
+        Assert.True(In(w, () => Dm.truthy(frame.anchored)));
+        Hold(on => Dm.@new<obj_item_stack_sheet_glass>(on, 5));
+        Click(frame);
+        var panel = On<obj_machinery_power_solar>(14);
+        Assert.NotNull(panel);
+        // and back to the console, which finds it
+        WalkTo(10);
+        var console = In(w, () => Dm.@new<obj_machinery_power_solar_control>(At(9)));
+        In(w, () => Waiting.Detach(me.drop_all_held_items()));
+        w.Run(Second);
+        p.Keys = MoveKeys.Forward; // (up to it)
+        w.Run(Second);
+        p.Keys = MoveKeys.None;
+        w.Run(Second);
+        In(w, () =>
+        {
+            Waiting.Detach(console.set_machine_stat(0)); // (open space gives a machine no power)
+            var ui = Dm.@new<datum_tgui>(me, console, "SolarControl", "Solar");
+            Assert.Equal(UI_INTERACTIVE, Dm.num(Waiting.NoSleep(console.ui_status(me, GLOB.default_state))));
+            Waiting.Detach(console.ui_act("refresh", Dm.list(), ui, null));
+        });
+        Assert.Same(console, In(w, () => panel.control));
+        output.WriteLine(trace.ToString());
+        Assert.Equal(0, trace.Faults);
+        AssertNoRuntimes(w);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(3)]
+    public void Magboots_pull_their_wearer_onto_a_roof_and_hold_there(int latency)
+    {
+        using RealHeadlessWorld w = Station(latency);
+        RealHeadlessWorld.Player p = w.Join("Zed", inputBufferTarget: latency > 0 ? 2 : 1);
+        CeilingSystem roofs = CeilingSystem.Of(w.World);
+        In(w, () =>
+        {
+            for (int x = 8; x <= 14; x++)
+                for (int y = 8; y <= 14; y++)
+                    Assert.True(roofs.Set(x, y, UpperDeck, CeilingState.Of(CeilingState.Plating)));
+        });
+        mob_living_carbon_human me = Flier(w, p, 11, 11, UpperDeck + 3);
+        bool Held() => In(w, () => Dm.truthy(me.has_gravity()));
+        obj_item_clothing_shoes_magboots boots = Booted(w, me);
+        w.Run(Second);
+        Assert.Same(boots, me.shoes);
+        Assert.False(Held());
+        var trace = new PredictionTrace(p) { Leg = "down onto the roof" };
+        void Push(float angle, float rise)
+        {
+            In(w, () => Waiting.Detach(me.newtonian_move(angle, drift_force: 1f, dm_rise: rise)));
+            w.Run(Second / 2);
+            trace.Forget(trace.Leg); // (nobody foresees the shove itself)
+        }
+        Push(0f, -1f);
+        w.Run(3 * Second, _ => trace.Note());
+        MotionState at = State(w, me);
+        Assert.Equal((11, 11, UpperDeck + 1, 0), (at.TileX, at.TileY, at.Z, at.Height));
+        Assert.True(Held());
+
+        (trace.Leg, p.Keys) = ("along the roof", MoveKeys.Forward); // (north)
+        w.Run(Second / 2, _ => trace.Note());
+        p.Keys = MoveKeys.None;
+        w.Run(Second / 2, _ => trace.Note());
+        at = State(w, me);
+        Assert.True(at.TileY > 11 && Held(), $"walked to {PredictionTrace.At(in at)}");
+
+        (trace.Leg, p.Keys) = ("off the roof's edge", MoveKeys.Forward);
+        w.Run(3 * Second, _ => trace.Note());
+        p.Keys = MoveKeys.None;
+        w.Run(Second / 2, _ => trace.Note());
+        at = State(w, me);
+        Assert.True(at.TileY > 16 && at.Z == UpperDeck + 1 && !Held(), $"drifted to {PredictionTrace.At(in at)}");
+        In(w, () => Waiting.Detach(me.forceMove(locate(11, 12, UpperDeck + 1))));
+        w.Run(Second);
+        at = State(w, me);
+        trace.Forget(trace.Leg);
+        Assert.True(Held());
+
+        // the roof goes from under the boots: nothing holds any more, and a push sends one off, over the edge and back onto what is left of the roof from the side
+        In(w, () => Assert.True(roofs.Set(at.TileX, at.TileY, UpperDeck, default)));
+        w.Run(1);
+        Assert.False(Held());
+        In(w, () => Assert.True(roofs.Set(at.TileX, at.TileY, UpperDeck, CeilingState.Of(CeilingState.Plating))));
+        w.Run(1);
+        Assert.True(Held());
+        In(w, () => Waiting.Detach(me.forceMove(locate(11, 18, UpperDeck + 1))));
+        trace.Leg = "moved beside the roof";
+        w.Run(Second);
+        trace.Forget(trace.Leg);
+        Assert.False(Held());
+        trace.Leg = "from the side onto the roof";
+        Push(180f, 0f);
+        w.Run(3 * Second, _ => trace.Note());
+        at = State(w, me);
+        Assert.Equal((11, 14, UpperDeck + 1, 0), (at.TileX, at.TileY, at.Z, at.Height));
+
+        output.WriteLine(trace.ToString());
+        Assert.Equal(0, trace.Faults);
+        AssertNoRuntimes(w);
+    }
+
     [Theory]
     [InlineData(0)]
     [InlineData(3)]

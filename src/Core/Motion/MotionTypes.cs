@@ -379,7 +379,7 @@ public struct MotionState
 /// <param name="DriftX">DV69: a weightless capsule's drift east, in 1/<see cref="Flow.Unit"/> subunit a tick: tg's drift (its <c>drift_handler</c>'s angle, a tile per loop delay), what moves it while no key moves it (protocol version 28; whole subunits before 138).</param>
 /// <param name="DriftY">DV69: the drift north (<see cref="DriftX"/>).</param>
 /// <param name="Floats">Protocol version 128: the mob flies or floats (tg's <c>movement_type</c>): it goes up and down as it likes and does not fall (<see cref="MotionStep.Flies"/>).</param>
-/// <param name="GravityMask">Protocol version 48: the 7 x 7 tiles around (<see cref="GravityX"/>, <see cref="GravityY"/>) on which the mob would be weightless, bit <c>(dy + 3) * 7 + dx + 3</c>; 0 when they are all alike. The predictor switches the driver and the speed where the capsule crosses into the other kind (<see cref="MotionPredictor.InGravityOf"/>).</param>
+/// <param name="GravityMask">Protocol version 48: the 7 x 7 tiles around (<see cref="GravityX"/>, <see cref="GravityY"/>) on which the mob would be weightless, bit <c>(dy + 3) * 7 + dx + 3</c>; 0 when they are all alike and the driver is right already. The predictor switches the driver and the speed where the capsule crosses into the other kind (<see cref="MotionPredictor.InGravityOf"/>).</param>
 /// <param name="GravityX">The tile the mask is centred on (the mob's tile when the parameters were made).</param>
 /// <param name="GravityY">The tile the mask is centred on, north.</param>
 /// <param name="OtherTilesPerTick">The speed on the tiles of the other kind than the centre (tg's movespeed modifiers that apply only <c>FLOATING</c> or only not: the jetpack's full speed).</param>
@@ -409,16 +409,21 @@ public struct MotionState
 /// <param name="Haul">What takes it along in this tick, a loose thing or a person who is dragged.</param>
 /// <param name="Tall">Protocol version 137: how high the body is by nature, subunits: as high as its picture (<see cref="MotionMath.Tall"/>). Under a low ceiling it is smaller (<see cref="MotionStep.SizeAt"/>).</param>
 /// <param name="Jet">Protocol version 138: the lit jet that flies the body where it has no weight (<see cref="MotionStep.Jetting"/>).</param>
+/// <param name="WeightBelow">Protocol version 149, of a mob without weight: the tiles of <see cref="GravityMask"/>, one level down, on which it would have weight; 0 where there is none.</param>
+/// <param name="GravityZ">With <see cref="WeightBelow"/>: the level of the mask, one above that.</param>
 /// <param name="PassesFlaps">DV360 (protocol version 73): tg's plastic flaps (<c>CanAllowThrough</c>) let this mover through standing: <c>PASSFLAPS</c> or <c>PASSGLASS</c>, a tiny or ventcrawling mob, a mulebot's passenger. Without it only a lying capsule goes under them (<see cref="BoxKind.Flaps"/>).</param>
 public readonly record struct MotionParams(float TilesPerTick, float Radius, bool CanMove, short MoveDelayTicks, bool NoClip = false, short DriftX = 0, short DriftY = 0, bool Floats = false,
     ulong GravityMask = 0, int GravityX = 0, int GravityY = 0, float OtherTilesPerTick = 0f, float IntentTilesPerTick = 0f, short IntentMoveDelayTicks = 0,
     bool OtherCanMove = false, float InertiaTilesPerTick = 0f, short UnblockTicks = 0, MoveFeel Feel = default, BeltField Belt = default,
     bool PassesFlaps = false, bool HaltsAtHandhold = false, bool SteersByHandhold = false, long Pulling = 0, byte TurnSeq = 0, ushort TurnYaw = 0,
     byte Stagger = 0, byte Sway = 0, byte Tremor = 0, ushort Passes = 0, short DriftZ = 0, Cargo Cargo = default, Haul Haul = default,
-    short Tall = MotionStep.BodyHeight, Jet Jet = default)
+    short Tall = MotionStep.BodyHeight, Jet Jet = default, ulong WeightBelow = 0, int GravityZ = 0)
 {
     /// <summary>The bits of a full <see cref="GravityMask"/>: 7 x 7 tiles.</summary>
     public const ulong GravityMaskAll = (1UL << 49) - 1;
+
+    /// <summary>The <see cref="GravityMask"/> of a body that came without weight to where every tile gives it: no tile's bit, and not 0, which tells nothing.</summary>
+    public const ulong AllWeigh = 1UL << 49;
 
     /// <summary>tg's running speed at <c>MOVE_SPEED_SCALE</c> 1: <c>RUN_DELAY</c> 1.5 ds per tile, 3 ticks of move delay.</summary>
     public static MotionParams DefaultRun => new(MotionMath.TilesPerTickFor(1.5f, 1f), MotionMath.DefaultRadius, true, 3);

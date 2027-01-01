@@ -238,7 +238,8 @@ mob, as BYOND runs `client/Move`; a step that slept is skipped until it returns)
    row). `disable` deletes the field and takes the element off. The proximity monitor hooks the turfs in its range through
    `connect_range` and its host's containers through `connect_containers` (both translated whole).
    **Magboots over open space.** tg's magboots negate gravity only on ground (`_species.dm:1365`, `!isgroundlessturf`): over a
-   space tile, lattice and catwalk included, a magbooted mob is weightless and drifts like any other (the M4c demo check
+   space tile a magbooted mob is weightless and drifts like any other; over a lattice, a catwalk, a roof and the top of a wall, a
+   grille or a girder the boots hold here (DV2065, [space-walking.md](space-walking.md); tg's do not) (the M4c demo check
    anchors on the airless plating of `/area/space/nearstation`, `M4cScenarioTests`).
    **Zero gravity (M4c slice 6, D146: "zero-g movement is tg's own tile steps and drift, slid smoothly by the client").** A
    mob on a turf without gravity (`has_gravity` false) that is not buckled, not the dev noclip and not one tg lets move freely

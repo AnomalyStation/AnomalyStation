@@ -175,7 +175,7 @@ public sealed partial class ReplicaWorld
             at.Flow = entity.State.Flight.FlowAt(Tick);
             // (farther off than the client knows what weighs anything, it is as at the end of that)
             (int x, int y) = (_ownParams.GravityX, _ownParams.GravityY);
-            bool floats = MotionPredictor.WeightAt(in _ownParams, Math.Clamp(at.TileX, x - 3, x + 3), Math.Clamp(at.TileY, y - 3, y + 3)) == false;
+            bool floats = MotionPredictor.WeightAt(in _ownParams, Math.Clamp(at.TileX, x - 3, x + 3), Math.Clamp(at.TileY, y - 3, y + 3), at.Z) == false;
             Take(id, in at, parameters with { Floats = floats });
             _foretold.Add(id);
         }
@@ -209,7 +209,7 @@ public sealed partial class ReplicaWorld
         }
         // Whether it weighs anything: not on the rope of the own body while that flies, else as the server says of the tiles around that.
         MotionState own = _own.Motion;
-        bool? weight = state.Z == own.Z ? MotionPredictor.WeightAt(in _ownParams, state.TileX, state.TileY) : null;
+        bool? weight = state.Z == own.Z ? MotionPredictor.WeightAt(in _ownParams, state.TileX, state.TileY, state.Z) : null;
         if (_ownParams.Pulling == id && MotionStep.Flies(in own, in _ownParams))
             parameters = parameters with { Floats = true };
         else if (weight != null && parameters.Cargo.Id != 0)

@@ -897,8 +897,11 @@ public static partial class Codec
             WriteTile(ref w, parameters.GravityY, "the gravity mask's y");
             w.WriteSingle(parameters.OtherTilesPerTick);
             w.WriteByte(parameters.OtherCanMove ? (byte)1 : (byte)0); // version 50: whether it steers on a weightless tile with nothing to push off
+            w.WriteVarUInt(parameters.WeightBelow); // version 149: where the level below gives it weight
+            if (parameters.WeightBelow != 0)
+                w.WriteVarUInt((ulong)parameters.GravityZ);
         }
-        else if (parameters.OtherCanMove)
+        else if (parameters.OtherCanMove || parameters.WeightBelow != 0)
         {
             throw Bad("the space step's parameters without a gravity mask");
         }
@@ -1040,9 +1043,11 @@ public static partial class Codec
         int gravityX = 0, gravityY = 0;
         float otherTilesPerTick = 0f;
         bool otherCanMove = false;
+        ulong weightBelow = 0; // version 149
+        int gravityZ = 0;
         if (gravityMask != 0)
         {
-            if (gravityMask > MotionParams.GravityMaskAll)
+            if (gravityMask > MotionParams.GravityMaskAll && gravityMask != MotionParams.AllWeigh)
                 throw Bad("a gravity mask of more than 7 x 7 tiles");
             gravityX = ReadTile(ref r, "the gravity mask's x");
             gravityY = ReadTile(ref r, "the gravity mask's y");
@@ -1051,6 +1056,11 @@ public static partial class Codec
             if (otherCanMoveByte > 1)
                 throw Bad("the gravity mask's steering flag is not 0 or 1");
             otherCanMove = otherCanMoveByte == 1;
+            weightBelow = r.ReadVarUInt();
+            if (weightBelow > MotionParams.GravityMaskAll)
+                throw Bad("a mask of weight below of more than 7 x 7 tiles");
+            if (weightBelow != 0)
+                gravityZ = ReadLevel(ref r, "the gravity mask's level");
         }
         float intentTilesPerTick = r.ReadSingle(); // version 49
         ulong intentDelay = r.ReadVarUInt();
@@ -1097,7 +1107,7 @@ public static partial class Codec
             PassesFlaps = passesFlaps != 0, Passes = passes,
             HaltsAtHandhold = (handhold & 1) != 0, SteersByHandhold = (handhold & 2) != 0, Pulling = pulling, TurnSeq = turnSeq, TurnYaw = turnYaw,
             Stagger = stagger, Sway = sway, Tremor = tremor, DriftZ = driftZ, InertiaTilesPerTick = inertiaTilesPerTick,
-            Jet = new Jet((short)(jet >> 1), (jet & 1) != 0),
+            Jet = new Jet((short)(jet >> 1), (jet & 1) != 0), WeightBelow = weightBelow, GravityZ = gravityZ,
         };
         CheckParams(parameters);
         return true;

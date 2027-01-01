@@ -336,7 +336,9 @@ public static class ProtocolVersion
     /// Version 147 (docs/ai/specs/protocol.md section 151; MessagesV147.cs): the dev menu's drawing of the blocks the server keeps, <see cref="ActionKind.DevBlockProbe"/> and
     /// <see cref="DevBlockReport"/>.
     /// Version 148 (docs/ai/specs/protocol.md section 152; no new messages): <see cref="BuildPreviewMessage.OnEmpty"/>, whether the thing in hand builds on empty tiles.
-    public const ushort Current = 148;
+    /// Version 149 (docs/ai/specs/protocol.md section 153; no new messages): of a body without weight, where the level below gives it weight
+    /// (<see cref="Anomaly.Core.Motion.MotionParams.WeightBelow"/>), so that the client foresees its landing.
+    public const ushort Current = 149;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

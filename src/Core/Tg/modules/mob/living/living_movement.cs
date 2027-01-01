@@ -19,15 +19,9 @@ public partial class mob_living : mob
     {
         momentum_change ??= TRUE;
         object dot = null;
+        LocomotionSeam.CheckBoots(this); // DEVIATION(DV2065): tg does it after the step's push, which then sends nobody off who walks over an edge
         dot = await base.Moved(old_loc, movement_dir, forced, old_locs, momentum_change);
         await update_turf_movespeed(loc as turf_open);
-        if (HAS_TRAIT(this, TRAIT_NEGATES_GRAVITY))
-        {
-            if (!isgroundlessturf(loc))
-                ADD_TRAIT(this, TRAIT_IGNORING_GRAVITY, IGNORING_GRAVITY_NEGATION);
-            else
-                REMOVE_TRAIT(this, TRAIT_IGNORING_GRAVITY, IGNORING_GRAVITY_NEGATION);
-        }
 
         turf old_turf = get_turf(old_loc);
         turf new_turf = get_turf(this);

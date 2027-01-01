@@ -403,13 +403,11 @@ public partial class mob_living : mob
     [SignalHandler]
     public virtual void on_negate_gravity(datum source = null)
     {
-        if (!isgroundlessturf(loc))
-        {
-            if (HAS_TRAIT(this, TRAIT_NEGATES_GRAVITY))
-                ADD_TRAIT(this, TRAIT_IGNORING_GRAVITY, IGNORING_GRAVITY_NEGATION);
-            else
-                REMOVE_TRAIT(this, TRAIT_IGNORING_GRAVITY, IGNORING_GRAVITY_NEGATION);
-        }
+        // DEVIATION(DV2065): it also goes where nothing holds any more, when the floor goes from under the boots or they are switched off over nothing (tg waits for the next step)
+        if (HAS_TRAIT(this, TRAIT_NEGATES_GRAVITY) && LocomotionSeam.BootsHold(loc))
+            ADD_TRAIT(this, TRAIT_IGNORING_GRAVITY, IGNORING_GRAVITY_NEGATION);
+        else
+            REMOVE_TRAIT(this, TRAIT_IGNORING_GRAVITY, IGNORING_GRAVITY_NEGATION);
     }
 
     /// Called when [TRAIT_IGNORING_GRAVITY] is gained or lost

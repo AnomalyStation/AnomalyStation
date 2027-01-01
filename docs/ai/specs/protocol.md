@@ -4546,9 +4546,16 @@ outlines it, hovers it as any other target, and sends a plain left click there; 
 
 Tests: `Protocol/ProtocolV70Tests`, `Client/Interaction/EmptyTilePickTests`, `Integration/SpaceBuildingGameplayTests`.
 
+## 153. Version 149 (weight on the level below)
 
+No new messages. In the own motion's parameters, after the steering flag of the gravity mask (versions 48 and 50), comes `[varuint weight below]`: the same 7 x 7 tiles one level down, but with a bit for each tile on which
+the mob **would have weight** (a roof for a wearer of magboots, a room under a hole); with one that is not 0 `[varuint z]` follows, the level of the gravity mask itself. The server sends it while the mob has no weight; a
+mask of all tiles then comes too when anything below gives weight. The predictor takes it for the level `z - 1` and turns the driver there as it does on the own level.
 
+Where the step just made brought the mob from no weight to weight or back, and all 49 tiles are alike, the mask is no longer left out (0): the state still has the old driver, and a client some ticks ahead would keep it
+for its frames since then. The mask is then all bits, or for weight everywhere bit 49 alone (`MotionParams.AllWeigh`), which is no tile's.
 
+Tests: `Protocol/ProtocolV48GravityTests`, `Motion/MotionPredictorTests`, `Integration/OpenSpaceGameplayTests`.
 
 
 

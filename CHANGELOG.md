@@ -98,7 +98,9 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Without gravity you pull yourself along catwalks and lattices wherever you look, from up to a metre over them; Space or Ctrl lets you leave.
 - Without gravity people and things that hit something hard bounce off it instead of stopping dead, and two drifting crates share their speed.
+- Magboots hold on roofs, catwalks, lattices and the tops of walls, grilles and girders, so you can walk the solar fields; they pull you down smoothly.
 - The dev menu's tools pick a roof you look down on, take Ctrl+click while you wear a jetpack, and the HUD's buttons work while the menu is open.
 - With noclip in third person the levels above yours are drawn again.
 - Many things that glow with radiation at once no longer make the game stutter.

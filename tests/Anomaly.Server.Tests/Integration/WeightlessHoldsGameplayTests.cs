@@ -210,4 +210,54 @@ public class WeightlessHoldsGameplayTests
             Assert.True(w.ServerState(p).X >= 18 * Tile, $"stopped at {MotionMath.ToTiles(w.ServerState(p).X):0.00}");
         }
     }
+
+    [Theory]
+    [InlineData(1, -1.3)]
+    [InlineData(4, -1.3)]
+    [InlineData(1, 0.9)]
+    public void Over_a_catwalk_the_keys_lead_down_to_it_and_along_it_wherever_one_looks(int latency, double pitch)
+    {
+        var (w, p, me) = Field(Ground.Lattice, 15, latency);
+        using (w)
+        {
+            p.Pitch = pitch;
+            p.Keys = MoveKeys.Up;
+            for (int i = 0; i < 60 && w.ServerState(p).Height < MotionStep.ArmLift + 20; i++)
+                w.Run(1);
+            p.Keys = MoveKeys.None;
+            w.Run(10);
+            MotionState high = w.ServerState(p);
+            Assert.InRange(high.Height, MotionStep.ArmLift, MotionStep.LatticeReach); // (it holds on there: higher than an arm reaches for anything else)
+            var before = p.Counters;
+            p.Keys = MoveKeys.Forward;
+            w.Run(40);
+            p.Keys = MoveKeys.None;
+            w.Run(10);
+            MotionState now = w.ServerState(p);
+            Assert.True(now.X > high.X + 2 * Tile && now.Height <= MotionStep.DriftTouch && now.Z == high.Z, $"from {PredictionTrace.At(in high)} to {PredictionTrace.At(in now)}");
+            Assert.Equal((now.X, now.Y, now.Height), (p.Session.Prediction.Predicted.X, p.Session.Prediction.Predicted.Y, p.Session.Prediction.Predicted.Height));
+            Assert.Equal(before.Corrections, p.Counters.Corrections);
+        }
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(4)]
+    public void Past_the_end_of_a_catwalk_one_drifts_on_level_wherever_one_looks(int latency)
+    {
+        var (w, p, me) = Field(Ground.Lattice, 14, latency);
+        using (w)
+        {
+            (p.Yaw, p.Pitch) = (Math.PI / 2, -1.0); // west, at what is under the feet
+            MotionState before = w.ServerState(p);
+            long corrections = p.Counters.Corrections;
+            p.Keys = MoveKeys.Forward;
+            w.Run(80);
+            p.Keys = MoveKeys.None;
+            w.Run(10);
+            MotionState now = w.ServerState(p);
+            Assert.True(now.TileX < 11 && now.Z == before.Z && now.Height <= MotionStep.DriftTouch, $"from {PredictionTrace.At(in before)} to {PredictionTrace.At(in now)}");
+            Assert.Equal(corrections, p.Counters.Corrections);
+        }
+    }
 }

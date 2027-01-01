@@ -1,3 +1,5 @@
+using Anomaly.Core.Motion;
+
 namespace Anomaly.Client.Shared;
 
 // Owner: M2 P8 (client play). Engine-free: no Godot API here (it is compiled into tests/Anomaly.Server.Tests too).
@@ -51,8 +53,15 @@ public static class MoveWish
     public static double ThirdPersonPitch(double pitch)
         => pitch >= 0 ? pitch : -Math.PI / 2 * Math.Clamp((-pitch - LevelDown) / (OrbitFraming.MaxDown - LevelDown), 0, 1);
 
-    /// <summary>How steeply one goes who holds on to a lattice under their feet: along it, unless they look well up or down (30 degrees), so that a glance over the horizon does not send them off.</summary>
-    public static double LatticePitch(double pitch) => Math.Abs(pitch) < Math.PI / 6 ? 0 : pitch;
+    /// <summary>
+    /// The wish of one who pulls themself along a lattice with their hands: the keys lead along it wherever they look, and down to it from <paramref name="height"/> subunits over
+    /// it. Only the up and down keys lead off it.
+    /// </summary>
+    public static (float East, float North, float Up) Crawl(in FlightKeys flight, int height)
+    {
+        (float east, float north, float up) = Fly(flight with { Pitch = 0 });
+        return up != 0 || (east, north) == (0, 0) ? (east, north, up) : AtMostOne(east, north, -Math.Clamp(height / (double)MotionStep.ArmLift, 0, 1));
+    }
 
     /// <summary>A wish no longer than 1.</summary>
     internal static (float East, float North, float Up) AtMostOne(double east, double north, double up)

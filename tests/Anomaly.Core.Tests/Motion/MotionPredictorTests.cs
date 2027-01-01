@@ -264,6 +264,18 @@ public class MotionPredictorTests
         Assert.Equal(CorrectionKind.None, predictor.Reconcile(server.State, 12, floor, view).Kind);
     }
 
+    [Fact]
+    public void WhoComesDownToALevelWithWeightHasItThereAtOnce()
+    {
+        MotionParams over = Run with { GravityMask = MotionParams.GravityMaskAll, GravityX = 5, GravityY = 5, GravityZ = 4, WeightBelow = 1UL << 24, OtherTilesPerTick = 0.5f };
+        foreach ((int x, int z, MotionDriver driver) in new[] { (5, 4, MotionDriver.ZeroG), (5, 3, MotionDriver.Grounded), (6, 3, MotionDriver.ZeroG), (5, 5, MotionDriver.ZeroG) })
+        {
+            MotionState s = MotionState.AtTile(x, 5, z) with { Driver = MotionDriver.ZeroG };
+            MotionParams here = MotionPredictor.InGravityOf(ref s, over);
+            Assert.Equal((driver, driver == MotionDriver.ZeroG ? Run.TilesPerTick : 0.5f), (s.Driver, here.TilesPerTick));
+        }
+    }
+
     // The niche before a shut door, whose tile has weight, beside a tile that has none: the server leaves the mob on that one, until the door opens
     [Fact]
     public void ABodyThatLeansOverATileKeepsTheWeightItCameWith()
