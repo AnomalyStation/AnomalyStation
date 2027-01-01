@@ -36,7 +36,7 @@ That darkening is the game's own (`tint`), not the picture's, and it darkens the
    | `size` | how large the picture is, in screens; left out: 1, exactly the view (it then does not lag behind turns) |
    | `on`, `off` | how it comes and goes: `slide_down`, `slide_up`, `fade`, or `none` for at once |
    | `seconds` | how long that takes |
-   | `compass` | `true` shows the navigation compass while the thing is worn; it flickers on once the thing is in place |
+   | `compass` | `true` shows the navigation compass while the thing is worn (the dot is where one looks, the green ring where one flies); it flickers on once the thing is in place |
    | `hands` | how much higher the things in the hands are held meanwhile, in screen heights: as much as the frame takes along the lower edge, or it hides small things |
 
 3. Give it to items in `"items"`, by their tg type path: `"/obj/item/clothing/head/my_helmet": "my_helmet"`.

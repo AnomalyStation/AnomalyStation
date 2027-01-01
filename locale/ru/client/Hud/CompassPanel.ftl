@@ -8,3 +8,7 @@ south = Ю
 west = З
 # machine draft
 speed = { $a1 } м/с
+# machine draft
+up = ВЕРХ
+# machine draft
+down = НИЗ

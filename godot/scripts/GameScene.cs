@@ -1308,6 +1308,7 @@ public partial class GameScene : Node3D
         _minimap.Docked = _hudLayer.Dock is DockedLayout dock ? new Rect2(dock.Minimap.Left, dock.Minimap.Top, dock.Minimap.Width, dock.Minimap.Height) : null;
         int deck = _feed.Replica?.Map == null ? pose.Z : _feed.Replica.Cells.DeckOf(pose.Z); // over or under the station: its nearest level
         _minimap.Follow(_feed, hasOwn, deck, pose.X, pose.Y, _rig.Yaw, _minimapMobs ? _feed.MinimapMobs : null);
+        _compass.Follow(hasOwn ? own : 0, pose.X, pose.Y, TileSpace.WorldY(pose.Z) + pose.Rise, _rig.Yaw, _rig.Pitch, _visor.Compass, CompassCorner(), (float)delta);
         _minimapWindow.Follow(_feed); // version 113: tg's minimap display, while the own mob has one open
         UpdateChatWindow(windowScale);
         _session.HandsNow(_hudLayer.ActiveHand, _hudLayer.HeldItem, _hudLayer.CombatOn); // a new held item or combat mode: fresh hints without a new look

@@ -94,7 +94,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Space helmets and sealed MODsuit helmets show their rim around the first-person view; it slides down when put on and up when taken off.
 - A lowered welding mask shows its window frame around the view, in pixel art like the space helmet's rim.
 - A welding mask and other things that darken the view darken what you hold only half as much.
-- Those helmets have a 3D compass: where you look, where you move and how fast. Its size is in the settings; drag it to move it.
+- Those helmets have a 3D compass: a dot is where you look, a ring where you fly; it lights up green when you look ahead along the flight, orange straight back.
 
 ### Fixed
 

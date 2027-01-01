@@ -172,6 +172,105 @@ public class VisorLooksTests
         Assert.Equal((right, above, ahead), (MathF.Round(at.Right, 4) + 0f, MathF.Round(at.Up, 4) + 0f, MathF.Round(at.Ahead, 4) + 0f));
     }
 
+    private static NavCompass.View Looking(float bearing, float pitch) => NavCompass.View.Of(-bearing * MathF.PI / 180f, pitch * MathF.PI / 180f);
+
+    private static (float, float, float) Rounded((float A, float B, float C) at) => (MathF.Round(at.A, 3) + 0f, MathF.Round(at.B, 3) + 0f, MathF.Round(at.C, 3) + 0f);
+
+    private static (float, float, float) Rounded(NavCompass.Spot at) => Rounded((at.Right, at.Up, at.Ahead));
+
+    /// <summary>A flight of five metres a second, seen by one who looks somewhere.</summary>
+    private static NavCompass Flying(float bearing, float pitch, NavCompass.View view)
+    {
+        System.Numerics.Vector3 way = Looking(bearing, pitch).Ahead * 5f;
+        var compass = new NavCompass();
+        compass.Take(way.X, way.Y, way.Z);
+        compass.Look(view);
+        return compass;
+    }
+
+    [Theory]
+    [InlineData(0f, 0f)]
+    [InlineData(202f, 0f)]
+    [InlineData(202f, 35f)]
+    [InlineData(-70f, -80f)]
+    public void The_middle_of_the_ball_is_where_one_looks(float bearing, float pitch)
+    {
+        NavCompass.View view = Looking(bearing, pitch);
+        Assert.Equal((0f, 0f, 1f), Rounded(NavCompass.Project(view.Ahead.X, view.Ahead.Y, view.Ahead.Z, view)));
+        NavCompass compass = Flying(bearing, pitch, view);
+        Assert.Equal((0f, 0f, 1f), Rounded(compass.Flight.Value)); // so who flies there has the ring in the middle
+        Assert.Equal((true, false, false), (compass.OnCourse, compass.AgainstCourse, compass.Backwards));
+        compass.Look(Looking(bearing + 180f, -pitch));
+        Assert.Equal((false, true, true), (compass.OnCourse, compass.AgainstCourse, compass.Backwards)); // turned about, one looks straight against the flight
+    }
+
+    [Theory]
+    [InlineData(90f, 0f, 1f, 0f, 0f, false)] // to the right: at the right rim, and that is not backwards
+    [InlineData(-90f, 0f, -1f, 0f, 0f, false)]
+    [InlineData(0f, 90f, 0f, 1f, 0f, false)] // straight up: at the top
+    [InlineData(30f, 0f, 0.5f, 0f, 0.866f, false)]
+    [InlineData(-150f, 0f, -0.5f, 0f, -0.866f, true)]
+    [InlineData(172f, 0f, 0.139f, 0f, -0.99f, true)] // nearly against it, but not quite
+    public void The_flight_stands_on_the_ball_where_it_leads(float right, float pitch, float atRight, float atUp, float ahead, bool backwards)
+    {
+        NavCompass compass = Flying(202f + right, pitch, Looking(202f, 0f));
+        Assert.Equal((atRight, atUp, ahead), Rounded(compass.Flight.Value));
+        Assert.Equal((false, false, backwards), (compass.OnCourse, compass.AgainstCourse, compass.Backwards));
+    }
+
+    [Fact]
+    public void Who_stands_still_flies_nowhere()
+    {
+        NavCompass.View view = Looking(0f, 0f);
+        NavCompass compass = Flying(0f, 0f, view);
+        compass.Take(0f, NavCompass.StillBelow * 0.9f, 0f);
+        compass.Look(view);
+        Assert.Equal((false, false, false, false), (compass.Flight.HasValue, compass.OnCourse, compass.AgainstCourse, compass.Backwards));
+    }
+
+    [Fact]
+    public void The_marks_do_not_flicker_at_their_bounds()
+    {
+        NavCompass compass = Flying(7f, 0f, Looking(0f, 0f));
+        bool OnCourseAt(float bearing) { compass.Look(Looking(bearing, 0f)); return compass.OnCourse; }
+        bool AgainstCourseAt(float bearing) { compass.Look(Looking(bearing, 0f)); return compass.AgainstCourse; }
+        bool BackwardsAt(float bearing) { compass.Look(Looking(bearing, 0f)); return compass.Backwards; }
+
+        Assert.False(compass.OnCourse);
+        Assert.True(OnCourseAt(2f)); // within 5 degrees of the flight
+        Assert.True(OnCourseAt(-1f)); // 8 degrees: once on course it stays so
+        Assert.False(OnCourseAt(-3f));
+        Assert.False(OnCourseAt(-1f)); // and does not come back at the same place
+
+        Assert.False(BackwardsAt(7f - 99f)); // a little behind the side
+        Assert.True(BackwardsAt(7f - 103f));
+        Assert.True(BackwardsAt(7f - 99f));
+        Assert.False(BackwardsAt(7f - 92f));
+
+        Assert.False(AgainstCourseAt(179f)); // against the flight the same: 8 degrees, 5, 8 and 10
+        Assert.True(AgainstCourseAt(182f));
+        Assert.True(AgainstCourseAt(179f));
+        Assert.False(AgainstCourseAt(177f));
+    }
+
+    [Fact]
+    public void The_ball_rolls_with_a_ship()
+    {
+        NavCompass.View level = Looking(75f, 0f), side = level with { Right = -level.Up, Up = level.Right }; // leaned to the right by a quarter
+        Assert.Equal((-1f, 0f, 0f), Rounded(NavCompass.Project(0f, 0f, 1f, side))); // up is then at the left
+        NavCompass compass = Flying(75f, 90f, side);
+        Assert.Equal((-1f, 0f, 0f), Rounded(compass.Flight.Value));
+        Assert.True(Flying(75f, 0f, side).OnCourse); // and where it looks is in the middle as before
+    }
+
+    [Theory]
+    [InlineData(0.6f, 0f, -0.8f, 1f, 0f, 1f)] // behind at the right: turn to the right
+    [InlineData(0f, -0.6f, -0.8f, 0f, -1f, 1f)]
+    [InlineData(0.05f, 0f, -0.9987f, 1f, 0f, 0f)] // nearly straight behind: no way is shorter
+    [InlineData(0f, 0f, -1f, 0f, 0f, 0f)]
+    public void What_lies_behind_has_its_place_at_the_rim(float right, float up, float ahead, float edgeRight, float edgeUp, float plain) =>
+        Assert.Equal((edgeRight, edgeUp, plain), Rounded(NavCompass.Edge(new NavCompass.Spot(right, up, ahead))));
+
     [Fact]
     public void The_speed_settles_on_the_bodys_own_and_a_teleport_is_no_speed()
     {
@@ -186,6 +285,22 @@ public class VisorLooksTests
         Assert.Equal(3f * TileSpace.TileSize, compass.Speed, 1);
         for (int i = 0; i < 120; i++)
             compass.Observe(1, 200f, 5f, 1, 1f / 60f);
+        Assert.True(compass.Speed < NavCompass.StillBelow);
+    }
+
+    [Fact]
+    public void The_speed_counts_the_way_up_through_the_levels_but_not_a_ladder()
+    {
+        var compass = new NavCompass();
+        float height = TileSpace.WorldY(2002);
+        for (int i = 0; i < 120; i++)
+            compass.Observe(1, 10f, 5f, height += 4f / 60f, 1f / 60f); // four metres a second, through four levels
+        Assert.Equal(4f, compass.Velocity.Up, 1);
+        Assert.Equal(4f, compass.Speed, 1);
+
+        for (int i = 0; i < 120; i++)
+            compass.Observe(1, 10f, 5f, height, 1f / 60f);
+        compass.Observe(1, 10f, 5f, height - TileSpace.WorldY(2) + TileSpace.WorldY(1), 1f / 60f);
         Assert.True(compass.Speed < NavCompass.StillBelow);
     }
 
