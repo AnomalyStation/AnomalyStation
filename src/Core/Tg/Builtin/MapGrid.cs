@@ -290,7 +290,7 @@ internal sealed partial class MapGrid
             {
                 replacement.dm_set_loc_alone(holder);
                 old.dm_set_loc_alone(null);
-                _idle.Enqueue((replacement, _world.Time + IdleTime, false));
+                _idle.Enqueue((replacement.dm_id, _world.Time + IdleTime, false));
             }
             else
             {

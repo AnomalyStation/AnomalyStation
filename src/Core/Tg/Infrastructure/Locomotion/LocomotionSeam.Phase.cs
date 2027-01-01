@@ -323,14 +323,19 @@ public static partial class LocomotionSeam
             }
             c.Pushed = false;
             if (events.Drifting && !events.Flows && !QDELETED(mob) && UsesZeroG(mob))
-                await HaltInReach(c);
+            {
+                if (MotionStep.Bounces(in before, in c.State, in parameters, view.LevelHeight, out (short X, short Y, short Z) back))
+                    DriftOn(mob, back);
+                else if (!MotionStep.IsTooFastToHold(in parameters))
+                    await HaltInReach(c);
+            }
             if (c.Jets && !QDELETED(mob))
             {
                 // the step may have gone another way after all: tg refused a tile, what was in the way gave
                 (short X, short Y, short Z) left = UsesZeroG(mob) ? MotionStep.DriftAfter(in before, in c.State, in parameters, view.LevelHeight) : default;
                 if (left != flies) // (else it keeps what pushed it in the meantime)
                     DriftOn(mob, left);
-                if (wishDir == MotionDir.None && !parameters.Jet.Steadies && UsesZeroG(mob))
+                if (wishDir == MotionDir.None && !parameters.Jet.Steadies && !MotionStep.IsTooFastToHold(in parameters) && UsesZeroG(mob))
                     await HaltInReach(c); // (it only drifts)
             }
             else if (before is { Driver: MotionDriver.Grounded, Slide.Active: false, Flow.Active: false } && !c.State.Slide.Active && ride == null && (dx, dy) != (0, 0)
@@ -818,6 +823,8 @@ public static partial class LocomotionSeam
         if (world == null || mob is not mob_living living || mob.loc is not turf || get_turf(candidate) is not turf t
             || !Seam.Of(world).Capsules.TryGetValue(mob.dm_id, out Capsule c) || !ReferenceEquals(c.Mob, living) || !c.OnGrid)
             return true;
+        if (c.Drifts && DriftOf(living) is var drift && MotionStep.IsTooFastToHold(default(MotionParams) with { DriftX = drift.X, DriftY = drift.Y, DriftZ = drift.Z }))
+            return false; // (DV2066)
         bool lattice = candidate is obj_structure_lattice;
         // shortcut: another mob counts by its whole tile, until a play test shows one held on to from too far
         WalkTile shape = lattice || candidate is mob ? WalkTile.Empty : Seam.Of(world).View.ShapeAt((int)t.x, (int)t.y, (int)t.z);

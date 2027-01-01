@@ -51,7 +51,7 @@ public static class MapView
     public static MapCells CellsOf(World world) => MapGrid.Of(world).Map;
 
     /// <summary>How much of the open space is stored (diagnostics): the blocks that are kept, and the tiles that are there only while something needs them.</summary>
-    public static (int Blocks, int Passing) OpenSpaceStored(World world) => (MapGrid.Of(world).Map.Blocks.Count, MapGrid.Of(world).IdleCount);
+    public static (int Blocks, int Passing) OpenSpaceStored(World world) => (MapGrid.Of(world).Map.Blocks.Count, MapGrid.Of(world).PassingCount);
 
     /// <summary>Every turf in open space that is there now, whatever it is there for.</summary>
     public static IEnumerable<turf> OpenTurfs(World world) => MapGrid.Of(world).OpenTurfs();

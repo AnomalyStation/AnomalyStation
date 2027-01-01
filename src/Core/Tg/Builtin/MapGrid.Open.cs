@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 /// <item>something is built within the grid's rim of it: the tile is made for good, listed in its area as every tile of a level is
 /// (<see cref="Settle"/>);</item>
 /// <item>something needs it now, what a flier is in or a tool is used on: it is made on the spot (<see cref="Make(int, int, int)"/>),
-/// stands alone (its loc is the space area, but the area does not list it) and is dropped once nothing has needed it for a while.</item>
+/// stands alone (its loc is the space area, but the area does not list it) and is dropped once nothing has needed it for a while, or as soon as the last thing on it goes.</item>
 /// </list>
 /// Every other tile is plain space without being there. Who only wants to know what a tile is like uses <see cref="Ask"/> and makes
 /// nothing; <see cref="TurfAt(int, int, int)"/> gives what exists.
@@ -29,8 +29,11 @@ internal sealed partial class MapGrid
     // the tiles in blocks that _map does not keep, by Key; every other one is in _cells
     private readonly Dictionary<long, turf> _made = new();
 
-    // the tiles that stand alone in the order they are looked at next, and whether they were idle the last time
-    private readonly Queue<(turf Tile, float Due, bool WasIdle)> _idle = new();
+    // the tiles that stand alone (by their ids: one that is dropped sooner is not kept in memory here) in the order they are looked at next, and whether they were idle the last time
+    private readonly Queue<(long Tile, float Due, bool WasIdle)> _idle = new();
+
+    // the tiles that stand alone and that the last thing on them left this tick
+    private readonly List<turf> _left = new();
 
     // the tiles of open space (and of a field's edge) where something changed this tick
     private readonly List<turf> _touched = new();
@@ -46,8 +49,8 @@ internal sealed partial class MapGrid
     /// <summary>How far a level goes: a field's edges, or the bounds of its grid of open space.</summary>
     internal (int West, int South, int East, int North) Bounds(int z) => _map.BoundsOf(z);
 
-    /// <summary>How many tiles stand alone or wait to be looked at (diagnostics).</summary>
-    internal int IdleCount => _idle.Count;
+    /// <summary>How many tiles stand where no block is kept (diagnostics).</summary>
+    internal int PassingCount => _made.Count;
 
     private static long Key(int x, int y, int z) => (long)z << 48 | (long)(x & 0xFFFFFF) << 24 | (long)(y & 0xFFFFFF);
 
@@ -190,7 +193,7 @@ internal sealed partial class MapGrid
         if (_slot_keep)
             List(t);
         else
-            _idle.Enqueue((t, _world.Time + IdleTime, false));
+            _idle.Enqueue((t.dm_id, _world.Time + IdleTime, false));
     }
 
     // Whether a tile of a field is so near its edge that the rim of what is built there reaches into open space.
@@ -230,6 +233,9 @@ internal sealed partial class MapGrid
     /// <summary>Something was put or changed on a tile of open space: the next <see cref="Settle"/> looks whether something is built there now.</summary>
     internal void Touch(turf t) => _touched.Add(t);
 
+    /// <summary>The last thing on a tile that stands alone went: what drifts through space leaves one behind at every step, which the next <see cref="Settle"/> drops.</summary>
+    internal void Left(turf t) => _left.Add(t);
+
     /// <summary>Once a tick: gives what was built its rim of real tiles, and drops the tiles that nothing needs any more.</summary>
     internal void Settle()
     {
@@ -240,18 +246,20 @@ internal sealed partial class MapGrid
                 KeepRound(t.dm_grid_x, t.dm_grid_y, t.dm_grid_z);
         }
         _touched.Clear();
+        foreach (turf t in _left)
+            LetGo(t);
+        _left.Clear();
 
         float now = _world.Time;
         while (_idle.TryPeek(out var next) && next.Due <= now)
         {
             _idle.Dequeue();
-            turf t = next.Tile;
-            if (!t.dm_alone || t.dm_dropped || !t.dm_on_grid) continue; // kept, replaced or gone since
+            if (!_world.Objects.TryGet(next.Tile, out object one) || one is not turf { dm_alone: true, dm_dropped: false, dm_on_grid: true } t) continue; // kept, replaced or gone since
             bool idle = OpenSpace.IsIdle(t);
             if (idle && next.WasIdle)
                 Drop(t);
             else
-                _idle.Enqueue((t, now + IdleTime, idle));
+                _idle.Enqueue((t.dm_id, now + IdleTime, idle));
         }
         if (now >= _nextTidy)
         {
@@ -377,7 +385,7 @@ internal sealed partial class MapGrid
         else
             _made[Key(x, y, z)] = gone;
         _world.Objects.Register(gone.dm_id, gone);
-        _idle.Enqueue((gone, _world.Time + IdleTime, false));
+        _idle.Enqueue((gone.dm_id, _world.Time + IdleTime, false));
         return gone;
     }
 }

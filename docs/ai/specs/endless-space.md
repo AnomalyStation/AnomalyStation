@@ -83,7 +83,7 @@ keep state only where something is there is right, for the whole tile and not on
 - Above and below a block tiles are made when they are needed. Roofs and floors are closed, and a rim there too would take 250 MB
   more for the ruins.
 - Further out tg's code still needs a real tile at times: what a flier is in, what a tool is used on. It is made at that moment and
-  dropped within a minute after nothing is left on it. Its picture follows from its place, and only the simulation makes tiles, so a run
+  dropped within a minute after nothing is left on it, or at once when the last thing on it goes on (so what drifts leaves no trail). Its picture follows from its place, and only the simulation makes tiles, so a run
   with the same seed can still be repeated. Code that kept hold of a dropped tile gets it back, or the one that stands there now.
 - Shapes, sight, light and the choice of what to send ask the store and make nothing. Otherwise every look around would make
   hundreds of tiles.

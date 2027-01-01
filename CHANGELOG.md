@@ -98,6 +98,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Without gravity people and things that hit something hard bounce off it instead of stopping dead, and two drifting crates share their speed.
+- After meteors or a big breach the server no longer gets slower and slower from all that drifts out into space.
+- Crates and people over a hole in the floor are pulled down through it instead of hanging over its middle.
+- A room under a newly built floor keeps its air, also when it was open to space before.
 - From some distance over the station a part of it was not drawn, cut off along a straight line across the view.
 - Dirt, blood, markings, runes, weeds and webs go with the floor they are on instead of hanging in the air over a hole.
 - Machine frames and floor safes fall through a hole made under them instead of hanging over it.

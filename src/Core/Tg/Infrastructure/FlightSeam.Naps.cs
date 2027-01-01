@@ -65,10 +65,18 @@ public sealed partial class FlightSeam
         return until != 0 && !truthy(thing.has_gravity()) ? until : 0;
     }
 
+    // What flies through open space is fixed to nothing there, a railing, a grille or a cable that lost its floor (and would count as something built: OpenSpace.IsBuilt).
+    private static async DmTask ComeLoose(atom_movable am)
+    {
+        if (am is obj { anchored: not 0, loc: turf_open_space })
+            await am.set_anchored(Dm.FALSE);
+    }
+
     // A body goes on for this tick. A lonely one goes to sleep instead; one that slept is where it came to meanwhile, and sleeps on or goes on by itself.
     private async DmTask GoOn(World world, Body body)
     {
         atom_movable am = body.Thing;
+        await ComeLoose(am);
         if (body.WakesAt != 0)
         {
             (body.WakesAt, body.Clock, body.Next) = (0, world.Tick, world.Tick);

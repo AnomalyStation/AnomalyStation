@@ -434,21 +434,51 @@ public sealed class Decompression
         {
             Void hole = _voids[v];
             double way = Math.Sqrt(hole.X * hole.X + hole.Y * hole.Y + hole.Z * hole.Z);
-            if (way < 0.4 * hole.Total) // from all sides
+            bool around = way < 0.4 * hole.Total; // from all sides
+            if (hole.Z > -0.4 * hole.Total && hole.Z <= 0 && (around || !GoesOut(world, hole.Tile, hole.X / way, hole.Y / way)) && OpenSpace.Below(hole.Tile) is turf_open_space)
             {
-                if (hole.Z <= 0 && GET_TURF_BELOW(hole.Tile) is turf)
-                    Blows(hole.Tile, 0, 0, -hole.Total / 2); // a hole in the floor
+                BlowDown(world, in hole);
                 continue;
             }
+            if (around)
+                continue;
             (double east, double north, double up) = (hole.X / way, hole.Y / way, hole.Z / way);
             for (int k = 0; k < Jet.Length; k++)
             {
                 turf at = MapView.TurfAt(world, (int)hole.Tile.x + (int)Math.Round(east * k), (int)hole.Tile.y + (int)Math.Round(north * k), (int)hole.Tile.z);
                 for (int levels = (int)Math.Round(Math.Abs(up) * k); levels > 0 && at != null; levels--)
-                    at = (up > 0 ? GET_TURF_ABOVE(at) : GET_TURF_BELOW(at)) as turf;
+                    at = (up > 0 ? GET_TURF_ABOVE(at) : OpenSpace.Below(at)) as turf;
                 if (at is turf_open_space before)
                     Blows(before, east * hole.Total * Jet[k], north * hole.Total * Jet[k], up * hole.Total * Jet[k]);
             }
+        }
+    }
+
+    // Whether the air goes on sideways into space from a hole, past no part of the hull: the hole is in a wall, or at an edge. Else it is in a floor.
+    // shortcut: a hole in a floor that is wider than this blows sideways in its middle, until somebody makes such a one.
+    private const int WidestHole = 10;
+
+    private static bool GoesOut(World world, turf from, double east, double north)
+    {
+        for (int k = 1; k <= WidestHole; k++)
+            if (MapView.Ask(world, (int)from.x + (int)Math.Round(east * k), (int)from.y + (int)Math.Round(north * k), (int)from.z) is turf and not turf_open_space)
+                return false;
+        return true;
+    }
+
+    // The jet of a hole in a floor: from every side toward its middle and down through it, so that nothing is left hanging where the streams meet.
+    private static void BlowDown(World world, in Void hole)
+    {
+        (double east, double north) = (hole.X / hole.Total, hole.Y / hole.Total);
+        double all = Math.Sqrt(east * east + north * north + 1);
+        turf under = hole.Tile;
+        for (int k = 0; k < Jet.Length; k++)
+        {
+            double strength = hole.Total * Jet[k];
+            if (MapView.TurfAt(world, (int)hole.Tile.x + (int)Math.Round(east * k), (int)hole.Tile.y + (int)Math.Round(north * k), (int)hole.Tile.z) is turf_open_space over)
+                Blows(over, east / all * strength, north / all * strength, -strength / all);
+            if (k > 0 && (under = OpenSpace.Below(under)) is turf_open_space lower)
+                Blows(lower, 0, 0, -strength);
         }
     }
 

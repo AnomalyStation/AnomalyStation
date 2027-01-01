@@ -361,7 +361,8 @@ public partial class LooseThingTests
         Watch(r, 60, _ => { }, seen);
         int[] paces = [.. seen.Way.Zip(seen.Way.Skip(1), (a, b) => b.X - a.X)];
         Assert.All(paces.Take(20), one => Assert.InRange(one, pace - 2, pace + 2));
-        Assert.Equal(15 * C + 128, Box(r, crate).East);
+        Assert.Equal(15 * C + 128, seen.Way.Max(at => at.X) + Box(r, crate).East - seen.Way[^1].X); // it came right up to the wall
+        Assert.True(paces[^1] < 0, "and bounced off it: " + seen);
         Assert.True(seen.Arcs <= 6, seen.ToString());
         r.AssertNoRuntimes();
     }

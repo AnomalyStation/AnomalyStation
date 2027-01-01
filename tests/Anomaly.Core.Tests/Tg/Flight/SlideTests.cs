@@ -451,6 +451,54 @@ public class SlideTests
         r.AssertNoRuntimes();
     }
 
+    // DV2066: it flies back with a share of its speed, and keeps what it has along the wall; what comes slowly stays there.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void A_weightless_thing_bounces_off_a_wall_that_it_hits_at_speed(bool big)
+    {
+        T2Room r = Space(4514);
+        r.In(() =>
+        {
+            for (int y = 2; y <= 15; y++)
+                Waiting.NoSleep(locate(12, y, 1).ChangeTurf(typeof(turf_closed_wall)));
+        });
+        atom_movable thing = big ? r.In(() => (atom_movable)Dm.@new<obj_structure_closet_crate>(locate(5, 4, 1))) : HandsTests.Item(r, 5, 4, "paper");
+        List<(double X, double Y)> way = Track(r, thing, 90, i =>
+        {
+            if (i != 2)
+                return;
+            Waiting.NoSleep(thing.newtonian_move(dir2angle(EAST), drift_force: 3));
+            Waiting.NoSleep(thing.newtonian_move(dir2angle(NORTH), drift_force: 0.6f));
+        });
+        string all = string.Join(" ", way.Select(p => $"{p.X:0.00},{p.Y:0.00}"));
+        int hit = way.FindIndex(p => p.X == way.Max(q => q.X));
+        Assert.InRange(way[hit].X, 10.9, 11.5);
+        double comes = way[hit - 5].X - way[hit - 6].X, leaves = way[hit + 9].X - way[hit + 8].X;
+        Assert.True(Math.Abs(leaves + comes * MotionStep.BounceShare) < 0.005, $"it came at {comes:0.000} and left at {leaves:0.000}: {all}");
+        Assert.Equal(way[hit - 5].Y - way[hit - 6].Y, way[hit + 9].Y - way[hit + 8].Y, 3);
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void Two_weightless_crates_that_meet_at_speed_share_it()
+    {
+        T2Room r = Space(4515);
+        (obj_structure_closet_crate one, obj_structure_closet_crate two) = r.In(() => (Dm.@new<obj_structure_closet_crate>(locate(4, 8, 1)), Dm.@new<obj_structure_closet_crate>(locate(8, 8, 1))));
+        List<(double X, double Y)> other = new();
+        List<(double X, double Y)> way = Track(r, one, 50, i =>
+        {
+            if (i == 2)
+                Waiting.NoSleep(one.newtonian_move(dir2angle(EAST), drift_force: 3));
+            other.Add(Drawn(r.World, two));
+        });
+        string all = string.Join(" ", way.Zip(other, (a, b) => $"{a.X:0.00}/{b.X:0.00}"));
+        double comes = way.Zip(way.Skip(1), (a, b) => b.X - a.X).Max(), after = way[^1].X - way[^2].X, struck = other[^1].X - other[^2].X;
+        Assert.True(struck > after && after > 0 && Math.Abs(struck - comes * 0.7) < 0.01 && Math.Abs(after - comes * 0.3) < 0.01, all);
+        Assert.All(way.Zip(other), p => Assert.True(p.Second.X - p.First.X > 2 * Crate - 0.1, all));
+        r.AssertNoRuntimes();
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

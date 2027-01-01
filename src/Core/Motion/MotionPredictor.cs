@@ -332,7 +332,8 @@ public sealed class MotionPredictor
         if (jets || known.Jet.Thrust > 0 && before is { Driver: MotionDriver.Grounded, Flow.Active: false } && Weighs(in known, in state, view) == false)
         {
             bool halts = jets && (Weighs(in known, in state, view) == true
-                || known.HaltsAtHandhold && !known.Jet.Steadies && frame is { MoveX: 0, MoveY: 0, MoveZ: 0 } && InReach(in state, in known, view, drifts: true));
+                || known.HaltsAtHandhold && !known.Jet.Steadies && frame is { MoveX: 0, MoveY: 0, MoveZ: 0 } && !MotionStep.IsTooFastToHold(in now)
+                    && InReach(in state, in known, view, drifts: true));
             (short x, short y, short z) = halts ? default : jets ? MotionStep.DriftAfter(in before, in state, in now, view.LevelHeight) : MotionStep.DriftOnFrom(in before, in state, view.LevelHeight);
             return known with { DriftX = x, DriftY = y, DriftZ = z };
         }
@@ -477,14 +478,17 @@ public sealed class MotionPredictor
         return false;
     }
 
-    // The drift after a tick of it. What it runs into ends it (tg's after_move of a move that failed, drift_handler.dm:144); so does a floor with weight, or a handhold that it
+    // The drift after a tick of it. What it runs into turns it back (MotionStep.Bounces) or ends it (tg's after_move of a move that failed, drift_handler.dm:144); so does a floor with weight, or a handhold that it
     // touches (DV534), and the keys work from the next step on.
     private static MotionParams AfterDrift(in MotionState before, in MotionState after, in MotionParams known, MotionEvents events, int first, ICollisionView view)
     {
+        bool weighs = Weighs(in known, in after, view) == true;
+        if (!weighs && MotionStep.Bounces(in before, in after, in known, view.LevelHeight, out (short X, short Y, short Z) back))
+            return known with { DriftX = back.X, DriftY = back.Y, DriftZ = back.Z };
         for (int i = first; i < events.Count; i++)
             if (events[i].Kind == MotionEventKind.Pressing)
                 return known with { DriftX = 0, DriftY = 0, DriftZ = 0 };
-        if (before.Flow.Active || !(Weighs(in known, in after, view) == true || known.HaltsAtHandhold && InReach(in after, in known, view, drifts: true)))
+        if (before.Flow.Active || !(weighs || known.HaltsAtHandhold && !MotionStep.IsTooFastToHold(in known) && InReach(in after, in known, view, drifts: true)))
             return known;
         return known with { DriftX = 0, DriftY = 0, DriftZ = 0 };
     }

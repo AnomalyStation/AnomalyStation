@@ -574,6 +574,7 @@ public partial class FreeFlightTests
         Assert.Equal((8, 8, 3), r.LocOf(bob));
         Assert.Equal(full - 2 * 0.01f, Moles(), 4);
 
+        Fly(r, bob, 0, 0, 127, 60, 130); // (it came back from the ceiling: until it rests under that)
         Fly(r, bob, 0, 0, -127, 3, 130);
         List<MotionState> still = Fly(r, bob, 0, 0, 0, 15, 130);
         if (stabilizers)

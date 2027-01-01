@@ -199,6 +199,7 @@ public sealed partial class FlightSeam
             return;
         if (body?.Throw != tt)
             body = seam.Launch(tt, world);
+        await ComeLoose(am);
 
         // tg: to catch sneaky things moving on our tile while we slept (throwing.dm:150-158); a thrown item's own way meets them (ThrowLine)
         if (Dm.truthy(tt.dist_travelled) && !ThrowLine.Decides(am) && await seam.HitOnTile(tt))
@@ -388,6 +389,12 @@ public sealed partial class FlightSeam
             }
             if (body.Kind == Kind.Fall && (body.Gusts || body.Force != null) && body.Next <= body.Clock && !Gust(body, here))
                 body.Next = body.Clock + LookTicks;
+            if (body.Kind == Kind.Fall && body.Drift is { } push && body.Arc is { IsMoving: true, Gravity: 0f })
+            {
+                (double atX, double atY, double atLift) = body.Arc.At(body.Clock);
+                Restart(body, atX, atY, body.Arc.Z, atLift, push.X, push.Y, body.Arc.VelocityAt(body.Clock).VLift, 0);
+                body.Drift = null;
+            }
             FlightArc arc = body.Arc;
             int tileX = (int)Dm.num(here.x), tileY = (int)Dm.num(here.y);
             (double x, double y, double lift) = arc.At(body.Clock);
@@ -430,6 +437,8 @@ public sealed partial class FlightSeam
             if (next > until)
             {
                 body.Clock = until;
+                if (Drifts(body))
+                    body.Next = body.Force != null ? Math.Min(next, body.Next) : next;
                 PlaceCapsule(body);
                 if (!arc.IsMoving)
                     await Rest(body);
@@ -451,6 +460,9 @@ public sealed partial class FlightSeam
             }
         }
     }
+
+    // Whether it flies on evenly, so that nothing happens to it before it comes to the end of its tile (body.Next): most of what drifts about outside.
+    private static bool Drifts(Body body) => body is { Kind: Kind.Fall, Throw: null, Gusts: false, Drift: null, Arc: { IsMoving: true, Gravity: 0f } };
 
     // When the point comes to `edge` past the middle of its tile on one axis (infinity: never in this segment)
     private static double EdgeTime(double clock, double pos, double v, int tile, double edge = 0.5)
@@ -564,6 +576,8 @@ public sealed partial class FlightSeam
         body.Arc = new FlightArc(body.Clock, (float)x, (float)y, z, (float)lift, (float)vx, (float)vy, (float)vl, (float)g);
         body.Unmoved = false;
         SetArc(body.Thing, body.Arc);
+        if (Drifts(body))
+            body.Next = body.Clock; // (when something happens to it on this way is found out with its next step)
         if (body.Arc.IsMoving)
             body.Drift = null; // (tg gives it one as it changes levels: it goes on as it went)
     }
@@ -584,13 +598,13 @@ public sealed partial class FlightSeam
             if (tt != null)
                 await Finalize(tt);
             else
-                StopAt(body, x, y, lift, Math.Min(vl, 0), dirX, dirY);
+                StopAt(body, x, y, lift, vx, vy, vl, dirX, dirY);
             return;
         }
         bool beside = body.Arc.Gravity > 0 && IsBesideStairs(to, x, y, lift);
         if (beside && tt == null)
         {
-            StopAt(body, x, y, lift, Math.Min(vl, 0), dirX, dirY);
+            StopAt(body, x, y, lift, vx, vy, vl, dirX, dirY);
             return;
         }
         // DEVIATION(DV2005): it falls down before the tile of a dense thing its way leads into, or to the floor beside
@@ -604,7 +618,7 @@ public sealed partial class FlightSeam
             {
                 await (before != null ? Finalize(tt, TRUE, before, bump: true) : Finalize(tt));
                 if (_bodies.ContainsKey(am.dm_id) && ReferenceEquals(am.loc, from))
-                    StopAt(body, x, y, lift, Math.Min(vl, 0), dirX, dirY);
+                    StopAt(body, x, y, lift, 0, 0, Math.Min(vl, 0), dirX, dirY);
                 return;
             }
         }
@@ -656,7 +670,7 @@ public sealed partial class FlightSeam
             if (tt != null && Dm.truthy(am.throwing))
                 await Finalize(tt);
             if (_bodies.ContainsKey(am.dm_id) && am.loc is turf still && (ReferenceEquals(still, from) || LevelsBelow(still, from) > 0))
-                StopAt(body, x, y, lift + LevelsBelow(still, from) * LevelPixels, Math.Min(vl, 0), dirX, dirY);
+                StopAt(body, x, y, lift + LevelsBelow(still, from) * LevelPixels, tt != null ? 0 : vx, tt != null ? 0 : vy, tt != null ? Math.Min(vl, 0) : vl, dirX, dirY);
             return;
         }
         if (tt != null)
@@ -726,8 +740,9 @@ public sealed partial class FlightSeam
         Restart(body, x, y, (int)Dm.num(here.z), lift, vx, vy, vl, Dm.truthy(body.Thing.has_gravity(here)) ? Gravity(World.Current) : 0);
     }
 
-    // It met a wall or a thing on its way: it stops there, short of the face, and falls on if it is in the air (its fall kept)
-    private void StopAt(Body body, double x, double y, double lift, double vl, int dirX, int dirY)
+    // It met a wall or a thing on its way: it stops there, short of the face, and falls on if it is in the air (its fall kept). What drifts without weight bounces; what was thrown
+    // has no speed left here, for tg itself sends it back (hitby_react).
+    private void StopAt(Body body, double x, double y, double lift, double vx, double vy, double vl, int dirX, int dirY)
     {
         atom_movable am = body.Thing;
         int tileX = (int)Dm.num(am.x), tileY = (int)Dm.num(am.y);
@@ -736,11 +751,29 @@ public sealed partial class FlightSeam
         if (dirY != 0)
             y = tileY + dirY * (0.5 - WallMargin);
         bool gravity = Dm.truthy(am.has_gravity(am.loc as turf)), falls = gravity || body.Throw == null;
+        if (gravity || body.Gusts)
+            (vx, vy, vl) = (0, 0, Math.Min(vl, 0));
+        else
+            (vx, vy) = (dirX != 0 ? Bounced(vx) : vx, dirY != 0 ? Bounced(vy) : vy);
         if (body.Gusts)
             (body.HeldX, body.HeldY, body.Gusts, body.Next) = (dirX != 0 ? dirX : body.HeldX, dirY != 0 ? dirY : body.HeldY, false, body.Clock + GustTicks);
         body.Kind = Kind.Fall;
         body.Throw = null;
-        Restart(body, x, y, (int)Dm.num(am.z), lift, 0, 0, falls ? vl : 0, gravity ? Gravity(World.Current) : 0);
+        Restart(body, x, y, (int)Dm.num(am.z), lift, vx, vy, falls ? vl : 0, gravity ? Gravity(World.Current) : 0);
+    }
+
+    // DEVIATION(DV2066): the speed (tiles a tick) of a thing without weight after it came against something.
+    private static double Bounced(double speed) => MotionStep.Bounced(speed * MotionMath.SubunitsPerTile) / MotionMath.SubunitsPerTile;
+
+    // The same up and down (tile pixels a tick): it comes off a floor or a ceiling. False when it is too slow for that, or has weight.
+    private bool BouncesUpright(Body body, double x, double y, double lift, double vx, double vy, double vl)
+    {
+        double back = body.Arc.Gravity > 0 ? 0 : Bounced(vl / FlightArc.PixelsPerTile) * FlightArc.PixelsPerTile;
+        if (back == 0)
+            return false;
+        body.Kind = Kind.Fall;
+        Restart(body, x, y, body.Arc.Z, lift, vx, vy, back, 0);
+        return true;
     }
 
     private async DmTask Floor(Body body, turf here)
@@ -808,7 +841,7 @@ public sealed partial class FlightSeam
             await Finalize(tt);
             return;
         }
-        if (!await HandOver(body, vx, vy))
+        if (!BouncesUpright(body, x, y, lift, vx, vy, vl) && !await HandOver(body, vx, vy))
             Slides(body, x, y, body.Arc.Z, lift, vx, vy);
     }
 
@@ -858,16 +891,21 @@ public sealed partial class FlightSeam
         Restart(body, x, y, body.Arc.Z, Math.Min(lift, CeilingOf(am)), vx, vy, -Math.Abs(vl) * CeilingBounce, body.Arc.Gravity);
     }
 
-    // DEVIATION(DV2020): a throw without gravity comes to a floor or a ceiling: it ends there as it does on the ground, and what is not broken drifts on slowly along it. Over
+    // DEVIATION(DV2020): a throw without gravity comes to a floor or a ceiling: it ends there as it does on the ground, and what is not broken bounces off or drifts on slowly along it. Over
     // and under the station there is only space: it flies on beside the last level.
     private async DmTask EndOfLevel(Body body, bool space)
     {
         (double x, double y, double lift) = body.Arc.At(body.Clock);
-        (double vx, double vy, _) = body.Arc.VelocityAt(body.Clock);
+        (double vx, double vy, double vl) = body.Arc.VelocityAt(body.Clock);
         if (space && vx * vx + vy * vy >= SkimPace * SkimPace)
+        {
             Restart(body, x, y, body.Arc.Z, lift, vx, vy, 0, 0);
-        else
-            await Finalize(body.Throw);
+            return;
+        }
+        object on = body.Thing.loc;
+        await Finalize(body.Throw);
+        if (_bodies.TryGetValue(body.Thing.dm_id, out Body still) && still == body && body.Thing.loc == on && !space)
+            BouncesUpright(body, x, y, lift, body.Drift?.X ?? 0, body.Drift?.Y ?? 0, vl);
     }
 
     /// <summary>DV2020: the way a player's throw without gravity went that is ending now; null for any other: tg reckons that by the tiles to the target.</summary>
@@ -1214,7 +1252,7 @@ public sealed partial class FlightSeam
                 seam.Drop(body); // somebody took hold of it
                 continue;
             }
-            if (body.Kind == Kind.Slide && body.Next > world.Tick && body.Thing is not mob)
+            if ((body.Kind == Kind.Slide || Drifts(body)) && body.Next > world.Tick && body.Thing is not mob)
             {
                 body.Clock = world.Tick; // nothing happens to it yet
                 continue;

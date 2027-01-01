@@ -168,9 +168,11 @@ public sealed partial class FlightSeam
     private bool Gust(Body body, turf here)
     {
         atom_movable am = body.Thing;
+        World world = World.Current;
+        if (body.Force is { } past && !past.Acts(world, LocomotionSeam.Seam.Of(world)))
+            body.Force = null; // (or what the wind blew out would be looked at for as long as it drifts)
         if (!body.Gusts && (body.Force == null || am is not obj_item))
             return false;
-        World world = World.Current;
         (double x, double y, double lift) = body.Arc.At(body.Clock);
         (double vx, double vy, double vl) = body.Arc.VelocityAt(body.Clock);
         (double X, double Y, double Z)? rush = body.Force is { } force ? LocomotionSeam.RushOn(world, am, force, Math.Clamp(x, here.x - OffTile, here.x + OffTile), Math.Clamp(y, here.y - OffTile, here.y + OffTile), (int)here.z) : null;
@@ -215,12 +217,19 @@ public sealed partial class FlightSeam
             if (Gust(body, here))
                 return false; // it is off the floor
             (x, y, lift) = body.Arc.At(body.Clock);
-            if (!fills && !hole && body.HeldX != 0 && body.HeldX == Math.Sign(vx))
-                (vx, body.Turn) = (0, body.Clock);
-            if (!fills && !hole && body.HeldY != 0 && body.HeldY == Math.Sign(vy))
-                (vy, body.Turn) = (0, body.Clock);
-
             bool weightless = !Dm.truthy(am.has_gravity(here));
+            double Stopped(double speed)
+            {
+                (double back, body.Turn) = (weightless ? Bounced(speed) : 0, body.Clock);
+                if (back != 0)
+                    body.Drift = null;
+                return back;
+            }
+            if (!fills && !hole && body.HeldX != 0 && body.HeldX == Math.Sign(vx))
+                vx = Stopped(vx);
+            if (!fills && !hole && body.HeldY != 0 && body.HeldY == Math.Sign(vy))
+                vy = Stopped(vy);
+
             body.Blown = weightless && (body.Blown || Dm.num(Dm.world.time) - am.dm_blown_at <= atom_movable.BlownWindow);
             bool floats = weightless && (body.Blown || !Dm.truthy(await am.Process_Spacemove(DirOf(Math.Sign(vx), Math.Sign(vy)), Dm.TRUE)));
             (toX, toY) = (0, 0);

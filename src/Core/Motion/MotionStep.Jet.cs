@@ -40,9 +40,11 @@ public static partial class MotionStep
         return parameters with { CanMove = false, DriftX = Part(x), DriftY = Part(y), DriftZ = Part(z) };
     }
 
-    /// <summary>The drift after the step that <see cref="Jetting"/> told: on an axis where something stood in the way of the body its speed is gone.</summary>
+    /// <summary>The drift after the step that <see cref="Jetting"/> told: on an axis where something stood in the way of the body its speed is gone, or it bounces.</summary>
     public static (short X, short Y, short Z) DriftAfter(in MotionState before, in MotionState after, in MotionParams jetted, int levelHeight)
     {
+        if (Bounces(in before, in after, in jetted, levelHeight, out (short X, short Y, short Z) back))
+            return back;
         static short Left(short drift, sbyte fraction, int flow, int went)
         {
             int own = Whole(drift, ref fraction);

@@ -771,6 +771,7 @@ public partial class atom : datum, IDmAtom, IDmListOwner, IDmAppearance
             _contents.Remove(thing);
         _dm_engine_writing = false;
         _held?.Remove(thing);
+        if (this is turf { dm_alone: true } left && dm_held.Count == 0) dm_engine()?.Left(left);
     }
 
     /// <summary>

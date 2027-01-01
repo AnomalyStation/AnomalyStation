@@ -353,7 +353,7 @@ public class OpenSpaceTests
         }
         float gone = r.In(() => 40 - wrench.x); // (it drifts on by itself as well)
         Assert.InRange(gone, 100f, 200f);
-        Assert.Equal(before + (int)gone + 1, Turfs(r));
+        Assert.InRange(Turfs(r), before + 1, before + 2); // the tile it is on
         r.Command(() => Waiting.Detach(wrench.forceMove(locate(4, 4, 1))));
         r.Step(65 * Second);
         Assert.Equal(before, Turfs(r));
@@ -775,6 +775,74 @@ public class OpenSpaceTests
         Build(r, 5, 5, 2004, typeof(turf_open_openspace));
         r.Step(30);
         r.In(() => Assert.Equal(2003f, Dm.num(thing.z)));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void What_is_thrown_through_space_is_not_built_there()
+    {
+        AudioRoom r = Station(seed: 97);
+        Build(r, 5, 5, 2003, typeof(turf_open_floor_iron));
+        r.Step(5);
+        var thing = r.In(() => (obj)Dm.@new(typeof(obj_structure_grille), locate(5, 5, 2003)));
+        r.Step(5);
+        int blocks = MapView.OpenSpaceStored(r.World).Blocks;
+        r.Command(() => Waiting.Detach(thing.throw_at(locate(12, 5, 2003), 7, 2)));
+        r.Step(30 * Second);
+        r.In(() => Assert.True(thing.x > 60, $"it came to {thing.x}, {thing.y}, {thing.z}"));
+        Assert.Equal(blocks, MapView.OpenSpaceStored(r.World).Blocks);
+        r.AssertNoRuntimes();
+    }
+
+    [Theory]
+    [InlineData(typeof(obj_structure_railing))]
+    [InlineData(typeof(obj_structure_closet_crate))]
+    public void What_drifts_through_space_is_not_built_there(Type kind)
+    {
+        AudioRoom r = Station(seed: 96);
+        Build(r, 5, 5, 2003, typeof(turf_open_floor_iron));
+        r.Step(5);
+        var thing = r.In(() => (obj)Dm.@new(kind, locate(5, 5, 2003)));
+        r.In(() => Waiting.NoSleep(thing.set_anchored(TRUE)));
+        r.Step(5);
+        int blocks = MapView.OpenSpaceStored(r.World).Blocks;
+        r.In(() => FlightSeam.Float(thing, 1.5, 0));
+        r.Step(30 * Second);
+        r.In(() =>
+        {
+            Assert.True(thing.x > 200, $"it came to {thing.x}, {thing.y}, {thing.z}");
+            Assert.False(Dm.truthy(thing.anchored));
+        });
+        Assert.Equal(blocks, MapView.OpenSpaceStored(r.World).Blocks);
+        Assert.InRange(MapView.OpenSpaceStored(r.World).Passing, 0, 30);
+        r.AssertNoRuntimes();
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    public void Air_that_goes_through_a_hole_in_the_lowest_floor_takes_what_is_over_it_down(int wide)
+    {
+        AudioRoom r = Station(seed: 97);
+        LocomotionSeam.Install(r.World);
+        r.In(() => CeilingSystem.Of(r.World).Initialize());
+        for (int x = 1; x <= 9; x++)
+            for (int y = 1; y <= 9; y++)
+            {
+                Build(r, x, y, 2003, x is 1 or 9 || y is 1 or 9 ? typeof(turf_closed_wall) : typeof(turf_open_floor_plating));
+                Build(r, x, y, 2004, typeof(turf_open_floor_plating)); // (the roof comes last: the room is closed from then on)
+            }
+        r.Step(5);
+        obj_structure_closet_crate crate = r.In(() => Dm.@new<obj_structure_closet_crate>(locate(5, 5, 2003)));
+        for (int x = 2; x <= 8; x++)
+            for (int y = 2; y <= 8; y++)
+                r.In(() => DevCommands.Gas(OPENTURF_DEFAULT_ATMOS, x, y, 2003));
+        r.Step(20);
+        for (int x = 5 - wide; x <= 5 + wide; x++)
+            for (int y = 5 - wide; y <= 5 + wide; y++)
+                Build(r, x, y, 2003, typeof(turf_open_space_basic));
+        r.Step(5 * Second);
+        r.In(() => Assert.True(crate.z < 2003, $"the crate is at {crate.x}, {crate.y}, {crate.z}"));
         r.AssertNoRuntimes();
     }
 

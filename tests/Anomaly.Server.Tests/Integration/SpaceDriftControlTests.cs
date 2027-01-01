@@ -188,6 +188,46 @@ public class SpaceDriftControlTests(ITestOutputHelper output)
         }
     }
 
+    // DV2066: whoever comes against a wall faster than hands can stop flies back from it, with and without a lit jetpack, and the client foresees it.
+    [Theory]
+    [InlineData(0, false)]
+    [InlineData(3, false)]
+    [InlineData(0, true)]
+    [InlineData(3, true)]
+    public void AHardDriftBouncesOffAWallWithoutAMispredict(int latency, bool jetpack)
+    {
+        var (w, p, me) = Prepare(latency, jetpack);
+        using (w)
+        {
+            using (w.World.Enter())
+                for (int y = 2; y <= 22; y++)
+                    Waiting.NoSleep(locate(18, y, 1).ChangeTurf(typeof(turf_closed_wall), flags: CHANGETURF_NO_AREA_CHANGE));
+            w.Run(2 * latency + 4);
+            In(w, () => Waiting.NoSleep(me.newtonian_move(90, drift_force: 5)));
+            w.Run(2 * latency + 8);
+            var before = p.Counters;
+            short Speed()
+            {
+                Assert.True(LocomotionSeam.TryGetState(w.World, me.dm_id, out _, out MotionParams parameters));
+                return parameters.DriftX;
+            }
+            short comes = Speed();
+            Assert.True(comes > MotionStep.BodyBounces * Flow.Unit, $"it drifts at {comes}");
+            int nearest = 0;
+            for (int i = 0; i < 60; i++)
+            {
+                w.Run(1);
+                nearest = Math.Max(nearest, w.ServerState(p).X);
+            }
+            int wall = 18 * MotionMath.SubunitsPerTile - MotionMath.SubunitsPerTile / 2 - MotionMath.Quantize(MotionParams.DefaultRun.Radius);
+            Assert.InRange(nearest, wall - 2, wall);
+            Assert.InRange(Speed(), -comes * 0.5, -comes * 0.3);
+            Assert.True(w.ServerState(p).X < wall - MotionMath.SubunitsPerTile, "it flies off");
+            Assert.Equal((before.Mismatches, before.Corrections, before.Carried), (p.Counters.Mismatches, p.Counters.Corrections, p.Counters.Carried));
+            Report(w, p, before);
+        }
+    }
+
     // The owner (2026-11-19, DV534): without gravity a mob holds on to a wall within a metre: it moves freely along it there, and a step
     // that takes it further away lets go and drifts on, as tg's push off does; the client predicts both.
     [Theory]

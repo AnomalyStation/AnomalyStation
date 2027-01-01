@@ -169,49 +169,74 @@ public static partial class LocomotionSeam
         return at.Z == its.Z && gap <= RightBefore && gap >= -RightBefore && from < north && to > south;
     }
 
-    // What its box met in this step takes a carried thing's speed on that axis, or leaves it that of a loose thing which goes the same way before it. A floor or a ceiling takes it all.
+    // What its box met in this step takes a carried thing's speed on that axis, or leaves it that of a loose thing which goes the same way before it. A floor or a ceiling takes it all. What
+    // drifts without weight bounces at speed (DV2066).
     private static void StopBefore(World world, Seam seam, LoosePlace place, MotionState was)
     {
         (int wayX, int wayY, int wayZ) = was.Flow.StepOf();
         (int goneX, int goneY) = (place.State.X - was.X, place.State.Y - was.Y);
         int goneZ = (place.State.Z - was.Z) * seam.View.LevelHeight + place.State.Height - was.Height;
         bool stopsZ = wayZ != 0 && Math.Abs(goneZ) < Math.Abs(wayZ);
-        bool stopsX = IsStopped(seam, place, wayX, goneX, wayY, goneY, wayX > 0 ? MotionDir.East : MotionDir.West, out long beforeX);
-        bool stopsY = IsStopped(seam, place, wayY, goneY, wayX, goneX, wayY > 0 ? MotionDir.North : MotionDir.South, out long beforeY);
+        bool stopsX = IsStopped(seam, place, wayX, goneX, wayY, goneY, wayX > 0 ? MotionDir.East : MotionDir.West, out long metX, out long beforeX);
+        bool stopsY = IsStopped(seam, place, wayY, goneY, wayX, goneX, wayY > 0 ? MotionDir.North : MotionDir.South, out long metY, out long beforeY);
         if (!stopsX && !stopsY && !stopsZ)
             return;
         ((double X, double Y, double Z) now, (double X, double Y, double Z) goal) = (place.State.Flow.Now, place.State.Flow.Goal);
+        (double X, double Y, double Z) came = was.Flow.Now; // (the step took it all where it could not go at all)
+        bool drifts = place.StandsAt == 0 && place.Force == null && Floats(place.Thing), bounces = false;
         if (stopsX)
         {
             place.BeforeX = beforeX;
-            (now.X, goal.X) = SpeedBefore(seam, beforeX, wayX, true);
+            (now.X, goal.X) = drifts && Knocks(world, seam, metX, came.X, true) is { } left ? (left, left) : SpeedBefore(seam, beforeX, wayX, true);
+            bounces |= now.X != 0;
         }
         if (stopsY)
         {
             place.BeforeY = beforeY;
-            (now.Y, goal.Y) = SpeedBefore(seam, beforeY, wayY, false);
+            (now.Y, goal.Y) = drifts && Knocks(world, seam, metY, came.Y, false) is { } left ? (left, left) : SpeedBefore(seam, beforeY, wayY, false);
+            bounces |= now.Y != 0;
         }
         if (stopsZ)
-            (now.Z, goal.Z) = (0, 0);
-        place.Share = Math.Clamp(Math.Min(stopsX ? goneX / (float)wayX : 1f, stopsY ? goneY / (float)wayY : 1f), 0f, 1f);
+            now.Z = goal.Z = drifts ? MotionStep.Bounced(came.Z) : 0;
+        place.Share = bounces && drifts ? 1f : Math.Clamp(Math.Min(stopsX ? goneX / (float)wayX : 1f, stopsY ? goneY / (float)wayY : 1f), 0f, 1f);
         TurnTo(world, place, now, goal, place.StandsAt != 0, world.Tick);
         place.Look = world.Tick + (place.State.Flow.Active ? 1 + Flow.Period : FlightSeam.LookTicks); // (then it tries that way again)
     }
 
     // Whether something stopped a step on one axis: it went less than it was to, and did not slip past on the other. `before`: the loose thing that did, if the stepping one does not push that.
-    private static bool IsStopped(Seam seam, LoosePlace place, int way, int gone, int wayAside, int goneAside, byte dir, out long before)
+    private static bool IsStopped(Seam seam, LoosePlace place, int way, int gone, int wayAside, int goneAside, byte dir, out long met, out long before)
     {
-        before = 0;
+        met = before = 0;
         int left = Math.Abs(way) - Math.Sign(way) * gone;
         if (way == 0 || left <= 0 || Math.Abs(goneAside) > Math.Abs(wayAside) + 1)
             return false;
         bool pressed = false;
         foreach ((long id, MotionEvent press) in seam.Met)
             if (id == place.Id && press.Dir == dir)
-                (pressed, before) = (true, press.OtherId);
+                (pressed, met, before) = (true, press.OtherId, press.OtherId);
         if (before != 0 && seam.View.TryGetThing(before, out _, out MotionParams other) && seam.View.TryGetThing(place.Id, out _, out MotionParams own) && MotionStep.Pushes(in own, other.Cargo))
             before = 0;
         return pressed || left > 1;
+    }
+
+    // The speed on one axis that is left to a thing without weight when it comes against something at `speed`: two loose ones that meet take an equal share of it, like two of the
+    // same weight; what goes ahead of it faster takes none. Null when it is too slow to bounce.
+    private static double? Knocks(World world, Seam seam, long met, double speed, bool eastWest)
+    {
+        obj thing = world.Objects.TryGet(met, out object known) && known is obj loose && Floats(loose) ? loose : null;
+        (double X, double Y, double Z) its = thing != null && seam.View.TryGetThing(met, out MotionState at, out _) ? at.Flow.Now : default;
+        double against = speed - (eastWest ? its.X : its.Y), back = MotionStep.Bounced(against);
+        if (thing != null && against * speed < 0)
+            return speed;
+        if (back == 0)
+            return null;
+        if (thing == null || PlaceToCarry(world, seam, thing) is not { } other)
+            return back;
+        double gives = (against - back) / 2;
+        its = eastWest ? (its.X + gives, its.Y, its.Z) : (its.X, its.Y + gives, its.Z);
+        TurnTo(world, other, its, its, false, world.Tick);
+        other.Look = world.Tick + 1 + Flow.Period;
+        return speed - gives;
     }
 
     // The speed on one axis of the loose thing that is in the way, now and soon, if it goes that way too.

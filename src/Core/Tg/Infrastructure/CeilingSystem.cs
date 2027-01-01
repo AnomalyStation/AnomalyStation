@@ -316,6 +316,7 @@ public sealed partial class CeilingSystem
         _supportDirty.Add((x, y, z));
         foreach (var p in Neighbors(x, y, z)) _supportDirty.Add(p);
         if (z < 2) return;
+        UpdateExposure(x, y, z - 1); // (this turf is its roof, or was)
         _revisions[(x, y, z - 1)] = _revisions.GetValueOrDefault((x, y, z - 1)) + 1; // (a recipe under way on the tile under this turf starts again)
         RefreshLaidUnder(x, y, z - 1);
         ShotGeometry.ClearTopDents(MapView.TurfAt(_world, x, y, z - 1)); // DV577: the dents under this turf's floor went with it
