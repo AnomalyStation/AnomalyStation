@@ -74,6 +74,13 @@ public static class StaticPropRule
     /// </summary>
     public static bool KeepsOldLook(bool drawn, bool byModel, bool piece) => drawn && (!byModel || piece);
 
+    /// <summary>
+    /// Whether a thing built with its new look gets the one it had back: something was <paramref name="drawn"/> before, and a picture of the new look
+    /// found <paramref name="noRoom"/> in the pictures' atlas, or nothing of it could be built yet as it <paramref name="waits"/> for its model's
+    /// textures (it is built again when they are in). A thing that showed nothing keeps what could be built.
+    /// </summary>
+    public static bool TakesOldLookBack(bool drawn, bool noRoom, bool waits) => drawn && (noRoom || waits);
+
     /// <summary>Whether the entity left the cell it spawned in (so it is no longer static, for good).</summary>
     public static bool HasMoved((int X, int Y, int Z) spawnCell, int x, int y, int z) => spawnCell != (x, y, z);
 

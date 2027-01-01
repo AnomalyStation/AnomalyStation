@@ -494,6 +494,9 @@ public sealed class ModelEntry
     /// <summary>A body lying on its tile lies on its model's top (a bed, a stretcher; the catalog's <c>"rest": "top"</c>; M8y, DV127).</summary>
     public bool RestOnTop;
 
+    /// <summary>Whether the things on its tile lie on or in it, so that they are laid again when it is built: a table, a rack, a bed, a closet, a crate.</summary>
+    public bool LaysThings => Rule is ModelRule.Smooth4 or ModelRule.Closet or ModelRule.Crate || RestOnTop || RestOnShelves;
+
     /// <summary>D325: what stands on its tile is lifted along it, a level's height over the tile in its dir (tg's stairs; the catalog's <c>"rest": "ramp"</c>, DV370).</summary>
     public bool RestOnRamp;
 

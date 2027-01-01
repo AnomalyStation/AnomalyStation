@@ -1728,13 +1728,72 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         record.Clip = null;
         record.ClipLoops = false;
         record.Batch.Dirty = true;
+        _dirty.Add(record.Batch); // also when nothing is drawn in their place: a marked chunk takes no change in place until it is redrawn
     }
 
     private string StateOf(TableRef appearance)
         => _replica.TryGetAppearance(appearance, out AppearanceEntry entry) ? _replica.ResolveString(entry.IconState) : null;
 
-    // Makes (or remakes) the record's instances from its placement and picture, and the models of its attached overlays (a charge on a door).
+    // Makes (or remakes) what the record is drawn as. What it was drawn as until now goes once the new look stands, and is put back when a picture of the
+    // new look found no room in the atlas, or its model's textures still decode: the thing keeps its old look until it is built again.
     private void BuildInstances(StaticRecord record)
+    {
+        bool outer = _atlas.NoRoom; // a build may build other things (what rests on this one), whose pictures are not this one's
+        _atlas.NoRoom = false;
+        StaticRecord before = record.SetAside();
+        MoveParts(record, before);
+        bool drawn = before.Instances.Count > 0 || _standing.ContainsKey(before);
+        bool takesBack = drawn; // after an error in the build too: only the record set aside knows what is still drawn
+        int pending = _models?.PendingTextures ?? 0;
+        try
+        {
+            BuildLook(record);
+            bool waits = record.Instances.Count == 0 && (_models?.PendingTextures ?? 0) != pending;
+            takesBack = StaticPropRule.TakesOldLookBack(drawn, _atlas.NoRoom, waits);
+        }
+        finally
+        {
+            if (takesBack)
+            {
+                // Only a table's or a closet's look has laid the things on its tile. Two that lie there and take their looks back would build each other without end.
+                bool laid = record.Model is { LaysThings: true };
+                ClearInstances(record);
+                record.TakeBack(before);
+                MoveParts(before, record);
+                Track(record);
+                if (laid)
+                    RebuildRestingOn(record); // they lie on the new look
+            }
+            else
+                ClearInstances(before);
+            _atlas.NoRoom = outer;
+        }
+    }
+
+    // What the renderer keeps of a record beside its instances (its attached models, texts, lamps, standing pictures and pick boxes) goes to the other one.
+    private void MoveParts(StaticRecord from, StaticRecord to)
+    {
+        Move(_gatewayCells);
+        Move(_texts);
+        Move(_recordAttachments);
+        Move(_modelLights);
+        Move(_standing);
+        Move(_sheetBoxes);
+        Move(_showpieceBoxes);
+        if (_textsScrolling.Remove(from))
+            _textsScrolling.Add(to);
+        if (_overlayAnimated.Remove(from))
+            _overlayAnimated.Add(to);
+
+        void Move<T>(Dictionary<StaticRecord, T> parts)
+        {
+            if (parts.Remove(from, out T part))
+                parts[to] = part;
+        }
+    }
+
+    // Makes the record's instances from its placement and picture, and the models of its attached overlays (a charge on a door).
+    private void BuildLook(StaticRecord record)
     {
         int misses = _textures.Library.PendingMisses, pending = _models?.PendingTextures ?? 0;
         BuildOwnInstances(record);
@@ -1776,7 +1835,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         if (p.Kind is PlacedKind.Billboard or PlacedKind.Resting or PlacedKind.FloorDecal && TryBuildModel(record, center + new Vector3(p.OffsetX, p.Height, -p.OffsetY), -1)
             && !HiddenOverlay(record, out _))
         {
-            if (p.Kind == PlacedKind.FloorDecal)
+            if (p.Kind == PlacedKind.FloorDecal && record.Instances.Count > 0) // (none while its model's textures decode)
                 AddPipeUnderlays(record, center);
             return;
         }
@@ -2516,7 +2575,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         AddShowpiece(record, entry, model);
         record.Batch.Dirty = true;
         _dirty.Add(record.Batch);
-        if (model.Rule == ModelRule.Smooth4 || model.RestOnTop || model.RestOnShelves)
+        if (model.LaysThings)
             RebuildRestingOn(record); // the things on the table or bed rest on its own top, on a rack on its shelves
         if (byState && !_closets.Contains(record))
             _closets.Add(record);
@@ -2809,6 +2868,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     break;
             }
         }
+        using (Dev.FrameProbe.Scope("map/atlas.Use"))
+            StepAtlasUse();
         using (Dev.FrameProbe.Scope("map/models.WarmUp"))
             _models?.StepWarmUp(WarmUpBudget);
         using (Dev.FrameProbe.Scope("map/batch.Upload"))
@@ -2931,14 +2992,12 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     {
         if (_animated.Count == 0)
             return;
-        List<StaticRecord> still = null;
+        List<StaticRecord> still = null, modelFlicks = null;
         foreach (StaticRecord record in _animated)
         {
             if (record.FlickModelState != null)
             {
-                StepFlickModel(record);
-                if (record.FlickModelState == null && record.Animation == null)
-                    (still ??= new List<StaticRecord>()).Add(record);
+                (modelFlicks ??= new List<StaticRecord>()).Add(record);
                 continue;
             }
             int id = PictureNow(record, out int directions);
@@ -2972,6 +3031,13 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             PropInstance instance = record.Instances[0];
             record.Batch.SetQuadCustom(instance, new Color(id % 2048, id / 2048, instance.Custom.B, directions));
         }
+        if (modelFlicks != null) // they build their thing again, which changes _animated
+            foreach (StaticRecord record in modelFlicks)
+            {
+                StepFlickModel(record);
+                if (record.FlickModelState == null && record.Animation == null)
+                    _animated.Remove(record);
+            }
         if (still != null)
             foreach (StaticRecord record in still)
                 _animated.Remove(record);
@@ -3073,6 +3139,31 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         record.Batch.SetQuadTransform(instance, new Transform3D(basis, origin));
         return true;
     }
+
+    private const double AtlasUsePass = 30; // seconds from one look at the batches' pictures to the next
+    private readonly List<ChunkBatch> _atlasUseBatches = new();
+    private int _atlasUseNext;
+    private double _atlasUseAt;
+
+    // Marks the pictures the batches show, a batch a frame, for the atlas's figures.
+    private void StepAtlasUse()
+    {
+        double now = Time.GetTicksMsec() / 1000.0;
+        if (_atlasUseNext < _atlasUseBatches.Count)
+            _atlasUseBatches[_atlasUseNext++].MarkPictures(_atlas.Use, now);
+        else if (now >= _atlasUseAt)
+        {
+            _atlasUseAt = now + AtlasUsePass;
+            _atlasUseBatches.Clear();
+            _atlasUseBatches.AddRange(_batches.Values);
+            _atlasUseNext = 0;
+        }
+        if (_atlasUseBatches.Count > 0 && _atlasUseNext == _atlasUseBatches.Count)
+            _atlas.StepLog(); // (after a whole round only: in the first, what was not looked at yet would count as unused)
+    }
+
+    /// <summary>How full the props' atlas is, in two lines; null without props.</summary>
+    public (string Whole, string Kinds)? AtlasFigures => _atlas?.Figures();
 
     // Scan's records and which of them its body has work for this tick (Quiet), reused from tick to tick.
     private StaticRecord[] _scanRecords = Array.Empty<StaticRecord>();

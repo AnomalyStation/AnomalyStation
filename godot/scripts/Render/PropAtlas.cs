@@ -1,3 +1,4 @@
+using System.Linq;
 using Godot;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
@@ -10,6 +11,8 @@ namespace Anomaly.Client.Render;
 /// The shared picture atlas of the static props (scope 2i): tg's composed pictures packed into one texture (<see cref="AtlasBuilder"/>)
 /// with the metrics texture the prop shader reads, and the one material every chunk's props and pieces use. A picture is composed
 /// once (by <see cref="AppearanceTextures"/>, cached) and stored once; the textures are uploaded by <see cref="Flush"/> when entries were added.
+/// The atlas has a largest size: past it a new picture is not given (as one whose icon is missing; <see cref="NoRoom"/>), and is asked for again
+/// the next time.
 /// </summary>
 public sealed class PropAtlas
 {
@@ -37,6 +40,8 @@ public sealed class PropAtlas
     public PropAtlas(AppearanceTextures textures)
     {
         _textures = textures;
+        _builder.RoomForPages = HasRoomForPages;
+        Use = new AtlasUse(_builder);
         // the see-through glass pixels are blended in a pass of their own (prop_glass.gdshader), which takes every parameter this one does
         _glass = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/prop_glass.gdshader") };
         Material = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/prop_atlas.gdshader"), NextPass = _glass };
@@ -61,6 +66,83 @@ public sealed class PropAtlas
 
     /// <summary>Entries so far.</summary>
     public int EntryCount => _builder.Entries.Count;
+
+    /// <summary>Set when a picture found no room in the atlas; who wants to know clears it before asking for pictures.</summary>
+    public bool NoRoom { get; set; }
+
+    /// <summary>What of the atlas is in use, as the renderer marks it.</summary>
+    public AtlasUse Use { get; }
+
+    // Seconds between two lines of the atlas's figures in the log: ANOMALY_ATLAS_LOG=60 for one a minute; 0, as without it: only at half, three quarters and full.
+    private static readonly double LogSeconds =
+        double.TryParse(System.Environment.GetEnvironmentVariable("ANOMALY_ATLAS_LOG"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double seconds)
+            ? seconds : 0;
+
+    private readonly double _madeAt = Seconds;
+    private double _loggedAt = Seconds;
+    private int _toldQuarters = 1;
+    private bool _tellFull;
+    private (string Whole, string Kinds) _figures;
+    private double _figuresAt;
+
+    private static double Seconds => Time.GetTicksMsec() / 1000.0;
+
+    /// <summary>
+    /// The atlas's figures in two lines (<see cref="AtlasUse.Lines"/>), the first with the memory it takes on the card, all the video memory the client uses, and
+    /// all composed pictures kept outside the atlas (those of people and moved things, and the originals of the atlas's own).
+    /// </summary>
+    public (string Whole, string Kinds) Figures()
+    {
+        if (_figures.Whole != null && Seconds - _figuresAt < 1) // (the dev menu asks every frame)
+            return _figures;
+        _figuresAt = Seconds;
+        (string whole, string kinds) = Use.Lines(Seconds, PageLimit);
+        const int PageMb = AtlasBuilder.AtlasWidth * AtlasBuilder.PageHeight * 4 >> 20;
+        int layers = _rdAtlas.IsValid ? _rdLayers : Math.Max(_uploadedPages, 0);
+        return _figures = ($"{whole}   on the card {layers * PageMb} MB of {Performance.GetMonitor(Performance.Monitor.RenderVideoMemUsed) / (1 << 20):0} MB   composed pictures {_textures.Compositor.CachedCount}", kinds);
+    }
+
+    /// <summary>Writes the figures to the log when the atlas reaches half, three quarters and all of its pages, and every <c>ANOMALY_ATLAS_LOG</c> seconds.</summary>
+    public void StepLog()
+    {
+        int quarters = Math.Min(3, _builder.Pages.Count * 4 / PageLimit);
+        bool more = quarters > _toldQuarters, due = LogSeconds > 0 && Seconds - _loggedAt >= LogSeconds;
+        if (!more && !due && !_tellFull)
+            return;
+        _toldQuarters = Math.Max(_toldQuarters, quarters);
+        _loggedAt = Seconds;
+        string at = _tellFull ? "full" : more ? quarters == 2 ? "half its pages" : "three quarters of its pages" : "figures";
+        _tellFull = false;
+        (string whole, string kinds) = Figures();
+        GD.Print($"[anomaly] prop atlas, {at}, {(Seconds - _madeAt) / 60:0} min after the map was built: {whole}   {kinds}");
+    }
+
+    private bool _toldFull;
+
+    // Every picture comes in here: pictures that belong together, with consecutive ids from first, all of them or none.
+    private bool TryAdd(IReadOnlyList<(Raster Image, int OriginX, int OriginY, Raster Mask)> pictures, bool trim, out int first, AtlasKind kind = AtlasKind.Flat)
+    {
+        first = _builder.AddAll(pictures, trim, kind);
+        return Fits(first);
+    }
+
+    // Whether the atlas took what it answers with id; the first time it did not is told in the log.
+    private bool Fits(int id)
+    {
+        if (id >= 0)
+            return true;
+        NoRoom = true;
+        if (!_toldFull)
+        {
+            _toldFull = true;
+            _tellFull = true; // (its figures too, after the frame's building)
+            GD.PushWarning($"PropAtlas: the prop atlas is full ({_builder.Pages.Count} pages, {EntryCount} pictures); things keep the look they have when their new one finds no room."
+                + (_builder.Pages.Count < PageLimit ? " The graphics card had no room for a larger one." : string.Empty));
+        }
+        return false;
+    }
+
+    private bool TryAdd(Raster image, int originX, int originY, bool trim, Raster mask, out int id) => TryAdd([(image, originX, originY, mask)], trim, out id);
 
     /// <summary>The atlas size in pixels.</summary>
     public Vector2I Size => new(AtlasBuilder.AtlasWidth, _builder.Height);
@@ -94,15 +176,9 @@ public sealed class PropAtlas
             (Raster image, Raster mask, int originX, int originY) = Square(raster, trim);
             rasters.Add((image, originX, originY, mask));
         }
-        int first = -1;
-        foreach (var (image, ox, oy, mask) in rasters)
-        {
-            int id = _builder.Add(image, ox, oy, trim, mask);
-            if (first < 0)
-                first = id;
-        }
-        _pictures[key] = (first, count);
-        baseId = first;
+        if (!TryAdd(rasters, trim, out baseId))
+            return false;
+        _pictures[key] = (baseId, count);
         frames = count;
         return true;
     }
@@ -127,7 +203,8 @@ public sealed class PropAtlas
         if (!_textures.TryGet(tables, appearance, dir, 0, out ComposedRaster raster, out _))
             return false; // an icon is missing or still loading: try again later, nothing cached
         (Raster image, Raster mask, int originX, int originY) = Square(raster, trim);
-        id = _builder.Add(image, originX, originY, trim, mask);
+        if (!TryAdd(image, originX, originY, trim, mask, out id))
+            return false;
         _facing[key] = id;
         return true;
     }
@@ -136,7 +213,7 @@ public sealed class PropAtlas
     /// D142: an appearance's icon state animation (or its <c>flick</c>, <paramref name="once"/>) in the atlas: the timeline and, per
     /// picture of it, the first atlas id of its direction frames (<paramref name="facing"/> -1: by viewing direction, as
     /// <see cref="TryPicture"/> with frames; else that one direction, as <see cref="TryPictureFacing"/>). True with a null
-    /// <paramref name="animation"/> when nothing in it animates; false while an icon is missing or loading (try again later).
+    /// <paramref name="animation"/> when nothing in it animates; false while an icon is missing or loading, or without room for it (try again later).
     /// </summary>
     public bool TryAnimation(IAppearanceSource tables, TableRef appearance, int facing, bool trim, bool once, out AtlasAnimation animation)
     {
@@ -175,20 +252,24 @@ public sealed class PropAtlas
                 (Raster image, Raster mask, int originX, int originY) = Square(raster, trim);
                 rasters.Add((image, originX, originY, mask));
             }
-        var ids = new int[timeline.Count];
-        for (int k = 0; k < rasters.Count; k++)
-        {
-            int id = _builder.Add(rasters[k].Image, rasters[k].OriginX, rasters[k].OriginY, trim, rasters[k].Mask);
-            if (k % dirs.Length == 0)
-                ids[k / dirs.Length] = id;
-        }
-        _animations[key] = animation = new AtlasAnimation(timeline, ids, dirs.Length);
+        if (!TryAdd(rasters, trim, out int first, AtlasKind.Frame))
+            return false;
+        _animations[key] = animation = new AtlasAnimation(timeline, Ids(first, timeline.Count, dirs.Length), dirs.Length);
         return true;
+    }
+
+    // The first id of each picture of an animation stored from first on, directions ids for each.
+    private static int[] Ids(int first, int pictures, int directions)
+    {
+        var ids = new int[pictures];
+        for (int i = 0; i < pictures; i++)
+            ids[i] = first + i * directions;
+        return ids;
     }
 
     /// <summary>
     /// A model surface's animation in its authored frame dimensions, including 64 x 32 bar signs.
-    /// False while an icon is missing or loading; a null animation means a still appearance.
+    /// False while an icon is missing or loading, or without room for it; a null animation means a still appearance.
     /// </summary>
     public bool TryModelAnimation(IAppearanceSource tables, TableRef appearance, byte dir, int width, int height, out AtlasAnimation animation)
     {
@@ -208,14 +289,16 @@ public sealed class PropAtlas
             _modelAnimations[key] = null;
             return true;
         }
-        var ids = new int[timeline.Count];
-        for (int i = 0; i < ids.Length; i++)
+        var frames = new List<(Raster Image, int OriginX, int OriginY, Raster Mask)>(timeline.Count);
+        for (int i = 0; i < timeline.Count; i++)
         {
             if (!compositor.TryCompose(tables, appearance, dir, timeline.SampleAt(i), out ComposedRaster raster))
                 return false;
-            ids[i] = AddCut(raster, raster.OriginX + liftX, raster.Image.Height - raster.OriginY - liftY - height, width, height);
+            frames.Add(Cut(raster, raster.OriginX + liftX, raster.Image.Height - raster.OriginY - liftY - height, width, height));
         }
-        _modelAnimations[key] = animation = new AtlasAnimation(timeline, ids, 1);
+        if (!TryAdd(frames, trim: false, out int first, AtlasKind.Frame))
+            return false;
+        _modelAnimations[key] = animation = new AtlasAnimation(timeline, Ids(first, timeline.Count, 1), 1);
         return true;
     }
 
@@ -243,14 +326,16 @@ public sealed class PropAtlas
         if (!compositor.TryCompose(tables, appearance, ByondDir.South, seconds, out ComposedRaster raster))
             return false;
         int side = AppearanceCompositor.DefaultIconSize;
-        id = AddCut(raster, raster.OriginX, raster.Image.Height - raster.OriginY - side, side, side);
+        if (!TryAdd([Cut(raster, raster.OriginX, raster.Image.Height - raster.OriginY - side, side, side)], trim: false, out id, AtlasKind.Frame))
+            return false;
         _pictures[key] = (id, 1);
         return true;
     }
 
     /// <summary>
     /// M4v slice 2: the animation of a library icon state's south frames (the picture of <see cref="TryLibraryPicture"/>; a border
-    /// firelock shows its full-tile counterpart's state, whose frames are tg's), the 32 x 32 square. Null when the state is still or missing.
+    /// firelock shows its full-tile counterpart's state, whose frames are tg's), the 32 x 32 square. Null when the state is still or missing, or without
+    /// room for its frames.
     /// </summary>
     public AtlasAnimation LibraryAnimation(string icon, string state, bool trim)
     {
@@ -264,10 +349,12 @@ public sealed class PropAtlas
         AtlasAnimation animation = null;
         if (timeline != null)
         {
-            var ids = new int[timeline.Count];
+            var frames = new List<(Raster Image, int OriginX, int OriginY, Raster Mask)>(timeline.Count);
             for (int i = 0; i < timeline.Count; i++)
-                ids[i] = _builder.Add(iconState.Get(0, iconState.FrameAt(timeline.SampleAt(i))), 0, 0, trim);
-            animation = new AtlasAnimation(timeline, ids, 1);
+                frames.Add((iconState.Get(0, iconState.FrameAt(timeline.SampleAt(i))), 0, 0, null));
+            if (!TryAdd(frames, trim, out int first, AtlasKind.Frame))
+                return null;
+            animation = new AtlasAnimation(timeline, Ids(first, timeline.Count, 1), 1);
         }
         _animations[key] = animation;
         return animation;
@@ -319,7 +406,8 @@ public sealed class PropAtlas
         }
         Raster composed = iconState.Get(0, 0).Clone();
         composed.Blend(over.Get(0, 0), IconBlend.Overlay);
-        id = _builder.Add(composed, 0, 0, trim);
+        if (!TryAdd(composed, 0, 0, trim, null, out id))
+            return false;
         _pictures[picKey] = (id, 1);
         return true;
     }
@@ -337,7 +425,8 @@ public sealed class PropAtlas
             id = cached.Base;
             return true;
         }
-        id = _builder.Add(iconState.Get(0, 0), 0, 0, trim);
+        if (!TryAdd(iconState.Get(0, 0), 0, 0, trim, null, out id))
+            return false;
         _pictures[picKey] = (id, 1);
         return true;
     }
@@ -369,12 +458,12 @@ public sealed class PropAtlas
             over.Pixels[i + 2] = (byte)((frame.Pixels[i + 2] * a + bb * (255 - a)) / 255);
             over.Pixels[i + 3] = 255;
         }
-        id = _builder.Add(over, 0, 0, trim: false);
+        if (!TryAdd(over, 0, 0, trim: false, null, out id))
+            return false;
         _pictures[picKey] = (id, 1);
         return true;
     }
 
-    /// <summary>The atlas id of a flat colour (<c>0xRRGGBBAA</c>).</summary>
     /// <summary>
     /// The atlas id of an appearance composed facing south and cut to its icon's frame of <paramref name="width"/> by <paramref name="height"/> pixels from the icon
     /// square's lower-left corner (a closet's 32 x 48 frame, which <see cref="TryPicture"/> would cut to the 32 x 32 square).
@@ -385,14 +474,16 @@ public sealed class PropAtlas
         if (appearance.IsNone)
             return false;
         if (_frames.TryGetValue((appearance.Index, appearance.Private, width, height), out id))
-            return id >= 0;
+            return true;
+        id = -1;
         if (!_textures.TryGet(tables, appearance, ByondDir.South, 0, out ComposedRaster raster, out _))
             return false;
         Raster image = raster.Image;
         int top = image.Height - raster.OriginY - height;
         if (raster.OriginX < 0 || top < 0 || raster.OriginX + width > image.Width)
             return false;
-        id = AddCut(raster, raster.OriginX, top, width, height);
+        if (!TryAdd([Cut(raster, raster.OriginX, top, width, height)], trim: false, out id))
+            return false;
         _frames[(appearance.Index, appearance.Private, width, height)] = id;
         return true;
     }
@@ -415,11 +506,13 @@ public sealed class PropAtlas
             return false;
         var key = (appearance.Index, appearance.Private, dir, width, height);
         if (_liftedFrames.TryGetValue(key, out id))
-            return id >= 0;
+            return true;
+        id = -1;
         if (!_textures.TryGet(tables, appearance, dir, 0, out ComposedRaster raster, out _))
             return false;
         (int liftX, int liftY) = RootLift(tables, appearance);
-        id = AddCut(raster, raster.OriginX + liftX, raster.Image.Height - raster.OriginY - liftY - height, width, height);
+        if (!TryAdd([Cut(raster, raster.OriginX + liftX, raster.Image.Height - raster.OriginY - liftY - height, width, height)], trim: false, out id))
+            return false;
         _liftedFrames[key] = id;
         return true;
     }
@@ -433,24 +526,42 @@ public sealed class PropAtlas
         return (raster.Image.Crop(raster.OriginX, top, side, side), raster.Emission?.Crop(raster.OriginX, top, side, side), 0, 0);
     }
 
-    // A composed picture's (x, y, width, height) cut (rows from the top), with its emission mask cut the same way, stored untrimmed.
-    private int AddCut(ComposedRaster raster, int x, int y, int width, int height)
-        => _builder.Add(raster.Image.Crop(x, y, width, height), 0, 0, trim: false, raster.Emission?.Crop(x, y, width, height));
+    // A composed picture's (x, y, width, height) cut (rows from the top), with its emission mask cut the same way, to be stored untrimmed.
+    private static (Raster Image, int OriginX, int OriginY, Raster Mask) Cut(ComposedRaster raster, int x, int y, int width, int height)
+        => (raster.Image.Crop(x, y, width, height), 0, 0, raster.Emission?.Crop(x, y, width, height));
 
-    /// <summary>Stores a picture that is no tg icon (a 3D model's own texture, <see cref="ModelLibrary"/>): its whole raster, its id.</summary>
-    public int AddImage(Raster image) => _builder.Add(image, 0, 0, trim: false);
+    /// <summary>Stores a picture that is no tg icon (a 3D model's own texture, <see cref="ModelLibrary"/>): its whole raster, its id; -1 when there is no room. <paramref name="colored"/>: a copy in another colour.</summary>
+    public int AddImage(Raster image, bool colored) => TryAdd([(image, 0, 0, null)], trim: false, out int id, colored ? AtlasKind.ModelColored : AtlasKind.Model) ? id : -1;
 
+    /// <summary>The atlas id of a flat colour (<c>0xRRGGBBAA</c>); without room for it, that of the nearest colour stored.</summary>
     public int Swatch(uint rgba)
     {
-        if (!_swatches.TryGetValue(rgba, out int id))
-            _swatches[rgba] = id = _builder.AddSwatch(rgba);
+        if (_swatches.TryGetValue(rgba, out int id))
+            return id;
+        id = _builder.AddSwatch(rgba);
+        if (Fits(id))
+            _swatches[rgba] = id;
+        else if (_swatches.Count > 0)
+            id = _swatches.MinBy(s => Apart(s.Key, rgba)).Value;
         return id;
+    }
+
+    private static int Apart(uint a, uint b)
+    {
+        int apart = 0;
+        for (int shift = 0; shift < 32; shift += 8)
+        {
+            int d = (int)((a >> shift) & 0xFF) - (int)((b >> shift) & 0xFF);
+            apart += d * d;
+        }
+        return apart;
     }
 
     /// <summary>
     /// Uploads the atlas and the metrics when entries were added since the last call. With the RenderingDevice (<see cref="Device"/>) only the
     /// rectangles drawn since are uploaded (<see cref="FlushRects"/>); otherwise the pages that changed, as layers of a texture array. Either array
-    /// keeps <see cref="SparePages"/> blank layers beyond the pages, so a new page does not make it again at once.
+    /// keeps up to <see cref="SparePages"/> blank layers beyond the pages, so a new page does not make it again at once
+    /// (<see cref="HasRoomForPages"/>).
     /// </summary>
     public void Flush()
     {
@@ -491,39 +602,82 @@ public sealed class PropAtlas
         UsageBits = usage,
     };
 
+    private const RenderingDevice.TextureUsageBits AtlasUsage = RenderingDevice.TextureUsageBits.SamplingBit | RenderingDevice.TextureUsageBits.CanUpdateBit
+        | RenderingDevice.TextureUsageBits.CanCopyToBit | RenderingDevice.TextureUsageBits.CanCopyFromBit;
+
+    // Not valid when the card has no room for it.
+    private static Rid MakeArray(RenderingDevice device, int layers)
+        => device.TextureCreate(AtlasFormat(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight, layers, AtlasUsage), new RDTextureView());
+
+    // The most pages this client's atlas has: ANOMALY_ATLAS_PAGES=n to see how a card does that has no room for more.
+    private static readonly int PageLimit =
+        int.TryParse(System.Environment.GetEnvironmentVariable("ANOMALY_ATLAS_PAGES"), out int pages) ? Math.Clamp(pages, 1, AtlasBuilder.MaxPages) : AtlasBuilder.MaxPages;
+
+    private const ulong GrowAgainMs = 60_000;
+    private ulong _growAgainAt;
+
+    private static int LayersFor(int pages) => Math.Min(pages + SparePages, AtlasBuilder.MaxPages);
+
+    // Whether the atlas may have so many pages (AtlasBuilder.RoomForPages): asked before a picture gets a place on a new page, so that nothing names a page
+    // the array on the card does not have. The array is made bigger here; when the card has no room for that the one there is stays, and the bigger one is
+    // tried again a minute later at the earliest.
+    private bool HasRoomForPages(int pages)
+    {
+        if (pages > PageLimit)
+            return false;
+        int have = _rdAtlas.IsValid ? _rdLayers : _atlasTexture != null ? _uploadedPages : 0;
+        if (have == 0 || pages <= have)
+            return true; // (nothing on the card yet: the first Flush makes it)
+        if (Time.GetTicksMsec() < _growAgainAt)
+            return false;
+        using var grown = Anomaly.Client.Dev.FrameProbe.Scope("atlas/grow");
+        RenderingDevice device = _rdAtlas.IsValid ? Device() : null;
+        for (int layers = LayersFor(pages); layers >= pages; layers--)
+            if (device != null ? Grow(device, layers) : MakeAll(layers))
+                return true;
+        _growAgainAt = Time.GetTicksMsec() + GrowAgainMs;
+        return false;
+    }
+
+    // A bigger array, the pages the old one had copied over on the GPU. False, and nothing changed, when the card has no room for it: a material whose array
+    // is taken away draws every prop as a white square.
+    private bool Grow(RenderingDevice device, int layers)
+    {
+        Rid bigger = MakeArray(device, layers);
+        if (!bigger.IsValid)
+            return false;
+        var size = new Vector3(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight, 1);
+        for (int layer = 0; layer < _rdLayers; layer++)
+            device.TextureCopy(_rdAtlas, bigger, Vector3.Zero, Vector3.Zero, size, 0, 0, (uint)layer, (uint)layer);
+        // the resource takes the new array first: it frees its own view of the old one, which must still be there
+        _rdTexture.TextureRdRid = bigger;
+        device.FreeRid(_rdAtlas);
+        _rdAtlas = bigger;
+        _rdLayers = layers;
+        return true;
+    }
+
     private void FlushRects(RenderingDevice device)
     {
         List<(int Page, int X, int Y, int Width, int Height)> rects = _builder.TakeDirtyRects();
         IReadOnlyList<Raster> pages = _builder.Pages;
-        const RenderingDevice.TextureUsageBits usage = RenderingDevice.TextureUsageBits.SamplingBit | RenderingDevice.TextureUsageBits.CanUpdateBit
-            | RenderingDevice.TextureUsageBits.CanCopyToBit | RenderingDevice.TextureUsageBits.CanCopyFromBit;
         if (!_rdAtlas.IsValid)
         {
             // the first upload (the world's build): every page whole
             using var made = Anomaly.Client.Dev.FrameProbe.Scope("atlas/all pages");
-            _rdLayers = pages.Count + SparePages;
-            _rdAtlas = device.TextureCreate(AtlasFormat(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight, _rdLayers, usage), new RDTextureView());
+            int layers = LayersFor(pages.Count);
+            do
+                _rdAtlas = MakeArray(device, layers);
+            while (!_rdAtlas.IsValid && --layers >= Math.Max(pages.Count, 2)); // one layer alone is no array
+            _rdLayers = layers;
+            if (!_rdAtlas.IsValid)
+                return; // no room on the card for the pages there are: tried again when a picture comes
             for (int layer = 0; layer < pages.Count; layer++)
                 device.TextureUpdate(_rdAtlas, (uint)layer, pages[layer].Pixels);
             _rdTexture = new Texture2DArrayRD { TextureRdRid = _rdAtlas };
             Set("atlas", _rdTexture);
             Set("atlas_size", new Vector2(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight));
             return;
-        }
-        if (pages.Count > _rdLayers)
-        {
-            // more pages than layers: a bigger array, the pages it had copied over on the GPU
-            using var grown = Anomaly.Client.Dev.FrameProbe.Scope("atlas/grow");
-            int layers = pages.Count + SparePages;
-            Rid bigger = device.TextureCreate(AtlasFormat(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight, layers, usage), new RDTextureView());
-            var size = new Vector3(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight, 1);
-            for (int layer = 0; layer < _rdLayers; layer++)
-                device.TextureCopy(_rdAtlas, bigger, Vector3.Zero, Vector3.Zero, size, 0, 0, (uint)layer, (uint)layer);
-            // the resource takes the new array first: it frees its own view of the old one, which must still be there
-            _rdTexture.TextureRdRid = bigger;
-            device.FreeRid(_rdAtlas);
-            _rdAtlas = bigger;
-            _rdLayers = layers;
         }
         using var changed = Anomaly.Client.Dev.FrameProbe.Scope("atlas/rects");
         foreach ((int page, int x, int y, int width, int height) in rects)
@@ -543,20 +697,11 @@ public sealed class PropAtlas
     {
         List<int> dirty = _builder.TakeDirtyPages();
         IReadOnlyList<Raster> pages = _builder.Pages;
-        if (_atlasTexture == null || pages.Count > _uploadedPages)
+        if (_atlasTexture == null)
         {
-            using var made = Anomaly.Client.Dev.FrameProbe.Scope("atlas/all pages");
-            var images = new Godot.Collections.Array<Image>();
-            foreach (Raster page in pages)
-                images.Add(PageImage(page));
-            Image blank = Image.CreateEmpty(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight, false, Image.Format.Rgba8);
-            for (int i = 0; i < SparePages; i++)
-                images.Add(blank);
-            _atlasTexture ??= new Texture2DArray();
-            _atlasTexture.CreateFromImages(images);
-            _uploadedPages = pages.Count + SparePages;
-            Set("atlas", _atlasTexture);
-            Set("atlas_size", new Vector2(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight));
+            for (int layers = LayersFor(pages.Count); layers >= pages.Count; layers--)
+                if (MakeAll(layers))
+                    break;
         }
         else
         {
@@ -564,6 +709,31 @@ public sealed class PropAtlas
             foreach (int layer in dirty)
                 _atlasTexture.UpdateLayer(PageImage(pages[layer]), layer);
         }
+    }
+
+    // The array with every page whole. False, with the old one kept, when the card has no room for it (the Compatibility renderer does not tell).
+    private bool MakeAll(int layers)
+    {
+        using var made = Anomaly.Client.Dev.FrameProbe.Scope("atlas/all pages");
+        var images = new Godot.Collections.Array<Image>();
+        foreach (Raster page in _builder.Pages)
+            images.Add(PageImage(page));
+        Image blank = Image.CreateEmpty(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight, false, Image.Format.Rgba8);
+        while (images.Count < layers)
+            images.Add(blank);
+        var array = new Texture2DArray();
+        if (array.CreateFromImages(images) != Error.Ok
+            || RenderingServer.GetRenderingDevice() != null && !RenderingServer.TextureGetRdTexture(array.GetRid()).IsValid)
+        {
+            array.Dispose();
+            return false;
+        }
+        Set("atlas", array);
+        Set("atlas_size", new Vector2(AtlasBuilder.AtlasWidth, AtlasBuilder.PageHeight));
+        _atlasTexture?.Dispose(); // off the card now, not when the garbage collector comes by
+        _atlasTexture = array;
+        _uploadedPages = layers;
+        return true;
     }
 
     private byte[] _metricsBytes;
