@@ -1831,14 +1831,14 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             Vector3 rest = (p.Kind == PlacedKind.Item || PropKinds.IsPottedPlant(record.Entity.TypePath)) && TryShelf(record, out Vector3 shelf) ? shelf
                 : center + new Vector3(across == 0f ? p.OffsetX : look.X, p.Height > 0f && p.Height == WorldGeometry.TableTop ? TableTopAt(p.X, p.Y, p.Z)
                     : p.Kind == PlacedKind.Item && TryLieOn(p.X, p.Y, p.Z, out float bedTop) ? bedTop : p.Height, -p.OffsetY);
-            rest.Y += look.Y;
+            rest.Y += look.Y; // (its height over the floor, below 0 for one that sits in the ground, is the instance colour's blue)
             instance = new PropInstance
             {
                 // A thing on a closet's tile rests on its shelf (docs/ai/specs/models.md).
                 Transform = new Transform3D(TunedBasis(1f, across), rest),
                 // its place in its tile's draw order (DepthRank: tg's layer, then its id), so the things of one tile never fight or swap; its tuned size
                 Color = new Color((p.Kind == PlacedKind.Item ? PieceParts.ModeItem : p.Kind == PlacedKind.Resting ? PieceParts.ModeResting : PieceParts.ModeBillboard) / 8f,
-                    DepthRank.Of(_replica.TryGetAppearance(record.Entity.State.Appearance, out AppearanceEntry layered) ? layered.Layer : 0f, record.Entity.Id), 0, p.Scale),
+                    DepthRank.Of(_replica.TryGetAppearance(record.Entity.State.Appearance, out AppearanceEntry layered) ? layered.Layer : 0f, record.Entity.Id), rest.Y - center.Y, p.Scale),
                 Custom = new Color(id % 2048, id / 2048, BillboardMath.YawOfDir(p.Dir), frames),
             };
         }

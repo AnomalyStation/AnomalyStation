@@ -60,6 +60,52 @@ public class ChatPlacementTests
         Assert.Equal(own, ChatPlace.Docked(own, floating.Column));
     }
 
+    private const string Human = "/mob/living/carbon/human", Ghost = "/mob/dead/observer";
+
+    // where the chat stands for an own mob of this type with its HUD on the screen
+    private static ChatPlacement As(HudOptions hud, string ownType)
+    {
+        bool human = ownType == Human, bar = HudFrame.Docks(hud.Layout, human, ownType, inventoryOpen: false, hudShown: true);
+        return ChatPlacement.For(hud, true, bar, bar ? Pane : null, HudFrame.Barless(hud.Layout, human, ownType));
+    }
+
+    [Theory]
+    [InlineData("/mob/living/silicon/robot")]
+    [InlineData("/mob/living/silicon/ai")]
+    [InlineData("/mob/living/silicon/pai")]
+    [InlineData("/mob/living/carbon/alien/adult/drone")]
+    [InlineData("/mob/living/basic/mouse")]
+    [InlineData("/mob/eye/blob")]
+    public void ABodyWithoutTheBarGetsTheChatInItsWindowAndAHumanGetsItBackInTheBar(string body)
+    {
+        var hud = new HudOptions { Layout = HudLayoutKind.Docked };
+        ChatPlacement human = As(hud, Human), other = As(hud, body);
+        Assert.True(human.InBar && other.Floating && other.OpensAfter(human)); // by itself, without typing first
+        Assert.False(other.InBar || other.OpensAfter(other)); // closed by the player, it stays closed
+        Assert.Null(other.Column);
+        ChatPlacement back = As(hud, Human);
+        Assert.Equal(human, back);
+        Assert.False(back.OpensAfter(other));
+        Assert.True(other.OpensAfter(As(hud, Ghost)));
+
+        hud.ShowChat = false; // hidden in the settings: hidden for every body
+        Assert.Equal(default, As(hud, body));
+        hud = new HudOptions(); // the docked layout never chosen: the same window for every body
+        Assert.Equal(As(hud, Human), As(hud, body));
+        Assert.False(HudFrame.Barless(hud.Layout, false, body) || As(hud, body).OpensAfter(As(hud, Human)));
+    }
+
+    [Fact]
+    public void AGhostsChatStaysInTheBarAndNoWindowOpensWhileABodyIsOnItsWay()
+    {
+        var hud = new HudOptions { Layout = HudLayoutKind.Docked };
+        ChatPlacement human = As(hud, Human), ghost = As(hud, Ghost);
+        Assert.Equal(human, ghost);
+        Assert.False(ghost.OpensAfter(human) || As(hud, Human).OpensAfter(ghost));
+        foreach (string type in new[] { null, Human, "/mob/dead/new_player", Ghost })
+            Assert.False(HudFrame.Barless(hud.Layout, humanHud: false, type));
+    }
+
     [Fact]
     public void LobbyAndUpstreamKeepTheirOwnRules()
     {

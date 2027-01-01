@@ -355,7 +355,9 @@ public partial class MapRenderer
                 record.Hinged.Add((AddModelInstance(record, mesh, picture, HingeTransform(record, pivot, axis, spec.Degrees)), pivot, axis, spec.Degrees, Vector3.Zero, null, Vector3.Zero, Vector3.One));
             }
             else
-                AddModelInstance(record, mesh, picture, HingeTransform(record, pivot, Vector3.Up, 0f));
+                // where the crate was placed: MoveCarried adds CarryOffset (where it is drawn now less where it was placed) to its fixed parts each frame
+                AddModelInstance(record, mesh, picture,
+                    new Transform3D(new Basis(Vector3.Up, record.ModelYaw), record.ModelOrigin) * new Transform3D(Basis.Identity, pivot));
         }
         if (!_closets.Contains(record))
             _closets.Add(record);

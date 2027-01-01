@@ -202,8 +202,8 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
                 Dm.kv("cost", pack.get_cost() * get_discount()),
                 Dm.kv("id", Dm.text("[]", pack_id)),
                 Dm.kv("desc", Dm.truthy(pack.desc) ? pack.desc : pack.name), // If there is a description, use it. Otherwise use the pack's name.
-                Dm.kv("first_item_icon", first_item == null ? null : Dm.text("[]", Dm.initial(first_item, "icon"))),
-                Dm.kv("first_item_icon_state", first_item == null ? null : Dm.initial(first_item, "icon_state")),
+                Dm.kv("first_item_icon", first_item == null ? null : Dm.text("[]", Dm.initial(first_item, (atom p) => p.icon))),
+                Dm.kv("first_item_icon_state", first_item == null ? null : Dm.initial(first_item, (atom p) => p.icon_state)),
                 Dm.kv("goody", Dm.bitand(pack.order_flags, ORDER_GOODY)),
                 Dm.kv("access", pack.access),
                 Dm.kv("contraband", Dm.bitand(pack.order_flags, ORDER_CONTRABAND)),

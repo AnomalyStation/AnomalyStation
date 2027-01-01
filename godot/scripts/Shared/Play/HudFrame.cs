@@ -184,6 +184,23 @@ public static class HudFrame
     /// </summary>
     public const bool InfoBelowVitals = false;
 
+    /// <summary>
+    /// Whether the docked bar is on the screen: the docked layout chosen, the HUD shown and the inventory closed, on the human HUD or for a ghost
+    /// (<paramref name="ownType"/>: the own mob's type, null while it is not known). A ghost has no vitals, hands or worn slots, so its bar holds the map and
+    /// the chat.
+    /// </summary>
+    public static bool Docks(HudLayoutKind layout, bool humanHud, string ownType, bool inventoryOpen, bool hudShown)
+        => layout == HudLayoutKind.Docked && (humanHud || IsType(ownType, PlaySession.GhostType)) && !inventoryOpen && hudShown;
+
+    /// <summary>
+    /// Whether the docked layout is chosen for a mob whose HUD never has the bar: a cyborg, the AI, an animal, the blob's overmind. Its chat stands in a window
+    /// of its own. False while the own type is not known and for a human whose HUD is still on its way, so that window does not open for a moment.
+    /// </summary>
+    public static bool Barless(HudLayoutKind layout, bool humanHud, string ownType)
+        => layout == HudLayoutKind.Docked && !humanHud && ownType != null && !IsType(ownType, "/mob/dead") && !IsType(ownType, "/mob/living/carbon/human");
+
+    private static bool IsType(string type, string parent) => type?.StartsWith(parent, StringComparison.Ordinal) == true;
+
     /// <summary>DV787: a docked Container section's body, reference pixels high (one row of five cells and its header line).</summary>
     public const float ContainerBody = 113f;
 
