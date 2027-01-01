@@ -557,6 +557,11 @@ public static partial class MotionStep
         }
         contacts?.Sort(); // id order, whatever the piece that found it
         bool slipped = cargo && slip > 0 && stops > 0 && SlipPast(x0, y0, ref body, wishX, wishY, slip, events);
+        if (!slipped && flies && stops > 0 && (slip > 0 || flows))
+        {
+            slipped = slip > 0 ? SlipOver(x0, y0, ref body, wishX, wishY) : SlipOver(x0, y0, ref body, flowX, flowY); // (a body by what blows it, not by its own way)
+            AddLevel(in body, view.LevelHeight, ref level, events);
+        }
 
         // DV263: a capsule that wanted to move and did not (a wall or a body ahead) has stopped; a slide along a wall keeps its speed.
         // DV347: not a rider a belt pins to a wall: stopped each tick, its own speed would never grow past the belt's and it could not walk off.

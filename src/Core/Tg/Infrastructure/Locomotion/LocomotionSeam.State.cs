@@ -212,6 +212,12 @@ public static partial class LocomotionSeam
         internal bool GravityWeightless;
         internal long GravityTick;
 
+        // WeightlessAround's mask, where that is not GravityMask, with the tile and the tick it was taken on, and whether that tile was weightless.
+        internal ulong Weightless;
+        internal turf WeightlessTile;
+        internal bool WeightlessHere;
+        internal long WeightlessTick;
+
         // A step that slept is still running: the next phase skips this capsule until it returns.
         internal bool Busy;
 

@@ -508,6 +508,15 @@ public sealed class MotionPredictor
         return parameters.GravityMask == 0 || Math.Abs(dx) > 3 || Math.Abs(dy) > 3 ? null : !IsWeightless(in parameters, dx, dy, z);
     }
 
+    /// <summary>Whether a thing weighs nothing on the tile (x, y) of the body's level; null where the parameters do not tell.</summary>
+    public static bool? IsWeightlessAt(in MotionParams parameters, int x, int y)
+    {
+        if (parameters.Weightless is 0 or MotionParams.GravityMaskAll)
+            return parameters.Weightless == 0 ? null : true;
+        int dx = x - parameters.GravityX, dy = y - parameters.GravityY;
+        return Math.Abs(dx) > 3 || Math.Abs(dy) > 3 ? null : ((parameters.Weightless >> ((dy + 3) * 7 + dx + 3)) & 1) != 0;
+    }
+
     // (a level that no mask is of is taken for the mob's own)
     private static bool IsWeightless(in MotionParams parameters, int dx, int dy, int z)
     {

@@ -4557,9 +4557,15 @@ for its frames since then. The mask is then all bits, or for weight everywhere b
 
 Tests: `Protocol/ProtocolV48GravityTests`, `Motion/MotionPredictorTests`, `Integration/OpenSpaceGameplayTests`.
 
+## 154. Version 150 (where things weigh nothing)
 
+No new messages. In the own motion's parameters, after the gravity mask and what belongs to it (versions 48, 50 and 149), comes a byte: where a **thing** near the body weighs nothing (`MotionParams.Weightless`). 0: nowhere,
+or not known; 1: on all 7 x 7 tiles; 2: on those of the gravity mask, which is then there; 3: `[varuint mask]` follows, and, where there is no gravity mask, `[tile x][tile y]`, its middle. Any other value is malformed.
 
+The client took the body's own weight for that of the things it pushes: pushed by a wearer of magboots, who has weight, or by anybody where all 49 tiles are alike and the gravity mask is left out, a locker that hung in the
+air was drawn falling to the floor.
 
+Tests: `Protocol/ProtocolV48GravityTests`, `Integration/LooseThingGameplayTests` (Hovering).
 
 ## 145. Version 141 (138 and 140 in one build)
 

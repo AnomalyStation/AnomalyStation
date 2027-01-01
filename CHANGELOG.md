@@ -100,6 +100,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Lockers and crates that float in a tall room no longer jam against the wall over a doorway: the wind takes them under it and out.
+- A floating locker or crate stays in the air when you push it, instead of sinking halfway into the floor on your screen.
 - Without gravity you pull yourself along catwalks and lattices wherever you look, from up to a metre over them; Space or Ctrl lets you leave.
 - Wide creatures such as the wanderer and the ash drake no longer jump to and fro in every frame, and who wanders finishes a step before turning.
 - Without gravity people and things that hit something hard bounce off it instead of stopping dead, and two drifting crates share their speed.

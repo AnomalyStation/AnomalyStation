@@ -905,6 +905,18 @@ public static partial class Codec
         {
             throw Bad("the space step's parameters without a gravity mask");
         }
+        // version 150: where a thing weighs nothing: nowhere, everywhere, where the mob does, or a mask of its own
+        byte things = (byte)(parameters.Weightless == 0 ? 0 : parameters.Weightless == MotionParams.GravityMaskAll ? 1 : parameters.Weightless == parameters.GravityMask ? 2 : 3);
+        w.WriteByte(things);
+        if (things == 3)
+        {
+            w.WriteVarUInt(parameters.Weightless);
+            if (parameters.GravityMask == 0)
+            {
+                WriteTile(ref w, parameters.GravityX, "the gravity mask's x");
+                WriteTile(ref w, parameters.GravityY, "the gravity mask's y");
+            }
+        }
         // version 49: the speed and the move delay after a walk/run toggle
         w.WriteSingle(parameters.IntentTilesPerTick);
         w.WriteVarUInt((ulong)parameters.IntentMoveDelayTicks);
@@ -1062,6 +1074,14 @@ public static partial class Codec
             if (weightBelow != 0)
                 gravityZ = ReadLevel(ref r, "the gravity mask's level");
         }
+        byte things = r.ReadByte(); // version 150
+        if (things > 3 || things == 2 && gravityMask is 0 or > MotionParams.GravityMaskAll)
+            throw Bad("where things weigh nothing is told in no known way");
+        ulong weightless = things switch { 0 => 0, 1 => MotionParams.GravityMaskAll, 2 => gravityMask, _ => r.ReadVarUInt() };
+        if (weightless > MotionParams.GravityMaskAll)
+            throw Bad("a mask of weightless things of more than 7 x 7 tiles");
+        if (things == 3 && gravityMask == 0)
+            (gravityX, gravityY) = (ReadTile(ref r, "the gravity mask's x"), ReadTile(ref r, "the gravity mask's y"));
         float intentTilesPerTick = r.ReadSingle(); // version 49
         ulong intentDelay = r.ReadVarUInt();
         if (intentDelay > (ulong)short.MaxValue)
@@ -1107,7 +1127,7 @@ public static partial class Codec
             PassesFlaps = passesFlaps != 0, Passes = passes,
             HaltsAtHandhold = (handhold & 1) != 0, SteersByHandhold = (handhold & 2) != 0, Pulling = pulling, TurnSeq = turnSeq, TurnYaw = turnYaw,
             Stagger = stagger, Sway = sway, Tremor = tremor, DriftZ = driftZ, InertiaTilesPerTick = inertiaTilesPerTick,
-            Jet = new Jet((short)(jet >> 1), (jet & 1) != 0), WeightBelow = weightBelow, GravityZ = gravityZ,
+            Jet = new Jet((short)(jet >> 1), (jet & 1) != 0), WeightBelow = weightBelow, GravityZ = gravityZ, Weightless = weightless,
         };
         CheckParams(parameters);
         return true;

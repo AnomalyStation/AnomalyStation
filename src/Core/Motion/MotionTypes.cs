@@ -411,13 +411,15 @@ public struct MotionState
 /// <param name="Jet">Protocol version 138: the lit jet that flies the body where it has no weight (<see cref="MotionStep.Jetting"/>).</param>
 /// <param name="WeightBelow">Protocol version 149, of a mob without weight: the tiles of <see cref="GravityMask"/>, one level down, on which it would have weight; 0 where there is none.</param>
 /// <param name="GravityZ">With <see cref="WeightBelow"/>: the level of the mask, one above that.</param>
+/// <param name="Weightless">Protocol version 150: the tiles around (<see cref="GravityX"/>, <see cref="GravityY"/>), as in <see cref="GravityMask"/>, on which a <b>thing</b> weighs nothing, whatever gives the
+/// mob weight of its own (magboots) or takes it from it (wings); 0 where it has weight on all of them, or nobody knows.</param>
 /// <param name="PassesFlaps">DV360 (protocol version 73): tg's plastic flaps (<c>CanAllowThrough</c>) let this mover through standing: <c>PASSFLAPS</c> or <c>PASSGLASS</c>, a tiny or ventcrawling mob, a mulebot's passenger. Without it only a lying capsule goes under them (<see cref="BoxKind.Flaps"/>).</param>
 public readonly record struct MotionParams(float TilesPerTick, float Radius, bool CanMove, short MoveDelayTicks, bool NoClip = false, short DriftX = 0, short DriftY = 0, bool Floats = false,
     ulong GravityMask = 0, int GravityX = 0, int GravityY = 0, float OtherTilesPerTick = 0f, float IntentTilesPerTick = 0f, short IntentMoveDelayTicks = 0,
     bool OtherCanMove = false, float InertiaTilesPerTick = 0f, short UnblockTicks = 0, MoveFeel Feel = default, BeltField Belt = default,
     bool PassesFlaps = false, bool HaltsAtHandhold = false, bool SteersByHandhold = false, long Pulling = 0, byte TurnSeq = 0, ushort TurnYaw = 0,
     byte Stagger = 0, byte Sway = 0, byte Tremor = 0, ushort Passes = 0, short DriftZ = 0, Cargo Cargo = default, Haul Haul = default,
-    short Tall = MotionStep.BodyHeight, Jet Jet = default, ulong WeightBelow = 0, int GravityZ = 0)
+    short Tall = MotionStep.BodyHeight, Jet Jet = default, ulong WeightBelow = 0, int GravityZ = 0, ulong Weightless = 0)
 {
     /// <summary>The bits of a full <see cref="GravityMask"/>: 7 x 7 tiles.</summary>
     public const ulong GravityMaskAll = (1UL << 49) - 1;

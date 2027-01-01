@@ -281,6 +281,48 @@ public class DecompressionTests
         r.AssertNoRuntimes();
     }
 
+    // A room two levels high has doorways of one. What hung higher than that was pressed against the wall over the doorway for as long as the air went out.
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(8, 0)]
+    [InlineData(16, 0)]
+    [InlineData(28, 0)]
+    [InlineData(8, 0.3)]
+    [InlineData(8, 1)]
+    public void WhatHangsHigherThanTheDoorwayGoesOutUnderItsTop(float pixels, double aside)
+    {
+        T2Room r = Hull(2);
+        obj locker = null, crate = null;
+        mob_living_carbon_human person = r.Join(6, Middle - 2, "person");
+        r.In(() =>
+        {
+            foreach (area place in Dm.each<area>(GLOB.areas))
+                place.default_gravity = 0f;
+            locker = Dm.@new<obj_structure_closet>(locate(8, Middle, 1));
+            crate = Dm.@new<obj_structure_closet_crate>(locate(6, Middle, 1));
+        });
+        r.Step(10);
+        r.In(() => Waiting.NoSleep(LocomotionSeam.Land(locker, 8, Middle + aside, pixels, 0, 0, null, null)));
+        r.In(() => Waiting.NoSleep(LocomotionSeam.Land(crate, 6, Middle + aside, pixels, 0, 0, null, null)));
+        r.Step(5);
+        string way = $"{At(r, locker)} {At(r, crate)}";
+        Assert.Equal(pixels / 32, At(r, locker).Up, 2);
+        if (pixels > 0) // (the person floats up too)
+            r.In(() => Waiting.NoSleep(person.newtonian_move(0f, drift_force: 1f, dm_rise: 1f)));
+        r.Step(6);
+        way += $" {At(r, person)}";
+        Breach(r);
+        for (int i = 0; i < 20; i++)
+        {
+            r.Step(10);
+            way += $"\n{At(r, locker)} {At(r, crate)} {At(r, person)}";
+        }
+        Assert.True(IsOut(r, locker), $"the locker is at {At(r, locker)}\n{way}");
+        Assert.True(IsOut(r, crate), $"the crate is at {At(r, crate)}\n{way}");
+        Assert.True(IsOut(r, person), $"the person is at {At(r, person)}\n{way}");
+        r.AssertNoRuntimes();
+    }
+
     // What lay on a table was pressed onto it again as soon as it rose, hundreds of times a tick, and never left it
     [Fact]
     public void WhatLiesOnATableFliesOutTooAndIsLookedAtNowAndThen()

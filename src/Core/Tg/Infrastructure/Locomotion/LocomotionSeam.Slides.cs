@@ -183,11 +183,11 @@ public static partial class LocomotionSeam
         bool stopsZ = wayZ != 0 && Math.Abs(goneZ) < Math.Abs(wayZ);
         bool stopsX = IsStopped(seam, place, wayX, goneX, wayY, goneY, wayX > 0 ? MotionDir.East : MotionDir.West, out long metX, out long beforeX);
         bool stopsY = IsStopped(seam, place, wayY, goneY, wayX, goneX, wayY > 0 ? MotionDir.North : MotionDir.South, out long metY, out long beforeY);
-        if (!stopsX && !stopsY && !stopsZ)
-            return;
-        ((double X, double Y, double Z) now, (double X, double Y, double Z) goal) = (place.State.Flow.Now, place.State.Flow.Goal);
         (double X, double Y, double Z) came = was.Flow.Now; // (the step took it all where it could not go at all)
         bool drifts = place.StandsAt == 0 && place.Force == null && Floats(place.Thing), bounces = false;
+        if (!stopsX && !stopsY && !stopsZ || Math.Abs(goneZ) > Math.Abs(wayZ) + 1 && !(drifts && MotionStep.Bounced(Length(came.X, came.Y)) != 0))
+            return; // (or it is on its way under or over what stopped it)
+        ((double X, double Y, double Z) now, (double X, double Y, double Z) goal) = (place.State.Flow.Now, place.State.Flow.Goal);
         if (stopsX)
         {
             place.BeforeX = beforeX;

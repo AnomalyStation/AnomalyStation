@@ -1268,6 +1268,8 @@ public static partial class LocomotionSeam
         bool able = PreviewCanMove(c.Mob, holding: !byHandhold);
         (short driftX, short driftY, short driftZ) = weightless ? DriftOf(c.Mob) : default;
         (ulong mask, ulong weightBelow, float otherSlowdown) = c.OnGrid && c.Mob.client != null ? GravityAround(c) : (0UL, 0UL, 0f);
+        ulong things = c.OnGrid && c.Mob.client != null ? WeightlessAround(c) : 0UL;
+        bool centred = mask != 0 || things is not (0 or MotionParams.GravityMaskAll);
         var here = c.Mob.loc as turf;
         float? intentSlowdown = SlowdownAfterIntentToggle(c.Mob, c.Slowdown);
         // (tg's FLOATING of one without weight ends where the floor has weight, which the client sees before this could tell it: its ZeroG driver flies it)
@@ -1276,13 +1278,13 @@ public static partial class LocomotionSeam
         float byHand = speedScale * (c.Mob.client != null && SteersByHandhold(c.Mob) ? MotionStep.HandPace : 1f);
         (float pace, float otherPace) = weightless ? (byHand, speedScale) : (speedScale, byHand);
         return ViewEffects.Unsteady(new MotionParams(MotionMath.TilesPerTickFor(c.Slowdown, pace), RadiusOf(c), able && !gateRefused, MoveDelayTicks(c.Slowdown), IsNoClip(c.Mob), driftX, driftY,
-            floats, mask, mask == 0 ? 0 : (int)here.x, mask == 0 ? 0 : (int)here.y, mask == 0 ? 0f : MotionMath.TilesPerTickFor(otherSlowdown, otherPace),
+            floats, mask, centred ? (int)here.x : 0, centred ? (int)here.y : 0, mask == 0 ? 0f : MotionMath.TilesPerTickFor(otherSlowdown, otherPace),
             intentSlowdown is float s ? MotionMath.TilesPerTickFor(s, pace) : 0f, intentSlowdown is float d ? MoveDelayTicks(d) : (short)0,
             mask != 0 && SteersWithoutBackup(c.Mob), (weightless || mask != 0) && PushDrifts(c.Mob) ? MotionMath.TickDeciseconds / InertiaDelayFromRest(c.Mob) : 0f, 0,
             Seam.Of(World.Current).Feel, BeltsAround(c), PassesFlaps: PassesFlaps(c.Mob), Passes: PassesOf(c.Mob),
             HaltsAtHandhold: (weightless || mask != 0) && HaltsAtHandhold(c.Mob), SteersByHandhold: byHandhold,
             Pulling: DraggedOf(World.Current, Seam.Of(World.Current), c.Mob) is not 0 and long dragged ? dragged : c.Mob.pulling?.dm_id ?? 0, TurnSeq: c.TurnSeq, TurnYaw: c.TurnYaw, DriftZ: driftZ, Tall: TallOf(c),
-            Jet: weightless || mask != 0 ? JetOf(c.Mob) : default, WeightBelow: weightBelow, GravityZ: weightBelow == 0 ? 0 : (int)here.z), c.Mob);
+            Jet: weightless || mask != 0 ? JetOf(c.Mob) : default, WeightBelow: weightBelow, GravityZ: weightBelow == 0 ? 0 : (int)here.z, Weightless: things), c.Mob);
     }
 
     // Protocol version 89: whether tg's drift of this mob, or the one its next push starts, halts where it can grab something (drift_handler.dm:153
@@ -1431,6 +1433,28 @@ public static partial class LocomotionSeam
             mask = MotionParams.AllWeigh;
         object floating = centre ? Dm.bitand(mob.movement_type, ~(int)FLOATING) : Dm.bitor(mob.movement_type, FLOATING);
         return (mask, c.WeightBelow, SlowdownAs(mob, floating));
+    }
+
+    // Protocol version 150: where around the mob a thing weighs nothing, for its client to push it and see it drift. Mostly that is where the mob does not either (GravityAround was asked just before);
+    // not for who wears magboots, has gravity of their own, sits on something or flies.
+    private static ulong WeightlessAround(Capsule c)
+    {
+        mob_living mob = c.Mob;
+        if (mob.loc is not turf here || IsNoClip(mob))
+            return 0UL;
+        if (!Dm.truthy(mob.buckled) && !HAS_TRAIT(mob, TRAIT_NEGATES_GRAVITY) && !HAS_TRAIT(mob, TRAIT_SPACEWALK) && !HAS_TRAIT(mob, TRAIT_FREE_FLOAT_MOVEMENT)
+            && !Dm.truthy(Dm.bitand(mob.movement_type, FLYING)) && !Dm.truthy(mob._listen_lookup?[COMSIG_ATOM_HAS_GRAVITY]))
+            return c.GravityMask;
+        World world = World.Current;
+        bool none = !Dm.truthy(here.has_gravity(here));
+        if (ReferenceEquals(here, c.WeightlessTile) && none == c.WeightlessHere && world.Tick >= c.WeightlessTick && world.Tick - c.WeightlessTick < GravityReuseTicks)
+            return c.Weightless;
+        ulong mask = 0;
+        for (int bit = 0; bit < 49; bit++)
+            if (MapView.TurfAt(world, (int)here.x + bit % 7 - 3, (int)here.y + bit / 7 - 3, (int)here.z) is { } turf ? !Dm.truthy(turf.has_gravity(turf)) : MapView.IsUnmade(world, (int)here.x + bit % 7 - 3, (int)here.y + bit / 7 - 3, (int)here.z) || none)
+                mask |= 1UL << bit;
+        (c.Weightless, c.WeightlessTile, c.WeightlessHere, c.WeightlessTick) = (mask, here, none, world.Tick);
+        return mask;
     }
 
     private const int GravityReuseTicks = 10;

@@ -237,8 +237,40 @@ public static partial class MotionStep
         return slips;
     }
 
+    // The same up or down for what flies: in a room two levels high it hangs higher than the doorway, and what carries it would press it against the wall over that.
+    private static bool SlipOver(int x0, int y0, ref Body body, int wishX, int wishY)
+    {
+        bool northSouth = Math.Abs(wishY) > Math.Abs(wishX);
+        int wish = northSouth ? wishY : wishX, way = Math.Sign(wish), left = Math.Min(Math.Abs(wish) - way * (northSouth ? body.Y - y0 : body.X - x0), LongestRise);
+        int rise = left > 0 ? Math.Clamp(body.RiseOf(northSouth, way), -left, left) : 0, was = body.Height, aside = 0;
+        if (rise != 0)
+            body.Rise(rise, ref aside, ref aside);
+        return body.Height != was;
+    }
+
     private ref partial struct Body
     {
+        /// <summary>How far up or down the way straight ahead is free, at the nearest. 0 when it is nowhere on the levels that it reaches into, or free as it is.</summary>
+        public readonly int RiseOf(bool northSouth, int way)
+        {
+            (int x, int y) = northSouth ? (X, Y + way * SlipAhead) : (X + way * SlipAhead, Y);
+            int nearest = 0, highest = Math.Min(_highest, ((Height + _crown - 1) / _level + 1) * _level - _crown); // (what is over the level of its head it does not know)
+            for (int to = -1; to <= 1; to += 2)
+            {
+                int at = Height;
+                for (bool held = true; held && at >= _lowest && at <= highest;)
+                {
+                    held = false;
+                    foreach (ref readonly Obstacle one in Near)
+                        if (one.Top > at && one.Bottom < at + _tall && one.Distance2(x, y) < (long)one.Keep * one.Keep)
+                            (at, held) = (to > 0 ? one.Top : one.Bottom - _tall, true);
+                }
+                if (at >= _lowest && at <= highest && (nearest == 0 || Math.Abs(at - Height) < Math.Abs(nearest)))
+                    nearest = at - Height;
+            }
+            return nearest;
+        }
+
         /// <summary>How far to one side the way straight ahead is free, at the nearest (<paramref name="way"/> 1 to the north or the east, else -1). 0 when it is not within reach, or free as it is.</summary>
         public readonly int SideOf(bool northSouth, int way, int reach)
         {

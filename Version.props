@@ -13,7 +13,7 @@
   -->
   <PropertyGroup>
     <Version>1.32.0-pre-alpha</Version>
-    <AnomalyProtocolVersion>149</AnomalyProtocolVersion>
+    <AnomalyProtocolVersion>150</AnomalyProtocolVersion>
   </PropertyGroup>
 
   <Target Name="AnomalyCheckProtocolVersion" BeforeTargets="CoreCompile" Condition=" '$(MSBuildProjectName)' == 'Anomaly.Protocol' ">

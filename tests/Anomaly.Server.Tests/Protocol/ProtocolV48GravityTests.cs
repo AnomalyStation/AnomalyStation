@@ -18,6 +18,10 @@ public class ProtocolV48GravityTests
             MotionParams.DefaultRun with { GravityMask = MotionParams.GravityMaskAll >> 1, GravityX = 39, GravityY = 118, OtherTilesPerTick = 0.417f },
             MotionParams.DefaultRun with { GravityMask = MotionParams.AllWeigh, GravityX = 39, GravityY = 118, OtherTilesPerTick = 0.417f },
             MotionParams.DefaultRun with { GravityMask = MotionParams.GravityMaskAll, GravityX = -39, GravityY = 118, WeightBelow = 1UL << 24 | 1, GravityZ = 2003 }, // version 149
+            MotionParams.DefaultRun with { Weightless = MotionParams.GravityMaskAll }, // version 150
+            MotionParams.DefaultRun with { Weightless = 5, GravityX = -39, GravityY = 118 },
+            MotionParams.DefaultRun with { GravityMask = 5, GravityX = 39, GravityY = 118, Weightless = 5 },
+            MotionParams.DefaultRun with { GravityMask = MotionParams.AllWeigh, GravityX = 39, GravityY = 118, Weightless = 6 },
         })
         {
             var own = new OwnBlock { HasMotion = true, Motion = MotionState.AtTile(39, 118, 1), Params = p };

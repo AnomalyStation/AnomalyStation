@@ -338,7 +338,9 @@ public static class ProtocolVersion
     /// Version 148 (docs/ai/specs/protocol.md section 152; no new messages): <see cref="BuildPreviewMessage.OnEmpty"/>, whether the thing in hand builds on empty tiles.
     /// Version 149 (docs/ai/specs/protocol.md section 153; no new messages): of a body without weight, where the level below gives it weight
     /// (<see cref="Anomaly.Core.Motion.MotionParams.WeightBelow"/>), so that the client foresees its landing.
-    public const ushort Current = 149;
+    /// Version 150 (docs/ai/specs/protocol.md section 154; no new messages): where around a body a thing weighs nothing (<see cref="Anomaly.Core.Motion.MotionParams.Weightless"/>),
+    /// whatever the body itself weighs.
+    public const ushort Current = 150;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

@@ -175,7 +175,7 @@ public sealed partial class ReplicaWorld
             at.Flow = entity.State.Flight.FlowAt(Tick);
             // (farther off than the client knows what weighs anything, it is as at the end of that)
             (int x, int y) = (_ownParams.GravityX, _ownParams.GravityY);
-            bool floats = MotionPredictor.WeightAt(in _ownParams, Math.Clamp(at.TileX, x - 3, x + 3), Math.Clamp(at.TileY, y - 3, y + 3), at.Z) == false;
+            bool floats = MotionPredictor.IsWeightlessAt(in _ownParams, Math.Clamp(at.TileX, x - 3, x + 3), Math.Clamp(at.TileY, y - 3, y + 3)) == true;
             Take(id, in at, parameters with { Floats = floats });
             _foretold.Add(id);
         }
@@ -209,13 +209,13 @@ public sealed partial class ReplicaWorld
         }
         // Whether it weighs anything: not on the rope of the own body while that flies, else as the server says of the tiles around that.
         MotionState own = _own.Motion;
-        bool? weight = state.Z == own.Z ? MotionPredictor.WeightAt(in _ownParams, state.TileX, state.TileY, state.Z) : null;
+        bool? weightless = state.Z == own.Z ? MotionPredictor.IsWeightlessAt(in _ownParams, state.TileX, state.TileY) : null;
         if (_ownParams.Pulling == id && MotionStep.Flies(in own, in _ownParams))
             parameters = parameters with { Floats = true };
-        else if (weight != null && parameters.Cargo.Id != 0)
-            parameters = parameters with { Floats = weight == false };
-        else if (weight != null)
-            state.Driver = weight == false ? MotionDriver.ZeroG : state.Driver == MotionDriver.ZeroG ? MotionDriver.Grounded : state.Driver;
+        else if (weightless != null && parameters.Cargo.Id != 0)
+            parameters = parameters with { Floats = weightless == true };
+        else if (weightless != null)
+            state.Driver = weightless == true ? MotionDriver.ZeroG : state.Driver == MotionDriver.ZeroG ? MotionDriver.Grounded : state.Driver;
         return true;
     }
 
