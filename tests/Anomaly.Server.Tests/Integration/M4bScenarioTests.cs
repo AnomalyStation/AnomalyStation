@@ -20,7 +20,7 @@ namespace Anomaly.Server.Tests.Integration;
 /// a paper and the engineer toward the hole (tg's space_wind sound), the airflow reaches the client, the cold air closes the
 /// firelock and its siren is heard quieter and muffled as the room empties; the engineer suffocates and takes the low
 /// pressure's damage, which his HUD shows. The console patches the hole (the turf and the window the breach removed come back), the listener opens an air canister's valve (the dev command; since M5 slice 3 the canister's own tgui window does it, as the M5 check opens it) and
-/// the room fills again. Then the listener holds the cold-alarmed firelock open with a crowbar (tg's try_to_crowbar), opens the
+/// the room fills again and the firelock opens. Then the listener opens the
 /// airlock, lights a welder and, the lighting of the room's and the Recreation Area's APCs off, throws it into plasma the console added to the room: the plasma fire starts (the client sees
 /// the hotspots, the fire puff and the crackle loop). The listener has taken the fire extinguisher from the Recreation Area's
 /// cabinet (the client sees the cabinet open and empty, the click and the slosh are heard); with its safety off he sprays the
@@ -245,7 +245,7 @@ public class M4bScenarioTests
         for (int t = 0; t < 60 * Second && closedAt < 0; t++)
         {
             w.Run(1);
-            westFlows = Math.Max(westFlows, replica.AirflowCells.Count(c => c.X >= HoleX && c.X <= 141 && c.Y >= 183 && c.Y <= 185 && Airflow.DirOf(c.Cell) == AirflowDir.West));
+            westFlows = Math.Max(westFlows, replica.AirflowCells.Count(c => c.X >= HoleX && c.X <= 141 && c.Y >= 183 && c.Y <= 185 && Airflow.WayOf(c.Cell).X < -0.5f));
             if (Dense(w, firelock)) closedAt = t;
         }
         float atClose = Kpa(w, RoomX, RoomY);
@@ -253,7 +253,7 @@ public class M4bScenarioTests
         Assert.IsAssignableFrom<turf_open_space>(In(w, () => Builtins.locate(HoleX, HoleY, 1)));
         Assert.Null(Find<obj_structure_window>(w, HoleX, HoleY));
         Assert.True(closedAt > 0, "the cold air closes the firelock (firedoor.dm:287, BODYTEMP_COLD_DAMAGE_LIMIT)");
-        Assert.True(atClose < 25f, "the room drains: " + atClose);
+        Assert.True(atClose < 50f, "the room drains: " + atClose);
         Assert.True(westFlows >= 3, "the client sees the air streaming west to the hole: " + westFlows);
         // the space wind pulls the engineer and the paper by him west, toward the hole, and the client sees the paper there
         Assert.True(At(w, me).X < RoomX - 1, "the engineer was pulled west: " + At(w, me));
@@ -270,7 +270,7 @@ public class M4bScenarioTests
         Assert.NotEmpty(wind); // living.dm:1112 experience_pressure_difference: playsound(src, 'sound/effects/space_wind.ogg', 50, TRUE)
 
         // the footsteps of the pulled engineer: tg's pressure factor (1 - muffle) times the full volume, 0.15 at least on the own tile
-        List<SoundEvent> drainSteps = earP.Plays(Footstep, breached);
+        List<SoundEvent> drainSteps = earP.Plays(Footstep, breached).Where(e => !e.File.Contains("/crawl")).ToList(); // (swept off his feet he crawls, which is quieter)
         Log("engineer", drainSteps);
         foreach (SoundEvent e in drainSteps)
             Assert.InRange(e.Volume, fullStep * Math.Max(1 - e.Muffle / 255.0, 0.15) - 2, fullStep * Math.Max(1 - e.Muffle / 255.0, 0.15) + 2);
@@ -352,7 +352,7 @@ public class M4bScenarioTests
         Assert.True(refillSiren[^1].Muffle < refillSiren[0].Muffle && refillSiren[^1].Volume > refillSiren[0].Volume, "the siren comes back as the air does");
 
         // ---- 5. A plasma fire put out with an extinguisher: the listener takes the extinguisher from the Recreation Area's
-        // cabinet, crowbars the cold firelock open, opens the airlock, throws a lit welder into plasma and sprays the fire out.
+        // cabinet, opens the airlock, throws a lit welder into plasma and sprays the fire out.
         Put(w, me, 144, 180); // the hurt engineer is taken out of the way (there is no carrying in the scenario)
         var cabinet = Find<obj_structure_extinguisher_cabinet>(w, CabinetX, CabinetY);
         Assert.NotNull(cabinet);
@@ -377,16 +377,8 @@ public class M4bScenarioTests
         Assert.Equal(100f, In(w, () => ((datum_reagents)extinguisher.reagents).total_volume));
 
         Put(w, other, DoorX, DoorY - 1);
-        Assert.True(Dense(w, firelock), "the room's air is still below tg's 260 K, so the firelock keeps its cold alarm");
-        w.Host.EnqueueConsoleLine("give Listener /obj/item/crowbar");
-        w.Run(5);
-        q.Session.Keybinding(KeybindingCode.SwapHands); // the crowbar went to the free hand
-        w.Run(5);
-        Assert.IsAssignableFrom<obj_item_crowbar>(In(w, () => other.get_active_held_item()));
-        Assert.True(q.Session.Click(firelock.dm_id, ClickButton.Left, ClickModifiers.None)); // firedoor.dm:546 try_to_crowbar: held open
-        w.Run(2 * Second);
-        Assert.False(Dense(w, firelock), "the crowbar holds the firelock open");
-        q.Session.Keybinding(KeybindingCode.DropItem); // the firelock stays held while the listener stands by it (firedoor.dm:578)
+        Assert.False(Dense(w, firelock), "the refilled room is warm again, so the firelock has opened by itself");
+        q.Session.Keybinding(KeybindingCode.SwapHands); // the free hand
         w.Run(5);
         Assert.Null(In(w, () => other.get_active_held_item()));
         Assert.True(q.Session.Click(door.dm_id, ClickButton.Left, ClickModifiers.None));

@@ -126,6 +126,9 @@ public sealed class ServerConfig
     /// </summary>
     public float WallHeight { get; init; } = Anomaly.Core.Tg.LevelHeight.DefaultMetres;
 
+    /// <summary>How fast a breach empties a room and how hard the wind pushes each kind of thing (keys <c>breach_seconds</c> and <c>air_push_...</c>); the dev command <c>airfeel</c> changes it while the server runs.</summary>
+    public Anomaly.Core.Tg.AirFeel AirFeel { get; init; } = Anomaly.Core.Tg.AirFeel.Default;
+
     /// <summary>How far a hand reaches from the eye, metres (key <c>hand_reach</c>); the dev command <c>reach</c> changes it while the server runs.</summary>
     public float HandReach { get; init; } = Anomaly.Core.Tg.Reach.DefaultHand;
 
@@ -503,6 +506,8 @@ public sealed class ServerConfig
         + "  --move-speed-scale F  D106: the scale of every capsule's speed, tg's tiles per second times F (default 1; 0 to 4, above 0)\n"
         + "  --wall-height M       the height of every level's walls and ceiling in metres, 2 to 4 (default 2); the clients build their world with it\n"
         + "  --hand-reach M        how far a hand reaches from the eye in metres, 1 to 6 (default 2); a long weapon and an open window go by it too\n"
+        + "  --breach-seconds S    in how many seconds a hole of one tile empties a room of 7 x 7 tiles, 1 to 600 (default 10; 0: tg's slow pace)\n"
+        + "  --air-push-people F   how hard the wind pushes people, 0 to 5 times (default 1); as well --air-push-creatures, --air-push-items, --air-push-objects\n"
         + "  --spread-scale F      the share of tg's gun spread an aimed shot keeps, 0 to 2 (default 0.5; 1 is tg's)\n"
         + "  --run-delay D        tg's RUN_DELAY: the run speed's move delay in deciseconds (default 1.5, tg's game_options.txt)\n"
         + "  --walk-delay D        tg's WALK_DELAY: the walk speed's move delay in deciseconds (default 4)\n"
@@ -555,6 +560,11 @@ public sealed class ServerConfig
         ["move_speed_scale"] = ("move_speed_scale", Kind.Text),
         ["wall_height"] = ("wall_height", Kind.Text),
         ["hand_reach"] = ("hand_reach", Kind.Text),
+        ["breach_seconds"] = ("breach_seconds", Kind.Text),
+        ["air_push_people"] = ("air_push_people", Kind.Text),
+        ["air_push_creatures"] = ("air_push_creatures", Kind.Text),
+        ["air_push_items"] = ("air_push_items", Kind.Text),
+        ["air_push_objects"] = ("air_push_objects", Kind.Text),
         ["spread_scale"] = ("spread_scale", Kind.Text),
         ["inventory_keys"] = ("inventory_keys", Kind.Text),
         ["dev_commands"] = ("dev_commands", Kind.Flag),
@@ -818,6 +828,14 @@ public sealed class ServerConfig
             error = string.Create(CultureInfo.InvariantCulture, $"--hand-reach expects metres from {Anomaly.Core.Tg.Reach.ShortestHand} to {Anomaly.Core.Tg.Reach.LongestHand}, got '{reachText}'");
             return null;
         }
+        string[] air = d.AirFeel.ToString().Split(' '), airKeys = ["breach_seconds", "air_push_people", "air_push_creatures", "air_push_items", "air_push_objects"];
+        for (int i = 0; i < air.Length; i++)
+            air[i] = values.GetValueOrDefault(airKeys[i], air[i]);
+        if (!Anomaly.Core.Tg.AirFeel.TryParse(air, out Anomaly.Core.Tg.AirFeel airFeel))
+        {
+            error = string.Create(CultureInfo.InvariantCulture, $"--breach-seconds expects 0 or 1 to {Anomaly.Core.Tg.AirFeel.LongestSeconds}, --air-push-people, -creatures, -items and -objects 0 to {Anomaly.Core.Tg.AirFeel.StrongestPush}, got '{string.Join(' ', air)}'");
+            return null;
+        }
         float spreadScale = d.SpreadScale;
         if (values.TryGetValue("spread_scale", out string spreadText)
             && (!float.TryParse(spreadText, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out spreadScale) || !Anomaly.Core.Tg.ShotSpread.IsValid(spreadScale)))
@@ -940,6 +958,7 @@ public sealed class ServerConfig
             MoveSpeedScale = scale,
             WallHeight = wallHeight,
             HandReach = handReach,
+            AirFeel = airFeel,
             SpreadScale = spreadScale,
             BoilRules = Entries<Anomaly.Core.Tg.BoilRule>(repeated["boil_rule"], "BOIL_RULE", Anomaly.Core.Tg.BoilRule.Parse, warnings),
             BoilVessels = Entries<Type>(repeated["boil_vessel"], "BOIL_VESSEL", Anomaly.Core.Tg.BoilTable.ParseVessel, warnings),

@@ -113,6 +113,15 @@ MOVE_SPEED_SCALE 0.5
 ## Physics tab change it at run time.
 HAND_REACH 2
 
+## A hole in the hull. BREACH_SECONDS: in how many seconds a hole of one tile empties a room of 7 by 7 tiles (1 to 600; a bigger room
+## takes longer, a bigger hole less; 0 is tg's own slow pace). AIR_PUSH_...: how hard the wind pushes each kind of thing, 0 (not at all)
+## to 5 times. The dev command airfeel and the dev menu's Physics tab change them at run time.
+BREACH_SECONDS 10
+AIR_PUSH_PEOPLE 1
+AIR_PUSH_CREATURES 1
+AIR_PUSH_ITEMS 1
+AIR_PUSH_OBJECTS 1
+
 ## tg's walk and run speeds (tgstation's config/game_options.txt keys; the host hands them to tg's own configuration): the
 ## move delay in deciseconds of a running (RUN_DELAY) and a walking (WALK_DELAY) mob. tg ships 1.5 and 4.
 RUN_DELAY 1.5

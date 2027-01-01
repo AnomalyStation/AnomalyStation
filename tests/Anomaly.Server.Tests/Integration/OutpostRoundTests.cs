@@ -553,6 +553,7 @@ public class OutpostRoundTests(ITestOutputHelper output)
         SuitUp(w, bob, bobMob, unit);
         obj_machinery_power_port_gen_pacman pacman = In(w, () => Dm.each<obj_machinery_power_port_gen_pacman>(Dm.world).Single(g => g.z == 1));
         Assert.False(In(w, () => Dm.truthy(pacman.active)));
+        Decompression.Of(w.World).Set(AirFeel.Default with { People = 0 }); // (the pad has no gravity: the airlock's air would carry off who has no magboots)
         Walk(w, bob, 15, 42);
         Click(w, bob, pacman);
         TguiWindow generator = Window(WindowsOf(bob), bob.Session.Replica, "PortableGenerator");

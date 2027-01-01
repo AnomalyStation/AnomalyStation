@@ -172,6 +172,8 @@ public partial class turf_open
         public float pressure_difference = 0;
         public float pressure_direction = 0;
         public int airflow_vertical;
+        public AirWind airflow;
+        public bool airflow_rush;
         public float significant_share_ticker = 0;
         public float fire_puff_cooldown = 0;
         public float burnt = FALSE;

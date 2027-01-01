@@ -103,6 +103,7 @@ public sealed partial class FlightSeam
         public int FarX, FarY; // it goes on to its tile's edge that way: open space lies ahead
         public bool Again; // it asks again soon for the tile it was refused
         public bool Unmoved; // a push found it at rest, and it has not moved yet: nothing is sent of it
+        public bool Gusts; // DV2055: it flies in the rush of a breach, which has it off the floor
     }
 
     // DV94's camera aim of a click (absolute tile pixels, degrees), and how many ticks ago the player saw what it is on (DV527).
@@ -383,6 +384,8 @@ public sealed partial class FlightSeam
                 Drop(body);
                 return;
             }
+            if (body.Kind == Kind.Fall && (body.Gusts || body.Force != null) && body.Next <= body.Clock && !Gust(body, here))
+                body.Next = body.Clock + LookTicks;
             FlightArc arc = body.Arc;
             int tileX = (int)Dm.num(here.x), tileY = (int)Dm.num(here.y);
             (double x, double y, double lift) = arc.At(body.Clock);
@@ -603,6 +606,9 @@ public sealed partial class FlightSeam
                 return;
             }
         }
+        float passes = am.pass_flags;
+        if (body.Gusts && lift >= TableTopPixels - GustPixels)
+            am.pass_flags = Dm.bitor(passes, PASSTABLE); // (over a table, not against it)
         body.Bridging = true;
         try
         {
@@ -613,12 +619,16 @@ public sealed partial class FlightSeam
         finally
         {
             body.Bridging = false;
+            if (body.Gusts)
+                am.pass_flags = passes;
         }
         if (QDELETED(am) || am.loc is not turf now)
         {
             Drop(body);
             return;
         }
+        if (moved)
+            (body.HeldX, body.HeldY) = (0, 0);
         if (!moved || !ReferenceEquals(now, to))
         {
             int fell = LevelsBelow(now, to);
@@ -664,7 +674,7 @@ public sealed partial class FlightSeam
         }
         // the air changes with the tile: gravity on or off
         bool gravity = Dm.truthy(am.has_gravity(now));
-        if (gravity != (body.Arc.Gravity > 0))
+        if (!body.Gusts && gravity != (body.Arc.Gravity > 0))
             Restart(body, x, y, body.Arc.Z, lift, vx, vy, gravity || tt == null || body.Aimed != null ? vl : 0, gravity ? Gravity(World.Current) : 0);
     }
 
@@ -724,6 +734,8 @@ public sealed partial class FlightSeam
         if (dirY != 0)
             y = tileY + dirY * (0.5 - WallMargin);
         bool gravity = Dm.truthy(am.has_gravity(am.loc as turf)), falls = gravity || body.Throw == null;
+        if (body.Gusts)
+            (body.HeldX, body.HeldY, body.Gusts, body.Next) = (dirX != 0 ? dirX : body.HeldX, dirY != 0 ? dirY : body.HeldY, false, body.Clock + GustTicks);
         body.Kind = Kind.Fall;
         body.Throw = null;
         Restart(body, x, y, (int)Dm.num(am.z), lift, 0, 0, falls ? vl : 0, gravity ? Gravity(World.Current) : 0);
@@ -1260,6 +1272,8 @@ public sealed partial class FlightSeam
             h.Add(b.Drift?.Y ?? 0);
             b.Force?.Hash(ref h);
             h.Add(b.ImpactLevels);
+            if (b.Gusts)
+                h.Add(0x4755);
         }
     }
 }

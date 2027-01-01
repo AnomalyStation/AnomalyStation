@@ -98,6 +98,7 @@ public class M5ScenarioTests
         (ulong Mid, ulong End, long Tick) Once()
         {
             using RealHeadlessWorld w = Boot();
+            Decompression.Of(w.World).Set(AirFeel.Default with { Seconds = 0 }); // (the zone keeps its air while the wall is open: in thin air the wind takes along what is dropped)
             var e = new Engineer(w, w.Join("Engineer"), _output);
             e.Kit();
             e.TakeMaterials();
@@ -673,6 +674,7 @@ public class M5ScenarioTests
         /// <summary>Step 6: the M4 breach with the bridge's fire axe and glass.</summary>
         public void RedoTheFitnessBreach()
         {
+            Decompression.Of(_w.World).Set(AirFeel.Default with { Items = 0 }); // (the toolbox stays where he puts it down)
             // The bridge's fire axe cabinet (locked): its glass broken with the toolbox, the axe taken with the empty hand.
             var cabinet = On<obj_structure_fireaxecabinet>(CabinetX, CabinetY).Single();
             var axe = In(() => cabinet.held_item_value as obj_item_fireaxe);
@@ -704,7 +706,6 @@ public class M5ScenarioTests
             var grille = On<obj_structure_grille>(HoleX, HoleY).Single();
             var firelock = On<obj_machinery_door_firedoor>(FirelockX, FirelockY).Single();
             Put(HoleX + 1, HoleY);
-            Do(() => REMOVE_TRAIT(_me, Defines.TRAIT_GODMODE, "test")); // the Fitness room only drains to half an atmosphere here
             Assert.Equal(101.3f, Kpa(FitX, FitY), 0.5f);
             Assert.False(Truthy(() => firelock.density));
             Key(KeybindingCode.SwapHands);
@@ -736,7 +737,7 @@ public class M5ScenarioTests
             for (int t = 0; t < 30 * Second; t++)
             {
                 _w.Run(1);
-                westFlows = Math.Max(westFlows, _replica.AirflowCells.Count(c => c.X >= HoleX && c.X <= 141 && c.Y >= 183 && c.Y <= 185 && Airflow.DirOf(c.Cell) == AirflowDir.West));
+                westFlows = Math.Max(westFlows, _replica.AirflowCells.Count(c => c.X >= HoleX && c.X <= 141 && c.Y >= 183 && c.Y <= 185 && Airflow.WayOf(c.Cell).X < -0.5f));
                 if (closedAt < 0 && t % 10 == 0 && Truthy(() => firelock.density))
                     closedAt = _w.Ticks;
             }

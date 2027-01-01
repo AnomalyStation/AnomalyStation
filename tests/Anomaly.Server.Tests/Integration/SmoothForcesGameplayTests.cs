@@ -26,6 +26,7 @@ public class SmoothForcesGameplayTests(ITestOutputHelper output)
         for (int x = 5; x <= 25; x++)
             for (int y = 7; y <= 17; y++)
                 Waiting.NoSleep(locate(x, y, 1).ChangeTurf(typeof(turf_open_indestructible), flags: CHANGETURF_NO_AREA_CHANGE));
+        Decompression.Of(w.World).Set(AirFeel.Default with { Seconds = 0 }); // (no rush out through what a hole eats: the test's own forces alone)
         return 0;
     });
 
@@ -91,7 +92,7 @@ public class SmoothForcesGameplayTests(ITestOutputHelper output)
                             for (int y = 9; y <= 15; y++)
                             {
                                 var on = (turf_open)locate(x, y, 1);
-                                (on.pressure_difference, on.pressure_direction) = (y == 12 ? 50 : 200, EAST);
+                                (on.pressure_difference, on.pressure_direction, on.airflow) = (y == 12 ? 50 : 200, EAST, AirWind.Toward((int)EAST, y == 12 ? 50 : 200));
                                 if (!Dm.@in(on, SSair.high_pressure_delta))
                                     Dm.append(ref SSair.high_pressure_delta, on);
                             }
@@ -103,6 +104,42 @@ public class SmoothForcesGameplayTests(ITestOutputHelper output)
             AssertSmooth("the wrench", film.Ways[wrench.dm_id], 4);
             AssertSmooth("the locker", film.Ways[locker.dm_id], 4);
             BoxCollisionGameplayTests.SameOnBothSides(w, p, before);
+        }
+    }
+
+    // A breach sweeps the player off their feet and out into space: their own client foresees all of it, the fall too.
+    [Theory]
+    [InlineData(0)]
+    [InlineData(2)]
+    public void The_rush_out_of_a_breach_is_foreseen(int latency)
+    {
+        (RealHeadlessWorld w, RealHeadlessWorld.Player p, mob_living me) = BoxCollisionGameplayTests.Scene(latency, 11, 9);
+        using (w)
+        {
+            obj_item_wrench wrench = In(w, () =>
+            {
+                REMOVE_TRAIT(me, TRAIT_GODMODE, "test"); // (nothing knocks down who has it)
+                for (int x = 5; x <= 23; x++)
+                    for (int y = 2; y <= 23; y++)
+                        if (x is < 6 or > 14 || y is < 6 or > 18)
+                            Waiting.NoSleep(locate(x, y, 1).ChangeTurf(x <= 15 && y is >= 5 and <= 19 ? typeof(turf_closed_wall) : typeof(turf_open_space), flags: CHANGETURF_NO_AREA_CHANGE));
+                return Dm.@new<obj_item_wrench>(locate(10, 15, 1));
+            });
+            w.Run(2 * latency + 40);
+            var before = (p.Counters.Corrections, p.Counters.Snaps);
+            In(w, () => Waiting.NoSleep(locate(15, 12, 1).ChangeTurf(typeof(turf_open_floor_plating_airless), flags: CHANGETURF_NO_AREA_CHANGE)));
+            bool fell = false;
+            for (int tick = 0; tick < 200 && me.x < 19; tick++)
+            {
+                w.Run(1);
+                fell |= In(w, () => me.body_position == LYING_DOWN);
+            }
+            output.WriteLine($"the player is at {me.x}, {me.y}, the wrench at {wrench.x}, {wrench.y}; {p.Counters.Corrections - before.Corrections} corrections, {p.Counters.Snaps - before.Snaps} snaps");
+            Assert.True(me.x >= 19, $"they got to {me.x}, {me.y}");
+            Assert.True(fell);
+            Assert.True(wrench.x > 15 || QDELETED(wrench), $"the wrench got to {wrench.x}, {wrench.y}");
+            Assert.Equal(before, (p.Counters.Corrections, p.Counters.Snaps)); // (the fall is the server's: a difference of less than a centimetre)
+            Assert.Equal(0, w.World.RuntimeErrorCount);
         }
     }
 

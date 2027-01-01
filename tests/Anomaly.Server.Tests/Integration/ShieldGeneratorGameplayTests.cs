@@ -116,6 +116,17 @@ public class ShieldGeneratorGameplayTests(ITestOutputHelper output)
 
     private static float Pressure(RealHeadlessWorld w, turf t) => In(w, () => Dm.num(((turf_open)t).air.return_pressure()));
 
+    // All tiles that share their air with this one, through one another; space is none of them.
+    private static List<turf_open> RoomOf(RealHeadlessWorld w, turf t) => In(w, () =>
+    {
+        var room = new List<turf_open> { (turf_open)t };
+        for (int i = 0; i < room.Count; i++)
+            room.AddRange(Dm.each<turf_open>(room[i].atmos_adjacent_turfs).Where(next => !isspaceturf(next) && !room.Contains(next)).ToList());
+        return room;
+    });
+
+    private static float Moles(RealHeadlessWorld w, List<turf_open> room) => In(w, () => room.Sum(t => Dm.num(t.air.total_moles())));
+
     private static (RealHeadlessWorld W, RealHeadlessWorld.Player P, mob_living_carbon_human Me, ReplicaWorld Replica, TguiWindows Windows, int BootRuntimes) Boot(ulong seed)
     {
         var w = new RealHeadlessWorld(new LoopbackOptions { Seed = seed, TimeoutSteps = 40000 },
@@ -194,12 +205,13 @@ public class ShieldGeneratorGameplayTests(ITestOutputHelper output)
             obj_structure_emergency_shield seal = In(w, () => Dm.locate<obj_structure_emergency_shield>(space));
             Assert.NotNull(seal);
             Assert.False(In(w, () => Dm.@in(space, inside.atmos_adjacent_turfs)), "the shield holds the air");
-            float sealedAt = Pressure(w, inside);
+            List<turf_open> room = RoomOf(w, inside);
+            float held = Moles(w, room);
             w.Run(5 * Second);
-            float later = Pressure(w, inside);
-            output.WriteLine($"beside the breach: {before} kPa before, {venting} venting, {sealedAt} sealed, {later} five seconds later");
+            float later = Pressure(w, inside), holds = Moles(w, room);
+            output.WriteLine($"beside the breach: {before} kPa before, {venting} venting, {later} five seconds after it was sealed; the room's {room.Count} tiles held {held} mol when it was, and {holds} now");
             Assert.True(venting < before, "the breach vents");
-            Assert.True(later >= sealedAt - 0.5f, "the room stops venting");
+            Assert.True(holds >= held * 0.99f, "the room stops venting"); // (not by the pressure beside the breach: that goes on changing while the air that is left spreads out)
             Assert.True(later > 20f, "the room keeps its air");
             Assert.Equal("shieldon", IconOf(replica, projector));
             Assert.Equal("shield-old", IconOf(replica, seal));

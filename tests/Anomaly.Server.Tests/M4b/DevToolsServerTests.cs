@@ -83,6 +83,21 @@ public class DevToolsServerTests
     }
 
     [Fact]
+    public void AirfeelTellsAndSetsTheAirsNumbers()
+    {
+        (TestServer server, FakeRemote alice) = Start();
+        using (server)
+        {
+            Assert.Equal("10 1 1 1 1", Run(server, alice, "airfeel"));
+            Assert.All(alice.Messages(MessageId.ServerText).TakeLast(1), m => Assert.Equal(ServerHost.AirFeelTextType, FakeCodec.DecodeServerText(m).Type));
+            Assert.Contains("20 1 0.5 2 1", Run(server, alice, "airfeel 20 1 0.5 2 1"));
+            Assert.Equal("20 1 0.5 2 1", Run(server, alice, "airfeel"));
+            Assert.Contains("0 to 5", Run(server, alice, "airfeel 20 9 1 1 1"));
+            Assert.Contains("usage: airfeel", Run(server, alice, "airfeel 20"));
+        }
+    }
+
+    [Fact]
     public void AReviveUnderGodmodeBringsThePlayerBackOnTheirFeet()
     {
         // the owner's play test (2026-10-13): dead, then godmode, then revive left the body in hard crit for good

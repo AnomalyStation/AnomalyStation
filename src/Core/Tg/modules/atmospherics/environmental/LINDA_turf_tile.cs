@@ -68,6 +68,10 @@ public partial class turf_open : turf
     /// <summary>DEVIATION(DV34): UP or DOWN when the share that set <see cref="pressure_direction"/> was vertical (tg's get_dir ignores z and
     /// leaves it 0, so nothing is pushed); only the airflow streams read it, to draw the air going through open space.</summary>
     public int airflow_vertical { get => _turf_open_cold is { } c ? c.airflow_vertical : default; set { if (_turf_open_cold != null || !EqualityComparer<int>.Default.Equals(value, default)) dm_turf_open_cold.airflow_vertical = value; } }
+    /// <summary>DEVIATION(DV2054): the way its air goes in this pass and how strongly, over all its neighbours; tg knows the one neighbour that it gives most to.</summary>
+    public AirWind airflow { get => _turf_open_cold is { } c ? c.airflow : default; set { if (_turf_open_cold != null || value != default) dm_turf_open_cold.airflow = value; } }
+    /// <summary>DEVIATION(DV2053): its air rushes out through a breach (<see cref="Decompression"/>): LINDA does not share it.</summary>
+    public bool airflow_rush { get => _turf_open_cold is { airflow_rush: true }; set { if (_turf_open_cold != null || value) dm_turf_open_cold.airflow_rush = value; } }
 
     ///Excited group we are part of
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:36
@@ -401,6 +405,11 @@ public partial class turf_open : turf
             LINDA_CYCLE_ARCHIVE(this);
 
         current_cycle = Dm.num(fire_count);
+        if (airflow_rush)
+        {
+            await rush_cell();
+            return;
+        }
         float cached_ticker = significant_share_ticker;
         cached_ticker += 1;
 
@@ -530,6 +539,8 @@ public partial class turf_open : turf
             archive();
             // We share 100% of our mix in this step. Let's jive
             float difference = Dm.num(our_air.share(enemy_mix, 1, 1));
+            if (difference >= Decompression.Calm / 2)
+                Decompression.Of(World.Current).Leaks(this); // DEVIATION(DV2053)
             // LAST_SHARE_CHECK (:226)
             // DEVIATION(DV84): the turf can reach this loop with no excited group: its neighbours all processed earlier in this cycle
             // (the main loop skips them, :301) or their processing killed its group (remove_from_active, air.dm:475), and the space turf
@@ -574,12 +585,30 @@ public partial class turf_open : turf
         await temperature_expose(our_air, our_air.temperature);
     }
 
+    // DEVIATION(DV2053): the pass of a tile whose air rushes out: all of process_cell but the sharing, which Decompression does for the whole breach
+    private async DmTask rush_cell()
+    {
+        object reacting = await air.react(this);
+        if (excited_group != null)
+            Dm.combine(ref excited_group.turf_reactions, reacting);
+        update_visuals();
+        consider_superconductivity(starting: TRUE);
+        significant_share_ticker = 0;
+        await temperature_expose(air, air.temperature);
+    }
+
     //////////////////////////SPACEWIND/////////////////////////////
 
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:377
     public virtual void consider_pressure_difference(turf target_turf = null, object difference = null)
     {
         Dm.combine(ref SSair.high_pressure_delta, this);
+        if (target_turf != null && !airflow_rush)
+        {
+            // DEVIATION(DV2054): all its neighbours together say which way the wind goes
+            (float kpa, AirWind flow) = (Dm.num(difference), airflow);
+            airflow = new AirWind(flow.X + (target_turf.x - x) * kpa, flow.Y + (target_turf.y - y) * kpa, flow.Z + (target_turf.z - z) * kpa);
+        }
         if (Dm.num(difference) > pressure_difference)
         {
             pressure_direction = get_dir(this, target_turf);
@@ -609,9 +638,11 @@ public partial class turf_open : turf
         // DEVIATION(DV2021): between two levels it blows up or down and carries bodies; tg has no direction for that, and pushes nothing
         object pressure_direction = Dm.truthy(this.pressure_direction) ? this.pressure_direction : airflow_vertical;
         atom_movable moving_atom;
+        AirFeel feel = Decompression.Of(World.Current).Feel; // DEVIATION(DV2053): each kind of thing feels its share of the wind
         foreach (object thing in Dm.each(this))
         {
             moving_atom = thing as atom_movable;
+            float pressure_difference = this.pressure_difference * feel.On(moving_atom) * (airflow.Rush && moving_atom is obj_item ? LocomotionSeam.ItemInRush : 1);
             if (moving_atom.last_high_pressure_movement_air_cycle < SSair.times_fired)
             {
                 if (!Dm.truthy(moving_atom.anchored) && !Dm.truthy(moving_atom.pulledby))
@@ -653,7 +684,9 @@ public partial class atom_movable : atom
         move_prob += Dm.num(pressure_resistance_prob_delta);
         // DEVIATION(DV357, DV416): the wind carries a body or a thing at the step's mean pace (no roll) instead of the step below
         bool loose = !Dm.truthy(anchored);
-        if ((loose ? move_prob > PROBABILITY_OFFSET && move_resist != INFINITY && max_force >= move_resist * MOVE_FORCE_PUSH_RATIO : max_force >= move_resist * MOVE_FORCE_FORCEPUSH_RATIO)
+        // DEVIATION(DV2061): the rush out of a breach pulls for as long as it blows, however weak it gets; tg's two thresholds are for a roll and a whole step
+        bool rushes = loose && move_resist <= MOVE_RESIST_DEFAULT && loc is turf_open { airflow.Rush: true } && LocomotionSeam.GoesWithRush(this);
+        if ((loose ? rushes || move_prob > PROBABILITY_OFFSET && move_resist != INFINITY && max_force >= move_resist * MOVE_FORCE_PUSH_RATIO : max_force >= move_resist * MOVE_FORCE_FORCEPUSH_RATIO)
             && LocomotionSeam.Blow(this, Dm.num(direction), Dm.num(pressure_difference), loose ? move_prob : 100))
         {
             last_high_pressure_movement_air_cycle = SSair.times_fired;

@@ -17,6 +17,9 @@ public partial class GameScene
     /// <summary>The ServerText type of a <c>costs</c> answer (the server's <c>ServerHost.CostsTextType</c>).</summary>
     private const string CostsTextType = "dev_costs";
 
+    /// <summary>The ServerText type of the answer to <c>airfeel</c> (the server's <c>ServerHost.AirFeelTextType</c>).</summary>
+    private const string AirFeelTextType = "dev_airfeel";
+
     private const double AskCostsEvery = 2.0; // seconds
     private const int CorrectionsKept = 5;
     private const int TilesAhead = 3; // tiles in front of the player that the buttons put something
@@ -28,6 +31,9 @@ public partial class GameScene
     private double _costsDrawnAt = double.MinValue, _nextCostsAt;
     private float? _handAsked; // where the slider of the hand's reach was put
     private double _handAskedAt;
+    private float[] _air; // the server's air settings: seconds, then the pushes on people, creatures, items and objects; null: not known yet
+    private bool _airHeld; // a slider of theirs is being dragged
+    private double _airDrawnAt = double.MinValue, _nextAirAt;
 
     private void BuildPhysicsView()
     {
@@ -50,6 +56,11 @@ public partial class GameScene
             _nextCostsAt = now + AskCostsEvery;
             _session.DevCommand("costs");
         }
+        if (now - _airDrawnAt <= 1.0 && now >= _nextAirAt)
+        {
+            _nextAirAt = now + AskCostsEvery;
+            _session.DevCommand("airfeel");
+        }
         if (_rig.Camera == null)
             return;
         (int X, int Y, int Z) middle = hasOwn && _rig.Mode != CameraMode.Free ? ((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), pose.Z) : CameraCell(hasOwn, pose);
@@ -66,12 +77,25 @@ public partial class GameScene
         return true;
     }
 
+    // The answer to airfeel: the sliders' while they are drawn, else the console's.
+    private bool TakeAirFeel(string numbers)
+    {
+        if (App.NowSeconds - _airDrawnAt > 1.0)
+            return false;
+        if (!_airHeld && Anomaly.Core.Tg.AirFeel.TryParse(numbers.Split(' '), out Anomaly.Core.Tg.AirFeel feel))
+            _air = [feel.Seconds, feel.People, feel.Creatures, feel.Items, feel.Objects];
+        return true;
+    }
+
     private void DrawPhysicsTab()
     {
         ImGui.PushTextWrapPos(0f);
         float hand = _feed.Replica?.Own.HandReach ?? Anomaly.Core.Tg.Reach.DefaultHand;
         if (ImGui.CollapsingHeader("Set on the server, for everybody", ImGuiTreeNodeFlags.DefaultOpen))
+        {
             HandSlider(hand);
+            AirSliders();
+        }
         if (ImGui.CollapsingHeader("Draw in the world", ImGuiTreeNodeFlags.DefaultOpen))
         {
             int layers = (int)_physicsView.Shown;
@@ -141,6 +165,33 @@ public partial class GameScene
         else if (!ImGui.IsItemActive() && App.NowSeconds > _handAskedAt + 1.0)
             _handAsked = null;
         ImGui.TextDisabled("Metres from the eye to the nearest point of a thing. A long weapon reaches 2 m further, an open window closes 8 m further.");
+    }
+
+    // As the hand's: the server is asked when a slider is let go.
+    private void AirSliders()
+    {
+        _airDrawnAt = App.NowSeconds;
+        if (_air == null)
+            return;
+        bool set = false;
+        _airHeld = false;
+        void Slider(string title, int i, float from, float to, string format)
+        {
+            if (ImGui.SliderFloat(title, ref _air[i], from, to, format))
+                _air[i] = i == 0 ? MathF.Round(_air[i]) : MathF.Round(_air[i] * 20f) / 20f;
+            _airHeld |= ImGui.IsItemActive();
+            set |= ImGui.IsItemDeactivatedAfterEdit();
+        }
+        Slider("A breach empties a room in", 0, 0f, 120f, _air[0] < 1f ? "tg's slow pace" : "%.0f s");
+        Slider("Wind's push on people", 1, 0f, Anomaly.Core.Tg.AirFeel.StrongestPush, "x%.2f");
+        Slider("... on creatures", 2, 0f, Anomaly.Core.Tg.AirFeel.StrongestPush, "x%.2f");
+        Slider("... on items", 3, 0f, Anomaly.Core.Tg.AirFeel.StrongestPush, "x%.2f");
+        Slider("... on crates, machines and other objects", 4, 0f, Anomaly.Core.Tg.AirFeel.StrongestPush, "x%.2f");
+        ImGui.TextDisabled("The seconds are those of a room of 7 x 7 tiles with a hole of one tile. A bigger room takes longer, a bigger hole less.");
+        if (!set)
+            return;
+        _nextAirAt = App.NowSeconds + 1.0; // (an answer that was on its way would put the slider back)
+        OnConsoleSubmitted("airfeel " + new Anomaly.Core.Tg.AirFeel(_air[0], _air[1], _air[2], _air[3], _air[4]));
     }
 
     // A dev command with the place in front of the player in it.

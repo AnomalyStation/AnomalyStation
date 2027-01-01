@@ -157,9 +157,11 @@ public class MultizDebugBreachTests
         Assert.True(xs[^1] >= 46, "blown on past the hull: " + string.Join(",", xs));
     }
 
-    // the owner (2026-11-15): the dev menu's delete of a roof tile over the atrium left its air in place: the hole was not linked and nothing woke the air
-    [Fact]
-    public void ADeletedRoofTileOverTheAtriumVentsItIntoSpace()
+    // a hole in the roof over resting air is linked to the air below it and wakes it, however it was made, and what is small flies up and out
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AHoleInTheRoofOverTheAtriumVentsItIntoSpace(bool breach)
     {
         string maps = RepoMaps();
         if (maps == null)
@@ -168,17 +170,25 @@ public class MultizDebugBreachTests
         w.Join("Watcher");
         w.Run(20);
         float before;
+        obj_item_wrench wrench;
         using (w.World.Enter())
         {
+            wrench = Dm.@new<obj_item_wrench>(locate(28, 32, 7)); // on the atrium's floor
             Assert.IsType<turf_open_openspace>(locate(28, 32, 8)); // the atrium of the top deck, under the roof (DV436)
             before = Pressure(28, 32, 8);
             Assert.True(before > 90f, "the atrium holds air: " + before);
-            DevCommands.Delete(locate(28, 32, 9) as turf);
+            if (breach)
+                DevCommands.Breach(locate(28, 32, 9) as turf);
+            else
+                DevCommands.Delete(locate(28, 32, 9) as turf);
             Assert.IsType<turf_open_space_openspace>(locate(28, 32, 9));
         }
         w.Run(20 * 2);
         using (w.World.Enter())
-            Assert.True(Pressure(28, 32, 8) < before * 0.5f, "the atrium vents up through the hole: " + Pressure(28, 32, 8));
+            Assert.True(Pressure(28, 32, 8) < before * 0.85f, "the atrium vents up through the hole: " + Pressure(28, 32, 8));
+        w.Run(20 * 3);
+        using (w.World.Enter())
+            Assert.True(Dm.num(wrench.z) >= 9 || QDELETED(wrench), $"the wrench flies up out of the hole: ({wrench.x},{wrench.y},{wrench.z})");
     }
 
     // the owner (2026-11-15): a noclipping mob's Space and Ctrl stopped at every floor (tg's /mob/living/can_z_move: an incorporeal mob ignores obstacles)

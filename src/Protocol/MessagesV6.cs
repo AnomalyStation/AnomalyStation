@@ -1,22 +1,22 @@
 namespace Anomaly.Protocol;
 
 // The airflow streams (D141, DEVIATION DV34). Version 6 adds to version 5 (MessagesV5.cs) the Airflow message: the air flow
-// of the cells around one player, which tg's SSair computes every cycle (LINDA's pressure_difference and pressure_direction
-// of the turfs in high_pressure_delta, the same numbers that push atoms) and which tg itself never shows. The server sends
+// of the cells around one player, which the server computes every air cycle (the wind of the turfs in high_pressure_delta, the same that
+// pushes atoms) and which tg itself never shows. The server sends
 // each player only the cells near them and only the changes since the last message; the client draws streams from them.
 
 /// <summary>
-/// The air flow of one cell as one byte: <see cref="Airflow.Clear"/> (no flow), <see cref="Airflow.Unchanged"/> (inside a
-/// run only: the cell keeps what it had), or a direction (<see cref="AirflowDir"/>, bits 5-7) and a level (1 to
-/// <see cref="Airflow.MaxLevel"/>, bits 0-4: tg's pressure difference on a log scale, <see cref="Airflow.KpaOf"/>).
+/// The air flow of one cell in 16 bits: <see cref="Airflow.Clear"/> (no flow), <see cref="Airflow.Unchanged"/> (inside a run only: the cell keeps what it had), or
+/// a level (1 to <see cref="Airflow.MaxLevel"/>, bits 0-4: the pressure difference on a log scale, <see cref="Airflow.KpaOf"/>), how steep the air rises (bits 5-8: 1 straight
+/// down to 15 straight up, 8 level) and its bearing (bits 9-15: 128 steps from north through east; 0 when it goes straight up or down).
 /// </summary>
 public static class Airflow
 {
-    /// <summary>The byte of a cell with no flow.</summary>
-    public const byte Clear = 0;
+    /// <summary>A cell with no flow.</summary>
+    public const ushort Clear = 0;
 
-    /// <summary>The byte of a cell a run skips (it keeps its flow): lets one run cover a few unchanged cells between changes.</summary>
-    public const byte Unchanged = 0xFF;
+    /// <summary>A cell that a run skips (it keeps its flow): lets one run cover a few unchanged cells between changes.</summary>
+    public const ushort Unchanged = 0xFFFF;
 
     /// <summary>The highest level.</summary>
     public const int MaxLevel = 31;
@@ -27,29 +27,45 @@ public static class Airflow
     /// <summary>Levels per doubling of the pressure difference (level 31 is about 190 kPa).</summary>
     public const float StepsPerDoubling = 3.5f;
 
-    /// <summary>The cell byte of a direction and a level.</summary>
-    public static byte Pack(AirflowDir dir, int level)
+    private const int Bearings = 128, Level = 8, Steepest = 7; // Level: the slope of air that neither rises nor sinks
+
+    /// <summary>A cell's flow: where to (x east, y north, z up, of any length but zero) and its level.</summary>
+    public static ushort Pack(float x, float y, float z, int level)
     {
-        if (dir is < AirflowDir.North or > AirflowDir.Down)
-            throw new ArgumentOutOfRangeException(nameof(dir), dir, "a direction North..Down");
+        float along = MathF.Sqrt(x * x + y * y);
+        if (!float.IsFinite(along + z) || along == 0f && z == 0f)
+            throw new ArgumentOutOfRangeException(nameof(x), (x, y, z), "a direction");
         if (level < 1 || level > MaxLevel)
             throw new ArgumentOutOfRangeException(nameof(level), level, "a level 1.." + MaxLevel);
-        return (byte)(((int)dir << 5) | level);
+        int slope = (int)MathF.Round(MathF.Atan2(z, along) / (MathF.PI / 2) * Steepest);
+        int bearing = Math.Abs(slope) == Steepest ? 0 : (int)MathF.Round(MathF.Atan2(x, y) / MathF.Tau * Bearings) & (Bearings - 1);
+        return (ushort)(bearing << 9 | (slope + Level) << 5 | level);
     }
 
-    /// <summary>The direction of a cell byte (<see cref="AirflowDir.None"/> for <see cref="Clear"/>).</summary>
-    public static AirflowDir DirOf(byte cell) => (AirflowDir)(cell >> 5);
-
-    /// <summary>The level of a cell byte (0 for <see cref="Clear"/>).</summary>
-    public static int LevelOf(byte cell) => cell & 31;
-
-    /// <summary>Whether a byte is a cell's flow (<see cref="Clear"/> or a direction North..Down with a level 1..31).</summary>
-    public static bool IsFlow(byte cell)
+    /// <summary>Where a cell's air goes, of length 1 (x east, y north, z up).</summary>
+    public static (float X, float Y, float Z) WayOf(ushort cell)
     {
-        if (cell == Clear) return true;
-        int dir = cell >> 5, level = cell & 31;
-        return dir >= (int)AirflowDir.North && dir <= (int)AirflowDir.Down && level >= 1;
+        (float up, float along) = MathF.SinCos((SlopeOf(cell) - Level) * (MathF.PI / 2 / Steepest));
+        (float x, float y) = MathF.SinCos(BearingOf(cell) * (MathF.Tau / Bearings));
+        return (x * along, y * along, up);
     }
+
+    /// <summary>How far two flows' directions are apart, in steps of the finer kind: bearings of 2.8 degrees; a step of the slope, 13 degrees, counts for five.</summary>
+    public static int TurnBetween(ushort a, ushort b)
+    {
+        int bearing = Math.Abs(BearingOf(a) - BearingOf(b));
+        return Math.Max(Math.Min(bearing, Bearings - bearing), 5 * Math.Abs(SlopeOf(a) - SlopeOf(b)));
+    }
+
+    private static int SlopeOf(ushort cell) => cell >> 5 & 15;
+
+    private static int BearingOf(ushort cell) => cell >> 9;
+
+    /// <summary>The level of a cell (0 for <see cref="Clear"/>).</summary>
+    public static int LevelOf(ushort cell) => cell & 31;
+
+    /// <summary>Whether these bits are a cell's flow (or <see cref="Clear"/>).</summary>
+    public static bool IsFlow(ushort cell) => cell == Clear || LevelOf(cell) >= 1 && SlopeOf(cell) >= 1 && (Math.Abs(SlopeOf(cell) - Level) < Steepest || BearingOf(cell) == 0);
 
     /// <summary>The level of a pressure difference in kPa: 0 under <see cref="MinKpa"/>, else 1 to <see cref="MaxLevel"/>.</summary>
     public static int LevelOfKpa(float kpa)
@@ -61,30 +77,6 @@ public static class Airflow
 
     /// <summary>The pressure difference a level stands for, in kPa (0 for level 0).</summary>
     public static float KpaOf(int level) => level <= 0 ? 0f : MinKpa * MathF.Pow(2f, (Math.Min(level, MaxLevel) - 1) / StepsPerDoubling);
-
-    /// <summary>The direction of one of BYOND's dirs (tg's <c>pressure_direction</c>: a cardinal, UP or DOWN); None for any other.</summary>
-    public static AirflowDir DirOfByond(int dir) => dir switch
-    {
-        1 => AirflowDir.North,
-        2 => AirflowDir.South,
-        4 => AirflowDir.East,
-        8 => AirflowDir.West,
-        16 => AirflowDir.Up,
-        32 => AirflowDir.Down,
-        _ => AirflowDir.None,
-    };
-}
-
-/// <summary>Where a cell's air goes: to the neighbour that took it (tg's <c>pressure_direction</c>; north is +y, east is +x).</summary>
-public enum AirflowDir : byte
-{
-    None = 0,
-    North = 1,
-    South = 2,
-    East = 3,
-    West = 4,
-    Up = 5,
-    Down = 6,
 }
 
 /// <summary>Version 7: which way a floor device moves the air of its cell.</summary>
@@ -130,8 +122,8 @@ public static class AirflowVents
 /// <summary>Version 7: a floor device's cell and its air movement byte (<see cref="AirflowVents"/>; <see cref="Airflow.Clear"/>: it stopped).</summary>
 public readonly record struct AirflowVent(int X, int Y, int Z, byte Cell);
 
-/// <summary>Consecutive cells of one row: the cell bytes (<see cref="Airflow"/>) of x = <see cref="X0"/> onwards on row <see cref="Y"/> of level <see cref="Z"/>.</summary>
-public readonly record struct AirflowRun(int X0, int Y, int Z, byte[] Cells);
+/// <summary>Consecutive cells of one row: the cells (<see cref="Airflow"/>) of x = <see cref="X0"/> onwards on row <see cref="Y"/> of level <see cref="Z"/>.</summary>
+public readonly record struct AirflowRun(int X0, int Y, int Z, ushort[] Cells);
 
 /// <summary>
 /// Version 6, server to client on the State channel after the tick's Delta (and after the MapGrid of a join): the changes of

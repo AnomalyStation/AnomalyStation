@@ -22,7 +22,7 @@ public partial class LooseThingTests
             {
                 if (locate(x, y, z) is not turf_open t)
                     continue;
-                (t.pressure_difference, t.pressure_direction, t.airflow_vertical) = (kpa, dir, upright);
+                (t.pressure_difference, t.pressure_direction, t.airflow_vertical, t.airflow) = (kpa, dir, upright, AirWind.Toward(upright != 0 ? upright : (int)dir, kpa));
                 if (!Dm.@in(t, SSair.high_pressure_delta))
                     Dm.append(ref SSair.high_pressure_delta, t);
             }
@@ -193,6 +193,31 @@ public partial class LooseThingTests
         Assert.All(seen.Way, s => Assert.False(Math.Abs(s.Y - 9 * C) < 128 + 39 - 1 && Math.Abs(s.X - 9 * C) > 128 - 58 + 1, $"it is in the wall at {At(in s)}\n{way}"));
         Assert.True(Math.Abs(seen.Last.X - 9 * C) <= 16 && Math.Abs(seen.Last.Y - 13 * C) <= 16, way);
         Assert.True(r.In(() => locker.dm_flight.IsNone), way);
+        r.AssertNoRuntimes();
+    }
+
+    // A pull that takes hold of it as it brakes, at just the speed that it has come down to, carries it on: it is not told to stand still at a time that has passed.
+    [Fact]
+    public void APullThatFindsItBrakingAtItsOwnSpeedTakesItOn()
+    {
+        T2Room r = Room();
+        turf center = r.In(() => locate(14, 5, 1));
+        foreach (int braking in new[] { 4, 10, 16, 22 })
+            for (int every = 6; every <= 16; every++)
+            {
+                var locker = Make<obj_structure_closet>(r, 3, 5);
+                int since = 0;
+                for (int i = 0; i < 90; i++)
+                {
+                    since += r.In(() => locker.dm_flight is { VX: > 0, ToX: 0 }) || since > 0 ? 1 : 0;
+                    if (i == 0 || since >= braking && since < braking + 25)
+                        r.In(() => LocomotionSeam.Pull(locker, center, i == 0 ? 5 : every));
+                    r.Step(1);
+                    FlightArc arc = r.In(() => locker.dm_flight);
+                    Assert.True(arc.RampTicks >= 0, $"{braking} ticks after it began to brake pulled at a tile in {every} ticks: {arc}");
+                }
+                r.In(() => qdel(locker));
+            }
         r.AssertNoRuntimes();
     }
 

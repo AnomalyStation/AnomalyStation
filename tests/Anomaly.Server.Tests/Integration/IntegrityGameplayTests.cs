@@ -138,7 +138,7 @@ public class IntegrityGameplayTests
         for (int t = 0; t < 40 * Second; t++)
         {
             w.Run(1);
-            westFlows = Math.Max(westFlows, replica.AirflowCells.Count(c => c.X >= HoleX && c.X <= 141 && c.Y >= 183 && c.Y <= 185 && Airflow.DirOf(c.Cell) == AirflowDir.West));
+            westFlows = Math.Max(westFlows, replica.AirflowCells.Count(c => c.X >= HoleX && c.X <= 141 && c.Y >= 183 && c.Y <= 185 && Airflow.WayOf(c.Cell).X < -0.5f));
         }
         float after = Kpa(w, RoomX, RoomY);
         _output.WriteLine($"40 s after the break: {after:0.0} kPa in the room, most westward airflow cells seen {westFlows}");

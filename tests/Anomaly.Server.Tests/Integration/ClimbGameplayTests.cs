@@ -44,7 +44,7 @@ public class ClimbGameplayTests(ITestOutputHelper output)
 
     private static (int X, int Y) Tile(RealHeadlessWorld w, mob m) => In(w, () => ((int)m.x, (int)m.y));
 
-    private static bool Free(turf t) => t is turf_open && !Dm.truthy(t.density) && !Dm.each_cast<atom>(t.contents).Any(a => Dm.truthy(a.density));
+    private static bool Free(turf t) => t is turf_open and not turf_open_space && !Dm.truthy(t.density) && !Dm.each_cast<atom>(t.contents).Any(a => Dm.truthy(a.density));
 
     // Two plain tables side by side (west, east) with free floor west of them and a free row south of all three: (the west table, floor x, y).
     private static (obj_structure_table West, obj_structure_table East, int X, int Y) TablePair(RealHeadlessWorld w, int z) => In(w, () =>

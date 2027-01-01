@@ -382,6 +382,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             ClientSeam.SetHost(world, this);
             LevelHeight.Of(world).Set(_config.WallHeight); // the owner (2026-11-20): the one wall height, the clients' too (MapGrid, protocol 91)
             Reach.SetHand(world, _config.HandReach);
+            Decompression.Of(world).Set(_config.AirFeel);
             ShotSpread.Of(world).Set(_config.SpreadScale); // DV96: the share of tg's spread aimed shots keep
             BoilTable.Of(world).Set(_config.BoilRules, _config.BoilVessels); // DV961, DV962: what boils off, before any cup initializes
             InventoryKeys.Of(world).Mode = _config.InventoryKeys; // DV693: only historical replays can select belt cells

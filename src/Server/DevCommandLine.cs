@@ -29,6 +29,7 @@ public enum DevVerb : byte
     Spawn,
     SpeedScale,
     HandReach,
+    AirFeel,
 
     /// <summary>The owner (2026-10-30, the dev menu's Player tab): <c>speed WHO F</c>, one mob's speed times F over the world's <c>speedscale</c>.</summary>
     Speed,
@@ -1291,6 +1292,19 @@ public static class DevCommandLine
                 command = new DevCommand(verb, Number: f);
                 return true;
             }
+            case DevVerb.AirFeel:
+            {
+                if (w.Length == 1)
+                {
+                    command = new DevCommand(verb); // asks for the numbers as they are
+                    return true;
+                }
+                if (w.Length != 6) return Fail("usage: airfeel [SECONDS PEOPLE CREATURES ITEMS OBJECTS]", out error);
+                if (!Anomaly.Core.Tg.AirFeel.TryParse(w.AsSpan(1), out Anomaly.Core.Tg.AirFeel feel))
+                    return Fail(string.Create(CultureInfo.InvariantCulture, $"the seconds are 0 or 1 to {Anomaly.Core.Tg.AirFeel.LongestSeconds}, the pushes 0 to {Anomaly.Core.Tg.AirFeel.StrongestPush}"), out error);
+                command = new DevCommand(verb, Ranges: new[] { feel.Seconds, feel.People, feel.Creatures, feel.Items, feel.Objects });
+                return true;
+            }
             case DevVerb.HandReach:
             {
                 if (w.Length != 2) return Fail("usage: reach METRES", out error);
@@ -1514,6 +1528,7 @@ public static class DevCommandLine
             case "spawn": verb = DevVerb.Spawn; return true;
             case "speedscale": verb = DevVerb.SpeedScale; return true;
             case "reach": verb = DevVerb.HandReach; return true;
+            case "airfeel": verb = DevVerb.AirFeel; return true;
             case "urc": verb = DevVerb.Urc; return true;
             case "clean": verb = DevVerb.Clean; return true;
             case "speed": verb = DevVerb.Speed; return true;

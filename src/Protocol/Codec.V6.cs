@@ -3,8 +3,8 @@ namespace Anomaly.Protocol;
 // Version 6 (MessagesV6.cs, docs/ai/specs/protocol.md section 16):
 //
 //   Airflow (server to client, State): [u8 id = 13] [count <= 2048 runs]
-//     { [varuint z] [tile y in one byte] [tile x0 in one byte] [count 1..255 cells] { [u8 cell] }* }*     (tiles: Codec.V145.cs)
-//   [cell] = 0 (no flow) | 0xFF (unchanged) | dir << 5 | level, dir 1..6 (north, south, east, west, up, down), level 1..31
+//     { [varuint z] [tile y in one byte] [tile x0 in one byte] [count 1..255 cells] { [u16 cell] }* }*     (tiles: Codec.V145.cs)
+//   [cell] (version 146) = 0 (no flow) | 0xFFFF (unchanged) | bearing << 9 | slope << 5 | level, bearing 0..127, slope 1..15, level 1..31
 //   then (version 7) [count <= 512 vents] { [varuint z] [tile y in one byte] [tile x in one byte] [u8 vent] }*
 //   [vent] = 0 (stopped) | kind << 5 | level, kind 1 out of the device, 2 into it, level 1..31
 //
@@ -33,12 +33,8 @@ public static partial class Codec
             WriteByteTile(ref w, run.Y, "an airflow run's y");
             WriteByteTile(ref w, run.X0, "an airflow run's x");
             w.WriteCount(run.Cells.Length, Limits.MaxAirflowRunCells);
-            foreach (byte cell in run.Cells)
-            {
-                if (cell != Airflow.Unchanged && !Airflow.IsFlow(cell))
-                    throw Bad("an airflow cell byte that is no flow");
-            }
-            w.WriteBytes(run.Cells);
+            foreach (ushort cell in run.Cells)
+                w.WriteUInt16(AirflowCell(cell));
         }
         w.WriteCount(message.Vents.Count, Limits.MaxAirflowVents);
         foreach (AirflowVent vent in message.Vents)
@@ -57,7 +53,7 @@ public static partial class Codec
     public static byte[] Encode(AirflowUpdate message) =>
         EncodeToArray(Limits.MaxAirflowBytes, (Span<byte> buffer) => Encode(message, buffer));
 
-    /// <summary>Decodes an <see cref="AirflowUpdate"/>: runs inside the map's range and caps, every cell byte a flow or unchanged.</summary>
+    /// <summary>Decodes an <see cref="AirflowUpdate"/>: runs inside the map's range and caps, every cell a flow or unchanged.</summary>
     public static bool TryDecode(ReadOnlySpan<byte> message, out AirflowUpdate value, out ProtocolError error)
     {
         value = null;
@@ -68,22 +64,19 @@ public static partial class Codec
             var r = new WireReader(message);
             r.ReadMessageId();
             var result = new AirflowUpdate();
-            int runs = r.ReadCount(Limits.MaxAirflowRuns, 5);
+            int runs = r.ReadCount(Limits.MaxAirflowRuns, 6);
             int total = 0;
             for (int i = 0; i < runs; i++)
             {
                 int z = ReadLevel(ref r, "an airflow run's level"), y = ReadByteTile(ref r, "an airflow run's y"), x0 = ReadByteTile(ref r, "an airflow run's x");
-                int n = r.ReadCount(Limits.MaxAirflowRunCells, 1);
+                int n = r.ReadCount(Limits.MaxAirflowRunCells, 2);
                 CheckAirflowRun(x0, n);
                 total += n;
                 if (total > Limits.MaxAirflowCells)
                     throw Bad("an airflow update over " + Limits.MaxAirflowCells + " cells");
-                byte[] cells = r.ReadBytes(n).ToArray();
-                foreach (byte cell in cells)
-                {
-                    if (cell != Airflow.Unchanged && !Airflow.IsFlow(cell))
-                        throw Bad("an airflow cell byte that is no flow");
-                }
+                var cells = new ushort[n];
+                for (int k = 0; k < n; k++)
+                    cells[k] = AirflowCell(r.ReadUInt16());
                 result.Runs.Add(new AirflowRun(x0, y, z, cells));
             }
             int vents = r.ReadCount(Limits.MaxAirflowVents, 4);
@@ -106,6 +99,8 @@ public static partial class Codec
             return false;
         }
     }
+
+    private static ushort AirflowCell(ushort cell) => cell == Airflow.Unchanged || Airflow.IsFlow(cell) ? cell : throw Bad("an airflow cell that is no flow");
 
     private static void CheckAirflowVent(byte cell)
     {

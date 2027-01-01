@@ -20,7 +20,7 @@ public static partial class Codec
             return;
         float ahead = (float)(arc.StartTick - tick);
         if (!FlightValues(ahead, in arc))
-            throw Bad("a flight is out of range");
+            throw Bad($"a flight is out of range, {ahead} ticks ahead: {arc}");
         w.WriteSingle(ahead);
         w.WriteSingle(arc.X0);
         w.WriteSingle(arc.Y0);

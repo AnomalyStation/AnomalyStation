@@ -310,7 +310,7 @@ public partial class FreeFlightTests
             foreach ((int x, int z) in new[] { (8, 1), (8, 2), (9, 1) })
             {
                 var t = (turf_open)locate(x, 8, z);
-                (t.pressure_difference, t.pressure_direction, t.airflow_vertical) = (90f, 0, (int)UP);
+                (t.pressure_difference, t.pressure_direction, t.airflow_vertical, t.airflow) = (90f, 0, (int)UP, AirWind.Toward((int)UP, 90f));
                 if (!Dm.@in(t, SSair.high_pressure_delta))
                     Dm.append(ref SSair.high_pressure_delta, t);
             }

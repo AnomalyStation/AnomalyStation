@@ -81,9 +81,12 @@ public sealed partial class DrawCensus : Node
         else if (_group > _groups.Count + _paused.Count)
         {
             Light3D light = _lights[_group - _groups.Count - _paused.Count - 1];
-            light.ShadowEnabled = true;
-            Vector3 at = light.GlobalPosition;
-            GD.Print($"[census] main {_baseVisible - visible,6:0} shadow {_baseShadow - shadow,6:0} total {_baseTotal - total,6:0} | shadow of {light.GetClass()} at tile ({at.X / Shared.TileSpace.TileSize:0.0}, {at.Z / Shared.TileSpace.TileSize:0.0}) height {at.Y:0.00} range {(light as OmniLight3D)?.OmniRange ?? (light as SpotLight3D)?.SpotRange ?? 0:0.0} m, parent {light.GetParent().GetPath()}");
+            if (IsInstanceValid(light)) // (one that went out since: the viewer moved)
+            {
+                light.ShadowEnabled = true;
+                Vector3 at = light.GlobalPosition;
+                GD.Print($"[census] main {_baseVisible - visible,6:0} shadow {_baseShadow - shadow,6:0} total {_baseTotal - total,6:0} | shadow of {light.GetClass()} at tile ({at.X / Shared.TileSpace.TileSize:0.0}, {at.Z / Shared.TileSpace.TileSize:0.0}) height {at.Y:0.00} range {(light as OmniLight3D)?.OmniRange ?? (light as SpotLight3D)?.SpotRange ?? 0:0.0} m, parent {light.GetParent().GetPath()}");
+            }
         }
         else if (_group == _groups.Count + _paused.Count)
         {
@@ -120,7 +123,8 @@ public sealed partial class DrawCensus : Node
         }
         if (_group > _groups.Count + _paused.Count && _group <= _groups.Count + _paused.Count + _lights.Count)
         {
-            _lights[_group - _groups.Count - _paused.Count - 1].ShadowEnabled = false;
+            if (IsInstanceValid(_lights[_group - _groups.Count - _paused.Count - 1]))
+                _lights[_group - _groups.Count - _paused.Count - 1].ShadowEnabled = false;
             return;
         }
         if (_group > _groups.Count + _paused.Count)

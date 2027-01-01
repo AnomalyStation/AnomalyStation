@@ -12,8 +12,8 @@ namespace Anomaly.Core.Tg;
 /// <summary>Where a world's air flow goes (the server's: the airflow sender). Write-only, like the presentation sinks.</summary>
 public interface IAirflowSink
 {
-    /// <summary>tg's air moved on <paramref name="turf"/> this cycle: its <c>pressure_difference</c> (kPa) toward <c>pressure_direction</c> (a BYOND dir).</summary>
-    void Flow(turf_open turf, float difference, int direction);
+    /// <summary>The air moved on <paramref name="turf"/> this cycle: which way (east, north, up), and as its length how strongly (tg's <c>pressure_difference</c>, kPa).</summary>
+    void Flow(turf_open turf, AirWind wind);
 
     /// <summary>SSair finished this cycle's pass over <c>high_pressure_delta</c>: the turfs reported since the last end are the cycle's flow.</summary>
     void CycleEnd();
@@ -43,8 +43,7 @@ public static class AirflowSeam
         IAirflowSink sink = SinkOrNull();
         if (sink == null || !(turf.pressure_difference > 0))
             return;
-        int direction = (int)turf.pressure_direction;
-        sink.Flow(turf, turf.pressure_difference, direction != 0 ? direction : turf.airflow_vertical); // a vertical share: tg's 0, drawn UP or DOWN
+        sink.Flow(turf, LocomotionSeam.WindOf(turf));
     }
 
     /// <summary>The end of a cycle's pass over <c>high_pressure_delta</c> (not a pause: the pass resumes next tick).</summary>

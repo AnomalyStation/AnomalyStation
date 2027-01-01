@@ -22,8 +22,8 @@ public class AirflowVerticalTests
         private readonly Dictionary<(int, int, int), int> _cycle = new();
         public readonly HashSet<((int, int, int) Cell, int Dir)> Seen = new();
 
-        public void Flow(turf_open t, float difference, int direction) =>
-            _cycle[((int)Dm.num(t.x), (int)Dm.num(t.y), (int)Dm.num(t.z))] = direction;
+        public void Flow(turf_open t, AirWind wind) =>
+            _cycle[((int)Dm.num(t.x), (int)Dm.num(t.y), (int)Dm.num(t.z))] = wind.Dir;
 
         public void CycleEnd()
         {

@@ -504,7 +504,6 @@ public class PlayOptionsTests
         var defaults = new PlayOptions();
         Assert.True(defaults.Dev.Airflow);
         Assert.Equal(880, defaults.Dev.AirflowMaxStreams);
-        Assert.Equal(126, defaults.Dev.AirflowMaxPerHole);
         Assert.Equal(20, defaults.Dev.AirflowSpawnDistance);
         Assert.False(defaults.Dev.AirflowDebug);
         Assert.True(defaults.Dev.GasHaze);
@@ -513,7 +512,6 @@ public class PlayOptionsTests
         var options = new PlayOptions();
         options.Dev.Airflow = false;
         options.Dev.AirflowMaxStreams = 900;
-        options.Dev.AirflowMaxPerHole = 33;
         options.Dev.AirflowSpawnDistance = 40;
         options.Dev.AirflowDebug = true;
         options.Dev.GasHaze = false;
@@ -549,8 +547,7 @@ public class PlayOptionsTests
         Assert.Equal(5, bad.Count);
         Assert.Equal(880, refused.Dev.AirflowMaxStreams);
         Assert.Equal("mix", refused.Dev.GasOverlayMode);
-        Assert.True(refused.TrySet("dev.airflow_max_per_hole", "1", out _));
-        Assert.Equal(1, refused.Dev.AirflowMaxPerHole);
+        Assert.True(refused.TrySet("dev.airflow_max_per_hole", "1", out _)); // an older file has it
     }
 
     [Fact]

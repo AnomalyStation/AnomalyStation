@@ -22,7 +22,7 @@ public partial class LooseThingGameplayTests
                 for (int y = y0; y <= y1; y++)
                     if (locate(x, y, 1) is turf_open t)
                     {
-                        (t.pressure_difference, t.pressure_direction) = (200f, dir);
+                        (t.pressure_difference, t.pressure_direction, t.airflow) = (200f, dir, AirWind.Toward((int)dir, 200f));
                         if (!Dm.@in(t, SSair.high_pressure_delta))
                             Dm.append(ref SSair.high_pressure_delta, t);
                     }

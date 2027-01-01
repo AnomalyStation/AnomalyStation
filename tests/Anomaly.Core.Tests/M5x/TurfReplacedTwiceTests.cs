@@ -48,4 +48,29 @@ public class TurfReplacedTwiceTests
         Assert.True(r.In(() => locate(7, 5, 1) is turf_open_floor_plating));
         Assert.True(r.In(() => locate(9, 3, 1) is turf_open_space));
     }
+
+    [Fact]
+    public void AHoleMadeAndPlatedInOneTickTakesNoMoreAir()
+    {
+        var r = new AudioRoom(14, 10, seed: 6502);
+        r.Step(20);
+        r.In(() =>
+        {
+            turf space = (turf)Waiting.NoSleep(locate(7, 5, 1).ChangeTurf(typeof(turf_open_space)));
+            Waiting.NoSleep(space.ChangeTurf(typeof(turf_open_floor_plating)));
+        });
+        r.Step(60);
+        float Air() => r.In(() => Dm.each<turf_open>(block(1, 1, 1, 14, 10, 1)).Sum(t => Dm.num(t.air?.total_moles() ?? 0f)));
+        float air = Air();
+        Assert.True(air > 0);
+        r.In(() =>
+        {
+            foreach (turf_open tile in Dm.each<turf_open>(block(1, 1, 1, 14, 10, 1)))
+                foreach (turf beside in Dm.each<turf>(tile.atmos_adjacent_turfs))
+                    Assert.True(ReferenceEquals(MapGrid.Current.TurfAt(beside.dm_grid_x, beside.dm_grid_y, beside.dm_grid_z), beside), $"{tile.x},{tile.y} still gives its air to a {beside.type} that is gone");
+        });
+        r.Step(200);
+        Assert.Equal(air, Air(), air * 0.001f);
+        r.AssertNoRuntimes();
+    }
 }

@@ -21,6 +21,12 @@ public static class AtmosTickCost
     /// <summary>An active turf's <c>process_cell</c> (sharing with its neighbours, reacting): measured.</summary>
     public const float ActiveTurf = 0.080f * PercentPerMs;
 
+    /// <summary>A turf whose air rushes out through a breach (its reactions and visuals): estimated.</summary>
+    public const float RushingTurf = 0.010f * PercentPerMs;
+
+    /// <summary>A turf's share of its breach's flow (<see cref="Decompression"/>): measured (0.6 ms for 200 turfs, 2.0 ms for 1,200).</summary>
+    public const float RushFlow = 0.003f * PercentPerMs;
+
     /// <summary>A hotspot's <c>process</c> (its exposure, reaction, spread): measured.</summary>
     public const float Hotspot = 0.030f * PercentPerMs;
 

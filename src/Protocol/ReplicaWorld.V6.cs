@@ -6,19 +6,19 @@ namespace Anomaly.Protocol;
 
 public sealed partial class ReplicaWorld
 {
-    private readonly Dictionary<(int X, int Y, int Z), byte> _airflow = new();
+    private readonly Dictionary<(int X, int Y, int Z), ushort> _airflow = new();
     private readonly Dictionary<(int X, int Y, int Z), byte> _airflowVents = new();
     private readonly List<(int X, int Y, int Z)> _airflowScratch = new();
     private Action<IReadOnlyList<(int X, int Y, int Z)>> _airflowChangedHandlers;
 
-    /// <summary>The cell's air flow byte (<see cref="Airflow.Clear"/> when none or outside the map).</summary>
-    public byte AirflowAt(int x, int y, int z) => _airflow.TryGetValue((x, y, z), out byte cell) ? cell : Airflow.Clear;
+    /// <summary>The cell's air flow (<see cref="Airflow.Clear"/> when none or outside the map).</summary>
+    public ushort AirflowAt(int x, int y, int z) => _airflow.TryGetValue((x, y, z), out ushort cell) ? cell : Airflow.Clear;
 
     /// <summary>Cells with a flow now.</summary>
     public int AirflowCount => _airflow.Count;
 
     /// <summary>Version 7: the air movement byte of the floor devices on a cell (<see cref="AirflowVents"/>; <see cref="Airflow.Clear"/> when none).</summary>
-    public byte AirflowVentAt(int x, int y, int z) => _airflowVents.TryGetValue((x, y, z), out byte cell) ? cell : Airflow.Clear;
+    public byte AirflowVentAt(int x, int y, int z) => _airflowVents.TryGetValue((x, y, z), out byte cell) ? cell : (byte)Airflow.Clear;
 
     /// <summary>Version 7: every cell whose floor devices move air now.</summary>
     public IEnumerable<(int X, int Y, int Z, byte Cell)> AirflowVentCells
@@ -31,11 +31,11 @@ public sealed partial class ReplicaWorld
     }
 
     /// <summary>Every cell with a flow now.</summary>
-    public IEnumerable<(int X, int Y, int Z, byte Cell)> AirflowCells
+    public IEnumerable<(int X, int Y, int Z, ushort Cell)> AirflowCells
     {
         get
         {
-            foreach (((int x, int y, int z), byte cell) in _airflow)
+            foreach (((int x, int y, int z), ushort cell) in _airflow)
                 yield return (x, y, z, cell);
         }
     }
@@ -63,7 +63,7 @@ public sealed partial class ReplicaWorld
         {
             for (int k = 0; k < run.Cells.Length; k++)
             {
-                byte cell = run.Cells[k];
+                ushort cell = run.Cells[k];
                 if (cell == Airflow.Unchanged) continue;
                 (int, int, int) at = (run.X0 + k, run.Y, run.Z);
                 if (cell == Airflow.Clear) _airflow.Remove(at);

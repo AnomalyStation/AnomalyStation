@@ -28,6 +28,11 @@ public sealed partial class FlightSeam
     /// <summary>How often (ticks) what carries a thing is looked at again; a push, a pull and a new tile have it looked at at once.</summary>
     public const int LookTicks = 10;
 
+    // DV2055: how often (ticks) an item in the rush of a breach turns to it, the least that lifts one (tiles a tick), the lowest height it flies at and how fast it comes to that (pixels
+    // a tick).
+    private const int GustTicks = 4;
+    private const double GustPace = 0.02, GustPixels = 6, MostRise = 1.5;
+
     // How far (tiles) before the middle of its tile a big thing asks for the next one, and how far off the middle of the other axis it may be then.
     private const double BrakeWay = 0.2, TurnWay = 0.3;
 
@@ -158,6 +163,38 @@ public sealed partial class FlightSeam
         PlaceCapsule(body);
     }
 
+    // DEVIATION(DV2055): the rush of a breach has an item off the floor and takes it along through the air, over tables too, up and down where the air goes so; every few ticks it turns
+    // to the wind where it is. True while it does so. When that is over it falls, or flies on where it weighs nothing.
+    private bool Gust(Body body, turf here)
+    {
+        atom_movable am = body.Thing;
+        if (!body.Gusts && (body.Force == null || am is not obj_item))
+            return false;
+        World world = World.Current;
+        (double x, double y, double lift) = body.Arc.At(body.Clock);
+        (double vx, double vy, double vl) = body.Arc.VelocityAt(body.Clock);
+        (double X, double Y, double Z)? rush = body.Force is { } force ? LocomotionSeam.RushOn(world, am, force, Math.Clamp(x, here.x - OffTile, here.x + OffTile), Math.Clamp(y, here.y - OffTile, here.y + OffTile), (int)here.z) : null;
+        (double toX, double toY, double toZ) = rush ?? default;
+        (toX, toY) = (Carried(toX, vx, body.HeldX, false), Carried(toY, vy, body.HeldY, false));
+        if (Math.Abs(toX) + Math.Abs(toY) + Math.Abs(toZ) < GustPace)
+        {
+            if (body.Gusts)
+            {
+                body.Gusts = false;
+                Restart(body, x, y, body.Arc.Z, lift, vx, vy, vl, Dm.truthy(am.has_gravity(here)) ? Gravity(world) : 0);
+            }
+            return false;
+        }
+        if (body.Kind == Kind.Slide)
+            (body.Kind, lift) = (Kind.Fall, lift + StairsLift(here, x, y));
+        // where the air goes along the floor it flies at a height of its own, up to that of a hole's middle
+        double height = GustPixels * (1 + am.dm_id % 5 * 0.5), rises = 2 * Math.Abs(toZ) > Math.Abs(toX) + Math.Abs(toY) ? toZ * LevelPixels : Math.Clamp((height - lift) / LookTicks, -MostRise, MostRise);
+        const double takes = 0.5;
+        (body.Gusts, body.Next) = (true, body.Clock + GustTicks);
+        Restart(body, x, y, (int)here.z, lift, vx + (toX - vx) * takes, vy + (toY - vy) * takes, vl + (rises - vl) * takes, 0);
+        return true;
+    }
+
     private bool Drives(Body body) => _bodies.TryGetValue(body.Thing.dm_id, out Body live) && ReferenceEquals(live, body);
 
     // What its slide does from this point on: tg's Move into the tile it comes to, the speed that carries it, or a stop. False when it does not slide any more: it fell, it is gone.
@@ -175,6 +212,8 @@ public sealed partial class FlightSeam
         for (int guard = 0; ; guard++)
         {
             var here = (turf)am.loc;
+            if (Gust(body, here))
+                return false; // it is off the floor
             (x, y, lift) = body.Arc.At(body.Clock);
             if (!fills && !hole && body.HeldX != 0 && body.HeldX == Math.Sign(vx))
                 (vx, body.Turn) = (0, body.Clock);

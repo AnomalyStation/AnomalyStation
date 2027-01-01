@@ -27,7 +27,7 @@ public class AirlockPumpTests
     {
         public float In, Out;
 
-        public void Flow(turf_open turf, float difference, int direction) { }
+        public void Flow(turf_open turf, AirWind wind) { }
 
         public void CycleEnd() { }
 

@@ -14,6 +14,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - In open space fine dust streaks past you as you fly, so you see which way and how fast you drift.
 - Space has no floor and no ceiling: fly over and under MetaStation Tall, and in and out through a hole in its roof.
 - The dev menu's View tab shows the blocks of tiles that the server keeps in open space.
+- How fast a hull breach empties a room and how hard the air pushes people, creatures, items and objects are server settings and dev menu sliders.
 - How far a hand reaches is a server setting (`HAND_REACH`), and a slider in the dev menu's Physics tab changes it while you play.
 
 ### Changed
@@ -23,6 +24,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - The server runs steadier with many players: it clears its memory between ticks, not in the middle of them.
 - A server on Windows keeps time: its ticks begin when they are due, and clearing the memory slows them far less.
 - A full server sends each player about 3 KB a second less: people's eyelids no longer report every step.
+- A hull breach empties a room in seconds and drags people, crates and items out while air flows; magboots or a seat hold you, canisters stay put.
+- The wind blows straight to a hole from any side and through the levels, and its streams bend, join, fill the hole and fan out in space.
 - Shots and thrown items hit what they visibly touch: they pass between a chair's legs, over a table or beside a locker, and hit its door.
 - A shot flies as fast and as far up or down as it does ahead, and ends after its range in open space too.
 - Hands and weapons reach by real distance: 2 metres from the eye, 4 with a long weapon, through a hole in the floor too, never through glass.
@@ -89,6 +92,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- A hole that is closed right after it was made no longer goes on draining the air of the room.
 - In third person, a grenade or rocket fired on an upper level leaves the launcher instead of starting high above the shooter.
 - A shot is drawn flying straight from the gun to where it hits, not landing below and beside the crosshair.
 - The streak of a shot far away no longer gets so thin that you can hardly see it.

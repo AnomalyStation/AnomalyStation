@@ -34,6 +34,8 @@ The server reads `config/server.txt` (relative to the working directory; `--conf
 | `--airflow-radius N` (`AIRFLOW_RADIUS`) | 20 | D141: the half side, in tiles, of the square around each player whose air flow the server sends for the airflow streams (protocol 16, one level above and below too); 0 turns the airflow off; at most 64 |
 | `--move-speed-scale F` (`MOVE_SPEED_SCALE`) | 0.5 | D106, a D74 row: every capsule's speed is tg's tiles per second times F (above 0, at most 4); running is 13.3 m/s at 1.0, 6.7 m/s at the default 0.5 (DV70); the dev command `speedscale` changes it at run time (1.8) |
 | `--hand-reach M` (`HAND_REACH`) | 2 | how far a hand reaches from the eye, 1 to 6 metres (DV2004); every client is told, for the outline of what is in reach. The dev command `reach` changes it at run time (1.8); the command log records both |
+| `--breach-seconds S` (`BREACH_SECONDS`) | 10 | in how many seconds a hole of one tile empties a room of 7 x 7 tiles, 0 (tg's pace) or 1 to 600 (DV2053). The dev command `airfeel` changes this row's and the next row's numbers at run time; the command log records them |
+| `--air-push-people F`, `--air-push-creatures F`, `--air-push-items F`, `--air-push-objects F` (`AIR_PUSH_PEOPLE` ...) | 1 | how hard the wind pushes each kind of thing, 0 to 5 times (DV2053) |
 | `--dev-commands` / `--no-dev-commands` (`DEV_COMMANDS 1` or `0`) | on for a loopback bind only | whether players may send dev commands (Q9, 1.6a); the console's are always allowed; a bare file key is a flag |
 | `--client-console` (`CLIENT_CONSOLE`) | off | players may also type the console's own commands in their dev console (1.6b); off whatever the bind |
 | `--lobby` / `--no-lobby` (`LOBBY`) | off (the shipped config/server.txt: on) | M10 slice F (D270): tg's lobby, its countdown and the station engineer's job; without it the round starts at once and every join comes in as an assistant. `--no-lobby` turns the file's `LOBBY` off for the run (a command-line flag only, as `--no-dev-commands`) |
@@ -169,7 +171,7 @@ The console types them (always allowed); a player's dev console sends them as `A
 | `noclip WHO` | toggles tg's `incorporeal_move` between `INCORPOREAL_MOVE_BASIC` and off: the capsule passes walls, dense objects and other capsules up to the map's edge, its crossings are `forceMove` (DV29) |
 | `god WHO` | `fly`, `noclip`, `godmode` and `farcam` on together; all four off when all four are on |
 | `startnow` | tg's admin Start Now (`admin/verbs/server.dm:106`, without the rights check and the confirmation): with the lobby on, the round starts at the ticker's next fire instead of after the 120 s countdown; used again before that, it cancels and the countdown is 3 minutes |
-| `breach WHO`, `breach X Y [Z]` | M4b slice 1 (D134): the turf WHO faces (`get_step(WHO, WHO.dir)`), or the turf at X Y Z: each dense object on it that stops the air (`can_atmos_pass` not `ATMOS_PASS_YES`: windows, doors) is `qdel`ed, then `ChangeTurf(/turf/open/space)`; tg's LINDA empties the room into space, with the space wind |
+| `breach WHO`, `breach X Y [Z]` | M4b slice 1 (D134): the turf WHO faces (`get_step(WHO, WHO.dir)`), or the turf at X Y Z: each dense object on it that stops the air (`can_atmos_pass` not `ATMOS_PASS_YES`: windows, doors) is `qdel`ed, then the turf becomes space (over another level `/turf/open/space/openspace`, open downward too); the room empties into it as in `airfeel`'s numbers, with the space wind |
 | `drop WHO SLOT` | the owner (2026-10-15, before drag and drop was ported; protocol version 17 drags a backpack off as tg does): what WHO wears in SLOT (`back`, `suit`, `uniform`, `head`, `mask`, `eyes`, `ears`, `gloves`, `shoes`, `belt`, `id`, `neck`, `suitstorage`, `lpocket`, `rpocket`) goes to the floor through tg's `dropItemToGround(get_item_by_slot(slot))` |
 | `gravity WHO on\|off [now]` | the owner (2026-10-15): the main breaker of the station gravity generator on WHO's level, as its control panel's button (tg's `gentoggle`: `breaker`, then `set_power`); the generator charges up or down by 2 a machine tick and the level's gravity goes or returns at 0 or 100 (about 100 s, with tg's empulse sounds); `now` (a dev shortcut) also sets the charge to its end and runs tg's `disable`/`enable` at once |
 | `patch WHO`, `patch X Y [Z]` | M4b slice 1: a turf `breach` opened gets back its old turf and the air-tight objects the breach deleted (a window, a door; the owner, 2026-10-15); any other space turf becomes plating (`ChangeTurf(/turf/open/floor/plating)`; tg's `Assimilate_Air` averages its new air with the neighbours', and the room fills again from what is around it) |
@@ -702,8 +704,7 @@ console sends them. The tabs:
   every gas, and the gas overlays tg shows there (kind, level, alpha). `ANOMALY_GAS_OVERLAY=mix|gas:ID|pressure|temperature`
   turns it on from the start (for scripted shots).
   The tab also has the **gas haze** switch (2.16) and how many cells show gas, and the **airflow streams** (2.19): on or off,
-  the most streams in all and per hole, the spawn distance, the flow arrows and hole faces, and how many cells flow, holes
-  there are (and near and in view) and streams live.
+  the most streams in all and per vent, the spawn distance, the flow arrows, and how many cells flow and streams live.
 - **Audio** (`GameScene.Audio.cs`, 2.20): the master volume, mute, the occlusion factor k (DV39), the low-pass cutoff and the
   muffle threshold (DV37, DV39), the area reverb switch and its wet scale (D296, DV227), the counts (events, voices started and active, stolen, missing; files loaded, cached, missing), and
   the last 16 events with their kind, channel, file, volume, muffle and occlusion, distance in tiles, environment and what became of them.
@@ -717,7 +718,7 @@ console sends them. The tabs:
   `waylist me` four times a second); `corrections`: where the server had the own body elsewhere than foretold, for 20 seconds. All but the ways is what the client itself has, so a line that does
   not fit the picture is a fault. The shapes and bodies are drawn within 2 to 12 tiles; everything can be drawn through the walls. Below: the numbers of the own body, the last corrections, buttons
   that put a crate, an office chair, a gust of air or a black hole three tiles ahead and switch the gravity, and a table of what the server spends its ticks on (`costs`, asked every 2 seconds
-  while it is open). A slider sets how far a hand reaches, on the server and for everybody (`reach`, 1.8). The console's `shapes` switches the layers too (`shapes hit bodies`, `shapes all`, `shapes off`). Nothing is drawn for a player without access to the dev menu: the lines give
+  while it is open). A slider sets how far a hand reaches, on the server and for everybody (`reach`, 1.8); five more set how fast a breach empties a room and how hard the wind pushes people, creatures, items and objects (`airfeel`). The console's `shapes` switches the layers too (`shapes hit bodies`, `shapes all`, `shapes off`). Nothing is drawn for a player without access to the dev menu: the lines give
   away what one does not see.
 - **Stats** (D137): what the debug HUD showed: the connection, the prediction, the player and the camera, the server's last text; the switch of F4's corner.
 - **Keys** (D137): every action and its keys as bound (the key help the debug HUD had).
@@ -744,61 +745,33 @@ variables of scripted shots win over the file, and `--option=dev.NAME=VALUE` set
 An options file older than `options_version=2` (D137) that still has a default D137 changed gets the new one: the eye
 height 1.2 becomes 1.5 and the dev menu on F8 moves to the \| key; the values a player chose stay.
 
-### 2.19 The airflow streams (D141, DV34)
+### 2.19 The airflow streams (D141, DV34, DV2054)
 
-`Render/AirflowLayer.cs`, `shaders/airflow_streams.gdshader`. The server sends the air flow of the cells around the player
-(protocol 16: tg's pressure difference and direction of each SSair cycle); the layer draws it as thin streams of air into the
-holes.
+`Shared/Render/AirField.cs` (the field and the lines, no Godot in it), `Render/AirflowLayer.cs`, `shaders/airflow_streams.gdshader`.
+The server sends the wind of the cells around the player (protocol 146: how strong, which way round and how steeply up or down);
+the layer draws it as thin streams that bend, run together on their way to a hole and fan out again behind it.
 
-- **The field and the holes.** Each flow cell points at a neighbour (tg keeps one direction per turf: its strongest share
-  of the cycle). The air leaves a cell through every space neighbour it has, and through the neighbour its direction names when
-  that one has no flow: the wall square between the two cells (a breached wall: space with open floor on fewer than two sides),
-  the floor square of the neighbour (a hole in the floor: space with open floor on two or more sides), or the cell's own floor
-  or ceiling for a flow down or up. (Only the named neighbour counted at first: a cell beside a hole often points along it, so
-  the owner saw no streams into the middle of three breached tiles, 2026-10-14.) A cell's exits, and exits whose cells touch
-  (diagonals too), are one hole; every other flow cell belongs to the exits its chain of directions reaches first, and a stream
-  takes one of them, the nearer the likelier. Where the air runs on into a cell that is not space and has no flow (a gas
-  thinning out as it spreads, a vacuum filling), there is no hole: the streams run into that cell and fade (no red face). Rebuilt
-  when an update arrives; living streams count for their hole again.
+- **The field.** The wind is known in the middles of the tiles and blended between them, on every level. A stream's line is traced
+  through it once, 0.12 tile a step: it has some inertia, so it takes its turns in arcs; it is drawn to where the wind beside it is
+  stronger, so lines from many tiles join; it turns along walls, floors and ceilings from 0.45 tile on, and goes from level to level
+  where there is no floor. A line that has passed a hole goes on into space for a while. Only what is solid on the map's own levels stops one.
+- **Spread over an opening.** Every line keeps its place in the stream: as far from the middle of a tile as where it started (at most
+  0.36 tile), on the side it comes from. So they fill a hole from side to side and from floor to ceiling, not one point of it
+  (`AirFieldTests` counts them). The finished line is smoothed.
 - **Vents and scrubbers** (protocol version 7). A floor device moving air is a source of its own, with its own budget (**Max
   per vent**, default 37) and its own scale (a working scrubber moves 1 to 5 kPa a cycle, a vent refilling a vacuum tens):
-  out of the grate the streams are born on it, rise a little and spread over the floor in all directions (bent by the room's
-  flow), slowing and fading within 0.8 to 2.2 tiles; into it they are born in the air around it (in the same room, open floor
-  all the way), drawn to the point of the grate nearest to where they start, faster as they near it, and go down through the
-  floor. Weak ones stay visible (a fifth of an opacity at least). The debug view rings a device with four arrows, green
-  outward, blue inward.
-- **The budget.** At most **Max streams** (default 880) live, at most **Max per hole** (126) on one hole. The holes within
-  **Spawn distance** (20 tiles) of the camera whose area is in the camera's frustum share it in proportion to their strength
-  (what a capped hole leaves goes to the others); a hole keeps a share of its budget by its strength (a draft under 30 kPa
-  fewer, at least a fifth) and fills it over about a second. Nothing spawns for a hole out of view or far away, nor from a flow
-  cell past the spawn distance; living streams finish their lives.
-- **A stream.** Born at a random point of a flow cell of its hole (stronger cells more often), near the floor more often than
-  near the ceiling; its path is traced once through the field (the four nearest cells' directions blended) toward the point of
-  its hole's face nearest to where it starts (kept 0.12 tile off the face's edges, jittered by as much; a floor hole's point is
-  drawn a little toward the middle), pulled harder toward it as it nears it, around corners by the cells' own directions, then
-  on through the face and out, speeding up, for 0.9 to 1.5 tiles through a wall and 0.6 to 1 through a floor or a ceiling. A piece of the path (0.6 to 2.8 tiles, longer in a stronger
-  flow) slides along it at 0.3 + 0.42 x sqrt(kPa) tiles a second (tg's push force grows with the square root of the difference).
-  It lives 1.6 to 3 seconds: transparent when born, fading in over 0.45 s, semi-transparent in the middle of its life (more
-  opaque and wider in a stronger flow), fading out over 0.6 s and when its head runs out of path; thinner and fainter at both
-  ends of the piece.
-- **Drawing.** One mesh rebuilt every frame: each stream a camera-facing ribbon of 12 segments (vertex colour and alpha, a soft
-  edge across), unshaded, no depth write, lit by the light grid with a little glow of its own, darker over a light background
-  (it reads the screen behind it: a white haze over space, a grey streak over the near-white floors, where white was not seen).
-  Its colour is white, or, when the cell it starts in shows a gas haze (2.16), the haze's colour made more vivid (purple in
-  plasma). The culling box is the ribbons' own each frame. (The first build's taper made the last vertex of every ribbon NaN,
-  sin(pi) being a hair below 0, so the mesh's box was a point at the origin and the streams vanished whenever the origin was out
-  of view, 2026-10-14.)
-- **Debug.** Solid flat arrows on each flow cell, drawn over everything (bigger in a stronger flow; teal, amber where the
-  difference is above 16.7 kPa, tg's push threshold for a human: pressure_resistance 25), diamonds where the air goes through a
-  floor or a ceiling, and the holes' faces as see-through red squares. (The first arrows were 1-pixel lines under the floor's
-  surface that the owner could not see, 2026-10-14.) `ANOMALY_AIRFLOW=0` starts with the streams off, `ANOMALY_AIRFLOW_DEBUG=1` with
-  the arrows on, over the saved settings.
+  out of the grate the streams spread over the floor, slowing and fading within 0.8 to 2.2 tiles; into it they are drawn from the
+  air around it, faster as they near it. The debug view rings a device with four arrows, green outward, blue inward.
+- **The budget.** At most **Max streams** (default 880) live. The cells with a wind within **Spawn distance** (20 tiles) of the
+  camera and in its view share it by their strength. A wind that has just begun is filled up faster.
+- **A stream.** A ribbon of 16 segments that slides along its line, faster in a stronger wind, fading in and out at both ends and with
+  its age. A few are clear and many faint, side by side; what one sees end-on fades out. The shader draws three thin threads winding round each other in a faint haze. Its colour is white, or that of the gas haze (2.16)
+  in the cell it starts in. All ribbons are one mesh, rebuilt every frame.
+- **Debug.** Solid flat arrows on each flow cell the way its wind goes, drawn over everything (bigger in a stronger flow; teal, amber where
+  the difference is above 16.7 kPa, tg's push threshold for a human). `ANOMALY_AIRFLOW=0` starts with the streams off,
+  `ANOMALY_AIRFLOW_DEBUG=1` with the arrows on, over the saved settings.
 - **Settings.** Saved in the options file with the dev menu's others (2.17: `dev.airflow`, `dev.airflow_max_streams`,
-  `dev.airflow_max_per_hole`, `dev.airflow_max_per_vent`, `dev.airflow_spawn_distance`, `dev.airflow_debug`).
-
-Checked on the real server (2026-10-14, `--room 24 --airflow-radius 40`, `--view` free camera, `breach 4 16`): the streams curve
-across the floor into the breach and out into space, a second hole shares the budget, a drained room keeps faint drafts, and in a
-plasma room the streams are purple.
+  `dev.airflow_max_per_vent`, `dev.airflow_spawn_distance`, `dev.airflow_debug`).
 
 ### 2.20 Sound playback (M4b audio slice 3; DV36 to DV39)
 

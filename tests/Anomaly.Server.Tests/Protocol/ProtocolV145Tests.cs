@@ -184,7 +184,7 @@ public class ProtocolV145Tests
     public void AirSoundsAndGasReportsReachOutThere()
     {
         var air = new AirflowUpdate();
-        air.Runs.Add(new AirflowRun(-3, 4000, 900, [Airflow.Pack(AirflowDir.East, 3), Airflow.Unchanged, Airflow.Clear]));
+        air.Runs.Add(new AirflowRun(-3, 4000, 900, [Airflow.Pack(1f, 0f, 0f, 3), Airflow.Unchanged, Airflow.Clear]));
         air.Vents.Add(new AirflowVent(260, -12, 900, AirflowVents.Pack(AirflowVentKind.Out, 2)));
         Assert.True(Codec.TryDecode(Codec.Encode(air), out AirflowUpdate airBack, out ProtocolError error), error.ToString());
         Assert.Equal((-3, 4000, 900), (airBack.Runs[0].X0, airBack.Runs[0].Y, airBack.Runs[0].Z));

@@ -178,9 +178,10 @@ public class WindowAxeGameplayTests
         Assert.NotNull(grille);
         Put(w, me, HoleX + 1, HoleY);
         // The engineer wears magboots with the mag-pulse on (the M4c suit test puts them on by hand): without them the wind through
-        // the hole pushes him off the window (living.dm:1113 experience_pressure_difference) and interrupts every do_after.
+        // the hole pushes him off the window (living.dm:1113 experience_pressure_difference) and interrupts every do_after. The room is all but empty for half a minute.
         using (w.World.Enter())
         {
+            ADD_TRAIT(me, Defines.TRAIT_GODMODE, "test");
             if (me.shoes != null)
                 qdel(me.shoes);
             var boots = Dm.@new<obj_item_clothing_shoes_magboots>(me.loc);
@@ -224,7 +225,7 @@ public class WindowAxeGameplayTests
         for (int t = 0; t < 25 * Second; t++)
         {
             w.Run(1);
-            westFlows = Math.Max(westFlows, replica.AirflowCells.Count(c => c.X >= HoleX && c.X <= 141 && c.Y >= 183 && c.Y <= 185 && Airflow.DirOf(c.Cell) == AirflowDir.West));
+            westFlows = Math.Max(westFlows, replica.AirflowCells.Count(c => c.X >= HoleX && c.X <= 141 && c.Y >= 183 && c.Y <= 185 && Airflow.WayOf(c.Cell).X < -0.5f));
         }
         float vented = Kpa(w, RoomX, RoomY);
         _output.WriteLine($"25 s after the hit: {vented:0.0} kPa, most westward airflow cells {westFlows}, wind heard {Plays(SpaceWind, brokeAt).Count} times; the neighbour now {RootState(replica, neighbour)}");

@@ -1,4 +1,5 @@
 using Anomaly.Core.DmShim;
+using Anomaly.Core.Tg;
 using Anomaly.Protocol;
 using Anomaly.Server.Replication;
 using Anomaly.Server.Tests.Server;
@@ -12,7 +13,11 @@ namespace Anomaly.Server.Tests.M4b;
 /// </summary>
 public class AirflowTests
 {
-    private const int West = 8, North = 1, Down = 32;
+    private static readonly (float X, float Y, float Z) West = (-1, 0, 0), North = (0, 1, 0), Down = (0, 0, -1);
+
+    private static ushort Flow((float X, float Y, float Z) way, int level) => Airflow.Pack(way.X, way.Y, way.Z, level);
+
+    private static AirWind Wind((float X, float Y, float Z) way, float kpa) => new(way.X * kpa, way.Y * kpa, way.Z * kpa);
 
     [Fact]
     public void TheVersionHasTheFloorDevices() => Assert.True(ProtocolVersion.Current >= 7); // version 7: the floor devices
@@ -27,24 +32,38 @@ public class AirflowTests
         for (int level = 1; level <= Airflow.MaxLevel; level++)
             Assert.Equal(level, Airflow.LevelOfKpa(Airflow.KpaOf(level)));
         Assert.InRange(Airflow.KpaOf(Airflow.MaxLevel), 150f, 250f);
-        byte cell = Airflow.Pack(AirflowDir.West, 17);
-        Assert.Equal(AirflowDir.West, Airflow.DirOf(cell));
-        Assert.Equal(17, Airflow.LevelOf(cell));
-        Assert.True(Airflow.IsFlow(cell));
         Assert.True(Airflow.IsFlow(Airflow.Clear));
         Assert.False(Airflow.IsFlow(Airflow.Unchanged));
-        Assert.False(Airflow.IsFlow(7 << 5 | 3)); // direction 7 does not exist
-        Assert.False(Airflow.IsFlow(1 << 5)); // a direction with level 0
-        Assert.Equal(AirflowDir.Down, Airflow.DirOfByond(Down));
-        Assert.Equal(AirflowDir.None, Airflow.DirOfByond(5)); // a diagonal
+        Assert.False(Airflow.IsFlow(3)); // a level without a slope
+        Assert.False(Airflow.IsFlow(8 << 5)); // a slope without a level
+        Assert.False(Airflow.IsFlow(5 << 9 | 15 << 5 | 3)); // straight up, with a bearing
+    }
+
+    [Fact]
+    public void AFlowGoesAnyWay()
+    {
+        for (int bearing = 0; bearing < 360; bearing += 7)
+            for (int slope = -90; slope <= 90; slope += 15)
+            {
+                (float up, float along) = MathF.SinCos(slope * MathF.PI / 180);
+                (float x, float y) = MathF.SinCos(bearing * MathF.PI / 180);
+                ushort cell = Airflow.Pack(x * along * 3, y * along * 3, up * 3, 17); // of any length
+                Assert.True(Airflow.IsFlow(cell));
+                Assert.Equal(17, Airflow.LevelOf(cell));
+                (float X, float Y, float Z) way = Airflow.WayOf(cell);
+                Assert.True(way.X * x * along + way.Y * y * along + way.Z * up > 0.99f, $"{bearing}, {slope}: {way}");
+            }
+        Assert.Equal(1f, Airflow.WayOf(Flow(North, 1)).Y, 3);
+        Assert.Equal(2, Airflow.TurnBetween(Airflow.Pack(-0.05f, 1, 0, 5), Airflow.Pack(0.05f, 1, 0, 9))); // across north
+        Assert.True(Airflow.TurnBetween(Flow(West, 5), Flow(Down, 5)) >= AirflowFeed.TurnHysteresis);
     }
 
     [Fact]
     public void AnUpdateRoundTripsAndABadOneIsRefused()
     {
         var update = new AirflowUpdate();
-        update.Runs.Add(new AirflowRun(3, 7, 1, new[] { Airflow.Pack(AirflowDir.West, 20), Airflow.Unchanged, Airflow.Clear }));
-        update.Runs.Add(new AirflowRun(255, 255, 16, new[] { Airflow.Pack(AirflowDir.Down, 1) }));
+        update.Runs.Add(new AirflowRun(3, 7, 1, new[] { Flow(West, 20), Airflow.Unchanged, Airflow.Clear }));
+        update.Runs.Add(new AirflowRun(255, 255, 16, new[] { Flow(Down, 1) }));
         byte[] bytes = Codec.Encode(update);
         Assert.Equal((byte)MessageId.Airflow, bytes[0]);
         Assert.True(Codec.TryDecode(bytes, out AirflowUpdate back, out _));
@@ -52,17 +71,17 @@ public class AirflowTests
         Assert.Equal(update.Runs[0].Cells, back.Runs[0].Cells);
         Assert.Equal((255, 255, 16), (back.Runs[1].X0, back.Runs[1].Y, back.Runs[1].Z));
         Assert.Equal(bytes, Codec.Encode(back));
-        // 1 id + 1 run count + per run z, y, x0, count and one byte per cell + 1 vent count (none)
-        Assert.Equal(1 + 1 + (4 + 3) + (4 + 1) + 1, bytes.Length);
+        // 1 id + 1 run count + per run z, y, x0, count and two bytes per cell + 1 vent count (none)
+        Assert.Equal(1 + 1 + (4 + 6) + (4 + 2) + 1, bytes.Length);
 
         // a run past the last tile there may be, a level-0 direction, a truncated message, no cells
-        Assert.Throws<ProtocolException>(() => Codec.Encode(One(new AirflowRun(Limits.MaxTile - 1, 1, 1, new byte[3]))));
-        byte[] bad = Codec.Encode(One(new AirflowRun(1, 1, 1, new byte[] { Airflow.Clear })));
-        bad[^2] = 1 << 5; // the cell (the last byte is version 7's vent count)
+        Assert.Throws<ProtocolException>(() => Codec.Encode(One(new AirflowRun(Limits.MaxTile - 1, 1, 1, new ushort[3]))));
+        byte[] bad = Codec.Encode(One(new AirflowRun(1, 1, 1, new[] { Airflow.Clear })));
+        bad[^3] = 8 << 4; // the cell's low byte: a slope without a level (the last byte is version 7's vent count)
         Assert.False(Codec.TryDecode(bad, out AirflowUpdate _, out ProtocolError error));
         Assert.Equal(ProtocolError.BadValue, error);
         Assert.False(Codec.TryDecode(bytes.AsSpan(0, bytes.Length - 1), out AirflowUpdate _, out _));
-        Assert.Throws<ProtocolException>(() => Codec.Encode(One(new AirflowRun(1, 1, 1, Array.Empty<byte>()))));
+        Assert.Throws<ProtocolException>(() => Codec.Encode(One(new AirflowRun(1, 1, 1, Array.Empty<ushort>()))));
     }
 
     private static AirflowUpdate One(AirflowRun run)
@@ -84,9 +103,9 @@ public class AirflowTests
         replica.AirflowChanged += cells => changed.AddRange(cells);
 
         var update = new AirflowUpdate();
-        update.Runs.Add(new AirflowRun(2, 3, 1, new[] { Airflow.Pack(AirflowDir.West, 9), Airflow.Unchanged, Airflow.Pack(AirflowDir.North, 4) }));
+        update.Runs.Add(new AirflowRun(2, 3, 1, new[] { Flow(West, 9), Airflow.Unchanged, Flow(North, 4) }));
         replica.Apply(update);
-        Assert.Equal(Airflow.Pack(AirflowDir.West, 9), replica.AirflowAt(2, 3, 1));
+        Assert.Equal(Flow(West, 9), replica.AirflowAt(2, 3, 1));
         Assert.Equal(Airflow.Clear, replica.AirflowAt(3, 3, 1));
         Assert.Equal(2, replica.AirflowCount);
         Assert.Equal(new[] { (2, 3, 1), (4, 3, 1) }, changed);
@@ -106,13 +125,13 @@ public class AirflowTests
     }
 
     // The client's view of a feed's updates.
-    private static Dictionary<(int, int, int), byte> ApplyAll(Dictionary<(int, int, int), byte> client, AirflowUpdate update)
+    private static Dictionary<(int, int, int), ushort> ApplyAll(Dictionary<(int, int, int), ushort> client, AirflowUpdate update)
     {
         if (update == null) return client;
         foreach (AirflowRun run in update.Runs)
             for (int k = 0; k < run.Cells.Length; k++)
             {
-                byte cell = run.Cells[k];
+                ushort cell = run.Cells[k];
                 if (cell == Airflow.Unchanged) continue;
                 if (cell == Airflow.Clear) client.Remove((run.X0 + k, run.Y, run.Z));
                 else client[(run.X0 + k, run.Y, run.Z)] = cell;
@@ -125,14 +144,14 @@ public class AirflowTests
     {
         var feed = new AirflowFeed(radius: 5);
         var view = new AirflowView();
-        var client = new Dictionary<(int, int, int), byte>();
+        var client = new Dictionary<(int, int, int), ushort>();
         float kpa = Airflow.KpaOf(20);
 
         // a row of flow toward a hole at x = 1, one cell far away, one two levels up
-        for (int x = 2; x <= 6; x++) feed.Record(x, 10, 1, kpa, West);
-        feed.Record(30, 10, 1, kpa, West);
-        feed.Record(3, 10, 3, kpa, West);
-        feed.Record(4, 11, 1, 0.1f, North); // under level 1: no flow
+        for (int x = 2; x <= 6; x++) feed.Record(x, 10, 1, Wind(West, kpa));
+        feed.Record(30, 10, 1, Wind(West, kpa));
+        feed.Record(3, 10, 3, Wind(West, kpa));
+        feed.Record(4, 11, 1, Wind(North, 0.1f)); // under level 1: no flow
         feed.EndCycle();
         AirflowUpdate first = feed.Build(view, 4, 10, 1);
         ApplyAll(client, first);
@@ -143,31 +162,31 @@ public class AirflowTests
 
         // nothing new: no update; the same flow next cycle: no update either
         Assert.Null(feed.Build(view, 4, 10, 1));
-        for (int x = 2; x <= 6; x++) feed.Record(x, 10, 1, kpa, West);
-        feed.Record(30, 10, 1, kpa, West);
-        feed.Record(3, 10, 3, kpa, West);
+        for (int x = 2; x <= 6; x++) feed.Record(x, 10, 1, Wind(West, kpa));
+        feed.Record(30, 10, 1, Wind(West, kpa));
+        feed.Record(3, 10, 3, Wind(West, kpa));
         feed.EndCycle();
         Assert.Null(feed.Build(view, 4, 10, 1));
 
         // one level up is under the hysteresis, three is not; a direction change always counts; x = 6 ends
-        feed.Record(2, 10, 1, Airflow.KpaOf(21), West);
-        feed.Record(3, 10, 1, Airflow.KpaOf(23), West);
-        feed.Record(4, 10, 1, kpa, North);
-        feed.Record(5, 10, 1, kpa, West);
+        feed.Record(2, 10, 1, Wind(West, Airflow.KpaOf(21)));
+        feed.Record(3, 10, 1, Wind(West, Airflow.KpaOf(23)));
+        feed.Record(4, 10, 1, Wind(North, kpa));
+        feed.Record(5, 10, 1, Wind(West, kpa));
         feed.EndCycle();
         AirflowUpdate second = feed.Build(view, 4, 10, 1);
         ApplyAll(client, second);
-        Assert.Equal(Airflow.Pack(AirflowDir.West, 20), client[(2, 10, 1)]);
-        Assert.Equal(Airflow.Pack(AirflowDir.West, 23), client[(3, 10, 1)]);
-        Assert.Equal(Airflow.Pack(AirflowDir.North, 20), client[(4, 10, 1)]);
+        Assert.Equal(Flow(West, 20), client[(2, 10, 1)]);
+        Assert.Equal(Flow(West, 23), client[(3, 10, 1)]);
+        Assert.Equal(Flow(North, 20), client[(4, 10, 1)]);
         Assert.False(client.ContainsKey((6, 10, 1)));
         // x = 3, 4 and 6 changed, 5 did not: one run with an unchanged byte at 5
         AirflowRun gap = Assert.Single(second.Runs);
         Assert.Equal(3, gap.X0);
-        Assert.Equal(new[] { Airflow.Pack(AirflowDir.West, 23), Airflow.Pack(AirflowDir.North, 20), Airflow.Unchanged, Airflow.Clear }, gap.Cells);
+        Assert.Equal(new[] { Flow(West, 23), Flow(North, 20), Airflow.Unchanged, Airflow.Clear }, gap.Cells);
 
         // the player walks away: everything is cleared; no mob: likewise
-        feed.Record(2, 10, 1, kpa, West);
+        feed.Record(2, 10, 1, Wind(West, kpa));
         feed.EndCycle();
         ApplyAll(client, feed.Build(view, 40, 40, 1));
         Assert.Empty(client);
@@ -183,12 +202,12 @@ public class AirflowTests
     {
         var feed = new AirflowFeed(radius: 64);
         var view = new AirflowView();
-        var client = new Dictionary<(int, int, int), byte>();
+        var client = new Dictionary<(int, int, int), ushort>();
         int cells = 0;
         for (int y = 1; y <= 100; y++)
             for (int x = 1; x <= 100; x += 2) // every other cell: a run per two changes at most
             {
-                feed.Record(x, y, 1, 10f, West);
+                feed.Record(x, y, 1, Wind(West, 10f));
                 cells++;
             }
         feed.EndCycle();
@@ -221,15 +240,15 @@ public class AirflowTests
         // the rim wall nearest to Alice on the west side (the test room's rim is the map's edge: it opens to space)
         alice.Action(ActionKind.DevCommand, text: $"breach 1 {ay}");
         server.Tick(60);
-        var client = new Dictionary<(int, int, int), byte>();
+        var client = new Dictionary<(int, int, int), ushort>();
         foreach (byte[] bytes in alice.Messages(MessageId.Airflow))
         {
             Assert.True(Codec.TryDecode(bytes, out AirflowUpdate update, out ProtocolError error), error.ToString());
             ApplyAll(client, update);
         }
         Assert.True(server.Host.AirflowCells > 0, "SSair saw a flow");
-        Assert.True(client.TryGetValue((2, ay, 1), out byte byHole), "the cell by the hole flows");
-        Assert.Equal(AirflowDir.West, Airflow.DirOf(byHole));
+        Assert.True(client.TryGetValue((2, ay, 1), out ushort byHole), "the cell by the hole flows");
+        Assert.True(Airflow.WayOf(byHole).X < -0.9f, "it goes west: " + Airflow.WayOf(byHole));
         Assert.True(Airflow.KpaOf(Airflow.LevelOf(byHole)) > 5f, "a strong flow by the hole: " + Airflow.KpaOf(Airflow.LevelOf(byHole)));
         Assert.All(client.Keys, k => Assert.True(Math.Abs(k.Item1 - ax) <= ServerConfig.DefaultAirflowRadius && Math.Abs(k.Item2 - ay) <= ServerConfig.DefaultAirflowRadius));
     }
@@ -257,7 +276,7 @@ public class AirflowTests
     {
         var update = new AirflowUpdate();
         update.Vents.Add(new AirflowVent(5, 6, 1, AirflowVents.Pack(AirflowVentKind.Out, 12)));
-        update.Vents.Add(new AirflowVent(7, 6, 1, Airflow.Clear));
+        update.Vents.Add(new AirflowVent(7, 6, 1, (byte)Airflow.Clear));
         byte[] bytes = Codec.Encode(update);
         Assert.Equal(1 + 1 + 1 + 2 * 4, bytes.Length);
         Assert.True(Codec.TryDecode(bytes, out AirflowUpdate back, out _));

@@ -2105,6 +2105,12 @@ public partial class GameScene : Node3D
                     _consoleModel.AddLog(line);
             return;
         }
+        if (text.Type == AirFeelTextType)
+        {
+            if (!TakeAirFeel(text.Html))
+                _consoleModel.AddLog("airfeel " + text.Html);
+            return;
+        }
         if (TakeMobInfo(text))
             return; // D140: the dev menu's Player tab
         // the text inside the line in the interface language, where the language has it; what follows sees the line as it is shown

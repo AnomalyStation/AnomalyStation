@@ -28,7 +28,7 @@ public class SlideTests
         foreach ((int x, int y) in tiles)
         {
             var t = (turf_open)locate(x, y, 1);
-            (t.pressure_difference, t.pressure_direction) = (kpa, dir);
+            (t.pressure_difference, t.pressure_direction, t.airflow) = (kpa, dir, AirWind.Toward((int)dir, kpa));
             if (!Dm.@in(t, SSair.high_pressure_delta))
                 Dm.append(ref SSair.high_pressure_delta, t);
         }
@@ -227,6 +227,7 @@ public class SlideTests
                     Assert.True(last.Y > 3.1, $"it slides: {last.Y:0.00}");
                     gone = last.Y;
                     var on = (turf)thing.loc;
+                    Decompression.Of(world).Set(AirFeel.Default with { Seconds = 0 }); // (the pull alone moves it)
                     if (space)
                         Waiting.NoSleep(locate(on.x, on.y, 1).ChangeTurf(typeof(turf_open_space)));
                     Waiting.NoSleep(on.ChangeTurf(typeof(turf_open_openspace)));
@@ -258,6 +259,7 @@ public class SlideTests
     public void What_the_wind_blows_into_hyperspace_flies_back_in_an_arc_time_and_again(string what)
     {
         var r = new T2Room(4541);
+        r.In(() => Decompression.Of(r.World).Set(AirFeel.Default with { Seconds = 0 })); // (the test's wind alone blows)
         r.In(() => Waiting.NoSleep(((turf)locate(4, 8, 1)).ChangeTurf(typeof(turf_open_space_transit_west)))); // it throws things east
         atom_movable thing = what == "item" ? HandsTests.Item(r, 7, 8, "paper")
             : r.In(() => what == "locker" ? (atom_movable)Dm.@new<obj_structure_closet>(locate(7, 8, 1)) : Dm.@new<obj_structure_girder>(locate(7, 8, 1)));

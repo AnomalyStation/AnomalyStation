@@ -15,7 +15,6 @@ public sealed class DevMenuOptions
 {
     public bool Airflow { get; set; } = true;
     public int AirflowMaxStreams { get; set; } = 880;
-    public int AirflowMaxPerHole { get; set; } = 126;
     public int AirflowMaxPerVent { get; set; } = 37;
     public int AirflowSpawnDistance { get; set; } = 20;
     public bool AirflowDebug { get; set; }
@@ -104,7 +103,6 @@ public sealed class DevMenuOptions
         string B(bool v) => v ? "true" : "false";
         Line("airflow", B(Airflow));
         Line("airflow_max_streams", AirflowMaxStreams.ToString(c));
-        Line("airflow_max_per_hole", AirflowMaxPerHole.ToString(c));
         Line("airflow_max_per_vent", AirflowMaxPerVent.ToString(c));
         Line("airflow_spawn_distance", AirflowSpawnDistance.ToString(c));
         Line("airflow_debug", B(AirflowDebug));
@@ -163,7 +161,7 @@ public sealed class DevMenuOptions
         {
             case "airflow": return Bool(value, v => Airflow = v, out problem);
             case "airflow_max_streams": return Int(value, 0, 2000, v => AirflowMaxStreams = v, out problem);
-            case "airflow_max_per_hole": return Int(value, 1, 1000, v => AirflowMaxPerHole = v, out problem);
+            case "airflow_max_per_hole": return true; // gone: older files still have it
             case "airflow_max_per_vent": return Int(value, 1, 500, v => AirflowMaxPerVent = v, out problem);
             case "airflow_spawn_distance": return Int(value, 2, 64, v => AirflowSpawnDistance = v, out problem);
             case "airflow_debug": return Bool(value, v => AirflowDebug = v, out problem);

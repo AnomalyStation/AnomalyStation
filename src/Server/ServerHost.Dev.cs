@@ -57,6 +57,11 @@ public sealed partial class ServerHost
             s.Outbox.Enqueue(new ServerText(CostsTextType, Truncate(System.Net.WebUtility.HtmlEncode(Profiler.Costs()), Limits.MaxServerTextBytes))); // (asked again and again by the dev menu's tab)
             return;
         }
+        if (dev.Verb == DevVerb.AirFeel && dev.Ranges == null)
+        {
+            s.Outbox.Enqueue(new ServerText(AirFeelTextType, Decompression.Of(World).Feel.ToString())); // (as costs)
+            return;
+        }
         if (dev.Verb == DevVerb.MinimapMobs)
         {
             s.MinimapMobs = dev.Mode == "on"; // D315: a view of this session's, nothing in the world
@@ -78,6 +83,9 @@ public sealed partial class ServerHost
 
     /// <summary>The ServerText type of a <c>costs</c> answer (the dev menu's Physics tab takes it while it shows them, or the console).</summary>
     public const string CostsTextType = "dev_costs";
+
+    /// <summary>The ServerText type of the answer to <c>airfeel</c> without numbers: the five numbers as they are (for the sliders of the Physics tab, or the console).</summary>
+    public const string AirFeelTextType = "dev_airfeel";
 
     // D140: mobinfo, read only and asked twice a second by the dev menu: no admin log line. The answer is one ServerText of
     // the type above: "section<TAB>key<TAB>value" lines, the online players first (section "players", key "#id").
@@ -189,6 +197,10 @@ public sealed partial class ServerHost
             case DevVerb.SpeedScale:
                 _locomotion.SetSpeedScale(World, dev.Number); // the host's own seam (DevCommands.SpeedScale is the same call on the real one)
                 return string.Create(CultureInfo.InvariantCulture, $"capsule speed scale is now {dev.Number:0.###}");
+            case DevVerb.AirFeel:
+                if (dev.Ranges != null)
+                    Decompression.Of(World).Set(new AirFeel(dev.Ranges[0], dev.Ranges[1], dev.Ranges[2], dev.Ranges[3], dev.Ranges[4]));
+                return "seconds to empty a room, push on people, creatures, items, objects: " + Decompression.Of(World).Feel;
             case DevVerb.HandReach:
                 Reach.SetHand(World, dev.Number);
                 return string.Create(CultureInfo.InvariantCulture, $"a hand now reaches {dev.Number:0.##} m from the eye");

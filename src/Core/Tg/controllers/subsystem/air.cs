@@ -310,6 +310,11 @@ public partial class datum_controller_subsystem_air : datum_controller_subsystem
                 add_to_active(currT);
             else if (Dm.eq(goal, KILL_EXCITED))
                 add_to_active(currT, TRUE);
+            else if (!Dm.truthy(init) && currT is turf_open_space)
+                // DEVIATION(DV2053): a hole to space wakes the air around it; tg's lets a room under a new hole in its roof sleep on
+                foreach (turf_open near in Dm.each<turf_open>(currT.atmos_adjacent_turfs))
+                    if (near is not turf_open_space)
+                        add_to_active(near);
 
             if (Dm.truthy(init))
                 CHECK_TICK();
@@ -477,6 +482,7 @@ public partial class datum_controller_subsystem_air : datum_controller_subsystem
                 T.high_pressure_movements();
             }
             T.pressure_difference = 0;
+            T.airflow = default; // DEVIATION(DV2054)
             ChargeTick(AtmosTickCost.HighPressureTurf); // DEVIATION(DV33)
             if (Dm.truthy((world.tick_usage > datum_controller_master.current_ticklimit || !Dm.eq(this.state, SS_RUNNING)) ? pause() : 0)) // MC_TICK_CHECK (__DEFINES/MC.dm:6), inline (rules 11.3)
                 return;
@@ -504,10 +510,13 @@ public partial class datum_controller_subsystem_air : datum_controller_subsystem
             currentrun.len--;
             if (T != null)
                 await T.process_cell(fire_count);
-            ChargeTick(AtmosTickCost.ActiveTurf); // DEVIATION(DV33)
+            ChargeTick(T is { airflow_rush: true } ? AtmosTickCost.RushingTurf : AtmosTickCost.ActiveTurf); // DEVIATION(DV33)
             if (Dm.truthy((world.tick_usage > datum_controller_master.current_ticklimit || !Dm.eq(this.state, SS_RUNNING)) ? pause() : 0)) // MC_TICK_CHECK (__DEFINES/MC.dm:6), inline (rules 11.3)
                 return;
         }
+        Decompression breaches = Decompression.Of(World.Current); // DEVIATION(DV2053)
+        breaches.Pass(World.Current);
+        ChargeTick(breaches.Count * AtmosTickCost.RushFlow);
     }
 
     // tg: code/controllers/subsystem/air.dm:385

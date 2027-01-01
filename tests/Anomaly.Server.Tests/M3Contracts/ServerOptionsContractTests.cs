@@ -39,6 +39,19 @@ public class ServerOptionsContractTests
         Assert.DoesNotContain("handreach", CommandLog.For(new ServerConfig()).ToText());
     }
 
+    [Fact]
+    public void TheAirsNumbersAreSettingsAndAReplayKeepsThem()
+    {
+        Assert.Equal(AirFeel.Default, Parse(new[] { "--ticks", "1" }, null, out _).AirFeel);
+        Assert.Equal(new AirFeel(25f, 1f, 0.5f, 2f, 1f), Parse(new[] { "--ticks", "1", "--air-push-items", "2" }, "BREACH_SECONDS 25\nAIR_PUSH_CREATURES 0.5\n", out _).AirFeel);
+        Assert.Null(Parse(new[] { "--ticks", "1", "--breach-seconds", "0.5" }, null, out string error));
+        Assert.Contains("--breach-seconds", error);
+        Assert.Null(Parse(new[] { "--ticks", "1", "--air-push-people", "6" }, null, out _));
+        var feel = new AirFeel(0f, 1f, 0.3f, 2.5f, 0f);
+        Assert.Equal(feel, CommandLog.Parse(CommandLog.For(new ServerConfig { AirFeel = feel }).ToText(), out error).ReplayConfig().AirFeel);
+        Assert.DoesNotContain("airfeel", CommandLog.For(new ServerConfig()).ToText());
+    }
+
     // DV961, DV962: BOIL_RULE and BOIL_VESSEL lines replace the built-in boil table; the shipped config lists the built-in entries
     [Fact]
     public void TheShippedConfigsBoilLinesAreTheBuiltInTable()

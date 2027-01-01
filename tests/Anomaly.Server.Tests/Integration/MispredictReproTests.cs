@@ -42,6 +42,7 @@ public class MispredictReproTests(ITestOutputHelper output)
         Do(w, () =>
         {
             ADD_TRAIT(me, TRAIT_GODMODE, "test");
+            Decompression.Of(w.World).Set(AirFeel.Default with { Seconds = 0 }); // (rooms with air stand open to space here: no rush, only the body's own ways)
             Waiting.NoSleep(me.forceMove(locate(x, y, 1)));
         });
         p.Yaw = 0;

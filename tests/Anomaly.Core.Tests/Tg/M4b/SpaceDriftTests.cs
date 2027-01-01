@@ -136,6 +136,7 @@ public class SpaceDriftTests
             if (lattice)
                 Dm.@new<obj_structure_lattice>(locate(9, 8, 1));
         });
+        Airless(r);
         var bob = r.Join(4, 8, "bob");
         r.In(() => ADD_TRAIT(bob, TRAIT_GODMODE, "test"));
         for (int landing = 0; landing < 3; landing++)

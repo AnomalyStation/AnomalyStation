@@ -332,6 +332,7 @@ public static class ProtocolVersion
     /// whether the gun's shots fly through glass, for the shots of held guns that start at the gun.
     /// Version 145 (docs/ai/specs/protocol.md section 149; MessagesV145.cs): open space. Levels may go on past the 255 x 255 tiles that are stored whole, below zero too; of what
     /// lies there <see cref="MapGrid"/> has only the blocks of 16 x 16 tiles in which something is not plain space. A tile without a tile is no longer told as 0, 0.
+    /// Version 146 (docs/ai/specs/protocol.md section 150; no new messages): the air flow of a cell (<see cref="Airflow"/>) goes any way, not one of six, in two bytes.
     /// Version 147 (docs/ai/specs/protocol.md section 151; MessagesV147.cs): the dev menu's drawing of the blocks the server keeps, <see cref="ActionKind.DevBlockProbe"/> and
     /// <see cref="DevBlockReport"/>.
     public const ushort Current = 147;

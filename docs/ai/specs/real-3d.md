@@ -568,12 +568,13 @@ the owner did not change. All of them can still be changed.
 | 8 | Do levels still count for one who flies? | No: admins' flight, jetpacks, weightless people, wind, ghosts and the AI's eye go in any direction like a free camera, a singularity pulls through the levels, a push off a wall sends one where the camera looks, and Page Up and Page Down go (stage 6) |
 | 9 | May a crate be pushed onto a chair's tile? | No: things stop at furniture, also at what people walk through (built with stage 5) |
 | 10 | Are floors and ceilings something to push off from without gravity? | Yes, whoever touches one kicks off it (2026-12-31); it is still nothing to hold on to |
+| 11 | How does a hull breach work? | A hole of one tile empties a room of 14 x 14 m in about 10 seconds and throws out who and what is near it; the time and the push on people, creatures, items and other things are settings (2026-12-31, DV2053 to DV2055). The wind goes straight to the hole, not along the tiles |
 
 Still open (asked on 2026-12-30):
 
 - Without gravity a wall within reach holds whoever fires, as in tg. Shall a shot push one in a narrow corridor too?
 - The hand's reach is 2 m by default. 2.3 m is recommended: nearly everything on the four straight tiles comes into reach then.
-- Shall the wind carry people out into space through a hole in the roof? It is only drawn there.
+- Flying out through a hole in the outer roof or in the lowest floor waits for endless space: there is nowhere to go beyond the map's levels. The pull toward such a hole works.
 
 **What 2 m costs.** A table is 2 m deep, so the wall behind it is about 2.3 m from the eye of a person who stands at the table.
 With 2 m of reach 301 of MetaStation's 1,267 wall devices (alarms, buttons, power controllers, intercoms) and 212 of MetaStation

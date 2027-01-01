@@ -694,7 +694,7 @@ map size needed) and at the pass's end publishes the cycle (its version moves on
 each tick, after the Deltas and the joins, `ServerHost.SendAirflow` builds every joined session's update (`AirflowFeed.Build`)
 from the session's `AirflowView` (what that client has): the published cells within `AIRFLOW_RADIUS` tiles (default 20, 0 turns
 the feed off; `--airflow-radius`) of the session's mob's turf and one level above and below; a cell goes out when it starts, ends,
-turns, or its level moved by 2 steps or more (`LevelHysteresis`, about half again); a cell the session had that left the square or
+turns by 8 degrees (`TurnHysteresis`), or its level moved by 2 steps or more (`LevelHysteresis`, about half again); a cell the session had that left the square or
 ended is cleared. Nothing is built for a session while neither the version nor the session's tile changed. One update takes at
 most `MaxChangesPerUpdate` (2048) changes, the nearest first, and the rest the next tick. The feed reads no world state but what
 the seam hands it and the mob's `loc` chain; it costs nothing while no air moves. Not created in a replay, with no replicator, or

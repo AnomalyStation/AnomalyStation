@@ -127,7 +127,6 @@ public partial class GameScene
     {
         _airflowLayer.Enabled = dev.Airflow;
         _airflowLayer.MaxStreams = dev.AirflowMaxStreams;
-        _airflowLayer.MaxPerHole = dev.AirflowMaxPerHole;
         _airflowLayer.MaxPerVent = dev.AirflowMaxPerVent;
         _airflowLayer.SpawnDistance = dev.AirflowSpawnDistance;
         _airflowLayer.ShowDebug = dev.AirflowDebug;
@@ -177,7 +176,6 @@ public partial class GameScene
         DevMenuOptions dev = _options.Dev.Clone();
         dev.Airflow = _airflowLayer.Enabled;
         dev.AirflowMaxStreams = _airflowLayer.MaxStreams;
-        dev.AirflowMaxPerHole = _airflowLayer.MaxPerHole;
         dev.AirflowMaxPerVent = _airflowLayer.MaxPerVent;
         dev.AirflowSpawnDistance = _airflowLayer.SpawnDistance;
         dev.AirflowDebug = _airflowLayer.ShowDebug;
@@ -529,9 +527,6 @@ public partial class GameScene
             int total = air.MaxStreams;
             if (ImGui.SliderInt("Max streams", ref total, 0, 2000))
                 air.MaxStreams = total;
-            int perHole = air.MaxPerHole;
-            if (ImGui.SliderInt("Max per hole", ref perHole, 1, 1000))
-                air.MaxPerHole = perHole;
             int perVent = air.MaxPerVent;
             if (ImGui.SliderInt("Max per vent", ref perVent, 1, 500))
                 air.MaxPerVent = perVent;
@@ -539,10 +534,10 @@ public partial class GameScene
             if (ImGui.SliderInt("Spawn distance", ref reach, 2, 64, "%d tiles"))
                 air.SpawnDistance = reach;
             bool debug = air.ShowDebug;
-            if (ImGui.Checkbox("Flow arrows, hole faces, vents (green out, blue in)", ref debug))
+            if (ImGui.Checkbox("Wind arrows, vents (green out, blue in)", ref debug))
                 air.ShowDebug = debug;
             ImGui.TextDisabled(string.Create(CultureInfo.InvariantCulture,
-                $"{air.FlowCellCount} cells flow, {air.VentCount} vents move air, {air.HoleCount} holes and vents ({air.ActiveHoles} near and in view), {air.StreamCount} streams"));
+                $"{air.FlowCellCount} tiles have a wind, {air.VentCount} vents move air, {air.StreamCount} streams"));
         }
     }
 

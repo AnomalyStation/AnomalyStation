@@ -24,8 +24,8 @@ public class AirflowSeamTests
         public Dictionary<(int, int), (float Kpa, int Dir)> Last = new();
         public int Ends;
 
-        public void Flow(turf_open turf, float difference, int direction) =>
-            Cycle[((int)Dm.num(turf.x), (int)Dm.num(turf.y))] = (difference, direction);
+        public void Flow(turf_open turf, AirWind wind) =>
+            Cycle[((int)Dm.num(turf.x), (int)Dm.num(turf.y))] = (wind.Strength, wind.Dir);
 
         public void Vent(turf_open turf, float kpa)
         {

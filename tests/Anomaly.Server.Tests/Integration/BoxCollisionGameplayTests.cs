@@ -52,6 +52,32 @@ public class BoxCollisionGameplayTests(ITestOutputHelper output)
         Assert.Equal(0, w.World.RuntimeErrorCount);
     }
 
+    // tg's try_to_crowbar: a firelock with a cold alarm opens to a crowbar and stays open while whoever holds it is beside it.
+    [Fact]
+    public void A_crowbar_holds_a_cold_firelock_open_for_who_stands_by_it()
+    {
+        (RealHeadlessWorld w, RealHeadlessWorld.Player p, mob_living me) = Scene(0, 10, 11, wall: 12);
+        using (w)
+        {
+            obj_machinery_door_firedoor firelock = In(w, () =>
+            {
+                var made = Dm.@new<obj_machinery_door_firedoor>(locate(10, 12, 1));
+                made.power_change();
+                Waiting.NoSleep(me.put_in_active_hand(Dm.@new<obj_item_crowbar>(me.loc)));
+                made.activate(FIRELOCK_ALARM_TYPE_COLD);
+                return made;
+            });
+            w.Run(30);
+            Assert.True(In(w, () => truthy(firelock.density)), "the alarm closes it");
+            Assert.True(p.Session.Click(firelock.dm_id, ClickButton.Left, ClickModifiers.None));
+            w.Run(40);
+            Assert.False(In(w, () => truthy(firelock.density)), "the crowbar opens it and it stays open");
+            In(w, () => Waiting.NoSleep(me.forceMove(locate(10, 7, 1))));
+            w.Run(60);
+            Assert.True(In(w, () => truthy(firelock.density)), "let go, it closes again");
+        }
+    }
+
     [Theory]
     [InlineData(0)]
     [InlineData(4)]

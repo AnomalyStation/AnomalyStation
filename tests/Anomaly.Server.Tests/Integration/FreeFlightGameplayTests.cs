@@ -48,10 +48,8 @@ public class FreeFlightGameplayTests
         {
             GlobalProcs.ADD_TRAIT(me, Defines.TRAIT_GODMODE, "test");
             // No decompression impulse: this scenario measures walking's inertia alone.
-            for (int x = 2; x < 24; x++)
-                for (int y = 2; y < 24; y++)
-                    if (locate(x, y, 1) is turf_open floor)
-                        floor.air = GlobalProcs.SSair.parse_gas_string(Defines.AIRLESS_ATMOS) as datum_gas_mixture;
+            foreach (turf_open floor in Dm.each<turf_open>(block(locate(1, 1, 1), locate(Dm.world.maxx, Dm.world.maxy, 1))))
+                floor.air = GlobalProcs.SSair.parse_gas_string(Defines.AIRLESS_ATMOS) as datum_gas_mixture;
             for (int x = 10; x <= 16; x++)
                 for (int y = 2; y <= 22; y++)
                     Waiting.NoSleep(locate(x, y, 1).ChangeTurf(typeof(turf_open_space)));

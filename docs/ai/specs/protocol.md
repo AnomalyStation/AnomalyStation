@@ -978,25 +978,25 @@ version checks of `CodecTests` and `CodecV2Tests`.
 
 ## 16. Version 6 (D141: the airflow streams)
 
-Version 6 adds one message; nothing else changes. Types: `src/Protocol/MessagesV6.cs` (`Airflow`, `AirflowDir`, `AirflowRun`,
+Version 6 adds one message; nothing else changes. Types: `src/Protocol/MessagesV6.cs` (`Airflow`, `AirflowRun`,
 `AirflowUpdate`), codec `Codec.V6.cs`, caps in `Limits.cs` (`MaxAirflowRuns` 2048, `MaxAirflowRunCells` 255, `MaxAirflowCells`
-4096, `MaxAirflowBytes` 14,339).
+4096).
 
 ```
 Airflow (server to client, State channel): [u8 id = 13] [count <= 2048 runs]
-  { [varuint z 1..80] [u8 y 1..255] [u8 x0 1..255] [count 1..255] { [u8 cell] }* }*
-[cell] = 0 (no flow) | 0xFF (unchanged) | dir << 5 | level     dir 1..6 north, south, east, west, up, down; level 1..31
+  { [varuint z 1..80] [u8 y 1..255] [u8 x0 1..255] [count 1..255] { [u16 cell] }* }*
+[cell] = 0 (no flow) | 0xFFFF (unchanged) | bearing << 9 | slope << 5 | level     (one byte with one of six directions before version 146, section 150)
 ```
 
-A cell's flow is tg's `pressure_difference` (kPa) toward tg's `pressure_direction` in the last SSair cycle, as a level on a log
+A cell's flow is its wind (kPa) in the last SSair cycle, as a level on a log
 scale: level 1 is 0.5 kPa, 3.5 levels a doubling, level 31 about 190 kPa (`Airflow.LevelOfKpa`, `KpaOf`); below 0.5 kPa is no flow.
-A run covers consecutive cells of one row, x0 + count - 1 <= 255; inside it an unchanged byte skips a cell (the sender lets up to
+A run covers consecutive cells of one row, x0 + count - 1 <= 255; inside it an unchanged cell is skipped (the sender lets up to
 3 of them join two changes into one run, cheaper than a run's header). The message goes after the tick's Delta and after the
 MapGrid of a session that joined in the tick, so its cells are always on the client's map; the client starts with no flow and a
 MapGrid drops it all. A run outside the map is a protocol error (`ReplicaWorld.Apply` throws, the client disconnects). The replica
 keeps the flow (`AirflowAt`, `AirflowCells`, `AirflowCount`) and raises `AirflowChanged` with the cells each update touched.
 
-Sizes: a run costs 4 or 5 bytes and a byte a cell. A breach of a 14 x 14 room sends about 100 to 200 cells once (a few hundred
+Sizes: a run costs 4 or 5 bytes and two bytes a cell. A breach of a 14 x 14 room sends about 100 to 200 cells once (a few hundred
 bytes), then only the cells whose level moved by two steps or whose direction changed, twice a second at most (an SSair cycle);
 nothing while no air moves within the player's square.
 
@@ -1007,7 +1007,7 @@ After the runs, the Airflow message lists the floor devices whose air movement c
 room into it, the level on the same scale (the pressure the gas moved in one SSair cycle makes in the cell's air; several
 devices on one cell add up, signed). tg's vent pumps (releasing or siphoning), scrubbers (scrubbing or siphoning), air
 injectors and passive vents report what they move (`AirflowSeam.Vent`, before the gas is merged). The replica keeps them
-(`AirflowVentAt`, `AirflowVentCells`) and `AirflowChanged` names their cells too. Cap `MaxAirflowBytes` 16,389 with the vents.
+(`AirflowVentAt`, `AirflowVentCells`) and `AirflowChanged` names their cells too. Cap `MaxAirflowBytes` 20,485 with the vents.
 
 ### 16.1 Tests
 
@@ -4514,9 +4514,16 @@ many bytes as before, and every value has one form only; another one is malforme
 
 Tests: `Protocol/ProtocolV145Tests`, `Replication/OpenSpaceReplicationTests`; Core `Motion/MapCellsTests`, `Space/OpenSpaceTests`.
 
+## 150. Version 146 (air that flows any way)
 
+No new messages. A cell of `Airflow` (section 16) is `[u16]` instead of `[u8]`: the wind of a tile is the sum of what flows through it (DV2054), so it goes any way, not to one of the six neighbours.
 
+- `[cell] = 0 (no flow) | 0xFFFF (unchanged) | bearing << 9 | slope << 5 | level`: level 1..31 as before; slope 1 (straight down) to 15 (straight up), 8 level, steps of 12.9 degrees; bearing 0..127 from north through
+  east, steps of 2.8 degrees, 0 for straight up or down. Anything else is malformed.
+- A cell goes out when its flow starts, ends, moved by two levels, or turned by three steps of the bearing (some 8 degrees) or a step of the slope (`Airflow.TurnBetween`, `AirflowFeed.TurnHysteresis`).
+- The tiles of space before a hole have a flow too: the jet that leaves it.
 
+Tests: `M4b/AirflowTests`.
 
 ## 151. Version 147 (the blocks the server keeps, for the dev menu)
 

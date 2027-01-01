@@ -360,7 +360,7 @@ public static class Limits
     public const int MaxAirflowVents = 512;
 
     /// <summary>The largest <see cref="AirflowUpdate"/> on the wire: the id, the run count, every run's header (z, y, x0, count) and the cells, then the vent count and every vent (z, y, x, byte).</summary>
-    public const int MaxAirflowBytes = 1 + 2 + MaxAirflowRuns * (3 + 2 * MaxByteTileBytes + 2) + MaxAirflowCells + 2 + MaxAirflowVents * (3 + 2 * MaxByteTileBytes + 1);
+    public const int MaxAirflowBytes = 1 + 2 + MaxAirflowRuns * (3 + 2 * MaxByteTileBytes + 2) + MaxAirflowCells * 2 + 2 + MaxAirflowVents * (3 + 2 * MaxByteTileBytes + 1);
 
     // ---- protocol version 9 (animate(), MessagesV9.cs) ----
 

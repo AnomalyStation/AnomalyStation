@@ -211,6 +211,7 @@ public class CeilingTests
     public void AToolThatBuildsNothingHitsTheLatticeThroughItsMeleeArmourAndCooldown()
     {
         var r = new T2Room();
+        r.In(() => Decompression.Of(r.World).Set(AirFeel.Default with { Seconds = 0 })); // (the rush up through the hole would have the player off their feet)
         var player = r.Join(8, 8, "hitter");
         r.In(() =>
         {
@@ -411,9 +412,9 @@ public class CeilingTests
     private sealed class CeilingFlow : IAirflowSink
     {
         public readonly List<(int X, int Y, int Direction)> Flows = new();
-        public void Flow(turf_open cell, float difference, int direction)
+        public void Flow(turf_open cell, AirWind wind)
         {
-            if (difference > 0) Flows.Add(((int)cell.x, (int)cell.y, direction));
+            if (wind.Strength > 0) Flows.Add(((int)cell.x, (int)cell.y, wind.Dir));
         }
         public void CycleEnd() { }
     }

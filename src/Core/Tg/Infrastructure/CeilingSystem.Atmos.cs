@@ -14,6 +14,9 @@ public sealed partial class CeilingSystem
     private datum_gas_mixture_immutable_space _vacuum;
     public bool IsExteriorOutlet(turf_open t) => t.pressure_direction == UP && _exposed.Contains(((int)t.x, (int)t.y, (int)t.z));
 
+    /// <summary>Whether a tile's air goes out into space through the missing roof over it.</summary>
+    internal bool IsOpenToSpace(int x, int y, int z) => _exposed.Contains((x, y, z)) && !At(x, y, z).Sealed;
+
     private void UpdateExposure(int x, int y, int z)
     {
         // D304: a planet has its own air above an open roof (tg's planetary_atmos turfs share with it), not space: neither a
@@ -35,7 +38,7 @@ public sealed partial class CeilingSystem
         _vacuum ??= Dm.@new<datum_gas_mixture_immutable_space>();
         foreach (var p in _exposed.OrderBy(p => p.Z).ThenBy(p => p.Y).ThenBy(p => p.X))
         {
-            if (MapView.TurfAt(_world, p.X, p.Y, p.Z) is not turf_open t || t.air == null || At(p.X, p.Y, p.Z).Sealed) continue;
+            if (MapView.TurfAt(_world, p.X, p.Y, p.Z) is not turf_open t || t.air == null || t.airflow_rush || At(p.X, p.Y, p.Z).Sealed) continue;
             float before = Dm.num(t.air.return_pressure());
             if (before <= 0) continue;
             t.air.archive();
@@ -45,6 +48,8 @@ public sealed partial class CeilingSystem
             _vacuum.garbage_collect();
             float difference = Math.Max(0, before - Dm.num(t.air.return_pressure()));
             if (difference <= 0) continue;
+            if (difference >= Decompression.Calm / 2)
+                Decompression.Of(_world).Leaks(t);
             SSair.add_to_active(t);
             t.excited_group?.reset_cooldowns();
             foreach (turf neighbor in Dm.each<turf>(t.atmos_adjacent_turfs)) SSair.add_to_active(neighbor);
@@ -55,6 +60,7 @@ public sealed partial class CeilingSystem
                 t.pressure_difference = difference;
                 t.pressure_direction = UP;
             }
+            t.airflow = t.airflow with { Z = t.airflow.Z + difference };
             t.update_visuals();
         }
     }

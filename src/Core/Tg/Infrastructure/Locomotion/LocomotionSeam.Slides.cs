@@ -119,7 +119,7 @@ public static partial class LocomotionSeam
 
         Flow flow = place.State.Flow;
         (double X, double Y, double Z) goal = flow.Goal;
-        bool goes = brakes ? place.StandsAt != 0 && flow.Tick != 0 : flow.Active && Length(to.X - goal.X, to.Y - goal.Y, to.Z - goal.Z) <= SameShare * Length(to.X, to.Y, to.Z);
+        bool goes = brakes ? place.StandsAt != 0 && flow.Tick != 0 : place.StandsAt == 0 && flow.Active && Length(to.X - goal.X, to.Y - goal.Y, to.Z - goal.Z) <= SameShare * Length(to.X, to.Y, to.Z);
         if (!goes)
             TurnTo(world, place, now, to, brakes, world.Tick - 1);
         flow = place.State.Flow;

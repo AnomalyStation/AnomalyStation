@@ -386,14 +386,6 @@ public static class DevCommands
             float x = Dm.num(t.x), y = Dm.num(t.y), z = Dm.num(t.z); // read before: the turf that replaces it is another object
             Waiting.Detach(t.ScrapeAway());
             turf now = locate(x, y, z) as turf;
-            // the dev tool's hole is a breach: the air around it is linked to it (above and below too) and woken at once, or a room at rest
-            // beside a floor scraped to space would not notice it (tg's NORMAL_TURF rebuild wakes nothing)
-            if (now is turf_open open)
-            {
-                open.immediate_calculate_adjacent_turfs();
-                foreach (turf near in Dm.each<turf>(open.atmos_adjacent_turfs))
-                    SSair.add_to_active(near);
-            }
             return Inv($"delete: {name} {where} scraped away{(now != null ? " (now " + NameOf(now) + ")" : "")}");
         }
         qdel(target);
@@ -1845,7 +1837,7 @@ public static class DevCommands
     /// <summary>
     /// M4b slice 1 (D134, the owner's dev breach): <c>breach</c> opens a turf to space. Every dense object on it that stops
     /// the air (a window, a door: <c>can_atmos_pass</c> other than <c>ATMOS_PASS_YES</c>) is deleted (tg's <c>qdel</c>), then the
-    /// turf becomes space through tg's <c>ChangeTurf(/turf/open/space)</c> (a wall or a floor alike); tg's LINDA then empties
+    /// turf becomes space through tg's <c>ChangeTurf</c> (a wall or a floor alike); tg's LINDA then empties
     /// the room into it, with the space wind.
     /// </summary>
     public static string Breach(turf target)
@@ -1867,7 +1859,8 @@ public static class DevCommands
         string was = Dm.str(target.name);
         string where = Inv($"({Dm.str(target.x)},{Dm.str(target.y)},{Dm.str(target.z)})"); // before the replaced turf leaves the map
         Breaches.Of(World.CurrentOrNull)[((int)target.x, (int)target.y, (int)target.z)] = (target.GetType(), gone);
-        Waiting.Detach(target.ChangeTurf(typeof(turf_open_space)));
+        // above another level the space is open downward too, as a hole made in the game leaves it there (the level's Baseturf)
+        Waiting.Detach(target.ChangeTurf(GET_TURF_BELOW(target) != null ? typeof(turf_open_space_openspace) : typeof(turf_open_space)));
         return Inv($"breach: {was} at {where} is space now ({removed} air-tight object(s) removed)");
     }
 

@@ -11,6 +11,9 @@ namespace Anomaly.Core.Tg;
 // client can foresee it. Here they are a speed that the body takes on and loses evenly (Motion.Flow), a knot of which is set a period before it acts, so that its client
 // predicts it exactly; the body's own wish is added, so it can lean against it. A weightless body with nothing to hold on to gets at least the speed of tg's drift, has no
 // drift beside the flow while it lasts, unless a jet gives it one (DV2046), and drifts on when it ends.
+// DEVIATION(DV2054): the wind goes any way, not along the tiles alone, and changes evenly from the middle of one tile to that of the next; what it carries has the speed of the wind
+// where it is now. DEVIATION(DV2055): the rush out of a breach (Decompression) takes everything along faster than tg's wind, and sweeps people off their feet near the hole.
+// DEVIATION(DV2061): it pulls for as long as it blows.
 
 public static partial class LocomotionSeam
 {
@@ -19,6 +22,18 @@ public static partial class LocomotionSeam
     /// at most a tile, at 100; four tiles a pass (8 tiles a second) let a strong wind outrun a running mob, a weaker one be walked against.
     /// </summary>
     public const float MaxWindProb = 400f;
+
+    /// <summary>The fastest (metres a second) that the rush of a breach carries a body, an item and anything else, and how fast an item and a thing go in it for each kPa that they feel.</summary>
+    public const double MostRushBody = 12, MostRushItem = 14, MostRushThing = 10, RushItem = 0.04, RushThing = 0.06;
+
+    /// <summary>How much more of the rush of a breach an item feels than what is heavier: it flies out from most of a room.</summary>
+    public const float ItemInRush = 3f;
+
+    /// <summary>tg's chance to be pushed (percent) from which on the rush of a breach sweeps somebody off their feet.</summary>
+    public const float SweptOffProb = 250f;
+
+    // Subunits a tick for a metre a second.
+    private const double MetrePace = MotionMath.SubunitsPerTile / 2.0 / 20;
 
     /// <summary>A gravity pull's pace before its own is measured (ticks a tile): the singularity's step every 1.5 s.</summary>
     public const int DefaultPullTicks = 30;
@@ -29,8 +44,9 @@ public static partial class LocomotionSeam
     // What the wind and a pull do to a body.
     internal sealed class Force
     {
-        // The wind's last push: its speed (subunits a tick) and the count of SSair's finished passes when it blew.
-        internal float WindSpeed;
+        // The wind's last push: how much of the wind's strength it feels, what is added to tg's chance to be pushed, the scale of its speed, and the count of SSair's finished passes
+        // when it blew.
+        internal float WindShare, WindMore, WindScale;
         internal long WindCycle;
 
         // The pull: what it goes out from, its speed (subunits a tick), the tick of its last step and the tick it ends.
@@ -39,14 +55,15 @@ public static partial class LocomotionSeam
         internal long PullTick, PullUntil;
 
         internal bool Acts(World world, Seam seam)
-            => WindSpeed > 0f && WindCycle >= seam.WindCycles - 1 && seam.Winds.Count > 0 || PullSpeed > 0f && world.Tick <= PullUntil;
+            => WindShare > 0f && WindCycle >= seam.WindCycles - 1 && seam.Winds.Count > 0 || PullSpeed > 0f && world.Tick <= PullUntil;
 
         internal void Hash(ref StateHasher h)
         {
-            if (WindSpeed == 0f && PullSpeed == 0f)
+            if (WindShare == 0f && PullSpeed == 0f)
                 return; // hashed only when set, as NoClip
             h.Add(0x5750);
-            h.Add(WindSpeed);
+            h.Add(WindShare);
+            h.Add(WindMore);
             h.Add(WindCycle);
             h.Add(PullBy);
             h.Add(PullSpeed);
@@ -62,21 +79,25 @@ public static partial class LocomotionSeam
     private static bool Cardinal(byte dir) => dir == MotionDir.North || dir == MotionDir.South || dir == MotionDir.East || dir == MotionDir.West;
 
     /// <summary>
-    /// SSair's pressure pass is about to push the movables on <paramref name="turf"/>: its wind joins the pass's. A cardinal one, or the one up or down through an opening between
-    /// two levels; what blows out of a hole in the roof carries nobody (DV179).
+    /// SSair's pressure pass is about to push the movables on <paramref name="turf"/>: its wind joins the pass's. What blows out of a hole in the roof carries nobody (DV179).
     /// </summary>
     public static void NoteWind(turf_open turf)
     {
         World world = World.CurrentOrNull;
         if (world == null || turf == null || !(turf.pressure_difference > 0))
             return;
-        byte dir = (byte)Dm.num(turf.pressure_direction);
-        if (dir == MotionDir.None)
-            dir = (byte)turf.airflow_vertical;
-        else if (!Cardinal(dir))
-            return;
-        if (dir != MotionDir.None)
-            Seam.Of(world).NextWinds[TileKey.Of((int)turf.x, (int)turf.y, (int)turf.z)] = (dir, turf.pressure_difference);
+        if (WindOf(turf) is { Strength: > 0 } wind)
+            Seam.Of(world).NextWinds[TileKey.Of((int)turf.x, (int)turf.y, (int)turf.z)] = wind;
+    }
+
+    /// <summary>The wind of a tile in this air pass: tg's strength, and the way that all its neighbours give it.</summary>
+    internal static AirWind WindOf(turf_open turf)
+    {
+        AirWind flow = turf.airflow;
+        if (flow.Strength is not (> 0 and var length)) // set by hand, with tg's direction alone
+            return (byte)(turf.airflow_vertical != 0 ? turf.airflow_vertical : (int)turf.pressure_direction) is not 0 and var dir ? AirWind.Toward(dir, turf.pressure_difference) : default;
+        float share = turf.pressure_difference / length;
+        return new AirWind(flow.X * share, flow.Y * share, flow.Z * share, flow.Rush);
     }
 
     /// <summary>SSair finished a pass over <c>high_pressure_delta</c>: its wind is the wind until the next pass ends.</summary>
@@ -96,25 +117,40 @@ public static partial class LocomotionSeam
     /// <summary>
     /// tg's wind pushes <paramref name="moving"/> toward <paramref name="direction"/> with <paramref name="moveProb"/> percent (its
     /// <c>move_prob</c>) on a tile of <paramref name="difference"/> kPa: true when the bridge carries it (a body, <see cref="TryBody"/>), which then
-    /// takes no tg step; the push holds through the next air pass. A thing goes a tile a pass at the most, as tg's step takes it, and an item nowhere by a wind up or down.
+    /// takes no tg step; the push holds through the next air pass. A thing goes a tile a pass at the most, as tg's step takes it, and an item nowhere by a wind up or down, but for
+    /// the rush of a breach.
     /// </summary>
     public static bool Blow(atom_movable moving, float direction, float difference, float moveProb)
     {
         byte dir = (byte)direction;
+        AirWind wind = moving.loc is turf_open { pressure_difference: > 0 } blown ? WindOf(blown) : default;
         bool upright = dir is MotionDir.Up or MotionDir.Down, body = moving is mob_living or obj_vehicle_sealed_mecha || moving is obj_vehicle_ridden { buckled_mobs: not null };
-        if (upright && !body && !(moving is obj and not obj_item && World.CurrentOrNull is World here && Seam.Of(here).Installed && IsLoose(here, moving)))
+        if (upright && !body && !(wind.Rush && moving is obj_item) && !(moving is obj and not obj_item && World.CurrentOrNull is World here && Seam.Of(here).Installed && IsLoose(here, moving)))
             return true;
         if (!upright && !Cardinal(dir) || !TryBody(moving, out _, out Seam seam, out Force force, out float scale))
             return upright;
         if (force == null || moving.loc is not turf on)
             return true;
         long key = TileKey.Of((int)on.x, (int)on.y, (int)on.z);
-        seam.Winds[key] = seam.NextWinds[key] = (dir, difference); // a push outside a pass (a test, an admin) blows its tile at once
-        float waitTicks = Math.Max(1f, Dm.num(SSair?.wait) / MotionMath.TickDeciseconds); // a tile a pass at 100
-        force.WindSpeed = Math.Clamp(moveProb, 0f, body ? MaxWindProb : 100f) / 100f / waitTicks * scale * MotionMath.SubunitsPerTile;
+        float strength = wind.Strength;
+        if (strength == 0) // a push outside a pass (a test, an admin)
+            (wind, strength) = (AirWind.Toward(dir, difference), difference);
+        seam.Winds[key] = seam.NextWinds[key] = wind; // it blows on its tile at once
+        (force.WindShare, force.WindMore, force.WindScale) = (difference / strength, moveProb - ChanceIn(moving, difference), scale);
         force.WindCycle = seam.WindCycles;
+        if (wind.Rush && moveProb >= SweptOffProb && moving is mob_living swept)
+            Waiting.NoSleep(swept.Knockdown(20));
         return true;
     }
+
+    // tg's chance (percent) that a wind of so many kPa pushes something.
+    private static float ChanceIn(atom_movable moving, float felt) => moving.pressure_resistance > 0 ? felt / moving.pressure_resistance * 75 - 25 : 100;
+
+    /// <summary>
+    /// Whether the rush of a breach takes <paramref name="moving"/> along however weak it gets. Not the structures and machines that tg's wind of a whole atmosphere leaves where they
+    /// are (a window, a canister, a water tank): nobody could put a window into a hole while air comes out of it.
+    /// </summary>
+    internal static bool GoesWithRush(atom_movable moving) => moving is mob or obj_item || ChanceIn(moving, ONE_ATMOSPHERE) > 25; // PROBABILITY_OFFSET
 
     /// <summary>
     /// A gravity pull (tg's <c>step_towards(<paramref name="moving"/>, <paramref name="center"/>)</c>) of a body or a thing: true when
@@ -254,8 +290,12 @@ public static partial class LocomotionSeam
     {
         // (one that leans over a tile that does not let it on is still on the one beside)
         (int tileX, int tileY) = body.loc is turf on ? ((int)on.x, (int)on.y) : (state.TileX, state.TileY);
-        (double x, double y, double z) = WindOn(seam, body, force, tileX, tileY, state.Z, least, out bool sure);
-        bool lifts = z > 0 && sure;
+        const int tile = MotionMath.SubunitsPerTile;
+        (double x, double y, double z) = WindOn(seam, body, force, Math.Clamp(state.X, tileX * tile - tile / 2, tileX * tile + tile / 2 - 1),
+            Math.Clamp(state.Y, tileY * tile - tile / 2, tileY * tile + tile / 2 - 1), state.Z, least, out bool sure, out bool rush);
+        if (rush)
+            (x, y, z) = BlownAhead(seam, body, force, in state, least) ?? (x, y, z);
+        bool lifts = sure && z > 0 && z * z > x * x + y * y && !(rush && IsTall(seam, state.TileX, state.TileY, state.Z));
         if (PullsTo(world, force) is { } centre)
         {
             double east = centre.x * MotionMath.SubunitsPerTile - state.X, north = centre.y * MotionMath.SubunitsPerTile - state.Y;
@@ -274,10 +314,51 @@ public static partial class LocomotionSeam
         return (x, y, hangs || lifts && seam.View.ShapeAt(state.TileX, state.TileY, state.Z + 1).Through ? Math.Max(z, hold) : 0);
     }
 
+    // What is set at a knot acts from the next one to the one after. In the rush of a breach a body gets past a hole in that time, so it takes on the mean of what blows on that part of
+    // its way; null where that leads out of the wind.
+    private static (double X, double Y, double Z)? BlownAhead(Seam seam, atom_movable body, Force force, in MotionState state, double least)
+    {
+        Flow flow = state.Flow;
+        (double x, double y, double z, int points) = (0, 0, 0, 0);
+        for (int ticks = Flow.Period / 2; ticks <= 2 * Flow.Period; ticks += Flow.Period / 2)
+        {
+            double turned = Math.Min(ticks, Flow.Period), on = ticks - turned;
+            double Way(double from, double to) => (from * turned + (to - from) * turned * turned / (2 * Flow.Period) + to * on) / Flow.Unit;
+            (double east, double north, double up) = WindOn(seam, body, force, state.X + (int)Way(flow.FromX, flow.ToX), state.Y + (int)Way(flow.FromY, flow.ToY), state.Z, least, out _, out bool rush);
+            if (!rush)
+                break;
+            if (ticks >= Flow.Period)
+                (x, y, z, points) = (x + east, y + north, z + up, points + 1);
+        }
+        return points > 0 ? (x / points, y / points, z / points) : null;
+    }
+
+    // Whether a tile is one of a room two or more levels high, and not under a mere hole: the rush of a breach up there takes along only what is light.
+    private static bool IsTall(Seam seam, int x, int y, int z)
+    {
+        int open = 0;
+        foreach ((int east, int north) in (ReadOnlySpan<(int, int)>)[(1, 0), (-1, 0), (0, 1), (0, -1)])
+            open += seam.View.ShapeAt(x + east, y + north, z + 1).Through ? 1 : 0;
+        return open > 1;
+    }
+
+    /// <summary>The speed (tiles a tick, up too) that the rush of a breach gives an item at a point (tiles); null where there is none, or too little to lift it.</summary>
+    internal static (double X, double Y, double Z)? RushOn(World world, atom_movable thing, Force force, double x, double y, int z)
+    {
+        const double tile = MotionMath.SubunitsPerTile;
+        Seam seam = Seam.Of(world);
+        (double east, double north, double up) = WindOn(seam, thing, force, MotionMath.Quantize((float)x), MotionMath.Quantize((float)y), z, 0, out _, out bool rush);
+        return rush && (east, north, up) != default ? (east / tile, north / tile, up / tile) : null;
+    }
+
     // The same for a thing with no body of its own, along its floor. What fills its tile goes by tg's `steps`, from tile to tile and across their corners.
     internal static (double X, double Y) SpeedOf(World world, Seam seam, atom_movable thing, Force force, int atX, int atY, int z, double least, bool steps)
     {
-        (double x, double y, _) = WindOn(seam, thing, force, MotionMath.TileOf(atX), MotionMath.TileOf(atY), z, least, out _);
+        (double x, double y, _) = WindOn(seam, thing, force, atX, atY, z, least, out _, out _);
+        if (steps && Math.Abs(x) >= Math.Abs(y))
+            y = 0;
+        else if (steps)
+            x = 0;
         if (PullsTo(world, force) is not { } centre)
             return (x, y);
         double speed = Math.Max(force.PullSpeed, least);
@@ -288,25 +369,64 @@ public static partial class LocomotionSeam
         return way > 0 ? (x + east / way * speed, y + north / way * speed) : (x, y);
     }
 
-    // The wind of a tile for what it blows on. `sure`: tg's chance to push it there is a whole one.
-    private static (double X, double Y, double Z) WindOn(Seam seam, atom_movable moving, Force force, int x, int y, int z, double least, out bool sure)
+    // The speed that the wind gives at a point (subunits) to what it blows on. `sure`: tg's chance to push it there is a whole one.
+    private static (double X, double Y, double Z) WindOn(Seam seam, atom_movable moving, Force force, int x, int y, int z, double least, out bool sure, out bool rush)
     {
-        sure = false;
-        if (!(force.WindSpeed > 0f) || force.WindCycle < seam.WindCycles - 1 || !seam.Winds.TryGetValue(TileKey.Of(x, y, z), out (byte Dir, float Difference) wind))
+        (sure, rush) = (false, false);
+        if (!(force.WindShare > 0f) || force.WindCycle < seam.WindCycles - 1)
             return default;
-        float chance = moving.pressure_resistance > 0 ? wind.Difference / moving.pressure_resistance * 75 - 25 : 100;
-        if (chance <= 25) // PROBABILITY_OFFSET
+        AirWind wind = WindAt(seam, x, y, z);
+        float strength = wind.Strength, felt = strength * force.WindShare, chance = ChanceIn(moving, felt) + force.WindMore;
+        if (wind.Rush && moving.pressure_resistance > 0) // DEVIATION(DV2061): under tg's threshold it falls evenly to nothing with the wind
+            chance = Math.Max(chance, felt / moving.pressure_resistance * 37.5f);
+        else if (chance <= 25) // PROBABILITY_OFFSET
             return default;
-        sure = chance >= 100;
-        double speed = Math.Max(force.WindSpeed, least);
-        return wind.Dir switch
+        if (strength == 0)
+            return default;
+        (sure, rush) = (chance >= 100, wind.Rush);
+        bool body = moving is mob_living or obj_vehicle_sealed_mecha || moving is obj_vehicle_ridden { buckled_mobs: not null };
+        double ticks = Math.Max(1f, Dm.num(SSair?.wait) / MotionMath.TickDeciseconds); // a tile a pass at 100
+        double Pace(double most) => Math.Min(chance, most) / 100 / ticks * force.WindScale * MotionMath.SubunitsPerTile;
+        double speed = !rush ? Pace(body ? MaxWindProb : 100)
+            : body ? Math.Min(Pace(double.PositiveInfinity), MostRushBody * MetrePace)
+            : moving is obj_item ? Math.Min(felt * RushItem, MostRushItem) * MetrePace
+            : Math.Min(felt * RushThing, MostRushThing) * MetrePace;
+        speed = Math.Max(speed, least) / strength;
+        return (wind.X * speed, wind.Y * speed, wind.Z * speed);
+    }
+
+    // The wind at a point (subunits): from the middle of its tile to that of the next it changes evenly, as far as there is wind on that. What comes down onto a floor turns there:
+    // else it would press down along the hull who goes out over the floor's edge. The rush of a breach leads to the middle of its tile where a wall or calm air is on one side, so
+    // that it takes one round the edge of a hole; between tiles of the same wind that cancels out.
+    private static AirWind WindAt(Seam seam, int x, int y, int z)
+    {
+        const int tile = MotionMath.SubunitsPerTile;
+        (int tileX, int tileY) = (MotionMath.TileOf(x), MotionMath.TileOf(y));
+        if (!seam.Winds.ContainsKey(TileKey.Of(tileX, tileY, z)))
+            return default;
+        (int offX, int offY) = (x - tileX * tile, y - tileY * tile);
+        (double east, double north, double up, double all, double inX, double inY) = (0, 0, 0, 0, 0, 0);
+        bool Take(int atX, int atY, double share)
         {
-            MotionDir.North => (0, speed, 0),
-            MotionDir.South => (0, -speed, 0),
-            MotionDir.East => (speed, 0, 0),
-            MotionDir.West => (-speed, 0, 0),
-            MotionDir.Up => (0, 0, speed),
-            _ => (0, 0, -speed),
-        };
+            if (!seam.Winds.TryGetValue(TileKey.Of(atX, atY, z), out AirWind wind))
+                return false;
+            float rise = wind.Z < 0 && !seam.View.ShapeAt(atX, atY, z).Through ? 0 : wind.Z;
+            (east, north, up, all) = (east + wind.X * share, north + wind.Y * share, up + rise * share, all + share);
+            double leads = share * wind.Strength / tile;
+            (inX, inY) = (inX + (atX * tile - x) * leads, inY + (atY * tile - y) * leads);
+            return wind.Rush;
+        }
+        (double besideX, double besideY) = (Math.Abs(offX) / (double)tile, Math.Abs(offY) / (double)tile);
+        bool rush = Take(tileX, tileY, (1 - besideX) * (1 - besideY));
+        if (offX != 0)
+            Take(tileX + Math.Sign(offX), tileY, besideX * (1 - besideY));
+        if (offY != 0)
+            Take(tileX, tileY + Math.Sign(offY), (1 - besideX) * besideY);
+        if (offX != 0 && offY != 0)
+            Take(tileX + Math.Sign(offX), tileY + Math.Sign(offY), besideX * besideY);
+        double strength = Math.Sqrt(east * east + north * north + up * up), way = Math.Sqrt((east + inX) * (east + inX) + (north + inY) * (north + inY) + up * up);
+        if (rush && way > 0)
+            (east, north, up) = ((east + inX) / way * strength, (north + inY) / way * strength, up / way * strength);
+        return new AirWind((float)(east / all), (float)(north / all), (float)(up / all), rush);
     }
 }

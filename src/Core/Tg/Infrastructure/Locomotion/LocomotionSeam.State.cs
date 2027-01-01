@@ -39,9 +39,9 @@ public static partial class LocomotionSeam
         // DV2024: what lies in the open crates and lockers, by their ids, and what came to one in this tick
         internal readonly SortedDictionary<long, Load> Loads = new();
         internal readonly List<(obj_item Item, atom_movable Into, bool Put)> Arrived = new();
-        // DV357: the wind of SSair's last finished pass over high_pressure_delta (by TileKey: its direction and pressure difference),
+        // DV357: the wind of SSair's last finished pass over high_pressure_delta (by TileKey: its way and strength),
         // the pass in progress, and the passes finished
-        internal SortedDictionary<long, (byte Dir, float Difference)> Winds = new(), NextWinds = new();
+        internal SortedDictionary<long, AirWind> Winds = new(), NextWinds = new();
         internal long WindCycles;
         internal readonly ServerView View;
         private readonly CreatureView _sees;
@@ -137,14 +137,15 @@ public static partial class LocomotionSeam
             if (WindCycles != 0)
             {
                 h.Add(WindCycles); // hashed only once SSair blew, as the scale
-                foreach (SortedDictionary<long, (byte Dir, float Difference)> winds in new[] { Winds, NextWinds })
+                foreach (SortedDictionary<long, AirWind> winds in new[] { Winds, NextWinds })
                 {
                     h.Add(winds.Count);
-                    foreach (KeyValuePair<long, (byte Dir, float Difference)> wind in winds)
+                    foreach (KeyValuePair<long, AirWind> wind in winds)
                     {
                         h.Add(wind.Key);
-                        h.Add((int)wind.Value.Dir);
-                        h.Add(wind.Value.Difference);
+                        h.Add(wind.Value.X);
+                        h.Add(wind.Value.Y);
+                        h.Add(wind.Value.Z);
                     }
                 }
             }

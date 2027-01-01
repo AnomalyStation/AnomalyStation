@@ -434,8 +434,10 @@ public partial class turf : atom
     // another object, so its entries become the new turf, in place.
     private void dm_replace_atmos_turf(turf new_turf)
     {
-        foreach (turf neighbor in Dm.each<turf>(atmos_adjacent_turfs))
-            dm_replace_turf_in(neighbor.atmos_adjacent_turfs, new_turf);
+        // (the tiles beside it, not the ones it knows: a turf that is replaced again before the next air pass has no list of its own yet)
+        (int x, int y, int z) = (new_turf.dm_grid_x, new_turf.dm_grid_y, new_turf.dm_grid_z);
+        foreach (var (east, north, up) in new[] { (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1) })
+            dm_replace_turf_in(MapGrid.Current.TurfAt(x + east, y + north, z + up)?.atmos_adjacent_turfs, new_turf);
         if (SSair != null)
         {
             foreach (DmList listed in new[] { SSair.active_turfs, SSair.currentrun, SSair.adjacent_rebuild, SSair.high_pressure_delta,

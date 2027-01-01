@@ -512,6 +512,7 @@ public class CustomShuttleTests
         g.R.Step(2);
 
         // open the camera eye, move it to open space and place the landing spot (ten seconds of targeting)
+        g.R.In(() => Decompression.Of(g.R.World).Set(AirFeel.Default with { Seconds = 0 })); // (the room's air does not sweep him from the console)
         Space(g, 30, 30, 10, 10);
         g.R.In(() =>
         {

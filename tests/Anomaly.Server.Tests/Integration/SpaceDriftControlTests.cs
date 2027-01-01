@@ -33,6 +33,7 @@ public class SpaceDriftControlTests(ITestOutputHelper output)
         using (w.World.Enter())
         {
             ADD_TRAIT(me, TRAIT_GODMODE, "test");
+            Decompression.Of(w.World).Set(AirFeel.Default with { Seconds = 0 }); // (rooms with air stand open to space here: no rush, only the body's own ways)
             for (int x = 2; x <= 22; x++)
                 for (int y = 2; y <= 22; y++)
                     if (platform && x >= 15 && x <= 18)

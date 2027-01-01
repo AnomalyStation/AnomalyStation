@@ -42,7 +42,7 @@ public class JetpackTests
         public void VisibilityChanged(object atom) { }
     }
 
-    // A room of space (3..14, 3..13) inside the floor rim, a godmode player with a CO2 jetpack on the back.
+    // A room of space (3..14, 3..13) inside the floor rim, which has no air (its wind would blow the flier along), and a godmode player with a CO2 jetpack on the back.
     private static (CapsuleRoom r, mob_living_carbon_human bob, obj_item_tank_jetpack_carbondioxide jet) Flier(ulong seed, int x = 4, int y = 8)
     {
         var r = new CapsuleRoom(seed);
@@ -51,6 +51,8 @@ public class JetpackTests
             for (int tx = 3; tx <= 14; tx++)
                 for (int ty = 3; ty <= 13; ty++)
                     Waiting.NoSleep(locate(tx, ty, 1).ChangeTurf(typeof(turf_open_space)));
+            foreach (turf_open floor in Dm.each<turf_open>(block(locate(1, 1, 1), locate(world.maxx, world.maxy, 1))))
+                floor.air = SSair.parse_gas_string(AIRLESS_ATMOS) as datum_gas_mixture;
         });
         mob_living_carbon_human bob = r.Join(x, y, "Bob");
         r.In(() => ADD_TRAIT(bob, TRAIT_GODMODE, "test"));

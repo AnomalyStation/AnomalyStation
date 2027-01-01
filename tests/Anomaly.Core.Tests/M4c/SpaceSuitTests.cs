@@ -389,6 +389,7 @@ public class SpaceSuitTests
         var r = new AudioRoom(16, 9, seed: 7415);
         r.In(() =>
         {
+            Decompression.Of(r.World).Set(AirFeel.Default with { Seconds = 0 }); // (the room's air does not sweep him off)
             for (int x = 3; x <= 13; x++)
                 Waiting.NoSleep(locate(x, 4, 1).ChangeTurf(typeof(turf_open_space)));
         });
