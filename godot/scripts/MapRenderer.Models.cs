@@ -530,7 +530,7 @@ public partial class MapRenderer
                 continue;
             }
             foreach ((PropInstance instance, string node, Vector3 pivot) in record.ClipParts)
-                record.Batch.SetModelTransform(instance, ClipTransform(record, record.Model, node, pivot));
+                record.Batch.SetModelTransform(instance, ClipTransform(record, record.Model, node, pivot), plays: record.ClipLoops); // (a looping one is an overlay's)
             record.ClipDone = !record.ClipLoops && _clock - record.AnimationStart >= record.Clip.Length;
         }
         _clipPlaying.RemoveWhere(static r => r.ClipDone);
@@ -549,7 +549,7 @@ public partial class MapRenderer
         _spinners.RemoveWhere(r => r.Spinning.Count == 0);
         foreach (StaticRecord record in _spinners)
             foreach ((PropInstance instance, Vector3 pivot, Vector3 axis, float speed) in record.Spinning)
-                record.Batch.SetModelTransform(instance, SpinTransform(record, pivot, axis, speed));
+                record.Batch.SetModelTransform(instance, SpinTransform(record, pivot, axis, speed), plays: true);
     }
 
     // Once per frame: the doors that swing move toward open or shut at tg's pace; a door that stops changes its picture (the composed front when shut).
@@ -648,7 +648,7 @@ public partial class MapRenderer
                     placed = HingeTransform(record, h.Pivot, h.Axis, h.Degrees, h.Move, h.Flick, h.FlickMove);
                 }
                 bool lit = part.LitAt(_clock);
-                record.Batch.SetModelTransform(instance, lit || offPicture >= 0 ? placed : placed with { Basis = Basis.FromScale(Vector3.Zero) });
+                record.Batch.SetModelTransform(instance, lit || offPicture >= 0 ? placed : placed with { Basis = Basis.FromScale(Vector3.Zero) }, plays: true);
                 if (offPicture >= 0)
                 {
                     record.Batch.SetPieceColor(instance, lit ? litColor : new Color(litColor.R, 0, 0, litColor.A));
@@ -664,6 +664,22 @@ public partial class MapRenderer
         string icon = _replica.ResolveResource(entry.Icon);
         return icon != null && state != null && _textures?.Library != null && _textures.Library.TryGetIcon(icon, out Anomaly.Client.Shared.Icons.IIcon i)
             && i.TryGetState(state, out Anomaly.Client.Shared.Icons.IIconState s) ? s : null;
+    }
+
+    // Which bodies among a model's frames do not fit the shadow the lamps keep of the first one (an X-ray camera's last two). A frame's light lies on its body.
+    private void NoteFramesStandingOut(StaticRecord record)
+    {
+        List<StaticRecord.FramePart> bodies = record.FrameParts.FindAll(static f => !f.Part.Name.StartsWith("Light_", StringComparison.Ordinal));
+        if (bodies.Find(static f => f.Part.AnimFrame == 0) is not { } first)
+            return;
+        foreach (StaticRecord.FramePart body in bodies)
+            body.StandsOut = ModelMesh.StandsOut(BoxOf(body), BoxOf(first), Anomaly.Client.Light.LightLayer.LampShadowBias);
+
+        (System.Numerics.Vector3, System.Numerics.Vector3) BoxOf(StaticRecord.FramePart part)
+        {
+            Aabb box = _models.MeshAt(part.Instance.Mesh).GetAabb();
+            return (new(box.Position.X, box.Position.Y, box.Position.Z), new(box.End.X, box.End.Y, box.End.Z));
+        }
     }
 
     // Once per frame: a model's frame parts (ModelPart.AnimFrame) show the mesh of the frame its picture's animation is on, by the same clock as its live frames;
@@ -683,7 +699,7 @@ public partial class MapRenderer
                     continue;
                 framed.Shown = shown;
                 Transform3D placed = framed.At with { Origin = framed.At.Origin + record.CarryOffset };
-                record.Batch.SetModelTransform(framed.Instance, shown ? placed : placed with { Basis = Basis.FromScale(Vector3.Zero) });
+                record.Batch.SetModelTransform(framed.Instance, shown ? placed : placed with { Basis = Basis.FromScale(Vector3.Zero) }, plays: !framed.StandsOut);
             }
         }
     }

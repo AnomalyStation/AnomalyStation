@@ -343,6 +343,20 @@ drew 139 shadow draw calls and 1.25 million triangles in every frame.
   pairing follows the light's cull mask. So a moving thing that can cast a shadow costs a redraw of every lamp that lights it, also of
   the lamps whose shadows hold the walls alone; only an instance with shadow casting off, or outside the light's cull mask, does not.
 
+- **Sweeping cameras kept nearly every shadow from being kept (found 2026-12-30).** A security camera's model has a body and a light for each of
+  the 7 frames of tg's sweep, 0.3 s each; a frame's step shrinks one pair away and brings the next back, and `ChunkBatch` told the lamps that the
+  parts had moved. Each step makes every lamp that touches the box of the chunk's cameras draw its shadow again in two frames running. Counted on
+  MetaStation Tall: 94 % of its 721 lamps touch such a box, with 6 cameras in the middle, so at 30 FPS a lamp's shadow is drawn again in
+  two to seven frames of ten (from the map, with all of them loaded): two while the cameras step together, as those that are there when the map loads
+  do, seven when each steps at a time of its own. Now a part that only plays in its place
+  (a camera's frames, a blinking light, a spinning part, a lamp's glow) leaves the shadows as they are (`SetModelTransform`'s `plays`).
+  The boxes of a camera's frames differ by one pixel (6 cm), their outlines by up to two (12.5 cm), so a kept shadow can lie that far beside the camera; the
+  bias is 10 cm. An X-ray camera's last two frames reach two pixels out of the first one's box and still tell the lamps. Of a
+  piece's colour only the open fraction tells the lamps. The dev panel's "Sweeping cameras and blinking parts redraw the lamps' shadows" brings
+  the old way back to compare; the capture's plot "prop batches moved" counts what still tells them.
+- **Read in Godot's source, so not a cause:** an instance's custom data or colour set alone (`SetInstanceCustomData`, the animated turfs) never
+  tells the lamps, with or without a `CustomAabb`; a buffer upload does only without one.
+
 **More lamps with shadows, a longer light distance (the same day).** With the shadows kept, the same fixed view under the ceiling at 48
 tiles of light distance (272 sources in reach) and no bots: 0, 16, 32, 64 and 128 shadowed lamps are 4.8, 5.0, 5.0, 4.9 and 5.0 ms a
 frame at the median (GPU 1.9, 2.3, 2.4, 2.45, 2.46 ms), the triangle count the same in all. So a kept shadow costs next to nothing and

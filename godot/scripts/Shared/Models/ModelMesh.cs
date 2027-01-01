@@ -79,6 +79,16 @@ public static class ModelMesh
     /// <summary>The source width in sprite pixels: tg's icons are 32 pixels wide, so a source frame of 2 m has a pixel of 1/16 m.</summary>
     public const int SpritePixels = 32;
 
+    /// <summary>
+    /// Whether the box of one of a model's frames (<see cref="ModelPart.AnimFrame"/>) differs from its first frame's by <paramref name="by"/> metres or more on
+    /// any side: a lamp's shadow that holds the one then no longer fits the other.
+    /// </summary>
+    public static bool StandsOut((Vector3 Min, Vector3 Max) frame, (Vector3 Min, Vector3 Max) first, float by)
+    {
+        Vector3 apart = Vector3.Max(Vector3.Abs(frame.Min - first.Min), Vector3.Abs(frame.Max - first.Max));
+        return Math.Max(apart.X, Math.Max(apart.Y, apart.Z)) >= by;
+    }
+
     /// <summary>The scale from the source frame to the world: x and z, then y.</summary>
     public static (float Horizontal, float Vertical) Scale(ModelEntry entry, float tile, float wallHeight, float tableTop)
     {

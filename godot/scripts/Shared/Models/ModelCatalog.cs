@@ -240,6 +240,12 @@ public sealed record ModelPart(string File, string Node, System.Numerics.Vector2
     /// flashing light); null: the live picture's own state.</summary>
     public string AnimState { get; init; }
 
+    /// <summary>
+    /// False for a flash of light made as a mesh (the catalog's <c>"castsShadow": false</c>: a shield wall generator's arcs, an EMPed camera's sparks): it shades
+    /// nothing. The lamps keep their shadows while a part plays, so one that reaches out of its model's body would leave its shadow standing without it.
+    /// </summary>
+    public bool CastsShadow { get; init; } = true;
+
     /// <summary>Seconds into the cycle its <c>on</c> starts (the catalog's third <c>"blink"</c> value): meshes that play as a state's frames blink in turn.</summary>
     public float BlinkAt { get; init; }
 
@@ -821,6 +827,7 @@ public sealed class ModelCatalog
                         BlinkOff = v.TryGetProperty("blink", out JsonElement blinkOff) ? blinkOff[1].GetSingle() : 0f,
                         AnimFrame = v.TryGetProperty("animFrame", out JsonElement animFrame) ? animFrame.GetInt32() : -1,
                         AnimState = v.TryGetProperty("animState", out JsonElement animState) ? animState.GetString() : null,
+                        CastsShadow = !v.TryGetProperty("castsShadow", out JsonElement castsShadow) || castsShadow.GetBoolean(),
                         BlinkAt = v.TryGetProperty("blink", out JsonElement blinkAt) && blinkAt.GetArrayLength() > 2 ? blinkAt[2].GetSingle() : 0f,
                         TintIcon = v.TryGetProperty("tintIcon", out JsonElement tintIcon) ? tintIcon.GetString() : null,
                         TintVisuals = v.TryGetProperty("tintVisuals", out JsonElement tintVisuals) ? tintVisuals.GetString() : null,

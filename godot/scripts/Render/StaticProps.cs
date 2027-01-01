@@ -181,6 +181,9 @@ internal sealed class StaticRecord
         public Anomaly.Client.Shared.Models.ModelPart Part;
         public Anomaly.Client.Shared.Icons.IIconState State;
         public bool? Shown;
+
+        /// <summary>Its outline stands out from the first frame's (<see cref="ModelMesh.StandsOut"/>): the lamps around are told as it comes and goes.</summary>
+        public bool StandsOut;
     }
 
     /// <summary>
@@ -541,14 +544,23 @@ internal sealed class ChunkBatch
         => instance.Mesh >= 0 ? (_models.TryGetValue(instance.Mesh, out ModelGroup group) ? (instance.Wall ? group.WallNode : group.Node) : null)
             : instance.Wall ? _wallPieces : _pieces;
 
-    /// <summary>Updates the transform of one model instance in place (a closet's door on its hinge).</summary>
-    public void SetModelTransform(PropInstance instance, Transform3D transform)
+    /// <summary>
+    /// The parts that only play where they are (<see cref="SetModelTransform"/>) have the lamps around draw their shadows again too, as a part that
+    /// moves away does: on to compare. A station has a sweeping camera within nearly every lamp's reach, so then hardly a shadow is ever kept.
+    /// </summary>
+    public static bool PlayingRedrawsShadows { get; set; }
+
+    /// <summary>
+    /// Updates the transform of one model instance in place (a closet's door on its hinge). <paramref name="plays"/>: the part only plays where it is
+    /// (a camera's sweep, a blinking light, a turning reel), so the lamps around keep the shadows they have, which hold it as it stood when they were drawn.
+    /// </summary>
+    public void SetModelTransform(PropInstance instance, Transform3D transform, bool plays = false)
     {
         if (instance.Transform == transform)
             return;
         instance.Transform = transform;
         MultiMeshInstance3D node = NodeOf(instance);
-        WriteTransform(node, instance, transform);
+        WriteTransform(node, instance, transform, moves: !plays || PlayingRedrawsShadows);
         // a part moved out of its batch's box (a door swung, a carried thing rode on) takes the box with it
         if (!Dirty && !_reached && node != null && _multis.TryGetValue(node, out MultiMesh multi) && _boxes.TryGetValue(multi, out Aabb box) && box != Bounds)
         {
@@ -566,8 +578,10 @@ internal sealed class ChunkBatch
     {
         if (instance.Color == color)
             return;
+        // its mode and its open fraction shape it; the rest is its glow
+        bool moves = instance.Color.R != color.R || instance.Color.A != color.A || PlayingRedrawsShadows;
         instance.Color = color;
-        WriteColor(NodeOf(instance), instance, 12, color); // a dirty batch is refilled from Color
+        WriteColor(NodeOf(instance), instance, 12, color, moves); // a dirty batch is refilled from Color
     }
 
     // In-place updates go to the CPU copy of the buffer and reach the GPU once per frame (UploadPending): Godot's SetInstance* on a
@@ -578,8 +592,17 @@ internal sealed class ChunkBatch
     private readonly Dictionary<MultiMeshInstance3D, MultiMesh> _multis = new();
     private readonly HashSet<MultiMesh> _stale = new();
     // the stale ones whose instances moved or changed shape (a transform, or the colour a door's open fraction rides in): their shadows are
-    // drawn again; a new picture of an animation (the custom data) leaves the lamps' shadows as they were
+    // drawn again; a new picture of an animation (the custom data) and a part that plays in its place leave the lamps' shadows as they were
     private readonly HashSet<MultiMesh> _moved = new();
+    private static int _toldLamps;
+
+    /// <summary>The MultiMeshes that told the lamps around to draw their shadows again since the last call.</summary>
+    public static int TakeToldLamps()
+    {
+        int told = _toldLamps;
+        _toldLamps = 0;
+        return told;
+    }
 
     private float[] BufferOf(MultiMeshInstance3D node, PropInstance instance, bool moves)
     {
@@ -593,18 +616,18 @@ internal sealed class ChunkBatch
         return buffer;
     }
 
-    private void WriteColor(MultiMeshInstance3D node, PropInstance instance, int offset, Color c)
+    private void WriteColor(MultiMeshInstance3D node, PropInstance instance, int offset, Color c, bool moves = false)
     {
-        float[] b = BufferOf(node, instance, moves: offset == 12);
+        float[] b = BufferOf(node, instance, moves);
         if (b == null)
             return;
         int o = instance.Index * MultiMeshBuffer.Stride + offset;
         (b[o], b[o + 1], b[o + 2], b[o + 3]) = (c.R, c.G, c.B, c.A);
     }
 
-    private void WriteTransform(MultiMeshInstance3D node, PropInstance instance, Transform3D t)
+    private void WriteTransform(MultiMeshInstance3D node, PropInstance instance, Transform3D t, bool moves = true)
     {
-        float[] b = BufferOf(node, instance, moves: true);
+        float[] b = BufferOf(node, instance, moves);
         if (b == null)
             return;
         int o = instance.Index * MultiMeshBuffer.Stride;
@@ -626,7 +649,10 @@ internal sealed class ChunkBatch
                     continue;
                 multi.Buffer = buffer;
                 if (batch._moved.Contains(multi))
+                {
                     multi.CustomAabb = batch._boxes.GetValueOrDefault(multi, batch.Bounds); // tells the lamps around
+                    _toldLamps++;
+                }
             }
             batch._stale.Clear();
             batch._moved.Clear();

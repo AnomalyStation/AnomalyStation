@@ -126,7 +126,7 @@ void vertex() {
 		if (abs(slide.x) + abs(slide.y) > 0.0001) {
 			// A sliding part is cut at the jamb as the box panels are, and at the floor and the ceiling (an external airlock's leaves, a hatch's sections).
 			// a two-tile door's model (custom w 4 and up: tg's multi_tile airlocks) has its jamb at the far edge of its second tile
-			v_door_x = VERTEX.x / (INSTANCE_CUSTOM.w > 3.5 ? 2.0 : 1.0);
+			v_door_x = VERTEX.x / (mod(INSTANCE_CUSTOM.w, 8.0) > 3.5 ? 2.0 : 1.0);
 			v_door_y = VERTEX.y * 2.0 / wall_height - 1.0;
 		}
 		v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -296,8 +296,8 @@ void vertex() {
 		VERTEX = vec3(0.0);
 	}
 	// No piece of a lamp model (MapRenderer marks them all with the lamp's 2 in blue) casts a shadow: a lamp blocks no light in tg, and its
-	// fitting's shadow ran as a long fan along the wall from every lamp.
-	if (IN_SHADOW_PASS && mode > 5.5 && COLOR.b > 1.5) {
+	// fitting's shadow ran as a long fan along the wall from every lamp. Nor does a flash of light made as a mesh (ModelPart.CastsShadow: 8 more in w).
+	if (IN_SHADOW_PASS && mode > 5.5 && (COLOR.b > 1.5 || INSTANCE_CUSTOM.w > 7.5)) {
 		VERTEX = vec3(0.0);
 	}
 }

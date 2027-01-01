@@ -26,6 +26,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- The game runs faster: lamps no longer draw their shadows again at every step of a security camera's sweep.
+- The arcs of a shield wall generator and the sparks of a camera hit by an EMP no longer cast shadows.
 - Machines on a running conveyor belt pass their output on along it: boulders reach the refinery, and a recycler no longer eats its own sheets.
 - The shader test shapes of the loading screen no longer stay in the view when loading takes very long.
 - A table flipped for the first time no longer disappears for a moment while the pictures of other things load.

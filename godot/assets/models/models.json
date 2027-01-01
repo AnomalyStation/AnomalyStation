@@ -5936,10 +5936,10 @@
       "offset": [ 0, 0, -1.0 ],
       "parts": {
         "model": {"file": "machines/security_camera/security_camera_off.glb", "node": "Body_0.002"},
-        "Light_0": {"file": "machines/security_camera/security_camera_emp.glb", "node": "Light_0.002", "animFrame": 0, "animState": "camera_emp"},
-        "Light_1": {"file": "machines/security_camera/security_camera_emp.glb", "node": "Light_1.002", "animFrame": 1, "animState": "camera_emp"},
-        "Light_2": {"file": "machines/security_camera/security_camera_emp.glb", "node": "Light_2.002", "animFrame": 2, "animState": "camera_emp"},
-        "Light_3": {"file": "machines/security_camera/security_camera_emp.glb", "node": "Light_3.002", "animFrame": 3, "animState": "camera_emp"}
+        "Light_0": {"file": "machines/security_camera/security_camera_emp.glb", "node": "Light_0.002", "animFrame": 0, "animState": "camera_emp", "castsShadow": false},
+        "Light_1": {"file": "machines/security_camera/security_camera_emp.glb", "node": "Light_1.002", "animFrame": 1, "animState": "camera_emp", "castsShadow": false},
+        "Light_2": {"file": "machines/security_camera/security_camera_emp.glb", "node": "Light_2.002", "animFrame": 2, "animState": "camera_emp", "castsShadow": false},
+        "Light_3": {"file": "machines/security_camera/security_camera_emp.glb", "node": "Light_3.002", "animFrame": 3, "animState": "camera_emp", "castsShadow": false}
       }
     },
     {
@@ -6048,10 +6048,10 @@
       "offset": [ 0, 0, -1.0 ],
       "parts": {
         "model": {"file": "machines/security_camera/security_camera_xray_off.glb", "node": "Body_0.007"},
-        "Light_0": {"file": "machines/security_camera/security_camera_xray_emp.glb", "node": "Light_0.006", "animFrame": 0, "animState": "xraycamera_emp"},
-        "Light_1": {"file": "machines/security_camera/security_camera_xray_emp.glb", "node": "Light_1.006", "animFrame": 1, "animState": "xraycamera_emp"},
-        "Light_2": {"file": "machines/security_camera/security_camera_xray_emp.glb", "node": "Light_2.006", "animFrame": 2, "animState": "xraycamera_emp"},
-        "Light_3": {"file": "machines/security_camera/security_camera_xray_emp.glb", "node": "Light_3.006", "animFrame": 3, "animState": "xraycamera_emp"}
+        "Light_0": {"file": "machines/security_camera/security_camera_xray_emp.glb", "node": "Light_0.006", "animFrame": 0, "animState": "xraycamera_emp", "castsShadow": false},
+        "Light_1": {"file": "machines/security_camera/security_camera_xray_emp.glb", "node": "Light_1.006", "animFrame": 1, "animState": "xraycamera_emp", "castsShadow": false},
+        "Light_2": {"file": "machines/security_camera/security_camera_xray_emp.glb", "node": "Light_2.006", "animFrame": 2, "animState": "xraycamera_emp", "castsShadow": false},
+        "Light_3": {"file": "machines/security_camera/security_camera_xray_emp.glb", "node": "Light_3.006", "animFrame": 3, "animState": "xraycamera_emp", "castsShadow": false}
       }
     },
     {
@@ -13729,14 +13729,14 @@
         "Busbar.002_Energized": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Busbar.002_Energized", "states": ["shield_wall_gen_on"]},
         "Busbar.003_Energized": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Busbar.003_Energized", "states": ["shield_wall_gen_on"]},
         "Busbar_Energized": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Busbar_Energized", "states": ["shield_wall_gen_on"]},
-        "Powered_Arc_0": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Powered_Arc_0", "blink": [0.1, 0.7, 0.0], "states": ["shield_wall_gen_on"]},
-        "Powered_Arc_1": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Powered_Arc_1", "blink": [0.1, 0.7, 0.1], "states": ["shield_wall_gen_on"]},
-        "Powered_Arc_2": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Powered_Arc_2", "blink": [0.1, 0.7, 0.2], "states": ["shield_wall_gen_on"]},
-        "Powered_Arc_3": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Powered_Arc_3", "blink": [0.1, 0.7, 0.3], "states": ["shield_wall_gen_on"]},
-        "Powered_Arc_4": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Powered_Arc_4", "blink": [0.1, 0.7, 0.4], "states": ["shield_wall_gen_on"]},
-        "Powered_Arc_5": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Powered_Arc_5", "blink": [0.1, 0.7, 0.5], "states": ["shield_wall_gen_on"]},
-        "Powered_Arc_6": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Powered_Arc_6", "blink": [0.1, 0.7, 0.6], "states": ["shield_wall_gen_on"]},
-        "Powered_Arc_7": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Powered_Arc_7", "blink": [0.1, 0.7, 0.7], "states": ["shield_wall_gen_on"]},
+        "Powered_Arc_0": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Powered_Arc_0", "blink": [0.1, 0.7, 0.0], "states": ["shield_wall_gen_on"], "castsShadow": false},
+        "Powered_Arc_1": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Powered_Arc_1", "blink": [0.1, 0.7, 0.1], "states": ["shield_wall_gen_on"], "castsShadow": false},
+        "Powered_Arc_2": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Powered_Arc_2", "blink": [0.1, 0.7, 0.2], "states": ["shield_wall_gen_on"], "castsShadow": false},
+        "Powered_Arc_3": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Powered_Arc_3", "blink": [0.1, 0.7, 0.3], "states": ["shield_wall_gen_on"], "castsShadow": false},
+        "Powered_Arc_4": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Powered_Arc_4", "blink": [0.1, 0.7, 0.4], "states": ["shield_wall_gen_on"], "castsShadow": false},
+        "Powered_Arc_5": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Powered_Arc_5", "blink": [0.1, 0.7, 0.5], "states": ["shield_wall_gen_on"], "castsShadow": false},
+        "Powered_Arc_6": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Powered_Arc_6", "blink": [0.1, 0.7, 0.6], "states": ["shield_wall_gen_on"], "castsShadow": false},
+        "Powered_Arc_7": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Powered_Arc_7", "blink": [0.1, 0.7, 0.7], "states": ["shield_wall_gen_on"], "castsShadow": false},
         "Wiring_Hatch": {"file": "machines/engineering_wave/shield_wall_generator.glb", "node": "Wiring_Hatch", "pivot": true, "axis": [1.0, 0.0, 0.0], "degrees": 90.53}
       }
     },

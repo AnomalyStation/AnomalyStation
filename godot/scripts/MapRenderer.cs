@@ -2452,8 +2452,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 Color = new Color(PieceParts.ModeModel / 8f, glow > 0f ? PieceParts.Light / 32f : 0f, glow > 0f ? glow + lampMark : lampMark,
                     record.IsDoor ? record.Door.Open : byState || hinged ? record.ClosetOpen : 0f),
                 // w 2: a flat-colour piece the shader shades by its normals (prop_atlas.gdshader); plus 4: a two-tile door, its sliding parts cut at the
-                // second tile's far edge, not the first's
-                Custom = new Color(picture % 2048, picture / 2048, 0, (shaded ? 2 : 1) + (model.MultiTile ? 4 : 0)),
+                // second tile's far edge, not the first's; plus 8: a part that casts no shadow (ModelPart.CastsShadow)
+                Custom = new Color(picture % 2048, picture / 2048, 0, (shaded ? 2 : 1) + (model.MultiTile ? 4 : 0) + (spec?.CastsShadow == false ? 8 : 0)),
                 Mesh = mesh,
                 Wall = PieceParts.BlocksLight(record.Placed.Shape, record.Entity.TypePath),
             };
@@ -2557,6 +2557,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         }
         foreach (StaticRecord.FramePart framed in record.FrameParts)
             framed.State = FrameStateOf(entry, framed.Part.AnimState ?? liveFrame?.State ?? record.SeenState);
+        NoteFramesStandingOut(record);
         record.Model = model;
         record.ModelOrigin = origin;
         record.ModelYaw = parts[0].Yaw;
