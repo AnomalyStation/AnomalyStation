@@ -557,6 +557,12 @@ public partial class GameScene
                 bool playing = ChunkBatch.PlayingRedrawsShadows;
                 if (ImGui.Checkbox("Sweeping cameras and blinking parts redraw the lamps' shadows", ref playing))
                     ChunkBatch.PlayingRedrawsShadows = playing;
+                bool picturesApart = ChunkBatch.PicturesApart;
+                if (ImGui.Checkbox("Draw every picture of a moving part, also those that don't show", ref picturesApart))
+                    _map.DrawPicturesApart(picturesApart);
+                bool shadowsApart = ChunkBatch.ShadowsApart;
+                if (ImGui.Checkbox("Draw the shadow of every piece of a model by itself", ref shadowsApart))
+                    _map.DrawShadowsApart(shadowsApart);
                 ImGui.SliderFloat("Flashlight idle sway (deg)", ref FlashlightSway.IdleDegrees, 0f, 3f, "%.2f");
                 ImGui.SliderFloat("Flashlight turn sway (s, <0 lags)", ref FlashlightSway.TurnSeconds, -0.15f, 0.15f, "%.3f");
                 ImGui.SliderFloat("Flashlight turn sway max (deg)", ref FlashlightSway.TurnMaxDegrees, 0f, 20f, "%.1f");

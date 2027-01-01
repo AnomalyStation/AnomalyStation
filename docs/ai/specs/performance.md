@@ -378,3 +378,33 @@ the count is bounded by the atlas's slots, not by the frame.
   numbers against the new on the same build): medium 150.0 -> 142.4 FPS (p50 5.8 -> 5.9 ms, p95 12.3 -> 13.2), high 117.1 -> 107.3 FPS
   (p50 7.4 -> 7.8 ms, p95 16.7 -> 18.5, frames over 33 ms 57 -> 80), max with the new numbers 72.5 FPS (p50 12.0 ms). So three to
   four times the lamps with shadows and a longer distance cost 5 to 8 % on that tour, most of it the shadows drawn after each teleport.
+
+## 8. One mesh for all pictures of a moving part (2026-12-30)
+
+A security camera's models have a body and a light for each of the seven pictures of its sweep (`animFrame`). Each was a mesh of its own, so a MultiMesh of its
+own, and the six pictures that did not show were scaled to nothing but still drawn: fourteen batches a chunk for cameras alone.
+
+- **Counted** on MetaStation Tall, from the map and model files: 1,428 of its 10,158 batches of model parts are the enabled camera's; one mesh for the bodies and
+  one for the lights make them 204.
+- **The change:** `ModelMeshData.Reel` puts the pictures' meshes into one and marks each face with its picture's number in UV2.x. The instance names the picture
+  that shows in its custom data's z, and the shader leaves the other faces out. `MapRenderer.JoinPictures` joins pieces that are alike in all but the picture.
+- A step now changes the custom data alone, no transform. It tells the lamps only when the old or the new picture stands out from the first one by a shadow's
+  bias or more (`ModelMeshData.StandingOut`, taken from the single pictures' meshes: an X-ray camera's last two).
+- **The picture is the same.** The dev window's View tab draws every picture by itself again, to compare.
+
+## 9. One shadow shape per model (2026-12-30)
+
+A lamp draws its shadow from every batch in its reach, on each of its sides. A model has a mesh for each of its materials, so a machine of five materials was
+five draws there, and each looked its pixels up in the atlas only to find that all of them are solid.
+
+- **The shape:** a thing's pieces that stand still and are solid cast one shadow, from one mesh of all their faces (`ModelMeshData.ShapeOf`, corners at one place
+  joined). It has a shader of its own with nothing to look up (`prop_shadow.gdshader`), and Godot draws it for shadows only.
+- **Solid** means what it does to the prop shader: no glass, and no pixel of the picture under the scissor (`Raster.AlphaRange`, taken when the picture is put into
+  the atlas). What plays, turns, slides, blinks, has holes or shows the thing's own picture casts its own shadow as before; so do firelocks and doors across a
+  window block's glass, which are drawn twice from their pieces.
+- **Left out altogether:** the fittings of lamps, whose shadow the shader dropped after it was drawn, glass too thin to cast one, and the parts the catalog marks
+  `castsShadow: false` (arcs and sparks).
+- **Counted** on MetaStation Tall: 10,158 batches of model parts cast; with one shape per model, without the lamps' 648, 6,495; with the cameras' joined
+  pictures (section 8) about 5,300, and fewer by the thin glass, of which there are at most 879.
+- **The shadows are the same**, but for one: in the map editor a shuttle shown see-through at its dock casts a whole shadow, not a half one. The
+  dev window's View tab draws the shadow of every piece by itself again, to compare.

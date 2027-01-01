@@ -96,6 +96,7 @@ void vertex() {
 	v_door_y = 0.0;
 	v_modulate = vec4(1.0);
 	v_shade = 1.0;
+	bool other_picture = false;
 	if (mode > 5.5) {
 		// A 3D model part: the mesh is the part's own; it slides open by its UV2.x.
 		vec4 rect = metric(id, 0);
@@ -104,7 +105,10 @@ void vertex() {
 		v_tex = UV;
 		bool glass = UV2.y < -8.0;
 		float steps = glass ? floor((-UV2.y + 8.0) / 16.0) : 0.0;
-		vec2 slide = vec2(UV2.x, UV2.y + 16.0 * steps);
+		// The mesh of a part that plays pictures holds them all, picture f's faces marked in UV2.x (ModelMeshData.FrameMark): z names the one that shows.
+		float reel = UV2.x > 8.0 ? floor((UV2.x + 8.0) / 16.0) : 0.0;
+		other_picture = reel > 0.5 && abs(reel - 1.0 - INSTANCE_CUSTOM.z) > 0.5;
+		vec2 slide = vec2(UV2.x - 16.0 * reel, UV2.y + 16.0 * steps);
 		// A shutter sheet flagged in z (MapRenderer.WrapBlock: the side, top and bottom sheets of a window block) rises by the whole wall and leaves no lip.
 		if (INSTANCE_CUSTOM.z > 0.5 && slide.x == 0.0 && slide.y > 0.0) {
 			slide.y = wall_height;
@@ -281,6 +285,9 @@ void vertex() {
 		}
 		else if (want == 10.0) { VERTEX.x += open * 1.95; }
 		v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	}
+	if (other_picture) {
+		VERTEX = vec3(0.0);
 	}
 #ifdef GLASS_PASS
 	if (v_glass <= 0.0 && v_pane <= 0.0) {

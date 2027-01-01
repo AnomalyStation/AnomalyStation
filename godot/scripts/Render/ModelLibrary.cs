@@ -252,6 +252,65 @@ public sealed class ModelLibrary
     /// <summary>The meshes so far, by index (a chunk's model MultiMesh draws one).</summary>
     public Mesh MeshAt(int index) => _meshes[index];
 
+    // the meshes of single pictures of a part that plays them (ModelPart.AnimFrame), as built, and the ones that hold a part's pictures together
+    private readonly Dictionary<int, ModelMeshData> _frames = new();
+    private readonly Dictionary<string, int> _reels = new();
+    private readonly Dictionary<int, HashSet<int>> _standingOut = new();
+
+    /// <summary>The pictures in a mesh of <see cref="ReelOf"/> that do not fit the shadow the lamps keep of the first one (<see cref="ModelMeshData.StandingOut"/>).</summary>
+    public IReadOnlySet<int> StandingOut(int reel) => _standingOut[reel];
+
+    /// <summary>Whether a mesh is one picture of a part that plays them, so that <see cref="ReelOf"/> can take it.</summary>
+    public bool IsFrame(int index) => _frames.ContainsKey(index);
+
+    /// <summary>The mesh that holds all of a part's pictures (<see cref="ModelMeshData.Reel"/>): one MultiMesh draws them, where each had its own.</summary>
+    public int ReelOf(IReadOnlyList<(int Frame, int Mesh)> frames)
+    {
+        string key = string.Join(' ', frames.Select(f => $"{f.Frame}:{f.Mesh}"));
+        if (!_reels.TryGetValue(key, out int mesh))
+        {
+            _reels[key] = mesh = _meshes.Count;
+            var pictures = frames.Select(f => (f.Frame, _frames[f.Mesh])).ToArray();
+            _meshes.Add(ToMesh(ModelMeshData.Reel(pictures)));
+            _standingOut[mesh] = ModelMeshData.StandingOut(pictures, Anomaly.Client.Light.LightLayer.LampShadowBias);
+        }
+        return mesh;
+    }
+
+    // the pieces that stay as they are built, the alphas of the pictures made for pieces, and the shadow shapes by the pieces in them
+    private readonly Dictionary<int, ModelMeshData> _still = new();
+    private readonly Dictionary<int, (byte Min, byte Max)> _alphas = new();
+    private readonly Dictionary<string, int> _shapes = new();
+    private ShaderMaterial _shadowMaterial;
+
+    /// <summary>Whether a still piece with this picture casts the shadow of its whole shape, so that <see cref="ShapeOf"/> can take it.</summary>
+    public bool IsSolid(int mesh, int picture) => _still.TryGetValue(mesh, out ModelMeshData data) && _alphas.TryGetValue(picture, out var alpha) && data.IsSolid(alpha.Min);
+
+    /// <summary>Whether a piece with this picture casts no shadow at all: thin glass.</summary>
+    public bool CastsNothing(int mesh, int picture)
+        => (_still.TryGetValue(mesh, out ModelMeshData data) || _frames.TryGetValue(mesh, out data)) && _alphas.TryGetValue(picture, out var alpha) && data.CastsNothing(alpha.Max);
+
+    /// <summary>The mesh that casts the shadow of all these pieces (<see cref="ModelMeshData.ShapeOf"/>), with its material: a lamp draws one where it drew each.</summary>
+    public int ShapeOf(IEnumerable<int> pieces)
+    {
+        int[] meshes = pieces.Order().ToArray();
+        string key = string.Join(' ', meshes);
+        if (_shapes.TryGetValue(key, out int shape))
+            return shape;
+        using var probe = Anomaly.Client.Dev.FrameProbe.Measure("shape", key);
+        (System.Numerics.Vector3[] positions, int[] indices) = ModelMeshData.ShapeOf(meshes.Select(m => _still[m]));
+        var arrays = new Godot.Collections.Array();
+        arrays.Resize((int)Mesh.ArrayType.Max);
+        arrays[(int)Mesh.ArrayType.Vertex] = positions.Select(v => new Vector3(v.X, v.Y, v.Z)).ToArray();
+        arrays[(int)Mesh.ArrayType.Index] = indices;
+        var mesh = new ArrayMesh();
+        mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays);
+        _shapes[key] = shape = _meshes.Count;
+        _meshes.Add(mesh);
+        _materials[shape] = _shadowMaterial ??= new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/prop_shadow.gdshader") };
+        return shape;
+    }
+
     // DV1107. The same fitted displacement that prop_atlas reads from the leaf's UV2.
     private readonly Dictionary<int, System.Numerics.Vector2> _slides = new();
     internal System.Numerics.Vector2 SlideAt(int index) => _slides.GetValueOrDefault(index);
@@ -415,7 +474,12 @@ public sealed class ModelLibrary
                     // aid station's reagent bars
                     picture = Picture(file.Images[material.Image], tinted ? tint : Rgba(Srgb(c.X), Srgb(c.Y), Srgb(c.Z)), cut, spec.Opaque, spec.Fill);
                 else
-                    picture = _atlas.Swatch(tinted && spec.TintOverlay != null ? tint : ModelColors.Swatch(entry.FlatColors ? "Flat_" + material?.Name : material?.Name, c, gags, tint, spec.Color)); // its alpha is the glass's own, in the mesh
+                {
+                    uint swatch = tinted && spec.TintOverlay != null ? tint : ModelColors.Swatch(entry.FlatColors ? "Flat_" + material?.Name : material?.Name, c, gags, tint, spec.Color); // its alpha is the glass's own, in the mesh
+                    picture = _atlas.Swatch(swatch);
+                    if (picture >= 0)
+                        _alphas.TryAdd(picture, ((byte)swatch, (byte)swatch)); // a full atlas gives the nearest swatch, whose own alpha stands
+                }
                 (int mesh, Vector3 pivot) = PieceMesh(file, entry, part, spec, index, cut, junction, image, c);
                 // a flat-colour material (Flat: no shading painted into it) is shaded by its faces' normals in the prop shader
                 bool shaded = image == null && material != null && (entry.FlatColors || material.Name.Contains("Flat", StringComparison.Ordinal));
@@ -667,6 +731,13 @@ public sealed class ModelLibrary
             _slides[mesh] = ModelMeshData.SlideOf(data.Uv2[0]);
         if (data.PickBoxes != null)
             _pickBoxes[mesh] = data.PickBoxes;
+        if (spec.Shader == null && spec.Slide == default)
+        {
+            if (spec.AnimFrame >= 0)
+                _frames[mesh] = data;
+            else // what its shadow asks for, not the whole of every model on the map
+                _still[mesh] = data.HasGlass ? new ModelMeshData { Uv2 = data.Uv2 } : new ModelMeshData { Positions = data.Positions, Indices = data.Indices };
+        }
         if (spec.Shader != null)
         {
             _materials[mesh] = ShaderMaterialOf(spec, spec.Color is System.Numerics.Vector3 c ? new System.Numerics.Vector4(Linear(c.X), Linear(c.Y), Linear(c.Z), color.W) : color);
@@ -764,7 +835,10 @@ public sealed class ModelLibrary
                 raster.Pixels[i] = 255; // glTF's OPAQUE, as Blender draws it: the colour under a transparent texel shows
         int id = _atlas.AddImage(raster, colored: tint != 0xFFFFFFFFu);
         if (id >= 0)
+        {
+            _alphas[id] = raster.AlphaRange();
             _pictures[hash] = id;
+        }
         return id;
     }
 

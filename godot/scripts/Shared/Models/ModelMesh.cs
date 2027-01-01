@@ -22,10 +22,96 @@ public sealed class ModelMeshData
     /// <summary>True when a UV2 marks a glass face.</summary>
     public static bool IsGlass(Vector2 uv2) => uv2.Y < GlassMark / 2f;
 
+    /// <summary>Whether any of the mesh's faces is glass.</summary>
+    public bool HasGlass => Array.Exists(Uv2, IsGlass);
+
     private static int GlassSteps(Vector2 uv2) => IsGlass(uv2) ? (int)MathF.Floor((-uv2.Y - GlassMark / 2f) / -GlassMark) : 0;
 
-    /// <summary>The slide a UV2 holds (without the glass mark).</summary>
-    public static Vector2 SlideOf(Vector2 uv2) => new(uv2.X, uv2.Y - GlassSteps(uv2) * GlassMark);
+    /// <summary>
+    /// A mesh that holds all pictures of a part that plays them (<see cref="Reel"/>) has this added to the UV2.x of picture f's faces f + 1 times, far over any
+    /// slide: the shader draws those of the picture the instance names and leaves the others out.
+    /// </summary>
+    public const float FrameMark = 16f;
+
+    /// <summary>The picture a face belongs to; -1 for a face that is always drawn.</summary>
+    public static int FrameOf(Vector2 uv2) => uv2.X > FrameMark / 2f ? (int)MathF.Floor((uv2.X + FrameMark / 2f) / FrameMark) - 1 : -1;
+
+    /// <summary>The slide a UV2 holds (without the glass mark and the picture's).</summary>
+    public static Vector2 SlideOf(Vector2 uv2) => new(uv2.X - (FrameOf(uv2) + 1) * FrameMark, uv2.Y - GlassSteps(uv2) * GlassMark);
+
+    /// <summary>One mesh of the meshes of a part's pictures, each picture's faces marked with its number (<see cref="FrameMark"/>).</summary>
+    public static ModelMeshData Reel(IReadOnlyList<(int Frame, ModelMeshData Mesh)> frames)
+    {
+        var joined = Join(frames.Select(f => f.Mesh).ToArray());
+        int at = 0;
+        foreach ((int frame, ModelMeshData mesh) in frames)
+            for (int i = 0; i < mesh.Uv2.Length; i++, at++)
+                joined.Uv2[at].X += FrameMark * (frame + 1);
+        return joined;
+    }
+
+    /// <summary>The numbers of a part's pictures whose box stands out from the first one's by <paramref name="by"/> metres or more (<see cref="ModelMesh.StandsOut"/>).</summary>
+    public static HashSet<int> StandingOut(IReadOnlyList<(int Frame, ModelMeshData Mesh)> frames, float by)
+        => frames.Where(f => ModelMesh.StandsOut(f.Mesh.Box, frames[0].Mesh.Box, by)).Select(f => f.Frame).ToHashSet();
+
+    private (Vector3 Min, Vector3 Max) Box => (Positions.Aggregate(Vector3.Min), Positions.Aggregate(Vector3.Max));
+
+    /// <summary>
+    /// Whether the prop shader draws every pixel of a mesh's faces with a picture whose alphas are at least <paramref name="minAlpha"/>, so that its shadow is its
+    /// shape: no glass, and no pixel under the shader's scissor.
+    /// </summary>
+    public bool IsSolid(byte minAlpha) => minAlpha >= SolidAlpha && !HasGlass;
+
+    /// <summary>
+    /// Whether a mesh casts no shadow with a picture whose alphas are at most <paramref name="maxAlpha"/>: all of its faces are glass, and none so dense that the
+    /// shader takes it for solid.
+    /// </summary>
+    public bool CastsNothing(byte maxAlpha) => Uv2.Length > 0 && Array.TrueForAll(Uv2, uv => IsGlass(uv) && maxAlpha / 255f * GlassAlphaOf(uv) < SolidGlass);
+
+    // prop_atlas.gdshaderinc: a pixel under the scissor (0.5) is not drawn; glass from GLASS_SOLID on is drawn as solid (a hair less here, for the rounding)
+    private const byte SolidAlpha = 128;
+    private const float SolidGlass = 0.965f;
+
+    /// <summary>
+    /// The shape of all <paramref name="meshes"/> in one, for their shadow: where their faces are and nothing else. Corners at one place are one vertex, so
+    /// that a lamp works each out once.
+    /// </summary>
+    public static (Vector3[] Positions, int[] Indices) ShapeOf(IEnumerable<ModelMeshData> meshes)
+    {
+        var at = new Dictionary<Vector3, int>();
+        var positions = new List<Vector3>();
+        var indices = new List<int>();
+        foreach (ModelMeshData mesh in meshes)
+            foreach (int index in mesh.Indices)
+            {
+                Vector3 corner = mesh.Positions[index];
+                if (!at.TryGetValue(corner, out int vertex))
+                {
+                    at[corner] = vertex = positions.Count;
+                    positions.Add(corner);
+                }
+                indices.Add(vertex);
+            }
+        return (positions.ToArray(), indices.ToArray());
+    }
+
+    /// <summary>The faces of all <paramref name="meshes"/> in one, about the first one's pivot.</summary>
+    public static ModelMeshData Join(IReadOnlyList<ModelMeshData> meshes)
+    {
+        var indices = new List<int>();
+        int start = 0;
+        foreach (ModelMeshData mesh in meshes)
+        {
+            indices.AddRange(mesh.Indices.Select(i => i + start));
+            start += mesh.Positions.Length;
+        }
+        return new ModelMeshData
+        {
+            Positions = meshes.SelectMany(m => m.Positions).ToArray(), Normals = meshes.SelectMany(m => m.Normals).ToArray(),
+            Uvs = meshes.SelectMany(m => m.Uvs).ToArray(), Uv2 = meshes.SelectMany(m => m.Uv2).ToArray(), Indices = indices.ToArray(),
+            Pivot = meshes.Count > 0 ? meshes[0].Pivot : default,
+        };
+    }
 
     /// <summary>A glass face's own alpha (1 for a face that is not glass).</summary>
     public static float GlassAlphaOf(Vector2 uv2) => IsGlass(uv2) ? 1f - (GlassSteps(uv2) - 1) / 100f : 1f;

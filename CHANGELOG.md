@@ -23,10 +23,11 @@ client's top-right corner, in its window title and in the first line of the serv
 - A golf cart is one solid body that keeps its shape from every side and turns only when it drives, with its load and its riders standing on it.
 - 3D models take less video memory: the client stores only the part of a texture that a model shows, not the whole sheet.
 - Golf carts drive freely off the tile grid, their bed trailing behind them; they need room to turn and back up at half speed.
+- The game runs faster near lamps: a security camera's sweep no longer makes them draw their shadows again, and each machine or piece of furniture casts one shadow instead of one for every material.
+- A security camera is drawn once, not once for every step of its sweep.
 
 ### Fixed
 
-- The game runs faster: lamps no longer draw their shadows again at every step of a security camera's sweep.
 - The arcs of a shield wall generator and the sparks of a camera hit by an EMP no longer cast shadows.
 - Machines on a running conveyor belt pass their output on along it: boulders reach the refinery, and a recycler no longer eats its own sheets.
 - The shader test shapes of the loading screen no longer stay in the view when loading takes very long.
