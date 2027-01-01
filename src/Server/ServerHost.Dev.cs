@@ -197,6 +197,14 @@ public sealed partial class ServerHost
                 _locomotion.SetFeel(World, feel);
                 return string.Create(CultureInfo.InvariantCulture, $"movement feel: full speed in {feel.AccelTicks} ticks, a stop in {feel.DecelTicks}, back x{1f - feel.BackSlow:0.##}, sideways x{1f - feel.StrafeSlow:0.##}");
             }
+            case DevVerb.GolfCart:
+            {
+                Anomaly.Core.Tg.CartDrive drive = Anomaly.Core.Tg.LocomotionSeam.CartDriveOf(World) with { Free = dev.Mode == "on" };
+                if (dev.Ranges is { } n)
+                    drive = drive with { Turn = n[0], Length = n[1], Radius = n[2], Back = n[3] };
+                Anomaly.Core.Tg.LocomotionSeam.SetCartDrive(World, drive);
+                return string.Create(CultureInfo.InvariantCulture, $"golf carts: {(drive.Free ? "driving freely" : "tg's steps")}, turning circle {drive.Turn:0.##} tiles, the bed {drive.Length:0.##} behind, ends' radius {drive.Radius:0.##}, backward x{drive.Back:0.##}");
+            }
             case DevVerb.Gas:
                 return DevCommands.Gas(dev.Mix, dev.X, dev.Y, dev.Z);
             case DevVerb.StartNow:

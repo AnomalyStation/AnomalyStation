@@ -465,6 +465,8 @@ public partial class obj_vehicle_ridden_golfcart : obj_vehicle_ridden
             return TRUE;
         if (allow_crawler_through(mover))
             return TRUE;
+        if (dm_drives_free && LocomotionSeam.CrossesByPlace(mover))
+            return TRUE; // DEVIATION(DV1769): a freely driven cart blocks a capsule by its circles, not by its tiles
         return dot;
     }
 
@@ -473,6 +475,8 @@ public partial class obj_vehicle_ridden_golfcart : obj_vehicle_ridden
     [SignalHandler]
     public virtual object pre_move(atom source = null, atom new_loc = null)
     {
+        if (LocomotionSeam.IsCartDriven(this))
+            return null; // DEVIATION(DV1769): the driver's step has kept the bed clear
         // see if space behind new loc is free
         atom behind = get_step(new_loc, Dm.turn(dir, 180));
         if (!Dm.truthy(Waiting.NoSleep(behind.Enter(child, child.loc))) && behind != get_step(this, 0))
@@ -551,6 +555,8 @@ public partial class obj_vehicle_ridden_golfcart : obj_vehicle_ridden
         glide_size_override ??= 0;
         update_dir ??= TRUE;
         perform_extra_step = FALSE;
+        if (LocomotionSeam.IsCartDriven(this))
+            return await base.Move(newloc, direct, glide_size_override, update_dir); // DEVIATION(DV1769): the front alone; the bed follows on its rod
         atom old_loc = get_turf(this);
         object old_dir = dir;
         object dot;
@@ -622,6 +628,7 @@ public partial class obj_vehicle_ridden_golfcart : obj_vehicle_ridden
         Waiting.NoSleep(setDir(direction));
         child.loc = get_step(this, Dm.turn(dir, 180));
         update_appearance();
+        LocomotionSeam.RegisterCart(this); // DV1769
         return dot;
     }
 
@@ -839,6 +846,7 @@ public partial class obj_vehicle_ridden_golfcart : obj_vehicle_ridden
     public override object Destroy(float? force = null)
     {
         UnregisterSignal(this, COMSIG_MOVABLE_PRE_MOVE);
+        LocomotionSeam.UnregisterCart(this); // DV1769
         if (!QDELETED(child))
             qdel(child);
         child = null;

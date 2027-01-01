@@ -131,6 +131,30 @@ public interface ICollisionView
     /// cannot tell answers false.
     /// </summary>
     bool DoorAt(int x, int y, int z) => false;
+
+    /// <summary>
+    /// DEVIATION(DV1769): adds to <paramref name="into"/> the standing mobs of level <paramref name="z"/> that no capsule stands for (creatures, a
+    /// person without a player), each as a body on the middle of its tile (<see cref="TrailerMotion.GatherBody"/>), within <paramref name="range"/>
+    /// subunits of (<paramref name="x"/>, <paramref name="y"/>) on both axes. A walker meets them by tg's Move into their tile; the rod of a vehicle
+    /// with a trailing end asks for them, since only one of its ends makes such a Move. A view that cannot tell adds none.
+    /// </summary>
+    void GatherBodies(int x, int y, int z, int range, List<CapsuleObstacle> into)
+    {
+    }
+
+    /// <summary>
+    /// DEVIATION(DV1769): the level that tg's stairs add to the way from the tile (x, y, z) across its face <paramref name="dir"/>: +1 off the top
+    /// stair of a flight going that way, -1 onto that stair from the floor above it, else 0. The rod of a vehicle with a trailing end asks it on
+    /// the server and in the prediction, since its two ends may stand on two levels. A view with <see cref="LevelShift"/> need not answer it.
+    /// </summary>
+    int StairShift(int x, int y, int z, byte dir)
+    {
+        if (LevelShift(x, y, z, dir) == 1)
+            return 1;
+        (int nx, int ny) = MotionStep.Neighbour(x, y, dir);
+        byte back = dir switch { MotionDir.North => MotionDir.South, MotionDir.South => MotionDir.North, MotionDir.East => MotionDir.West, _ => MotionDir.East };
+        return LevelShift(nx, ny, z - 1, back) == 1 ? -1 : 0;
+    }
 }
 
 /// <summary>
@@ -218,6 +242,12 @@ public enum MotionEventKind : byte
 
     /// <summary>The mover touched the standing capsule <see cref="MotionEvent.OtherId"/> while moving toward it: the bridge runs <c>MobBump</c>'s signals only (DV16; no swap, no walk-push, D105), at most once per move delay per pair.</summary>
     Contact = 3,
+
+    /// <summary>DV1769: the trailing end of a vehicle driven backward pressed into a blocked face of its tile (the tiles are its own), as <see cref="Pressing"/> for the front.</summary>
+    BedPressing = 4,
+
+    /// <summary>DV1769: the trailing end of a vehicle, or the part of its body nearer to it, touched the standing capsule <see cref="MotionEvent.OtherId"/>.</summary>
+    BedContact = 5,
 }
 
 /// <summary>One event of a step (<see cref="MotionEventKind"/> says which fields mean something).</summary>
@@ -353,7 +383,8 @@ public static class MotionStep
         ArgumentNullException.ThrowIfNull(view);
         if (state.PressTimer > 0)
             state.PressTimer--;
-        state.Yaw = input.Yaw;
+        if (parameters.TrailerLength == 0f)
+            state.Yaw = input.Yaw; // DV1769: a vehicle with a trailing end keeps its own heading (TrailerMotion)
 
         // DV263: only a walking capsule with a ramp keeps a velocity; a slide, a throw, zero gravity and a stop drop it.
         bool walking = state.Driver == MotionDriver.Grounded || state.Driver == MotionDriver.Prone;
@@ -377,6 +408,11 @@ public static class MotionStep
             view = new BlobPasserView(view); // a blob creature walks through the blob's tiles (PASSBLOB)
         if (!parameters.NoClip && !parameters.PassesFlaps && state.Posture != Posture.Lying)
             view = new FlapsView(view); // DEVIATION(DV360): the flaps stop a standing capsule at their tile, before tg's refused Move
+        if (walking && parameters.TrailerLength > 0f)
+        {
+            TrailerMotion.Step(ref state, in input, in parameters, view, events, selfId); // DEVIATION(DV1769)
+            return;
+        }
         int radius = RadiusSubunits(parameters.Radius);
         int x0 = state.X;
         int y0 = state.Y;
@@ -1017,9 +1053,9 @@ public static class MotionStep
         }
     }
 
-    private static ReadOnlySpan<byte> PressOrder => new byte[] { MotionDir.North, MotionDir.South, MotionDir.East, MotionDir.West };
+    internal static ReadOnlySpan<byte> PressOrder => new byte[] { MotionDir.North, MotionDir.South, MotionDir.East, MotionDir.West };
 
-    private static (int X, int Y) Neighbour(int x, int y, byte dir) => dir switch
+    internal static (int X, int Y) Neighbour(int x, int y, byte dir) => dir switch
     {
         MotionDir.North => (x, y + 1),
         MotionDir.South => (x, y - 1),
@@ -1129,7 +1165,7 @@ public static class MotionStep
     // The cardinal border crossings of the centre's path from (x0, y0) to (x1, y1), in path order (an exact corner gives
     // north/south first). When the straight path's order would step through a solid tile or a blocked face (it cut a wall's
     // corner that the sweep went around), the sweep's own order is used: north/south first, then east/west, else the reverse.
-    private static void AddCrossings(int x0, int y0, int x1, int y1, int z, ICollisionView view, MotionEvents events)
+    internal static void AddCrossings(int x0, int y0, int x1, int y1, int z, ICollisionView view, MotionEvents events)
     {
         int tx0 = MotionMath.TileOf(x0);
         int ty0 = MotionMath.TileOf(y0);
@@ -1259,6 +1295,8 @@ internal sealed class NoClipView : ICollisionView
 
     public TileEdges EdgesOf(int x, int y, int z) => TileEdges.None;
 
+    public int StairShift(int x, int y, int z, byte dir) => _inner.StairShift(x, y, z, dir);
+
     public void GatherCapsules(int x, int y, int z, int range, long exclude, List<CapsuleObstacle> into)
     {
     }
@@ -1290,6 +1328,10 @@ internal sealed class ClimberView : ICollisionView
 
     public bool DoorAt(int x, int y, int z) => _inner.DoorAt(x, y, z);
 
+    public int StairShift(int x, int y, int z, byte dir) => _inner.StairShift(x, y, z, dir);
+
+    public void GatherBodies(int x, int y, int z, int range, List<CapsuleObstacle> into) => _inner.GatherBodies(x, y, z, range, into);
+
     public void GatherCapsules(int x, int y, int z, int range, long exclude, List<CapsuleObstacle> into) => _inner.GatherCapsules(x, y, z, range, exclude, into);
 }
 
@@ -1319,6 +1361,10 @@ internal sealed class BlobPasserView : ICollisionView
 
     public bool DoorAt(int x, int y, int z) => _inner.DoorAt(x, y, z);
 
+    public int StairShift(int x, int y, int z, byte dir) => _inner.StairShift(x, y, z, dir);
+
+    public void GatherBodies(int x, int y, int z, int range, List<CapsuleObstacle> into) => _inner.GatherBodies(x, y, z, range, into);
+
     public void GatherCapsules(int x, int y, int z, int range, long exclude, List<CapsuleObstacle> into) => _inner.GatherCapsules(x, y, z, range, exclude, into);
 }
 
@@ -1347,6 +1393,10 @@ internal sealed class FlapsView : ICollisionView
     public byte LadderDir(int x, int y, int z) => _inner.LadderDir(x, y, z);
 
     public bool DoorAt(int x, int y, int z) => _inner.DoorAt(x, y, z);
+
+    public int StairShift(int x, int y, int z, byte dir) => _inner.StairShift(x, y, z, dir);
+
+    public void GatherBodies(int x, int y, int z, int range, List<CapsuleObstacle> into) => _inner.GatherBodies(x, y, z, range, into);
 
     public void GatherCapsules(int x, int y, int z, int range, long exclude, List<CapsuleObstacle> into) => _inner.GatherCapsules(x, y, z, range, exclude, into);
 }

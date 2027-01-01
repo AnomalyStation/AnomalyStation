@@ -288,6 +288,14 @@ public readonly record struct MotionParams(float TilesPerTick, float Radius, boo
     /// <summary>The bits of a full <see cref="GravityMask"/>: 7 x 7 tiles.</summary>
     public const ulong GravityMaskAll = (1UL << 49) - 1;
 
+    /// <summary>
+    /// DEVIATION(DV1769): the tiles from the capsule to the trailing end of the vehicle it drives (tg's golf cart and its bed), 0 for none; then
+    /// <see cref="TrailerMotion"/> steps it. A driver has no walk or run to toggle, so the numbers travel in fields that mean nothing for it: the length
+    /// is <see cref="IntentTilesPerTick"/> while <see cref="IntentMoveDelayTicks"/> is 0 (a mob's own is at least 1), the steering's largest sine is
+    /// what <see cref="MoveFeel.StrafeSlow"/> leaves of 1, and the speed backward what <see cref="MoveFeel.BackSlow"/> leaves.
+    /// </summary>
+    public float TrailerLength => IntentMoveDelayTicks == 0 ? IntentTilesPerTick : 0f;
+
     /// <summary>tg's running speed at <c>MOVE_SPEED_SCALE</c> 1: <c>RUN_DELAY</c> 1.5 ds per tile, 3 ticks of move delay.</summary>
     public static MotionParams DefaultRun => new(MotionMath.TilesPerTickFor(1.5f, 1f), MotionMath.DefaultRadius, true, 3);
 }

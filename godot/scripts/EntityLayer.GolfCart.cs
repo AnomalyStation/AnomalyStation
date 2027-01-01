@@ -21,15 +21,16 @@ public partial class EntityLayer
         public bool Placed, Loaded;
         public bool Drawn, Shown; // its body stands for both halves; in sight
 
-        // The half a mob at this tile rides: tg keeps a rider on the tile of what he is buckled to.
+        // The half a mob rides: the one he is buckled to.
         public bool Carries(in EntityState mob, out bool onBed)
         {
-            onBed = Bed != null && At(Bed, mob);
-            return Placed && (onBed || At(Front, mob));
+            long seat = RiderPose.MountId(mob);
+            onBed = Bed != null && seat == Bed.Entity.Id;
+            return Placed && (onBed || seat == Front.Entity.Id);
         }
 
-        private static bool At(Entry half, in EntityState mob)
-            => (half.Entity.State.X, half.Entity.State.Y, half.Entity.State.Z) == (mob.X, mob.Y, mob.Z);
+        // DV1769: whether this bed says that it hangs on this cart, wherever the two stand.
+        public bool Tows(Entry bed) => bed.Entity.State.Mount == Front.Entity.Id;
     }
 
     private readonly List<Cart> _carts = new();
@@ -72,11 +73,12 @@ public partial class EntityLayer
         {
             EntityState front = cart.Front.Entity.State;
             (int aheadX, int aheadY) = GolfCart.Ahead(front.Dir);
-            if (cart.Bed == null || cart.Bed.Entity.State is var had && (had.Z != front.Z || Math.Abs(had.X - front.X) + Math.Abs(had.Y - front.Y) > 2))
+            if (cart.Bed == null || !cart.Tows(cart.Bed) && cart.Bed.Entity.State is var had && (had.Z != front.Z || Math.Abs(had.X - front.X) + Math.Abs(had.Y - front.Y) > 2))
             {
                 if (cart.Bed != null)
                     cart.Bed.Cart = null;
-                cart.Bed = _cartBeds.Find(b => b.Cart == null && (b.Entity.State.X, b.Entity.State.Y, b.Entity.State.Z) == (front.X - aheadX, front.Y - aheadY, front.Z));
+                cart.Bed = _cartBeds.Find(b => b.Cart == null && cart.Tows(b))
+                    ?? _cartBeds.Find(b => b.Cart == null && (b.Entity.State.X, b.Entity.State.Y, b.Entity.State.Z) == (front.X - aheadX, front.Y - aheadY, front.Z));
                 if (cart.Bed != null)
                     cart.Bed.Cart = cart;
             }
@@ -86,14 +88,20 @@ public partial class EntityLayer
                 HideCart(cart);
                 continue;
             }
-            (double, double)? behind = cart.Bed != null && TryPose(cart.Bed.Entity, renderTick, out RenderPose bed) ? (bed.X, bed.Y) : null;
+            cart.Floor = FloorUnder(pose);
+            (double, double)? behind = null;
+            if (cart.Bed != null && TryPose(cart.Bed.Entity, renderTick, out RenderPose bed))
+            {
+                behind = (bed.X, bed.Y);
+                cart.Floor = (cart.Floor + FloorUnder(bed)) / 2; // on a flight the body stands level, midway between the heights of its two ends
+            }
             cart.Place = GolfCart.PlaceOf(pose.Dir, pose.X, pose.Y, behind);
-            cart.Floor = TileSpace.WorldY(pose.Z) + pose.Rise;
-            // on a flight the body stands level, at the height of the flight under its middle
-            if (RampOn != null && RampOn((float)cart.Place.X, (float)cart.Place.Y, pose.Z, out float ramp))
-                cart.Floor += ramp;
         }
     }
+
+    // The height of the floor or of the flight that a half of a cart stands on.
+    private float FloorUnder(in RenderPose half)
+        => TileSpace.WorldY(half.Z) + half.Rise + (RampOn != null && RampOn(half.X, half.Y, half.Z, out float ramp) ? ramp : 0f);
 
     // The cart a mob is buckled to, and where its feet are on it: in the seat, or on the bed.
     private Cart CartUnder(Entry e, in RenderPose pose, out Vector3 feet, out bool onBed)

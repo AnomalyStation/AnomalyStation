@@ -581,6 +581,7 @@ public partial class EntityLayer : Node3D
                 e.LiesOnTop = restCell.HasValue;
                 e.StandsAt = onCartBed && !e.LiesOnTop ? GolfCart.BedHeight : 0f;
                 e.Support = (PlayerSpritePose.CartBed, -(float)ridden.Place.Heading, Vector3.Zero);
+                pose = pose with { Yaw = GolfCart.RiderYaw(ridden.Place, ridden.Front.Entity.State.Dir, pose.Dir) }; // DV1769: turned with it at any angle
                 if (e.Entity.Id == ownId)
                     OwnCartSpot = position;
             }

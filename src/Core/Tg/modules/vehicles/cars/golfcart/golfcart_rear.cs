@@ -308,6 +308,35 @@ public partial class obj_golfcart_rear : obj
         return dot;
     }
 
+    // DEVIATION(DV1769): the bed of a freely driven cart onto the tile under its end of the rod, which may be a diagonal step away, its passengers
+    // with it. It hangs on the cart: moved as between levels, open space under it does not drop it, nor them. What tg's forceMove and the
+    // passengers' own steps do about pulls is done here, since a move between levels leaves them alone.
+    internal async DmTask follow_rod(turf destination)
+    {
+        turf from = get_turf(this) as turf;
+        if (pulledby != null)
+            await pulledby.stop_pulling();
+        moving_from_parent = TRUE;
+        currently_z_moving = CURRENTLY_Z_MOVING_GENERIC;
+        try
+        {
+            await forceMove(destination); // doMove carries the passengers
+        }
+        finally
+        {
+            moving_from_parent = FALSE;
+            set_currently_z_moving(FALSE, TRUE);
+            foreach (mob passenger in Dm.each<mob>(buckled_mobs))
+                passenger.set_currently_z_moving(FALSE, TRUE);
+        }
+        foreach (mob passenger in Dm.each<mob>(buckled_mobs))
+        {
+            if (passenger.pulling != null && get_dist(passenger, passenger.pulling) > 1)
+                await passenger.pulling.move_from_pull(passenger, from, glide_size);
+            await passenger.check_pulling();
+        }
+    }
+
     // tg: code/modules/vehicles/cars/golfcart/golfcart_rear.dm:218
     public override async DmTask<object> doMove(atom destination = null)
     {
@@ -350,6 +379,8 @@ public partial class obj_golfcart_rear : obj
             return TRUE;
         if (parent.allow_crawler_through(mover))
             return TRUE;
+        if (parent.dm_drives_free && LocomotionSeam.CrossesByPlace(mover))
+            return TRUE; // DEVIATION(DV1769): as the front's
         return dot;
     }
 

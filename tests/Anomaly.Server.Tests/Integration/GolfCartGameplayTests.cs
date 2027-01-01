@@ -86,6 +86,8 @@ public class GolfCartGameplayTests(ITestOutputHelper output)
         Assert.True(GolfCart.Load(tables, Look(out _)).IsNone);
 
         // a passenger stands on the bed's tile, on the left of its middle line whichever way it faces; a driver sits on the cart's
+        // (Alice stood where the cart was made, and its body has pushed her out: back to the bed first)
+        In(() => { Waiting.NoSleep(me.forceMove(get_turf(bed))); return 0; });
         Assert.True(In(() => Dm.truthy(Waiting.NoSleep(bed.buckle_mob(me, force: TRUE)))));
         foreach (float dir in new[] { NORTH, EAST, SOUTH, WEST })
         {

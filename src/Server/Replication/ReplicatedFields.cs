@@ -236,6 +236,8 @@ public static class ReplicatedFields
     {
         if (movable is mob_living { buckled: { } host })
             return host.dm_id;
+        if (movable is obj_golfcart_rear { parent: { } cart } && LocomotionSeam.RidesFree(cart))
+            return cart.dm_id; // DV1769: the two halves of a freely driven cart may stand on any two tiles: the client pairs them by this
         mob puller = movable.pulledby;
         if (puller == null && movable.buckled_mobs != null)
             foreach (mob_living rider in Dm.each_cast<mob_living>(movable.buckled_mobs))

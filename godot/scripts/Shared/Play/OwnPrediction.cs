@@ -35,6 +35,10 @@ public sealed class OwnExcludingView : ICollisionView
 
     public int LevelShift(int x, int y, int z, byte dir) => _inner.LevelShift(x, y, z, dir);
 
+    public int StairShift(int x, int y, int z, byte dir) => _inner.StairShift(x, y, z, dir);
+
+    public void GatherBodies(int x, int y, int z, int range, List<CapsuleObstacle> into) => _inner.GatherBodies(x, y, z, range, into);
+
     public bool OnLift(int x, int y, int z) => _inner.OnLift(x, y, z);
 
     public byte LadderDir(int x, int y, int z) => _inner.LadderDir(x, y, z);
@@ -85,6 +89,10 @@ internal sealed class OpenCellView : ICollisionView
     public bool IsHandhold(int x, int y, int z) => _inner.IsHandhold(x, y, z);
 
     public int LevelShift(int x, int y, int z, byte dir) => _inner.LevelShift(x, y, z, dir);
+
+    public int StairShift(int x, int y, int z, byte dir) => _inner.StairShift(x, y, z, dir);
+
+    public void GatherBodies(int x, int y, int z, int range, List<CapsuleObstacle> into) => _inner.GatherBodies(x, y, z, range, into);
 
     public bool OnLift(int x, int y, int z) => _inner.OnLift(x, y, z);
 
@@ -231,6 +239,7 @@ public sealed class OwnPrediction
     /// </summary>
     public void OnOwnState(OwnState own)
     {
+        _drawnTrailing = null;
         _clock.ObserveBufferDepth(own.InputBufferDepth);
         BufferDepth = own.InputBufferDepth;
         if (!own.HasMotion)
@@ -298,6 +307,7 @@ public sealed class OwnPrediction
     {
         if (_predictor == null || dtSeconds < 0)
             return;
+        _drawnTrailing = null;
         _yaw = MoveWish.CompassYaw(godotYaw);
         _wishNow = MoveWish.FromKeys(keys, godotYaw);
         _predictor.Decay((float)dtSeconds);
@@ -353,12 +363,39 @@ public sealed class OwnPrediction
     /// </summary>
     public (float X, float Y, int Z) RenderPosition()
     {
+        if (_drawnTrailing is { } drawn)
+            return drawn;
         (float x, float y, int z) = RenderPositionOffTram();
         // DEVIATION(DV403): on a moving tram, the share of its next step the tick in progress has reached (the step lands with the next frame)
         MotionState predicted = _predictor.Predicted;
         (float tx, float ty) = _view.TramDrawShift(predicted.TileX, predicted.TileY, predicted.Z, (float)Math.Clamp(_phase, 0.0, 1.0));
+        if (DrivesTrailer)
+            _drawnTrailing = (x + tx, y + ty, z);
         return (x + tx, y + ty, z);
     }
+
+    // DV1769: this frame's answer while a vehicle with a trailing end is driven: its step looks at more tiles than a walker's, and a frame asks for it
+    // several times (the own body, both halves of the vehicle, the camera).
+    private (float X, float Y, int Z)? _drawnTrailing;
+
+    /// <summary>
+    /// DV1769: where the trailing end of the vehicle that the own capsule drives is drawn (a golf cart's bed): behind <see cref="RenderPosition"/>
+    /// along the vehicle's heading at the same moment. Null while it drives none.
+    /// </summary>
+    public (float X, float Y)? RenderTrailer()
+    {
+        if (!DrivesTrailer)
+            return null;
+        (float x, float y, _) = RenderPosition();
+        (float east, float north) = MotionMath.Facing(_drawnHeading);
+        float length = _params.TrailerLength;
+        return (x - east * length, y - north * length);
+    }
+
+    /// <summary>DV1769: whether the own capsule drives a vehicle with a trailing end and has reached its place (one that gets on slides there first).</summary>
+    public bool DrivesTrailer => _predictor != null && !TileDriven && _params.TrailerLength > 0f && !_predictor.Predicted.Slide.Active;
+
+    private ushort _drawnHeading;
 
     /// <summary>The newest tick in progress as the own capsule is drawn (<see cref="NewestSeq"/>'s tick plus this share of the next one).</summary>
     public double Phase => Math.Clamp(_phase, 0.0, 1.0);
@@ -373,7 +410,7 @@ public sealed class OwnPrediction
         _renderEvents.Clear();
         _view.SteppingFrame = frame;
         MotionStep.Step(ref state, input, here, _view, _renderEvents);
-        for (int i = 0; WouldPush != null && i < _renderEvents.Count; i++)
+        for (int i = 0; WouldPush != null && here.TrailerLength == 0f && i < _renderEvents.Count; i++)
         {
             MotionEvent press = _renderEvents[i];
             if (press.Kind != MotionEventKind.Pressing || !WouldPush(in press, state.Z, frame))
@@ -420,6 +457,7 @@ public sealed class OwnPrediction
             (float rx, float ry) = _predictor.VisualOffset;
             float x = MotionMath.ToTiles(state.X) + MotionMath.ToTiles(next.X - state.X) * (float)phase;
             float y = MotionMath.ToTiles(state.Y) + MotionMath.ToTiles(next.Y - state.Y) * (float)phase;
+            _drawnHeading = unchecked((ushort)(state.Yaw + (int)MathF.Round((short)(ushort)(next.Yaw - state.Yaw) * (float)phase)));
             // D325, DV370: the drawn point past the top stair is on the level above, as the tick's end will put it (no drop under the flight)
             bool crossed = (int)MathF.Round(x) != state.TileX || (int)MathF.Round(y) != state.TileY;
             return (x + rx, y + ry, crossed ? next.Z : state.Z);
@@ -438,6 +476,7 @@ public sealed class OwnPrediction
             MotionParams part = here with { DriftX = (short)MathF.Round(here.DriftX * share), DriftY = (short)MathF.Round(here.DriftY * share) };
             MotionStep.Step(ref state, new MotionInput(0, 0, 0, _yaw, MotionInputFlags.None), part, _view, null);
         }
+        _drawnHeading = state.Yaw;
         (float ox, float oy) = _predictor.VisualOffset;
         return (MotionMath.ToTiles(state.X) + ox, MotionMath.ToTiles(state.Y) + oy, state.Z);
     }
@@ -455,6 +494,7 @@ public sealed class OwnPrediction
     public void Reset()
     {
         _predictor = null;
+        _drawnTrailing = null;
         _phase = 0;
         _wish.Reset();
         _hasLast = false;

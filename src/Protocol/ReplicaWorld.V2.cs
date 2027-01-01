@@ -590,6 +590,10 @@ public sealed partial class ReplicaWorld
 
         public int LevelShift(int x, int y, int z, byte dir) { (x, y) = At(x, y, z); return _world.LevelShiftGuess(x, y, z, dir); }
 
+        public int StairShift(int x, int y, int z, byte dir) { (x, y) = At(x, y, z); return _world.StairShift(x, y, z, dir); }
+
+        public void GatherBodies(int x, int y, int z, int range, List<CapsuleObstacle> into) => _world.GatherBodies(x, y, z, range, into);
+
         public bool OnLift(int x, int y, int z) { (x, y) = At(x, y, z); return _world.LiftAt(x, y, z); }
 
         public byte LadderDir(int x, int y, int z) { (x, y) = At(x, y, z); return _world.LadderDir(x, y, z); }
@@ -611,6 +615,13 @@ public sealed partial class ReplicaWorld
                 // few things are capsules: the rest are passed before their whole state is copied (the own prediction asks at every step of every frame)
                 if (!e.HasPos)
                     continue;
+                if (IsCart(e) || IsCartBed(e))
+                {
+                    // DV1769: the cart answers for its bed; the ride of the stepping body, and the cart whose bed it sits on, are no obstacle to it
+                    if (IsCart(e) && e.Id != ownRide && _world.FreeCartBed(e.Id)?.Id != ownRide)
+                        _world.GatherCart(e, x, y, z, range, into);
+                    continue;
+                }
                 EntityState s = e.State;
                 // DV892: a mob riding a mob (its mount, version 103) moves with its mount, whose capsule stands for both; DV1719: so does a ridden vehicle's rider
                 if (!s.HasPos || s.Id == exclude || s.Id == ownRide || s.Z != z || PostureBits.IsLying(s.Posture)
@@ -633,8 +644,8 @@ public sealed partial class ReplicaWorld
 
         private const string MechPath = "/obj/vehicle/sealed/mecha";
 
-        // DV1719: a ridden vehicle with a free place (the server sends one for every ridden vehicle but the golf cart)
-        private static bool IsFreeRide(ReplicaEntity e) => e.HasPos && e.TypePath?.StartsWith("/obj/vehicle/ridden", StringComparison.Ordinal) == true;
+        // DV1719: a ridden vehicle with a free place, or a golf cart's bed (DV1769)
+        private static bool IsFreeRide(ReplicaEntity e) => e.HasPos && (e.TypePath?.StartsWith("/obj/vehicle/ridden", StringComparison.Ordinal) == true || IsCartBed(e));
     }
 }
 
