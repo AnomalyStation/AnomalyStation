@@ -54,8 +54,8 @@ public static partial class GlobalProcs
             pixel_y += ICON_SIZE_Y;
             new_y--;
         }
-        new_x = clamp(new_x, 1, world.maxx);
-        new_y = clamp(new_y, 1, world.maxy);
+        new_x = clamp(new_x, OpenSpace.West(starting.z), OpenSpace.East(starting.z));
+        new_y = clamp(new_y, OpenSpace.South(starting.z), OpenSpace.North(starting.z));
         return locate(new_x, new_y, starting.z);
     }
 

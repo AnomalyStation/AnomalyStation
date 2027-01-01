@@ -147,8 +147,8 @@ internal static class Distances
         }
     }
 
-    /// <summary>Adds the turfs of some other levels that are within n tiles of a turf; with <paramref name="all"/> also those of open space that nobody needed yet.</summary>
-    internal static void AddLevels(World world, DmList turfs, turf center, float n, IEnumerable<int> levels, bool all = false)
+    /// <summary>Adds the turfs of some other levels that are within n tiles of a turf; with <paramref name="kept"/> not those of open space that stand only for the moment.</summary>
+    internal static void AddLevels(World world, DmList turfs, turf center, float n, IEnumerable<int> levels, bool kept = false)
     {
         foreach (int z in levels)
         {
@@ -162,7 +162,7 @@ internal static class Distances
                     if (!IsAround(dx, dy, n, rise))
                         continue;
                     (int x, int y) = (center.dm_grid_x + dx, center.dm_grid_y + dy);
-                    if ((all ? grid.Make(x, y, z) : grid.TurfAt(x, y, z)) is { } near)
+                    if (grid.TurfAt(x, y, z) is { } near && !(kept && near.dm_alone))
                         turfs.Add(near);
                 }
             }

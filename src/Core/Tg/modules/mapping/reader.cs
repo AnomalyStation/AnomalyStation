@@ -436,6 +436,8 @@ public partial class datum_parsed_map : datum
         // Building y coordinate ranges
         float y_relative_to_absolute = Dm.num(y_offset) - 1;
         float x_relative_to_absolute = Dm.num(x_offset) - 1;
+        // the bounds of the level it is loaded on (tg: 1 to world.maxx and maxy): open space goes on past the station's own field
+        (float west, float south, float east, float north) = MapGrid.Current.Bounds((int)Dm.num(z_offset));
 
         // Ok so like. something important
         // We talk in "relative" coords here, so the coordinate system of the map datum
@@ -447,7 +449,7 @@ public partial class datum_parsed_map : datum
         float relative_y = Dm.num(first_column.ycrd);
         float highest_y = relative_y + y_relative_to_absolute;
 
-        if (!Dm.truthy(crop_map) && highest_y > Dm.world.maxy)
+        if (!Dm.truthy(crop_map) && highest_y > north)
         {
             if (Dm.truthy(new_z))
             {
@@ -459,11 +461,12 @@ public partial class datum_parsed_map : datum
                 Dm.world.increase_max_y(highest_y);
             }
             expanded_y = TRUE;
+            north = highest_y;
         }
 
         // Skip Y coords that are above the smallest of the three params
         // So maxy and y_upper get to act as thresholds, and relative_y can play
-        float y_skip_above = Math.Min(Math.Min(Dm.world.maxy - y_relative_to_absolute, Dm.num(y_upper)), relative_y);
+        float y_skip_above = Math.Min(Math.Min(north - y_relative_to_absolute, Dm.num(y_upper)), relative_y);
         // How many lines to skip because they'd be above the y cuttoff line
         float y_starting_skip = relative_y - y_skip_above;
         highest_y -= y_starting_skip;
@@ -471,14 +474,14 @@ public partial class datum_parsed_map : datum
         // Y is the LOWEST it will ever be here, so we can easily set a threshold for how low to go
         float line_count = length(first_column.gridLines);
         float lowest_y = relative_y - (line_count - 1); // -1 because we decrement at the end of the loop, not the start
-        float y_ending_skip = Math.Max(Math.Max(Dm.num(y_lower), 1 - y_relative_to_absolute) - lowest_y, 0);
+        float y_ending_skip = Math.Max(Math.Max(Dm.num(y_lower), south - y_relative_to_absolute) - lowest_y, 0);
 
         // X setup
         float x_delta_with = Dm.num(x_upper);
         if (Dm.truthy(crop_map))
         {
             // Take our smaller crop threshold yes?
-            x_delta_with = Math.Min(x_delta_with, Dm.world.maxx);
+            x_delta_with = Math.Min(x_delta_with, east);
         }
 
         // We're gonna skip all the entries above the upper x, or maxx if cropMap is set
@@ -493,7 +496,7 @@ public partial class datum_parsed_map : datum
             float delta = Math.Max(final_x - x_delta_with, 0);
             final_x -= delta;
         }
-        if (final_x > Dm.world.maxx && !Dm.truthy(crop_map))
+        if (final_x > east && !Dm.truthy(crop_map))
         {
             if (Dm.truthy(new_z))
             {
@@ -507,7 +510,7 @@ public partial class datum_parsed_map : datum
             expanded_x = TRUE;
         }
 
-        float lowest_x = Math.Max(Dm.num(x_lower), 1 - x_relative_to_absolute);
+        float lowest_x = Math.Max(Dm.num(x_lower), west - x_relative_to_absolute);
 
         // Amount we offset the grid zcrd to get the true zcrd
         float grid_z_offset = Dm.num(z_offset) - 1;
@@ -782,9 +785,12 @@ public partial class datum_parsed_map : datum
             {
                 old_area = (area)crds.loc;
                 // LISTASSERTLEN(old_area.turfs_to_uncontain_by_zlevel, crds.z, list()) (__HELPERS/_lists.dm:114), expanded inline
-                dm_list_assert_len(old_area.turfs_to_uncontain_by_zlevel, crds.z);
+                if (!crds.dm_alone) // (a tile of open space made for the moment is in no list of its area's)
+                {
+                    dm_list_assert_len(old_area.turfs_to_uncontain_by_zlevel, crds.z);
+                    Dm.append_at(old_area.turfs_to_uncontain_by_zlevel, crds.z, crds);
+                }
                 dm_list_assert_len(area_instance.turfs_by_zlevel, crds.z);
-                Dm.append_at(old_area.turfs_to_uncontain_by_zlevel, crds.z, crds);
                 Dm.append_at(area_instance.turfs_by_zlevel, crds.z, crds);
             }
             area_instance.contents.Add(crds);

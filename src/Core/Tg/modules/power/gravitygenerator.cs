@@ -589,8 +589,9 @@ public partial class obj_machinery_gravity_generator_main : obj_machinery_gravit
         turf T = get_turf(this);
         if (!Dm.truthy(T))
             return FALSE;
-        if (Dm.truthy(GLOB.gravity_generators[Dm.text("[]", T.z)]))
-            return length(GLOB.gravity_generators[Dm.text("[]", T.z)]);
+        float level = Dm.truthy(SSmapping.level_trait(T.z, ZTRAIT_STATION)) ? OpenSpace.Deck(T.z) : T.z; // (update_list: one in open space near the station counts on the station's levels)
+        if (Dm.truthy(GLOB.gravity_generators[Dm.text("[]", level)]))
+            return length(GLOB.gravity_generators[Dm.text("[]", level)]);
         return FALSE;
     }
 

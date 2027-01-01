@@ -46,6 +46,7 @@ public class ZeroGReturnTests
             var d = Dm.locate<obj_machinery_door_airlock>(((turf)locate(39, 118, z)).contents);
             _output.WriteLine($"door {d.type} locked {d.locked} powered {d.hasPower()} welded {d.welded} operating {d.operating} area {((turf)d.loc).loc.type}; 117 {((turf)locate(39, 117, z)).type} in {((turf)locate(39, 117, z)).loc.type}; 119 {((turf)locate(39, 119, z)).type} in {((turf)locate(39, 119, z)).loc.type}");
             qdel(d); // its cycling and access are not the point
+            Decompression.Of(w.World).Set(AirFeel.Default with { Seconds = 0 }); // (the airlock's air does not sweep the player away from it)
             return 0;
         });
         w.Run(Second);
@@ -90,6 +91,7 @@ public class ZeroGReturnTests
         (int X, int Y) space = default, door = default, floor = default;
         In(w, () =>
         {
+            Decompression.Of(w.World).Set(AirFeel.Default with { Seconds = 0 }); // (the station's air does not throw the player back out through the door)
             foreach (var d in Dm.each_cast<obj_machinery_door_airlock_external>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_door_airlock_external))))
             {
                 if (Dm.truthy(d.locked) || d.loc is not turf t || (int)t.z != z || space != default)

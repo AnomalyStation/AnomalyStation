@@ -27,7 +27,7 @@ public static partial class GlobalProcs
         var ship = SSmapping.map_templates["battlecruiser_starfury.dmm"] as datum_map_template;
         float x = rand(TRANSITIONEDGE, world.maxx - TRANSITIONEDGE - ship.width);
         float y = rand(TRANSITIONEDGE, world.maxy - TRANSITIONEDGE - ship.height);
-        float? z = SSmapping.empty_space?.z_value;
+        float? z = OpenSpace.EmptyLevel() ?? SSmapping.empty_space?.z_value; // DEVIATION(DV2058): with open space round the station, a level far over or under it
         if (z == null)
             throw Dm.CRASH("Battlecruiser found no empty space level to load in!", "code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm", 144);
 

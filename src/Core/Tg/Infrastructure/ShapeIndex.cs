@@ -146,15 +146,39 @@ public sealed class ShapeIndex
         Refresh();
         if (!_things.TryGetValue(thing.dm_id, out Solid solid) || solid.Loose is not { } loose)
             return;
-        (int, int, int)[] before = solid.Tiles;
-        PlaceAt(solid, in state);
-        if (!ReferenceEquals(before, solid.Tiles))
-        {
-            Leave(solid, before);
-            Enter(solid);
-        }
+        Move(solid, in state);
         _loose.Put(thing.dm_id, in state, in loose);
         _stirred.Add(thing.dm_id);
+    }
+
+    /// <summary>
+    /// A thing went some tiles and levels away along with the tile it is on (<see cref="FarDrift"/>): what is known of its shape stays, only the place is another. A loose
+    /// thing's is told by <see cref="Shift"/>.
+    /// </summary>
+    /// <param name="tell">Whether the replicator is to hear of it.</param>
+    internal void WentAlong(atom_movable thing, int east, int north, int levels, bool tell)
+    {
+        Refresh();
+        if (_things.TryGetValue(thing.dm_id, out Solid solid) && solid.Loose == null)
+        {
+            if (solid.Counts || solid.Rise != 0)
+                _changed.Add(thing.dm_id); // (it is part of what bodies meet on its tiles)
+            MotionState at = solid.At;
+            (at.X, at.Y, at.Z) = (at.X + east * MotionMath.SubunitsPerTile, at.Y + north * MotionMath.SubunitsPerTile, at.Z + levels);
+            Move(solid, in at);
+        }
+        if (tell)
+            _hints.Tell(thing);
+    }
+
+    private void Move(Solid solid, in MotionState to)
+    {
+        (int, int, int)[] before = solid.Tiles;
+        PlaceAt(solid, in to);
+        if (ReferenceEquals(before, solid.Tiles))
+            return;
+        Leave(solid, before);
+        Enter(solid);
     }
 
     /// <summary>Where a thing is that moves when somebody drags it or walks against it, and how it does; false for one that stays.</summary>
@@ -677,6 +701,9 @@ public sealed class ShapeIndex
             Note(atom);
             next?.VisibilityChanged(atom);
         }
+
+        // The replicator alone hears that a thing is somewhere else: nothing about it has to be looked at again here.
+        public void Tell(object atom) => next?.Moved(atom);
 
         public void Deleted(long id)
         {

@@ -100,7 +100,7 @@ public static partial class LocomotionSeam
         }
         load.Items.Add(item);
         item.dm_lies_in = into;
-        if (seam.Things.Remove(item.dm_id))
+        if (seam.Release(item.dm_id))
             ShapeIndex.Of(world).Changed(item);
         FlightSeam.Glide(item, FlightArc.None); // (its rest point on the tile)
         PresentationSinks.Of(world).Replication?.Moved(item);

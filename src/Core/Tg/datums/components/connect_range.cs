@@ -76,6 +76,7 @@ public partial class datum_component_connect_range : datum_component
     {
         if (Dm.truthy(tracked)) //Unregister the signals from the old tracked and its surroundings
         {
+            SpaceWatch.Of(World.Current).Remove(this);
             unregister_signals(isturf(tracked) ? tracked : tracked.loc, turfs);
             turfs = Dm.list();
             UnregisterSignal(tracked, Dm.list(
@@ -104,6 +105,7 @@ public partial class datum_component_connect_range : datum_component
     public virtual void update_signals(atom target = null, atom old_loc = null)
     {
         turf current_turf = get_turf(target);
+        SpaceWatch.Of(World.Current).Remove(this);
         if (current_turf == null)
         {
             unregister_signals(old_loc, turfs);
@@ -125,8 +127,11 @@ public partial class datum_component_connect_range : datum_component
 
         // Reconcile subscriptions even on the same turf: the container may have changed.
         DmList old_turfs = turfs;
-        turfs = OpenSpace.RangeTurfs(range, current_turf); // (tg: RANGE_TURFS; it listens to every tile there)
-        (parent as datum_proximity_monitor)?.dm_add_levels(turfs, current_turf);
+        var monitor = parent as datum_proximity_monitor;
+        turfs = monitor?.dm_turfs_within(range, current_turf) ?? OpenSpace.RangeTurfs(range, current_turf); // (tg: RANGE_TURFS; it listens to every tile there)
+        monitor?.dm_add_levels(turfs, current_turf);
+        if (monitor is { dm_is_told: true })
+            SpaceWatch.Of(World.Current).Add(this, current_turf);
         unregister_signals(old_loc, Dm.sub(old_turfs, turfs) as DmList);
         if (loc_is_movable)
         {

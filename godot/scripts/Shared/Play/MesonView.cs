@@ -64,10 +64,12 @@ public static class MesonView
         {
             if (visibleLevel?.Invoke(z) == false)
                 continue;
-            int column = x / 8 % (width / 8) * 8, row = y / 8 % chunkRows, layer = ((z - TileSpace.GroundLevel) % levels + levels) % levels;
+            int column = Wrap(x >> 3, width / 8) * 8, row = Wrap(y >> 3, chunkRows), layer = Wrap(z - TileSpace.GroundLevel, levels);
             int index = (layer * chunkRows + row) * width + column;
             for (int i = 0; i < 8; i++)
                 texels[index + i] = (byte)(~obscured >> (8 * i));
         }
+
+        static int Wrap(int at, int count) => (at % count + count) % count;
     }
 }

@@ -103,6 +103,7 @@ public sealed partial class FlightSeam
         public int FarX, FarY; // it goes on to its tile's edge that way: open space lies ahead
         public bool Again; // it asks again soon for the tile it was refused
         public bool Unmoved; // a push found it at rest, and it has not moved yet: nothing is sent of it
+        public long WakesAt; // it drifts far from everybody, and is looked at again in this tick (0: every tick)
         public bool Gusts; // DV2055: it flies in the rush of a breach, which has it off the floor
     }
 
@@ -163,8 +164,9 @@ public sealed partial class FlightSeam
         FlightSeam seam = Of(World.Current);
         if (seam._bodies.TryGetValue(thing.dm_id, out Body b) && b.Bridging)
             return;
-        seam._bodies.Remove(thing.dm_id);
+        seam.Release(thing.dm_id);
         seam.SetArc(thing, FlightArc.None);
+        LocomotionSeam.Rouse(World.Current, thing);
     }
 
     /// <summary>
@@ -277,7 +279,7 @@ public sealed partial class FlightSeam
             ArrivesAt = now + ticks,
             Arc = new FlightArc(now, (float)sx, (float)sy, (int)Dm.num(am.z), (float)sl, (float)(dx / ticks), (float)(dy / ticks), (float)vl, (float)g),
         };
-        _bodies[am.dm_id] = body;
+        Keep(body);
         SetArc(am, body.Arc);
         return body;
     }
@@ -817,10 +819,10 @@ public sealed partial class FlightSeam
             return false;
         (double x, double y, double lift) = body.Arc.At(body.Clock);
         double since = World.Current.Tick - body.Clock;
-        _bodies.Remove(thing.dm_id);
+        Release(thing.dm_id);
         if (await LocomotionSeam.Land(thing, x + vx * since, y + vy * since, lift, vx, vy, body.Force, body.Drift))
             return true;
-        _bodies[thing.dm_id] = body;
+        Keep(body);
         return false;
     }
 
@@ -957,7 +959,7 @@ public sealed partial class FlightSeam
             Slides(body, x, y, body.Arc.Z, lift, 0, 0);
             return;
         }
-        _bodies.Remove(am.dm_id);
+        Release(am.dm_id);
         if (body.Unmoved)
             return;
         int z = (int)Dm.num(here.z);
@@ -985,7 +987,7 @@ public sealed partial class FlightSeam
         }
         // (a big thing that nothing carries slides onto the middle)
         Slides(body, x, y, z, 0, 0, 0);
-        _bodies[am.dm_id] = body;
+        Keep(body);
         await DmTask.CompletedTask;
     }
 
@@ -1000,7 +1002,7 @@ public sealed partial class FlightSeam
 
     private void Drop(Body body)
     {
-        _bodies.Remove(body.Thing.dm_id);
+        Release(body.Thing.dm_id);
         if (!QDELETED(body.Thing))
             SetArc(body.Thing, FlightArc.None);
     }
@@ -1120,7 +1122,7 @@ public sealed partial class FlightSeam
             {
                 // out of gravity: it goes on as it went, and sinks to the lower level
                 if (body == null)
-                    seam._bodies[falling.dm_id] = body = new Body { Thing = falling, Clock = world.Tick };
+                    seam.Keep(body = new Body { Thing = falling, Clock = world.Tick });
                 body.Kind = body.Throw != null ? Kind.Throw : Kind.Fall;
                 seam.Restart(body, x, y, below, lift + (z - below) * LevelPixels, vx, vy, Math.Min(vl, -SinkPixels), 0);
             }
@@ -1134,7 +1136,7 @@ public sealed partial class FlightSeam
         if (body == null || !seam._bodies.ContainsKey(falling.dm_id))
         {
             body = new Body { Thing = falling, Clock = world.Tick };
-            seam._bodies[falling.dm_id] = body;
+            seam.Keep(body);
         }
         body.Kind = body.Throw != null ? Kind.Throw : Kind.Fall;
         seam.Restart(body, x, y, below, lift + (z - below) * LevelPixels, vx, vy, vl, Gravity(world));
@@ -1169,7 +1171,7 @@ public sealed partial class FlightSeam
             return;
         }
         var body = new Body { Thing = thing, Clock = world.Tick, Kind = Kind.Fall };
-        seam._bodies[thing.dm_id] = body;
+        seam.Keep(body);
         seam.Restart(body, x, y, (int)Dm.num(here.z), liftPixels, 0, 0, 0, Gravity(world));
     }
 
@@ -1192,7 +1194,7 @@ public sealed partial class FlightSeam
             foreach ((long id, atom_movable thing) in seam._announced)
                 if (QDELETED(thing)) (gone ??= new List<long>()).Add(id);
             if (gone != null)
-                foreach (long id in gone) { seam._announced.Remove(id); seam._bodies.Remove(id); }
+                foreach (long id in gone) { seam._announced.Remove(id); seam.Release(id); }
         }
         if (seam._bodies.Count == 0)
         {
@@ -1200,7 +1202,8 @@ public sealed partial class FlightSeam
             seam._pushed.Clear();
             return;
         }
-        List<long> ids = [.. seam._pushed, .. seam._bodies.Keys];
+        seam.WakeUp(world);
+        List<long> ids = [.. seam._pushed, .. seam._awake];
         seam._pushed.Clear();
         foreach (long id in ids)
         {
@@ -1231,7 +1234,7 @@ public sealed partial class FlightSeam
                 (double x, double y, double lift) = body.Arc.At(body.Clock);
                 seam.Restart(body, x, y, (int)Dm.num(t.z), lift, 0, 0, 0, Dm.truthy(body.Thing.has_gravity(t)) ? Gravity(world) : 0);
             }
-            Waiting.Detach(seam.Advance(body, world.Tick));
+            Waiting.Detach(seam.GoOn(world, body));
         }
         // a click's aim lives for its tick and the next
         if (seam._aims.Count > 0)
@@ -1272,6 +1275,8 @@ public sealed partial class FlightSeam
             h.Add(b.Drift?.Y ?? 0);
             b.Force?.Hash(ref h);
             h.Add(b.ImpactLevels);
+            if (b.WakesAt != 0)
+                h.Add(b.WakesAt); // hashed only when set, as NoClip
             if (b.Gusts)
                 h.Add(0x4755);
         }

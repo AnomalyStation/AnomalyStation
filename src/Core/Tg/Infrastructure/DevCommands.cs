@@ -418,8 +418,8 @@ public static class DevCommands
         }
         int cx = (int)Dm.num(centre.x), cy = (int)Dm.num(centre.y), cz = (int)Dm.num(centre.z);
         int changed = 0;
-        foreach (turf t in Dm.each<turf>(block(Math.Max(1, cx - radius), Math.Max(1, cy - radius), cz,
-            Math.Min((int)Dm.num(Dm.world.maxx), cx + radius), Math.Min((int)Dm.num(Dm.world.maxy), cy + radius), cz)))
+        (int west, int south, int east, int north) = MapGrid.Current.Bounds(cz);
+        foreach (turf t in Dm.each<turf>(block(Math.Max(west, cx - radius), Math.Max(south, cy - radius), cz, Math.Min(east, cx + radius), Math.Min(north, cy + radius), cz)))
         {
             if (t is not turf_open open || open is turf_open_space || Dm.truthy(open.blocks_air) || open.air == null) continue;
             datum_gas_mixture air = open.air;
@@ -550,11 +550,11 @@ public static class DevCommands
     public static string Clean(turf centre, int radius, mob requester = null)
     {
         int cx = (int)Dm.num(centre.x), cy = (int)Dm.num(centre.y);
-        return CleanTiles(Math.Max(1, cx - radius), Math.Max(1, cy - radius), Math.Min((int)Dm.num(Dm.world.maxx), cx + radius),
-            Math.Min((int)Dm.num(Dm.world.maxy), cy + radius), (int)Dm.num(centre.z), requester);
+        (int west, int south, int east, int north) = MapGrid.Current.Bounds((int)centre.z);
+        return CleanTiles(Math.Max(west, cx - radius), Math.Max(south, cy - radius), Math.Min(east, cx + radius), Math.Min(north, cy + radius), (int)centre.z, requester);
     }
 
-    /// <summary>DV992: <c>clean all [Z]</c>: every tile of level <paramref name="z"/>.</summary>
+    /// <summary>DV992: <c>clean all [Z]</c>: every tile of level <paramref name="z"/>, in open space of the station's own field.</summary>
     public static string CleanAll(int z, mob requester = null)
         => CleanTiles(1, 1, (int)Dm.num(Dm.world.maxx), (int)Dm.num(Dm.world.maxy), z, requester);
 

@@ -34,7 +34,7 @@ public static class CameraViewPose
     {
         if (map == null)
             return new();
-        var cells = Anomaly.Core.Motion.FeedCells.Decode(encoded, map.Width, map.Height, map.Levels);
+        var cells = Anomaly.Core.Motion.FeedCells.Decode(encoded, map.Cells);
         if (!cells.Contains((x, y, z)))
             return new();
         var (low, high) = StackOf(z, map);
@@ -70,8 +70,9 @@ public static class CameraViewPose
         {
             if (z < low || z > high)
                 continue;
-            for (int y = Math.Max(1, eye.Y - EyeReach); y <= Math.Min(map.Height, eye.Y + EyeReach); y++)
-                for (int x = Math.Max(1, eye.X - EyeReach); x <= Math.Min(map.Width, eye.X + EyeReach); x++)
+            (int west, int south, int east, int north) = map.Cells.BoundsOf(z);
+            for (int y = Math.Max(south, eye.Y - EyeReach); y <= Math.Min(north, eye.Y + EyeReach); y++)
+                for (int x = Math.Max(west, eye.X - EyeReach); x <= Math.Min(east, eye.X + EyeReach); x++)
                     if (chunks.ContainsKey((ReplicaWorld.ChunkCoord(x), ReplicaWorld.ChunkCoord(y), z)) && !obscured(x, y, z))
                         cells.Add((x, y, z));
         }
@@ -89,8 +90,7 @@ public static class CameraViewPose
         IReadOnlyDictionary<(int X, int Y, int Z), ulong> chunks, Func<int, int, int, bool> obscured)
     {
         var cells = new HashSet<(int, int, int)>();
-        if (map == null || area.Z < 1 || area.Z > map.Levels || area.X1 < 1 || area.Y1 < 1
-            || area.X2 > map.Width || area.Y2 > map.Height)
+        if (map == null || !map.Cells.Holds(area.X1, area.Y1, area.Z) || !map.Cells.Holds(area.X2, area.Y2, area.Z))
             return cells;
         // picture_in_picture.cs names its popped-out map camera-[ref]_map. Ordinary map
         // popups (the detective's spyglasses) have no camera-network masks.

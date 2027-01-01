@@ -94,9 +94,7 @@ public partial class datum_action_cooldown_spell_teleport_radius_turf : datum_ac
             return FALSE;
 
         // putting them at the edge is dumb
-        if (selected.x > world.maxx - outer_tele_radius || selected.x < outer_tele_radius)
-            return FALSE;
-        if (selected.y > world.maxy - outer_tele_radius || selected.y < outer_tele_radius)
+        if (OpenSpace.IsNearEdge(selected, outer_tele_radius))
             return FALSE;
 
         return TRUE;

@@ -1,9 +1,14 @@
 # Endless space: fly anywhere, build anywhere
 
-Status (2026-12-31): stages 1 and 2 are built, stage 3 is in work. The owner's additions of 2026-12-30 are worked in: a rim of real
-tiles round everything built (3.1), no darkness in the distance and a lit hull that is seen from afar (3.8), no hitches in flight
-(3.9), and what nobody watches (3.10). The ships of section 5 come after it, and every stage here keeps them in mind. Section 7 holds
-what was chosen. Sections 1 and 2 describe the world as it was before stage 1.
+Status (2027-01-01): all five stages are built, measured and tested. Every test of the Core and of the Server has passed, the
+whole-station ones included, apart from the 44 Lua tests, which do not run on a Mac, and the 15 that are always skipped. They ran
+in pieces from 2026-12-31 to 2027-01-01. What was fixed in between was tested again by the tests of its own area, not by another
+run of everything.
+
+The owner's additions of 2026-12-30 are worked in: a rim of real tiles round everything built (3.1), no darkness in the distance and
+a lit hull that is seen from afar (3.8), no hitches in flight (3.9), and what nobody watches (3.10). The ships of section 5 come
+after it, and every stage here keeps them in mind. Section 7 holds what was chosen. Sections 1 and 2 describe the world as it was
+before stage 1.
 
 The owner's wish: space without a floor, a ceiling or edges, as in Minecraft or Space Engineers. One flies in any direction
 and builds anywhere, and open space costs neither frames nor memory. Later one also flies ships by hand, each with a grid of
@@ -106,10 +111,11 @@ Levels below the station with numbers under 1 are no option: tg reads a z of 0 a
 Positions are whole numbers on both sides (1/256 of a tile), exact for thousands of kilometres. The picture is the limit:
 graphics cards count in 32-bit floats, and Godot advises to stay within 2 to 4 km of the origin in a first-person game.
 
-- **First version:** 4 km in every direction, eight minutes with a jetpack. Whoever flies on comes in from the opposite side,
-  as tg's linked levels already do. There is no wall, nothing drifts away for good, and the renderer stays as it is. What is
-  nearer the other way round is drawn there, so nothing jumps when one crosses. Nothing can be built in the last 100 m, so that
-  no building stands half on each side.
+- **First version (built):** 4 km in every direction, ten minutes with a jetpack. Whoever flies on comes in from the opposite side,
+  as tg's linked levels already do, and by the same means: the last tile sends on whoever comes to it. There is no wall, nothing drifts
+  away for good, and the renderer stays as it is. Nothing can be built in the last 100 m (50 m up and down), so that no building
+  stands half on each side. The player's own movement is set right once in that moment, and what lies nearer the other way round is
+  not drawn before it. Both can be made seamless later.
 - **Later, if wanted:** really no end. The client then draws everything relative to its own place. That can be added without
   redoing the rest.
 
@@ -117,16 +123,24 @@ graphics cards count in 32-bit floats, and Godot advises to stay within 2 to 4 k
 
 - tg's rule already allows it: rods make a lattice on any space tile, with nothing beside it, and floors and walls go on top.
   Air, power and doors work there as on the station.
-- What is missing is something to aim at. With rods, tiles or an RCD in hand, the client outlines the tile one would build
-  on: beside the face one looks at, as in Minecraft, or else the empty one in front, within the hand's reach. The
-  pipe dispenser has a preview of this kind already.
+- What was missing is something to aim at (built with stage 4). With rods, iron floor tiles, an RCD that builds floors and walls or a pipe
+  dispenser in hand, the client outlines the empty tile one would build on, within the hand's reach: the one whose floor one looks
+  through, under oneself or overhead; else the one beside the wall one looks at, as in Minecraft; else the farthest one ahead. The
+  picture of what comes lies in the outline, which stays faint and empty where a click would build nothing (a floor tile needs a lattice
+  or a floor beside it). A plain left click goes there. The right click, and a click with a modifier key, go to what one really looks at,
+  and so does every click on a thing, a floor or a ceiling within reach.
 - A roof stops a flier, as those between the two levels of MetaStation Tall do now. One can open it from inside today; stage 2
   lets one out through the hole, and in from outside.
 
 ### 3.5 The ruins
 
-They move into the station's space, 300 m to 2 km away, at all heights. One sees them from afar, and the GPS gets a height.
-Their eight levels go, and with them 0.8 GB: 0.9 less what their blocks take.
+They lie in the station's space, 300 m to 2 km away, at all heights: each on a level of its own, at least 100 m from the next, and none
+within 80 m of the station's height, where tg's code takes a level for the station's. The GPS shows how much higher or lower one is, how
+far and which way; with stage 5 one also sees them from afar. The eight levels they had are gone, and with them 0.7 GB of the server's
+memory after its start (3.1 GB before, 2.4 now), 0.9 GB with 100 players, and a quarter of the time it takes to start (tg's subsystems
+took 53 s, now 40).
+What tg puts on an empty level of its own, the ships of pirates and nuclear operatives on their way, arrives 1 to 2 km over or under
+the station, and what falls out of a ship in flight ends up 100 to 500 m from it.
 
 ### 3.6 What it will cost
 
@@ -150,7 +164,9 @@ between memory and speed.
 | The server with 100 players, MetaStation, load test | Usual | Highest, just after all have joined |
 |---|---|---|
 | Today | 3.4 GB | 4.6 GB |
-| With the ruins in the station's space (stage 3) | 2.5 GB | 3.8 GB |
+| Expected with the ruins in the station's space (stage 3) | 2.5 GB | 3.8 GB |
+| Measured on MetaStation Tall with the server from before stage 1, 60 of them spread over the ruins of space and Lavaland | 3.6 GB | 4.7 GB |
+| **The same after stage 3** | 2.7 GB | 3.5 GB |
 | And with 100 ships of 330 to 390 tiles, furnished | 3.7 to 4 GB | about 5 GB |
 
 So 8 GB are enough, and memory is not what limits the game. The rules that follow:
@@ -168,7 +184,10 @@ So 8 GB are enough, and memory is not what limits the game. The rules that follo
 
 Where the players are makes no difference to the memory today: with 60 of 100 spread over 27 ruins on Lavaland and the space
 levels the server's heap was 3.4 GB and 4.5 GB at its highest, as with all of them on the station (3.4 and 4.0 to 4.6). The
-mean tick took 21.8 ms in place of 20.8, which is within the scatter of two runs. Stage 3 ends with the same test.
+mean tick took 21.8 ms in place of 20.8, which is within the scatter of two runs. Stage 3 ended with the same test (the table: "usual" is
+what is left after a full clean-up, two minutes in). Both of its servers ran with the memory settings a real server has. Under those of
+`tools/campaign/heavy.sh`, which keep a small computer from running out of memory, the same counter reads nearly twice as much, so such runs
+compare only with each other.
 
 ### 3.8 The station from afar
 
@@ -187,11 +206,25 @@ cheaply; only really far away it is gone.
 | From there to 3 km | The far hull; it fades out over the last 500 m |
 | Beyond | Nothing |
 
-- **The far hull** is the outside alone: outer walls, roofs, undersides, windows, solar panels and lattices, each in the average
-  colour of its picture. No rooms, things, lamps or shadows. Neighbours of one colour become one face. The client makes it from the
-  map it has anyway, so nothing more is sent.
-- It is cut into pieces of 2 x 2 blocks (64 m) with all their levels. When a wall is built or broken, its piece is made anew on
-  another core.
+- **The far hull** is the outside alone: outer walls, roofs, undersides, windows, doors, solar panels and lattices, each with its own
+  picture. (Average colours were planned; the pictures cost the same draw calls and 2 MB, and near the draw distance nobody sees
+  where the one begins and the other ends.) No rooms, things, lamps or shadows. Neighbours with one picture become one face. The
+  client makes it from the map it has anyway, so nothing more is sent.
+- It is cut into pieces of 2 x 2 blocks (64 m) and 32 levels (64 m too). When something is built or broken, its piece is made anew on
+  another core, at most twice a second.
+- Both pictures are there all the time and one shader parts them: the far hull is drawn where the camera draws nothing more, behind
+  everything else. So nothing has to be switched at a border.
+- **Windows and doors.** The client is told of things up to 64 tiles away, less on the lower presets, but on high and max it draws the
+  walls farther than that: there the far hull gives the windows and doors, or there would be holes in the walls. A room glows
+  through its window by the light in it, and by half the full light where its lamps are not known.
+- A hall of two levels is one room: its lower part, which has no ceiling of its own, does not look like a deck.
+- What is not told: the colour of a door, grilles on a lattice, signs, pipes, and what lies on the roof.
+- It needs the Forward+ renderer. `ANOMALY_FAR_HULL=0` starts the client without it, to compare.
+- **From indoors** one does not see the structure one is in beyond the draw distance (one would look at its rooms from the inside, and
+  they have none), but one sees the others.
+- Across a far end (3.3) a structure is drawn the nearer way round.
+- What hangs more than 16 levels over a tile no longer takes the light of the sky from it: the client asked all levels up to the end
+  of space, and a ruin 440 m over the station made a black blotch on its roof.
 - What would look less than 1 degree wide is not drawn: a hut of 10 m goes at 570 m, a ruin of 50 m or more stays up to the 3 km.
 - Limits on every preset, for the station and all ruins together: 100 draw calls, 1 ms a frame, 20 MB.
 - Before stage 5 the client draws walls and roofs in full for whoever is outside, at today's price (section 2).
@@ -272,6 +305,40 @@ start. The way up is 136 m, not 200.
 100 bots, 20 of them flying up to 12 m over and under the station: a tick's middle and 95 % 19.5 and 33.7 ms, against 18.1 and 35.3 after
 stage 1. Leaving the levels of the station costs nothing that can be told from the spread between runs.
 
+After stage 3 (2026-12-31), the client of the last column above on stage 3's world:
+
+| | Frame: middle, 95 %, 99 %, longest | Over 33 ms, over 50 ms | Hitches a minute | Corrections |
+|---|---|---|---|---|
+| To a ruin: 200 m through empty space to its hull, over it, down, back under it and away (72 s) | 8.3, 9.0, 11.5, 24.7 ms | 0, 0 | 0 | the one for the teleport |
+| The short flight | 8.5, 19.1, 26.1, 40.6 ms | 20, 0 | 1.5 | the same |
+
+The ruin is the one nearest to the station, 450 m from it. The first short flight had one frame of 62 ms: six pieces of scenery were rebuilt in
+it, and a large model was met for the first time. The map now goes on rebuilding pieces only while the frame has spent less than 8 ms on it.
+
+100 bots, 20 of them flying: a tick's middle and 95 % 18.1 and 42.3 ms, against 19.5 and 33.7 after stage 2. That was the machine: two
+runs after stage 5 took 15.7 and 30.3, 17.2 and 33.0 ms, and in the same runs, before anybody flew, 18.4 and 28.5, 18.3 and 35.5.
+
+After stage 4 (2026-12-31): 48 s round a place 1 km from the station where a hut of 50 pieces is built meanwhile, 10 m away: 8.3, 8.8,
+10.6, 21.5 ms, no hitch, no correction but the teleport's. The short flight: 8.5, 19.3, 24.8, 43.4 ms, 14 frames over 33 ms, 0.8 hitches
+a minute.
+
+After stage 5 (2026-12-31). What the far hull costs, on low, standing still, with it and without it (`ANOMALY_FAR_HULL=0`) in turn; the graphics
+card's time is from Metal's log (`MTL_HUD_ENABLED=1 MTL_HUD_LOG_ENABLED=1`), since the engine measures none on a Mac:
+
+| | The whole station, 160 m away | The station and most ruins from 1.8 km above | Limit |
+|---|---|---|---|
+| Draw calls | 148 against 106 | 171 against 109 | 100 more |
+| The main thread, and the renderer's | 0.20 and 0.05 ms | 0.24 and 0.03 ms | 1 ms, with the row below |
+| The graphics card | 6.07 against 5.80 ms | 6.24 against 6.22 ms | |
+| Video memory | 390 to 395 against 388 to 391 MB | 393 against 389 MB | 20 MB |
+
+It is 18 structures in 89 pieces, 9,100 faces and 251 pictures. The flights with it (medium):
+
+| | Frame: middle, 95 %, 99 %, longest | Over 33 ms, over 50 ms | Hitches a minute | Corrections |
+|---|---|---|---|---|
+| The short flight | 8.5, 18.4, 25.6, 38.9 ms | 8, 0 | 0.8 | the one for the teleport |
+| To a ruin | 8.3, 8.9, 11.0, 25.6 ms | 0, 0 | 0 | the same |
+
 ### 3.10 What nobody watches
 
 The owner's idea (2026-12-30): where nobody is and no camera looks, the world ticks less often and does more at once, ten times the
@@ -293,8 +360,11 @@ out in one large step as in ten small ones. So it is for later.
 
 - **It is so already:** creatures with no player near sleep, by distance and not by level, so those of the ruins go on sleeping when
   these move. Air that is still and pipes that have settled are not worked out.
-- **Comes with stage 3:** what drifts with nobody near is moved once a second in one step, along the same path. This is where
-  endless space itself takes time: 1,000 items cost 1 ms a tick now, 300 crates 2 ms.
+- **Since stage 3:** what drifts with nobody within 220 m is moved once a second in one step, along the same path, and once in five
+  seconds with everybody more than 600 m away. This is where endless space itself took time: 1,000 items cost 1 ms a tick and 300
+  crates 2 ms before, now 1,000 of either cost 0.09 ms. Who comes near all at once wakes them in the same tick.
+- **Since stage 3:** a turret keeps no empty tiles. It listened to every tile within its range, and 40,000 of them were made for the
+  turrets of two enemy ships. Now the space tells it who comes near.
 - **Later:** rarer ticks for air and machines, once they take more than 2 ms together. The blocks know who is near. Then only what
   goes by time (generators, batteries, chargers), at most 10 s at once, and made up for on the spot when somebody comes near, opens
   its window or looks through a camera.
@@ -409,10 +479,10 @@ Station 14; and which of tg's own shuttles fly there for real.
   forgotten show as something that works only near the station.
 - Prediction must stay exact: server and client have to say "space" for the same tiles in the same tick. A new block
   therefore travels with the reliable messages, before the first movement on it.
-- Somebody who hides 4 km away is hard to find. That is a rule of the game, not of the engine; the crew monitor and the GPS
-  may have to show a direction.
-- Things that drift for hours add up: 1,000 items cost about 1 ms a tick now, 300 crates 2 ms ([real-3d-things.md](real-3d-things.md), "What drifts").
-  Those with nobody near are moved rarely and in large steps (3.10). Shots do not add up: each ends after its range, 100 m for most and 1 km at most, whichever way it flies (DV2036).
+- Somebody who hides 4 km away is hard to find. That is a rule of the game, not of the engine; the GPS shows a height, a distance and a
+  direction, the crew monitor may have to.
+- Things that drift for hours add up, but those with nobody near are moved rarely and in large steps: 1,000 of them cost 0.09 ms a tick
+  (3.10, [real-3d-things.md](real-3d-things.md), "What drifts"). Shots do not add up: each ends after its range, 100 m for most and 1 km at most, whichever way it flies (DV2036).
 - A single lattice 17 tiles from everything else gets a rim of its own, 0.5 MB. Somebody who does nothing else could add 0.4 GB in an
   hour. If that ever happens, what stands alone gets a smaller rim.
 
@@ -422,7 +492,9 @@ The owner took what was recommended (2026-12-30):
 
 1. **How far:** 4 km in every direction and round to the other side. Without any end once ships need the same change of the picture.
 2. **The ruins:** in the same space, to be seen and flown to.
-3. **Weight on what one builds:** the station's generator works on every floor in its space, as in tg.
+3. **Weight on what one builds:** the station's generator works on every floor in its space, as in tg. (As in tg that begins once the
+   floor is made a room with the station's blueprints: a bare floor in space belongs to space, which has no weight. A ruin has only the
+   weight its own generator gives it.)
 4. **What players build is seen from afar** too, by its size like everything else: a hideout of 10 m from 570 m.
 
 It comes after the play test of real 3D and its corrections, and before the ships. Nothing is open.

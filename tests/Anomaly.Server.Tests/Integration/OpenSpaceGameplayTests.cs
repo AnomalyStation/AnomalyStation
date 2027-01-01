@@ -1,6 +1,7 @@
 using System.IO;
 using System.Text.Json.Nodes;
 using Anomaly.Client.Shared;
+using Anomaly.Client.Shared.Tgui;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Motion;
@@ -320,6 +321,60 @@ public class OpenSpaceGameplayTests(ITestOutputHelper output)
         AssertNoRuntimes(w);
     }
 
+    /// <summary>One reads from a GPS which way a ruin is, how far off and how much higher or lower, and flies there: past the sides of the station's field, and nothing on the way corrects the client.</summary>
+    [Theory]
+    [InlineData(-190, 40, 90)]
+    [InlineData(150, -160, 340)]
+    public void A_ruin_is_found_by_its_GPS_and_reached_in_flight(int ruinX, int ruinY, int ruinZ)
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 5, TimeoutSteps = 4000, MinLatencySteps = 2, MaxLatencySteps = 2 },
+            new ServerConfig { Seed = 7, RoomWidth = Size, RoomHeight = Size, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = 1f, DevCommands = true }, strict: false);
+        In(w, () =>
+        {
+            SSmapping.z_list = Dm.list(Dm.@new<datum_space_level>(1f, "room", Dm.list(Dm.kv(ZTRAIT_STATION, Dm.TRUE))));
+            SSmapping.z_level_to_stack = Dm.list(Dm.list(1f));
+            Dm.@new<area_space_nearstation>();
+            Dm.world.turf = typeof(turf_open_space_basic);
+            OpenSpace.Add("Station", new TileGrid(2, 401, 201, 202, -600, -600, 600, 600));
+            SSatoms.InitializeAtoms(block(1, 1, 201, Dm.world.maxx, Dm.world.maxy, 202));
+            for (int x = -3; x <= 3; x++)
+                for (int y = -3; y <= 3; y++)
+                    Lay(ruinX + x, ruinY + y, ruinZ, typeof(turf_open_floor_plating));
+            obj_item_gps there = Dm.@new<obj_item_gps>(locate(ruinX, ruinY, ruinZ));
+            ((datum_component_gps)there.GetComponent(typeof(datum_component_gps))).gpstag = "RUIN";
+        });
+        RealHeadlessWorld.Player p = w.Join("Pilot", inputBufferTarget: 2);
+        mob_living_carbon_human me = Flier(w, p, 12, 12, 204);
+        In(w, () => Hold(w, me, Dm.@new<obj_item_gps>(me.loc)));
+        w.Run(Second);
+        p.Session.Keybinding(KeybindingCode.ActivateInhand);
+        w.Run(Second);
+        UiWindowState window = Assert.Single(p.Session.Replica.UiWindows.Tgui());
+        Assert.Equal("Gps", window.Interface);
+        UiValue Signal() => Assert.Single(window.Merged.Arr("signals"), s => s.Str("entrytag") == "RUIN");
+        output.WriteLine($"at the start: {Signal().Num("dist")} away at {Signal().Num("degrees")} degrees, {Signal().Num("height")} up");
+
+        var trace = new PredictionTrace(p) { Leg = "to the ruin" };
+        int seconds = 0;
+        for (; seconds < 200 && Signal().Num("dist") > 4; seconds++)
+        {
+            double away = Signal().Num("dist"), height = Signal().Num("height"), turn = Signal().Num("degrees") * Math.PI / 180; // (clockwise from north; a level is as high as a tile is wide)
+            p.Yaw = Math.IEEERemainder(-turn, 2 * Math.PI);
+            p.Pitch = Math.Asin(Math.Clamp(height / away, -1, 1));
+            p.Keys = MoveKeys.Forward;
+            w.Run(Second, _ => trace.Note());
+        }
+        p.Keys = MoveKeys.None;
+        w.Run(Second, _ => trace.Note());
+        MotionState at = State(w, me);
+        output.WriteLine($"after {seconds} s at {PredictionTrace.At(in at)}\n{trace}");
+        Assert.True(Math.Abs(at.TileX - ruinX) < 9 && Math.Abs(at.TileY - ruinY) < 9 && Math.Abs(at.Z - ruinZ) < 9, "it is not there");
+        Assert.Equal("/turf/open/floor/plating", p.Client.Replica.TurfTypeAt(ruinX, ruinY, ruinZ));
+        Assert.Contains(p.Client.Replica.Entities, e => e.State.X == ruinX && e.State.Y == ruinY && e.State.Z == ruinZ); // the GPS that lies there
+        Assert.Equal(0, trace.Faults);
+        AssertNoRuntimes(w);
+    }
+
     // tg's multi-z debug map (52 by 52 tiles, 13 levels with the hull on 6 to 8) with the setting MetaStation Tall has: the repository's maps, but for the one file.
     // Null where links cannot be made.
     private static string MapsWithOpenSpace(string name)
@@ -355,8 +410,8 @@ public class OpenSpaceGameplayTests(ITestOutputHelper output)
         try
         {
             using RealHeadlessWorld w = MultizDebugBreachTests.Boot(maps);
-            Assert.Equal(OpenSpace.LevelsRound + 1, OpenSpace.GroundLevel(w.World)); // the map's level 1
-            const int Up = OpenSpace.LevelsRound;
+            Assert.Equal(OpenSpace.Round + 1, OpenSpace.GroundLevel(w.World)); // the map's level 1
+            const int Up = OpenSpace.Round;
             In(w, () =>
             {
                 Assert.IsAssignableFrom<turf_closed>(locate(42, 20, Up + 6)); // the east hull
@@ -366,7 +421,7 @@ public class OpenSpaceGameplayTests(ITestOutputHelper output)
                 Assert.True(MapView.IsUnmade(w.World, 20, 20, 1));
             });
             RealHeadlessWorld.Player p = w.Join("Flier");
-            Assert.Equal(OpenSpace.LevelsRound + 1, p.Client.Replica.Cells.GroundLevel);
+            Assert.Equal(OpenSpace.Round + 1, p.Client.Replica.Cells.GroundLevel);
             mob me = Flier(w, p, 47, 20, Up + 6);
             w.Run(Second);
             var trace = new PredictionTrace(p);

@@ -75,8 +75,8 @@ public static partial class ClientSeam
         if (GlobalProcs.get_turf(from) is not turf here)
             return null;
         double yaw = yawDegrees * Math.PI / 180;
-        return Builtins.locate((float)Math.Clamp(Math.Round(Dm.num(here.x) + tiles * Math.Sin(yaw)), 1, Dm.num(Dm.world.maxx)),
-            (float)Math.Clamp(Math.Round(Dm.num(here.y) + tiles * Math.Cos(yaw)), 1, Dm.num(Dm.world.maxy)), here.z);
+        return Builtins.locate((float)Math.Clamp(Math.Round(Dm.num(here.x) + tiles * Math.Sin(yaw)), OpenSpace.West(here.z), OpenSpace.East(here.z)),
+            (float)Math.Clamp(Math.Round(Dm.num(here.y) + tiles * Math.Cos(yaw)), OpenSpace.South(here.z), OpenSpace.North(here.z)), here.z);
     }
 
     /// <summary>The newest aim of the player's camera (its last press, drag, click or release) as a click's modifiers, or null.</summary>

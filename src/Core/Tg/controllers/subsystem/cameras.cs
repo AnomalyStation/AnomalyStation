@@ -95,8 +95,8 @@ public partial class datum_controller_subsystem_cameras : datum_controller_subsy
     // tg: code/controllers/subsystem/cameras.dm:63
     public virtual datum_camerachunk get_camera_chunk(float x, float y, float z)
     {
-        x = GET_CHUNK_COORD(x);
-        y = GET_CHUNK_COORD(y);
+        x = GET_CHUNK_COORD(x, OpenSpace.West(z));
+        y = GET_CHUNK_COORD(y, OpenSpace.South(z));
         if (OTHER_LEVELS_IN_STACK(z) != 0) // tg: GET_LOWEST_STACK_OFFSET(z) (DV367)
         {
             turf lowest = get_lowest_turf(locate(x, y, z)) as turf;
@@ -111,8 +111,8 @@ public partial class datum_controller_subsystem_cameras : datum_controller_subsy
     // tg: code/controllers/subsystem/cameras.dm:74
     public virtual datum_camerachunk generate_chunk(float x, float y, float z)
     {
-        x = GET_CHUNK_COORD(x);
-        y = GET_CHUNK_COORD(y);
+        x = GET_CHUNK_COORD(x, OpenSpace.West(z));
+        y = GET_CHUNK_COORD(y, OpenSpace.South(z));
         turf lowest = get_lowest_turf(locate(x, y, z)) as turf;
         string key = Dm.text("[],[],[]", x, y, lowest.z);
         datum_camerachunk dot = chunks[key] as datum_camerachunk;
@@ -135,10 +135,10 @@ public partial class datum_controller_subsystem_cameras : datum_controller_subsy
         if (eye.loc != null)
         {
             float static_range = Dm.num(eye.static_visibility_range);
-            float x1 = max(1, eye_turf.x - static_range);
-            float y1 = max(1, eye_turf.y - static_range);
-            float x2 = min(Dm.world.maxx, eye_turf.x + static_range);
-            float y2 = min(Dm.world.maxy, eye_turf.y + static_range);
+            float x1 = max(OpenSpace.West(eye_turf.z), eye_turf.x - static_range);
+            float y1 = max(OpenSpace.South(eye_turf.z), eye_turf.y - static_range);
+            float x2 = min(OpenSpace.East(eye_turf.z), eye_turf.x + static_range);
+            float y2 = min(OpenSpace.North(eye_turf.z), eye_turf.y + static_range);
 
             for (float x = x1; x <= x2; x += CHUNK_SIZE)
             {
@@ -203,10 +203,10 @@ public partial class datum_controller_subsystem_cameras : datum_controller_subsy
         float range_difference = MAX_CAMERA_RANGE + 1;
         if (old_turf != null)
         {
-            float x1 = max(1, old_turf.x - range_difference);
-            float y1 = max(1, old_turf.y - range_difference);
-            float x2 = min(Dm.world.maxx, old_turf.x + range_difference);
-            float y2 = min(Dm.world.maxy, old_turf.y + range_difference);
+            float x1 = max(OpenSpace.West(old_turf.z), old_turf.x - range_difference);
+            float y1 = max(OpenSpace.South(old_turf.z), old_turf.y - range_difference);
+            float x2 = min(OpenSpace.East(old_turf.z), old_turf.x + range_difference);
+            float y2 = min(OpenSpace.North(old_turf.z), old_turf.y + range_difference);
             for (float x = x1; x <= x2; x += CHUNK_SIZE)
             {
                 for (float y = y1; y <= y2; y += CHUNK_SIZE)
@@ -228,10 +228,10 @@ public partial class datum_controller_subsystem_cameras : datum_controller_subsy
                 stack_trace("Tried to add a qdeleting camera to the net", "code/controllers/subsystem/cameras.dm", 162);
             else
             {
-                float x1 = max(1, new_turf.x - range_difference);
-                float y1 = max(1, new_turf.y - range_difference);
-                float x2 = min(Dm.world.maxx, new_turf.x + range_difference);
-                float y2 = min(Dm.world.maxy, new_turf.y + range_difference);
+                float x1 = max(OpenSpace.West(new_turf.z), new_turf.x - range_difference);
+                float y1 = max(OpenSpace.South(new_turf.z), new_turf.y - range_difference);
+                float x2 = min(OpenSpace.East(new_turf.z), new_turf.x + range_difference);
+                float y2 = min(OpenSpace.North(new_turf.z), new_turf.y + range_difference);
                 for (float x = x1; x <= x2; x += CHUNK_SIZE)
                 {
                     for (float y = y1; y <= y2; y += CHUNK_SIZE)
@@ -282,10 +282,10 @@ public partial class datum_controller_subsystem_cameras : datum_controller_subsy
             return;
 
         float range_difference = MAX_CAMERA_RANGE + 1;
-        float x1 = max(1, chunk_turf.x - range_difference);
-        float y1 = max(1, chunk_turf.y - range_difference);
-        float x2 = min(Dm.world.maxx, chunk_turf.x + range_difference);
-        float y2 = min(Dm.world.maxy, chunk_turf.y + range_difference);
+        float x1 = max(OpenSpace.West(chunk_turf.z), chunk_turf.x - range_difference);
+        float y1 = max(OpenSpace.South(chunk_turf.z), chunk_turf.y - range_difference);
+        float x2 = min(OpenSpace.East(chunk_turf.z), chunk_turf.x + range_difference);
+        float y2 = min(OpenSpace.North(chunk_turf.z), chunk_turf.y + range_difference);
         for (float x = x1; x <= x2; x += CHUNK_SIZE)
         {
             for (float y = y1; y <= y2; y += CHUNK_SIZE)
@@ -316,10 +316,10 @@ public partial class datum_controller_subsystem_cameras : datum_controller_subsy
     public virtual void bare_major_chunk_change(turf changed = null)
     {
         float range_difference = MAX_CAMERA_RANGE + 1;
-        float x1 = max(1, changed.x - range_difference);
-        float y1 = max(1, changed.y - range_difference);
-        float x2 = min(Dm.world.maxx, changed.x + range_difference);
-        float y2 = min(Dm.world.maxy, changed.y + range_difference);
+        float x1 = max(OpenSpace.West(changed.z), changed.x - range_difference);
+        float y1 = max(OpenSpace.South(changed.z), changed.y - range_difference);
+        float x2 = min(OpenSpace.East(changed.z), changed.x + range_difference);
+        float y2 = min(OpenSpace.North(changed.z), changed.y + range_difference);
         for (float x = x1; x <= x2; x += CHUNK_SIZE)
         {
             for (float y = y1; y <= y2; y += CHUNK_SIZE)
@@ -442,7 +442,8 @@ public static partial class GlobalProcs
     public static ref datum_controller_subsystem_cameras SScameras => ref TgState.Current.SScameras;
 
     // tg: code/__DEFINES/cameranets.dm:7  #define GET_CHUNK_COORD(v) max((FLOOR((v), CHUNK_SIZE)), 1)
-    public static float GET_CHUNK_COORD(float v) => max(FLOOR(v, CHUNK_SIZE), 1);
+    // (first: the level's first tile, 1 but in open space, which goes on past it: DEVIATION(DV2058))
+    public static float GET_CHUNK_COORD(float v, float first) => max(FLOOR(v, CHUNK_SIZE), first);
 }
 
 // tg: code/controllers/subsystem/cameras.dm:336  ADMIN_VERB(pause_camera_updates, R_ADMIN, "Toggle Camera Updates", ..., ADMIN_CATEGORY_DEBUG)

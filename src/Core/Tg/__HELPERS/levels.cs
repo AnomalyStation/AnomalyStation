@@ -21,7 +21,8 @@ public static partial class GlobalProcs
         if (source_loc == null || checking_loc == null)
             return FALSE;
         // if we're both on "station", regardless of multi-z, we'll pass by.
-        if (Dm.truthy(is_station_level(source_loc.z)) && Dm.truthy(is_station_level(checking_loc.z)))
+        // DEVIATION(DV2058): all the space round the station counts as its level where tg asks how far something reaches, as all space on its level does in tg
+        if (Dm.truthy(is_station_level(OpenSpace.Deck(source_loc.z))) && Dm.truthy(is_station_level(OpenSpace.Deck(checking_loc.z))))
             return TRUE;
         if (Dm.eq(source_loc.z, checking_loc.z))
             return TRUE;

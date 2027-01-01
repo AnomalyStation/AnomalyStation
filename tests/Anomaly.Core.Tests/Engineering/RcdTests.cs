@@ -162,7 +162,11 @@ public class RcdTests
     public void PlatingOnSpaceThenAWallAndBackWithTheConstructingEffect()
     {
         var g = Build<obj_item_construction_rcd_loaded>(13004);
-        g.R.In(() => Decompression.Of(g.R.World).Set(AirFeel.Default with { Seconds = 0 })); // (the room's air does not sweep him off)
+        g.R.In(() => // (no air that could push him onto the tile he builds on)
+        {
+            foreach (turf_open t in Dm.each<turf>(block(1, 1, 1, 11, 9, 1)).OfType<turf_open>())
+                t.air = SSair.parse_gas_string(AIRLESS_ATMOS) as datum_gas_mixture;
+        });
         turf space = Make(g.R, typeof(turf_open_space));
 
         // plating on space: no delay, three units without a lattice

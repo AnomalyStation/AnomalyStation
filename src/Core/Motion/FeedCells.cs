@@ -27,8 +27,11 @@ public static class FeedCells
         return text.ToString();
     }
 
+    // a screen shows no more tiles each way than this: a text that names more is no server's
+    private const int MaxSide = 255;
+
     /// <summary>The tiles of <paramref name="text"/>; empty for a missing, cut or malformed one, or one that leaves the map.</summary>
-    public static HashSet<(int X, int Y, int Z)> Decode(string text, int width, int height, int levels)
+    public static HashSet<(int X, int Y, int Z)> Decode(string text, MapCells map)
     {
         var cells = new HashSet<(int, int, int)>();
         if (string.IsNullOrEmpty(text) || text[^1] != ';')
@@ -40,9 +43,9 @@ public static class FeedCells
             var n = new int[5];
             bool good = head.Length == 5;
             for (int i = 0; good && i < 5; i++)
-                good = int.TryParse(head[i], NumberStyles.None, CultureInfo.InvariantCulture, out n[i]) && n[i] >= 1;
+                good = int.TryParse(head[i], i is 1 or 2 ? NumberStyles.AllowLeadingSign : NumberStyles.None, CultureInfo.InvariantCulture, out n[i]) && (i is 1 or 2 || n[i] >= 1);
             (int z, int x1, int y1, int w, int h) = (n[0], n[1], n[2], n[3], n[4]);
-            if (!good || z > levels || w > width || h > height || x1 > width - w + 1 || y1 > height - h + 1)
+            if (!good || w > MaxSide || h > MaxSide || Math.Max(Math.Abs((long)x1), Math.Abs((long)y1)) > int.MaxValue / 2 || !map.Holds(x1, y1, z) || !map.Holds(x1 + w - 1, y1 + h - 1, z))
                 return new();
             var bits = new byte[(w * h + 7) / 8];
             if (!Convert.TryFromBase64String(level[(colon + 1)..], bits, out int read) || read != bits.Length)

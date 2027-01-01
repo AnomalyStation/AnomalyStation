@@ -344,6 +344,8 @@ public partial class obj_item_hilbertshotel : obj_item
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:211  A random turf of the crosslinked (space) levels, as ejectRooms picks it for each atom
     private static turf random_space_turf()
     {
+        if (OpenSpace.RandomTurf() is { } somewhere)
+            return somewhere; // DEVIATION(DV2058): there are no levels of space when space goes on round the station
         float max = Dm.world.maxx - TRANSITIONEDGE;
         float min = 1 + TRANSITIONEDGE;
         DmList possible_transtitons = Dm.list();

@@ -51,6 +51,9 @@ public partial class turf : atom
     // The tile went, but keeps its coordinates: a reference to it still names the place (MapGrid.Back).
     internal bool dm_dropped;
 
+    // The tile was made for one thing that drifts far from everybody, and goes along with it as long as nothing else is there (FarDrift).
+    internal bool dm_goes_along;
+
     internal int dm_grid_x => (int)_x;
     internal int dm_grid_y => (int)_y;
     internal int dm_grid_z => (int)_z;

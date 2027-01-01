@@ -61,7 +61,7 @@ public partial class mob_living : mob
     {
         await on_changed_z_level__d0(old_turf, new_turf, same_z_layer, notify_contents);
 
-        if (!Dm.truthy(old_turf) || !Dm.truthy(new_turf) || !Dm.eq(SSmapping.gravity_by_z_level[OpenSpace.Deck(old_turf.z)], SSmapping.gravity_by_z_level[OpenSpace.Deck(new_turf.z)]))
+        if (!Dm.truthy(old_turf) || !Dm.truthy(new_turf) || !Dm.eq(OpenSpace.LevelGravity(old_turf, null), OpenSpace.LevelGravity(new_turf, null)))
             await refresh_gravity();
     }
 

@@ -1,4 +1,5 @@
 using System.Numerics;
+using Anomaly.Protocol;
 using Anomaly.Client.Shared.World;
 
 namespace Anomaly.Client.Shared;
@@ -11,22 +12,7 @@ public static class AiWallCrossing
             || owner?.StartsWith("/mob/living/silicon/ai/", StringComparison.Ordinal) == true);
 
     public static bool Covered(IReadOnlyDictionary<(int X, int Y, int Z), ulong> chunks, int x, int y, int z)
-    {
-        if (x < 1 || y < 1 || z < 1)
-            return false;
-        int cx = Anomaly.Protocol.ReplicaWorld.ChunkCoord(x), cy = Anomaly.Protocol.ReplicaWorld.ChunkCoord(y);
-        return chunks.TryGetValue((cx, cy, z), out ulong mask) && (mask & (1UL << ((y - cy) * 8 + x - cx))) == 0;
-    }
-
-    // The first chunk on each axis spans 1..7. Its unused eighth bit must never obscure tile 8.
-    public static ulong ObscuredMask(int cx, int cy, ulong mask)
-    {
-        if (cx == 1)
-            mask &= 0x7f7f7f7f7f7f7f7fUL;
-        if (cy == 1)
-            mask &= 0x00ffffffffffffffUL;
-        return mask;
-    }
+        => chunks.TryGetValue((ReplicaWorld.ChunkCoord(x), ReplicaWorld.ChunkCoord(y), z), out ulong mask) && (mask & ReplicaWorld.ChunkBit(x, y)) == 0;
 
     public static (int X, int Y, int Z) LensCell(Vector3 point)
         => ((int)MathF.Floor(point.X / TileSpace.TileSize) + 1, (int)MathF.Floor(-point.Z / TileSpace.TileSize) + 1, TileSpace.LevelAt(point.Y));

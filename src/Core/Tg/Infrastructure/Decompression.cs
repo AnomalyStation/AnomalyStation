@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Runtime.InteropServices;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -72,7 +73,7 @@ public sealed class Decompression
     private const double Cooling = 0.2857;
 
     // How much of a jet's wind is left on the tiles of space before the hole, from the nearest on.
-    private static readonly float[] Jet = [1f, 0.6f, 0.35f, 0.2f];
+    private static readonly ImmutableArray<float> Jet = [1f, 0.6f, 0.35f, 0.2f];
 
     // The share of a stream's strength that the still air beside it is drawn along with.
     private const double Drags = 0.25;

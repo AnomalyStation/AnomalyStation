@@ -382,8 +382,11 @@ public sealed class TileKit
 
     private const int SpareLayers = 128, MostLayers = 2040;
 
+    /// <summary>The picture of a layer, with its smaller sizes.</summary>
+    public Image PictureOf(int page, int layer) => _pages[page][layer];
+
     // An array of so many layers: the pictures in theirs, a plain colour in the others.
-    private static Texture2DArray ArrayOf(int layers, uint rest, IEnumerable<(int Layer, Image Picture)> pictures)
+    internal static Texture2DArray ArrayOf(int layers, uint rest, IEnumerable<(int Layer, Image Picture)> pictures)
     {
         Image plain = AppearanceTextures.ToImage(Raster.Solid(Side, Side, rest));
         plain.GenerateMipmaps();

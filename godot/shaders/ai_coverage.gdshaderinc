@@ -12,10 +12,9 @@ bool ai_tile_covered(vec3 origin) {
 	ivec2 tile = ivec2(floor(vec2(origin.x, -origin.z) / 2.0)) + ivec2(1);
 	int level = int(floor((origin.y + 0.001) / anomaly_ai_map.w));
 	ivec3 map = ivec3(anomaly_ai_map.xyz);
-	if (any(lessThan(tile, ivec2(1))) || level < map.z || level >= map.z + map.y) { return false; }
-	ivec2 chunk = tile / 8;
-	ivec2 within = tile - max(chunk * 8, ivec2(1));
-	chunk &= ivec2(map.x - 1);
+	if (level < map.z || level >= map.z + map.y) { return false; }
+	ivec2 chunk = (tile >> 3) & ivec2(map.x - 1);
+	ivec2 within = tile & ivec2(7);
 	ivec2 texel = ivec2(chunk.x * 8 + within.y, (level & (map.y - 1)) * map.x + chunk.y);
 	int bits = int(round(texelFetch(anomaly_ai_coverage, texel, 0).r * 255.0));
 	return (bits & (1 << within.x)) != 0;

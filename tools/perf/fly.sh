@@ -20,6 +20,7 @@
 #                                                whole roof (1.5 minutes)
 #   tools/perf/fly.sh --space --legs tall        136 m straight up, across the station up there, down the far side and back 80 m under it,
 #                                                looking at it all the time (3 minutes)
+#   tools/perf/fly.sh --space --legs ruin        from 200 m away to the ruin nearest to the station, over it and back under it (1.5 to 2 minutes)
 #
 # Output in DIR: server.log, client.log, fly.tracy (open it in tracy-profiler) and summary.txt (each leg's frame times and the
 # longest frames with their zones).
@@ -105,6 +106,16 @@ if [ "$SPACE" = true ]; then
     set -- --camera=first --quality=medium "$@"
     START="tp me 24 14 2002"
     case "$LEGS" in short | tall) START="tp me 24 110 2002" ;; esac
+    if [ "$LEGS" = ruin ]; then
+        # where the server put the ruins of space, and of those the one nearest to the station's middle: its middle, its level and half its width
+        read -r RUIN_X RUIN_Y RUIN_Z RUIN_HALF <<< "$(sed -nE 's/^Successfully placed .* ruin \((-?[0-9]+),(-?[0-9]+),([0-9]+) to (-?[0-9]+),(-?[0-9]+),[0-9]+\).*/\1 \2 \3 \4 \5/p' "$OUT/server.log" |
+            awk '$3 < 4003 { x = int(($1 + $4) / 2); y = int(($2 + $5) / 2); d = (x - 128) ^ 2 + (y - 114) ^ 2 + ($3 - 2001) ^ 2
+                 if (!n++ || d < best) { best = d; at = x " " y " " $3 " " int(($4 - $1) / 2) + 1 } } END { print at }')"
+        [ -n "$RUIN_HALF" ] || { echo "no ruin in space: $OUT/server.log" >&2; exit 1; }
+        START="tp me $((RUIN_X - 100)) $RUIN_Y $RUIN_Z"
+        NEAR=$(awk "BEGIN { print (100 - $RUIN_HALF - 8) / 3.4 }")   # to 16 m before it, in seconds
+        ACROSS=$(awk "BEGIN { print (2 * $RUIN_HALF + 16) / 3.4 }")
+    fi
     KEYS="5:pitch=0"
     END=8
     at() { END=$(awk "BEGIN { print $END + $1 }"); }
@@ -116,6 +127,7 @@ if [ "$SPACE" = true ]; then
             round) leg 0 58.5; leg -90 61.8; leg 180 58.5; leg 90 61.8 ;;
             over) KEYS="$KEYS,$END:SPACE+"; at 2; KEYS="$KEYS,$END:SPACE-"; leg -45 83 ;;
             tall) KEYS="$KEYS,$END:yaw=0"; hold 0 SPACE 20; hold -45 D 61.8; hold 0 CTRL 32; hold 45 A 61.8; hold 0 SPACE 12 ;;
+            ruin) leg -90 "$NEAR"; hold 0 SPACE 2; leg -90 "$ACROSS"; hold 0 CTRL 4; leg 90 "$ACROSS"; hold 0 SPACE 2; leg 90 "$NEAR" ;;
             *) echo "unknown leg $l" >&2; exit 2 ;;
         esac
     done

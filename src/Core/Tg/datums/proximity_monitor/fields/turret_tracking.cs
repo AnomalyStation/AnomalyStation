@@ -52,7 +52,22 @@ public partial class datum_proximity_monitor_advanced_turret_tracking : datum_pr
     internal override void dm_add_levels(DmList turfs, turf center)
     {
         float range = Dm.num(current_range);
-        Distances.AddLevels(World.Current, turfs, center, range, Distances.LevelsWithin(World.Current, (int)center.z, range + Distances.Half), all: true);
+        Distances.AddLevels(World.Current, turfs, center, range, Distances.LevelsWithin(World.Current, (int)center.z, range + Distances.Half), kept: true);
+    }
+
+    // DEVIATION(DV2060): that ball is a few thousand tiles, in open space nearly all of them empty
+    internal override bool dm_is_told => true;
+
+    public override void recalculate_field(object full_recalc = null)
+    {
+        base.recalculate_field(full_recalc);
+        // who is on a tile that stands only for the moment, which is in no list of the field's: left behind, or within range now
+        foreach (atom_movable thing in Dm.each<atom_movable>(tracking?.Copy()))
+            if (tiles_to(thing) > Dm.num(current_range))
+                stop_tracking(thing);
+        if (isturf(host?.loc))
+            foreach (turf passing in SpaceWatch.PassingWithin(World.Current, get_turf(host), Dm.num(current_range)))
+                setup_field_turf(passing);
     }
 
     // tg: code/datums/proximity_monitor/fields/turret_tracking.dm:28

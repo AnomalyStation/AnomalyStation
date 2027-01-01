@@ -852,8 +852,10 @@ public static partial class GlobalProcs
         float our_y = epicenter.y;
         float our_z = epicenter.z;
 
-        float max_x = world.maxx;
-        float max_y = world.maxy;
+        float min_x = OpenSpace.West(our_z);
+        float min_y = OpenSpace.South(our_z);
+        float max_x = OpenSpace.East(our_z);
+        float max_y = OpenSpace.North(our_z);
 
         // Work out the angles to explode between
         float first_angle_limit = WRAP(Dm.num(explosion_direction) - Dm.num(explosion_arc) * 0.5f, 0, 360);
@@ -911,7 +913,7 @@ public static partial class GlobalProcs
                     ));
                 }
                 // bottom right to one before bottom left
-                if (lowest_y >= 1)
+                if (lowest_y >= min_y)
                 {
                     Dm.append(ref candidates, block(
                         highest_x, lowest_y, z,
@@ -919,7 +921,7 @@ public static partial class GlobalProcs
                     ));
                 }
                 // bottom left to one before top left
-                if (lowest_x >= 1)
+                if (lowest_x >= min_x)
                 {
                     Dm.append(ref candidates, block(
                         lowest_x, lowest_y, z,

@@ -78,6 +78,8 @@ public partial class datum_controller_subsystem_atoms : datum_controller_subsyst
                 /// Sends a signal that the new atom `src`, has been created at `loc`
                 if (Dm.truthy(location._listen_lookup?[COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZED_ON]))
                     location._SendSignal(COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZED_ON, Dm.list(location, A, arguments[1]));
+                if (location is turf { dm_alone: true } passing)
+                    SpaceWatch.Of(World.Current).Created(passing, A, arguments[1]); // DEVIATION(DV2060)
             }
             if (Dm.truthy(created_atoms) && Dm.truthy(from_template) && ispath(the_type, typeof(atom_movable)))//we only want to populate the list with movables
                 Dm.append(ref created_atoms, A.get_all_contents());

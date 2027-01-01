@@ -86,6 +86,8 @@ public partial class datum_round_event_carp_migration : datum_round_event
         if (station_turf == null)
             return Dm.list();
         var exit_turf = get_edge_target_turf(station_turf, pick(GLOB.alldirs)) as turf;
+        // DEVIATION(DV2057): where space has no edge near they go no farther out than to that of tg's level
+        exit_turf = locate(clamp(exit_turf.x, 1, world.maxx), clamp(exit_turf.y, 1, world.maxy), exit_turf.z);
         return Dm.list(WEAKREF(station_turf), WEAKREF(exit_turf));
     }
 

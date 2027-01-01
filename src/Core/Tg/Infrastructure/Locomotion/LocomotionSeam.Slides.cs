@@ -51,10 +51,11 @@ public static partial class LocomotionSeam
         {
             if (!shapes.MayBeLoose(thing))
                 return null;
-            seam.Things[thing.dm_id] = new LoosePlace(thing) { Id = thing.dm_id, State = RestsAt(thing, here) };
+            seam.Keep(new LoosePlace(thing) { Id = thing.dm_id, State = RestsAt(thing, here) });
             shapes.Changed(thing);
         }
         LoosePlace place = PlaceFor(world, seam, thing);
+        seam.Wake(place);
         place.Look = world.Tick;
         return place;
     }

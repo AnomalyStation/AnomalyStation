@@ -70,7 +70,7 @@ public class RaisedMountsTests
             var console = Dm.@new<obj_machinery_computer_security>(locate(2, 2, 1));
             console.active_camera = Dm.@new<obj_machinery_camera>(locate(3, 3, 2));
             console.update_active_camera_screen();
-            var cells = FeedCells.Decode(console.cam_screen.FeedCells(), (int)Dm.world.maxx, (int)Dm.world.maxy, (int)Dm.world.maxz);
+            var cells = FeedCells.Decode(console.cam_screen.FeedCells(), MapView.CellsOf(world));
             Assert.Contains((3, 3, 2), cells);
             Assert.Equal(open, cells.Contains((3, 3, 1)));
             Assert.Equal(open, cells.Any(c => c.Z == 1));

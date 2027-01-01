@@ -15,7 +15,7 @@ public static partial class LocomotionSeam
 {
     // The seam of one world (World.GetExtension: no static state). World state: changed only inside World.Step (and by
     // the host's boot-time SetSpeedScale), hashed by the contributor Install registers.
-    internal sealed class Seam
+    internal sealed partial class Seam
     {
         internal bool Installed;
         internal float SpeedScale = 1f;

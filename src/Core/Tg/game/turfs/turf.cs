@@ -417,10 +417,10 @@ public partial class turf : atom
 
         //move the turf
         // LISTASSERTLEN(old_area.turfs_to_uncontain_by_zlevel, z, list()) (__HELPERS/_lists.dm:114)
-        OpenSpace.ListOf(old_area.turfs_to_uncontain_by_zlevel, z);
+        if (!dm_alone) // (a tile of open space made for the moment is in no list of its area's)
+            Dm.append(OpenSpace.ListOf(old_area.turfs_to_uncontain_by_zlevel, z), this);
         // LISTASSERTLEN(new_area.turfs_by_zlevel, z, list()) (__HELPERS/_lists.dm:114)
         OpenSpace.ListOf(new_area.turfs_by_zlevel, z);
-        Dm.append_at(old_area.turfs_to_uncontain_by_zlevel, z, this);
         Dm.append_at(new_area.turfs_by_zlevel, z, this);
         Dm.append(new_area.contents, this);
         if (Dm.truthy(this._listen_lookup?[COMSIG_TURF_AREA_CHANGED]))

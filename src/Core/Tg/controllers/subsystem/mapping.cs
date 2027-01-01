@@ -90,7 +90,7 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
     /// DEVIATION(DV932): the station loaded into a world of at least tg's 255 x 255, so its edges are open space as in tg. tg centres every
     /// station in such a world before anything else loads; the port loads the station first at the world's corner (DV239, DV509), so a
     /// smaller station (the port's own maps, the test maps) has its own floors in the edge strips that the space transitions would link,
-    /// and it gets neither the space levels nor the transitions.
+    /// and it gets neither the space levels nor the transitions. Nor does a station whose own space goes on to all sides (DV2058): its ruins hang in that.
     /// </summary>
     public bool StationEdgesInSpace { get; private set; }
 
@@ -382,10 +382,14 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
 
         // Generate deep space ruins
         DmList space_ruins = levels_by_trait(ZTRAIT_SPACE_RUINS) as DmList;
+        float ruin_levels = space_ruins.len;
+        // DEVIATION(DV2058): with open space round the station its ruins hang there (OpenSpace.RuinPlace), as many as the levels of their own would hold that are not made
+        if (OpenSpace.HasStation)
+            (space_ruins, ruin_levels) = (Dm.list(station_start), current_map.space_ruin_levels);
         if (Dm.truthy(space_ruins.len))
         {
             // Create a proportional budget by multiplying the amount of space ruin levels in the current map over the default amount
-            float proportional_budget = Dm.round(Dm.num(config.Get(typeof(datum_config_entry_number_space_budget))) * (space_ruins.len / (float)DEFAULT_SPACE_RUIN_LEVELS));
+            float proportional_budget = Dm.round(Dm.num(config.Get(typeof(datum_config_entry_number_space_budget))) * (ruin_levels / DEFAULT_SPACE_RUIN_LEVELS));
             await seedRuins(space_ruins, proportional_budget, Dm.list(typeof(area_space)), themed_ruins[ZTRAIT_SPACE_RUINS] as DmList, mineral_budget: 0, ruins_type: ZTRAIT_SPACE_RUINS);
         }
     }
@@ -630,7 +634,7 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
         await LoadGroup(FailedZs, "Station", current_map.map_path, current_map.map_file, current_map.traits as DmList, Dm.list(Dm.kv(ZTRAIT_LINKAGE, CROSSLINKED), Dm.kv(ZTRAIT_STATION, TRUE)), height_autosetup: current_map.height_autosetup, open_space: current_map.open_space);
         station_start = OpenSpace.Deck(Dm.num(station_start)); // (its own lowest level, where open space goes on under it)
         // DEVIATION(DV932): whether the station has tg's open space around it (see StationEdgesInSpace)
-        StationEdgesInSpace = Dm.world.maxx >= TgWorldSide && Dm.world.maxy >= TgWorldSide;
+        StationEdgesInSpace = Dm.world.maxx >= TgWorldSide && Dm.world.maxy >= TgWorldSide && !OpenSpace.HasStation;
 
         // DEVIATION(DV239): CentCom loads after the station (tg's loadWorld loads it first, as z 1), so the station stays on z 1, which every coordinate here assumes
         if (Dm.truthy(Dm.fexists("_maps/map_files/generic/CentCom.dmm")))

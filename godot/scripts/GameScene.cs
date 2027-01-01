@@ -1175,6 +1175,7 @@ public partial class GameScene : Node3D
         UpdateAiWallFade(delta);
         _dust.Step(_feed.Replica, hasOwn && _rig.Mode != CameraMode.Free && !cameraEye ? feet : null, (int)pose.Z, _rig.Camera.GlobalPosition, delta);
         _map.SetEyeOccluder(_rig.Camera.GlobalPosition);
+        _map.UpdateFarHull(_rig.Camera, _ownZ, _inOpen, _options.FogTiles > 0, _appliedGraphics?.ObjectChunks ?? 0, delta);
         _aiLensObstructed = aiOrbit && AiLensInsideSolid(_rig.Camera.GlobalPosition);
         Vector2 window = GetViewport().GetVisibleRect().Size; // DV786: the docked bar pushes the view (last frame's layout; the HUD is laid out after)
         float offset = HudLayer.ViewMiddle is Vector2 middle ? middle.X - window.X / 2f : 0f;
@@ -2029,6 +2030,8 @@ public partial class GameScene : Node3D
         Viewport root = GetViewport();
         RenderingServer.ViewportSetMeasureRenderTime(root.GetViewportRid(), true);
         yield return string.Create(c, $"frame {1000.0 / Math.Max(1.0, Engine.GetFramesPerSecond()):0.0} ms   gpu {RenderingServer.ViewportGetMeasuredRenderTimeGpu(root.GetViewportRid()):0.0} ms   render cpu {RenderingServer.ViewportGetMeasuredRenderTimeCpu(root.GetViewportRid()) + RenderingServer.GetFrameSetupTimeCpu():0.0} ms   3d {root.Scaling3DMode} {root.Scaling3DScale * 100:0}%");
+        if (_map.FarHullCount is { Pieces: > 0 } far)
+            yield return string.Create(c, $"far hull {far.Drawn} draw calls   {far.Pieces} pieces   {far.Faces} faces");
         yield return string.Create(c, $"net in {Bytes(_receivedPerSecond)}/s   out {Bytes(_sentPerSecond)}/s");
         (double ackLast, double ackMean, int ackN) = _session.Probe.Ack;
         (double motionLast, double motionMean, int motionN) = _session.Probe.Motion;

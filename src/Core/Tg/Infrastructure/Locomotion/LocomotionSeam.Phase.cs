@@ -63,7 +63,7 @@ public static partial class LocomotionSeam
         FollowMechs(seam);
         FollowAiEyes(seam);
         FollowThings(world, seam);
-        foreach (LoosePlace place in seam.Things.Values)
+        foreach (LoosePlace place in seam.Awake.Values)
             Tell(world, place);
         if (seam.Capsules.Count == 0)
             return;

@@ -77,6 +77,7 @@ public class WizardFireballWindowTests(ITestOutputHelper output)
         turf originalTargetTile;
         using (world.World.Enter())
         {
+            Decompression.Of(world.World).Set(AirFeel.Default with { Seconds = 0 }); // (the air that leaves through the gap does not move the wizard)
             Waiting.NoSleep(alice.forceMove(At(casterX)));
             Waiting.NoSleep(bob.forceMove(At(targetX)));
             if (alice.get_active_held_item() is obj_item held)

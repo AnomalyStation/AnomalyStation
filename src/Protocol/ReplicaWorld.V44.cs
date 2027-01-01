@@ -90,7 +90,7 @@ public sealed partial class ReplicaWorld
                 && !type.StartsWith("/turf/open/openspace", StringComparison.Ordinal)))
             return false;
         // D325: under a level of its stack the cell has no ceiling of its own; the stars reach it only through space or open space all the way up
-        for (int up = NextOver(x, y, z); up != 0; up = NextOver(x, y, up))
+        for (int up = NextOver(x, y, z); up != 0 && up - z <= SkyReach; up = NextOver(x, y, up))
         {
             if (IsOpaque(x, y, up) || !CeilingAt(x, y, up).TransmitsLight || TurfTypeAt(x, y, up) is not string above
                 || !above.StartsWith("/turf/open/space", StringComparison.Ordinal) && !above.StartsWith("/turf/open/openspace", StringComparison.Ordinal))

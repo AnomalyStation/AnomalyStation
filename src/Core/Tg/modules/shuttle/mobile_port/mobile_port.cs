@@ -95,12 +95,12 @@ public partial class obj_docking_port_mobile : obj_docking_port
             if (!Dm.truthy(length(shuttle_areas)))
                 throw Dm.CRASH("Attempted to calculate a docking port's information without a template before it was assigned any areas!", "code/modules/shuttle/mobile_port/mobile_port.dm", 124);
             // no template given, use shuttle_areas to calculate width and height
-            float WORLDMAXX_CUTOFF = Dm.world.maxx + 1;
-            float WORLDMAXY_CUTOFF = Dm.world.maxx + 1;
+            // (tg: world.maxx + 1 and -1; in open space a ship may be past both ends of the station's own field)
+            const float WORLDMAXX_CUTOFF = float.PositiveInfinity, WORLDMAXY_CUTOFF = float.PositiveInfinity;
             float min_x = WORLDMAXX_CUTOFF;
             float min_y = WORLDMAXY_CUTOFF;
-            float max_x = -1;
-            float max_y = -1;
+            float max_x = float.NegativeInfinity;
+            float max_y = float.NegativeInfinity;
             foreach (area shuttle_area in Dm.each<area>(shuttle_areas))
             {
                 foreach (DmList zlevel_turfs in Dm.each<DmList>(shuttle_area.get_zlevel_turf_lists()))
@@ -115,9 +115,9 @@ public partial class obj_docking_port_mobile : obj_docking_port
                 }
             }
 
-            if (min_x == WORLDMAXX_CUTOFF || max_x == -1)
+            if (min_x == WORLDMAXX_CUTOFF)
                 throw Dm.CRASH("Failed to locate shuttle boundaries when iterating through shuttle areas, somehow.", "code/modules/shuttle/mobile_port/mobile_port.dm", 140);
-            if (min_y == WORLDMAXY_CUTOFF || max_y == -1)
+            if (min_y == WORLDMAXY_CUTOFF)
                 throw Dm.CRASH("Failed to locate shuttle boundaries when iterating through shuttle areas, somehow.", "code/modules/shuttle/mobile_port/mobile_port.dm", 142);
 
             width = (max_x - min_x) + 1;

@@ -109,7 +109,7 @@ public partial class datum_crewmonitor : datum
             }
 
             // Machinery and the target should be on the same level or different levels of the same station
-            if (!Dm.eq(pos.z, z) && (!Dm.truthy(is_station_level(pos.z)) || !Dm.truthy(is_station_level(z))) && !HAS_TRAIT(tracked_living_mob, TRAIT_MULTIZ_SUIT_SENSORS))
+            if (!Dm.eq(pos.z, z) && (!Dm.truthy(is_station_level(OpenSpace.Deck(pos.z))) || !Dm.truthy(is_station_level(OpenSpace.DeckOf(z)))) && !HAS_TRAIT(tracked_living_mob, TRAIT_MULTIZ_SUIT_SENSORS))
                 continue;
 
             mob_living_carbon_human tracked_human = tracked_living_mob as mob_living_carbon_human;

@@ -50,10 +50,10 @@ public partial class datum_map_template_shelter : datum_map_template
 
         // Check if the shelter sticks out of map borders
         float shelter_origin_x = deploy_location.x - Dm.round(width / 2);
-        if (shelter_origin_x <= 1 || shelter_origin_x + width > Dm.world.maxx)
+        if (shelter_origin_x <= OpenSpace.West(deploy_location.z) || shelter_origin_x + width > OpenSpace.East(deploy_location.z))
             return SHELTER_DEPLOY_OUTSIDE_MAP;
         float shelter_origin_y = deploy_location.y - Dm.round(height / 2);
-        if (shelter_origin_y <= 1 || shelter_origin_y + height > Dm.world.maxy)
+        if (shelter_origin_y <= OpenSpace.South(deploy_location.z) || shelter_origin_y + height > OpenSpace.North(deploy_location.z))
             return SHELTER_DEPLOY_OUTSIDE_MAP;
 
         return SHELTER_DEPLOY_ALLOWED;

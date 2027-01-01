@@ -25,13 +25,24 @@ public sealed partial class ReplicaWorld
     /// <summary>Version 78 (DV386): whether the tile is in a chunk the own camera eye sees and no camera sees it (tg's static there).</summary>
     public bool IsObscured(int x, int y, int z)
     {
-        if (_static.Count == 0 || x < 1 || y < 1) return false;
-        int cx = ChunkCoord(x), cy = ChunkCoord(y);
-        return _static.TryGetValue((cx, cy, z), out ulong mask) && (mask & (1UL << ((y - cy) * 8 + (x - cx)))) != 0;
+        return _static.Count > 0 && _static.TryGetValue((ChunkCoord(x), ChunkCoord(y), z), out ulong mask) && (mask & ChunkBit(x, y)) != 0;
     }
 
-    /// <summary>tg's <c>GET_CHUNK_COORD</c>: the first tile of the chunk a tile's coordinate is in (<c>max(FLOOR(v, 8), 1)</c>: 1, 8, 16, ...).</summary>
-    public static int ChunkCoord(int v) => Math.Max(v / 8 * 8, 1);
+    /// <summary>
+    /// The coordinate by which <see cref="StaticChunks"/> has the camera chunk of a tile's: 0, 8, 16, ... and -8, -16, ... . The first chunk of a level with edges, which tg counts from
+    /// tile 1, is 0 here.
+    /// </summary>
+    public static int ChunkCoord(int v) => v & ~7;
+
+    /// <summary>A tile's bit in the mask of its chunk.</summary>
+    public static ulong ChunkBit(int x, int y) => 1UL << ((y & 7) * 8 + (x & 7));
+
+    // The mask of a chunk that begins some tiles later than its coordinates say: those tiles are not there, and nothing hides them.
+    private static ulong Shift(ulong mask, int east, int north)
+    {
+        ulong columns = 0x0101010101010101UL * (byte)(0xFF >> east); // (of each row the bits that stay in it)
+        return (mask & columns) << east << 8 * north;
+    }
 
     private void ApplyOwnV78(OwnBlock block, bool isSnapshot)
     {
@@ -41,9 +52,10 @@ public sealed partial class ReplicaWorld
             if (block.StaticChunks != null)
                 foreach (StaticChunk chunk in block.StaticChunks)
                 {
-                    if (ChunkCoord(chunk.X) != chunk.X || ChunkCoord(chunk.Y) != chunk.Y)
+                    (int west, int south, _, _) = _cells.BoundsOf(chunk.Z);
+                    if (chunk.X != Math.Max(ChunkCoord(chunk.X), west) || chunk.Y != Math.Max(ChunkCoord(chunk.Y), south))
                         throw Bad("a static chunk that does not start a chunk");
-                    _static[(chunk.X, chunk.Y, chunk.Z)] = chunk.Obscured;
+                    _static[(ChunkCoord(chunk.X), ChunkCoord(chunk.Y), chunk.Z)] = Shift(chunk.Obscured, chunk.X & 7, chunk.Y & 7);
                 }
             StaticVersion++;
         }

@@ -227,8 +227,8 @@ public partial class atom_movable_screen_movable_pic_in_pic : atom_movable_scree
         turf T = get_turf(center);
         if (T == null)
             return Dm.list();
-        turf lowerleft = locate(max(1, T.x - round(width / 2)), max(1, T.y - round(height / 2)), T.z);
-        turf upperright = locate(min(Dm.world.maxx, lowerleft.x + width - 1), min(Dm.world.maxy, lowerleft.y + height - 1), lowerleft.z);
+        turf lowerleft = locate(max(OpenSpace.West(T.z), T.x - round(width / 2)), max(OpenSpace.South(T.z), T.y - round(height / 2)), T.z);
+        turf upperright = locate(min(OpenSpace.East(T.z), lowerleft.x + width - 1), min(OpenSpace.North(T.z), lowerleft.y + height - 1), lowerleft.z);
         return block(lowerleft, upperright);
     }
 

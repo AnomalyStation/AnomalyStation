@@ -74,15 +74,15 @@ public sealed class AiWallCrossingTests
     {
         const int width = 16, rows = 2;
         var texels = new byte[width * rows * 2];
-        var chunks = new Dictionary<(int, int, int), ulong> { [(1, 1, 1)] = 1UL, [(8, 8, 1)] = ulong.MaxValue, [(8, 8, 2)] = 1UL << 63 };
+        var chunks = new Dictionary<(int, int, int), ulong> { [(0, 0, 1)] = 1UL, [(8, 8, 1)] = ulong.MaxValue, [(8, 8, 2)] = 1UL << 63 };
         MesonView.PackCameraCoverage(chunks, width, rows, texels);
-        Assert.False(AiWallCrossing.Covered(chunks, 1, 1, 1));
+        Assert.False(AiWallCrossing.Covered(chunks, 0, 0, 1));
         Assert.True(AiWallCrossing.Covered(chunks, 7, 7, 1));
         Assert.False(AiWallCrossing.Covered(chunks, 8, 7, 1));
         Assert.True(AiWallCrossing.Covered(chunks, 8, 8, 2));
         Assert.False(AiWallCrossing.Covered(chunks, 15, 15, 2));
-        Assert.Equal(0xfe, texels[0]); // (1, 1, 1) is obscured, its neighbors are covered.
-        Assert.Equal(0xff, texels[6]); // The last actual row of the first, seven-tile chunk.
+        Assert.Equal(0xfe, texels[0]); // (0, 0, 1) is obscured, its neighbors are covered.
+        Assert.Equal(0xff, texels[7]); // The last row of the first chunk.
         Assert.Equal(0, texels[8]); // Missing x=8 chunk in the first row.
         Assert.Equal(0, texels[24]); // Same x/y as the covered upper chunk, but no coverage below.
         Assert.Equal(0xff, texels[56]);
@@ -90,6 +90,13 @@ public sealed class AiWallCrossingTests
         chunks.Clear();
         MesonView.PackCameraCoverage(chunks, width, rows, texels);
         Assert.All(texels, value => Assert.Equal(0, value));
+
+        // open space goes on past tile 1: the picture's chunks wrap round there as well
+        chunks[(-8, -16, 1)] = 1UL << 63;
+        MesonView.PackCameraCoverage(chunks, width, rows, texels);
+        Assert.True(AiWallCrossing.Covered(chunks, -8, -16, 1));
+        Assert.False(AiWallCrossing.Covered(chunks, -1, -9, 1));
+        Assert.Equal((0xff, 0x7f), (texels[8], texels[15])); // (the second chunk of the first row)
     }
 
     [Fact]
@@ -123,10 +130,8 @@ public sealed class AiWallCrossingTests
     }
 
     [Fact]
-    public void MovingBetweenStacksClearsTheOldMaskAndFirstChunkPaddingNeverCoversTileEight()
+    public void MovingBetweenStacksClearsTheOldMask()
     {
-        Assert.Equal(0x007f7f7f7f7f7f7fUL, AiWallCrossing.ObscuredMask(1, 1, ulong.MaxValue));
-        Assert.Equal(ulong.MaxValue, AiWallCrossing.ObscuredMask(8, 8, ulong.MaxValue));
         var chunks = new Dictionary<(int, int, int), ulong> { [(8, 8, 1)] = 0, [(8, 8, 2)] = 1 };
         var bytes = new byte[64];
         MesonView.PackCameraCoverage(chunks, 16, 2, bytes, z => z == 1);
@@ -150,8 +155,8 @@ public sealed class AiWallCrossingTests
             int x = (int)MathF.Floor(anchor.X / TileSpace.TileSize) + 1;
             int y = (int)MathF.Floor(-anchor.Z / TileSpace.TileSize) + 1;
             int level = (int)MathF.Floor((anchor.Y + 0.001f) / TileSpace.LevelHeight);
-            int index = (level * rows + y / 8) * width + x / 8 * 8 + y - Math.Max(1, y / 8 * 8);
-            return (packed[index] & (1 << (x - Math.Max(1, x / 8 * 8)))) != 0;
+            int index = (level * rows + (y >> 3)) * width + (x >> 3) * 8 + (y & 7);
+            return (packed[index] & (1 << (x & 7))) != 0;
         }
         Vector3 room = Point(9, 9, 0);
         Vector3 pane = Point(9, 9, TileSpace.LevelHeight + 0.01f);

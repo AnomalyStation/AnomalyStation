@@ -66,7 +66,7 @@ public sealed class ReplicaLightCells : ILightCells
             return Sky.None;
         bool glass = ceiling.Exists;
         // D325: a cell under a level of its multi-z stack sees the sky only through open space (or space) all the way up
-        for (int up = _world.NextOver(x, y, z); up != 0; up = _world.NextOver(x, y, up))
+        for (int up = _world.NextOver(x, y, z); up != 0 && up - z <= ReplicaWorld.SkyReach; up = _world.NextOver(x, y, up))
         {
             ceiling = _world.CeilingAt(x, y, up);
             if (_world.IsOpaque(x, y, up) || !IsVoid(_world.TurfTypeAt(x, y, up)) || !ceiling.TransmitsLight)

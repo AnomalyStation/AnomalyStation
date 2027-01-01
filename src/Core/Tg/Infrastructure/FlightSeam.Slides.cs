@@ -96,7 +96,7 @@ public sealed partial class FlightSeam
             if (!was.IsNone && was.Z == (int)here.z)
                 (x, y, lift) = was.At(world.Tick);
             body = new Body { Thing = thing, Kind = Kind.Slide, Clock = world.Tick, Unmoved = !was.IsMoving, Arc = FlightArc.Rest(world.Tick, (float)x, (float)y, (int)here.z, (float)lift) };
-            seam._bodies[thing.dm_id] = body;
+            seam.Keep(body);
         }
         (body.HeldX, body.HeldY, body.Tries, body.Next) = (0, 0, 0, world.Tick); // it tries again what stood in its way
         seam._pushed.Add(thing.dm_id);

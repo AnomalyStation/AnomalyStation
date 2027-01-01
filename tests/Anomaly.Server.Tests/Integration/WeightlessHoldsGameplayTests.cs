@@ -34,6 +34,7 @@ public class WeightlessHoldsGameplayTests
         mob me = w.MobOf(p);
         using (w.World.Enter())
         {
+            Decompression.Of(w.World).Set(AirFeel.Default with { Seconds = 0 }); // (the air round the field does not carry him)
             ADD_TRAIT(me, TRAIT_GODMODE, "test");
             for (int x = 2; x <= 22; x++)
                 for (int y = 2; y <= 22; y++)

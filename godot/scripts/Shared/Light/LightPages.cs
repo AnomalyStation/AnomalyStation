@@ -41,7 +41,6 @@ public sealed class LightPages
 
     // How far the viewer goes up or down before the window's levels follow.
     private const int LevelStep = 16;
-    private const int MaxUnder = 32; // levels with something under a tile that follow a change of it
     private const float Fixed = 65536f;
     private const int ParallelPages = 12;
 
@@ -371,7 +370,7 @@ public sealed class LightPages
             Touch(x, y, z);
             Touch(x, y, z + 1); // its ceiling is the floor of the tile over it
             StarChanged(x, y, z);
-            for (int under = _cells.NextUnder(x, y, z), n = 0; under > 0 && n < MaxUnder; under = _cells.NextUnder(x, y, under), n++)
+            for (int under = _cells.NextUnder(x, y, z); under > 0 && z - under <= ReplicaWorld.SkyReach; under = _cells.NextUnder(x, y, under))
             {
                 Touch(x, y, under); // it may keep the light of the sky from them
                 StarChanged(x, y, under);

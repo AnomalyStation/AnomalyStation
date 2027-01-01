@@ -23,25 +23,34 @@ public static class OpenSpace
     public static TileGrid Add(string name, int levels, int minX, int minY, int maxX, int maxY, int rim = 8, DmList traits = null)
         => Add(name, new TileGrid(MapGrid.Current.maxz + 1, MapGrid.Current.maxz + levels, 1, 0, minX, minY, maxX, maxY, rim), traits);
 
-    /// <summary>How many levels of open space there are under and over a station: 4 km each way.</summary>
-    public const int LevelsRound = 2000;
+    /// <summary>How many levels of open space there are under and over a station, and how many tiles past each of its sides: 4 km each way.</summary>
+    public const int Round = 2000;
 
     /// <summary>
     /// Adds the levels of a station of <paramref name="width"/> by <paramref name="height"/> tiles, one for each of <paramref name="decks"/> (its traits), with
-    /// <see cref="LevelsRound"/> levels of open space under and over them. Returns the lowest of its own.
+    /// <see cref="Round"/> levels and tiles of open space on every side of them. Returns the lowest of its own.
     /// </summary>
     internal static float AddRound(string name, DmList decks, int width, int height)
     {
-        int low = MapGrid.Current.maxz + 1, first = low + LevelsRound, last = first + decks.Count - 1;
-        Add(name, new TileGrid(low, last + LevelsRound, first, last, 1, 1, width, height), Dm.list(Dm.kv(ZTRAIT_STATION, TRUE)), decks);
+        int low = MapGrid.Current.maxz + 1, first = low + Round, last = first + decks.Count - 1;
+        foreach (DmList deck in Dm.each<DmList>(decks))
+            deck.Remove(ZTRAIT_LINKAGE); // (space goes on past their sides: they lead to no other level)
+        // DEVIATION(DV2058): tg's station levels and its levels of space ruins are parts of one space: what is near the station's own levels counts as the station's, the rest as space ruins
+        DmList near = Dm.list(Dm.kv(ZTRAIT_STATION, TRUE)), far = Dm.list(Dm.kv(ZTRAIT_SPACE_RUINS, TRUE));
+        Add(name, new TileGrid(low, last + Round, first, last, 1 - Round, 1 - Round, width + Round, height + Round),
+            z => z >= first - SurroundingLevels && z <= last + SurroundingLevels ? near : far, decks);
         return first;
     }
 
+    /// <summary><see cref="Add(string, TileGrid, Func{int, DmList}, DmList)"/> with the same traits on each level.</summary>
+    public static TileGrid Add(string name, TileGrid grid, DmList traits = null) => Add(name, grid, _ => traits, null);
+
     /// <summary>
     /// Adds a grid of open space whose levels follow those there are. The levels it has a field on (<see cref="TileGrid.FieldLow"/>) are made whole inside the map's own width
-    /// and height, of plain space until something is loaded there, and go on past it as the others do; <paramref name="decks"/> has the traits of each of them.
+    /// and height, of plain space until something is loaded there, and go on past it as the others do; <paramref name="decks"/> has the traits of each of them,
+    /// <paramref name="traits"/> gives those of any other level.
     /// </summary>
-    public static TileGrid Add(string name, TileGrid grid, DmList traits = null, DmList decks = null)
+    internal static TileGrid Add(string name, TileGrid grid, Func<int, DmList> traits, DmList decks)
     {
         if (SSmapping is { z_list: null })
             throw new InvalidOperationException("open space needs SSmapping's list of the levels that are there (z_list)");
@@ -51,7 +60,7 @@ public static class OpenSpace
         SSai_controllers?.on_max_z_changed();
         if (SSmapping == null)
             return grid; // a world without tg's subsystems
-        DmList[] between = new DmList[4]; // the levels of open space share their traits: one list for each pair of up and down
+        var shared = new Dictionary<(DmList, bool, bool), DmList>(); // the levels of open space share their traits: one list for all that have the same
         for (int z = grid.Low; z <= grid.High; z++)
         {
             bool up = z < grid.High, down = z > grid.Low;
@@ -68,7 +77,10 @@ public static class OpenSpace
             {
                 // (made without traits, so that they are not among tg's levels_by_trait: who picks a level of the station means one of its own)
                 level = Dm.@new<datum_space_level>((float)z, name, Dm.list());
-                level.traits = between[(up ? 1 : 0) + (down ? 2 : 0)] ??= Traits(traits, up, down);
+                DmList own = traits(z);
+                if (!shared.TryGetValue((own, up, down), out DmList of))
+                    shared[(own, up, down)] = of = Traits(own, up, down);
+                level.traits = of;
             }
             SSmapping.manage_z_level(level, filled_with_space: TRUE, contain_turfs: FALSE);
             SSmapping.generate_linkages_for_z_level((float)z);
@@ -86,6 +98,9 @@ public static class OpenSpace
         of[ZTRAIT_DOWN] = Dm.num(down);
         return of;
     }
+
+    /// <summary>Whether two levels are of one space, so that one goes from any place of the one to any place of the other.</summary>
+    internal static bool InOneSpace(float z, float other) => MapGrid.Current.Map.GridOf((int)z) is { } grid && grid.Holds((int)other);
 
     /// <summary>Whether level <paramref name="z"/> is one of a grid of open space.</summary>
     internal static bool Has(float z) => MapGrid.Current.Map.GridOf((int)z) != null;
@@ -128,6 +143,102 @@ public static class OpenSpace
 
     // How far under and over a station's own levels its surroundings go: about as far as tg's level goes on past the hull sideways
     private const int SurroundingLevels = 40;
+
+    // The grid of open space the station stands in; null on a map whose station has none round it.
+    private static TileGrid? RoundStation => MapGrid.Current.Map is var map ? map.GridOf(map.GroundLevel) : null;
+
+    /// <summary>Whether open space goes on round the station (<see cref="AddRound"/>), so that there are no levels of space of their own.</summary>
+    internal static bool HasStation => RoundStation != null;
+
+    /// <summary>
+    /// A place in the space round the station, between <paramref name="nearest"/> and <paramref name="farthest"/> tiles (2 m each) from the box of its own levels, in any direction; null
+    /// if there is none that <paramref name="isFree"/>. Near and far are picked alike, not by how much space there is, so that not nearly all are far away.
+    /// </summary>
+    private static (int X, int Y, int Z)? PickPlace(int nearest, int farthest, Func<int, int, int, bool> isFree = null)
+    {
+        if (RoundStation is not { } grid)
+            return null;
+        int width = (int)Dm.world.maxx, height = (int)Dm.world.maxy;
+        int most = farthest + (int)MathF.Sqrt(width * width + height * height) / 2;
+        for (int tries = 0; tries < 500; tries++)
+        {
+            float up = rand(-1000, 1000) / 1000f, turn = rand(0, 3599) / 10f, away = rand(nearest, most), flat = away * MathF.Sqrt(1 - up * up);
+            int x = (int)MathF.Round((1 + width) / 2f + flat * Dm.cos(turn)), y = (int)MathF.Round((1 + height) / 2f + flat * Dm.sin(turn));
+            int z = (int)MathF.Round((grid.FieldLow + grid.FieldHigh) / 2f + away * up);
+            if (FromBox(x, y, z, (1, 1, grid.FieldLow, width, height, grid.FieldHigh)) is var from && (from < nearest || from > farthest) || isFree?.Invoke(x, y, z) == false)
+                continue;
+            return (x, y, z);
+        }
+        return null;
+    }
+
+    private static float FromBox(int x, int y, int z, (int West, int South, int Low, int East, int North, int High) box)
+    {
+        int over = Past(x, box.West, box.East), up = Past(y, box.South, box.North), levels = Past(z, box.Low, box.High);
+        return MathF.Sqrt(over * over + up * up + levels * levels);
+
+        static int Past(int at, int low, int high) => at < low ? low - at : at > high ? at - high : 0;
+    }
+
+    /// <summary>A tile somewhere in the space round the station, 100 to 500 m away from it: where tg puts things on a random tile of a random level of space. Null without such space.</summary>
+    internal static turf RandomTurf() => PickPlace(50, 250) is { } at ? MapGrid.Current.Make(at.X, at.Y, at.Z) : null;
+
+    // The ruins hang 300 m to 2 km away from the station, 100 m or more from each other.
+    private const int NearestRuin = 150, FarthestRuin = 1000, BetweenRuins = 50;
+
+    /// <summary>
+    /// The middle of a place for a ruin of <paramref name="width"/> by <paramref name="height"/> tiles; null if there is none. Not on a level that counts as the station's, and on one of its
+    /// own: tg's rules for a level (a ruin's gravity generator, its creatures) then hold for each ruin alone.
+    /// </summary>
+    internal static turf RuinPlace(float width, float height)
+    {
+        if (RoundStation is not { } grid)
+            return null;
+        var others = new List<(int West, int South, int Low, int East, int North, int High)>();
+        foreach (object key in Dm.each(SSmapping.active_ruins))
+            if (key is turf corner && SSmapping.active_ruins[key] is datum_map_template_ruin ruin && grid.Holds(corner.dm_grid_z))
+                others.Add((corner.dm_grid_x, corner.dm_grid_y, corner.dm_grid_z, corner.dm_grid_x + (int)ruin.width - 1, corner.dm_grid_y + (int)ruin.height - 1, corner.dm_grid_z));
+        int reach = (int)MathF.Ceiling(MathF.Max(width, height) / 2f);
+        return PickPlace(NearestRuin + reach, FarthestRuin, IsFree) is { } at ? MapGrid.Current.Make(at.X, at.Y, at.Z) : null;
+
+        bool IsFree(int x, int y, int z)
+        {
+            if (z >= grid.FieldLow - SurroundingLevels && z <= grid.FieldHigh + SurroundingLevels)
+                return false;
+            foreach (var other in others)
+                if (z == other.Low || FromBox(x, y, z, other) < BetweenRuins + reach)
+                    return false;
+            return true;
+        }
+    }
+
+    /// <summary>
+    /// A level of the space round the station on which nothing stands, 1 to 2 km over or under it: for the ships that tg puts on its empty level of space. Null without such space.
+    /// </summary>
+    public static float? EmptyLevel()
+    {
+        if (RoundStation is not { } grid)
+            return null;
+        var taken = new HashSet<int>();
+        foreach (BlockAt block in MapGrid.Current.Map.Blocks)
+            taken.Add(block.Z);
+        for (int tries = 0; tries < 500; tries++)
+        {
+            int away = (int)rand(500, 1000), z = rand(0, 1) == 0 ? grid.FieldLow - away : grid.FieldHigh + away;
+            if (!taken.Contains(z))
+                return z;
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// tg's gravity of the level a tile is on. In open space that of the station's nearest level holds too, but not in a ruin, which has only what stands on its own level.
+    /// </summary>
+    internal static object LevelGravity(turf t, area at)
+    {
+        object own = SSmapping.gravity_by_z_level[t.z];
+        return at is area_ruin || !IsPastDecks(t.z) ? own : max(own, SSmapping.gravity_by_z_level[Deck(t.z)]);
+    }
 
     /// <summary>Whether a tile of a station level lies in the station's surroundings, which what may not leave the station can be carried to: tg's level, and as far up and down.</summary>
     internal static bool IsRoundStation(turf t)
@@ -210,6 +321,16 @@ public static class OpenSpace
         return RANGE_TURFS(radius, center);
     }
 
+    /// <summary>tg's <c>RANGE_TURFS</c> without the tiles of open space that stand only for the moment.</summary>
+    internal static DmList KeptTurfs(object radius, atom center)
+    {
+        DmList kept = Dm.list();
+        foreach (turf t in Dm.each<turf>(RANGE_TURFS(radius, center)))
+            if (!t.dm_alone)
+                kept.Add(t);
+        return kept;
+    }
+
     /// <summary>tg's <c>block</c> of one level for who puts a part of itself on every tile of it, or goes to one of them: in open space the missing ones are made.</summary>
     internal static DmList Block(float west, float south, float z, float east, float north)
     {
@@ -244,16 +365,20 @@ public static class OpenSpace
 
     /// <summary>
     /// Initialises a tile that was just made as SSatoms does with those of a level it loads: it has always been there. Beside a floor or a wall it gives starlight, as the
-    /// space round those does that was there before them (<c>ChangeTurf</c>, the lighting objects).
+    /// space round those does that was there before them (<c>ChangeTurf</c>, the lighting objects). While the world is set up (the ruins are loaded then) it waits for SSatoms and
+    /// SSlighting, which ready it with everything else; while a map is loaded later (a ship's) nobody else would.
     /// </summary>
     internal static void Initialise(turf made)
     {
         if (made == null || SSatoms == null)
             return;
-        if (!Dm.truthy(Dm.bitand(made.flags_1, INITIALIZED_1)))
-            SSatoms.InitAtom(made, FALSE, Dm.list(TRUE));
-        if (made is turf_open_space space && IsBesideOther(MapGrid.Current, space))
-            Waiting.NoSleep(space.enable_starlight());
+        if (SSatoms.initialized != INITIALIZATION_INSSATOMS || SSatoms.init_start_time != null)
+        {
+            if (!Dm.truthy(Dm.bitand(made.flags_1, INITIALIZED_1)))
+                SSatoms.InitAtom(made, FALSE, Dm.list(TRUE));
+            if (made is turf_open_space space && IsBesideOther(MapGrid.Current, space))
+                Waiting.NoSleep(space.enable_starlight());
+        }
         if (made is turf_open end && MapGrid.Current.Map.GridOf(made.dm_grid_z) is { } grid)
             LeadAcross(end, grid);
         ShareCorners(MapGrid.Current, made);
@@ -291,7 +416,23 @@ public static class OpenSpace
     /// <summary>Whether a tile lies at a far end of space, where one comes in again from the opposite side and nothing can be built.</summary>
     internal static bool IsFarEnd(turf t)
         => MapGrid.Current.Map.GridOf(t.dm_grid_z) is { } grid && (IsNearEnd(t.dm_grid_z, grid.Low, grid.High, EndLevels)
-            || IsPastDecks(t.dm_grid_z) && (IsNearEnd(t.dm_grid_x, grid.MinX, grid.MaxX, EndTiles) || IsNearEnd(t.dm_grid_y, grid.MinY, grid.MaxY, EndTiles)));
+            || IsNearEnd(t.dm_grid_x, grid.MinX, grid.MaxX, EndTiles) || IsNearEnd(t.dm_grid_y, grid.MinY, grid.MaxY, EndTiles));
+
+    /// <summary>The first tile of level <paramref name="z"/> from the west: tg's 1, but in open space, which goes on past the station's own field (<c>world.maxx</c>) both ways.</summary>
+    internal static float West(float z) => MapGrid.Current.Bounds((int)z).West;
+
+    /// <summary>The first tile of level <paramref name="z"/> from the south, as <see cref="West"/>.</summary>
+    internal static float South(float z) => MapGrid.Current.Bounds((int)z).South;
+
+    /// <summary>The last tile of level <paramref name="z"/> towards the east: tg's <c>world.maxx</c>, but in open space, as <see cref="West"/>.</summary>
+    internal static float East(float z) => MapGrid.Current.Bounds((int)z).East;
+
+    /// <summary>The last tile of level <paramref name="z"/> towards the north: tg's <c>world.maxy</c>, but in open space, as <see cref="West"/>.</summary>
+    internal static float North(float z) => MapGrid.Current.Bounds((int)z).North;
+
+    /// <summary>Whether a tile is one of the first or the last <paramref name="tiles"/> of its level, either way.</summary>
+    internal static bool IsNearEdge(turf t, float tiles)
+        => t.x < West(t.z) - 1 + tiles || t.x > East(t.z) - tiles || t.y < South(t.z) - 1 + tiles || t.y > North(t.z) - tiles;
 
     /// <summary>Whether <paramref name="z"/> is the lowest or the highest level of a grid of open space.</summary>
     internal static bool IsLastLevel(float z) => MapGrid.Current.Map.GridOf((int)z) is { } grid && (z == grid.Low || z == grid.High);

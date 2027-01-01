@@ -108,8 +108,9 @@ internal sealed class CameraFeed
                     for (int dx = -1; dx <= 1; dx++)
                         _chunks.Add((chunk.X + dx, chunk.Y + dy, chunk.Z));
             const int reach = CameraViewPose.DrawnReach;
-            for (int cy = ChunkPlanner.ChunkIndex(Math.Max(1, _eye.Y - reach)); cy <= ChunkPlanner.ChunkIndex(Math.Min(map.Height, _eye.Y + reach)); cy++)
-                for (int cx = ChunkPlanner.ChunkIndex(Math.Max(1, _eye.X - reach)); cx <= ChunkPlanner.ChunkIndex(Math.Min(map.Width, _eye.X + reach)); cx++)
+            (int west, int south, int east, int north) = map.Cells.BoundsOf(_eye.Z);
+            for (int cy = ChunkPlanner.ChunkIndex(Math.Max(south, _eye.Y - reach)); cy <= ChunkPlanner.ChunkIndex(Math.Min(north, _eye.Y + reach)); cy++)
+                for (int cx = ChunkPlanner.ChunkIndex(Math.Max(west, _eye.X - reach)); cx <= ChunkPlanner.ChunkIndex(Math.Min(east, _eye.X + reach)); cx++)
                     _chunks.Add((cx, cy, _eye.Z));
         }
         _tick = _tileVersion = -1;

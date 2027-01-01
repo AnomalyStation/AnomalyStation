@@ -455,6 +455,183 @@ public class OpenSpaceTests
     }
 
     [Fact]
+    public void Space_goes_on_past_the_sides_of_a_station()
+    {
+        AudioRoom r = Station(seed: 84);
+        r.In(() =>
+        {
+            Assert.Equal((-1999f, -1999f, 2011f, 2009f), (OpenSpace.West(2003), OpenSpace.South(2003), OpenSpace.East(2003), OpenSpace.North(2003)));
+            Assert.Equal((1f, 1f, 11f, 9f), (OpenSpace.West(1), OpenSpace.South(1), OpenSpace.East(1), OpenSpace.North(1)));
+            Assert.True(OpenSpace.HasStation);
+            foreach (turf_open side in new[] { locate(1, 5, 2003), locate(11, 5, 2004), locate(5, 1, 2003), locate(5, 9, 2004) })
+                Assert.Null(side.destination_z); // (tg leads to another level of space there)
+
+            // to the edge of the map is as far as that is wide
+            var far = (turf)get_edge_target_turf(locate(5, 5, 2003), EAST);
+            Assert.Equal((16f, 5f, 2003f), (far.x, far.y, far.z));
+            Assert.Equal((11f, 5f, 1f), ((turf)get_edge_target_turf(locate(5, 5, 1), EAST)) is var near ? (near.x, near.y, near.z) : default);
+
+            // 80 m over and under it space is still the station's, farther on it is where ruins are
+            Assert.True(Dm.truthy(is_station_level(2044f)) && Dm.truthy(is_station_level(1963f)));
+            foreach (float z in new[] { 1962f, 2045f, 3f, 4004f })
+                Assert.False(Dm.truthy(is_station_level(z)) || !Dm.truthy(SSmapping.level_trait(z, ZTRAIT_SPACE_RUINS)));
+            // but what reaches as far as the station does so everywhere
+            Assert.True(Dm.truthy(is_valid_z_level(locate(5, 5, 2003), locate(-700, 5, 3))));
+            Assert.False(Dm.truthy(is_valid_z_level(locate(5, 5, 2003), locate(5, 5, 2))));
+        });
+        obj_item_wrench wrench = r.In(() => Dm.@new<obj_item_wrench>(locate(2, 5, 2003)));
+        for (int i = 0; i < 4; i++)
+        {
+            r.Command(() => Waiting.Detach(step(wrench, WEST)));
+            r.Step();
+        }
+        Assert.InRange(r.In(() => wrench.x), -20f, -2f); // (it drifts on by itself as well)
+        Assert.Equal((5f, 2003f), r.In(() => (wrench.y, wrench.z)));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void Ruins_ships_and_lost_things_have_their_places_round_the_station()
+    {
+        AudioRoom r = Station(seed: 85);
+        r.In(() =>
+        {
+            // how far a place is from the station's own levels, in tiles
+            float Away(turf t) => MathF.Sqrt(MathF.Pow(MathF.Max(0, MathF.Max(1 - t.x, t.x - 11)), 2) + MathF.Pow(MathF.Max(0, MathF.Max(1 - t.y, t.y - 9)), 2)
+                + MathF.Pow(MathF.Max(0, MathF.Max(2003 - t.z, t.z - 2004)), 2));
+            SSmapping.active_ruins = Dm.alist();
+            var ruins = new List<turf>();
+            for (int i = 0; i < 60; i++)
+            {
+                turf middle = OpenSpace.RuinPlace(30, 20);
+                Assert.InRange(Away(middle), 150 + 15, 1000);
+                Assert.False(middle.z is >= 2003 - 40 and <= 2004 + 40, $"{middle.z} is a level of the station's");
+                Assert.DoesNotContain(ruins, other => other.z == middle.z || Dm.num(get_dist(other, middle)) < 50);
+                ruins.Add(middle);
+                var ruin = Dm.@new<datum_map_template_ruin_space>();
+                (ruin.width, ruin.height) = (30, 20);
+                SSmapping.active_ruins[locate(middle.x - 15, middle.y - 10, middle.z)] = ruin;
+            }
+            // in all directions, near and far
+            Assert.Equal(8, ruins.Select(t => (t.x > 5, t.y > 5, t.z > 2003)).Distinct().Count());
+            Assert.True(ruins.Count(t => Away(t) < 500) is > 15 and < 45);
+
+            for (int i = 0; i < 50; i++)
+                Assert.InRange(Away(OpenSpace.RandomTurf()), 50, 250);
+
+            Dm.@new<obj_structure_lattice>(locate(900, 900, 3000));
+            for (int i = 0; i < 50; i++)
+            {
+                float z = OpenSpace.EmptyLevel().Value;
+                Assert.InRange(Math.Min(Math.Abs(z - 2003), Math.Abs(z - 2004)), 500, 1000);
+                Assert.DoesNotContain(MapGrid.Current.Map.Blocks, block => block.Z == (int)z);
+            }
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void A_ruin_has_no_gravity_but_that_of_its_own_level()
+    {
+        AudioRoom r = Station(seed: 86);
+        r.In(() => SSmapping.gravity_by_z_level[2004f] = 1f); // (the station's generator)
+        Build(r, 300, 5, 2300, typeof(turf_open_floor_plating));
+        Build(r, 300, 5, 2301, typeof(turf_open_floor_plating));
+        r.Step(2);
+        r.In(() =>
+        {
+            var ruin = Dm.@new<area_ruin_space>();
+            set_turf_to_area(locate(300, 5, 2300), ruin);
+            set_turf_to_area(locate(300, 5, 2301), ruin);
+            obj_item_wrench low = Dm.@new<obj_item_wrench>(locate(300, 5, 2300)), high = Dm.@new<obj_item_wrench>(locate(300, 5, 2301));
+            Assert.False(Dm.truthy(low.has_gravity()) || Dm.truthy(high.has_gravity()));
+            SSmapping.gravity_by_z_level[2300f] = 1f; // (its own)
+            Assert.True(Dm.truthy(low.has_gravity()));
+            Assert.False(Dm.truthy(high.has_gravity()));
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void A_tile_made_while_a_ship_is_loaded_is_ready_at_once()
+    {
+        (AudioRoom r, _) = Room(seed: 88);
+        r.In(() =>
+        {
+            object began = SSatoms.init_start_time;
+            SSatoms.map_loader_begin("a ship");
+            SSatoms.init_start_time = 0f; // (the world was set up long ago)
+            var later = (turf_open)locate(500, 500, 4);
+            SSatoms.init_start_time = null; // (as while the station's own map is loaded: SSatoms readies its tiles afterwards)
+            var sooner = (turf_open)locate(600, 600, 4);
+            SSatoms.map_loader_stop("a ship");
+            SSatoms.init_start_time = began;
+            Assert.NotNull(later.air);
+            Assert.Null(sooner.air);
+        });
+    }
+
+    // A turret's range is a ball of seven tiles, here through all the levels there are.
+    [Fact]
+    public void A_turret_sees_who_comes_near_in_open_space_without_having_it_made()
+    {
+        (AudioRoom r, _) = Room(seed: 89);
+        Build(r, 100, 100, 4, typeof(turf_open_floor_plating));
+        r.Step(2 * Second);
+        int before = Turfs(r);
+        var turret = r.In(() => Dm.@new<obj_machinery_porta_turret>(locate(100, 100, 4)));
+        r.Step(2 * Second);
+        Assert.Equal(before, Turfs(r));
+
+        bool Sees(atom_movable who) => r.In(() => Dm.@in(who, turret.tracker.tracking));
+        void Go(atom_movable who, int x, int y, int z) => r.In(() => Waiting.Detach(who.forceMove(locate(x, y, z))));
+        mob_living_carbon_human alice = r.In(() => Dm.@new<mob_living_carbon_human>(locate(105, 100, 5)));
+        Assert.True(There(r, 105, 100, 5).dm_alone);
+        Assert.True(Sees(alice), "somebody who appears near it");
+        Go(alice, 130, 100, 5);
+        Assert.False(Sees(alice), "somebody who left");
+        Go(alice, 100, 107, 3);
+        Assert.True(Sees(alice), "somebody who came under it");
+        Go(alice, 100, 109, 3);
+        Assert.False(Sees(alice), "somebody just out of range");
+
+        Build(r, 100, 115, 5, typeof(turf_open_floor_plating)); // the rim of this one lies within its range
+        r.Step(2);
+        Assert.False(There(r, 100, 107, 5).dm_alone);
+        Go(alice, 100, 107, 5);
+        Assert.True(Sees(alice), "somebody on a tile that stays since");
+        r.In(() => Waiting.Detach(turret.forceMove(locate(300, 300, 4))));
+        Assert.False(Sees(alice), "somebody it was taken away from");
+        r.In(() => Waiting.Detach(turret.forceMove(locate(100, 109, 4))));
+        Assert.True(Sees(alice), "somebody it was brought to");
+        Go(alice, 130, 100, 5);
+        Go(alice, 104, 109, 3);
+        Assert.True(Sees(alice));
+        r.In(() => qdel(turret));
+        r.Step(70 * Second);
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void Tiles_made_for_the_moment_are_in_no_list_when_they_get_a_room()
+    {
+        AudioRoom r = Station(seed: 87);
+        r.In(() =>
+        {
+            turf lone = locate(300, 300, 4000), listed = locate(1, 1, 2003); // (the first on a level that no list of tiles goes up to yet)
+            var space = (area)lone.loc;
+            var ruin = Dm.@new<area_ruin_space>();
+            set_turf_to_area(lone, ruin);
+            set_turf_to_area(listed, ruin);
+            Assert.True(length(space.turfs_to_uncontain_by_zlevel) < 4000f);
+            Assert.True(Dm.@in(listed, space.turfs_to_uncontain_by_zlevel[2003f]));
+            Assert.True(Dm.@in(lone, ruin.turfs_by_zlevel[4000f]));
+        });
+        r.Step(30 * Second);
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void The_last_tiles_of_space_lead_to_the_opposite_side()
     {
         AudioRoom r = RoomWithAField(seed: 83); // from -200 to 200 both ways, levels 3 to 7

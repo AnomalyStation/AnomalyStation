@@ -759,7 +759,8 @@ public partial class obj_projectile : obj
                 qdel(this);
                 return;
             }
-            turf target = locate(Dm.num(clamp(Dm.add(starting.x, xo), 1, world.maxx)), Dm.num(clamp(Dm.add(starting.y, yo), 1, world.maxy)), starting.z);
+            turf target = locate(Dm.num(clamp(Dm.add(starting.x, xo), OpenSpace.West(starting.z), OpenSpace.East(starting.z))),
+                Dm.num(clamp(Dm.add(starting.y, yo), OpenSpace.South(starting.z), OpenSpace.North(starting.z))), starting.z);
             set_angle(get_angle(this, target));
         }
         if (Dm.truthy(spread))

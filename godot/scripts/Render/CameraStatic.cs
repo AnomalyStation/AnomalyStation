@@ -57,12 +57,11 @@ void vertex() {
 bool covered(vec3 world) {
     ivec2 tile = ivec2(floor(vec2(world.x, -world.z) / cell_size.x)) + ivec2(1);
     int level = int(floor((world.y + 0.001) / cell_size.y));
-    if (tile.x < 1 || tile.y < 1 || level < coverage_map.z || level >= coverage_map.z + coverage_map.y) {
+    if (level < coverage_map.z || level >= coverage_map.z + coverage_map.y) {
         return false;
     }
-    ivec2 chunk = tile / 8;
-    ivec2 within = tile - max(chunk * 8, ivec2(1));
-    chunk &= ivec2(coverage_map.x - 1);
+    ivec2 chunk = (tile >> 3) & ivec2(coverage_map.x - 1);
+    ivec2 within = tile & ivec2(7);
     ivec2 at = ivec2(chunk.x * 8 + within.y, (level & (coverage_map.y - 1)) * coverage_map.x + chunk.y);
     int bits = int(round(texelFetch(coverage, at, 0).r * 255.0));
     return (bits & (1 << within.x)) != 0;
@@ -172,8 +171,7 @@ void fragment() {
     }
 
     private ulong Mask((int X, int Y, int Z) key, ulong bits)
-        => _mainLevel == 0 ? bits : _replica.SameStack(key.Z, _mainLevel)
-            ? AiWallCrossing.ObscuredMask(key.X, key.Y, bits) : 0UL;
+        => _mainLevel == 0 || _replica.SameStack(key.Z, _mainLevel) ? bits : 0UL;
 
     /// <summary>Reads the world's static masks from now on.</summary>
     public void Bind(ReplicaWorld replica)

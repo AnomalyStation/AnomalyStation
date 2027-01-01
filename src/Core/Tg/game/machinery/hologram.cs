@@ -100,7 +100,7 @@ public partial class obj_machinery_holopad : obj_machinery
                 continue;
             Dm.remove(ref non_call_masters, holocall.user);
             // moving the eye moves the holo which updates the ray too
-            holocall.eye.setLoc(locate(clamp(x + (holocall.hologram.x - old_loc.x), 1, Dm.world.maxx), clamp(y + (holocall.hologram.y - old_loc.y), 1, Dm.world.maxy), z));
+            holocall.eye.setLoc(locate(clamp(x + (holocall.hologram.x - old_loc.x), OpenSpace.West(z), OpenSpace.East(z)), clamp(y + (holocall.hologram.y - old_loc.y), OpenSpace.South(z), OpenSpace.North(z)), z));
         }
         foreach (datum holo_master in Dm.each<datum>(non_call_masters))
         {

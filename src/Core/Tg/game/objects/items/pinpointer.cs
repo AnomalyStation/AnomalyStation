@@ -163,7 +163,7 @@ public partial class obj_item_pinpointer_crew : obj_item_pinpointer
     {
         turf here = get_turf(this) as turf;
         turf there = get_turf(H) as turf;
-        if (here != null && there != null && (there.z == here.z || (Dm.truthy(is_station_level(here.z)) && Dm.truthy(is_station_level(there.z))))) // Device and target should be on the same level or different levels of the same station
+        if (here != null && there != null && (there.z == here.z || (Dm.truthy(is_station_level(OpenSpace.Deck(here.z))) && Dm.truthy(is_station_level(OpenSpace.Deck(there.z)))))) // Device and target should be on the same level or different levels of the same station
         {
             if (H.w_uniform is obj_item_clothing_under U)
             {

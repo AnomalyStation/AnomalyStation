@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file: tg's ruin seeding (the budget, the placement, the forced, linked and unique ruins), general as tg has it for every
-// ruin level. SSmapping's setup_ruins seeds Lavaland's; the space and ice moon levels are not loaded, so nothing seeds them yet.
+// ruin level. SSmapping's setup_ruins seeds Lavaland's and those of space; the ice moon's levels are not loaded.
 
 // tg: code/modules/mapping/ruins.dm:1
 public partial class datum_map_template_ruin : datum_map_template
@@ -26,7 +26,14 @@ public partial class datum_map_template_ruin : datum_map_template
             sanity--;
             float width_border = TRANSITIONEDGE + SPACERUIN_MAP_EDGE_PAD + Dm.round(width / 2);
             float height_border = TRANSITIONEDGE + SPACERUIN_MAP_EDGE_PAD + Dm.round(height / 2);
-            turf central_turf = forced_turf ?? locate(Dm.rand(width_border, Dm.world.maxx - width_border), Dm.rand(height_border, Dm.world.maxy - height_border), Dm.num(z));
+            turf central_turf = forced_turf;
+            if (central_turf == null && OpenSpace.Has(Dm.num(z)))
+            {
+                central_turf = OpenSpace.RuinPlace(width, height);
+                if (central_turf == null)
+                    return null;
+            }
+            central_turf ??= locate(Dm.rand(width_border, Dm.world.maxx - width_border), Dm.rand(height_border, Dm.world.maxy - height_border), Dm.num(z));
             bool valid = true;
             DmList affected_turfs = get_affected_turfs(central_turf, 1) as DmList;
             DmList affected_areas = Dm.list();

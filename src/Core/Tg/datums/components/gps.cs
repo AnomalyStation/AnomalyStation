@@ -286,16 +286,20 @@ public partial class datum_component_gps_item : datum_component_gps
             if (gps == this || Dm.truthy(gps.emped) || !Dm.truthy(gps.tracking))
                 continue;
             turf pos = get_turf((atom)gps.parent);
-            if (pos == null || (!Dm.truthy(global_mode) && pos.z != curr.z))
+            // DEVIATION(DV2058): open space is one place to the GPS: its short range is as far as tg's level is wide, and a signal has a height over or under the GPS as well
+            bool one_space = pos != null && OpenSpace.InOneSpace(curr.z, pos.z);
+            if (pos == null || (!Dm.truthy(global_mode) && (one_space ? get_dist(curr, pos) > world.maxx : pos.z != curr.z)))
                 continue;
             DmList signal = Dm.list();
             signal["entrytag"] = gps.gpstag; //Name or 'tag' of the GPS
             signal["coords"] = Dm.text("[], [], []", pos.x, pos.y, OpenSpace.Shown(pos.z));
             // Distance is calculated for the same z-level only, and direction is calculated for crosslinked/neighboring and same z-levels.
-            if (pos.z == curr.z)
+            if (pos.z == curr.z || one_space)
             {
                 signal["dist"] = max(get_dist(curr, pos), 0); //Distance between the src and remote GPS turfs
                 signal["degrees"] = round(Dm.num(get_angle(curr, pos))); //0-360 degree directional bearing, for more precision.
+                if (pos.z != curr.z)
+                    signal["height"] = pos.z - curr.z;
             }
             else
             {

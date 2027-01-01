@@ -20,7 +20,7 @@ public partial class datum_round_event_control_aurora_caelus : datum_round_event
     // tg: code/modules/events/aurora_caelus.dm:10
     public override object can_spawn_event(object players_amt = null, float? allow_magic = null)
     {
-        if (SSmapping.empty_space == null)
+        if (SSmapping.empty_space == null && !OpenSpace.HasStation)
             return FALSE;
         return base.can_spawn_event(players_amt, allow_magic);
     }

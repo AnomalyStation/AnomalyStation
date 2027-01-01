@@ -227,10 +227,8 @@ public partial class obj_item_hand_tele : obj_item
             DmList dangerous_turfs = Dm.list();
             foreach (turf dangerous_turf in Dm.each<turf>(urange(10, get_turf(this), TRUE)))
             {
-                if (dangerous_turf.x > world.maxx - PORTAL_DANGEROUS_EDGE_LIMIT || dangerous_turf.x < PORTAL_DANGEROUS_EDGE_LIMIT)
+                if (OpenSpace.IsNearEdge(dangerous_turf, PORTAL_DANGEROUS_EDGE_LIMIT))
                     continue; //putting them at the edge is dumb
-                if (dangerous_turf.y > world.maxy - PORTAL_DANGEROUS_EDGE_LIMIT || dangerous_turf.y < PORTAL_DANGEROUS_EDGE_LIMIT)
-                    continue;
                 if (!Dm.truthy(check_teleport_valid(this, dangerous_turf)))
                     continue;
                 Dm.append(ref dangerous_turfs, dangerous_turf);
@@ -351,7 +349,7 @@ public partial class obj_item_hand_tele : obj_item
             {
                 await head.drop_limb();
                 var safeLevels = SSmapping.levels_by_any_trait(Dm.list(ZTRAIT_SPACE_RUINS, ZTRAIT_LAVA_RUINS, ZTRAIT_STATION, ZTRAIT_MINING)) as DmList;
-                await head.forceMove(locate(rand(1, world.maxx), rand(1, world.maxy), Dm.num(pick(safeLevels))));
+                await head.forceMove(locate(rand(1, world.maxx), rand(1, world.maxy), Dm.num(pick(safeLevels)))); // (in open space: somewhere in the station's own field)
                 itemUser.visible_message(span_suicide(I18n.T(Tx.the_portal_snaps_closed_taking_s_head, user)));
             }
             else

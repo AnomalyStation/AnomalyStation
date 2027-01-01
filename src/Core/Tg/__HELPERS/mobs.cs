@@ -917,7 +917,7 @@ public static partial class GlobalProcs
                 continue;
             if (Dm.truthy(check_mind) && ai.mind == null)
                 continue;
-            if (z != null && !Dm.eq(z, ai.z) && (!Dm.truthy(is_station_level(z)) || !Dm.truthy(is_station_level(ai.z)))) //if a Z level was specified, AND the AI is not on the same level, AND either is off the station...
+            if (z != null && !Dm.eq(z, ai.z) && (!Dm.truthy(is_station_level(OpenSpace.DeckOf(z))) || !Dm.truthy(is_station_level(OpenSpace.Deck(ai.z))))) //if a Z level was specified, AND the AI is not on the same level, AND either is off the station...
                 continue;
             Dm.append(dot, ai);
         }

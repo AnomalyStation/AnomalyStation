@@ -14,7 +14,7 @@ public static class Gps
     private static double[] CoordsToVec(string coords) =>
         (coords ?? "").Split(", ").Select(s => double.TryParse(s, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double v) ? v : double.NaN).ToArray();
 
-    private sealed record Signal(string EntryTag, string Coords, double? Dist, double? Degrees, int Index);
+    private sealed record Signal(string EntryTag, string Coords, double? Dist, double? Degrees, double? Height, int Index);
 
     // tg: Gps.tsx:40
     public static UiNode Render(TguiContext c)
@@ -45,7 +45,8 @@ public static class Gps
             else if (signal.Get("dist") is { Kind: UiValueKind.Number } zero)
                 dist = zero.Number; // 0 is falsy: tgui keeps the 0 (signal.dist && ...)
             double? degrees = signal.Get("degrees") is { Kind: UiValueKind.Number } deg ? deg.Number : null;
-            return new Signal(signal.Str("entrytag"), signal.Str("coords"), dist, degrees, index);
+            double? height = signal.Get("height") is { Kind: UiValueKind.Number } up ? up.Number : null; // in open space: how far over or under the GPS
+            return new Signal(signal.Str("entrytag"), signal.Str("coords"), dist, degrees, height, index);
         })
         // Signals with distance metric go first, then alphabetically
         .OrderBy(s => s.Dist == null).ThenBy(s => s.EntryTag, System.StringComparer.Ordinal)
@@ -110,6 +111,8 @@ public static class Gps
                     direction.With(new UiNode(UiKind.Icon) { Key = "arrow", Icon = "arrow-up", Rotation = degrees, Size = 1.2 });
                 if (signal.Dist is double meters)
                     direction.With(new UiNode(UiKind.Box) { Key = "dist", Text = " " + meters + "m" });
+                if (signal.Height is double over && over != 0)
+                    direction.With(new UiNode(UiKind.Icon) { Key = "over", Icon = over > 0 ? "chevron-up" : "chevron-down" }, new UiNode(UiKind.Box) { Key = "height", Text = " " + System.Math.Abs(over) + "m" });
                 table.With(new UiNode(UiKind.TableRow) { Key = signal.EntryTag + signal.Coords + signal.Index, Candystripe = true }.With(
                     new UiNode(UiKind.TableCell) { Key = "name", Bold = true, Color = "label", Text = signal.EntryTag },
                     direction,

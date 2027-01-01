@@ -8,7 +8,7 @@ namespace Anomaly.Protocol;
 /// which of its tiles no camera sees: bit <c>dy * 8 + dx</c> of <see cref="Obscured"/> for the tile (<see cref="X"/> + dx, <see cref="Y"/> + dy).
 /// tg draws a static image on each such tile in the viewer's client.images; the client draws the static from the mask.
 /// </summary>
-/// <param name="X">The chunk's first tile x (tg's <c>GET_CHUNK_COORD</c>: 1, 8, 16, ...).</param>
+/// <param name="X">The chunk's first tile x (tg's <c>GET_CHUNK_COORD</c>: 1, 8, 16, ...; in open space, which goes on past tile 1, 0 and -8, -16, ... as well).</param>
 /// <param name="Y">The chunk's first tile y.</param>
 /// <param name="Z">The chunk's level.</param>
 /// <param name="Obscured">The obscured tiles' bits.</param>

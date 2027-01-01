@@ -36,6 +36,9 @@ public sealed partial class ReplicaWorld
     /// </summary>
     public int NextOver(int x, int y, int z) => _cells.GridOf(z) != null ? _cells.NextKept(x, y, z, true) : IsLinkedBelow(z + 1) ? z + 1 : 0;
 
+    /// <summary>How many levels up something still keeps the light of the sky from a tile: what hangs higher, as a ruin over the station does, leaves nearly all of the sky free.</summary>
+    public const int SkyReach = 16;
+
     /// <summary>The next level under <paramref name="z"/> of the same stack whose tile there may be something, as <see cref="NextOver"/>; 0 when there is none.</summary>
     public int NextUnder(int x, int y, int z) => _cells.GridOf(z) != null ? _cells.NextKept(x, y, z, false) : IsLinkedBelow(z) ? z - 1 : 0;
 

@@ -388,16 +388,16 @@ public partial class mob_dead_observer : mob_dead
         {
             turf destination = get_turf(this);
 
-            if (Dm.truthy(Dm.bitand(direction, NORTH)) && y < world.maxy)
+            if (Dm.truthy(Dm.bitand(direction, NORTH)) && y < OpenSpace.North(z))
                 destination = get_step(destination, NORTH);
 
-            else if (Dm.truthy(Dm.bitand(direction, SOUTH)) && y > 1)
+            else if (Dm.truthy(Dm.bitand(direction, SOUTH)) && y > OpenSpace.South(z))
                 destination = get_step(destination, SOUTH);
 
-            if (Dm.truthy(Dm.bitand(direction, EAST)) && x < world.maxx)
+            if (Dm.truthy(Dm.bitand(direction, EAST)) && x < OpenSpace.East(z))
                 destination = get_step(destination, EAST);
 
-            else if (Dm.truthy(Dm.bitand(direction, WEST)) && x > 1)
+            else if (Dm.truthy(Dm.bitand(direction, WEST)) && x > OpenSpace.West(z))
                 destination = get_step(destination, WEST);
 
             await abstract_move(destination); //Get out of closets and such as a ghost

@@ -161,9 +161,9 @@ public partial class datum_map_template : datum
             T = locate(T.x - Dm.round(width / 2), T.y - Dm.round(height / 2), T.z);
         if (T == null)
             return null;
-        if ((T.x + width) - 1 > Dm.world.maxx)
+        if ((T.x + width) - 1 > OpenSpace.East(T.z))
             return null;
-        if ((T.y + height) - 1 > Dm.world.maxy)
+        if ((T.y + height) - 1 > OpenSpace.North(T.z))
             return null;
 
         // Cache for sonic speed

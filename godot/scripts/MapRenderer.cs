@@ -28,7 +28,10 @@ namespace Anomaly.Client;
 public partial class MapRenderer : Node3D, IStaticPropHost
 {
     private const int RebuildsPerFrame = 6;
-    // Chunks whose floors and walls are made again in one frame after turfs changed (tg's ChangeTurf after the join).
+
+    // How far into a frame's Update further batches are still rebuilt: in a frame that has already spent this much on new things, one batch is enough and
+    // the others wait for the next frames.
+    private const double RebuildsUntilMs = 8;
 
     private readonly Dictionary<(int, int, int), ChunkBatch> _batches = new();
     private readonly Dictionary<long, StaticRecord> _records = new();
@@ -249,6 +252,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         // Which cells are walls, for the pick ray; the pictures of the tiles.
         _cells = replica?.Cells ?? map.Cells;
         _drawn = new Cells<DrawnTile>(_cells);
+        StartFarHull();
         var chunkTiles = new Dictionary<ChunkPlan, List<(TileCell Tile, int Page, int Layer, int Side, Color Faces)>>();
         foreach (ChunkPlan chunk in _plan.Chunks)
         {
@@ -270,6 +274,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 }
             }
             chunkTiles[chunk] = list;
+            NoteFarHull((chunk.ChunkX, chunk.ChunkY, chunk.Z), list);
             yield return 0.1f + 0.15f * chunkTiles.Count / _plan.Chunks.Count;
         }
         _tileKit.Finish();
@@ -513,6 +518,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         }
         _replica.CellsChanged -= OnCellsChanged;
         _replica.CellsChanged += OnCellsChanged;
+        _replica.ShapesChanged -= OnShapesChanged;
+        _replica.ShapesChanged += OnShapesChanged;
         _replica.MapGrown -= OnMapGrown;
         _replica.MapGrown += OnMapGrown; // version 110 (MapRenderer.Growth.cs)
     }
@@ -522,6 +529,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         if (_replica != null)
         {
             _replica.CellsChanged -= OnCellsChanged;
+            _replica.ShapesChanged -= OnShapesChanged;
             _replica.MapGrown -= OnMapGrown;
         }
         if (_watchingAdds)
@@ -738,6 +746,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             batch.Root.AddChild(turfs);
         }
         AddTiles(turfs, tiles, _tileMesh, batch.Bounds, key);
+        NoteFarHull(key, tiles);
         AddOccluder(turfs, chunk);
         AddSkinOccluders(turfs, key, tiles);
         _turfNodes[key] = turfs;
@@ -2828,6 +2837,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     /// </summary>
     public void Update(double delta, double renderTick)
     {
+        long start = Stopwatch.GetTimestamp();
         StepCarried(renderTick);
         if (_turfsAwaitingIcons.Count > 0 && _textures.Library.CompletedLoads != _turfLoadsSeen)
         {
@@ -2903,7 +2913,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             {
                 batch.Rebuild();
                 _dirty.Remove(batch);
-                if (++rebuilt >= RebuildsPerFrame)
+                if (++rebuilt >= RebuildsPerFrame || Stopwatch.GetElapsedTime(start).TotalMilliseconds >= Math.Max(RebuildsUntilMs, WarmUpBudget))
                     break;
             }
         }

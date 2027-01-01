@@ -153,6 +153,17 @@ public partial class datum_proximity_monitor_advanced : datum_proximity_monitor
             field_turf_uncrossed(gone, source as turf, get_turf(gone));
     }
 
+    /// <summary>A tile that is there for good only now joins the field.</summary>
+    internal void dm_take(turf t)
+    {
+        bool edge = Dm.eq(tiles_to(t), current_range);
+        (edge ? edge_turfs : field_turfs)?.Add(t);
+        if (edge)
+            setup_edge_turf(t);
+        else
+            setup_field_turf(t);
+    }
+
     /// Called when a turf in the field of the monitor is linked
     // tg: code/datums/proximity_monitor/field.dm:103
     public virtual void setup_field_turf(turf target = null)
@@ -194,10 +205,10 @@ public partial class datum_proximity_monitor_advanced : datum_proximity_monitor
         DmList local_edge_turfs = Dm.list();
         turf center = get_turf(host);
         if (Dm.gt(current_range, 0))
-            Dm.append(ref local_field_turfs, OpenSpace.RangeTurfs(Dm.num(current_range) - 1, center)); // (tg: RANGE_TURFS; a field lies on every tile there)
+            Dm.append(ref local_field_turfs, dm_turfs_within(Dm.num(current_range) - 1, center)); // (tg: RANGE_TURFS; a field lies on every tile there)
         if (Dm.gt(current_range, 1))
         {
-            local_edge_turfs = Dm.sub(OpenSpace.RangeTurfs(current_range, center), local_field_turfs) as DmList;
+            local_edge_turfs = Dm.sub(dm_turfs_within(current_range, center), local_field_turfs) as DmList;
             dm_add_levels(local_edge_turfs, center);
         }
         return Dm.list(Dm.kv(FIELD_TURFS_KEY, local_field_turfs), Dm.kv(EDGE_TURFS_KEY, local_edge_turfs));

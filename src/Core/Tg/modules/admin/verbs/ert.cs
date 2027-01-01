@@ -186,7 +186,7 @@ public partial class datum_admins
             var ship = await Dm.new_async(ertemplate.ert_template) as datum_map_template_shuttle;
             float x = rand(TRANSITIONEDGE, world.maxx - TRANSITIONEDGE - ship.width);
             float y = rand(TRANSITIONEDGE, world.maxy - TRANSITIONEDGE - ship.height);
-            float z = SSmapping.empty_space.z_value;
+            float z = OpenSpace.EmptyLevel() ?? SSmapping.empty_space.z_value; // DEVIATION(DV2058): with open space round the station, a level far over or under it
             var located_turf = locate(x, y, z) as turf;
             if (located_turf == null)
                 throw Dm.CRASH("ERT shuttle found no place to load in", "code/modules/admin/verbs/ert.dm", 126);

@@ -370,10 +370,10 @@ public partial class obj_item_multitool_ai_detect : obj_item_multitool
     {
         DmList dot = Dm.list();
         float static_range = Dm.initial(typeof(mob_eye_camera_ai), (mob_eye_camera p) => p.static_visibility_range);
-        float x1 = Math.Max(1, epicenter.x - static_range);
-        float y1 = Math.Max(1, epicenter.y - static_range);
-        float x2 = Math.Min(Dm.world.maxx, epicenter.x + static_range);
-        float y2 = Math.Min(Dm.world.maxy, epicenter.y + static_range);
+        float x1 = Math.Max(OpenSpace.West(epicenter.z), epicenter.x - static_range);
+        float y1 = Math.Max(OpenSpace.South(epicenter.z), epicenter.y - static_range);
+        float x2 = Math.Min(OpenSpace.East(epicenter.z), epicenter.x + static_range);
+        float y2 = Math.Min(OpenSpace.North(epicenter.z), epicenter.y + static_range);
 
         for (float x = x1; x <= x2; x += CHUNK_SIZE)
         {

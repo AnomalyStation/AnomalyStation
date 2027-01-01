@@ -201,7 +201,7 @@ public partial class datum_dynamic_ruleset_midround_pirates : datum_dynamic_rule
         var ship = SSmapping.shuttle_templates[template_key] as datum_map_template_shuttle_pirate;
         float x = rand(TRANSITIONEDGE, world.maxx - TRANSITIONEDGE - ship.width);
         float y = rand(TRANSITIONEDGE, world.maxy - TRANSITIONEDGE - ship.height);
-        float z = SSmapping.empty_space.z_value;
+        float z = OpenSpace.EmptyLevel() ?? SSmapping.empty_space.z_value; // DEVIATION(DV2058): with open space round the station, a level far over or under it
         var T = locate(x, y, z) as turf;
         if (T == null)
             throw Dm.CRASH("Pirate event found no turf to load in", "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", 174);
@@ -1110,7 +1110,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_fugitives : datu
 
         float x = rand(TRANSITIONEDGE, world.maxx - TRANSITIONEDGE - ship.width);
         float y = rand(TRANSITIONEDGE, world.maxy - TRANSITIONEDGE - ship.height);
-        float z = SSmapping.empty_space.z_value;
+        float z = OpenSpace.EmptyLevel() ?? SSmapping.empty_space.z_value; // DEVIATION(DV2058): with open space round the station, a level far over or under it
         var placement_turf = locate(x, y, z) as turf;
         if (placement_turf == null)
             throw Dm.CRASH("Fugitive Hunters (Created from fugitive event) found no turf to load in", "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", 1008);

@@ -883,6 +883,8 @@ public partial class atom : datum
     {
         if (Dm.truthy(this._listen_lookup?[COMSIG_ATOM_ENTERED]))
             LocomotionSeam.SendCrossing(this, COMSIG_ATOM_ENTERED, arrived, Dm.list(this, arrived, old_loc, old_locs)); // DEVIATION(DV2014): not to what feet step on
+        if (this is turf { dm_alone: true } passing)
+            SpaceWatch.Of(World.Current).Entered(passing, arrived, old_loc); // DEVIATION(DV2060)
         if (Dm.truthy(arrived._listen_lookup?[COMSIG_ATOM_ENTERING]))
             arrived._SendSignal(COMSIG_ATOM_ENTERING, Dm.list(arrived, this, old_loc, old_locs));
         return null;
@@ -918,6 +920,8 @@ public partial class atom : datum
     {
         if (Dm.truthy(this._listen_lookup?[COMSIG_ATOM_EXITED]))
             LocomotionSeam.SendCrossing(this, COMSIG_ATOM_EXITED, gone, Dm.list(this, gone, direction)); // DEVIATION(DV2014)
+        if (this is turf { dm_alone: true } passing)
+            SpaceWatch.Of(World.Current).Exited(passing, gone, direction); // DEVIATION(DV2060)
         if (Dm.truthy(gone._listen_lookup?[COMSIG_ATOM_EXITING]))
             gone._SendSignal(COMSIG_ATOM_EXITING, Dm.list(gone, this, direction));
         return null;
@@ -1140,7 +1144,7 @@ public partial class atom : datum
 
         area turf_area = gravity_turf.loc as area;
 
-        return (Dm.num(!Dm.truthy(gravity_turf.force_no_gravity) && !Dm.truthy(Dm.bitand(turf_area.area_flags, NO_GRAVITY))) is var and__1 && !Dm.truthy(and__1) ? and__1 : (SSmapping.gravity_by_z_level[OpenSpace.Deck(gravity_turf.z)] is var or__1 && Dm.truthy(or__1) ? or__1 : (object)turf_area.default_gravity));
+        return (Dm.num(!Dm.truthy(gravity_turf.force_no_gravity) && !Dm.truthy(Dm.bitand(turf_area.area_flags, NO_GRAVITY))) is var and__1 && !Dm.truthy(and__1) ? and__1 : (OpenSpace.LevelGravity(gravity_turf, turf_area) is var or__1 && Dm.truthy(or__1) ? or__1 : (object)turf_area.default_gravity));
     }
 
     /**

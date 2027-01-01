@@ -95,6 +95,12 @@ public partial class datum_proximity_monitor : datum
     {
     }
 
+    /// <summary>DEVIATION(DV2060): whether the open space tells it what happens on tiles that stand only for the moment (<see cref="SpaceWatch"/>), instead of all in its range being made.</summary>
+    internal virtual bool dm_is_told => false;
+
+    /// <summary>tg's <c>RANGE_TURFS</c> for what the monitor listens to: every tile there, or those that stay.</summary>
+    internal DmList dm_turfs_within(object radius, turf center) => dm_is_told ? OpenSpace.KeptTurfs(radius, center) : OpenSpace.RangeTurfs(radius, center);
+
     // tg: code/datums/proximity_monitor/proximity_monitor.dm:61
     [SignalHandler]
     public virtual void on_moved(atom_movable source = null, atom old_loc = null)

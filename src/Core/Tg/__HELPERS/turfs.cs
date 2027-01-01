@@ -183,9 +183,9 @@ public static partial class GlobalProcs
                 return null;
             if (Dm.truthy(closed_turf_check) && isclosedturf(destination))
                 return null;//If closed was specified.
-            if (destination.x > world.maxx || destination.x < 1)
+            if (destination.x > OpenSpace.East(destination.z) || destination.x < OpenSpace.West(destination.z))
                 return null;
-            if (destination.y > world.maxy || destination.y < 1)
+            if (destination.y > OpenSpace.North(destination.z) || destination.y < OpenSpace.South(destination.z))
                 return null;
         }
 
@@ -209,9 +209,9 @@ public static partial class GlobalProcs
                 continue;//If density was specified.
             if (Dm.truthy(closed_turf_check) && isclosedturf(current_turf))
                 continue;//If closed was specified.
-            if (current_turf.x > world.maxx || current_turf.x < 1)
+            if (current_turf.x > OpenSpace.East(current_turf.z) || current_turf.x < OpenSpace.West(current_turf.z))
                 continue;//Don't want them to teleport off the map.
-            if (current_turf.y > world.maxy || current_turf.y < 1)
+            if (current_turf.y > OpenSpace.North(current_turf.z) || current_turf.y < OpenSpace.South(current_turf.z))
                 continue;
             destination_list.Add(current_turf);
         }
@@ -313,8 +313,8 @@ public static partial class GlobalProcs
         float rough_x = round(round(Dm.num(offsets[1]), ICON_SIZE_X) / ICON_SIZE_X);
         float rough_y = round(round(Dm.num(offsets[2]), ICON_SIZE_Y) / ICON_SIZE_Y);
 
-        float final_x = clamp(offset_from.x + rough_x, 1, world.maxx);
-        float final_y = clamp(offset_from.y + rough_y, 1, world.maxy);
+        float final_x = clamp(offset_from.x + rough_x, OpenSpace.West(offset_from.z), OpenSpace.East(offset_from.z));
+        float final_y = clamp(offset_from.y + rough_y, OpenSpace.South(offset_from.z), OpenSpace.North(offset_from.z));
 
         if (Dm.truthy(final_x) || Dm.truthy(final_y))
             return locate(final_x, final_y, offset_from.z);
@@ -333,16 +333,17 @@ public static partial class GlobalProcs
         //since NORTHEAST == NORTH|EAST, etc, doing it this way allows for diagonal mass drivers in the future
         //and isn't really any more complicated
 
+        // DEVIATION(DV2057): open space has no edge near: there it is as far away as tg's map is wide
         float x = target_atom.x;
         float y = target_atom.y;
         if (Dm.truthy(Dm.bitand(direction, NORTH)))
-            y = world.maxy;
+            y = min(OpenSpace.North(target_atom.z), y + world.maxy);
         else if (Dm.truthy(Dm.bitand(direction, SOUTH))) //you should not have both NORTH and SOUTH in the provided direction
-            y = 1;
+            y = max(OpenSpace.South(target_atom.z), y - world.maxy);
         if (Dm.truthy(Dm.bitand(direction, EAST)))
-            x = world.maxx;
+            x = min(OpenSpace.East(target_atom.z), x + world.maxx);
         else if (Dm.truthy(Dm.bitand(direction, WEST)))
-            x = 1;
+            x = max(OpenSpace.West(target_atom.z), x - world.maxx);
         if (Dm.truthy(ISDIAGONALDIR(Dm.num(direction)))) //let's make sure it's accurately-placed for diagonals
         {
             float lowest_distance_to_map_edge = min(abs(x - target_atom.x), abs(y - target_atom.y));
@@ -354,8 +355,8 @@ public static partial class GlobalProcs
     // tg: code/__HELPERS/turfs.dm:198  (D325: disposals' pipe_eject and a broken pipe's spill)
     public static object get_offset_target_turf(atom target_atom = null, object dx = null, object dy = null)
     {
-        float x = min(world.maxx, max(1, target_atom.x + Dm.num(dx)));
-        float y = min(world.maxy, max(1, target_atom.y + Dm.num(dy)));
+        float x = min(OpenSpace.East(target_atom.z), max(OpenSpace.West(target_atom.z), target_atom.x + Dm.num(dx)));
+        float y = min(OpenSpace.North(target_atom.z), max(OpenSpace.South(target_atom.z), target_atom.y + Dm.num(dy)));
         return locate(x, y, target_atom.z);
     }
 
@@ -365,13 +366,13 @@ public static partial class GlobalProcs
         float x = target_atom.x;
         float y = target_atom.y;
         if (Dm.truthy(Dm.bitand(direction, NORTH)))
-            y = min(world.maxy, y + Dm.num(range));
+            y = min(OpenSpace.North(target_atom.z), y + Dm.num(range));
         else if (Dm.truthy(Dm.bitand(direction, SOUTH)))
-            y = max(1, y - Dm.num(range));
+            y = max(OpenSpace.South(target_atom.z), y - Dm.num(range));
         if (Dm.truthy(Dm.bitand(direction, EAST)))
-            x = min(world.maxx, x + Dm.num(range));
+            x = min(OpenSpace.East(target_atom.z), x + Dm.num(range));
         else if (Dm.truthy(Dm.bitand(direction, WEST))) //if you have both EAST and WEST in the provided direction, then you're gonna have issues
-            x = max(1, x - Dm.num(range));
+            x = max(OpenSpace.West(target_atom.z), x - Dm.num(range));
 
         return locate(x, y, target_atom.z);
     }
@@ -529,11 +530,12 @@ public partial class turf
         {
             x_hit += target_x;
             y_hit += target_y;
-            hit = locate(round(x_hit, 1), round(y_hit, 1), z);
-            if (hit.directional_opacity == ALL_CARDINALS) // IS_OPAQUE_TURF (__DEFINES/lighting.dm)
-                return TRUE;
-            if (hit.x == 1 || hit.x == world.maxx || hit.y == 1 || hit.y == world.maxy) // edge of the map
+            (float at_x, float at_y) = (round(x_hit, 1), round(y_hit, 1));
+            if (at_x < OpenSpace.West(z) || at_x > OpenSpace.East(z) || at_y < OpenSpace.South(z) || at_y > OpenSpace.North(z)) // edge of the map
                 break;
+            hit = MapGrid.Current.TurfAt((int)at_x, (int)at_y, (int)z); // (null: open space that nobody needed yet)
+            if (hit?.directional_opacity == ALL_CARDINALS) // IS_OPAQUE_TURF (__DEFINES/lighting.dm)
+                return TRUE;
         }
 
         return FALSE;

@@ -113,6 +113,13 @@ public static partial class GlobalProcs
             return;
         }
 
+        // DEVIATION(DV2058): there are no levels of space when space goes on round the station
+        if (OpenSpace.RandomTurf() is { } somewhere)
+        {
+            Waiting.NoSleep(dumpee.forceMove(somewhere));
+            return;
+        }
+
         float max = Dm.world.maxx - TRANSITIONEDGE;
         float min = 1 + TRANSITIONEDGE;
 

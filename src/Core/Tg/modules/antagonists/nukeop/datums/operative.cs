@@ -269,7 +269,10 @@ public partial class datum_antagonist_nukeop : datum_antagonist
         float x = world.maxx - TRANSITIONEDGE - ship.width;
         float y = world.maxy - TRANSITIONEDGE - ship.height;
         float z = 0;
-        if (SSmapping.empty_space != null)
+        // DEVIATION(DV2058): with open space round the station its empty level is one far over or under it
+        if (OpenSpace.EmptyLevel() is { } empty)
+            z = empty;
+        else if (SSmapping.empty_space != null)
             z = SSmapping.empty_space.z_value;
         else
         {

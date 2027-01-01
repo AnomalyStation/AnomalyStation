@@ -488,6 +488,7 @@ public sealed partial class ReplicaWorld
             _cellsChanged.Clear();
             _cellsChangedHandlers?.Invoke(cells);
         }
+        RaiseShapes();
 
         if (_ownPending)
         {

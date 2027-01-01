@@ -120,12 +120,12 @@ public sealed partial class Bot
     private ActionMessage ClickTurf(in EntityState me, ClickButton button)
     {
         MapGrid map = Replica.Map;
-        int width = map?.Width ?? Limits.MaxMapSize, height = map?.Height ?? Limits.MaxMapSize;
+        (int west, int south, int east, int north) = map?.Cells.BoundsOf(me.Z) ?? (1, 1, Limits.MaxMapSize, Limits.MaxMapSize);
         return new ActionMessage(_frameSeq, ActionKind.Click, 0, button, ClickModifiers.None, null)
         {
             TargetKind = TargetKind.Turf,
-            TurfX = Math.Clamp(me.X + _random.Next(-4, 4), 1, width),
-            TurfY = Math.Clamp(me.Y + _random.Next(-4, 4), 1, height),
+            TurfX = Math.Clamp(me.X + _random.Next(-4, 4), west, east),
+            TurfY = Math.Clamp(me.Y + _random.Next(-4, 4), south, north),
             TurfZ = me.Z,
             IconX = (byte)_random.Next(1, Limits.MaxIconPixel),
             IconY = (byte)_random.Next(1, Limits.MaxIconPixel),

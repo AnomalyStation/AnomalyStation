@@ -48,6 +48,8 @@ public sealed partial class ReplicaWorld
             {
                 ref TileState tile = ref Changed(c.X, c.Y, c.Z);
                 tile = tile with { Shape = c.Shape };
+                if (ShapesChanged != null)
+                    _shapesChanged.Add((c.X, c.Y, c.Z));
                 continue;
             }
             CheckCell(c.X, c.Y, c.Z);
@@ -57,6 +59,20 @@ public sealed partial class ReplicaWorld
         if (_coming.Count > 0)
             foreach ((int, int, int) cell in _coming.Where(c => c.Value.Tick <= delta.Tick).Select(c => c.Key).ToArray())
                 _coming.Remove(cell);
+    }
+
+    /// <summary>What stands on tiles has another shape now: a window broke, a door opened, somebody laid a lattice. Raised once the whole message is applied, as <see cref="CellsChanged"/>.</summary>
+    public event Action<IReadOnlyList<(int X, int Y, int Z)>> ShapesChanged;
+
+    private readonly List<(int X, int Y, int Z)> _shapesChanged = new();
+
+    private void RaiseShapes()
+    {
+        if (_shapesChanged.Count == 0)
+            return;
+        var cells = _shapesChanged.ToArray();
+        _shapesChanged.Clear();
+        ShapesChanged?.Invoke(cells);
     }
 
     // What the server says cells will be, and from which tick on: until the Delta of that tick, which has what they are.

@@ -750,9 +750,10 @@ public partial class atom : datum, IDmAtom, IDmListOwner, IDmAppearance
         {
             if (thing is obj) dm_engine()?.Touch(space);
         }
-        else if (thing is turf listed)
+        else if (thing is turf { dm_alone: true } listed)
         {
             listed.dm_alone = false;
+            dm_engine()?.Stays(listed);
         }
     }
 

@@ -257,25 +257,25 @@ public partial class client : datum
                     case NORTH:
                         locx = from.x;
                         locy = from.y + 2;
-                        if (locy > Dm.world.maxy)
+                        if (locy > OpenSpace.North(from.z))
                             return null;
                         break;
                     case SOUTH:
                         locx = from.x;
                         locy = from.y - 2;
-                        if (locy < 1)
+                        if (locy < OpenSpace.South(from.z))
                             return null;
                         break;
                     case EAST:
                         locy = from.y;
                         locx = from.x + 2;
-                        if (locx > Dm.world.maxx)
+                        if (locx > OpenSpace.East(from.z))
                             return null;
                         break;
                     case WEST:
                         locy = from.y;
                         locx = from.x - 2;
-                        if (locx < 1)
+                        if (locx < OpenSpace.West(from.z))
                             return null;
                         break;
                     default:

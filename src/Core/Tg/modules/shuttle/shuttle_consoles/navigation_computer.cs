@@ -439,7 +439,7 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker : obj
     public virtual object checkLandingTurf(turf T = null, DmList overlappers = null)
     {
         // Too close to the map edge is never allowed
-        if (T == null || T.x <= 10 || T.y <= 10 || T.x >= world.maxx - 10 || T.y >= world.maxy - 10)
+        if (T == null || OpenSpace.IsNearEdge(T, 11) || OpenSpace.IsFarEnd(T))
             return SHUTTLE_DOCKER_BLOCKED;
         // If it's one of our shuttle areas assume it's ok to be there
         if (Dm.truthy(shuttle_port.shuttle_areas[T.loc]))

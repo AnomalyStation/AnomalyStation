@@ -151,8 +151,8 @@ public class CameraFeedTests
     {
         _map.LinkedBelowLevels.Add(2);
         var chunks = new Dictionary<(int, int, int), ulong>();
-        foreach (int y in new[] { 1, 8, 16, 24, 32 })
-            foreach (int x in new[] { 1, 8, 16, 24, 32 })
+        foreach (int y in new[] { 0, 8, 16, 24, 32 })
+            foreach (int x in new[] { 0, 8, 16, 24, 32 })
                 (chunks[(x, y, 1)], chunks[(x, y, 2)], chunks[(x, y, 3)]) = (0, 0, 0);
         var cells = CameraViewPose.EyeCells((20, 20, 1), _map, chunks, (x, _, _) => x == 21);
         Assert.Contains((20 - CameraViewPose.EyeReach, 20, 1), cells);
@@ -203,7 +203,7 @@ public class CameraFeedTests
     public void AiAreaKeepsCameraStaticAndExcludesNeighbours()
     {
         var area = new ViewArea(18, null, 5, 3, 8, 3, 5);
-        var chunks = new Dictionary<(int, int, int), ulong> { [(1, 1, 5)] = 0, [(8, 1, 4)] = 0 };
+        var chunks = new Dictionary<(int, int, int), ulong> { [(0, 0, 5)] = 0, [(8, 0, 4)] = 0 };
         var cells = CameraViewPose.AreaCells(area, _map, chunks, (x, y, z) => x == 6);
         Assert.Equal(2, cells.Count);
         Assert.Contains((5, 3, 5), cells);

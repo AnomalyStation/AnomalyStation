@@ -13,12 +13,17 @@ client's top-right corner, in its window title and in the first line of the serv
 - Infinite ammo for a player: a check box in the dev menu's Player tab, or `infiniteammo WHO` in the console.
 - In open space fine dust streaks past you as you fly, so you see which way and how fast you drift.
 - Space has no floor and no ceiling: fly over and under MetaStation Tall, and in and out through a hole in its roof.
+- Space has no edges either: it goes on for 4 km each way round MetaStation Tall, and past the far end you come in from the other side.
+- The ruins hang in the station's own space, 300 m to 2 km away on all sides, over it and under it: find one by GPS and fly there.
+- In open space the GPS also shows how far over or under you a signal is.
+- A server on MetaStation Tall starts a quarter faster and takes 0.9 GB less memory with 100 players.
 - The dev menu's View tab shows the blocks of tiles that the server keeps in open space.
 - How fast a hull breach empties a room and how hard the air pushes people, creatures, items and objects are server settings and dev menu sliders.
 - How far a hand reaches is a server setting (`HAND_REACH`), and a slider in the dev menu's Physics tab changes it while you play.
 
 ### Changed
 
+- The station no longer fades to black in the distance: its hull is lit, and you see it and the ruins from up to 3 km away on every preset.
 - A fire alarm or a light switch reacts only to a click on itself, no longer to one anywhere on the wall it hangs on.
 - The crosshair reaches as far as you see, on every level: anything in view can be examined, pointed at and aimed at.
 - The server runs steadier with many players: it clears its memory between ticks, not in the middle of them.
@@ -92,6 +97,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- From some distance over the station a part of it was not drawn, cut off along a straight line across the view.
 - A hole that is closed right after it was made no longer goes on draining the air of the room.
 - In third person, a grenade or rocket fired on an upper level leaves the launcher instead of starting high above the shooter.
 - A shot is drawn flying straight from the gun to where it hits, not landing below and beside the crosshair.

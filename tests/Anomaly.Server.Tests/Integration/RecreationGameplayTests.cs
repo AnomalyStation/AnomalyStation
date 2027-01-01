@@ -80,7 +80,7 @@ public class RecreationGameplayTests(ITestOutputHelper output)
 
         // a 9x10 holodeck west of her, its console east of her: the programs at tg's paths, as the host mounts maps/templates
         string templates = Path.Combine(RepoRoot(), "maps", "templates");
-        Do(w, () => Waiting.NoSleep(me.forceMove(locate(15, 10, me.z))));
+        Do(w, () => Waiting.NoSleep(me.forceMove(locate(16, 10, me.z))));
         w.Run(Second / 2);
         (int x, int y) = In(w, () => ((int)me.x, (int)me.y));
         obj_machinery_computer_holodeck console = In(w, () =>

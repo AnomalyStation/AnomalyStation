@@ -109,10 +109,18 @@ Measured on 2026-12-30 (Release server, MetaStation with its 12 levels, 30 bots,
 | 1,000 wrenches | about 1 ms (2.5 before) | nothing more |
 | 300 crates | about 2 ms (3 before) | nothing more (22 KB a tick before) |
 
-The windows of 10 s that this compares differ by up to 1 ms among themselves. Of the crates a third had come to rest against something after 40 s, of the wrenches 3 in 100.
+These are the numbers for what somebody is near. The windows of 10 s that this compares differ by up to 1 ms among themselves. Of the crates a third had come to rest against something after 40 s, of the wrenches 3 in 100.
 
 The whole map has about 220 lockers and crates, 90 canisters and 2,500 loose items. Half of what a crate costs is the sweep of its box, most of the other half what tg does at a tile border (elevation, its
-shape worked out again). A thing far from everybody still goes as finely as one in view; to be changed when thousands drift for hours ([endless-space.md](endless-space.md)).
+shape worked out again).
+
+**With nobody near** (DV2059, `FarDrift`) a thing in open space sleeps and is moved in one step along the same path: once a second while everybody is over 220 m away, once in 5 seconds while everybody is
+over 600 m away. It sleeps only while nothing built and no end of space lies on its way, and each has a tick of its own to wake in, so they do not all fall into the same one. A push, a move of tg's own or
+somebody who appears near it all at once wakes it in the same tick, where it would have been. While it sleeps, tg's code finds it up to 5 seconds behind, and two such things do not meet.
+
+The tile it is on goes along with it: in emptiness each has one of its own (`MapGrid.TryCarry`), so no tile is made and none is dropped, and its shape is moved instead of worked out anew
+(`ShapeIndex.WentAlong`). Measured on 2026-12-31 in a small world (Release, `FarDriftTests.A_thousand_things_adrift_cost_next_to_nothing`): 800 wrenches and 200 crates with nobody near cost 0.09 ms a tick
+together.
 
 ## Stairs
 

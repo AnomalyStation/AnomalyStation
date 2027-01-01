@@ -32,7 +32,7 @@ public class ProtocolV145Tests
         return map;
     }
 
-    private static void Fill(MapGrid map, List<TileState> tiles)
+    internal static void Fill(MapGrid map, List<TileState> tiles)
     {
         map.SolidBits = new byte[(tiles.Count + 7) / 8];
         for (int i = 0; i < tiles.Count; i++)
@@ -61,7 +61,7 @@ public class ProtocolV145Tests
         return back;
     }
 
-    private static ReplicaWorld ReplicaOf(MapGrid map)
+    internal static ReplicaWorld ReplicaOf(MapGrid map)
     {
         var replica = new ReplicaWorld();
         Assert.True(replica.TryApply(Codec.Encode(map), out _, out ProtocolError error), error.ToString());
@@ -400,7 +400,7 @@ public class ProtocolV145Tests
     }
 
     [Fact]
-    public void TheSkyShinesThroughPlainSpaceHoweverHigh()
+    public void TheSkyShinesThroughPlainSpaceAndPastWhatHangsHigh()
     {
         MapGrid map = OpenMap();
         (map.Levels, map.Grids[0]) = (4000, Grid with { High = 4000 });
@@ -414,7 +414,7 @@ public class ProtocolV145Tests
         Assert.False(replica.ReceivesExteriorLight(5, 5, 2)); // hull on the field over it
         Delta built = Msg.Delta(7);
         built.FirstNewType = 1;
-        built.TurfTypeChanged.Add(new CellTurfTypeChange(25, 25, 3999, 1));
+        built.TurfTypeChanged.AddRange([new CellTurfTypeChange(25, 25, 2 + ReplicaWorld.SkyReach, 1), new CellTurfTypeChange(26, 25, 3 + ReplicaWorld.SkyReach, 1)]);
         Apply(replica, built);
         Assert.False(replica.ReceivesExteriorLight(25, 25, 2));
         Assert.True(replica.ReceivesExteriorLight(26, 25, 2));

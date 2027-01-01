@@ -87,12 +87,24 @@ public class ProtocolV78Tests
         Assert.False(world.IsObscured(9, 17, 1));
 
         // tg's chunks start at 1, 8, 16 (GET_CHUNK_COORD): one from 9 is refused
-        Assert.Equal(1, ReplicaWorld.ChunkCoord(7));
-        Assert.Equal(8, ReplicaWorld.ChunkCoord(8));
-        Assert.Equal(16, ReplicaWorld.ChunkCoord(23));
+        Assert.Equal((0, 8, 16, -8), (ReplicaWorld.ChunkCoord(7), ReplicaWorld.ChunkCoord(8), ReplicaWorld.ChunkCoord(23), ReplicaWorld.ChunkCoord(-1)));
         d = Msg.Delta(14, own: 1);
         d.Own.StaticChunks = new() { new StaticChunk(9, 1, 1, 1) };
         Assert.ThrowsAny<Exception>(() => world.Apply(d));
+    }
+
+    [Fact]
+    public void AChunkThatBeginsAtTheLevelsFirstTileHasItsBitsCountedFromThere()
+    {
+        var world = new ReplicaWorld();
+        world.Apply(Msg.FlatMap(24, 24));
+        world.Apply(Msg.Snapshot(10, 1, 0, new[] { "/mob" }, Msg.State(1)));
+        Delta d = Msg.Delta(11, own: 1);
+        d.Own.StaticChunks = new() { new StaticChunk(1, 1, 1, 1UL | 1UL << 14 | 1UL << 7 | 1UL << 56) }; // (1, 1), (7, 2) and two past the chunk, (8, 1) and (1, 8)
+        world.Apply(d);
+        Assert.Equal((true, true), (world.IsObscured(1, 1, 1), world.IsObscured(7, 2, 1)));
+        Assert.Equal((false, false, false, false), (world.IsObscured(2, 1, 1), world.IsObscured(8, 1, 1), world.IsObscured(1, 8, 1), world.IsObscured(0, 1, 1)));
+        Assert.Equal(2, System.Numerics.BitOperations.PopCount(Assert.Single(world.StaticChunks).Value));
     }
 
     [Fact]

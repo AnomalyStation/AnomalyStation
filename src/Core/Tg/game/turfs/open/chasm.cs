@@ -190,7 +190,7 @@ public partial class turf_open_chasm_pride : turf_open_chasm
     public override void apply_components(object mapload = null)
     {
         DmList levels = SSmapping.levels_by_trait(ZTRAIT_SPACE_RUINS) as DmList;
-        turf space_turf = null;
+        turf space_turf = OpenSpace.RandomTurf(); // DEVIATION(DV2058): or somewhere in the space round the station, which then has no levels of its own
         if (Dm.truthy(length(levels)))
             space_turf = locate(x, y, Dm.num(pick(levels)));
 

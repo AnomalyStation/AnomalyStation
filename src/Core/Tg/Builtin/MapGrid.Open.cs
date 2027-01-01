@@ -171,8 +171,12 @@ internal sealed partial class MapGrid
         CreateTurf(OpenSpace.Plain, x, y, z, DefaultArea(), keep);
         turf made = TurfAt(x, y, z);
         OpenSpace.Initialise(made);
+        if (keep) Stays(made);
         return made;
     }
+
+    /// <summary>A tile of open space is there for good from now on: whoever watches the space round it listens to it as to every other.</summary>
+    internal void Stays(turf t) => SpaceWatch.Of(_world).Stays(t);
 
     // Puts a new turf into a cell outside the fields (Place).
     private void PlaceInSpace(turf t, int index, area into)
@@ -214,8 +218,12 @@ internal sealed partial class MapGrid
         if (index >= 0) _cells[index] = null;
         _made.Remove(Key(x, y, z));
         _fields[_map.IndexOf(x, y, z)] = there;
-        if (there.dm_alone) List(there);
         there.dm_in_space = AtOpenEdge(x, y, z);
+        if (there.dm_alone)
+        {
+            List(there);
+            Stays(there);
+        }
         return true;
     }
 
@@ -273,6 +281,7 @@ internal sealed partial class MapGrid
                 else if (t.dm_alone)
                 {
                     List(t);
+                    Stays(t);
                 }
             }
         }
@@ -303,6 +312,45 @@ internal sealed partial class MapGrid
             _made.Remove(Key(t.dm_grid_x, t.dm_grid_y, t.dm_grid_z));
         t.dm_dropped = true;
         _world.Objects.Unregister(t.dm_id);
+    }
+
+    /// <summary>Drops a tile now that nothing needs any more, without waiting whether it stays so.</summary>
+    internal void LetGo(turf t)
+    {
+        if (t.dm_alone && !t.dm_dropped && t.dm_on_grid && OpenSpace.IsIdle(t))
+            Drop(t);
+    }
+
+    /// <summary>
+    /// Whether a box lies in open space with nothing built in it, nor the rim of that: no block is kept there, it is in no field, no turret watches it, and no end of the grid is there.
+    /// </summary>
+    internal bool IsBare(int west, int south, int low, int east, int north, int high)
+    {
+        if (_grids.Length == 0 || _map.GridOf(low) is not { } grid || !grid.Holds(west - 1, south - 1, low - 1) || !grid.Holds(east + 1, north + 1, high + 1)) return false;
+        for (int z = low; z <= high; z++)
+        {
+            if (_map.HasField(z) && east >= 1 && west <= maxx && north >= 1 && south <= maxy) return false;
+            for (int by = BlockAt.Of(south); by <= BlockAt.Of(north); by++)
+            {
+                for (int bx = BlockAt.Of(west); bx <= BlockAt.Of(east); bx++)
+                    if (_map.Keeps(new BlockAt(bx, by, z))) return false;
+            }
+        }
+        return !SpaceWatch.Of(_world).Reaches(west, south, low, east, north, high);
+    }
+
+    /// <summary>
+    /// Takes a tile that stands alone to another place where no tile is, with what is on it. False, and nothing done, where one is or a block is kept.
+    /// </summary>
+    internal bool TryCarry(turf t, int x, int y, int z)
+    {
+        long from = Key(t.dm_grid_x, t.dm_grid_y, t.dm_grid_z);
+        if (!t.dm_alone || t.dm_dropped || t is turf_open { atmos_adjacent_turfs.len: > 0 } || !_map.IsOpen(x, y, z) || _map.IndexOf(x, y, z) >= 0
+            || !_made.ContainsKey(from) || !_made.TryAdd(Key(x, y, z), t))
+            return false;
+        _made.Remove(from);
+        t.dm_set_grid_coords(x, y, z);
+        return true;
     }
 
     /// <summary>

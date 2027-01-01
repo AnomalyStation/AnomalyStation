@@ -56,6 +56,10 @@ public static partial class LocomotionSeam
         // The ticks from which on it goes by itself, in which what carries it is looked at again, and in which friction will have stopped it (0: it does not brake).
         internal long From, Look, StandsAt;
 
+        // It drifts far from everybody, and its state is that of the end of the tick before this one (0: every tick takes it on); it is looked at again in the other.
+        // LocomotionSeam.Naps.cs.
+        internal long SleepsSince, WakesAt;
+
         // The loose thing that it came up against on each axis (0: none).
         internal long BeforeX, BeforeY;
 
@@ -97,6 +101,8 @@ public static partial class LocomotionSeam
                 h.Add(Drift?.X ?? 0);
                 h.Add(Drift?.Y ?? 0);
             }
+            if (SleepsSince != 0)
+                h.Add(SleepsSince);
         }
     }
 
@@ -225,7 +231,7 @@ public static partial class LocomotionSeam
         if (seam.Things.TryGetValue(thing.dm_id, out LoosePlace place))
             return place;
         ShapeIndex.Of(world).Loose.TryGet(thing.dm_id, out MotionState at, out _);
-        seam.Things.Add(thing.dm_id, place = new LoosePlace(thing) { Id = thing.dm_id, State = at });
+        seam.Keep(place = new LoosePlace(thing) { Id = thing.dm_id, State = at });
         FlightSeam.Glide(thing, FlightArc.None); // (an item's rest point is no longer where it is)
         return place;
     }
@@ -245,12 +251,12 @@ public static partial class LocomotionSeam
             foreach (((long Id, long Into) two, long tick) in seam.Bumps.ToList())
                 if (world.Tick >= tick)
                     seam.Bumps.Remove(two);
-        if (seam.Things.Count == 0)
+        if (seam.Awake.Count == 0)
             return;
-        foreach (LoosePlace place in seam.Things.Values.ToList())
+        foreach (LoosePlace place in seam.Awake.Values.ToList())
             if (!FollowThing(world, seam, place))
             {
-                seam.Things.Remove(place.Id);
+                seam.Release(place.Id);
                 if (!place.Arc.IsNone && !QDELETED(place.Thing))
                     FlightSeam.Glide(place.Thing, FlightArc.None);
                 if (!QDELETED(place.Thing))
@@ -301,9 +307,9 @@ public static partial class LocomotionSeam
     // What falls, glides where tg moved it, or is carried goes on without anybody.
     private static void CoastThings(World world, Seam seam)
     {
-        foreach (LoosePlace place in seam.Things.Count == 0 ? [] : seam.Things.Values.ToList())
-            if (place.IsCarried || MotionStep.IsUnderWay(in place.State) || Slips(world, place))
-                Waiting.Detach(GoOn(world, seam, place));
+        seam.WakeUp(world);
+        foreach (LoosePlace place in seam.Awake.Count == 0 ? [] : seam.Awake.Values.ToList())
+            Waiting.Detach(GoOnOrNap(world, seam, place));
         foreach (RideCapsule ride in seam.Rides.Count == 0 ? [] : seam.Rides.Values.ToList())
             if (ride.State.VelH != 0 && ride.DriverId == 0)
                 Waiting.Detach(Coast(world, seam, ride));

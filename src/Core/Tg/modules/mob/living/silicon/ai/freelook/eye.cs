@@ -54,8 +54,8 @@ public partial class mob_eye_camera_ai : mob_eye_camera
             return Dm.list();
         client C = GetViewerClient();
         DmList view = C != null ? getviewsize(C.view) : getviewsize(Dm.world.view);
-        turf lowerleft = locate(max(1, x - (Dm.num(view[1]) - 1) / 2), max(1, y - (Dm.num(view[2]) - 1) / 2), z);
-        turf upperright = locate(min(Dm.world.maxx, lowerleft.x + (Dm.num(view[1]) - 1)), min(Dm.world.maxy, lowerleft.y + (Dm.num(view[2]) - 1)), lowerleft.z);
+        turf lowerleft = locate(max(OpenSpace.West(z), x - (Dm.num(view[1]) - 1) / 2), max(OpenSpace.South(z), y - (Dm.num(view[2]) - 1) / 2), z);
+        turf upperright = locate(min(OpenSpace.East(z), lowerleft.x + (Dm.num(view[1]) - 1)), min(OpenSpace.North(z), lowerleft.y + (Dm.num(view[2]) - 1)), lowerleft.z);
         return block(lowerleft, upperright);
     }
 

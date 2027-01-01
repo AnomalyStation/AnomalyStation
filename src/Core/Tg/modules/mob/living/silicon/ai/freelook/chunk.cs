@@ -234,8 +234,8 @@ public partial class datum_camerachunk : datum
         float new_x = Dm.num(Dm.arg(__extra, 0));
         float new_y = Dm.num(Dm.arg(__extra, 1));
         float new_lower_z = Dm.num(Dm.arg(__extra, 2));
-        new_x = GET_CHUNK_COORD(new_x);
-        new_y = GET_CHUNK_COORD(new_y);
+        new_x = GET_CHUNK_COORD(new_x, OpenSpace.West(new_lower_z));
+        new_y = GET_CHUNK_COORD(new_y, OpenSpace.South(new_lower_z));
         this.x = new_x;
         this.y = new_y;
         this.lower_z = new_lower_z;
@@ -248,8 +248,8 @@ public partial class datum_camerachunk : datum
         DmList active_static_images = this.active_static_images;
         float lower_x = new_x;
         float lower_y = new_y;
-        float upper_x = min(lower_x + CHUNK_SIZE - 1, Dm.world.maxx);
-        float upper_y = min(lower_y + CHUNK_SIZE - 1, Dm.world.maxy);
+        float upper_x = min(lower_x + CHUNK_SIZE - 1, OpenSpace.East(new_lower_z));
+        float upper_y = min(lower_y + CHUNK_SIZE - 1, OpenSpace.North(new_lower_z));
         DmList stack = SSmapping.get_connected_levels(new_lower_z);
         for (float z_level = new_lower_z; z_level <= Dm.num(upper_z); z_level++)
         {

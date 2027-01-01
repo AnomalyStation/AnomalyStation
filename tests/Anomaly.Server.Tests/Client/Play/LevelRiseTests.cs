@@ -109,5 +109,8 @@ public class LevelRiseTests
         Assert.Equal(0f, rise.Rise(10, 12.6f, 2, 0, RideState.None, 2, 2, Frame));
         // a teleport across the map to another level is drawn where it lands
         Assert.Equal(0f, rise.Rise(40, 40, 1, 0, RideState.None, 3, 3, 2 * Frame));
+        // nor is one straight up or down, as from the lowest level of open space to its topmost
+        Assert.Equal(0f, rise.Rise(40, 40, 4001, 0, RideState.None, 4, 4, 3 * Frame));
+        Assert.Equal(0f, rise.Rise(40, 40, 4001, 0, RideState.None, 5, 5, 4 * Frame));
     }
 }
