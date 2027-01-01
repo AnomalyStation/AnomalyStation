@@ -114,7 +114,7 @@ public class HullHoleGameplayTests(ITestOutputHelper output)
         var trace = new PredictionTrace(p);
         Until(w, p, trace, MoveKeys.Up, "up into the room", at => at.Z == UpperDeck && at.Height > 50);
         p.Yaw = Math.PI / 2; // west
-        Until(w, p, trace, MoveKeys.Forward, "on over its floor", at => at.TileX == 9);
+        Until(w, p, trace, MoveKeys.Forward | MoveKeys.Up, "on over its floor", at => at.TileX == 9); // (up too: one bounces off the roof, back into the opening)
         p.Keys = MoveKeys.None;
         w.Run(Second);
         output.WriteLine(trace.ToString());

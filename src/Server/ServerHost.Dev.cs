@@ -62,6 +62,12 @@ public sealed partial class ServerHost
             s.Outbox.Enqueue(new ServerText(AirFeelTextType, Decompression.Of(World).Feel.ToString())); // (as costs)
             return;
         }
+        if (dev.Verb == DevVerb.LookPace && dev.Ranges == null)
+        {
+            (int items, int things, int near) = UpdateBudget.Of(World).Settings;
+            s.Outbox.Enqueue(new ServerText(LookPaceTextType, string.Create(CultureInfo.InvariantCulture, $"{items} {things} {near}"))); // (as costs)
+            return;
+        }
         if (dev.Verb == DevVerb.MinimapMobs)
         {
             s.MinimapMobs = dev.Mode == "on"; // D315: a view of this session's, nothing in the world
@@ -86,6 +92,9 @@ public sealed partial class ServerHost
 
     /// <summary>The ServerText type of the answer to <c>airfeel</c> without numbers: the five numbers as they are (for the sliders of the Physics tab, or the console).</summary>
     public const string AirFeelTextType = "dev_airfeel";
+
+    /// <summary>The ServerText type of the answer to <c>lookpace</c> without numbers, as <see cref="AirFeelTextType"/>.</summary>
+    public const string LookPaceTextType = "dev_lookpace";
 
     // D140: mobinfo, read only and asked twice a second by the dev menu: no admin log line. The answer is one ServerText of
     // the type above: "section<TAB>key<TAB>value" lines, the online players first (section "players", key "#id").
@@ -201,6 +210,10 @@ public sealed partial class ServerHost
                 if (dev.Ranges != null)
                     Decompression.Of(World).Set(new AirFeel(dev.Ranges[0], dev.Ranges[1], dev.Ranges[2], dev.Ranges[3], dev.Ranges[4]));
                 return "seconds to empty a room, push on people, creatures, items, objects: " + Decompression.Of(World).Feel;
+            case DevVerb.LookPace:
+                if (dev.Ranges != null)
+                    UpdateBudget.Of(World).Settings = ((int)dev.Ranges[0], (int)dev.Ranges[1], (int)dev.Ranges[2]);
+                return "looks a tick of items and of crates in the wind, and the tiles that are near: " + UpdateBudget.Of(World).Settings;
             case DevVerb.HandReach:
                 Reach.SetHand(World, dev.Number);
                 return string.Create(CultureInfo.InvariantCulture, $"a hand now reaches {dev.Number:0.##} m from the eye");

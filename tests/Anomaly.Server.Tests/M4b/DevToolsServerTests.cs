@@ -83,6 +83,21 @@ public class DevToolsServerTests
     }
 
     [Fact]
+    public void LookpaceTellsAndSetsTheBudgets()
+    {
+        (TestServer server, FakeRemote alice) = Start();
+        using (server)
+        {
+            Assert.Equal("120 60 20", Run(server, alice, "lookpace"));
+            Assert.All(alice.Messages(MessageId.ServerText).TakeLast(1), m => Assert.Equal(ServerHost.LookPaceTextType, FakeCodec.DecodeServerText(m).Type));
+            Assert.Contains("200, 30, 10", Run(server, alice, "lookpace 200 30 10"));
+            Assert.Equal("200 30 10", Run(server, alice, "lookpace"));
+            Assert.Contains("1 to 10000", Run(server, alice, "lookpace 0 30 10"));
+            Assert.Contains("usage: lookpace", Run(server, alice, "lookpace 20"));
+        }
+    }
+
+    [Fact]
     public void AirfeelTellsAndSetsTheAirsNumbers()
     {
         (TestServer server, FakeRemote alice) = Start();

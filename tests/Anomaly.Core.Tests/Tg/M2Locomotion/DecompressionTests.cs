@@ -281,6 +281,218 @@ public class DecompressionTests
         r.AssertNoRuntimes();
     }
 
+    // What lay on a table was pressed onto it again as soon as it rose, hundreds of times a tick, and never left it
+    [Fact]
+    public void WhatLiesOnATableFliesOutTooAndIsLookedAtNowAndThen()
+    {
+        T2Room r = Hull();
+        var things = new List<obj_item>();
+        r.In(() =>
+        {
+            for (int y = Middle - 1; y <= Middle + 1; y++)
+            {
+                Dm.@new<obj_structure_table>(locate(East - 1, y, 1));
+                for (int i = 0; i < 5; i++) // (each of five flies at another height)
+                    things.Add(Dm.@new<obj_item_wrench>(locate(East - 1, y, 1)));
+            }
+        });
+        r.Step(20);
+        Breach(r);
+        long before = r.In(() => UpdateBudget.Of(r.World).Done(UpdateBudget.Work.ItemInWind));
+        const int ticks = 100;
+        r.Step(ticks);
+        long looks = r.In(() => UpdateBudget.Of(r.World).Done(UpdateBudget.Work.ItemInWind)) - before;
+        foreach (obj_item thing in things)
+            Assert.True(IsOut(r, thing), $"one is at {At(r, thing)}");
+        Assert.InRange(looks, 1, things.Count * ticks);
+        r.AssertNoRuntimes();
+    }
+
+    // Air that rushed down through the hole under a table pressed on what lies on it, which landed and took off again without an end
+    [Fact]
+    public void WhatLiesOnATableOverAHoleIsLookedAtNowAndThen()
+    {
+        T2Room r = Hull(2);
+        var things = new List<obj_item>();
+        r.In(() =>
+        {
+            foreach (int z in new[] { 1, 2 }) // (with weight the table would fall)
+                if (locate(East, Middle, z).loc is area around)
+                    around.area_flags = Dm.bitor(around.area_flags, NO_GRAVITY);
+            for (int y = Middle - 1; y <= Middle + 1; y++)
+                for (int x = East - 1; x <= East; x++)
+                {
+                    Dm.@new<obj_structure_table>(locate(x, y, 2));
+                    for (int i = 0; i < 5; i++)
+                        things.Add(Dm.@new<obj_item_wrench>(locate(x, y, 2)));
+                }
+        });
+        r.Step(5);
+        Assert.All(things, thing => Assert.Equal(2, At(r, thing).Z));
+        Breach(r);
+        long Looks() => r.In(() => UpdateBudget.Of(r.World).Done(UpdateBudget.Work.ItemInWind));
+        long most = 0, first = Looks();
+        for (int i = 0; i < 100; i++)
+        {
+            long before = Looks();
+            r.Step();
+            most = Math.Max(most, Looks() - before);
+        }
+        Assert.True(Looks() > first, "no wind came to them");
+        Assert.InRange(most, 1, things.Count * 2);
+        r.AssertNoRuntimes();
+    }
+
+    // What nothing can happen to in a tick is passed over: that must not show in anything, also where a wall, a table and a hole come and go under what flies
+    [Fact]
+    public void LookingOnlyWhenSomethingCanHappenChangesNothing()
+    {
+        (List<string> Ways, ulong Hash, long Looks) Run(bool always)
+        {
+            T2Room r = Hull(2);
+            var things = new List<obj_item>();
+            r.In(() =>
+            {
+                FlightSeam.Of(r.World).LooksAlways = always;
+                for (int x = West; x <= East; x++)
+                    for (int y = South; y <= North; y++)
+                    {
+                        things.Add(Dm.@new<obj_item_wrench>(locate(x, y, 1)));
+                        if (x % 3 == 0)
+                            things.Add(Dm.@new<obj_item_wrench>(locate(x, y, 2))); // (falls from above)
+                    }
+                Dm.@new<obj_structure_table>(locate(5, 5, 1));
+            });
+            var ways = new List<string>();
+            void Go(int ticks)
+            {
+                for (int i = 0; i < ticks; i++)
+                {
+                    r.Step();
+                    ways.Add(string.Join("; ", things.Select(thing => At(r, thing))));
+                }
+            }
+            Go(12);
+            Breach(r);
+            Go(12);
+            r.In(() =>
+            {
+                Waiting.NoSleep(locate(7, 7, 1).ChangeTurf(typeof(turf_closed_wall)));
+                Waiting.NoSleep(locate(8, 5, 1).ChangeTurf(typeof(turf_open_space)));
+                Dm.@new<obj_structure_table>(locate(8, 6, 1));
+            });
+            Go(75);
+            r.AssertNoRuntimes();
+            return (ways, r.World.ComputeStateHash(), r.In(() => UpdateBudget.Of(r.World).Done(UpdateBudget.Work.Flying)));
+        }
+        (List<string> all, ulong hash, long every) = Run(true);
+        (List<string> some, ulong same, long few) = Run(false);
+        Assert.Equal(all, some);
+        Assert.Equal(hash, same);
+        Assert.True(few < every * 0.7, $"{few} looks instead of {every}");
+    }
+
+    // With hardly any looks allowed things turn to the wind late, but what happens to them is never late: no wall is flown through, and all get out
+    [Fact]
+    public void WithTooManyInTheWindNothingGoesThroughAWallAndTheRoundIsTheSameEachTime()
+    {
+        (int Out, ulong Hash) Run(int looks)
+        {
+            T2Room r = Hull();
+            var things = new List<obj>();
+            r.In(() =>
+            {
+                UpdateBudget.Of(r.World).Settings = (looks, looks, 20);
+                for (int y = South; y <= North; y++)
+                    for (int x = West; x <= East; x++)
+                        things.Add((x + y) % 4 == 0 ? Dm.@new<obj_structure_closet_crate>(locate(x, y, 1)) : Dm.@new<obj_item_wrench>(locate(x, y, 1)));
+            });
+            r.Step(5);
+            Breach(r);
+            bool waited = false;
+            for (int i = 0; i < 160; i++)
+            {
+                r.Step();
+                waited |= r.In(() => UpdateBudget.Of(r.World) is { Items.IsOver: true, Things.IsOver: true });
+                foreach (obj thing in things)
+                {
+                    (double x, double y, int z, _) = At(r, thing);
+                    bool inside = Math.Abs(x - Math.Round(x)) < 0.4 && Math.Abs(y - Math.Round(y)) < 0.4; // (a diagonal step may graze a corner)
+                    Assert.False(z != 0 && inside && r.In(() => locate((int)Math.Round(x), (int)Math.Round(y), z) is turf_closed), $"one is in the wall at {x}, {y}");
+                }
+            }
+            Assert.Equal(looks == 1, waited);
+            r.AssertNoRuntimes();
+            return (things.Count(thing => IsOut(r, thing)), r.World.ComputeStateHash());
+        }
+        (int Out, ulong Hash) late = Run(1);
+        Assert.Equal(late, Run(1));
+        Assert.InRange(late.Out, Run(UpdateBudget.MostLooks).Out * 0.8, 49);
+    }
+
+    [Fact]
+    public void WhatWaitsInTheWindFeelsAPullAtOnce()
+    {
+        T2Room r = Hull();
+        var things = new List<obj_item>();
+        r.In(() =>
+        {
+            UpdateBudget.Of(r.World).Settings = (1, 1, 0);
+            for (int y = South; y <= North; y++)
+                for (int x = West; x <= East; x++)
+                    things.Add(Dm.@new<obj_item_wrench>(locate(x, y, 1)));
+        });
+        Breach(r);
+        for (int i = 0; i < 60 && !r.In(() => UpdateBudget.Of(r.World).Items.IsOver); i++)
+            r.Step();
+        r.Step();
+        long Looks() => r.In(() => UpdateBudget.Of(r.World) is var work ? work.Done(UpdateBudget.Work.ItemInWind) + work.Done(UpdateBudget.Work.Sliding) : 0);
+        long before = Looks();
+        r.Step();
+        long usual = Looks() - before;
+        int pulled = 0;
+        r.In(() =>
+        {
+            foreach (obj_item thing in things)
+                if (!QDELETED(thing) && thing.loc is turf)
+                {
+                    LocomotionSeam.Pull(thing, locate(West, Middle, 1), 1);
+                    pulled++;
+                }
+        });
+        before = Looks();
+        r.Step();
+        Assert.True(pulled > 10, $"only {pulled} are left");
+        Assert.True(usual < pulled / 2, $"{usual} of {pulled} looked though they had to wait");
+        Assert.True(Looks() - before >= pulled, $"{Looks() - before} of {pulled} looked");
+    }
+
+    // With a hole on two sides of its tile it took the one for the other, and was looked at without an end
+    [Fact]
+    public void WhatSlidesToACornerOverAHoleFallsAndIsLookedAtNowAndThen()
+    {
+        T2Room r = Hull(2);
+        obj_item wrench = null;
+        r.In(() =>
+        {
+            Waiting.NoSleep(locate(7, 5, 2).ChangeTurf(typeof(turf_open_floor_iron)));
+            wrench = Dm.@new<obj_item_wrench>(locate(7, 5, 2));
+        });
+        r.Step(5);
+        long Looks() => r.In(() => UpdateBudget.Of(r.World).Done(UpdateBudget.Work.Sliding));
+        long most = 0;
+        for (int i = 0; i < 80; i++)
+        {
+            long before = Looks();
+            r.In(() => LocomotionSeam.Pull(wrench, locate(4, 7, 2), 10));
+            r.Step();
+            most = Math.Max(most, Looks() - before);
+        }
+        Assert.Equal(1f, r.In(() => wrench.z));
+        Assert.InRange(most, 1, 8);
+        r.AssertNoRuntimes();
+    }
+
     [Fact]
     public void APushOfNoneMovesNothing()
     {

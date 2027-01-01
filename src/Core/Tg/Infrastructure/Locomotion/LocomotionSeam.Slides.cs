@@ -40,9 +40,9 @@ public static partial class LocomotionSeam
 
     /// <summary>
     /// The place of a loose thing that something carries from now on: its next step looks at it. Null for what the flight seam carries. What is loose only in somebody's hands (an open
-    /// locker, which nobody walks against) is so while it has a place.
+    /// locker, which nobody walks against) is so while it has a place. <paramref name="blows"/>: see <see cref="TryBody"/>.
     /// </summary>
-    private static LoosePlace PlaceToCarry(World world, Seam seam, atom_movable moving)
+    private static LoosePlace PlaceToCarry(World world, Seam seam, atom_movable moving, bool blows = false)
     {
         if (!seam.Installed || moving is not obj { dm_loc_raw: turf here } thing || thing is obj_item or obj_effect or obj_projectile || QDELETED(thing) || FlightSeam.Of(world).IsFlying(thing))
             return null;
@@ -56,7 +56,8 @@ public static partial class LocomotionSeam
         }
         LoosePlace place = PlaceFor(world, seam, thing);
         seam.Wake(place);
-        place.Look = world.Tick;
+        if (!(blows && seam.Work.Things.IsOver && place.Look > world.Tick && place.Force is { } force && force.Acts(world, seam)))
+            place.Look = world.Tick;
         return place;
     }
 
@@ -65,6 +66,7 @@ public static partial class LocomotionSeam
     {
         if (world.Tick < place.From)
             return;
+        seam.Work.Count(UpdateBudget.Work.Thing);
         if (place.Thing.pulledby != null)
             (place.State.Flow, place.Force, place.Drift) = (default, null, null); // who has it on the rope has it alone
         else if (world.Tick >= place.Look)
@@ -100,6 +102,7 @@ public static partial class LocomotionSeam
         obj thing = place.Thing;
         if (thing.loc is not turf here)
             return;
+        seam.Work.Count(UpdateBudget.Work.ThingSteered);
         (double X, double Y, double Z) now = place.State.Flow.Now, to = default;
         bool weightless = !Dm.truthy(thing.has_gravity(here));
         place.Blown = weightless && (place.Blown || Dm.num(Dm.world.time) - thing.dm_blown_at <= atom_movable.BlownWindow);
@@ -124,7 +127,8 @@ public static partial class LocomotionSeam
         if (!goes)
             TurnTo(world, place, now, to, brakes, world.Tick - 1);
         flow = place.State.Flow;
-        place.Look = world.Tick + (flow.Active ? Flow.Period - flow.Tick : FlightSeam.LookTicks);
+        int usual = flow.Active ? Flow.Period - flow.Tick : FlightSeam.LookTicks;
+        place.Look = world.Tick + (carried && place.Force != null ? seam.Work.Things.Next(world, place.Id, usual, (place.State.TileX, place.State.TileY, place.State.Z)) : usual);
     }
 
     // From the end of the tick `from` on a thing comes to another speed within a period (subunits a tick), or friction slows it down, evenly from period to period until it stands.

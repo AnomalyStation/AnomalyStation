@@ -27,6 +27,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - The station no longer fades to black in the distance: its hull is lit, and you see it and the ruins from up to 3 km away on every preset.
 - A fire alarm or a light switch reacts only to a click on itself, no longer to one anywhere on the wall it hangs on.
 - The crosshair reaches as far as you see, on every level: anything in view can be examined, pointed at and aimed at.
+- A storm of meteors or bombs slows the server two to three times less, and its longest hitches are about half as long.
+- A large blast hits from its middle outwards within 0.2 seconds, no longer all at once in one long hitch.
 - The server runs steadier with many players: it clears its memory between ticks, not in the middle of them.
 - A server on Windows keeps time: its ticks begin when they are due, and clearing the memory slows them far less.
 - A full server sends each player about 3 KB a second less: people's eyelids no longer report every step.

@@ -127,7 +127,7 @@ public static partial class LocomotionSeam
         bool upright = dir is MotionDir.Up or MotionDir.Down, body = moving is mob_living or obj_vehicle_sealed_mecha || moving is obj_vehicle_ridden { buckled_mobs: not null };
         if (upright && !body && !(wind.Rush && moving is obj_item) && !(moving is obj and not obj_item && World.CurrentOrNull is World here && Seam.Of(here).Installed && IsLoose(here, moving)))
             return true;
-        if (!upright && !Cardinal(dir) || !TryBody(moving, out _, out Seam seam, out Force force, out float scale))
+        if (!upright && !Cardinal(dir) || !TryBody(moving, out _, out Seam seam, out Force force, out float scale, blows: true))
             return upright;
         if (force == null || moving.loc is not turf on)
             return true;
@@ -218,8 +218,9 @@ public static partial class LocomotionSeam
 
     // What the wind or a pull takes hold of: a mob's own body, an exosuit's, its driver's for a vehicle that is driven, with what its speeds are scaled by; a thing by itself
     // (LocomotionSeam.Slides, FlightSeam.Slides), at tg's own pace. No force for a mob that sits on something, that is pushed itself, nor for what somebody has on a rope: it goes with
-    // them. False for what tg goes on to step, and for a body nothing holds back (the dev noclip).
-    private static bool TryBody(atom_movable moving, out World world, out Seam seam, out Force force, out float scale)
+    // them. False for what tg goes on to step, and for a body nothing holds back (the dev noclip). `blows`: it is the wind, which SSair lets push all that is in it twice a second: what it
+    // carries already has no reason to look sooner for that while there are too many of them (LookPace).
+    private static bool TryBody(atom_movable moving, out World world, out Seam seam, out Force force, out float scale, bool blows = false)
     {
         (world, seam, force, scale) = (World.CurrentOrNull, null, null, 1f);
         if (world == null || moving?.dm_loc_raw is not turf)
@@ -247,7 +248,7 @@ public static partial class LocomotionSeam
                 scale = 1f;
                 if (moving.pulledby is { } puller && IsOnRope(puller, moving))
                     return true;
-                force = PlaceToCarry(world, seam, moving) is { } place ? place.Force ??= new Force() : seam.Installed ? FlightSeam.ForceOn(moving) : null;
+                force = PlaceToCarry(world, seam, moving, blows) is { } place ? place.Force ??= new Force() : seam.Installed ? FlightSeam.ForceOn(moving, blows) : null;
                 return force != null;
         }
     }

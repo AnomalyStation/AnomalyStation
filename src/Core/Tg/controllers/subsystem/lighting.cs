@@ -83,6 +83,10 @@ public partial class datum_controller_subsystem_lighting : datum_controller_subs
         }
     }
 
+    // DEVIATION(DV2071): what a light source is charged to the tick, in percent of it (DmWorldState.ChargeTick): 0.1 ms of AtmosTickCost's 20, measured in a storm of blasts. A corner
+    // takes a ten-thousandth of a millisecond and is not charged.
+    private const float SourceCost = 0.5f;
+
     // tg: code/controllers/subsystem/lighting.dm:45
     [DmParams("resumed", "init_tick_checks")]
     public override async DmTask fire(float? resumed = null, params object[] __extra)
@@ -110,6 +114,7 @@ public partial class datum_controller_subsystem_lighting : datum_controller_subs
 
             datum_light_source L = queue[i] as datum_light_source;
             L.update_corners();
+            DmWorldState.Current.ChargeTick(World.Current, SourceCost);
             if (!QDELETED(L))
                 L.needs_update = LIGHTING_NO_UPDATE;
             else

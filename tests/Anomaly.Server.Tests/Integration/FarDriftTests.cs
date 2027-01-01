@@ -153,7 +153,7 @@ public class FarDriftTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void A_thing_far_from_everybody_stops_at_what_is_built_there()
+    public void A_thing_far_from_everybody_bounces_off_what_is_built_there()
     {
         (RealHeadlessWorld w, _, _) = Space();
         using (w)
@@ -162,9 +162,44 @@ public class FarDriftTests(ITestOutputHelper output)
             foreach (bool crate in new[] { false, true })
             {
                 obj thing = Push(w, crate, 300, 300, 200, 90f);
-                w.Run(40 * Second);
-                Assert.Equal((329f, 300f, 200f), In(w, () => (thing.x, thing.y, thing.z)));
+                float farthest = 0;
+                for (int i = 0; i < 40; i++)
+                {
+                    w.Run(Second / 2);
+                    farthest = Math.Max(farthest, In(w, () => thing.x));
+                }
+                (float x, float y, float z) = In(w, () => (thing.x, thing.y, thing.z));
+                Assert.InRange(farthest, 320, 329);
+                Assert.True(x < 320 && (y, z) == (300f, 200f), $"it is at {x}, {y}, {z}");
             }
+            Assert.True(w.World.RuntimeErrorCount == 0, w.Err.ToString());
+        }
+    }
+
+    // tg lets a throw without weight fly on for 1280 tiles: one that nobody sees sleeps on its way too, and still is a throw when it hits
+    [Fact]
+    public void A_throw_far_from_everybody_sleeps_and_hits_what_is_built_there()
+    {
+        (RealHeadlessWorld w, _, _) = Space();
+        using (w)
+        {
+            In(w, () => Waiting.Detach(locate(600, 300, 200).ChangeTurf(typeof(turf_closed_wall))));
+            obj thing = In(w, () => Dm.@new<obj_item_wrench>(locate(300, 300, 200)));
+            w.Run(2);
+            In(w, () => Waiting.NoSleep(thing.throw_at(locate(320, 300, 200), 20, 2)));
+            long Looks() => In(w, () => UpdateBudget.Of(w.World).Done(UpdateBudget.Work.Thrown));
+            w.Run(Second);
+            long before = Looks();
+            const int seconds = 10;
+            w.Run(seconds * Second);
+            Assert.InRange(Looks() - before, 1, seconds * Second / 10);
+            (float x, bool flies, float went) = In(w, () => (thing.x, thing.throwing != null, thing.throwing?.dist_travelled ?? 0));
+            Assert.True(flies && x > 320, $"it is at {x}, thrown: {flies}");
+            Assert.InRange(went, x - 301, x - 299);
+            for (int i = 0; i < 60 && In(w, () => thing.throwing != null); i++)
+                w.Run(Second);
+            Assert.True(In(w, () => thing.throwing == null), "the wall ended it");
+            Assert.InRange(In(w, () => thing.x), 590, 599);
             Assert.True(w.World.RuntimeErrorCount == 0, w.Err.ToString());
         }
     }

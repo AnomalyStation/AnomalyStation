@@ -20,6 +20,9 @@ public partial class GameScene
     /// <summary>The ServerText type of the answer to <c>airfeel</c> (the server's <c>ServerHost.AirFeelTextType</c>).</summary>
     private const string AirFeelTextType = "dev_airfeel";
 
+    /// <summary>The ServerText type of the answer to <c>lookpace</c> (the server's <c>ServerHost.LookPaceTextType</c>).</summary>
+    private const string LookPaceTextType = "dev_lookpace";
+
     private const double AskCostsEvery = 2.0; // seconds
     private const int CorrectionsKept = 5;
     private const int TilesAhead = 3; // tiles in front of the player that the buttons put something
@@ -34,6 +37,10 @@ public partial class GameScene
     private float[] _air; // the server's air settings: seconds, then the pushes on people, creatures, items and objects; null: not known yet
     private bool _airHeld; // a slider of theirs is being dragged
     private double _airDrawnAt = double.MinValue, _nextAirAt;
+
+    private int[] _pace; // the server's budget for looks: items, loose things, near tiles; null: not known yet
+    private bool _paceHeld;
+    private double _paceDrawnAt = double.MinValue, _nextPaceAt;
 
     private void BuildPhysicsView()
     {
@@ -61,6 +68,11 @@ public partial class GameScene
             _nextAirAt = now + AskCostsEvery;
             _session.DevCommand("airfeel");
         }
+        if (now - _paceDrawnAt <= 1.0 && now >= _nextPaceAt)
+        {
+            _nextPaceAt = now + AskCostsEvery;
+            _session.DevCommand("lookpace");
+        }
         if (_rig.Camera == null)
             return;
         (int X, int Y, int Z) middle = hasOwn && _rig.Mode != CameraMode.Free ? ((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), pose.Z) : CameraCell(hasOwn, pose);
@@ -87,6 +99,16 @@ public partial class GameScene
         return true;
     }
 
+    // The answer to lookpace, as airfeel's.
+    private bool TakeLookPace(string numbers)
+    {
+        if (App.NowSeconds - _paceDrawnAt > 1.0)
+            return false;
+        if (!_paceHeld && numbers.Split(' ') is { Length: 3 } words)
+            _pace = words.Select(word => int.TryParse(word, CultureInfo.InvariantCulture, out int n) ? n : 0).ToArray();
+        return true;
+    }
+
     private void DrawPhysicsTab()
     {
         ImGui.PushTextWrapPos(0f);
@@ -95,6 +117,7 @@ public partial class GameScene
         {
             HandSlider(hand);
             AirSliders();
+            PaceSliders();
         }
         if (ImGui.CollapsingHeader("Draw in the world", ImGuiTreeNodeFlags.DefaultOpen))
         {
@@ -192,6 +215,30 @@ public partial class GameScene
             return;
         _nextAirAt = App.NowSeconds + 1.0; // (an answer that was on its way would put the slider back)
         OnConsoleSubmitted("airfeel " + new Anomaly.Core.Tg.AirFeel(_air[0], _air[1], _air[2], _air[3], _air[4]));
+    }
+
+    // How many looks a tick the things in the wind have before they wait, as the air's.
+    private void PaceSliders()
+    {
+        _paceDrawnAt = App.NowSeconds;
+        if (_pace == null)
+            return;
+        bool set = false;
+        _paceHeld = false;
+        void Slider(string title, int i, int from, int to, string format, ImGuiSliderFlags flags)
+        {
+            ImGui.SliderInt(title, ref _pace[i], from, to, format, flags);
+            _paceHeld |= ImGui.IsItemActive();
+            set |= ImGui.IsItemDeactivatedAfterEdit();
+        }
+        Slider("Looks of items in the wind", 0, 1, Anomaly.Core.Tg.UpdateBudget.MostLooks, "%d a tick", ImGuiSliderFlags.Logarithmic | ImGuiSliderFlags.AlwaysClamp);
+        Slider("... of crates and lockers", 1, 1, Anomaly.Core.Tg.UpdateBudget.MostLooks, "%d a tick", ImGuiSliderFlags.Logarithmic | ImGuiSliderFlags.AlwaysClamp);
+        Slider("... near you wait the least within", 2, 0, Anomaly.Core.Tg.UpdateBudget.MostNearTiles, "%d tiles", ImGuiSliderFlags.AlwaysClamp);
+        ImGui.TextDisabled("When more of them ask how the wind blows, they ask less often: far ones up to four times, near ones twice. All the way to the right none waits.");
+        if (!set)
+            return;
+        _nextPaceAt = App.NowSeconds + 1.0; // (as the air's)
+        OnConsoleSubmitted(string.Create(CultureInfo.InvariantCulture, $"lookpace {_pace[0]} {_pace[1]} {_pace[2]}"));
     }
 
     // A dev command with the place in front of the player in it.

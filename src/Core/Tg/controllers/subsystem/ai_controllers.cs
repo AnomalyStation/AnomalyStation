@@ -61,6 +61,9 @@ public partial class datum_controller_subsystem_ai_controllers : datum_controlle
         return base.stat_entry(msg);
     }
 
+    // DEVIATION(DV2071): what a creature's decision is charged to the tick, in percent of it: 0.1 ms of AtmosTickCost's 20, measured (0.07 in the calm, 0.13 in a storm of blasts).
+    private const float DecisionCost = 0.5f;
+
     // tg: code/controllers/subsystem/ai_controllers.dm:75
     public override async DmTask fire(float? resumed = null, params object[] __extra)
     {
@@ -85,6 +88,7 @@ public partial class datum_controller_subsystem_ai_controllers : datum_controlle
             ai_controller.last_bt_tick = world.time;
             try { ai_controller.SelectBehaviors(seconds_per_tick); }
             catch (Exception e) { World.Current.ReportRuntime(e); } // isolation boundary (translation-rules.md 9.2)
+            DmWorldState.Current.ChargeTick(World.Current, DecisionCost);
 
             if (Dm.truthy((world.tick_usage > datum_controller_master.current_ticklimit || !Dm.eq(this.state, SS_RUNNING)) ? pause() : 0)) // MC_TICK_CHECK (__DEFINES/MC.dm:6), inline (rules 11.3)
                 break;

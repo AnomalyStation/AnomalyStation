@@ -47,6 +47,16 @@ public sealed class FarDrift
         static (int, int) Span(double a, double way) => ((int)Math.Floor(a + Math.Min(way, 0)) - 1, (int)Math.Ceiling(a + Math.Max(way, 0)) + 1);
     }
 
+    /// <summary>Whether a place (tiles, levels) is nearer than so many tiles to somebody's body or eye.</summary>
+    internal bool IsNear(World world, (double X, double Y, double Z) at, int tiles)
+    {
+        Gather(world);
+        foreach ((int x, int y, int z) in _people)
+            if (Math.Abs(x - at.X) < tiles && Math.Abs(y - at.Y) < tiles && Math.Abs(z - at.Z) < tiles)
+                return true;
+        return false;
+    }
+
     private bool IsUnseen(int west, int south, int low, int east, int north, int high)
     {
         foreach ((int x, int y, int z) in _people)

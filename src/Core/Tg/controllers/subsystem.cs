@@ -386,6 +386,7 @@ public partial class datum_controller_subsystem : datum_controller
     public virtual object pause()
     {
         object dot = null;
+        UpdateBudget.Of(World.Current).Pause(World.Current, this);
         dot = 1;
         float? sw__1 = state;
         if (Dm.eq(sw__1, SS_RUNNING))

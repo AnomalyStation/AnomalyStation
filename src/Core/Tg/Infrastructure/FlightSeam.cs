@@ -98,6 +98,7 @@ public sealed partial class FlightSeam
         public (double X, double Y)? Drift; // the speed of a push that came while it floats (tiles a tick), until it has taken it on
         public bool Blown; // DV412: the wind blew it into weightlessness: no handhold stops it
         public double Next, Turn; // a slide's next event (its next tile, its stop, a look at what carries it), and when its segment has done what it was made for
+        public double Event; // in the air: when it comes to the end of its tile, to the floor or to the ceiling, as its way was when it was last looked at
         public double AimX, AimY; // the speeds that carried it on each axis when its segment was made
         public int HeldX, HeldY, Tries; // the way tg's Move was refused on each axis since the last push, and how often it has asked again
         public int FarX, FarY; // it goes on to its tile's edge that way: open space lies ahead
@@ -113,11 +114,15 @@ public sealed partial class FlightSeam
     private readonly SortedDictionary<long, Body> _bodies = new();
     private readonly Dictionary<long, atom_movable> _announced = new();
     private readonly Dictionary<long, Aim> _aims = new();
+    private UpdateBudget _work;
+
+    /// <summary>For tests: every body is looked at in every tick, also where nothing can happen to it.</summary>
+    internal bool LooksAlways;
 
     /// <summary>The world's seam; the first use adds the flight phase and the hash contributor.</summary>
     public static FlightSeam Of(World world) => world.GetExtension(static w =>
     {
-        var seam = new FlightSeam();
+        var seam = new FlightSeam { _work = UpdateBudget.Of(w) };
         w.AddPhase(PhaseName, RunPhase);
         w.AddStateHasher(nameof(FlightSeam), (World _, ref StateHasher h) => seam.Hash(ref h));
         return seam;
@@ -199,12 +204,17 @@ public sealed partial class FlightSeam
             return;
         if (body?.Throw != tt)
             body = seam.Launch(tt, world);
+        else if (body.WakesAt != 0 && (body.WakesAt > world.Tick && !seam._awake.Contains(am.dm_id) || !await seam.Resume(world, body)))
+            return;
         await ComeLoose(am);
 
         // tg: to catch sneaky things moving on our tile while we slept (throwing.dm:150-158); a thrown item's own way meets them (ThrowLine)
         if (Dm.truthy(tt.dist_travelled) && !ThrowLine.Decides(am) && await seam.HitOnTile(tt))
             return;
+        seam._work.Count(UpdateBudget.Work.Thrown);
         await seam.Advance(body, world.Tick);
+        if (body.Throw == tt && seam.Drives(body))
+            seam.Nap(world, body);
     }
 
     private Body Launch(datum_thrownthing tt, World world)
@@ -388,7 +398,7 @@ public sealed partial class FlightSeam
                 return;
             }
             if (body.Kind == Kind.Fall && (body.Gusts || body.Force != null) && body.Next <= body.Clock && !Gust(body, here))
-                body.Next = body.Clock + LookTicks;
+                body.Next = body.Clock + (body.Force == null ? LookTicks : _work.Items.Next(World.Current, am.dm_id, LookTicks, (here.x, here.y, here.z)));
             if (body.Kind == Kind.Fall && body.Drift is { } push && body.Arc is { IsMoving: true, Gravity: 0f })
             {
                 (double atX, double atY, double atLift) = body.Arc.At(body.Clock);
@@ -436,7 +446,7 @@ public sealed partial class FlightSeam
 
             if (next > until)
             {
-                body.Clock = until;
+                (body.Clock, body.Event) = (until, next);
                 if (Drifts(body))
                     body.Next = body.Force != null ? Math.Min(next, body.Next) : next;
                 PlaceCapsule(body);
@@ -464,6 +474,16 @@ public sealed partial class FlightSeam
     // Whether it flies on evenly, so that nothing happens to it before it comes to the end of its tile (body.Next): most of what drifts about outside.
     private static bool Drifts(Body body) => body is { Kind: Kind.Fall, Throw: null, Gusts: false, Drift: null, Arc: { IsMoving: true, Gravity: 0f } };
 
+    // Whether nothing happens to it in a tick. Not for what is thrown, which may meet somebody anywhere on its way, and for people, whose place the clients foretell. A floor, a table or a
+    // wall that comes or goes meanwhile is found at the next event.
+    private static bool Waits(Body body, long tick) => body.Thing is not mob && body.Kind switch
+    {
+        Kind.Slide => body.Next > tick,
+        // (the wind is asked at the start of a tick)
+        Kind.Fall => body is { Throw: null, Drift: null, Arc.IsMoving: true } && body.Event > tick && (!body.Gusts && body.Force == null || body.Next > tick - 1),
+        _ => false,
+    };
+
     // When the point comes to `edge` past the middle of its tile on one axis (infinity: never in this segment)
     private static double EdgeTime(double clock, double pos, double v, int tile, double edge = 0.5)
         => Math.Abs(v) < 1e-9 ? double.PositiveInfinity : clock + Math.Max(0, (tile + (v > 0 ? edge : -edge) - pos) / v);
@@ -475,7 +495,14 @@ public sealed partial class FlightSeam
         double g = arc.Gravity, l0 = arc.Lift0 - level + rise * since, vl = arc.VLift - rise;
         double vNow = vl - g * since;
         if (down && lift <= level + Epsilon)
-            return vNow < -1e-9 || (vNow <= 0 && g > 0) ? clock : double.PositiveInfinity; // a thing resting on it is no event
+        {
+            if (vNow < -1e-9 || (vNow <= 0 && g > 0))
+                return clock;
+            if (g == 0)
+                return double.PositiveInfinity; // a thing resting on it is no event
+            if (vl * vl + 2 * g * l0 < 0)
+                return clock + vNow / g; // (it rises beside a table, and turns back before it is over that)
+        }
         if (!down && lift >= level - Epsilon)
             return vNow > 1e-9 ? clock : double.PositiveInfinity;
         // l0 + vl t - g t^2 / 2 = 0
@@ -574,7 +601,7 @@ public sealed partial class FlightSeam
     private void Restart(Body body, double x, double y, int z, double lift, double vx, double vy, double vl, double g)
     {
         body.Arc = new FlightArc(body.Clock, (float)x, (float)y, z, (float)lift, (float)vx, (float)vy, (float)vl, (float)g);
-        body.Unmoved = false;
+        (body.Unmoved, body.Event) = (false, body.Clock);
         SetArc(body.Thing, body.Arc);
         if (Drifts(body))
             body.Next = body.Clock; // (when something happens to it on this way is found out with its next step)
@@ -584,6 +611,7 @@ public sealed partial class FlightSeam
 
     private async DmTask Cross(Body body, int dirX, int dirY)
     {
+        _work.Count(UpdateBudget.Work.Tile);
         atom_movable am = body.Thing;
         (double x, double y, double lift) = body.Arc.At(body.Clock);
         (double vx, double vy, double vl) = body.Arc.VelocityAt(body.Clock);
@@ -1252,7 +1280,7 @@ public sealed partial class FlightSeam
                 seam.Drop(body); // somebody took hold of it
                 continue;
             }
-            if ((body.Kind == Kind.Slide || Drifts(body)) && body.Next > world.Tick && body.Thing is not mob)
+            if (!seam.LooksAlways && Waits(body, world.Tick))
             {
                 body.Clock = world.Tick; // nothing happens to it yet
                 continue;
@@ -1260,7 +1288,10 @@ public sealed partial class FlightSeam
             if (body.Throw != null)
             {
                 if (body.Throw.thrownthing == body.Thing && ReferenceEquals(body.Thing.throwing, body.Throw) && !QDELETED(body.Throw))
+                {
+                    seam._awake.Add(id); // (one that sleeps and was pushed wakes)
                     continue; // SSthrowing drives it
+                }
                 // the throw ended without the seam (deleted, ended by another hand): it falls from where it is
                 body.Throw = null;
                 body.Kind = Kind.Fall;
@@ -1272,6 +1303,7 @@ public sealed partial class FlightSeam
                 (double x, double y, double lift) = body.Arc.At(body.Clock);
                 seam.Restart(body, x, y, (int)Dm.num(t.z), lift, 0, 0, 0, Dm.truthy(body.Thing.has_gravity(t)) ? Gravity(world) : 0);
             }
+            seam._work.Count(UpdateBudget.Work.Flying);
             Waiting.Detach(seam.GoOn(world, body));
         }
         // a click's aim lives for its tick and the next
@@ -1306,7 +1338,7 @@ public sealed partial class FlightSeam
             h.Add(a.ToX);
             h.Add(a.ToY);
             h.Add(a.RampTicks);
-            h.Add(b.Next);
+            h.Add(Math.Round(b.Next, 6)); // (worked out anew on the way it differs in the last digits)
             h.Add(b.HeldX);
             h.Add(b.HeldY);
             h.Add(b.Drift?.X ?? 0);

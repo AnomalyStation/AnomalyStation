@@ -604,157 +604,137 @@ public partial class datum_controller_subsystem_explosions : datum_controller_su
         }
     }
 
+    // DEVIATION(DV2072): a large blast takes up to this many ticks; tg does all of it in one, which takes 60 to 300 ms here. What is hit hardest (the middle) comes first, and things
+    // are thrown when all is hit, as in tg.
+    private const int MostTicks = 4;
+
+    // What one hit takes, in percent of a tick (AtmosTickCost's 20 ms), measured in a storm of 60 blasts: of a tile or thing hit hard, of one hit lightly, and a flame.
+    private const float HardHit = 1.8f, LightHit = 0.4f, Flame = 1.3f;
+
+    // A blast that takes no more than this is done in one tick.
+    private const float Small = 100f;
+
+    // The most that a tick is charged for blasts (DV2071): the rest is left to the other subsystems, or all that flies would hang in the air meanwhile.
+    private const float MostCharged = 50f;
+
+    private int _ticks; // that the blasts of now took already
+    private float _spent, _may; // in this tick
+
     // tg: code/controllers/subsystem/explosions.dm:662
     public override async DmTask fire(float? resumed = null, params object[] __extra)
     {
-        resumed ??= 0;
         if (!Dm.truthy(is_exploding()))
             return;
-        float timer;
         datum_controller_master.current_ticklimit = TICK_LIMIT_RUNNING(); //force using the entire tick if we need it.
 
-        if (Dm.eq(currentpart, SSEXPLOSIONS_TURFS))
+        int left = MostTicks - _ticks++;
+        float asked = HardHit * (highturf.len + high_mov_atom.len + medturf.len + med_mov_atom.len) + LightHit * (lowturf.len + low_mov_atom.len) + Flame * flameturf.len;
+        (_spent, _may) = (0, left <= 1 ? float.PositiveInfinity : Math.Max(Small, asked / left));
+        if (highturf.len + medturf.len + lowturf.len > 0)
+            Master.laggy_byond_map_update_incoming();
+
+        DmList now = highturf;
+        highturf = Dm.list();
+        highturf = Rest(now, await Hit(now, EXPLODE_DEVASTATE, HardHit), highturf);
+        now = medturf;
+        medturf = Dm.list();
+        medturf = Rest(now, await Hit(now, EXPLODE_HEAVY, HardHit), medturf);
+        now = lowturf;
+        lowturf = Dm.list();
+        lowturf = Rest(now, await Hit(now, EXPLODE_LIGHT, LightHit), lowturf);
+        now = flameturf;
+        flameturf = Dm.list();
+        flameturf = Rest(now, await Hit(now, EXPLODE_NONE, Flame), flameturf);
+        // (after all tiles, whose things they are: what falls out of one of them is not hit by the same blast again)
+        now = high_mov_atom;
+        high_mov_atom = Dm.list();
+        high_mov_atom = Rest(now, await Hit(now, EXPLODE_DEVASTATE, HardHit), high_mov_atom);
+        now = med_mov_atom;
+        med_mov_atom = Dm.list();
+        med_mov_atom = Rest(now, await Hit(now, EXPLODE_HEAVY, HardHit), med_mov_atom);
+        now = low_mov_atom;
+        low_mov_atom = Dm.list();
+        low_mov_atom = Rest(now, await Hit(now, EXPLODE_LIGHT, LightHit), low_mov_atom);
+
+        DmWorldState.Current.ChargeTick(World.Current, Math.Min(_spent, MostCharged));
+        if (_spent >= _may)
+            return; // it goes on in the next tick
+        _ticks = 0;
+
+        /// Throwing only becomes acceptable after the explosions process, so we don't miss stuff that explosions GENERATE
+        throwturf = held_throwturf;
+        held_throwturf = Dm.list();
+        DmList throw_turf = throwturf;
+        throwturf = Dm.list();
+        foreach (object thing in Dm.each(throw_turf))
         {
-            currentpart = SSEXPLOSIONS_MOVABLES;
-
-            timer = TICK_USAGE_REAL();
-            DmList low_turf = lowturf;
-            lowturf = Dm.list();
-            foreach (object thing in Dm.each(low_turf))
+            if (!Dm.truthy(thing))
+                continue;
+            turf explode = thing as turf;
+            DmList details = explode.explosion_throw_details;
+            explode.explosion_throw_details = null;
+            if (length(details) != 4)
+                continue;
+            float throw_range = Dm.num(details[1]);
+            turf center = details[2] as turf;
+            float max_range = Dm.num(details[3]);
+            object severity = details[4];
+            float required_resist = 0;
+            switch (Dm.num(severity))
             {
-                // TURF-IDENTITY: tg's entry names the cell; an earlier entry for it (two bolts on one wall) may have changed its turf
-                turf turf_thing = turf.dm_identity(thing as turf) as turf;
-                await EX_ACT(turf_thing, EXPLODE_LIGHT);
+                case EXPLODE_DEVASTATE: // The jump from "very strong" to "overpowering" is intentional, more stuff should be thrown by point-blank explosions
+                    required_resist = MOVE_FORCE_OVERPOWERING;
+                    break;
+                case EXPLODE_HEAVY:
+                    required_resist = MOVE_FORCE_VERY_STRONG;
+                    break;
+                case EXPLODE_LIGHT:
+                    required_resist = MOVE_FORCE_STRONG;
+                    break;
             }
-            cost_lowturf = MC_AVERAGE(cost_lowturf, TICK_DELTA_TO_MS(TICK_USAGE_REAL() - timer));
-
-            timer = TICK_USAGE_REAL();
-            DmList med_turf = medturf;
-            medturf = Dm.list();
-            foreach (object thing in Dm.each(med_turf))
+            foreach (atom_movable movable in Dm.each_cast<atom_movable>(explode))
             {
-                // TURF-IDENTITY: tg's entry names the cell; an earlier entry for it (two bolts on one wall) may have changed its turf
-                turf turf_thing = turf.dm_identity(thing as turf) as turf;
-                await EX_ACT(turf_thing, EXPLODE_HEAVY);
-            }
-            cost_medturf = MC_AVERAGE(cost_medturf, TICK_DELTA_TO_MS(TICK_USAGE_REAL() - timer));
-
-            timer = TICK_USAGE_REAL();
-            DmList high_turf = highturf;
-            highturf = Dm.list();
-            foreach (object thing in Dm.each(high_turf))
-            {
-                // TURF-IDENTITY: tg's entry names the cell; an earlier entry for it (two bolts on one wall) may have changed its turf
-                turf turf_thing = turf.dm_identity(thing as turf) as turf;
-                await EX_ACT(turf_thing, EXPLODE_DEVASTATE);
-            }
-            cost_highturf = MC_AVERAGE(cost_highturf, TICK_DELTA_TO_MS(TICK_USAGE_REAL() - timer));
-
-            timer = TICK_USAGE_REAL();
-            DmList flame_turf = flameturf;
-            flameturf = Dm.list();
-            foreach (turf T in Dm.each<turf>(flame_turf))
-                Dm.@new<obj_effect_hotspot>(T); //Mostly for ambience!
-            cost_flameturf = MC_AVERAGE(cost_flameturf, TICK_DELTA_TO_MS(TICK_USAGE_REAL() - timer));
-
-            if (Dm.truthy(low_turf.len) || Dm.truthy(med_turf.len) || Dm.truthy(high_turf.len))
-                Master.laggy_byond_map_update_incoming();
-        }
-
-        if (Dm.eq(currentpart, SSEXPLOSIONS_MOVABLES))
-        {
-            currentpart = SSEXPLOSIONS_THROWS;
-
-            timer = TICK_USAGE_REAL();
-            DmList local_high_mov_atom = high_mov_atom;
-            high_mov_atom = Dm.list();
-            foreach (object thing in Dm.each(local_high_mov_atom))
-            {
-                atom_movable movable_thing = thing as atom_movable;
-                if (QDELETED(movable_thing))
+                if (QDELETED(movable))
                     continue;
-                await EX_ACT(movable_thing, EXPLODE_DEVASTATE);
-            }
-            cost_high_mov_atom = MC_AVERAGE(cost_high_mov_atom, TICK_DELTA_TO_MS(TICK_USAGE_REAL() - timer));
-
-            timer = TICK_USAGE_REAL();
-            DmList local_med_mov_atom = med_mov_atom;
-            med_mov_atom = Dm.list();
-            foreach (object thing in Dm.each(local_med_mov_atom))
-            {
-                atom_movable movable_thing = thing as atom_movable;
-                if (QDELETED(movable_thing))
-                    continue;
-                await EX_ACT(movable_thing, EXPLODE_HEAVY);
-            }
-            cost_med_mov_atom = MC_AVERAGE(cost_med_mov_atom, TICK_DELTA_TO_MS(TICK_USAGE_REAL() - timer));
-
-            timer = TICK_USAGE_REAL();
-            DmList local_low_mov_atom = low_mov_atom;
-            low_mov_atom = Dm.list();
-            foreach (object thing in Dm.each(local_low_mov_atom))
-            {
-                atom_movable movable_thing = thing as atom_movable;
-                if (QDELETED(movable_thing))
-                    continue;
-                await EX_ACT(movable_thing, EXPLODE_LIGHT);
-            }
-            cost_low_mov_atom = MC_AVERAGE(cost_low_mov_atom, TICK_DELTA_TO_MS(TICK_USAGE_REAL() - timer));
-
-            /// Throwing only becomes acceptable after the explosions process, so we don't miss stuff that explosions GENERATE
-            throwturf = held_throwturf;
-            held_throwturf = Dm.list();
-        }
-
-        if (Dm.eq(currentpart, SSEXPLOSIONS_THROWS))
-        {
-            currentpart = SSEXPLOSIONS_TURFS;
-            timer = TICK_USAGE_REAL();
-            DmList throw_turf = throwturf;
-            throwturf = Dm.list();
-            foreach (object thing in Dm.each(throw_turf))
-            {
-                if (!Dm.truthy(thing))
-                    continue;
-                turf explode = thing as turf;
-                DmList details = explode.explosion_throw_details;
-                explode.explosion_throw_details = null;
-                if (length(details) != 4)
-                    continue;
-                float throw_range = Dm.num(details[1]);
-                turf center = details[2] as turf;
-                float max_range = Dm.num(details[3]);
-                object severity = details[4];
-                float required_resist = 0;
-                switch (Dm.num(severity))
+                if (!Dm.truthy(movable.anchored) && movable.move_resist < required_resist)
                 {
-                    case EXPLODE_DEVASTATE: // The jump from "very strong" to "overpowering" is intentional, more stuff should be thrown by point-blank explosions
-                        required_resist = MOVE_FORCE_OVERPOWERING;
-                        break;
-                    case EXPLODE_HEAVY:
-                        required_resist = MOVE_FORCE_VERY_STRONG;
-                        break;
-                    case EXPLODE_LIGHT:
-                        required_resist = MOVE_FORCE_STRONG;
-                        break;
-                }
-                foreach (atom_movable movable in Dm.each_cast<atom_movable>(explode))
-                {
-                    if (QDELETED(movable))
-                        continue;
-                    if (!Dm.truthy(movable.anchored) && movable.move_resist < required_resist)
-                    {
-                        // We want to have our distance matter, but we do want to bias to a lot of throw, for the vibe
-                        float atom_throw_range = rand(throw_range, max_range) + max_range * 0.3f;
-                        turf throw_at = get_ranged_target_turf_direct(movable, center, atom_throw_range, 180) as turf; // Throw 180 degrees away from the explosion source
-                        await movable.throw_at(throw_at, atom_throw_range, EXPLOSION_THROW_SPEED, quickstart: FALSE);
-                    }
+                    // We want to have our distance matter, but we do want to bias to a lot of throw, for the vibe
+                    float atom_throw_range = rand(throw_range, max_range) + max_range * 0.3f;
+                    turf throw_at = get_ranged_target_turf_direct(movable, center, atom_throw_range, 180) as turf; // Throw 180 degrees away from the explosion source
+                    await movable.throw_at(throw_at, atom_throw_range, EXPLOSION_THROW_SPEED, quickstart: FALSE);
                 }
             }
-            cost_throwturf = MC_AVERAGE(cost_throwturf, TICK_DELTA_TO_MS(TICK_USAGE_REAL() - timer));
         }
+    }
 
-        currentpart = SSEXPLOSIONS_TURFS;
+    // Hits what is in a list, from its front, until this tick's share is used up; says how many of it.
+    private async DmTask<int> Hit(DmList list, float severity, float cost)
+    {
+        int done = 0;
+        while (done < list.len && _spent < _may)
+        {
+            // TURF-IDENTITY: tg's entry names the cell; an earlier entry for it (two bolts on one wall) may have changed its turf
+            object thing = list[++done];
+            atom hit = thing is turf cell ? turf.dm_identity(cell) as turf : thing as atom_movable;
+            if (QDELETED(hit))
+                continue;
+            _spent += cost;
+            if (severity == EXPLODE_NONE)
+                Dm.@new<obj_effect_hotspot>(hit); //Mostly for ambience!
+            else
+                await EX_ACT(hit, severity);
+        }
+        return done;
+    }
+
+    // What of a list is left for the next tick, before what came to it meanwhile.
+    private static DmList Rest(DmList list, int done, DmList since)
+    {
+        if (done >= list.len)
+            return since;
+        DmList rest = list.Copy(done + 1);
+        Dm.append(ref rest, since);
+        return rest;
     }
 }
 

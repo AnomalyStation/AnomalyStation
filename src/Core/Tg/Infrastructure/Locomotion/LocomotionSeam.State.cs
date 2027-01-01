@@ -1,3 +1,4 @@
+using System.Linq;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Core.DmShim;
@@ -41,9 +42,10 @@ public static partial class LocomotionSeam
         internal readonly List<(obj_item Item, atom_movable Into, bool Put)> Arrived = new();
         // DV357: the wind of SSair's last finished pass over high_pressure_delta (by TileKey: its way and strength),
         // the pass in progress, and the passes finished
-        internal SortedDictionary<long, AirWind> Winds = new(), NextWinds = new();
+        internal Dictionary<long, AirWind> Winds = new(), NextWinds = new();
         internal long WindCycles;
         internal readonly ServerView View;
+        internal readonly UpdateBudget Work;
         private readonly CreatureView _sees;
 
         // DV2006: whether the mobs made before the phase was added have their bodies; the bodies around the one that is steered
@@ -60,6 +62,7 @@ public static partial class LocomotionSeam
         {
             View = new ServerView(world, this);
             _sees = new CreatureView(world, View);
+            Work = UpdateBudget.Of(world);
         }
 
         // The collision view of a creature (one object: used at once).
@@ -137,10 +140,10 @@ public static partial class LocomotionSeam
             if (WindCycles != 0)
             {
                 h.Add(WindCycles); // hashed only once SSair blew, as the scale
-                foreach (SortedDictionary<long, AirWind> winds in new[] { Winds, NextWinds })
+                foreach (Dictionary<long, AirWind> winds in new[] { Winds, NextWinds })
                 {
                     h.Add(winds.Count);
-                    foreach (KeyValuePair<long, AirWind> wind in winds)
+                    foreach (KeyValuePair<long, AirWind> wind in winds.OrderBy(one => one.Key))
                     {
                         h.Add(wind.Key);
                         h.Add(wind.Value.X);

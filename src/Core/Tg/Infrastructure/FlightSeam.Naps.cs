@@ -7,7 +7,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// DEVIATION(DV2059): the items (and big things without a box of their own) that drift far from everybody are looked at once in a while (FarDrift). A tick costs nothing for them.
+// DEVIATION(DV2059): the items (and big things without a box of their own) that drift or were thrown without weight and are far from everybody are looked at once in a while (FarDrift). A tick costs nothing for them.
 public sealed partial class FlightSeam
 {
     // Those of _bodies that a tick looks at, and the others by the tick that wakes them.
@@ -55,9 +55,9 @@ public sealed partial class FlightSeam
     private long NapsUntil(World world, Body body)
     {
         FlightArc arc = body.Arc;
-        if (body.Kind is not (Kind.Slide or Kind.Fall) || body.Thing is not obj thing || body.Force != null || body.Drift != null || body.Gusts || body.Again || body.HeldX != 0 || body.HeldY != 0
+        if (body.Thing is not obj thing || body.Force != null || body.Drift != null || body.Gusts || body.Again || body.HeldX != 0 || body.HeldY != 0
             || !arc.IsMoving || arc.Gravity != 0f || arc.RampTicks > 0f && world.Tick < arc.StartTick + arc.RampTicks
-            || !OpenSpace.Has(arc.Z) || IsHole(thing) || thing.pulledby != null || thing.throwing != null)
+            || !OpenSpace.Has(arc.Z) || IsHole(thing) || thing.pulledby != null || thing.throwing != body.Throw)
             return 0;
         (double x, double y, double lift) = arc.At(world.Tick);
         (double vx, double vy, double vl) = arc.VelocityAt(world.Tick);
@@ -77,45 +77,59 @@ public sealed partial class FlightSeam
     {
         atom_movable am = body.Thing;
         await ComeLoose(am);
-        if (body.WakesAt != 0)
-        {
-            (body.WakesAt, body.Clock, body.Next) = (0, world.Tick, world.Tick);
-            _awake.Add(am.dm_id);
-            if (QDELETED(am) || am.loc is not turf)
-            {
-                Drop(body);
-                return;
-            }
-            (double x, double y, double lift) = body.Arc.At(body.Clock);
-            int levels = (int)Math.Floor(lift / LevelPixels);
-            if (levels != 0)
-            {
-                (double vx, double vy, double vl) = body.Arc.VelocityAt(body.Clock);
-                Restart(body, x, y, body.Arc.Z + levels, lift - levels * LevelPixels, vx, vy, vl, 0);
-            }
-            float inertia = am.inertia_moving;
-            (body.Bridging, am.inertia_moving) = (true, Dm.TRUE); // (tg's Moved starts no drift of its own beside the slide)
-            try
-            {
-                await FarDrift.TakeTo(am, (int)Math.Round(x), (int)Math.Round(y), body.Arc.Z);
-            }
-            finally
-            {
-                (body.Bridging, am.inertia_moving) = (false, inertia);
-            }
-            if (!Drives(body))
-                return;
-        }
-        long until = NapsUntil(world, body);
-        if (until == 0)
-        {
-            await Advance(body, world.Tick);
+        if (body.WakesAt != 0 && !await Resume(world, body))
             return;
+        if (!Nap(world, body))
+            await Advance(body, world.Tick);
+    }
+
+    // What slept is where it came to meanwhile. False when the seam has it no more.
+    private async DmTask<bool> Resume(World world, Body body)
+    {
+        atom_movable am = body.Thing;
+        long now = Math.Min(world.Tick, body.WakesAt); // (SSthrowing may come to it later: from there on it goes by itself)
+        (body.WakesAt, body.Clock, body.Next) = (0, now, now);
+        _awake.Add(am.dm_id);
+        if (QDELETED(am) || am.loc is not turf here)
+        {
+            Drop(body);
+            return false;
         }
-        body.WakesAt = until;
-        _awake.Remove(am.dm_id);
+        (double x, double y, double lift) = body.Arc.At(body.Clock);
+        (int tileX, int tileY) = ((int)Math.Round(x), (int)Math.Round(y));
+        if (body.Throw is { } tt)
+            tt.dist_travelled += Math.Max(Math.Abs(tileX - here.dm_grid_x), Math.Abs(tileY - here.dm_grid_y)); // (tg counts its steps, also those across)
+        int levels = (int)Math.Floor(lift / LevelPixels);
+        if (levels != 0)
+        {
+            (double vx, double vy, double vl) = body.Arc.VelocityAt(body.Clock);
+            Restart(body, x, y, body.Arc.Z + levels, lift - levels * LevelPixels, vx, vy, vl, 0);
+        }
+        float inertia = am.inertia_moving;
+        (body.Bridging, am.inertia_moving) = (true, Dm.TRUE); // (tg's Moved starts no drift of its own beside the slide)
+        try
+        {
+            await FarDrift.TakeTo(am, tileX, tileY, body.Arc.Z);
+        }
+        finally
+        {
+            (body.Bridging, am.inertia_moving) = (false, inertia);
+        }
+        return Drives(body);
+    }
+
+    // A lonely body goes to sleep. False for one that has to be looked at.
+    private bool Nap(World world, Body body)
+    {
+        if (body.Throw != null && body.Force is { } past && !past.Acts(world, LocomotionSeam.Seam.Of(world)))
+            body.Force = null; // (a throw keeps what blew when it began)
+        body.WakesAt = NapsUntil(world, body);
+        if (body.WakesAt == 0)
+            return false;
+        _awake.Remove(body.Thing.dm_id);
         if (!_asleep.TryGetValue(body.WakesAt, out List<Body> then))
             _asleep[body.WakesAt] = then = new List<Body>();
         then.Add(body);
+        return true;
     }
 }

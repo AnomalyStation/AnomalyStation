@@ -89,6 +89,7 @@ public static class ConsoleCatalog
         new("movefeel", ConsoleRoute.Dev, "movefeel ACCEL DECEL BACK STRAFE", "ticks to full speed and to a stop (0 to 40), the speed lost going back and sideways (0 to 0.9); 0 0 0 0 is tg's"),
         new("reach", ConsoleRoute.Dev, "reach METRES", "how far everybody's hand reaches from the eye, 1 to 6 (2 by default)"),
         new("airfeel", ConsoleRoute.Dev, "airfeel [SECONDS PEOPLE CREATURES ITEMS OBJECTS]", "seconds in which a hole of one tile empties a room of 7 x 7 (10; 0 is tg's slow pace), and the wind's push on people, creatures, items and other objects, 0 to 5 times (1)"),
+        new("lookpace", ConsoleRoute.Dev, "lookpace [ITEMS THINGS NEARTILES]", "how often a tick all items (120) and all crates and lockers (60) in the wind may ask for it before they wait, those farther than so many tiles (20) from everybody first; 10000 10000 20: none waits"),
         new("minimapmobs", ConsoleRoute.Dev, "minimapmobs on|off", "the living mobs of your level on your minimap (players green, the rest red)"),
         new("autorespawn", ConsoleRoute.Dev, "autorespawn on|off [SECONDS]", "every dead player respawns after SECONDS (default 10) as a new crew member at a spawn point"),
         new("speed", ConsoleRoute.Dev, "speed WHO F", "one player's movement speed times F, over speedscale (up to 4)"),

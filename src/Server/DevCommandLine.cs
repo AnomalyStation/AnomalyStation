@@ -30,6 +30,7 @@ public enum DevVerb : byte
     SpeedScale,
     HandReach,
     AirFeel,
+    LookPace,
 
     /// <summary>The owner (2026-10-30, the dev menu's Player tab): <c>speed WHO F</c>, one mob's speed times F over the world's <c>speedscale</c>.</summary>
     Speed,
@@ -1305,6 +1306,20 @@ public static class DevCommandLine
                 command = new DevCommand(verb, Ranges: new[] { feel.Seconds, feel.People, feel.Creatures, feel.Items, feel.Objects });
                 return true;
             }
+            case DevVerb.LookPace:
+            {
+                if (w.Length == 1)
+                {
+                    command = new DevCommand(verb); // asks for the numbers as they are
+                    return true;
+                }
+                if (w.Length != 4) return Fail("usage: lookpace [ITEMS THINGS NEARTILES]", out error);
+                if (!TryNumber(w[1], out float items) || !TryNumber(w[2], out float things) || !TryNumber(w[3], out float near)
+                    || !(items is >= 1 and <= UpdateBudget.MostLooks && things is >= 1 and <= UpdateBudget.MostLooks && near is >= 0 and <= UpdateBudget.MostNearTiles))
+                    return Fail(string.Create(CultureInfo.InvariantCulture, $"the looks a tick are 1 to {UpdateBudget.MostLooks}, the tiles 0 to {UpdateBudget.MostNearTiles}"), out error);
+                command = new DevCommand(verb, Ranges: new[] { items, things, near });
+                return true;
+            }
             case DevVerb.HandReach:
             {
                 if (w.Length != 2) return Fail("usage: reach METRES", out error);
@@ -1529,6 +1544,7 @@ public static class DevCommandLine
             case "speedscale": verb = DevVerb.SpeedScale; return true;
             case "reach": verb = DevVerb.HandReach; return true;
             case "airfeel": verb = DevVerb.AirFeel; return true;
+            case "lookpace": verb = DevVerb.LookPace; return true;
             case "urc": verb = DevVerb.Urc; return true;
             case "clean": verb = DevVerb.Clean; return true;
             case "speed": verb = DevVerb.Speed; return true;
