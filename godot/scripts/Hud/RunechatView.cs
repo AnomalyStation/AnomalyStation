@@ -15,6 +15,7 @@ namespace Anomaly.Client.Hud;
 /// 1080-pixel-high screen, scaled with the screen's height and the HUD's text scale, so they stay readable and no bigger than in tg. The radio
 /// and emote icons tg prefixes (chat_icons.dmi) are drawn in front of the first line, then the line's own pictures (the language icon of
 /// <c>chatmessage.dm:177</c>, <see cref="RunechatModel.PicturesOf"/>), each <see cref="RunechatModel.IconSize"/> map pixels square.
+/// As tg's image on the speaker, a line shows only while the viewer sees the speaker (<see cref="EntityLayer.SeesSpeaker"/>).
 /// </summary>
 public sealed partial class RunechatView : Control
 {
@@ -87,7 +88,8 @@ public sealed partial class RunechatView : Control
         {
             foreach ((long target, List<RunechatLine> lines) in _model.Seen)
             {
-                if (!entities.TryGetChatPoint(target, out Vector3 point, out bool shown) || !shown || camera.IsPositionBehind(point))
+                if (!entities.TryGetChatPoint(target, out Vector3 point, out bool shown) || !shown || camera.IsPositionBehind(point)
+                    || !entities.SeesSpeaker(target, now, since: lines[^1].AnimateStart)) // (being UI, a line is not hidden by the wall before its speaker)
                     continue;
                 Vector2 anchor = camera.UnprojectPosition(point);
                 float pixelsPerMetre = camera.UnprojectPosition(point + camera.GlobalBasis.Y).DistanceTo(anchor);

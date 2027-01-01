@@ -704,6 +704,8 @@ public partial class GameScene
             Lines(PredictionLines());
         if (ImGui.CollapsingHeader("You", ImGuiTreeNodeFlags.DefaultOpen))
             Lines(PlayerLines());
+        if (_map != null && ImGui.CollapsingHeader("Pictures") && _map.AtlasFigures is (string whole, string kinds))
+            Lines((whole + "   " + kinds).Split("   ")); // a line for each: together they are wider than the menu
         if (ImGui.CollapsingHeader("Server", ImGuiTreeNodeFlags.DefaultOpen))
         {
             if (_lastServerText.Length > 0)

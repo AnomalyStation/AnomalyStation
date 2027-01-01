@@ -514,6 +514,14 @@ models.
 - **Experimentor's load flick** (gaps RD4, `research/experimentor/experimentor.dm`, `icons/obj/machines/experimentator.dmi` state
   `h_lathe_load`, nine frames of the chamber taking an item): the model (`machines/science_wave/experimentor.glb`) has no loading
   animation; its work loop and service hatch are drawn.
+- **Exosuit parts** (`vehicles/mecha/mecha_parts.dm`, `icons/mob/rideables/mech_construct.dmi` states `backbone` for every chassis, then
+  `_harness` or `_torso`, `_head`, `_l_arm`, `_r_arm`, `_l_leg`, `_r_leg` and `_armor` after `ripley`, `odysseus`, `gygax`, `durand`,
+  `honker`, `phazon`, `savannah_ivanov` and `clarke`, as far as each exosuit has them): the bare frame, limbs and plating the exosuit
+  fabricator prints; the frame is then drawn with `mech_construction.dmi`'s state of each building step. Meanwhile the client draws tg's
+  sprites.
+- **Exosuit equipment and ammunition** (`vehicles/mecha/equipment/`, `icons/obj/devices/mecha_equipment.dmi`, `icons/obj/weapons/guns/mecha_ammo.dmi`;
+  the tracking beacon is `new_assemblies.dmi` `motion2`): the clamps, drills, guns, launchers, boosters, conversion kits and ammunition
+  boxes as they lie on the floor. Meanwhile the client draws tg's sprites.
 - **Relics** (gaps RD4, `research/relics.dm`, `icons/obj/devices/artefacts.dmi` states `prototype1` to `prototype9` and `necrotech1`
   to `necrotech6`): the strange objects of maintenance, small handheld gadgets of odd shapes (prototype) and dark ruined trinkets
   (necrotech). Meanwhile the client draws tg's sprites.

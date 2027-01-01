@@ -24,6 +24,28 @@ public class SecurityRecordsWindowTests
             Context = new TguiContext(1, "SecurityRecords", "security records console", 2, UiValue.FromJson(Json), (a, p) => Acts.Add((a, p?.ToJson())), Local);
             return SecurityRecords.Render(Context);
         }
+
+        private UiNode _shown;
+        private int _drawn;
+
+        /// <summary>What the player sees: the window is drawn again when its state counted a change (TguiWindows.Sync), not at every keystroke.</summary>
+        public UiNode Shown()
+        {
+            if (_shown == null || _drawn != Local.Serial)
+                (_shown, _drawn) = (Render(), Local.Serial);
+            return _shown;
+        }
+
+        /// <summary>Types a text into a field a letter at a time, as the kit's fields take it (TguiRender): the text is kept without a redraw, then OnInput runs.</summary>
+        public void Type(string key, string text)
+        {
+            for (int i = 1; i <= text.Length; i++)
+            {
+                UiNode field = ByKey(Shown(), key);
+                Local.SetQuiet("input:" + key, text[..i]);
+                field.OnInput?.Invoke(text[..i]);
+            }
+        }
     }
 
     private static UiNode ByKey(UiNode tree, string key) => tree.Walk().Single(n => n.Key == key);
@@ -183,6 +205,40 @@ public class SecurityRecordsWindowTests
         Assert.Contains("\"alias\":\"Carol\"", w.Acts.Single().Params);
         tree = w.Render();
         Assert.Equal("Print", ByKey(tree, "print").Text); // closed
+    }
+
+    [Fact]
+    public void DetailsTypedBetweenTheTwoClicksOfCreateAreSent()
+    {
+        var w = Selected("[0x2]");
+        w.Local.Set("selectedTab", 2);
+        w.Type("crimeName", "Arson");
+        w.Type("crimeDetails", "Lit");
+        ByKey(w.Shown(), "createCrime").OnClick(); // the first click only asks
+        Assert.Empty(w.Acts);
+        w.Type("crimeDetails", "Lit the bar");
+        ByKey(w.Shown(), "createCrime").OnClick();
+        Assert.Equal(new (string, string)[] { ("add_crime", "{\"crew_ref\":\"[0x2]\",\"details\":\"Lit the bar\",\"fine\":0,\"name\":\"Arson\"}") }, w.Acts);
+        Assert.Equal("", w.Local.Get("input:crimeDetails", "x")); // the next one starts empty
+    }
+
+    [Fact]
+    public void ThePrintFormSendsWhatIsTypedAndKeepsItWhenTheTypeChanges()
+    {
+        var w = Selected("[0x2]");
+        ByKey(w.Shown(), "print").OnClick();
+        ByKey(w.Shown(), "resetHeader").OnClick();
+        ByKey(w.Shown(), "resetDescription").OnClick();
+        w.Type("printHeader", "ESCAPED");
+        w.Type("printAlias", "Carrie");
+        w.Type("printDescription", "Last seen in the bar.");
+        ByKey(w.Shown(), "wanted").OnClick(); // only the untouched defaults follow the type
+        w.Type("printAlias", "Caz");
+        ByKey(w.Shown(), "doPrint").OnClick();
+        Assert.Equal(new (string, string)[]
+        {
+            ("print_record", "{\"alias\":\"Caz\",\"crew_ref\":\"[0x2]\",\"desc\":\"Last seen in the bar.\",\"head\":\"ESCAPED\",\"type\":\"wanted\"}"),
+        }, w.Acts);
     }
 
     [Fact]

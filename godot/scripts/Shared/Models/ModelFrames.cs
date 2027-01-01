@@ -65,4 +65,28 @@ public sealed record ModelFrame(string State, int DirIndex, int X, int Y, int Wi
                         : new ModelFrame(null, 0, x, y, sheet.Width, sheet.Height);
         return null;
     }
+
+    /// <summary>
+    /// The part of its image that the faces of material <paramref name="index"/> use in <paramref name="part"/>, for a material that shows no single frame
+    /// (<see cref="Of"/>): the box round their uv and a pixel more on each side, so that rounding never leaves it. The atlas then stores that box instead
+    /// of a whole sheet of which a model shows a corner. Null when the whole image is needed: an entry's own image, a table's top (its uv are laid anew on the
+    /// image for each junction), a filled image (<see cref="ModelPart.Fill"/> spreads its colours from anywhere), uv outside the image, or faces that use all of it.
+    /// </summary>
+    public static ModelFrame UsedPart(ModelEntry entry, GlbFile file, ModelPart part, int index)
+    {
+        if (entry.Image != null || entry.SpriteTop || part.Fill || index < 0 || index >= file.Materials.Count)
+            return null;
+        GlbMaterial material = file.Materials[index];
+        (int width, int height) = ModelMesh.SheetSize(file, material);
+        Vector2[] all = ModelMesh.UvsOf(file, part, index).Select(uv => uv * material.UvScale + material.UvOffset).ToArray();
+        if (width <= 0 || height <= 0 || all.Length == 0)
+            return null;
+        Vector2 min = all.Aggregate(Vector2.Min), max = all.Aggregate(Vector2.Max);
+        const float Slack = 1e-3f;
+        if (!(min.X >= -Slack && min.Y >= -Slack && max.X <= 1f + Slack && max.Y <= 1f + Slack))
+            return null;
+        int x = Math.Max(0, (int)MathF.Floor(min.X * width) - 1), y = Math.Max(0, (int)MathF.Floor(min.Y * height) - 1);
+        int right = Math.Min(width, (int)MathF.Ceiling(max.X * width) + 1), bottom = Math.Min(height, (int)MathF.Ceiling(max.Y * height) + 1);
+        return right - x == width && bottom - y == height ? null : new ModelFrame(null, 0, x, y, right - x, bottom - y);
+    }
 }
