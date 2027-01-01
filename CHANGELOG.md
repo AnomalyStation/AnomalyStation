@@ -24,6 +24,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Sunlit walls in rooms two or more decks high no longer have a dark strip where one deck meets the next.
 - Sunlight on a wall under a ceiling no longer comes and goes as you walk toward it.
 - Security records: a new crime's Create button wakes as soon as its name has three letters, instead of staying grey until something else changes.
+- Plants and other things that sit low in the ground are lit by the deck they stand on, no longer black over a dark one.
 - The AI can open its list of station alerts while alarms are on.
 - Opening a supply console for the first time after a server start no longer freezes the round for a moment.
 - The exosuit repair droid can be fitted to an exosuit and repairs it, instead of failing with an error.
