@@ -10,6 +10,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Added
 
 - Mappers can turn a ladder so that it is climbed from any side of its tile; ladders in existing maps stay as they are.
+- The exosuit fabricator prints the exosuits' chassis, limbs, armor, equipment and weapons, so the crew can build exosuits.
 
 ### Changed
 
@@ -23,6 +24,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Sunlit walls in rooms two or more decks high no longer have a dark strip where one deck meets the next.
 - Sunlight on a wall under a ceiling no longer comes and goes as you walk toward it.
 - Security records: a new crime's Create button wakes as soon as its name has three letters, instead of staying grey until something else changes.
+- The exosuit repair droid can be fitted to an exosuit and repairs it, instead of failing with an error.
 - A crate opened, shut or locked while you pull it no longer has its body drawn away from its lid.
 - Security records: posters and rapsheets carry the header, alias and description you typed.
 - Security records: details you type between the two clicks of Create are kept.
