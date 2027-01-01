@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Tests.M4bAudio;
@@ -13,8 +14,9 @@ namespace Anomaly.Core.Tests.Silicons;
 /// <summary>
 /// Silicons SI4 (D326): the AI. A player made an AI gets its core, its eye, its laws and its command verbs; the camera net leaves static
 /// where no camera sees and none where one does; the AI's clicks reach a machine its cameras see (ctrl-click bolts an airlock); the
-/// holopad projects the AI's hologram and the hologram follows the eye within its range; an intelliCard carries the AI out of its core
-/// and into the integrity restorer, which brings it back to full health; a VOX word plays on the VOX channel and waits its turn.
+/// holopad projects the AI's hologram and the hologram follows the eye within its range; its list of station alerts takes its eye
+/// to an alert's camera; an intelliCard carries the AI out of its core and into the integrity restorer, which brings it back to
+/// full health; a VOX word plays on the VOX channel and waits its turn.
 /// </summary>
 public class AiTests
 {
@@ -372,6 +374,100 @@ public class AiTests
         Assert.EndsWith("alert.ogg", word.File);
         Assert.Equal(CHANNEL_VOX, word.Channel);
         Assert.Equal(1f, word.Wait);
+        r.AssertNoRuntimes();
+    }
+
+    // an AI whose eye is at (6, 5), over a station area with cameras of these names in a row from (2, 2), and a fire alarm on in that area
+    private static (AudioRoom R, mob_living_silicon_ai Ai, datum_alarm_handler Alarm) AlarmRoom(ulong seed, params string[] cameras)
+    {
+        var (r, _, bob) = Room(seed);
+        r.In(() => GLOB.the_station_areas = Dm.list((get_area(bob) as area).type)); // the AI listens to the station's areas
+        var ai = Aiize(r, bob);
+        var alarm = r.In(() =>
+        {
+            ai.eyeobj.setLoc(locate(6, 5, 1));
+            for (int i = 0; i < cameras.Length; i++)
+                Dm.@new<obj_machinery_camera>(locate(2 + 3 * i, 2, 1)).c_tag = cameras[i];
+            var handler = Dm.@new<datum_alarm_handler>(locate(5, 5, 1));
+            handler.send_alarm(ALARM_FIRE);
+            return handler;
+        });
+        r.Step(Second);
+        return (r, ai, alarm);
+    }
+
+    // the AI's alerts button: the window's id, and the only alert of each alarm that is on
+    private static (string Window, Dictionary<string, JsonElement> Alerts) OpenAlerts(AudioRoom r, mob_living_silicon_ai ai)
+    {
+        Take(ai);
+        Click(r, ai, r.In(() => ai.hud_used.screen_objects[HUD_SILICON_ALERTS] as atom));
+        r.Step(2);
+        JsonElement payload = LastUpdate(Take(ai), out string window);
+        Assert.Equal("StationAlertConsole", InterfaceOf(payload));
+        var alerts = payload.GetProperty("data").GetProperty("alarms").EnumerateArray().Where(c => c.GetProperty("alerts").GetArrayLength() > 0)
+            .ToDictionary(c => c.GetProperty("name").GetString(), c => Assert.Single(c.GetProperty("alerts").EnumerateArray().ToArray()));
+        return (window, alerts);
+    }
+
+    // the button beside an alert
+    private static void SelectCamera(AudioRoom r, mob_living_silicon_ai ai, string window, string alert)
+    {
+        r.Command(() => ClientSeam.TguiMessage(ai.client, window, "act/select_camera", Dm.list(Dm.kv("alert", alert))));
+        r.Step(4);
+    }
+
+    // tg's list input window, when the AI is asked
+    private static datum_tgui Question(AudioRoom r, mob_living_silicon_ai ai)
+        => r.In(() => Dm.each_cast<datum_tgui>(ai.tgui_open_uis).SingleOrDefault(u => Dm.str(u.@interface) == "ListInputWindow"));
+
+    private static (int X, int Y) EyeAt(AudioRoom r, mob_living_silicon_ai ai) => r.In(() => ((int)get_turf(ai.eyeobj).x, (int)get_turf(ai.eyeobj).y));
+
+    [Fact]
+    public void AnAlertWithOneCameraTakesTheAisEyeToIt()
+    {
+        var (r, ai, alarm) = AlarmRoom(9521, "Hall");
+        r.In(() =>
+        {
+            ai.builtInCamera.toggle_cam(null, 0); // the core stands in the same area, and its own camera counts
+            alarm.send_alarm(ALARM_POWER); // a second alarm there
+        });
+        var (window, alerts) = OpenAlerts(r, ai);
+        Assert.Equal(new[] { "Fire", "Power" }, alerts.Keys.Order());
+        Assert.All(alerts.Values, a => Assert.Equal(1, a.GetProperty("cameras").GetInt32()));
+        SelectCamera(r, ai, window, alerts["Power"].GetProperty("ref").GetString());
+        Assert.Null(Question(r, ai));
+        Assert.Equal((2, 2), EyeAt(r, ai));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void AnAlertWithSeveralCamerasAsksTheAiWhichOne()
+    {
+        var (r, ai, _) = AlarmRoom(9522, "Hall", "Lobby");
+        var (window, alerts) = OpenAlerts(r, ai);
+        SelectCamera(r, ai, window, alerts["Fire"].GetProperty("ref").GetString());
+        datum_tgui question = Question(r, ai);
+        Assert.NotNull(question);
+        // not the camera of its own core, which has no name
+        Assert.Equal(new[] { "Hall", "Lobby" }, r.In(() => Dm.each(((datum_tgui_list_input)question.src_object).items).Select(Dm.str).Order().ToArray()));
+        Assert.Equal((6, 5), EyeAt(r, ai));
+        r.Command(() => ClientSeam.TguiMessage(ai.client, Dm.str(question.window.id), "act/submit", Dm.list(Dm.kv("entry", "Lobby"))));
+        r.Step(4);
+        Assert.Equal((5, 2), EyeAt(r, ai));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void AnAlertThatIsOverOrThatNobodyKnowsMovesNothing()
+    {
+        var (r, ai, alarm) = AlarmRoom(9523, "Hall");
+        var (window, alerts) = OpenAlerts(r, ai);
+        SelectCamera(r, ai, window, "Nowhere");
+        SelectCamera(r, ai, window, null);
+        r.In(() => alarm.clear_alarm(ALARM_FIRE)); // while the window still shows it
+        SelectCamera(r, ai, window, alerts["Fire"].GetProperty("ref").GetString());
+        Assert.Null(Question(r, ai));
+        Assert.Equal((6, 5), EyeAt(r, ai));
         r.AssertNoRuntimes();
     }
 
