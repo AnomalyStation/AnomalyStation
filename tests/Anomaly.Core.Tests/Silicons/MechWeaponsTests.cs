@@ -92,4 +92,34 @@ public class MechWeaponsTests
         Assert.False(r.In(() => Dm.truthy(rob.has_status_effect(typeof(datum_status_effect_tased)))), "the tase outlived the disabled equipment");
         r.AssertNoRuntimes();
     }
+
+    [Fact]
+    public void ARepairDroidShowsOnItsExosuitMendsItAndTurnsItselfOff()
+    {
+        var r = new AudioRoom(12, 9, seed: 16713);
+        var mech = r.In(() => Dm.@new<obj_vehicle_sealed_mecha_ripley>(locate(3, LineY, 1)));
+        var droid = r.In(() => Dm.@new<obj_item_mecha_parts_mecha_equipment_repair_droid>(mech.loc));
+        List<string> Shown() => r.In(() => Dm.each(mech.overlays).Select(o => ((o as DmAppearance)?.icon as DmShim.icon)?.dm_state).Where(s => s != null).ToList());
+        r.Step(Second);
+        r.In(() => Waiting.NoSleep(droid.attach(mech, Dm.FALSE)));
+        Assert.Equal(new[] { "repair_droid" }, Shown());
+
+        // the switch in the exosuit's window, with a dent to mend
+        r.In(() =>
+        {
+            mech.update_integrity(Dm.num(mech.max_integrity) - 1);
+            Waiting.NoSleep(droid.set_active(Dm.TRUE));
+            return Waiting.NoSleep(droid.handle_ui_act("toggle"));
+        });
+        Assert.Equal(new[] { "repair_droid_a" }, Shown());
+
+        r.Step(10 * Second);
+        Assert.Equal(r.In(() => Dm.num(mech.max_integrity)), r.In(() => Dm.num(mech.get_integrity())));
+        Assert.Equal(0, r.In(() => Dm.num(droid.active)));
+        Assert.Equal(new[] { "repair_droid" }, Shown());
+
+        r.In(() => Waiting.NoSleep(droid.detach(null)));
+        Assert.Empty(Shown());
+        r.AssertNoRuntimes();
+    }
 }
