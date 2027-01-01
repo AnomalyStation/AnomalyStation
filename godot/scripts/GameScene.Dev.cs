@@ -8,6 +8,7 @@ using Anomaly.Client.Render;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.Light;
+using Anomaly.Client.Shared.World;
 using Anomaly.Protocol;
 using NVector2 = System.Numerics.Vector2;
 using NVector3 = System.Numerics.Vector3;
@@ -572,6 +573,18 @@ public partial class GameScene
             if (ImGui.SliderFloat("Light in darkness (ambient)", ref ambient, 0f, 0.3f, "%.3f", ImGuiSliderFlags.Logarithmic))
                 _light.Ambient = Vector3.One * ambient;
             ImGui.TextDisabled(string.Create(CultureInfo.InvariantCulture, $"vision light floor (mesons, night vision): {_lightFloor.R:0.###}, {_lightFloor.G:0.###}, {_lightFloor.B:0.###}"));
+        }
+        if (ImGui.CollapsingHeader("Golf cart (DV1747)"))
+        {
+            ImGui.SliderFloat("Length (m)", ref GolfCart.Length, 2f, 4f, "%.2f");
+            ImGui.SliderFloat("Width (m)", ref GolfCart.Width, 0.8f, 2f, "%.2f");
+            ImGui.SliderFloat("Height (m)", ref GolfCart.Height, 1f, 2.5f, "%.2f");
+            ImGui.SliderFloat("Bed height (m)", ref GolfCart.BedHeight, 0.3f, 1.2f, "%.2f");
+            ImGui.SliderFloat("Load behind the middle (m)", ref GolfCart.BedBack, 0f, 2f, "%.2f");
+            ImGui.SliderFloat("Passengers from the middle line (m)", ref GolfCart.PassengerAside, 0f, 0.8f, "%.2f");
+            ImGui.SliderFloat("Seat before the middle (m)", ref GolfCart.SeatForward, -0.5f, 1.5f, "%.2f");
+            ImGui.SliderFloat("Seat height (m)", ref GolfCart.SeatHeight, -0.5f, 0.8f, "%.2f");
+            ImGui.SliderFloat("First person only: own eye goes with the seat (0 to 1)", ref GolfCart.RiderEye, 0f, 1f, "%.2f");
         }
         ImGui.Checkbox("Cell coordinates on the floor", ref _cellCoordsOn);
         if (_cellCoordsOn)

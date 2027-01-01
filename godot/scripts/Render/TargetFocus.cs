@@ -16,8 +16,8 @@ internal sealed class TargetFocus
     private readonly Node3D _scene;
     private readonly Crosshair _crosshair;
     private readonly Label _part;
-    private MeshInstance3D _sprite;
-    private ShaderMaterial _picture, _prop;
+    private MeshInstance3D _sprite, _body;
+    private ShaderMaterial _picture, _prop, _bodyInk;
     private readonly List<MultiMeshInstance3D> _pieces = new();
     private int _used;
     public bool Active { get; private set; }
@@ -47,6 +47,8 @@ internal sealed class TargetFocus
         Active = false;
         if (_sprite != null)
             _sprite.Visible = false;
+        if (_body != null)
+            _body.Visible = false;
         _part.Visible = false;
         HideParts();
     }
@@ -54,6 +56,15 @@ internal sealed class TargetFocus
     public void Show(PickShape shape, ClickTarget hover, EntityLayer entities, MapRenderer map, TargetInk ink)
     {
         Active = true;
+        if (entities?.BodyPart(shape.EntityId, out Texture2D paint) is MeshInstance3D half)
+        {
+            Hide();
+            Active = true;
+            ShowBody(half, paint, ink);
+            return;
+        }
+        if (_body != null)
+            _body.Visible = false;
         if (shape.Surface == PickSurface.Billboard)
         {
             HideParts();
@@ -73,6 +84,25 @@ internal sealed class TargetFocus
             SetInk(_prop, ink);
         for (int i = _used; i < previous; ++i)
             _pieces[i].Visible = false;
+    }
+
+    // DV1747: half of a golf cart's body, the mesh as it is drawn
+    private void ShowBody(MeshInstance3D half, Texture2D paint, TargetInk ink)
+    {
+        if (_body == null)
+        {
+            _bodyInk = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/target_body.gdshader") };
+            _body = new MeshInstance3D
+            {
+                Name = "TargetBody", MaterialOverride = _bodyInk, Layers = Layer, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off,
+            };
+            _scene.AddChild(_body);
+        }
+        _body.Mesh = half.Mesh;
+        _body.GlobalTransform = half.GlobalTransform;
+        _bodyInk.SetShaderParameter("picture", paint);
+        SetInk(_bodyInk, ink);
+        _body.Visible = half.IsVisibleInTree();
     }
 
     private static void SetInk(ShaderMaterial material, TargetInk ink)

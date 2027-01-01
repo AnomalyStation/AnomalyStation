@@ -45,6 +45,9 @@ public static class PlayerSpritePose
     public static float HeadYaw(byte facing, string model, float modelYaw)
         => HeadTurn(model) is float turn ? modelYaw + turn : -facing * (MathF.Tau / 256f);
 
+    /// <summary>DV1747: the bed of a golf cart as what a body lies on, its head toward the cab.</summary>
+    public const string CartBed = "golf_cart_bed";
+
     /// <summary>The yaw from a support model's -Z to its head end (the model unturned); null for a model with no head end of its own.</summary>
     public static float? HeadTurn(string model) => model switch
     {
@@ -53,6 +56,7 @@ public static class PlayerSpritePose
         "morgue_tray" or "crematorium_tray" => 0f,
         // the capsule's raised headrest (stasis_v3_*.glb, Stasis_Head_Backplate) is at its -Z end
         "stasis" => 0f,
+        CartBed => 0f,
         _ => null
     };
 

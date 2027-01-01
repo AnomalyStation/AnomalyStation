@@ -1137,6 +1137,9 @@ public partial class GameScene : Node3D
             headShift = new Vector3(head.X - feet.X, _entities.OwnOnBed ? (float)LyingTuning.BedEyeRiseMetres : 0f, head.Z - feet.Z);
         _lyingEyeShift = headShift.LengthSquared() > 4f ? headShift : _lyingEyeShift.Lerp(headShift, Mathf.Min(1f, (float)delta * 8f));
         feet += _lyingEyeShift;
+        // DEVIATION(DV1747): how far the first-person eye goes with the own body into a golf cart's seat or onto its bed
+        if (hasOwn && _entities.OwnCartSpot is Vector3 rides)
+            feet = feet.Lerp(rides, GolfCart.EyeShare(_rig.Mode == CameraMode.FirstPerson));
         bool typing = _imgui?.WantsText == true || _tguiHost?.Typing == true;
         // DV127: follow the same support as the drawn patient, including the offset of an extended tray.
         var proneAnchor = _rig.Mode == CameraMode.Orbit && onTurf && !ghost && !observing && !EditorOn ? _entities.ProneOrbitAnchor : null;

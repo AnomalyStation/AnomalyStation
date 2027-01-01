@@ -16,6 +16,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Changed
 
 - A ladder you build from rods stands on the side you are looking at, so you stand in front of it.
+- A golf cart is one solid body that keeps its shape from every side and turns only when it drives, with its load and its riders standing on it.
 - 3D models take less video memory: the client stores only the part of a texture that a model shows, not the whole sheet.
 ### Fixed
 
