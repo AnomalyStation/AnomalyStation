@@ -372,7 +372,7 @@ public class CargoEconomyTests
         c.R.AssertNoRuntimes();
     }
 
-    private static (obj_item_modular_computer_pda Pda, T App) Pda<T>(Cargo c) where T : datum_computer_file_program, new() => c.R.In(() =>
+    internal static (obj_item_modular_computer_pda Pda, T App) Pda<T>(Cargo c) where T : datum_computer_file_program, new() => c.R.In(() =>
     {
         var pda = Dm.@new<obj_item_modular_computer_pda>(c.Bob.loc);
         Waiting.NoSleep(c.Bob.put_in_active_hand(pda));
