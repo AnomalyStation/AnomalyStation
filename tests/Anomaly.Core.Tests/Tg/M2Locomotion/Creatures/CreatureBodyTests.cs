@@ -278,6 +278,45 @@ public class CreatureBodyTests
     }
 
     [Fact]
+    public void AWanderersStepIsFinishedBeforeItsNextButASidestepAndAnOrderToGoSomewhereDoNotWait()
+    {
+        AudioRoom r = Room();
+        var cow = Make<mob_living_basic_cow>(r, 6, 6);
+        mob_living_carbon_human man = r.Dummy(2, 6);
+        r.Step(30);
+        int At() => StateOf(r, cow).X;
+        void Step(int x, bool firm = false) => r.In(() => Waiting.NoSleep(LocomotionSeam.WalkStep(cow, (turf)locate(x, 6, 1), firm: firm)));
+        int QuarterOfAStepEast()
+        {
+            int from = At();
+            Step(StateOf(r, cow).TileX + 1);
+            Walk(r, cow, 20, () => At() >= from + 64, 0.5);
+            return At();
+        }
+        List<MotionState> UntilItStands()
+        {
+            int was = 0;
+            return Walk(r, cow, 200, () => was == (was = At()), 0.5);
+        }
+
+        QuarterOfAStepEast();
+        Step(5); // it wanders on, the other way
+        List<MotionState> way = UntilItStands();
+        Assert.All(way.Zip(way.Skip(1)), p => Assert.True(p.Second.X >= p.First.X, "it turned round on its way"));
+        Assert.Equal(7, way[^1].TileX);
+
+        int turned = QuarterOfAStepEast();
+        Step(6, firm: true);
+        Walk(r, cow, 2, () => At() < turned, 0.5);
+        UntilItStands();
+
+        turned = QuarterOfAStepEast();
+        r.In(() => GLOB.move_manager.move_to(cow, man, 1f, 4f, flags: MOVEMENT_LOOP_START_INSTANT));
+        Walk(r, cow, 4, () => At() < turned, 0.5);
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void ACreatureTurnsToTheExactPlaceOfWhatItLooksAt()
     {
         AudioRoom r = Room();

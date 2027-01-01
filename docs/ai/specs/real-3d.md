@@ -201,7 +201,7 @@ The movement code (`MotionStep`) gets:
   connected player (`LocomotionSeam.Phase.cs:175`). It will ask the creature itself: stunned, tied, dead, pulled.
 - tg's move orders (`SSmove_manager`) stay as orders: who, where to, how near, how fast, when to stop. The one-tile step
   sits in eight lines of `movement_types.cs`; for a body they set its goal instead. About ten behaviours step by themselves
-  (random walks, the dog, the goose, the monkey) and get the same goal.
+  (random walks, the dog, the goose, the monkey) and get the same goal; such a step is finished before the next one.
 - The speed is tg's delay per tile turned into metres a second, with the players' gathering and losing of speed.
 - **Steering** turns the goal into a direction every tick: toward the next point, away from walls and bodies close by. A
   creature that has not moved for half a second tries the other side, after a second a new way. Its mind is told of every

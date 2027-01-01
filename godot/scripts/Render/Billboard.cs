@@ -723,7 +723,7 @@ public partial class Billboard : Node3D
 
     private void Place()
     {
-        SpriteRect rect = (_unshifted with { Left = _unshifted.Left + _across, Right = _unshifted.Right + _across }).AtHeight(_heightShare);
+        SpriteRect rect = _unshifted.MovedAcross(_across).AtHeight(_heightShare);
         Rect = rect;
         float left = (float)rect.Left, right = (float)rect.Right, bottom = (float)rect.Bottom, top = (float)rect.Top;
         WorldMeshes.FillPictureBox(_box, left, right, bottom, top, (right - left) / Math.Max(_raster.Image.Width, 1));

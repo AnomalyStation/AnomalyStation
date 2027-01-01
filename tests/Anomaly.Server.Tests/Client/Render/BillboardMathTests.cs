@@ -296,6 +296,23 @@ public class BillboardMathTests
     }
 
     [Fact]
+    public void AWidePictureMovedAcrossIsRecognisedInTheNextFrameToo()
+    {
+        // it is asked in every frame, moved as the frame before left it: another answer would put it back, and the next one forth again
+        foreach (SpriteRect picture in new[] { SpriteRect.Of(64, 64, 0, 0), SpriteRect.Of(64, 64, 0, 0).Times(0.8), SpriteRect.Of(80, 80, 8, 8) })
+        {
+            SpriteRect drawn = picture;
+            for (int frame = 1; frame <= 3; frame++)
+            {
+                Assert.True(drawn.IsCentredWide(-16), $"frame {frame}");
+                drawn = picture.MovedAcross(-16 * picture.PixelSize).AtHeight(0.5);
+                Assert.Equal(0, (drawn.Left + drawn.Right) / 2, 1e-9); // its middle is over its feet
+            }
+        }
+        Assert.False(SpriteRect.Of(32, 32, 0, 0).MovedAcross(1).IsCentredWide(-16)); // the move alone does not make a picture wide
+    }
+
+    [Fact]
     public void AnImageHangingOnAMobKeepsItsRowsInTheMobsCellAtTheMobScale()
     {
         // tg's human (rows 3 to 30 from the top, one clear row under the feet) and a medical HUD bar (hud.dmi's hudhealth100: rows 0 to 2 from the

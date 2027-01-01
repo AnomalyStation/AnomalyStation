@@ -240,13 +240,14 @@ public static partial class LocomotionSeam
 
     /// <summary>
     /// One step of a creature's own (it wanders, it steps aside): with a body it walks to about the middle of the next tile, at the speed it goes with; without one it
-    /// takes tg's step. True when nothing solid is in the way.
+    /// takes tg's step. True when nothing solid is in the way. A step is finished before the next, and one asked for meanwhile is left out: tg's step is over at once, but
+    /// this body would turn about in the middle of it. A sidestep in a fight (<paramref name="firm"/>) does not wait, and neither does a move loop (<see cref="TryWalk"/>).
     /// </summary>
     internal static async DmTask<object> WalkStep(atom_movable moving, atom to, object dir = null, bool firm = false)
     {
         if (to is not turf next || !TryCreature(moving, out World world, out Seam seam, out Capsule c) || (int)next.z != c.State.Z)
             return await moving.Move(to, dir);
-        if (c.Walk != null && Holds(world, c.Walk, WalkKind.Straight))
+        if (c.Walk is { } under && (Holds(world, under, WalkKind.Straight) || !firm && under.Owner == null && !Ended(world, under)))
             return Dm.FALSE;
         int r = Subunits(RadiusOf(c)), loose = Math.Max(0, MotionMath.SubunitsPerTile / 2 - r - 8);
         bool solid = seam.Sees(c).IsSolid((int)next.x, (int)next.y, c.State.Z);

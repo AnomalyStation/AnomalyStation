@@ -99,6 +99,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - Without gravity you pull yourself along catwalks and lattices wherever you look, from up to a metre over them; Space or Ctrl lets you leave.
+- Wide creatures such as the wanderer and the ash drake no longer jump to and fro in every frame, and who wanders finishes a step before turning.
 - Without gravity people and things that hit something hard bounce off it instead of stopping dead, and two drifting crates share their speed.
 - Magboots hold on roofs, catwalks, lattices and the tops of walls, grilles and girders, so you can walk the solar fields; they pull you down smoothly.
 - The dev menu's tools pick a roof you look down on, take Ctrl+click while you wear a jetpack, and the HUD's buttons work while the menu is open.

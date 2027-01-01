@@ -80,8 +80,15 @@ public readonly record struct SpriteRect(double Left, double Right, double Botto
     /// DV49: whether a standing picture of an icon wider than the 32-pixel square is centred across its tile by the root's <paramref name="pixelX"/> (tg's
     /// trees, 64 pixels at -16; the colossus, 96 at -32 with its pixel_y 0: it stands on the floor), grown or shrunk by a matrix or not. Such a pixel_x moves the
     /// picture across the view, not west on the ground: a ground offset leaves the picture's middle beside the point it turns about, so it circles that point.
+    /// This goes by where the picture was before it was moved (<see cref="Across"/>): it is asked again in every frame, and has to get the same answer.
     /// </summary>
-    public bool IsCentredWide(int pixelX) => pixelX != 0 && Math.Abs((Left + Right) / 2 / PixelSize + pixelX) < 0.5;
+    public bool IsCentredWide(int pixelX) => pixelX != 0 && Math.Abs(((Left + Right) / 2 - Across) / PixelSize + pixelX) < 0.5;
+
+    /// <summary>How far the picture was moved across the view from where it is drawn about its origin (<see cref="MovedAcross"/>), metres.</summary>
+    public double Across { get; init; }
+
+    /// <summary>The same rectangle moved <paramref name="metres"/> across the view.</summary>
+    public SpriteRect MovedAcross(double metres) => this with { Left = Left + metres, Right = Right + metres, Across = Across + metres };
 
     /// <summary>The share of its height taken off (<see cref="AtHeight"/>).</summary>
     public double Shortened { get; init; }
