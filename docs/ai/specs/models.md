@@ -212,7 +212,9 @@ client's scripted map applies the same catalog rule, and leaves a thing alone wh
 
 - `Shared/Models/` (engine-free, tested in `tests/Anomaly.Server.Tests/Client/Models/`): `GlbReader` reads the files, `ModelCatalog`
   the catalog, `ModelRules` picks the parts and turns, `ModelMesh` fits a part to the world and gives its uv.
-- `Render/ModelLibrary` builds each part's mesh once, on first use, and puts each texture in the prop atlas once.
+- `Render/ModelLibrary` builds each part's mesh once, on first use, and puts each texture in the prop atlas once. Of a texture that is no live frame it stores
+  only the box a part's material uses, its uv local to that box (`ModelFrame.UsedPart`): many models show a corner of a sheet of 1000 pixels and more.
+  An entry's own `image`, a table's `spriteTop` and a `fill` part keep the whole texture.
 - `MapRenderer.TryBuildModel` places the parts of a static thing the catalog names, in place of its piece or billboard.
 - A thing a model draws is picked on its model (`MapRenderer.AddModelBoxes`): one box per drawn mesh, where it stands, a little thicker than drawn; a
   shaped piece (a door, a window, a lamp) keeps its piece boxes. A model's box (`PickShape.Yields`, also a table's top) gives the click to any other thing

@@ -73,14 +73,14 @@ internal sealed class StaticRecord
     public EntityAnimation SeenAnimation;
     public PropInstance LookInstance;
     // Protocol version 102 (DV822): the quads of a pipe's gas overlays, the gas colour last seen and the tint shown, fading from GasFrom since GasFadeStart.
-    public readonly List<PropInstance> GasInstances = new();
+    public List<PropInstance> GasInstances = new();
     public uint SeenGasColour;
     public Godot.Color GasShown, GasFrom;
     public double GasFadeStart;
     public Transform3D LookRest;
     public int PictureId = -1;
     public int Frames = 1;
-    public readonly List<PropInstance> Instances = new();
+    public List<PropInstance> Instances = new();
     public bool IsDoor;
     public DoorAnimState Door;
 
@@ -115,9 +115,9 @@ internal sealed class StaticRecord
     /// A model's live frames (Anomaly.Client.Shared.Models.ModelFrame): the instances drawn with the thing's own picture, composed for one dir, the state of the frame they
     /// were made from (a flick of another shape is not drawn on them) and that dir. Its animation and flicks step these instances.
     /// </summary>
-    public readonly List<PropInstance> LiveFrames = new();
+    public List<PropInstance> LiveFrames = new();
     /// <summary>Overlay surfaces with independent timelines; updated in place without rebuilding chunks.</summary>
-    public readonly List<(PropInstance Instance, AtlasAnimation Animation)> OverlayFrames = new();
+    public List<(PropInstance Instance, AtlasAnimation Animation)> OverlayFrames = new();
     public string LiveState;
     public byte LiveDir;
     public bool LiveSquare;
@@ -134,7 +134,7 @@ internal sealed class StaticRecord
     /// A closet's door or a crate's lid instances: their hinge in the model, its axis, the swing at open fraction 1 (degrees) and the slide (a drawer); a part a
     /// flick moves (ModelPart.Flick, null for none) and its move fitted to the world.
     /// </summary>
-    public readonly List<(PropInstance Instance, Vector3 Pivot, Vector3 Axis, float Degrees, Vector3 Move, ModelFlick Flick, Vector3 FlickMove, Vector3 OpenScale)> Hinged = new();
+    public List<(PropInstance Instance, Vector3 Pivot, Vector3 Axis, float Degrees, Vector3 Move, ModelFlick Flick, Vector3 FlickMove, Vector3 OpenScale)> Hinged = new();
 
     /// <summary>The flick that moves the parts a flick moves (ModelPart.Flick), when it started on the renderer's clock, and how far they are toward its farthest pose.</summary>
     public AtlasAnimation PartFlick;
@@ -142,10 +142,10 @@ internal sealed class StaticRecord
     public float FlickOpen;
 
     /// <summary>A model's turning parts (ModelPart.Spin: a gravity generator's field ring): their pivot, axis and degrees per second.</summary>
-    public readonly List<(PropInstance Instance, Vector3 Pivot, Vector3 Axis, float Speed)> Spinning = new();
+    public List<(PropInstance Instance, Vector3 Pivot, Vector3 Axis, float Speed)> Spinning = new();
 
     /// <summary>A model's parts its state's clip moves (ModelEntry.Clips: a stepladder unfolding): their instances, nodes and pivots; the clip, played from AnimationStart.</summary>
-    public readonly List<(PropInstance Instance, string Node, Vector3 Pivot)> ClipParts = new();
+    public List<(PropInstance Instance, string Node, Vector3 Pivot)> ClipParts = new();
     public Anomaly.Client.Shared.Models.ModelClip Clip;
     public bool ClipDone;
     /// <summary>The clip is an overlay's (a lamp flickering): it loops while the overlay shows instead of holding its last frame.</summary>
@@ -155,24 +155,24 @@ internal sealed class StaticRecord
     /// and, while the flicker clip blinks them, the clip's node and pivot (null node: only the colour fades, back to lit after the flicker);
     /// the blink and its level now (1: lit).
     /// </summary>
-    public readonly List<(PropInstance Instance, Color Lit, string Node, Vector3 Pivot)> GlowParts = new();
+    public List<(PropInstance Instance, Color Lit, string Node, Vector3 Pivot)> GlowParts = new();
     public Anomaly.Client.Shared.Light.LampBlink GlowBlink;
     public float GlowLevel = 1f;
     public bool GlowOn; // the flicker clip's glow as last shown: a change is the lamp's tick (GlowSwitched)
 
     /// <summary>A solar panel's or tracker's head instances (ModelRule.Sun): their tilt pivot and the catalog's turn of their part; the aim they show.</summary>
-    public readonly List<(PropInstance Instance, Vector3 Pivot, float YawOffset)> SunHeads = new();
+    public List<(PropInstance Instance, Vector3 Pivot, float YawOffset)> SunHeads = new();
     public Anomaly.Client.Shared.Models.SunHeadMotion SunMotion;
 
     /// <summary>A model's blinking parts (ModelPart.BlinkOn: a canister's low-pressure light): their instances, where they stand lit, and their part.</summary>
-    public readonly List<(PropInstance Instance, Transform3D At, Anomaly.Client.Shared.Models.ModelPart Part, Color LitColor, Color LitCustom, int OffPicture)> Blinking = new();
+    public List<(PropInstance Instance, Transform3D At, Anomaly.Client.Shared.Models.ModelPart Part, Color LitColor, Color LitCustom, int OffPicture)> Blinking = new();
     public string SeenState;
 
     /// <summary>
     /// A model's parts drawn on one frame of its picture's animation (ModelPart.AnimFrame): their instances, where they stand, their frame, their part, and
     /// the state whose frames they follow (null until it is looked up) and whether they are shown now.
     /// </summary>
-    public readonly List<FramePart> FrameParts = new();
+    public List<FramePart> FrameParts = new();
 
     public sealed class FramePart
     {
@@ -181,6 +181,66 @@ internal sealed class StaticRecord
         public Anomaly.Client.Shared.Models.ModelPart Part;
         public Anomaly.Client.Shared.Icons.IIconState State;
         public bool? Shown;
+    }
+
+    /// <summary>
+    /// What the record is drawn as, set aside while its new look is built: a record of its own with the instances and their lists, which this one
+    /// starts anew. <see cref="TakeBack"/> undoes it.
+    /// </summary>
+    public StaticRecord SetAside()
+    {
+        var before = (StaticRecord)MemberwiseClone();
+        Instances = new();
+        LiveFrames = new();
+        OverlayFrames = new();
+        GasInstances = new();
+        Hinged = new();
+        Spinning = new();
+        Blinking = new();
+        FrameParts = new();
+        SunHeads = new();
+        ClipParts = new();
+        GlowParts = new();
+        Clip = null; // a new look without a clip of its own sets none: a lamp that flickered would go on
+        ClipLoops = false;
+        return before;
+    }
+
+    /// <summary>
+    /// Draws the record as <paramref name="before"/> was. What was seen of the entity stays as it is now, so the look is not asked for again until it
+    /// changes; so does how far a door or a lid is open: the old look's parts follow it.
+    /// </summary>
+    public void TakeBack(StaticRecord before)
+    {
+        Instances = before.Instances;
+        LiveFrames = before.LiveFrames;
+        OverlayFrames = before.OverlayFrames;
+        GasInstances = before.GasInstances;
+        Hinged = before.Hinged;
+        Spinning = before.Spinning;
+        Blinking = before.Blinking;
+        FrameParts = before.FrameParts;
+        SunHeads = before.SunHeads;
+        ClipParts = before.ClipParts;
+        GlowParts = before.GlowParts;
+        Clip = before.Clip;
+        ClipDone = before.ClipDone;
+        ClipLoops = before.ClipLoops;
+        CarryBase = before.CarryBase;
+        Model = before.Model;
+        ModelOrigin = before.ModelOrigin;
+        ModelYaw = before.ModelYaw;
+        LiveState = before.LiveState;
+        LiveDir = before.LiveDir;
+        LiveSquare = before.LiveSquare;
+        Animation = before.Animation;
+        PictureId = before.PictureId;
+        ShownId = before.ShownId;
+        Frames = before.Frames;
+        PieceOwnPicture = before.PieceOwnPicture;
+        PictureIsFallback = before.PictureIsFallback;
+        LampHalfWidth = before.LampHalfWidth;
+        LampHalfHeight = before.LampHalfHeight;
     }
 }
 
@@ -314,6 +374,21 @@ internal sealed class ChunkBatch
         if (!_models.TryGetValue(instance.Mesh, out ModelGroup group))
             _models[instance.Mesh] = group = new ModelGroup();
         group.Instances.Add(instance);
+    }
+
+    /// <summary>Marks the pictures its instances show as in use at <paramref name="now"/> (seconds).</summary>
+    public void MarkPictures(AtlasUse use, double now)
+    {
+        Mark(Quads);
+        Mark(Pieces);
+        foreach (ModelGroup group in _models.Values)
+            Mark(group.Instances);
+
+        void Mark(List<PropInstance> instances)
+        {
+            foreach (PropInstance instance in instances)
+                use.Mark((int)instance.Custom.R + (int)instance.Custom.G * 2048, now);
+        }
     }
 
     /// <summary>Removes instances of any kind.</summary>

@@ -10,10 +10,13 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Added
 
 - Mappers can turn a ladder so that it is climbed from any side of its tile; ladders in existing maps stay as they are.
+- The dev menu's Stats tab shows how full the client's store of pictures is and what fills it; the log says so when it is half full, three quarters full and full.
+- The exosuit fabricator prints the exosuits' chassis, limbs, armor, equipment and weapons, so the crew can build exosuits.
 
 ### Changed
 
 - A ladder you build from rods stands on the side you are looking at, so you stand in front of it.
+- 3D models take less video memory: the client stores only the part of a texture that a model shows, not the whole sheet.
 ### Fixed
 
 - Machines on a running conveyor belt pass their output on along it: boulders reach the refinery, and a recycler no longer eats its own sheets.
@@ -24,6 +27,19 @@ client's top-right corner, in its window title and in the first line of the serv
 - Sunlight on a wall under a ceiling no longer comes and goes as you walk toward it.
 - Security records: a new crime's Create button wakes as soon as its name has three letters, instead of staying grey until something else changes.
 - The drop key over a patient on an operating table drops the surgical tool at your feet instead of operating with it; a click still operates.
+- In a very long round the client no longer fails on every new look once its room for pictures is used up: a thing keeps the look it had.
+- A thing with a 3D model no longer vanishes for a moment while the texture of its new look is loaded for the first time.
+- When the graphics card has no room for more pictures, things keep the look they had instead of all turning into white squares.
+- Speech over heads and pointing arrows no longer show through walls, shut doors and floors: you see them while you see who speaks or points.
+- With the docked HUD layout the bar with the map and the chat stays when you die and while you are a ghost.
+- With the docked HUD layout cyborgs, the AI, pAIs, aliens, animals and the blob see the chat, in its own window clear of their buttons.
+- Plants and other things that sit low in the ground are lit by the deck they stand on, no longer black over a dark one.
+- The AI can open its list of station alerts while alarms are on.
+- Opening a supply console for the first time after a server start no longer freezes the round for a moment.
+- The exosuit repair droid can be fitted to an exosuit and repairs it, instead of failing with an error.
+- A crate opened, shut or locked while you pull it no longer has its body drawn away from its lid.
+- Security records: posters and rapsheets carry the header, alias and description you typed.
+- Security records: details you type between the two clicks of Create are kept.
 
 ## [1.32.0-pre-alpha] - 2026-12-27
 

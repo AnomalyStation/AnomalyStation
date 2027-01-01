@@ -26,13 +26,14 @@ public partial class datum_supply_pack : datum
     public virtual DmList get_contents_ui_data()
     {
         DmList data = Dm.list();
+        // Typed reads: the table of constants answers them. By name, the first console opened would build one of each thing in the crates.
         foreach (object item in Dm.each(contains))
         {
-            bool greyscale = Dm.truthy(Dm.initial(item, "greyscale_config"));
+            bool greyscale = Dm.truthy(Dm.initial(item, (atom p) => p.greyscale_config));
             DmList item_data = Dm.list(
-                Dm.kv("name", Dm.initial(item, "name")),
-                Dm.kv("icon", greyscale ? null : Dm.text("[]", Dm.initial(item, "icon"))),
-                Dm.kv("icon_state", greyscale ? null : Dm.initial(item, "icon_state")),
+                Dm.kv("name", Dm.initial(item, (atom p) => p.name)),
+                Dm.kv("icon", greyscale ? null : Dm.text("[]", Dm.initial(item, (atom p) => p.icon))),
+                Dm.kv("icon_state", greyscale ? null : Dm.initial(item, (atom p) => p.icon_state)),
                 Dm.kv("amount", contains[item]));
             Dm.append(ref data, Dm.list(item_data)); // UNTYPED_LIST_ADD
         }

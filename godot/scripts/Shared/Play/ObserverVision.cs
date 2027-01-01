@@ -16,6 +16,12 @@ public static class ObserverVision
     public static bool SeesMobs(VisionState vision, bool ghost, byte posture = 0)
         => !ghost && !CorpseSight(vision, ghost, posture) && (vision.Sight & SightFlags.SeeMobs) != 0;
 
+    /// <summary>
+    /// The level all of whose speakers the station AI's view shows (<see cref="OverheadSight.AiLevel"/>): its eye's, while the AI has its SEE_MOBS,
+    /// which tg takes from one that lost its power; 0 in any other view.
+    /// </summary>
+    public static int AiSpeechLevel(bool aiView, VisionState vision, int level) => aiView && SeesMobs(vision, ghost: false) ? level : 0;
+
     // M10x slice C (protocol 51, DV201): tg's do_observe sets client.eye to the observed mob; the camera is then that mob's first person
     // view, while the client draws the mob (its pose known), at its eye height, looking where it faces, level.
 

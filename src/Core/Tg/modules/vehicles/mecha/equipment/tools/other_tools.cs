@@ -219,7 +219,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_armor_antiemp_armor_bo
 // tg: code/modules/vehicles/mecha/equipment/tools/other_tools.dm:221
 public partial class obj_item_mecha_parts_mecha_equipment_repair_droid : obj_item_mecha_parts_mecha_equipment
 {
-    private Anomaly.Core.DmShim.icon droid_icon(string state) => Dm.@new<Anomaly.Core.DmShim.icon>(icon, Dm.named("icon_state", state));
+    private Anomaly.Core.DmShim.icon droid_icon(string state) => Dm.icon(icon, state); // new(src.icon, icon_state = ...): BYOND's new /icon(file, state) is icon(file, state)
 
     // tg: code/modules/vehicles/mecha/equipment/tools/other_tools.dm:237
     public override object Destroy(float? force = null)

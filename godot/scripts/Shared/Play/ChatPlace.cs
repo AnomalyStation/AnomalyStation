@@ -10,11 +10,12 @@ public readonly record struct ChatPlacement(bool Floating, bool InBar, HudRect? 
     // DEVIATION(DV1101): Upstream starts with the same passive window as a floating chat beside the dock.
     public static bool UsesWindow(HudOptions hud) => hud.Layout == HudLayoutKind.Upstream || hud.FloatChat;
 
-    public static ChatPlacement For(HudOptions hud, bool round, bool bar, HudRect? column)
+    /// <param name="barless">The own mob never has the bar (<see cref="HudFrame.Barless"/>): the chat floats, whatever the player chose for the bar.</param>
+    public static ChatPlacement For(HudOptions hud, bool round, bool bar, HudRect? column, bool barless = false)
     {
         if (!round || !hud.ShowChat)
             return default;
-        bool floating = UsesWindow(hud);
+        bool floating = UsesWindow(hud) || barless;
         // Opening the inventory replaces the bar. Its column never changes the player's placement choice.
         if (column is not { Width: > 0f, Height: > 0f } || bar && floating)
             column = null;
@@ -96,6 +97,38 @@ public static class ChatPlace
             : Math.Min(metrics.Height, MathF.Round(RoundTop * metrics.Height) + height);
         height = Math.Min(height, bottom);
         return new HudRect(left, bottom - height, width, height);
+    }
+
+    /// <summary>
+    /// The default place for a mob with buttons of its own there (the AI has three rows at the bottom left): <paramref name="window"/> moved up until it ends
+    /// <see cref="UiTokens.ChatRowGap"/> above every button in its way in the lower half of the screen, then its top cut to under those in the upper half, as long
+    /// as half its least height at <paramref name="windowScale"/> is left. With no button in its way it stays where it is.
+    /// </summary>
+    public static HudRect ClearOf(HudRect window, IReadOnlyList<HudRect> buttons, in HudMetrics metrics, float windowScale)
+    {
+        float middle = metrics.Height / 2f, gap = MathF.Round(UiTokens.ChatRowGap * UiTokens.Unit(metrics)), least = MinHeight * windowScale / 2f;
+        float top = window.Top, bottom = window.Bottom;
+        for (bool moved = true; moved;)
+        {
+            moved = false;
+            foreach (HudRect button in buttons)
+            {
+                if (button.Height >= middle || button.Top + button.Height / 2f < middle || !InWay(button))
+                    continue;
+                bottom = MathF.Floor(button.Top - gap);
+                top = Math.Max(0f, bottom - window.Height);
+                moved = true;
+            }
+        }
+        foreach (HudRect button in buttons)
+        {
+            float under = MathF.Ceiling(button.Bottom + gap);
+            if (button.Top + button.Height / 2f < middle && InWay(button) && bottom - under >= least)
+                top = under;
+        }
+        return new HudRect(window.Left, top, window.Width, bottom - top);
+
+        bool InWay(HudRect button) => window.Left < button.Right && button.Left < window.Right && top < button.Bottom && button.Top < bottom;
     }
 
     /// <summary>
