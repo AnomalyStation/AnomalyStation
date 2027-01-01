@@ -23,6 +23,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - Sunlit walls in rooms two or more decks high no longer have a dark strip where one deck meets the next.
 - Sunlight on a wall under a ceiling no longer comes and goes as you walk toward it.
 - Security records: a new crime's Create button wakes as soon as its name has three letters, instead of staying grey until something else changes.
+- Security records: posters and rapsheets carry the header, alias and description you typed.
+- Security records: details you type between the two clicks of Create are kept.
 
 ## [1.32.0-pre-alpha] - 2026-12-27
 
