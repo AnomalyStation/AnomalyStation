@@ -35,7 +35,7 @@ Opening the compact bar closes the big window and the other way round (D247). Al
 
 ## 3. The big chat window
 
-- With Show chat enabled, Upstream opens the floating log at round entry without focusing its input. An open Say bar defers this until it closes. Closing the log keeps it closed across inventory changes. Docked follows the chosen placement (DV1101).
+- With Show chat enabled, Upstream opens the floating log at round entry without focusing its input. An open Say bar defers this until it closes. Closing the log keeps it closed across inventory changes. Docked follows the chosen placement; a ghost keeps the bar, and a mob without it gets the window (DV1101).
 - Shift+T opens and closes the window. Drag the header to move it or any edge or corner to resize it. Both layouts share the window's saved size and position, tabs, log, selection, links, input, Mic and Send. The docked bar's Chat has no close button.
 - **Compact chat layout (default).** Settings → Chat → Layout and appearance → Compact chat layout (`compact_chat`) uses a smaller header holding Emotes, Message and close. The frame provides a single backing. The channel button opens a list in channel colors with departments under Radio. Below 300 units wide the button shrinks and Enter takes the place of Send.
 - **Original layout.** Turn off Compact chat layout to use the title, log backing and action row. An existing `compact_chat=false` keeps this layout. Use the row to pick Say, Whisper, Shout, Radio (Common and the worn headset's departments), Me or OOC, or open Emotes or Message. The channel button cycles.
