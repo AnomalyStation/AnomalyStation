@@ -16,8 +16,9 @@ public enum VisorMove : byte
     SlideUp,
 }
 
-/// <summary>The view through a thing worn over the eyes: its picture's file name and size (1: the view's), how it goes on and off, and whether it has the compass.</summary>
-public sealed record VisorLook(string Picture, VisorMove On, VisorMove Off, float Seconds, bool Compass, float Size = 1f);
+/// <summary>The view through a thing worn over the eyes: its picture's file name and size (1: the view's), how it goes on and off, whether it has the
+/// compass, and how much higher the held things are meanwhile, in screen heights (a frame along the view's lower edge would hide them).</summary>
+public sealed record VisorLook(string Picture, VisorMove On, VisorMove Off, float Seconds, bool Compass, float Size = 1f, float Hands = 0f);
 
 /// <summary>
 /// The table of godot/assets/visor_looks.json: the looks by name and which item type has which, a subtype taking its nearest listed ancestor's.
@@ -61,9 +62,9 @@ public sealed class VisorLooks
                         errors.Add($"look '{entry.Name}': '{move}' is no way to go {name} (slide_down, slide_up, fade, none)");
                     return VisorMove.None;
                 }
-                float seconds = e.TryGetProperty("seconds", out JsonElement s) ? s.GetSingle() : 0f, size = e.TryGetProperty("size", out JsonElement z) ? z.GetSingle() : 1f;
-                looks[entry.Name] = new VisorLook(Text("picture"), Move("on"), Move("off"), Math.Clamp(seconds, 0f, 10f),
-                    e.TryGetProperty("compass", out JsonElement c) && c.GetBoolean(), Math.Clamp(size, 1f, 4f));
+                float Number(string name, float missing) => e.TryGetProperty(name, out JsonElement v) ? v.GetSingle() : missing;
+                looks[entry.Name] = new VisorLook(Text("picture"), Move("on"), Move("off"), Math.Clamp(Number("seconds", 0f), 0f, 10f),
+                    e.TryGetProperty("compass", out JsonElement c) && c.GetBoolean(), Math.Clamp(Number("size", 1f), 1f, 4f), Math.Clamp(Number("hands", 0f), 0f, 0.5f));
             }
             foreach (JsonProperty item in doc.RootElement.GetProperty("items").EnumerateObject())
             {
@@ -119,6 +120,12 @@ public sealed class VisorView
 
     /// <summary>The slots from the innermost (the glasses) to the outermost (the helmet), the order they are drawn in.</summary>
     public Slot[] Slots { get; } = new Slot[Starts.Length];
+
+    /// <summary>The outermost visor that is in place, 0 if none is: what is worn under it is not seen.</summary>
+    public int Outermost => Math.Max(0, Array.FindLastIndex(Slots, s => s.Look?.Picture != null && !s.Leaving && s.On >= 1f));
+
+    /// <summary>How much higher the held things are now, in screen heights: they rise as the visor comes and sink as it leaves.</summary>
+    public float Hands => Slots.Skip(Outermost).Max(s => (s.Look?.Hands ?? 0f) * s.Shown);
 
     private readonly VisorLook[] _worn = new VisorLook[Starts.Length];
     private readonly Dictionary<string, (int Slot, VisorLook Look)> _markers = new(StringComparer.Ordinal); // each marker's answer, once

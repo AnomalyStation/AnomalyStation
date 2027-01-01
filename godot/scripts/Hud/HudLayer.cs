@@ -1941,6 +1941,8 @@ void fragment() {
         item.OriginX = composed.OriginX;
         item.OriginY = composed.OriginY;
         item.Fullscreen = fullscreen;
+        item.Darkness = fullscreen && _replica.TryGetAppearance(shown, out AppearanceEntry dark)
+            && _replica.ResolveString(dark.IconState)?.StartsWith("impairedoverlay", StringComparison.Ordinal) == true;
         ShowMaptext(item, metrics, shown, moved);
         // tg's SPLASHSCREEN_PLANE (the cinematic and its black backdrop): its own layer, never dimmed (D70 is for effects)
         Control parent = item.Splash ? _splashRoot : item.OverUi ? _overUiRoot : fullscreen || item.UnderHud ? _fullscreenRoot : _root;
@@ -1956,6 +1958,23 @@ void fragment() {
             _sortDirty = true;
         }
         _ = pixelScale;
+    }
+
+    /// <summary>Each frame, after <see cref="Update"/>: while the held things are drawn (<paramref name="handsShown"/>), tg's darkening of the view is drawn there, weaker over them, instead of here.</summary>
+    public void DarkenBehindHands(Render.HandsDarkness behind, bool handsShown)
+    {
+        behind.Begin();
+        Vector2 screen = GetViewport().GetVisibleRect().Size;
+        foreach (Item item in _items.Values)
+        {
+            if (item.Whole == null)
+                continue;
+            bool moved = handsShown && item.Darkness;
+            if (moved && item.Whole.IsVisibleInTree())
+                behind.Add(item.Whole.Texture, new Rect2(item.Whole.Position / screen, item.Whole.Size / screen), item.Whole.Modulate.A);
+            item.Whole.SelfModulate = moved ? Colors.Transparent : Colors.White;
+        }
+        behind.End();
     }
 
     // DV575: the oversized items of a slot, each fitted into the slot's icon square (moved by its own pixel offset, as BYOND moves its children)
@@ -2235,6 +2254,7 @@ void fragment() {
         public HudRect LastRect;
         public bool Hidden;
         public bool Fullscreen;
+        public bool Darkness; // tg's /atom/movable/screen/fullscreen/impaired (DarkenBehindHands)
         public int OriginX, OriginY;
         public LiveHudRole Role; // ui-overhaul.md section 6: the doll and the combat toggle are re-placed, the zone selector shown in cursor mode only
         public HudRect IconSquare; // a doll entry's own 32 x 32 icon square, where it is drawn (what Collect reports)

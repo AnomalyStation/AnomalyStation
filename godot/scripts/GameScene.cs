@@ -255,6 +255,7 @@ public partial class GameScene : Node3D
     private PlayOptions _options;
     private HudLayer _hudLayer;
     private ScreenEffectsOverlay _screenEffects; // D290
+    private Render.HandsDarkness _handsDarkness;
     private VisorOverlay _visor; // the view through a worn helmet, mask or glasses
     private CompassPanel _compass;
     private Hud.BodyMarker _bodyMarker; // DV54: where a ghost's body lies (protocol version 23)
@@ -532,6 +533,8 @@ public partial class GameScene : Node3D
         effects.AddChild(_screenEffects);
         _visor = new VisorOverlay();
         effects.AddChild(_visor);
+        _handsDarkness = new Render.HandsDarkness { Name = "HandsDarkness" };
+        AddChild(_handsDarkness);
         _hudLayer = new HudLayer { Name = "HealthHud", Layer = 2 };
         AddChild(_hudLayer);
         MenuStyle.StyleLayer(_hudLayer);
@@ -1285,6 +1288,7 @@ public partial class GameScene : Node3D
         _hudLayer.HeldBuildTurns = _feed.BuildPreview?.IsSet == true; // only the RPD sends a build ghost, and Shift with the wheel turns it
         using (Dev.FrameProbe.Scope("GameScene/hud.Update"))
             _hudLayer.Update(now);
+        _hudLayer.DarkenBehindHands(_handsDarkness, _handsShown);
         // Use this frame's rectangles for both display and input, including during a live pane drag.
         _minimap.Docked = _hudLayer.Dock is DockedLayout dock ? new Rect2(dock.Minimap.Left, dock.Minimap.Top, dock.Minimap.Width, dock.Minimap.Height) : null;
         _minimap.Follow(_feed, hasOwn, pose.Z, pose.X, pose.Y, _rig.Yaw, _minimapMobs ? _feed.MinimapMobs : null);

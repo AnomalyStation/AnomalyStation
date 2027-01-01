@@ -79,7 +79,8 @@ public partial class ViewModel : Node3D
     /// <param name="Dizzy">tg's dizziness wobble is turning the view, 0 to 1.</param>
     /// <param name="Kick">The own gun's last view kick (CameraLayer.Kick, DV96): the held gun kicks as hard and as heavily, and rolls to its side.</param>
     /// <param name="Lowered">T5a: how far the held things are lowered out of the view, 0 to 1, so they do not cover the own body looked down at (LookDown.HeldLowered).</param>
-    public readonly record struct Holder(float StepSpeed, double StridePhase, double ShakeX, double ShakeY, float Dizzy, HeldKick Kick = default, float Lowered = 0f);
+    /// <param name="Raised">How much higher they are held, in screen heights, so that they stick up from a worn visor's lower edge as they do from the view's (VisorView.Hands).</param>
+    public readonly record struct Holder(float StepSpeed, double StridePhase, double ShakeX, double ShakeY, float Dizzy, HeldKick Kick = default, float Lowered = 0f, float Raised = 0f);
 
     /// <summary>A tg pixel of the own mob's shake moves the held things this much (metres).</summary>
     private const float ShakeMetresPerPixel = 0.004f;
@@ -432,6 +433,7 @@ public partial class ViewModel : Node3D
         hand.ActiveBlend = Mathf.MoveToward(hand.ActiveBlend, active ? 1f : 0f, delta / 0.15f);
         hand.WieldBlend = Mathf.MoveToward(hand.WieldBlend, wielded ? 1f : 0f, delta / (float)HeldPose.WieldSeconds);
         hand.Rest = HeldPose.Rest(hand.Kind, hand.Left, Turns.WieldOf(hand.Icon, hand.State, hand.Kind) * Smoothstep(hand.WieldBlend));
+        hand.Rest += new HeldOffset(0f, holder.Raised * -2f * hand.Rest.Z * Mathf.Tan(Mathf.DegToRad(Fov) / 2f), 0f);
         HeldOffset pose = hand.Rest
             + new HeldOffset(0f, -HeldPose.Drop * Math.Max(HeldPose.Raised(now - hand.TakenAt), holder.Lowered) - HeldPose.InactiveDrop * (1f - hand.ActiveBlend), 0.02f * (1f - hand.ActiveBlend))
             + HeldPose.Breath(now + (hand.Left ? 1.3 : 0))
@@ -549,7 +551,7 @@ public partial class ViewModel : Node3D
         mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays);
         ImageTexture texture = ImageTexture.CreateFromImage(AppearanceTextures.ToImage(solid.Texture));
         _baseMaterial ??= new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/held_item_lit.gdshader") };
-        _glowMaterial ??= new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/held_item_glow.gdshader") };
+        _glowMaterial ??= new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/held_item_glow.gdshader"), RenderPriority = (int)Material.RenderPriorityMax - 1 }; // between HandsDarkness's two parts
         var glow = (ShaderMaterial)_glowMaterial.Duplicate();
         glow.SetShaderParameter("picture", texture);
         glow.SetShaderParameter("view_fov", Fov);

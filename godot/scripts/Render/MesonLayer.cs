@@ -15,7 +15,7 @@ public partial class MesonLayer : Node3D
 {
     private const float Lift = 0.03f;
     // D289: drawn over the third-person sight shade (FovShadow, a step below): the dark stays, the walls show through it
-    public const int Priority = (int)Material.RenderPriorityMax;
+    public const int Priority = (int)Material.RenderPriorityMax - 3; // under HandsDarkness
     private MeshInstance3D _wallFaces, _wallEdges, _floorFaces, _floorEdges;
     private MesonCell[] _drawn;
     private (int X, int Y, int Z) _at;
