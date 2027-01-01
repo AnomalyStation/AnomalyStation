@@ -101,8 +101,8 @@ public partial class datum_computer_file_program_budgetorders : datum_computer_f
                 Dm.kv("cost", P.get_cost()),
                 Dm.kv("id", Dm.text("[]", pack)),
                 Dm.kv("desc", Dm.truthy(P.desc) ? P.desc : P.name), // If there is a description, use it. Otherwise use the pack's name.
-                Dm.kv("first_item_icon", first_item == null ? null : Dm.text("[]", Dm.initial(first_item, "icon"))),
-                Dm.kv("first_item_icon_state", first_item == null ? null : Dm.initial(first_item, "icon_state")),
+                Dm.kv("first_item_icon", first_item == null ? null : Dm.text("[]", Dm.initial(first_item, (atom p) => p.icon))),
+                Dm.kv("first_item_icon_state", first_item == null ? null : Dm.initial(first_item, (atom p) => p.icon_state)),
                 Dm.kv("goody", Dm.bitand(P.order_flags, ORDER_GOODY)),
                 Dm.kv("access", P.access),
                 Dm.kv("contains", P.get_contents_ui_data()))));

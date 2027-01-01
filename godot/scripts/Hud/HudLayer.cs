@@ -511,7 +511,7 @@ void fragment() {
             bottomToTop.Add(new HudDrawn(TabInventory.SpriteId, _spriteAt, _spriteShown.Image, _spriteShown.OriginX, _spriteShown.OriginY));
         foreach (Item item in _order)
         {
-            if (!item.Container.Visible || !item.HasSpec && ActionSlotOf(item) == 0 || item.Hidden || !LiveHud.Shown(RoleNow(item), CursorMode, Dock != null) && RoleNow(item) != LiveHudRole.WornSlot)
+            if (!item.Container.Visible || !item.HasSpec && ActionSlotOf(item) == 0 || item.Hidden || !LiveHud.Shown(RoleNow(item), CursorMode, BodyDock != null) && RoleNow(item) != LiveHudRole.WornSlot)
                 continue;
             if (RoleNow(item) == LiveHudRole.WornSlot) // slice 4A: the panel's cell is tg's slot for clicks, drags and its tooltip (DV789: or the worn block's)
             {
@@ -530,8 +530,8 @@ void fragment() {
                 if (item.Cell < _chips.Count) // slice D: the whole chip is tg's alert
                     bottomToTop.Add(LiveHud.AlertDrawn(item.Entry.Id, _chips[item.Cell]));
             }
-            else if (RoleNow(item) == LiveHudRole.CombatToggle && Dock != null) // DV782: the toggle's whole cell in the Status row
-                bottomToTop.Add(new HudDrawn(item.Entry.Id, Dock.Combat, null, 0, 0));
+            else if (RoleNow(item) == LiveHudRole.CombatToggle && BodyDock != null) // DV782: the toggle's whole cell in the Status row
+                bottomToTop.Add(new HudDrawn(item.Entry.Id, BodyDock.Combat, null, 0, 0));
             else if (IsHand(RoleNow(item)))
             {
                 // slice C: the drawn box is tg's hand box for clicks and drags, the held item's own pixels in its picture square the item's
@@ -827,6 +827,11 @@ void fragment() {
         _floorSquare = floorSquare;
         _dollShown = doll;
         _humanHud = human;
+        if (!human) // the bar places a body's vitals and key buttons; another HUD's entries keep tg's places
+        {
+            _dockVitals.Clear();
+            _dockKeys.Clear();
+        }
         _alienHud = alien && !human;
         (_left, _right) = (left, right);
         ActiveHand = active?.Entry.HandIndex ?? 0;
@@ -845,7 +850,7 @@ void fragment() {
             ActionStrip bar = ActionsMenu.TopBar(metrics, _options.Hud.ActionBar, map);
             (_actionRow, ActionPager) = (bar.Slots ?? Array.Empty<HudRect>(), bar.Pager);
         }
-        _layout = Dock?.Vitals ?? LiveHud.Layout(metrics, human); // DV785: the docked Status row
+        _layout = BodyDock?.Vitals ?? LiveHud.Layout(ViewMetrics(metrics), human); // DV785: the docked Status row
         // slice D: on the human HUD tg's alerts are chips by the vitals, in tg's order, and with the full stack slice E's status chips (hunger,
         // stamina, internals, suit cell, any other entry of tg's right status column, sleep) follow them while tg draws them
         foreach (Item item in _order)
@@ -1622,20 +1627,20 @@ void fragment() {
             fullscreen = false;
             return HudFrame.KeyPicture(key.Place, key.Art, width, height, originX, originY);
         }
-        if (Dock != null && LiveHud.QuarterButton(RoleNow(item)))
+        if (BodyDock != null && LiveHud.QuarterButton(RoleNow(item)))
         {
             fullscreen = false;
-            return ScreenLoc.FitIcon(Dock.UtilitySquare(RoleNow(item)), width, height, originX, originY);
+            return ScreenLoc.FitIcon(BodyDock.UtilitySquare(RoleNow(item)), width, height, originX, originY);
         }
-        if (RoleNow(item) == LiveHudRole.ZoneSelector && Dock != null) // DV793: tg's zone selector against the bar, its icon pixels kept for the pick
+        if (RoleNow(item) == LiveHudRole.ZoneSelector && BodyDock != null) // DV793: tg's zone selector against the bar, its icon pixels kept for the pick
         {
             fullscreen = false;
-            return ScreenLoc.FitIcon(Dock.ZoneSelector, width, height, originX, originY);
+            return ScreenLoc.FitIcon(BodyDock.ZoneSelector, width, height, originX, originY);
         }
-        if (RoleNow(item) == LiveHudRole.CombatToggle && Dock != null) // DV782: tg's combat toggle a cell at the docked Status row's end
+        if (RoleNow(item) == LiveHudRole.CombatToggle && BodyDock != null) // DV782: tg's combat toggle a cell at the docked Status row's end
         {
             fullscreen = false;
-            return ScreenLoc.FitIcon(Dock.Combat, width, height, originX, originY);
+            return ScreenLoc.FitIcon(BodyDock.Combat, width, height, originX, originY);
         }
         // DV786: docked, what tg anchors to the screen stands on the view (its own corner of it), placed on the view's width and moved to it
         HudMetrics view = ViewMetrics(metrics);
@@ -1759,7 +1764,7 @@ void fragment() {
         // slice E: an entry drawn as a chip draws nothing while it has none (tg fading its hunger bar out: the chip follows the fade's target)
         // slice 4A: a worn slot only in its cell of the character panel (none without the panel, or for a slot the panel does not show)
         // DV789: the worn block's slots in first person too
-        item.Container.Visible = (LiveHud.Shown(RoleNow(item), CursorMode, Dock != null) || RoleNow(item) == LiveHudRole.WornSlot) && !(RoleNow(item) == LiveHudRole.Alert && item.Cell >= _chips.Count)
+        item.Container.Visible = (LiveHud.Shown(RoleNow(item), CursorMode, BodyDock != null) || RoleNow(item) == LiveHudRole.WornSlot) && !(RoleNow(item) == LiveHudRole.Alert && item.Cell >= _chips.Count)
             && !(RoleNow(item) == LiveHudRole.WornSlot && WornRect(item).Width <= 0f);
         if (!item.Container.Visible)
             return;
