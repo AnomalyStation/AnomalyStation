@@ -79,7 +79,8 @@ public partial class datum_station_alert : datum
                     Dm.kv("name", get_area_name(alert_details[1] as atom, TRUE)),
                     Dm.kv("cameras", Dm.truthy(camera_view) ? Dm.length(alert_details[2]) : null),
                     Dm.kv("sources", Dm.truthy(camera_view) ? Dm.length(alert_details[3]) : null),
-                    Dm.kv("ref", Dm.truthy(camera_view) ? REF(alert) : null))));
+                    // tg: REF(alert). An alert is the name of its area, and the port has no refs of texts (DmRefs), so the name goes out, plain as json_encode sends every text.
+                    Dm.kv("ref", Dm.truthy(camera_view) ? format_text(alert) : null))));
             }
             Dm.append(ref data_alarms, Dm.list(alarm_category));
             Dm.remove(ref nominal_types, alarm_type);
@@ -116,7 +117,15 @@ public partial class datum_station_alert : datum
             foreach (object alarm_type in Dm.each(alarms))
                 Dm.append(ref alerts, alarms[alarm_type]);
 
-            object our_alert = locate_ref_in(@params["alert"], alerts);
+            // tg: locate(params["alert"]) in alerts; the port gets the plain name, see ui_data
+            object our_alert = null;
+            foreach (object alert in Dm.each(alerts))
+            {
+                if (!Dm.eq(format_text(alert), @params["alert"]))
+                    continue;
+                our_alert = alert;
+                break;
+            }
             if (!Dm.truthy(length(our_alert)))
                 return null;
             DmList chosen_alert = alerts[our_alert] as DmList;

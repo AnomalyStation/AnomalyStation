@@ -471,7 +471,6 @@ public static class SecurityRecords
         const string DetailsKey = "input:crimeDetails";
         const string FineKey = "crimeFine";
         string crimeName = c.UseState(NameKey, "");
-        string crimeDetails = c.UseState(DetailsKey, "");
         double crimeFine = c.UseState(FineKey, 0.0);
         bool crimeFineIsValid = c.UseState(FineKey + ":valid", true);
 
@@ -493,7 +492,7 @@ public static class SecurityRecords
         {
             if (string.IsNullOrEmpty(crimeName) || !crimeFineIsValid)
                 return;
-            c.Act("add_crime", ("crew_ref", crew_ref), ("details", crimeDetails), ("fine", crimeFine), ("name", crimeName));
+            c.Act("add_crime", ("crew_ref", crew_ref), ("details", c.Local.Get(DetailsKey, "")), ("fine", crimeFine), ("name", crimeName));
             Reset();
         }
 
@@ -559,6 +558,9 @@ public static class SecurityRecords
         string header = c.UseState(HeaderKey, "");
         string description = c.UseState(DescriptionKey, "");
 
+        // typing draws nothing again, so what is typed is read when a button is pressed; the three above are as old as the last redraw
+        string Typed(string key, string initial = "") => c.Local.Get(key, initial);
+
         /** Close everything and reset to blank. */
         void Reset()
         {
@@ -572,16 +574,16 @@ public static class SecurityRecords
         /** Prints the record and resets. */
         void PrintSheet()
         {
-            c.Act("print_record", ("alias", alias), ("crew_ref", crew_ref), ("desc", description), ("head", header), ("type", printType));
+            c.Act("print_record", ("alias", Typed(AliasKey, name)), ("crew_ref", crew_ref), ("desc", Typed(DescriptionKey)), ("head", Typed(HeaderKey)), ("type", printType));
             Reset();
         }
 
         /** If they have the fields defaulted to a specific type, change the message */
         void SwapTabs(string tab)
         {
-            if (description == DefaultPrintDescription(name, printType))
+            if (Typed(DescriptionKey) == DefaultPrintDescription(name, printType))
                 c.SetState(DescriptionKey, DefaultPrintDescription(name, tab));
-            if (header == DefaultPrintHeader(printType))
+            if (Typed(HeaderKey) == DefaultPrintHeader(printType))
                 c.SetState(HeaderKey, DefaultPrintHeader(tab));
             c.SetState(TypeKey, tab);
         }
