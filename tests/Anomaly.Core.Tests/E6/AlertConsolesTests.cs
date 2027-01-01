@@ -93,6 +93,7 @@ public class AlertConsolesTests
         obj_machinery_computer_atmos_alert_station_only atmos = null;
         obj_machinery_modular_computer_preset_engineering engineering = null;
         datum_computer_file_program_alarm_monitor canary = null;
+        datum_station_alert withCameras = null;
         obj_machinery_airalarm alarm = null;
         r.In(() =>
         {
@@ -105,6 +106,7 @@ public class AlertConsolesTests
             engineering = Dm.@new<obj_machinery_modular_computer_preset_engineering>(locate(5, 8, 1));
             canary = Dm.each<datum_computer_file_program_alarm_monitor>(engineering.cpu.stored_files).Single();
             alarm = Dm.@new<obj_machinery_airalarm>(locate(8, 8, 1));
+            withCameras = Dm.@new<datum_station_alert>(station, Dm.list(ALARM_ATMOS), Dm.named("camera_view", TRUE)); // as an AI has it
         });
         r.Step(Second);
         r.In(() =>
@@ -135,6 +137,11 @@ public class AlertConsolesTests
             DmList alert = Assert.Single(Dm.each<DmList>(first["alerts"]));
             Assert.Equal(areaName, Dm.str(alert["name"]));
             Assert.Null(alert["cameras"]); // no camera view on a console
+            // an AI's list opens too, and every alert has something to call it by
+            var seen = (DmList)Waiting.NoSleep(withCameras.ui_data(null));
+            DmList seenAlert = Assert.Single(Dm.each<DmList>(Dm.each<DmList>(seen["alarms"]).First()["alerts"]));
+            Assert.Equal(areaName, Dm.str(seenAlert["name"]));
+            Assert.Equal(areaName, Dm.str(seenAlert["ref"]));
             Assert.Equal(new[] { "Fire", "Power" }, Dm.each<DmList>(data["alarms"]).Skip(1).Select(c => Dm.str(c["name"])));
             Assert.Contains("alert:2", States(Waiting.NoSleep(station.update_overlays())));
             // the atmospheric alert console: a priority alarm at its next process
