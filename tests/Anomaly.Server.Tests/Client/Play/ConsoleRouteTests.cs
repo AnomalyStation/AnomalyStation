@@ -162,6 +162,7 @@ public class ConsoleRouteTests
             ["DEV"] = "1", ["HEAVY"] = "2", ["LIGHT"] = "3", ["FLASH"] = "0", ["FLAME"] = "3", ["POWER"] = "1000000", ["TILES"] = "1.5",
             ["KEY"] = "bob", ["DURATION"] = "perm", ["IP"] = "10.0.0.1", ["ID"] = "1", ["TEXT"] = "hi", ["MESSAGE"] = "hi", ["JSON"] = "{}", ["COLOURS"] = "#c02020#2040c0",
             ["ACCEL"] = "4", ["DECEL"] = "3", ["BACK"] = "0.3", ["STRAFE"] = "0.1", ["PLATFORM"] = "2", ["QUALITY"] = "5", ["AFFIX"] = "cosmetic_suffixes", ["UPLINKITEM"] = "/datum/uplink_item/dangerous/sword", ["ACTION"] = "/datum/action/minimap",
+            ["TURN"] = "2.5", ["LENGTH"] = "1", ["RADIUS"] = "0.4",
         };
         foreach (ConsoleCommandInfo c in ConsoleCatalog.Commands.Where(c => c.Route != ConsoleRoute.Client && c.Verb != "dev-help"))
         {

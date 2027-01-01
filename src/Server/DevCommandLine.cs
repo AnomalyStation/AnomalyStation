@@ -276,6 +276,9 @@ public enum DevVerb : byte
     /// <summary>The owner (2026-11-03, DV263): <c>movefeel ACCEL DECEL BACK STRAFE</c>, the walking capsules' speed ramp and slower directions (<c>Ranges</c>).</summary>
     MoveFeel,
 
+    /// <summary>DV1769: <c>golfcart on|off TURN LENGTH RADIUS BACK</c>, how golf carts drive (<c>Ranges</c>, lengths in tiles; Mode "on": freely, "off": tg's steps).</summary>
+    GolfCart,
+
     /// <summary>D315 (the owner, 2026-11-03): <c>minimapmobs on|off</c>, the dev menu's trackers: the living mobs of the requester's level on
     /// its minimap (a session's view, nothing in the world).</summary>
     MinimapMobs,
@@ -479,6 +482,7 @@ public static class DevCommandLine
         + "  clean [RADIUS] | clean X Y Z [RADIUS]    wash puddles, piles, pools and decals within RADIUS (0 to 255, default 3); clean all [Z]: a whole level; clean stop\n"
         + "  footstride run|walk TILES                the tiles walked per footstep stride, a step every two (above 0, at most 4)\n"
         + "  movefeel ACCEL DECEL BACK STRAFE         ticks to full speed and to a stop (0 to 40), the speed lost going back and sideways (0 to 0.9); 0 0 0 0 is tg's\n"
+        + "  golfcart on|off [TURN LENGTH RADIUS BACK] golf carts drive freely (off: tg's steps); in tiles the front's turning circle, the bed's distance and both ends' radius; the share of the speed backward\n"
         + "  minimapmobs on|off                       the living mobs of your level on your minimap (players green, the rest red)\n"
         + "  autorespawn on|off [SECONDS]             every dead player respawns after SECONDS (default 10) as a new crew member at a spawn point\n"
         + "  speed WHO F                              WHO's own speed times F over the speed scale (above 0, at most " + ServerConfig.MaxMoveSpeedScale.ToString(CultureInfo.InvariantCulture) + ")\n"
@@ -1331,6 +1335,20 @@ public static class DevCommandLine
                 command = new DevCommand(verb, Ranges: new[] { (float)accel, decel, back, strafe });
                 return true;
             }
+            case DevVerb.GolfCart:
+            {
+                if (w.Length is not (2 or 6) || w[1] is not ("on" or "off")) return Fail("usage: golfcart on|off [TURN LENGTH RADIUS BACK]", out error);
+                float[] numbers = null;
+                if (w.Length == 6)
+                {
+                    numbers = new float[4];
+                    for (int i = 0; i < numbers.Length; i++)
+                        if (!TryNumber(w[i + 2], out numbers[i])) return Fail($"\"{w[i + 2]}\" is not a number", out error);
+                    if (!new CartDrive(true, numbers[0], numbers[1], numbers[2], numbers[3]).IsValid) return Fail(CartDrive.Limits, out error);
+                }
+                command = new DevCommand(verb, Mode: w[1], Ranges: numbers);
+                return true;
+            }
             case DevVerb.Footstride:
             {
                 if (w.Length != 3 || w[1] is not ("run" or "walk")) return Fail("usage: footstride run|walk TILES", out error);
@@ -1483,6 +1501,7 @@ public static class DevCommandLine
             case "projspeed": verb = DevVerb.ProjectileSpeed; return true;
             case "footstride": verb = DevVerb.Footstride; return true;
             case "movefeel": verb = DevVerb.MoveFeel; return true;
+            case "golfcart": verb = DevVerb.GolfCart; return true;
             case "minimapmobs": verb = DevVerb.MinimapMobs; return true;
             case "modelsreload": verb = DevVerb.ModelsReload; return true;
             case "autorespawn": verb = DevVerb.AutoRespawn; return true;

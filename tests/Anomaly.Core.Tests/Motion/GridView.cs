@@ -26,6 +26,19 @@ internal sealed class GridView : ICollisionView
     /// <summary>The standing capsules (a test edits the list; ids are what GatherCapsules sorts by).</summary>
     public List<CapsuleObstacle> Capsules { get; } = new();
 
+    /// <summary>DV1769: vehicles with a trailing end, each by its front and its bed.</summary>
+    public List<(CapsuleObstacle Front, CapsuleObstacle Bed)> Rods { get; } = new();
+
+    /// <summary>DV1769: the tiles on which a mob without a capsule stands, by the mob's id.</summary>
+    public SortedDictionary<long, (int X, int Y)> Bodies { get; } = new();
+
+    public void GatherBodies(int x, int y, int z, int range, List<CapsuleObstacle> into)
+    {
+        foreach ((long id, (int tx, int ty)) in Bodies)
+            if (z == 1)
+                TrailerMotion.GatherBody(id, tx, ty, x, y, range, into);
+    }
+
     public int IsSolidCalls { get; private set; }
 
     public GridView Solid(int x, int y)
@@ -121,6 +134,8 @@ internal sealed class GridView : ICollisionView
             if (Math.Abs(c.X - x) <= range && Math.Abs(c.Y - y) <= range)
                 into.Add(c);
         }
+        foreach ((CapsuleObstacle front, CapsuleObstacle bed) in Rods)
+            TrailerMotion.GatherRod((front.Id, front.X, front.Y, 1), (bed.Id, bed.X, bed.Y, 1), front.Radius, x, y, z, range, into);
     }
 
     /// <summary>Whether the capsule's square (half-side r subunits) overlaps the interior of a solid tile.</summary>

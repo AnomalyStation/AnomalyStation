@@ -25,6 +25,9 @@ public static partial class LocomotionSeam
         internal readonly SortedDictionary<long, GhostCapsule> Ghosts = new(); // DV68: the ghosts' free flight
         internal readonly SortedDictionary<long, MechCapsule> Mechs = new(); // DV358: the exosuits' walk
         internal readonly SortedDictionary<long, RideCapsule> Rides = new(); // DV1719: the ridden vehicles' places
+        // DV1769: how golf carts drive (the dev command golfcart), and the places of those with a bed by the bed's id
+        internal CartDrive Cart = CartDrive.Default;
+        internal readonly SortedDictionary<long, RideCapsule> Beds = new();
         internal readonly SortedDictionary<long, EyeCapsule> Eyes = new(); // DV423: the AI eyes' free flight
         // DV357: the wind of SSair's last finished pass over high_pressure_delta (WindKey: its direction and pressure difference),
         // the pass in progress, and the passes finished
@@ -50,6 +53,15 @@ public static partial class LocomotionSeam
                 h.Add((int)Feel.DecelTicks);
                 h.Add(Feel.BackSlow);
                 h.Add(Feel.StrafeSlow);
+            }
+            if (Cart != CartDrive.Default)
+            {
+                h.Add(0x43415254); // "CART": hashed only when set, as the scale
+                h.Add(Cart.Free);
+                h.Add(Cart.Turn);
+                h.Add(Cart.Length);
+                h.Add(Cart.Radius);
+                h.Add(Cart.Back);
             }
             if (RunStride != DefaultStride || WalkStride != DefaultStride)
             {
@@ -329,6 +341,14 @@ public static partial class LocomotionSeam
 
         public TileEdges EdgesOf(int x, int y, int z) => LocomotionSeam.FacesOf(_world, x, y, z);
 
+        public int StairShift(int x, int y, int z, byte dir) => LocomotionSeam.StairShift(_world, x, y, z, dir);
+
+        public void GatherBodies(int x, int y, int z, int range, List<CapsuleObstacle> into)
+        {
+            foreach (mob_living body in TileBodies(_world, _seam, x, y, z, range))
+                TrailerMotion.GatherBody(body.dm_id, (int)body.x, (int)body.y, x, y, range, into);
+        }
+
         public void GatherCapsules(int x, int y, int z, int range, long exclude, List<CapsuleObstacle> into)
         {
             ArgumentNullException.ThrowIfNull(into);
@@ -346,7 +366,7 @@ public static partial class LocomotionSeam
                 if (c.Mob.buckled is mob)
                     continue;
                 // DV1719: a ridden vehicle's capsule place stands for its riders too
-                if (c.Mob.buckled is obj_vehicle_ridden ridden && _seam.Rides.ContainsKey(ridden.dm_id))
+                if (RidesFree(c.Mob.buckled) && (_seam.Rides.ContainsKey(c.Mob.buckled.dm_id) || _seam.Beds.ContainsKey(c.Mob.buckled.dm_id)))
                     continue;
                 if (Math.Abs(c.State.X - x) > range || Math.Abs(c.State.Y - y) > range)
                     continue;
@@ -362,7 +382,15 @@ public static partial class LocomotionSeam
             }
             foreach (RideCapsule r in _seam.Rides.Values) // DV1719: the ridden vehicles, in dm_id order after the exosuits
             {
-                if (r.Id == exclude || ReferenceEquals(r.Vehicle, ownRide) || r.State.Z != z || r.Vehicle.gc_destroyed != null || r.Vehicle.dm_loc_raw is not turf)
+                if (r.Id == exclude || ReferenceEquals(r.Vehicle, ownRide) || r.Vehicle.gc_destroyed != null || r.Vehicle.dm_loc_raw is not turf)
+                    continue;
+                if (r.Bed != null)
+                {
+                    if (_seam.Cart.Free && !ReferenceEquals(r.Bed.Rear, ownRide)) // DV1769; a cart that steps from tile to tile makes its tiles solid instead
+                        GatherCart(_seam, r, x, y, z, range, into);
+                    continue;
+                }
+                if (r.State.Z != z)
                     continue;
                 if (Math.Abs(r.State.X - x) > range || Math.Abs(r.State.Y - y) > range)
                     continue;

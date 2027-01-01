@@ -1,6 +1,7 @@
 using Anomaly.Core.Motion;
 using Anomaly.Protocol;
 using Anomaly.Client.Shared.Icons;
+using Anomaly.Client.Shared.World;
 
 namespace Anomaly.Client.Shared;
 
@@ -202,16 +203,20 @@ public sealed class PoseSource : IPoseSource
             track.Pose = Carry(entity, track, track.Pose);
         // DEVIATION(DV1719): the own ridden vehicle's place is its rider's capsule: it is drawn where the own prediction is, not at the server's place a
         // round trip behind
-        if (track.Has && IsFreeRide(entity) && OwnRides(entity.Id))
+        if (track.Has && IsFreeRide(entity) && OwnDrives(entity))
         {
             (float ox, float oy, _) = _own.RenderPosition();
             track.Pose = track.Pose with { X = ox, Y = oy };
         }
+        // DEVIATION(DV1769): and the bed of the golf cart it drives where its rod has it then
+        else if (track.Has && IsCartHalf(entity) && _replica.TryGet(entity.State.Mount, out ReplicaEntity cart) && IsFreeRide(cart) && OwnDrives(cart)
+            && _own.RenderTrailer() is (float bedX, float bedY))
+            track.Pose = track.Pose with { X = bedX, Y = bedY };
         // DEVIATION(DV573): a mob buckled to an object is drawn where that object is drawn (a dragged bed and its patient, a wheelchair and its
         // rider move as one; the mob's own glide and the object's differ), the own one too, so the own eye rides with the seat
         // DEVIATION(DV890): a mob riding a mob (a carried body, a piggyback rider) is drawn where its carrier is drawn
         track.MountId = 0;
-        if (track.Has && MountOf(entity) is ReplicaEntity mount && !(entity.IsOwn && IsFreeRide(mount) && OwnRides(mount.Id))
+        if (track.Has && MountOf(entity) is ReplicaEntity mount && !(entity.IsOwn && IsFreeRide(mount) && OwnDrives(mount))
             && TryGetPose(mount, out RenderPose carrier) && carrier.Z == track.Pose.Z)
         {
             track.Pose = track.Pose with { X = carrier.X, Y = carrier.Y };
@@ -239,9 +244,6 @@ public sealed class PoseSource : IPoseSource
         => entity != null && _tracks.TryGetValue(entity.Id, out Track track) && track.Frame == _frame && track.MountId != 0
             && _replica.TryGet(track.MountId, out ReplicaEntity mount) ? mount : null;
 
-    // What a mob is buckled to by the server's word (its mount while its posture says buckled: version 103 a mob, 116 an object too), when the
-    // replica has it and it is not buckled itself (no loop of two riders)
-    // DV1719: a ridden vehicle that drives freely (its place comes with it; the golf cart keeps tg's steps and has none)
     /// <summary>A ridden vehicle that moves off the tile grid (DV1719): it has a continuous place of its own.</summary>
     public static bool IsFreeRide(ReplicaEntity entity) => entity.HasPos && entity.TypePath?.StartsWith("/obj/vehicle/ridden", StringComparison.Ordinal) == true;
 
@@ -250,6 +252,13 @@ public sealed class PoseSource : IPoseSource
         => _own != null && _own.Active && !_own.TileDriven && _replica.TryGet(_replica.OwnEntity, out ReplicaEntity own)
             && PostureBits.IsBuckled(own.State.Posture) && RiderPose.MountId(own.State) == id;
 
+    // Whether the own prediction is where the ridden vehicle is: the own body rides it; a golf cart (DV1769) also has to be driven freely by it.
+    private bool OwnDrives(ReplicaEntity ride) => OwnRides(ride.Id) && (!IsCartHalf(ride) || _own.DrivesTrailer);
+
+    private static bool IsCartHalf(ReplicaEntity entity) => entity.HasPos && (GolfCart.IsFront(entity.TypePath) || GolfCart.IsBed(entity.TypePath));
+
+    // What a mob is buckled to by the server's word (its mount while its posture says buckled: version 103 a mob, 116 an object too), when the
+    // replica has it and it is not buckled itself (no loop of two riders)
     private ReplicaEntity MountOf(ReplicaEntity rider)
     {
         long id = RiderPose.MountId(rider.State);
@@ -264,6 +273,8 @@ public sealed class PoseSource : IPoseSource
         long id = s.Mount;
         if (id == 0 || id == thing.Id || PostureBits.IsBuckled(s.Posture) || thing.Id == _pushedOff && PullTarget == 0)
             return null;
+        if (IsCartHalf(thing))
+            return null; // DV1769: the server moves both halves of a pulled cart in one line; a bed's mount is its cart
         return _replica.TryGet(id, out ReplicaEntity puller) && !puller.IsVisual
             && (puller.State.Mount != thing.Id || PostureBits.IsBuckled(puller.State.Posture)) ? puller : null;
     }

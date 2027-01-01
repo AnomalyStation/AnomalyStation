@@ -23,6 +23,7 @@ public static partial class LocomotionSeam
         Seam seam = Seam.Of(world);
         RunGhosts(world, seam);
         RunMechs(world, seam);
+        LineUpCarts(world, seam); // DV1769
         if (seam.Capsules.Count == 0)
             return;
         var ids = new List<long>(seam.Capsules.Keys); // a step may register or unregister mobs
@@ -235,13 +236,15 @@ public static partial class LocomotionSeam
             MotionInput stepFrame = c.Framed && !CanFace(mob, wishDir) && ride == null ? frame with { Yaw = c.State.Yaw } : frame;
             // DV534: a step that starts with a handhold in reach may leave it behind: tg's push off (Moved's newtonian_move) follows it
             bool heldAtStart = weightless && canMove && wishDir != MotionDir.None && Waiting.NoSleep(mob.get_spacemove_backup(0, FALSE)) != null;
+            if (ride?.Bed != null)
+                c.State.Yaw = ride.State.Yaw; // DV1769: a cart's driver steps with the cart's heading
             MotionState before = c.State;
             c.Pushed = false;
             MotionStep.Step(ref c.State, in stepFrame, in parameters, seam.View, events, c.Id);
             int dx = c.State.X - fromX, dy = c.State.Y - fromY;
             float? inertiaAngle = dx == 0 && dy == 0 ? null : (float)((Math.Atan2(dx, dy) * 180 / Math.PI + 360) % 360);
             await ApplyEvents(world, seam, c, events, parameters, inertiaAngle);
-            if (ride != null && canMove && wishDir != MotionDir.None && !QDELETED(mob) && DrivenRide(seam, mob) == ride)
+            if (ride is { Bed: null } && canMove && wishDir != MotionDir.None && !QDELETED(mob) && DrivenRide(seam, mob) == ride)
                 await RideFace(ride, dx, dy);
             // DEVIATION(DV535): a press that pushed (PushAM) freed the tile within this step: the step is taken again through it, so the
             // press costs no time (the predictor takes it again on its guess of the push)
@@ -269,6 +272,12 @@ public static partial class LocomotionSeam
             {
                 SyncPosture(c);
                 Follow(c); // the invariant: the centre's tile (a slide's target while sliding) is loc
+                if (ride?.Bed != null && ride.DriverId == c.Id && DrivenRide(seam, mob) == ride && !FlightSeam.Of(world).IsFlying(mob))
+                {
+                    await DriveCart(seam, ride, c);
+                    if (QDELETED(mob))
+                        return;
+                }
                 c.NextParams = NextParamsOf(c, c.Scaled(seam.SpeedScale), gateRefused: wishDir != MotionDir.None && !canMove);
             }
         }
@@ -324,7 +333,15 @@ public static partial class LocomotionSeam
                     {
                         moving = false;
                         if (StandsOn(mob, e.FromX, e.FromY, z))
-                            MotionStep.ClampToTile(ref c.State, e.FromX, e.FromY, parameters.Radius);
+                        {
+                            if (ride?.Bed != null && (ride.State.TileX, ride.State.TileY) == (e.FromX, e.FromY))
+                            {
+                                (c.State.X, c.State.Y, c.State.Yaw) = (ride.State.X, ride.State.Y, ride.State.Yaw); // DV1769: back to where the whole cart fitted
+                                c.State.Stop();
+                            }
+                            else
+                                MotionStep.ClampToTile(ref c.State, e.FromX, e.FromY, parameters.Radius);
+                        }
                     }
                     break;
                 }
@@ -340,37 +357,53 @@ public static partial class LocomotionSeam
                         moving = false; // the face was not blocked after all (a stale grid): the capsule follows loc
                     break;
                 }
-                case MotionEventKind.Contact:
+                case MotionEventKind.BedPressing:
                 {
-                    if (seam.Rides.TryGetValue(e.OtherId, out RideCapsule hit) && !QDELETED(hit.Vehicle))
+                    // DV1769: tg's pre_move of a cart backing up asks the tile behind its bed for room (golfcart.dm:381), which bumps what is in it
+                    if (ride?.Bed is { } backing && !QDELETED(backing.Rear) && locate(e.ToX, e.ToY, backing.Rear.z) is turf behind)
+                        await behind.Enter(backing.Rear, backing.Rear.loc);
+                    break;
+                }
+                case MotionEventKind.Contact:
+                case MotionEventKind.BedContact:
+                {
+                    // what of the ride touched it: the vehicle, or a golf cart's bed (DV1769)
+                    atom_movable driven = e.Kind == MotionEventKind.BedContact ? ride?.Bed?.Rear : ride?.Vehicle;
+                    if (ride != null && (driven == null || QDELETED(driven)))
+                        break;
+                    RideCapsule hit = seam.Rides.GetValueOrDefault(e.OtherId) ?? seam.Beds.GetValueOrDefault(e.OtherId);
+                    atom_movable met = hit == null ? null : hit.Id == e.OtherId ? hit.Vehicle : hit.Bed.Rear;
+                    if (met != null && !QDELETED(met))
                     {
                         // DV1719: a ridden vehicle's place is an obstacle, not a solid tile: walking into it is tg's Bump of it (living/Bump pushes it,
                         // PushAM), driving into it the vehicle's Bump; once a move delay, as a press into a solid tile is
-                        if (c.ContactReady.TryGetValue(hit.Id, out long hitReady) && world.Tick < hitReady)
+                        if (c.ContactReady.TryGetValue(e.OtherId, out long hitReady) && world.Tick < hitReady)
                             break;
-                        c.ContactReady[hit.Id] = world.Tick + parameters.MoveDelayTicks;
+                        c.ContactReady[e.OtherId] = world.Tick + parameters.MoveDelayTicks;
                         if (ride != null)
-                            await ride.Vehicle.Bump(hit.Vehicle);
+                            await driven.Bump(met);
                         else
                         {
                             // the push's own step after the pushed thing (PushAM) is the capsule's to walk, as after a press (DV535): its
                             // centre may already be on the vehicle's tile, and tg's step would put it onto the vehicle's new one
                             c.Bridging = true;
-                            try { await mob.Bump(hit.Vehicle); }
+                            try { await mob.Bump(met); }
                             finally { c.Bridging = false; }
                         }
                         break;
                     }
-                    if (!seam.Capsules.TryGetValue(e.OtherId, out Capsule other) || QDELETED(other.Mob))
-                        break;
+                    mob_living other = ride?.Bed != null ? TouchedBody(world, seam, ride, e.Kind == MotionEventKind.BedContact, e.OtherId)
+                        : seam.Capsules.GetValueOrDefault(e.OtherId)?.Mob;
+                    if (other == null || QDELETED(other) || ride?.Bed != null && Dm.truthy(other.throwing))
+                        break; // (DV1769: who a hotrod has sent flying stays in its way, or it would overtake them, but is not hit again before they land)
                     long tick = world.Tick;
-                    if (c.ContactReady.TryGetValue(other.Id, out long ready) && tick < ready)
+                    if (c.ContactReady.TryGetValue(e.OtherId, out long ready) && tick < ready)
                         break;
-                    c.ContactReady[other.Id] = tick + parameters.MoveDelayTicks;
+                    c.ContactReady[e.OtherId] = tick + parameters.MoveDelayTicks;
                     if (ride != null)
-                        await ride.Vehicle.Bump(other.Mob); // tg's dense vehicle meets the body in its way
+                        await driven.Bump(other); // tg's dense vehicle meets the body in its way
                     else
-                        mob.capsule_mob_bump(other.Mob);
+                        mob.capsule_mob_bump(other);
                     break;
                 }
             }
@@ -659,6 +692,8 @@ public static partial class LocomotionSeam
         }
         if (World.CurrentOrNull is World flightWorld && FlightSeam.Of(flightWorld).IsFlying(mob))
             return; // DV416: the flight seam places it (PlaceInFlight)
+        if (World.CurrentOrNull is World cartWorld && BedUnder(Seam.Of(cartWorld), mob) != null)
+            return; // DV1769: a passenger on a freely driven cart's bed is placed with the bed (FollowCart)
         (int tx, int ty, int tz) = c.Tile;
         int x = (int)here.x;
         int y = (int)here.y;

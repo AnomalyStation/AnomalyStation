@@ -1115,7 +1115,7 @@ public sealed partial class Replicator : IReplicator
 
         // The cells: a dense non-mob movable (solidity), a dense ON_BORDER_1 one (a face) or an opaque atom (light) that moved,
         // toggled or turned changes the cells it leaves and enters.
-        int cellKey = CellKeyOf(movable, s.IsMob);
+        int cellKey = CellKeyOf(movable, s.IsMob && !StepsByTile(movable));
         if (cellKey != 0 || s.CellKey != 0)
         {
             if ((mask & Position) != 0 || cellKey != s.CellKey)
@@ -1296,7 +1296,7 @@ public sealed partial class Replicator : IReplicator
                 ? _public.InternTop(movable, false, (ushort)Dm.PASS_MOUSE) : 0,
             FullPileAppearance = movable is obj_effect_decal_cleanable_powder_pile
                 ? _public.InternTop(movable, false, (ushort)Dm.TILE_BOUND) : 0,
-            IsMob = movable is mob or obj_vehicle_sealed_mecha || LocomotionSeam.RidesFree(movable), // an exosuit walks a capsule of its own (DV358), a ridden vehicle has a free place (DV1719)
+            IsMob = movable is mob or obj_vehicle_sealed_mecha || LocomotionSeam.HasRidePlace(movable), // an exosuit walks a capsule of its own (DV358), a ridden vehicle has a free place (DV1719)
             MobListIndex = -1,
             IsVisual = visual,
             VisHost = visHost,
@@ -1340,7 +1340,7 @@ public sealed partial class Replicator : IReplicator
                 s.FlickTick = tick;
             }
         }
-        s.CellKey = CellKeyOf(movable, s.IsMob);
+        s.CellKey = CellKeyOf(movable, s.IsMob && !StepsByTile(movable));
         if (s.CellKey != 0) MarkCell(s.X, s.Y, s.Z);
         s.CellPollIndex = -1;
         if (!s.IsMob && PollsCell(_types[s.Type]))
@@ -1689,6 +1689,9 @@ public sealed partial class Replicator : IReplicator
         _turfTypeIndex.Add(type, index);
         return index;
     }
+
+    // DV1769: a golf cart half while carts keep tg's steps: it makes its tile solid as any dense thing does.
+    private static bool StepsByTile(atom_movable m) => LocomotionSeam.HasRidePlace(m) && !LocomotionSeam.RidesFree(m);
 
     // What an entity adds to its cell's state (the flags, solidity): see Examine.
     private static int CellKeyOf(atom_movable m, bool isMob)

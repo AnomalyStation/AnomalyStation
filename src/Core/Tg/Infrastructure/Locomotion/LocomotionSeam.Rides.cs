@@ -24,6 +24,7 @@ public static partial class LocomotionSeam
         internal MotionState State;
         internal bool Bridging;
         internal long DriverId; // the capsule whose place it is: its driver's, once that capsule sat down where the vehicle is
+        internal BedPlace Bed; // DV1769: a golf cart's second half, null for every other vehicle
 
         // handle_ride's answer: it holds until the riding component's cooldown is over.
         internal bool GateAnswer = true;
@@ -50,6 +51,7 @@ public static partial class LocomotionSeam
             h.Add((int)State.Slide.TicksLeft);
             h.Add(GateAnswer);
             h.Add(DriverId);
+            Bed?.Hash(ref h);
         }
 
         // The tile the place stands for: a slide's target while it slides (tg already moved the vehicle there).
@@ -59,10 +61,18 @@ public static partial class LocomotionSeam
     }
 
     /// <summary>
-    /// Whether <paramref name="thing"/> is a ridden vehicle that drives freely: every <c>/obj/vehicle/ridden</c> but the golf cart, whose bed is a
-    /// second tile behind it (it keeps tg's steps). Such a vehicle does not make its tile solid; its capsule place is the obstacle.
+    /// Whether <paramref name="thing"/> is a ridden vehicle that drives freely: every <c>/obj/vehicle/ridden</c>, a golf cart and its bed while the
+    /// world's carts do (<see cref="CartDrive.Free"/>, DV1769). Such a vehicle does not make its tile solid; its capsule place is the obstacle.
     /// </summary>
-    public static bool RidesFree(object thing) => thing is obj_vehicle_ridden and not obj_vehicle_ridden_golfcart;
+    public static bool RidesFree(object thing) => thing switch
+    {
+        obj_vehicle_ridden_golfcart cart => cart.dm_drives_free,
+        obj_golfcart_rear rear => rear.parent is { dm_drives_free: true },
+        _ => thing is obj_vehicle_ridden,
+    };
+
+    /// <summary>Whether <paramref name="thing"/> is sent with a continuous place: a ridden vehicle, or a golf cart's bed, whichever way the carts drive now.</summary>
+    public static bool HasRidePlace(object thing) => thing is obj_vehicle_ridden or obj_golfcart_rear;
 
     /// <summary>From now on the bridge keeps <paramref name="vehicle"/>'s place and its driver drives it freely (its Initialize).</summary>
     public static void RegisterRide(obj_vehicle_ridden vehicle)
@@ -107,7 +117,7 @@ public static partial class LocomotionSeam
 
     // The ride a capsule mob sits on (as its driver or a passenger), or null.
     internal static RideCapsule RideOf(Seam seam, mob_living mob)
-        => mob.buckled is obj_vehicle_ridden vehicle && seam.Rides.TryGetValue(vehicle.dm_id, out RideCapsule r) && !QDELETED(vehicle) ? r : null;
+        => mob.buckled is obj_vehicle_ridden vehicle && seam.Rides.TryGetValue(vehicle.dm_id, out RideCapsule r) && !QDELETED(vehicle) && (r.Bed == null || seam.Cart.Free) ? r : null;
 
     // The ride this capsule mob drives now: it sits on it, on its turf, as a driver. Null otherwise.
     internal static RideCapsule DrivenRide(Seam seam, mob_living mob)
@@ -144,7 +154,7 @@ public static partial class LocomotionSeam
     private static MotionParams RideParams(RideCapsule r, mob_living driver, MotionParams parameters, bool canMove, float speedScale)
     {
         float delay = RidingOf(r.Vehicle)?.capsule_move_delay(driver) ?? 2f;
-        return parameters with
+        MotionParams ride = parameters with
         {
             TilesPerTick = MotionMath.TilesPerTickFor(delay, speedScale),
             Radius = MotionMath.VehicleRadius,
@@ -154,6 +164,7 @@ public static partial class LocomotionSeam
             IntentMoveDelayTicks = 0,
             Belt = default,
         };
+        return r.Bed == null ? ride : Seam.Of(World.Current).Cart.On(ride);
     }
 
     // tg's step turns the vehicle toward the way it went; here the way it travels, with the facing hysteresis, so a slide along a wall does not flicker it.
@@ -182,8 +193,10 @@ public static partial class LocomotionSeam
             return false;
         }
         vehicle.set_glide_size(DELAY_TO_GLIDE_SIZE(riding.vehicle_move_delay / speedScale));
-        float pass = vehicle.pass_flags;
-        Dm.combine(ref vehicle.pass_flags, PASSMOB);
+        float pass = vehicle.pass_flags, driverPass = driver.pass_flags;
+        if (r.Bed != null)
+            Dm.combine(ref driver.pass_flags, PASSMOB); // DV1769: the step has kept the cart clear of every body, so none on the tile stops its driver
+        Dm.combine(ref vehicle.pass_flags, r.Bed == null ? PASSMOB : PASSMOB | PASSVEHICLE); // DV1769: nor do other vehicles' places block a cart by their tiles
         r.Bridging = true;
         object moved;
         try
@@ -194,6 +207,7 @@ public static partial class LocomotionSeam
         {
             r.Bridging = false;
             vehicle.pass_flags = pass;
+            driver.pass_flags = driverPass;
         }
         bool arrived = Dm.truthy(moved) && ReferenceEquals(vehicle.loc, to);
         if (arrived && !QDELETED(riding))
@@ -214,14 +228,18 @@ public static partial class LocomotionSeam
             if (QDELETED(vehicle))
             {
                 seam.Rides.Remove(id);
+                if (r.Bed != null)
+                    seam.Beds.Remove(r.Bed.Id);
+                continue;
+            }
+            if (r.Bed != null)
+            {
+                FollowCart(seam, r);
                 continue;
             }
             r.State.Yaw = YawOfVehicle(vehicle);
             Capsule driver = DriverCapsule(seam, r);
-            if (driver == null)
-                r.DriverId = 0;
-            else if (r.DriverId != driver.Id && !driver.State.Slide.Active && driver.State.X == r.State.X && driver.State.Y == r.State.Y && driver.State.Z == r.State.Z)
-                r.DriverId = driver.Id; // a new driver slid onto the vehicle's place (Follow): from now on it is that place
+            TakeDriver(r, driver);
             if (driver != null && r.DriverId == driver.Id)
             {
                 r.State.X = driver.State.X;
@@ -239,6 +257,15 @@ public static partial class LocomotionSeam
             if (r.State.Slide.Active)
                 MotionStep.AdvanceSlide(ref r.State); // nobody steps a vehicle no driver drives: its glide to where tg put it (a push) goes on here
         }
+    }
+
+    // A new driver slid onto the vehicle's place (Follow): from now on it is that place.
+    private static void TakeDriver(RideCapsule r, Capsule driver)
+    {
+        if (driver == null)
+            r.DriverId = 0;
+        else if (r.DriverId != driver.Id && !driver.State.Slide.Active && driver.State.X == r.State.X && driver.State.Y == r.State.Y && driver.State.Z == r.State.Z)
+            r.DriverId = driver.Id;
     }
 
     // The capsule of the mob that drives the ride and sits on its turf, else null.

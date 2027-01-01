@@ -76,6 +76,17 @@ public static class GolfCart
         return new Place(frontX - aheadX / 2.0, frontY - aheadY / 2.0, Math.Atan2(aheadX, aheadY));
     }
 
+    /// <summary>
+    /// The way someone on the cart faces, 256 to a turn clockwise from north: tg turns him in quarters with the cart (<paramref name="dir"/>, the
+    /// cart's <paramref name="cartDir"/>), and here he turns with the body between them.
+    /// </summary>
+    public static byte RiderYaw(in Place cart, byte cartDir, byte dir)
+    {
+        (int x, int y) = Ahead(cartDir);
+        double turn = BillboardMath.YawOfDir(dir) / 256.0 * Math.Tau - Math.Atan2(x, y);
+        return (byte)((int)Math.Round((cart.Heading + turn) / Math.Tau * 256) & 255);
+    }
+
     /// <summary>Where the driver's feet are.</summary>
     public static (double X, double Y) Seat(in Place cart) => cart.At(SeatForward, 0);
 

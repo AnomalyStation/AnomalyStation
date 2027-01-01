@@ -351,7 +351,7 @@ public sealed class MotionPredictor
     // taken again through that tile (the guess makes it passable from the next frame on), as the server's bridge takes it again
     private void ApplyPushes(ref MotionState state, in MotionState before, in MotionInput frame, MotionEvents events, int first, in MotionParams parameters, ICollisionView view)
     {
-        if (Pushes == null || events == null)
+        if (Pushes == null || events == null || parameters.TrailerLength > 0f) // (tg's golf cart bumps what it meets, it pushes nothing)
             return;
         ushort glide = PushGlideTicks(parameters.TilesPerTick);
         for (int i = first; i < events.Count; i++)
@@ -391,7 +391,7 @@ public sealed class MotionPredictor
         foreach (uint at in _intentToggles)
             if (at <= seq)
                 toggles++;
-        if ((toggles & 1) == 0 || !(parameters.IntentTilesPerTick > 0f))
+        if ((toggles & 1) == 0 || !(parameters.IntentTilesPerTick > 0f) || parameters.TrailerLength > 0f)
             return parameters;
         return parameters with
         {

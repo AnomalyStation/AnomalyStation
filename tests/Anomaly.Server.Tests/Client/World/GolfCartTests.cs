@@ -213,6 +213,29 @@ public class GolfCartTests
         }
     }
 
+    [Fact]
+    public void Its_people_turn_with_the_body_at_any_angle()
+    {
+        for (int degrees = 0; degrees < 360; degrees += 15)
+        {
+            double heading = degrees * Math.PI / 180;
+            GolfCart.Place cart = GolfCart.PlaceOf(ByondDir.North, 5, 5, (5 - Math.Sin(heading), 5 - Math.Cos(heading)));
+            Assert.Equal(0, Math.Sin(cart.Heading - heading), 9);
+            Assert.Equal(5 - Math.Sin(heading) / 2, cart.X, 9);
+            Assert.Equal(5 - Math.Cos(heading) / 2, cart.Y, 9);
+            // tg's quarter for this heading, whichever of two it is at a diagonal: who faces ahead does, who faces back does
+            foreach (byte dir in new[] { ByondDir.North, ByondDir.East, ByondDir.South, ByondDir.West })
+            {
+                double ahead = GolfCart.RiderYaw(cart, dir, dir) / 256.0 * Math.Tau;
+                Assert.InRange(Math.Cos(ahead - heading), Math.Cos(0.03), 1);
+                double back = GolfCart.RiderYaw(cart, dir, Opposite(dir)) / 256.0 * Math.Tau;
+                Assert.InRange(Math.Cos(back - heading), -1, -Math.Cos(0.03));
+            }
+        }
+
+        static byte Opposite(byte dir) => dir switch { ByondDir.North => ByondDir.South, ByondDir.South => ByondDir.North, ByondDir.East => ByondDir.West, _ => ByondDir.East };
+    }
+
     [Theory]
     [MemberData(nameof(Directions))]
     public void The_own_eye_goes_with_the_seat_in_first_person_only(byte dir)

@@ -666,6 +666,10 @@ public partial class datum_component_riding_vehicle_golfcart : datum_component_r
         return base.driver_move(movable_parent, user, direction);
     }
 
+    // DV1769: the cart's own delay; how much slower it backs up is the driver's step's to say (CartDrive.Back)
+    public override float capsule_move_delay(mob_living driver)
+        => parent is obj_vehicle_ridden_golfcart cart && cart.is_hotrod() ? obj_vehicle_ridden_golfcart.hotrod_base_movedelay : obj_vehicle_ridden_golfcart.base_movedelay;
+
     // tg: code/datums/components/riding/riding_vehicle.dm:512
     public override async DmTask<object> handle_ride(mob user = null, object direction = null)
     {

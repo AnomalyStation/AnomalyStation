@@ -206,6 +206,12 @@ public static partial class LocomotionSeam
             parameters = default;
             return true;
         }
+        if (seam.Beds.TryGetValue(mobId, out r)) // DV1769: a golf cart's bed's
+        {
+            state = r.State with { X = r.Bed.X, Y = r.Bed.Y, Z = r.Bed.Z };
+            parameters = default;
+            return true;
+        }
         if (seam.Eyes.TryGetValue(mobId, out EyeCapsule e)) // DV423: an AI eye's continuous place, for the replicator
         {
             state = e.State;
@@ -252,7 +258,8 @@ public static partial class LocomotionSeam
         Seam seam = Seam.Of(world);
         seam.Feel = feel;
         foreach (Capsule c in seam.Capsules.Values)
-            c.NextParams = c.NextParams with { Feel = feel };
+            if (c.NextParams.TrailerLength == 0f) // (a cart's driver takes its ramp from it on the next step)
+                c.NextParams = c.NextParams with { Feel = feel };
     }
 
     /// <summary>Sets one capsule's own speed multiplier over the world's scale (the dev command <c>speed</c>); false when <paramref name="mob"/> has no capsule.</summary>

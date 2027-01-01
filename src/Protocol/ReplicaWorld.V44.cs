@@ -35,13 +35,19 @@ public sealed partial class ReplicaWorld
         (int dx, int dy) = dir switch { MotionDir.North => (0, 1), MotionDir.South => (0, -1), MotionDir.East => (1, 0), MotionDir.West => (-1, 0), _ => (0, 0) };
         if (dx == 0 && dy == 0)
             return 0;
-        if (StairsAt(x, y, z, dir) && !StairsAt(x + dx, y + dy, z, dir))
-            return IsLinkedBelow(z + 1) && IsOpenSpace(x, y, z + 1) && !IsOpenSpace(x + dx, y + dy, z + 1) && TurfTypeAt(x + dx, y + dy, z + 1) != null ? 1 : 0;
+        if (TopStair(x, y, z, dir, dx, dy))
+            return StairLeadsUp(x, y, z, dx, dy) ? 1 : 0;
         int levels = 0;
         for (int at = z; IsOpenSpace(x + dx, y + dy, at) && IsLinkedBelow(at) && !HoldsAbove(x + dx, y + dy, at) && TakesFall(x + dx, y + dy, at - 1); at--)
             levels++;
         return -levels;
     }
+
+    // The last stair of a flight that goes up toward (dx, dy), and whether tg's stair_ascend takes who leaves it that way to the floor above.
+    private bool TopStair(int x, int y, int z, byte dir, int dx, int dy) => StairsAt(x, y, z, dir) && !StairsAt(x + dx, y + dy, z, dir);
+
+    private bool StairLeadsUp(int x, int y, int z, int dx, int dy)
+        => IsLinkedBelow(z + 1) && IsOpenSpace(x, y, z + 1) && !IsOpenSpace(x + dx, y + dy, z + 1) && TurfTypeAt(x + dx, y + dy, z + 1) != null;
 
     // tg's zPassIn(DOWN): a closed turf takes no faller; DV398: nor does an open one under a full-tile window (a window on a solid cell)
     private bool TakesFall(int x, int y, int z)

@@ -17,7 +17,7 @@ buckled mobs along.
 
 Two families, by where the driver sits:
 
-1. **Ridden vehicles** (`obj_vehicle_ridden`, but the golf cart: two tiles, kept on tg's steps for now). The rider stays on the turf and keeps
+1. **Ridden vehicles** (`obj_vehicle_ridden`; the golf cart, two tiles long, has a section of its own below). The rider stays on the turf and keeps
    being the client's own entity, so the client cannot take the vehicle for its body (one own-entity id; DV358's swap would draw the own
    rider in the own face). Instead **the driver's own capsule drives**:
    - Every ridden vehicle has a `RideCapsule` in the seam (`LocomotionSeam.Rides.cs`, registered at Initialize like `RegisterMech`): its
@@ -39,6 +39,36 @@ Two families, by where the driver sits:
    - Replication: the vehicle is sent with a continuous position (the replicator's capsule entities). The own client draws its own
      mount at its own predicted position (not the rider at the mount's lagging one).
 2. **Sealed cars** (the clown car): occupants sit inside, as in an exosuit; DV358's `MechCapsule` generalised to them (stage 3).
+
+## The golf cart (DV1769)
+
+tg's cart is two objects on two tiles, the cart and its bed. Driven freely they are the two ends of a rigid rod.
+
+- **The step** (`TrailerMotion`, shared by the server and the prediction). The capsule is the front, `MotionState.Yaw` the cart's heading (from the
+  bed to the front), the velocity runs along the heading. The front steers toward the wish; the sine of its angle to the rod is at most
+  length / turning circle (and `MaxSteer`), so it never turns on the spot. A wish more than 120 degrees off the heading backs up: slower, and the
+  bed turns toward the wish. A step is cut into pieces of 12 subunits; after each the rod, with its round ends, is pushed out of the solid tiles,
+  the blocked faces and the standing capsules it touches, at its nearest point and shared between the ends as that point lies, and brought back to
+  its length. When that does not settle, the step ends there.
+- **The numbers** (`CartDrive`, the dev command `golfcart`, the developer panel's View tab) reach the driver's client in the motion parameters of
+  the protocol as it is: `Radius`; `IntentTilesPerTick` with a delay of 0 is the rod's length (`MotionParams.TrailerLength`: a driver has no walk or
+  run to toggle); `Feel.StrafeSlow` is 1 less the steering's largest sine, `Feel.BackSlow` 1 less the speed backward.
+- **The server** (`LocomotionSeam.Carts.cs`). After the driver's step tg's bed is put on the tile under its end (`obj_golfcart_rear.follow_rod`),
+  and both halves get the heading's quarter as their dir. The events of the bed's end (`BedPressing`, `BedContact`) are the bed's `Enter` and
+  `Bump`. Everything tg moves itself stays tg's step of both halves, and the place slides after it. For everyone else the cart is five circles
+  in a row and one at the point nearest to who asks, so that its side is flat (`TrailerMotion.GatherRod`).
+- **People and creatures without a player** have no capsule: a walker meets them by tg's Move into their tile. The rod asks for them itself
+  (`ICollisionView.GatherBodies`: a circle on the middle of the tile), or the bed would drive through them. A client knows no mob's density, so it
+  takes standing people and monkeys; running into another dense creature is corrected.
+- **Stairs**: the two ends may stand on two levels. `ICollisionView.StairShift` says where a flight joins them, on both sides alike.
+  A railing behind the top stair on the lower floor does not count, as tg's stairs lift who leaves them over it.
+- **The client**: both halves have continuous places, and the bed names the cart as its `Mount`, which pairs them wherever they stand. The driver's
+  own client draws both from its prediction. `RiderPose.MountId` says which half a rider sits on.
+- **Off** (`golfcart off`): `RidesFree` is false for the cart, so its tiles are solid and tg's `relaymove` steps it; the places are still sent and
+  follow the tiles.
+
+Not covered: the cart in zero gravity moves as any weightless capsule and does not steer; the bed of a cart that stands still does not fall when the
+floor under it goes.
 
 ## Stages
 

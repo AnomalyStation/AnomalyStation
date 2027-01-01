@@ -585,6 +585,7 @@ public partial class GameScene
             ImGui.SliderFloat("Seat before the middle (m)", ref GolfCart.SeatForward, -0.5f, 1.5f, "%.2f");
             ImGui.SliderFloat("Seat height (m)", ref GolfCart.SeatHeight, -0.5f, 0.8f, "%.2f");
             ImGui.SliderFloat("First person only: own eye goes with the seat (0 to 1)", ref GolfCart.RiderEye, 0f, 1f, "%.2f");
+            DrawCartDrive();
         }
         ImGui.Checkbox("Cell coordinates on the floor", ref _cellCoordsOn);
         if (_cellCoordsOn)
@@ -692,6 +693,34 @@ public partial class GameScene
         float scale = _imgui.UiScale;
         if (ImGui.SliderFloat("UI scale", ref scale, 0.75f, 4f, "%.2f"))
             _imgui.UiScale = scale;
+    }
+
+    // DV1769: how the server's golf carts drive (the dev command golfcart), sent when a control is let go
+    private Anomaly.Core.Tg.CartDrive _cartDrive = Anomaly.Core.Tg.CartDrive.Default;
+
+    private void DrawCartDrive()
+    {
+        ImGui.SeparatorText("Driving (all golf carts of the server)");
+        (bool free, float turn, float length, float radius, float back) = _cartDrive;
+        bool send = ImGui.Checkbox("Drives freely (off: from tile to tile)", ref free);
+        Number("Turning circle (tiles, radius of the front)", ref turn, Anomaly.Core.Tg.CartDrive.MinTurn, Anomaly.Core.Tg.CartDrive.MaxTurn);
+        Number("Bed behind the front (tiles)", ref length, Anomaly.Core.Tg.CartDrive.MinLength, Anomaly.Core.Tg.CartDrive.MaxLength);
+        Number("Radius of both ends (tiles)", ref radius, Anomaly.Core.Tg.CartDrive.MinRadius, Anomaly.Core.Tg.CartDrive.MaxRadius);
+        Number("Speed backward (share of forward)", ref back, Anomaly.Core.Tg.CartDrive.MinBack, Anomaly.Core.Tg.CartDrive.MaxBack);
+        _cartDrive = new(free, turn, length, radius, back);
+        if (ImGui.Button("Defaults##cartdrive"))
+        {
+            _cartDrive = Anomaly.Core.Tg.CartDrive.Default;
+            send = true;
+        }
+        if (send)
+            OnConsoleSubmitted(string.Create(CultureInfo.InvariantCulture, $"golfcart {(_cartDrive.Free ? "on" : "off")} {_cartDrive.Turn:0.##} {_cartDrive.Length:0.##} {_cartDrive.Radius:0.##} {_cartDrive.Back:0.##}"));
+
+        void Number(string label, ref float value, float from, float to)
+        {
+            ImGui.SliderFloat(label, ref value, from, to, "%.2f");
+            send |= ImGui.IsItemDeactivatedAfterEdit();
+        }
     }
 
     // ---- D137: the debug HUD's numbers and keys ----
