@@ -22,6 +22,9 @@ public sealed class ModelMeshData
     /// <summary>True when a UV2 marks a glass face.</summary>
     public static bool IsGlass(Vector2 uv2) => uv2.Y < GlassMark / 2f;
 
+    /// <summary>Whether any of the mesh's faces is glass.</summary>
+    public bool HasGlass => Array.Exists(Uv2, IsGlass);
+
     private static int GlassSteps(Vector2 uv2) => IsGlass(uv2) ? (int)MathF.Floor((-uv2.Y - GlassMark / 2f) / -GlassMark) : 0;
 
     /// <summary>The slide a UV2 holds (without the glass mark).</summary>

@@ -16,7 +16,7 @@ public partial class MapRenderer
         {
             MultiMeshInstance3D source = record.Batch.FocusSource(part);
             // Parts with a bespoke shader (a field or liquid) have no matching atlas alpha.
-            if (source?.Multimesh?.Mesh == null || !source.IsVisibleInTree() || source.MaterialOverride != _atlas.Material)
+            if (source?.Multimesh?.Mesh == null || !source.IsVisibleInTree() || source.MaterialOverride is not ShaderMaterial own || own != _atlas.Material && own != _atlas.Solid)
                 continue;
             if (first)
             {

@@ -554,6 +554,9 @@ public partial class GameScene
                 float fill = _light.FillShare;
                 if (ImGui.SliderFloat("Bounce (share of the light grid)", ref fill, 0f, 1f, "%.2f"))
                     _light.FillShare = fill;
+                bool glassForAll = ChunkBatch.GlassPassForAll;
+                if (ImGui.Checkbox("Draw things without glass a second time for glass too", ref glassForAll))
+                    _map.DrawGlassForAll(glassForAll);
                 ImGui.SliderFloat("Flashlight idle sway (deg)", ref FlashlightSway.IdleDegrees, 0f, 3f, "%.2f");
                 ImGui.SliderFloat("Flashlight turn sway (s, <0 lags)", ref FlashlightSway.TurnSeconds, -0.15f, 0.15f, "%.3f");
                 ImGui.SliderFloat("Flashlight turn sway max (deg)", ref FlashlightSway.TurnMaxDegrees, 0f, 20f, "%.1f");

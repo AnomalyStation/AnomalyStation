@@ -284,7 +284,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             AddTiles(turfs, chunkTiles[chunk], tileMesh, bounds, (chunk.ChunkX, chunk.ChunkY, chunk.Z));
             AddOccluder(turfs, chunk);
             _turfNodes[(chunk.ChunkX, chunk.ChunkY, chunk.Z)] = turfs;
-            _batches[(chunk.ChunkX, chunk.ChunkY, chunk.Z)] = new ChunkBatch(chunk, root, _quadMesh, _pieceMesh, _atlas?.Material, bounds, ModelMeshAt, ModelMaterialAt);
+            _batches[(chunk.ChunkX, chunk.ChunkY, chunk.Z)] = new ChunkBatch(chunk, root, _quadMesh, _pieceMesh, _atlas?.Material, _atlas?.Solid, bounds, ModelMeshAt, ModelMaterialAt);
             yield return 0.26f + 0.06f * _batches.Count / _plan.Chunks.Count;
         }
 
@@ -1559,7 +1559,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         var root = new Node3D { Name = $"Chunk_{cx}_{cy}_{z}" };
         _sightVersion = -1; // SetSight decides whether the new chunk shows
         AddChild(root);
-        var batch = new ChunkBatch(plan, root, _quadMesh, _pieceMesh, _atlas?.Material, new Aabb(new Vector3(bx, by - 0.5f, bz), new Vector3(sx, sy + 1f, sz)), ModelMeshAt, ModelMaterialAt);
+        var batch = new ChunkBatch(plan, root, _quadMesh, _pieceMesh, _atlas?.Material, _atlas?.Solid, new Aabb(new Vector3(bx, by - 0.5f, bz), new Vector3(sx, sy + 1f, sz)), ModelMeshAt, ModelMaterialAt);
         _batches[(cx, cy, z)] = batch;
         return batch;
     }
@@ -2116,6 +2116,14 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         SplitAcrossGlass(record);
         record.Batch.Dirty = true;
         _dirty.Add(record.Batch);
+    }
+
+    /// <summary>The dev comparison of <see cref="ChunkBatch.GlassPassForAll"/>.</summary>
+    public void DrawGlassForAll(bool all)
+    {
+        ChunkBatch.GlassPassForAll = all;
+        foreach (ChunkBatch batch in _batches.Values)
+            batch.RenewGlass();
     }
 
     private Mesh ModelMeshAt(int index) => _models.MeshAt(index);

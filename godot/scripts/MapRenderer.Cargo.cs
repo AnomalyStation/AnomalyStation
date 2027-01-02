@@ -82,7 +82,7 @@ public partial class MapRenderer
         cargo.Root = new Node3D { Name = "Cargo" };
         AddChild(cargo.Root);
         float reach = TileSpace.TileSize;
-        var batch = new ChunkBatch(new ChunkPlan(0, 0, 1), cargo.Root, _quadMesh, _pieceMesh, _atlas.Material,
+        var batch = new ChunkBatch(new ChunkPlan(0, 0, 1), cargo.Root, _quadMesh, _pieceMesh, _atlas.Material, _atlas.Solid,
             new Aabb(new Vector3(-reach, 0f, -reach), new Vector3(2 * reach, 2 * reach, 2 * reach)), ModelMeshAt, ModelMaterialAt);
         foreach (PropInstance part in parts)
             batch.AddModel(part);

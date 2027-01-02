@@ -23,6 +23,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - A golf cart is one solid body that keeps its shape from every side and turns only when it drives, with its load and its riders standing on it.
 - 3D models take less video memory: the client stores only the part of a texture that a model shows, not the whole sheet.
 - Golf carts drive freely off the tile grid, their bed trailing behind them; they need room to turn and back up at half speed.
+- The game runs faster: things without glass are no longer drawn a second time for it.
 
 ### Fixed
 
