@@ -1,3 +1,6 @@
+using System.Collections.Immutable;
+using System.Linq;
+
 namespace Anomaly.Core.DmShim;
 
 // Owner: values. DM operators that are shim calls: comparisons of mixed kinds, arithmetic with object operands,
@@ -695,7 +698,21 @@ public static partial class Dm
     // ---- bit operations: 24-bit (BYOND ref &, |, ^, ~, <<, >>; OpenDream masks with 0x00FFFFFF; rules 4.4) ----
 
     /// <summary>DM <c>A &amp; B</c> on numbers: 24-bit AND (each operand truncated and taken modulo 2^24).</summary>
+    [System.Runtime.CompilerServices.OverloadResolutionPriority(1)] // two numbers are never an object and a number
     public static float bitand(float A, float B) => ToBits(A) & ToBits(B);
+
+    /// <summary>DM <c>A &amp; B</c> with a flag, the commonest form (<c>flags &amp; FLAG</c>): as <see cref="bitand(object, object)"/>, without a box for the flag.</summary>
+    public static object bitand(object A, float B)
+    {
+        if (A == null) return s_bits[0];
+        return A is not DmList && TryGetNumber(A, out float a) ? BoxedBits(ToBits(a) & ToBits(B)) : bitand(A, (object)B);
+    }
+
+    // The boxes of the small numbers and of the single bits, which are nearly all that a test of flags gives. (A DM number is its value, never its box.)
+    private static readonly ImmutableArray<object> s_bits = [.. Enumerable.Range(0, 256).Select(n => (object)(float)n)], s_bit = [.. Enumerable.Range(0, 24).Select(n => (object)(float)(1 << n))];
+
+    private static object BoxedBits(int bits)
+        => (uint)bits < (uint)s_bits.Length ? s_bits[bits] : System.Numerics.BitOperations.IsPow2(bits) ? s_bit[System.Numerics.BitOperations.Log2((uint)bits)] : (float)bits;
 
     /// <summary>
     /// DM <c>A &amp; B</c>: numbers (24-bit AND; a null operand gives 0) or lists (a new list of the items in both, in
@@ -709,8 +726,8 @@ public static partial class Dm
             result.MaskOp(B);
             return result;
         }
-        if (A == null || B == null) return 0f;
-        if (TryGetNumber(A, out float a) && TryGetNumber(B, out float b)) return bitand(a, b);
+        if (A == null || B == null) return s_bits[0];
+        if (TryGetNumber(A, out float a) && TryGetNumber(B, out float b)) return BoxedBits(ToBits(a) & ToBits(b));
         throw BadOperands("&", A, B);
     }
 

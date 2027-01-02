@@ -134,19 +134,55 @@ internal sealed class HeldSet : IReadOnlyList<atom>
         _version++;
     }
 
-    public IEnumerator<atom> GetEnumerator()
+    /// <summary>What an atom holds, to read: its set, or nothing when it has none yet.</summary>
+    public readonly struct View(HeldSet set) : IReadOnlyList<atom>
     {
-        int version = _version;
-        for (int slot = 0; slot < _used; slot++)
-        {
-            if (version != _version) throw new InvalidOperationException("the held set changed during its enumeration");
-            atom thing = _slots[slot];
-            if (thing != null) yield return thing;
-        }
-        if (version != _version) throw new InvalidOperationException("the held set changed during its enumeration");
+        public int Count => set?.Count ?? 0;
+
+        public atom this[int index] => set != null ? set[index] : throw new ArgumentOutOfRangeException(nameof(index));
+
+        public Enumerator GetEnumerator() => new(set);
+
+        IEnumerator<atom> IEnumerable<atom>.GetEnumerator() => GetEnumerator();
+
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
     }
 
+    public Enumerator GetEnumerator() => new(this);
+
+    IEnumerator<atom> IEnumerable<atom>.GetEnumerator() => GetEnumerator();
+
     System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
+
+    /// <summary>The atoms in insertion order; a struct, since a loop over what a tile holds runs for everything that moves, many times a tick.</summary>
+    public struct Enumerator : IEnumerator<atom>
+    {
+        private readonly HeldSet _set;
+        private readonly int _version;
+        private int _slot;
+
+        internal Enumerator(HeldSet set) => (_set, _version) = (set, set?._version ?? 0);
+
+        public atom Current { get; private set; }
+
+        readonly object System.Collections.IEnumerator.Current => Current;
+
+        public bool MoveNext()
+        {
+            if (_set == null) return false;
+            if (_version != _set._version) throw new InvalidOperationException("the held set changed during its enumeration");
+            while (_slot < _set._used)
+                if ((Current = _set._slots[_slot++]) != null)
+                    return true;
+            return false;
+        }
+
+        readonly void System.Collections.IEnumerator.Reset() => throw new NotSupportedException();
+
+        public readonly void Dispose()
+        {
+        }
+    }
 
     // ---- the layout ----
 

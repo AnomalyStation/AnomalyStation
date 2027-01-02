@@ -423,10 +423,11 @@ public partial class datum_light_source : datum
                 draw_from.lighting_corner_NW = Dm.@new<datum_lighting_corner>(draw_from.x - 1, draw_from.y, draw_from.z);
             draw_from.lighting_corners_initialised = TRUE;
         }
-        insert_into[draw_from.lighting_corner_NE] = 0f;
-        insert_into[draw_from.lighting_corner_SE] = 0f;
-        insert_into[draw_from.lighting_corner_SW] = 0f;
-        insert_into[draw_from.lighting_corner_NW] = 0f;
+        // (tg gives each the value 0, which nothing reads: a set of corners)
+        Dm.combine(insert_into, draw_from.lighting_corner_NE);
+        Dm.combine(insert_into, draw_from.lighting_corner_SE);
+        Dm.combine(insert_into, draw_from.lighting_corner_SW);
+        Dm.combine(insert_into, draw_from.lighting_corner_NW);
     }
 
     /// Refreshes our lighting source to match its parent atom
@@ -626,10 +627,16 @@ public partial class datum_light_source : datum
         corners_cache c = SETUP_CORNERS_CACHE();
         float dot = 0;
 
-        DmList new_corners = (DmList)Dm.sub(corners, this.effect_str);
+        // (tg makes a list of the new corners, corners - effect_str, and one of the others: here each corner is asked whether it is new, without the lists)
+        DmList old_corners = null;
         LAZYINITLIST(ref this.effect_str);
-        foreach (datum_lighting_corner corner in Dm.each<datum_lighting_corner>(new_corners))
+        foreach (datum_lighting_corner corner in Dm.each<datum_lighting_corner>(corners))
         {
+            if (Dm.@in(corner, effect_str))
+            {
+                Dm.append(old_corners ??= Dm.list(), corner);
+                continue;
+            }
             dot = APPLY_CORNER(c, corner);
             if (dot != 0)
             {
@@ -637,10 +644,9 @@ public partial class datum_light_source : datum
                 effect_str[corner] = dot;
             }
         }
-        // New corners are a subset of corners. so if they're both the same length, there are NO old corners!
-        if (needs_update != LIGHTING_VIS_UPDATE && length(corners) != length(new_corners))
+        if (needs_update != LIGHTING_VIS_UPDATE && old_corners != null)
         {
-            foreach (datum_lighting_corner corner in Dm.each<datum_lighting_corner>(Dm.sub(corners, new_corners))) // Existing corners
+            foreach (datum_lighting_corner corner in Dm.each<datum_lighting_corner>(old_corners)) // Existing corners
             {
                 dot = APPLY_CORNER(c, corner);
                 if (dot != 0)
@@ -653,13 +659,17 @@ public partial class datum_light_source : datum
             }
         }
 
-        DmList gone_corners = (DmList)Dm.sub(effect_str, corners);
+        DmList gone_corners = null; // effect_str - corners
+        foreach (datum_lighting_corner corner in Dm.each<datum_lighting_corner>(effect_str))
+            if (!Dm.@in(corner, corners))
+                Dm.append(gone_corners ??= Dm.list(), corner);
         foreach (datum_lighting_corner corner in Dm.each<datum_lighting_corner>(gone_corners))
         {
             REMOVE_CORNER(c, corner);
             LAZYREMOVE(ref corner.affecting, this);
         }
-        Dm.remove(ref effect_str, gone_corners);
+        if (gone_corners != null)
+            Dm.remove(ref effect_str, gone_corners);
 
         applied_lum_r = lum_r;
         applied_lum_g = lum_g;

@@ -102,13 +102,13 @@ public sealed class ModelDirRules
         // a GAGS icon is its key, text (DV19: "gags:<config>|<colours>", a canister's), as the client's catalog names it
         string icon = a.icon is DmResource resource ? resource.Path : a.icon as string;
         string state = a.icon_state as string;
-        foreach (Rule rule in Rules)
-        {
-            if (rule.Draws(icon, state))
-                return rule;
-        }
-        return null;
+        if (!_drawnBy.TryGetValue((icon, state), out Rule drawn))
+            _drawnBy[(icon, state)] = drawn = Rules.FirstOrDefault(rule => rule.Draws(icon, state));
+        return drawn;
     }
+
+    // The rule of each look asked for so far, null for none: everything that is made asks, and a blast makes hundreds of sparks, flames and shards.
+    private readonly Dictionary<(string Icon, string State), Rule> _drawnBy = new();
 
     /// <summary>DV1030: where the output of <paramref name="a"/> flies out, from the entry that draws it; null for none.</summary>
     public MachineOutput OutputOf(atom a) => Of(a)?.Output;

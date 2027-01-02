@@ -43,10 +43,19 @@ public sealed class ShapeIndex
         internal byte Rise;
 
         // Whether its boxes are among those of its tiles: it stops bodies or things, or it carries them. Those of a loose thing are not, it has one of its own (Loose).
-        internal bool Counts => Loose == null && (Stops == Stops.Everybody || Boxes != BoxKind.None);
+        internal bool Counts => !IsLoose && (Stops == Stops.Everybody || Boxes != BoxKind.None);
 
         /// <summary>How a thing that nobody bolted down moves (<see cref="MotionParams.Cargo"/>); null for a fixed one.</summary>
-        internal MotionParams? Loose;
+        internal MotionParams? Loose
+        {
+            get => (MotionParams?)_loose;
+            set => _loose = value;
+        }
+
+        internal bool IsLoose => _loose != null;
+
+        // Boxed: the numbers are many, and nearly every thing is a fixed one without them.
+        private object _loose;
 
         // Where its shapes are: in the middle of its tile, but for a loose one.
         internal MotionState At;
@@ -102,6 +111,11 @@ public sealed class ShapeIndex
     private LooseThings _loose;
     private readonly HashSet<long> _stirred = new(); // the loose things that moved or changed since the replicator last asked
     private readonly List<(int, int, int)> _reached = new(); // (of PlaceAt)
+    private readonly List<ShapePart> _parts = new(); // (of Shape, as the next)
+    private readonly List<ShapeBox> _boxes = new();
+    private readonly HashSet<long> _beside = new(); // (of Refresh, as the next)
+    private readonly PlanProbe _probe;
+    private readonly Action _forgetProbed;
     private Hints _hints;
     private datum_controller_subsystem_mapping _mapping;
     private long _newest;
@@ -111,6 +125,7 @@ public sealed class ShapeIndex
     {
         _world = world;
         _around = AtomShapes.Around(world);
+        (_probe, _forgetProbed) = AtomShapes.LastingProbeOf(world);
         CeilingSystem.Of(world).Changed += (x, y, z) =>
         {
             if (_hints == null)
@@ -163,7 +178,7 @@ public sealed class ShapeIndex
     internal void WentAlong(atom_movable thing, int east, int north, int levels, bool tell)
     {
         Refresh();
-        if (_things.TryGetValue(thing.dm_id, out Solid solid) && solid.Loose == null)
+        if (_things.TryGetValue(thing.dm_id, out Solid solid) && !solid.IsLoose)
         {
             if (solid.Counts || solid.Rise != 0)
                 _changed.Add(thing.dm_id); // (it is part of what bodies meet on its tiles)
@@ -407,8 +422,9 @@ public sealed class ShapeIndex
                 foreach (atom holder in holders)
                     if (holder is obj && _changed.Add(holder.dm_id))
                         visuals.Enqueue(holder.dm_id);
-        PlanProbe probe = AtomShapes.ProbeOf(_world);
-        var beside = new HashSet<long>();
+        PlanProbe probe = _probe;
+        _forgetProbed(); // (what it saw holds while nothing changes)
+        HashSet<long> beside = _beside;
         foreach (long id in _changed)
             Take(id, probe, beside);
         // A door's facing, a lamp's mount and a window's joints come from what stands around them.
@@ -423,6 +439,7 @@ public sealed class ShapeIndex
                 Take(id, probe, null);
         Empty(_changed);
         Empty(_rebuilt);
+        Empty(beside);
     }
 
     // Empties a set. One that held the whole map (the first question) gives its room back: every later emptying would wipe all of it.
@@ -516,7 +533,7 @@ public sealed class ShapeIndex
             _loose.Put(id, in now.At, in loose);
         else
             _loose.Remove(id);
-        if (now?.Loose != null || before?.Loose != null)
+        if (now is { IsLoose: true } || before is { IsLoose: true })
             _stirred.Add(id);
         if (now == null ? before is { Counts: true } or { Rise: not 0 } : !now.StandsLike(before))
         {
@@ -536,7 +553,7 @@ public sealed class ShapeIndex
         {
             if (_tiles.TryGetValue(tile, out List<Solid> there) && there.Remove(solid) && there.Count == 0)
                 _tiles.Remove(tile);
-            if (solid.Loose == null)
+            if (!solid.IsLoose)
                 _grounds.Remove(tile);
         }
     }
@@ -548,7 +565,7 @@ public sealed class ShapeIndex
             if (!_tiles.TryGetValue(tile, out List<Solid> there))
                 _tiles[tile] = there = new List<Solid>();
             there.Add(solid);
-            if (solid.Loose == null)
+            if (!solid.IsLoose)
                 _grounds.Remove(tile);
         }
     }
@@ -559,7 +576,8 @@ public sealed class ShapeIndex
         if (thing is not obj || thing is obj_vehicle_sealed_mecha || LocomotionSeam.RidesFree(thing) || thing.dm_loc_raw is not turf on)
             return null;
         var solid = new Solid(thing) { On = on, Density = density ?? thing.density, Bolted = Dm.truthy(thing.anchored), At = LocomotionSeam.RestsAt(thing, on) };
-        var hit = new List<ShapePart>();
+        List<ShapePart> hit = _parts;
+        hit.Clear();
         if (AtomShapes.IsSeen(thing))
         {
             string state = AtomShapes.StateOf(thing);
@@ -569,7 +587,8 @@ public sealed class ShapeIndex
                 solid.TileWasSolid = LocomotionSeam.IsSolidByFixed(_world, (int)on.x, (int)on.y, (int)on.z);
         }
         solid.Hit = hit.ToArray();
-        var walk = new List<ShapeBox>();
+        List<ShapeBox> walk = _boxes;
+        walk.Clear();
         solid.Stops = AtomShapes.Walk(solid, probe, _around, walk);
         solid.Rise = thing is obj_structure_stairs stairs ? RiseOf(stairs, on) : (byte)0;
         if (hit.Count == 0 && walk.Count == 0 && solid.Rise == 0 && !IsHandled(thing))
@@ -585,7 +604,7 @@ public sealed class ShapeIndex
             solid.Passes = (ushort)((int)thing.pass_flags_self & ~((int)Defines.LETPASSTHROW | (int)Defines.LETPASSCLICKS));
         solid.Walk = walk.ToArray();
         solid.Loose = LooseOf((obj)thing, solid);
-        PlaceAt(solid, solid.Loose == null ? solid.At : LocomotionSeam.WhereIs(_world, thing, on));
+        PlaceAt(solid, !solid.IsLoose ? solid.At : LocomotionSeam.WhereIs(_world, thing, on));
         return solid;
     }
 

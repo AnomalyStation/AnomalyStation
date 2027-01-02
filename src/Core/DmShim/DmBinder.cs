@@ -393,8 +393,22 @@ internal static class DmBinder
         return new DmArgs(positional.ToArray(), named?.ToArray());
     }
 
+    /// <summary>
+    /// The arguments of a call whose only one is an <c>arglist</c> without names, as every signal handler's and most callbacks' are: the list's items,
+    /// without a list of (name, value) for them. False for any other call.
+    /// </summary>
+    internal static bool TryPositional(object[] args, out ReadOnlySpan<object> positional)
+    {
+        positional = default;
+        if (args.Length != 1 || args[0] is not DmArgList arglist) return false;
+        if (arglist.List is not DmList list) return true; // a non-list gives no arguments
+        if (list.HasAssociations) return false;
+        positional = list._items.AsSpan(0, list._count);
+        return true;
+    }
+
     /// <summary>Binds plain positional arguments (no names, no arglist): the fast path of every call.</summary>
-    internal static object[] BindPositional(Target target, object[] args)
+    internal static object[] BindPositional(Target target, ReadOnlySpan<object> args)
     {
         var bound = new object[target.ParameterCount];
         Array.Copy(target.Defaults, bound, target.Fixed);
@@ -407,7 +421,7 @@ internal static class DmBinder
             if (extra > 0)
             {
                 var extras = new object[extra];
-                Array.Copy(args, target.Fixed, extras, 0, extra);
+                args.Slice(target.Fixed).CopyTo(extras);
                 bound[target.Fixed] = extras;
             }
             else
@@ -456,7 +470,7 @@ internal static class DmBinder
 
     /// <summary>Binds <paramref name="args"/> (any mix of positional, named and arglist items) to <paramref name="target"/>.</summary>
     internal static object[] BindAny(Target target, object[] args)
-        => IsPlain(args) ? BindPositional(target, args) : Bind(target, Expand(args), locIsFirst: false);
+        => IsPlain(args) ? BindPositional(target, args) : TryPositional(args, out ReadOnlySpan<object> positional) ? BindPositional(target, positional) : Bind(target, Expand(args), locIsFirst: false);
 
     /// <summary>A runtime error for a proc that does not exist ("undefined proc").</summary>
     internal static DmRuntimeException UndefinedProc(object receiver, string name)

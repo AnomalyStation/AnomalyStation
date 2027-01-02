@@ -475,6 +475,11 @@ public sealed partial class DmList
     {
         if (b is DmList source)
         {
+            if (IsApartFrom(source))
+            {
+                for (int i = 0; i < source._count; i++) RemoveLast(source._items[i]);
+                return;
+            }
             foreach (object x in source.CopyItems())
                 RemoveLast(x);
         }
@@ -484,6 +489,10 @@ public sealed partial class DmList
         }
     }
 
+    // Whether a write to this list runs nothing but the write, so that another list can be read while it is added here: it is neither this list nor
+    // does an engine owner or a conversion hear of it. Else the other's items are copied first.
+    private bool IsApartFrom(DmList source) => !ReferenceEquals(source, this) && _owner == null && _convert == null;
+
     /// <summary>
     /// <c>L |= B</c> in place: adds the items of B (or B itself) that L does not have yet, each with B's associated
     /// value; an existing key keeps its own value (BYOND ref <c>|=</c>; OpenDream <c>DreamList.OperatorCombine</c>
@@ -491,9 +500,19 @@ public sealed partial class DmList
     /// </summary>
     internal void CombineOp(object b)
     {
-        if (b is DmList source)
+        if (b is DmList source && IsApartFrom(source))
         {
-            foreach ((object key, bool has, object value) in source.CopyEntries())
+            for (int i = 0; i < source._count; i++)
+            {
+                object key = source._items[i];
+                if (Contains(key)) continue;
+                AppendItem(key);
+                if (source.TryGetAssociated(key, out object value)) SetAssociatedValueOfPresentKey(key, value);
+            }
+        }
+        else if (b is DmList engine)
+        {
+            foreach ((object key, bool has, object value) in engine.CopyEntries())
             {
                 if (Contains(key)) continue;
                 AppendItem(key);
@@ -656,6 +675,18 @@ public sealed partial class DmList
     // The items of a list with their associated values (Add, +=, +, Insert's list arguments carry them).
     private void AddAllFrom(DmList source)
     {
+        if (IsApartFrom(source))
+        {
+            if (!_isAlist && !_unique && source._count > _items.Length - _count) Grow(_count + source._count);
+            for (int i = 0; i < source._count; i++)
+            {
+                object item = source._items[i];
+                if (_isAlist && Contains(item)) continue;
+                AppendItem(item);
+                if (source.TryGetAssociated(item, out object value)) SetAssociatedValueOfPresentKey(item, value);
+            }
+            return;
+        }
         foreach ((object key, bool has, object value) in source.CopyEntries())
         {
             if (_isAlist && Contains(key)) continue;
@@ -708,9 +739,15 @@ public sealed partial class DmList
 
     private DmList CopyRange(int start, int count)
     {
-        var copy = new DmList(count, _isAlist);
-        for (int i = 0; i < count; i++) copy.AppendItem(_items[start + i]);
-        if (_assoc != null)
+        var copy = new DmList(count, alist: _isAlist);
+        Array.Copy(_items, start, copy._items, 0, count);
+        copy._count = count;
+        if (_isAlist || _assoc != null) copy.BuildIndex();
+        if (_assoc != null && count == _count)
+        {
+            copy._assoc = new Dictionary<object, object>(_assoc, DmKeyComparer.Instance);
+        }
+        else if (_assoc != null)
         {
             for (int i = 0; i < count; i++)
             {
@@ -944,7 +981,7 @@ public sealed partial class DmList
 
     private void BuildIndex()
     {
-        _index = NewIndex();
+        _index = new Dictionary<object, int>(_count, DmKeyComparer.Instance); // (sized at once: growing to it would allocate as much again)
         for (int i = 0; i < _count; i++) IndexAdd(_items[i]);
     }
 

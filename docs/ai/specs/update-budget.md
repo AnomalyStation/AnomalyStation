@@ -94,7 +94,7 @@ What follows from it:
   little and shows most.
 - **About 200 throws never ended.** Without weight tg lets a throw fly on for 1,280 tiles (80 s). When the explosions were over, they still
   cost 6 ms a tick, because a thrown thing is not allowed to sleep as other drifting things are.
-- **The garbage collection takes a large part of a storm**, and no budget changes that directly. It is a task of its own (section 8).
+- **The garbage collection takes a large part of a storm**, and no budget changes that directly. It was a task of its own (section 8).
 
 The numbers are rough: one run each, the profiler slows the server, and it does not hit all code equally. Step 1 counts the looks exactly.
 
@@ -229,8 +229,39 @@ status moving (a tick): flying 221, ... | over budget: items in the wind 230 of 
 
 Then the same storm, with the same seed, before and after.
 
-**Not part of this:** in a storm the server makes 4 to 9 MB of garbage a tick, and cleaning it up takes 7 to 12 ms a tick in the late storm. That is as much
-as the whole flight phase should cost. It deserves its own look.
+### The garbage of a storm
+
+A task of its own, done after the budget. The storm of section 0 again, replayed with the code before and after: the same counts in `status moving` and the same
+state hash. MB made a tick, and the collection's pause in ms a tick (the two replays ran side by side, so they slow each other alike):
+
+| | Storm begins | Peak | It ends | Calm after it | Later |
+|---|---|---|---|---|---|
+| Garbage, before | 14.7 | 17.5 | 7.4 | 3.0 | 2.6 |
+| Garbage, after | 6.6 | 7.9 | 4.3 | 2.3 | 2.2 |
+| Pause, before | 16 | 20 | 10 | 4.7 | 4.5 |
+| Pause, after | 12 | 17 | 8 | 4.1 | 4.5 |
+
+**Half the garbage is not half the pause:** a collection costs by what survives it, and that stayed. The pause fell by an eighth to a quarter during the storm.
+
+The largest sources, as shares of all that was allocated from the first blast on (they overlap a little: a list made by the lighting counts in both):
+
+| Source | Share | Now |
+|---|---|---|
+| The 3D model rule of each new thing: every entry of the catalog was asked | 30 % | Remembered for each look (`ModelDirRules.Of`) |
+| Lighting: lists of new, old and gone corners for each light | 10 % | The corners are asked one by one; a list only for those that need one |
+| The shapes of things (`ShapeIndex`): lists, sets and the numbers of a loose thing in each fixed one | 8 % | Working lists are kept; the numbers only where there are any |
+| Indexes and copies of DM lists before they are added to another | 6 % | Read in place where nothing else can hear of it; sized at once |
+| Arguments of signals and callbacks | 3 % | Bound straight from the list |
+| Loops over what a tile holds | 1.4 % | No object for the loop |
+| Flag tests (`flags & FLAG`) | 1.3 % | The results are kept boxes |
+
+**What is left** is a long tail: new DM lists (11 % of the rest; range searches, cable networks, reactions of gases), their indexes (5 %), boxed numbers (13 %), views (2 %).
+The air was 12 % before and was not touched.
+
+**Not measured:** a replay has no clients, so what the replicator allocates is not in these numbers.
+
+**To compare two versions by state hash,** build both from an export without git (`git archive`): builds with different git revisions (or "dirty") gave different hashes
+for the same round, builds without one the same, with every object equal.
 
 ## 9. Questions for the owner
 

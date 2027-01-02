@@ -456,4 +456,19 @@ public class OperatorTests
         Assert.Equal(1, Dm.mod((object)7, (object)3));
         Assert.Equal(16777215f, Dm.bitor((object)16777215, (object)0));
     }
+
+    [Fact]
+    public void AFlagTestGivesTheSameWithAndWithoutABoxForTheFlag()
+    {
+        object[] values = [null, 0f, 1f, 3, 255f, 256f, 300f, 65536f, 8388608f, 16777215f, 16777217f, -1f, 2.9f, true];
+        foreach (object value in values)
+            foreach (float flag in new[] { 0f, 1f, 2f, 128f, 256f, 384f, 8388608f, 16777215f, -1f })
+                Assert.Equal((float)(Bits(value) & Bits(flag)), Dm.bitand(value, flag));
+        Assert.Equal(0f, Dm.bitand((object)null, (object)4f));
+        Assert.Equal(4f, Dm.bitand((object)6f, (object)4f));
+        V.Items((DmList)Dm.bitand(Dm.list(1f, 2f), 2f), 2f);
+        Assert.Throws<DmRuntimeException>(() => Dm.bitand("text", 1f));
+
+        static int Bits(object value) => value == null ? 0 : (int)((long)Convert.ToSingle(value) & 0xFFFFFF);
+    }
 }

@@ -989,7 +989,7 @@ public partial class atom : datum, IDmAtom, IDmListOwner, IDmAppearance
     }
 
     // The atoms this atom holds, in order (engine reads; empty when none).
-    internal IReadOnlyList<atom> dm_held => (IReadOnlyList<atom>)_held ?? Array.Empty<atom>();
+    internal HeldSet.View dm_held => new(_held);
 
     // The raw container, without the engine's synchronization (the engine itself, after a Sync).
     internal atom dm_loc_raw => _loc;

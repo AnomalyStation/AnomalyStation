@@ -38,6 +38,13 @@ public static class AtomShapes
 
     internal static PlanProbe ProbeOf(World world) => new Cells(world).Probe;
 
+    /// <summary>A probe for one who asks again and again, and the way to make it forget what it saw.</summary>
+    internal static (PlanProbe Probe, Action Forget) LastingProbeOf(World world)
+    {
+        var cells = new Cells(world);
+        return (cells.Probe, cells.Forget);
+    }
+
     /// <summary>
     /// Adds what moving bodies bump into where a thing stands (<see cref="WalkShapes"/>) and says whom it stops. A mob, a mech and a ridden vehicle are bodies
     /// themselves and have none.
@@ -279,7 +286,7 @@ public static class AtomShapes
     private sealed class Cells
     {
         private readonly World _world;
-        private readonly Dictionary<(int X, int Y, int Z), HashSet<RenderKind>> _seen = new();
+        private readonly Dictionary<(int X, int Y, int Z), ulong> _seen = new(); // a bit for each RenderKind
 
         public Cells(World world)
         {
@@ -302,20 +309,22 @@ public static class AtomShapes
 
         public PlanProbe Probe { get; }
 
+        public void Forget() => _seen.Clear();
+
         private bool Closed(int x, int y, int z) => KindOf(MapView.TurfAt(_world, x, y, z)) == TurfKind.Closed;
 
-        private bool Holds(int x, int y, int z, RenderKind kind) => At(x, y, z).Contains(kind);
+        private bool Holds(int x, int y, int z, RenderKind kind) => (At(x, y, z) & 1UL << (int)kind) != 0;
 
         // The shaped pieces of a tile. What no living mob sees (a cable under its floor) is not in a client's plan either.
-        private HashSet<RenderKind> At(int x, int y, int z)
+        private ulong At(int x, int y, int z)
         {
-            if (_seen.TryGetValue((x, y, z), out HashSet<RenderKind> kinds))
+            if (_seen.TryGetValue((x, y, z), out ulong kinds))
                 return kinds;
-            _seen[(x, y, z)] = kinds = new HashSet<RenderKind>();
             if (MapView.TurfAt(_world, x, y, z) is { } cell)
                 foreach (atom thing in cell.dm_held)
                     if (IsSeen(thing) && !IsFlipped(thing) && PropKinds.Classify(PathOf(thing), StateOf(thing)) is var kind && kind != RenderKind.Billboard && !(kind == RenderKind.FalseWall && PropKinds.IsMembrane(PathOf(thing))))
-                        kinds.Add(kind);
+                        kinds |= 1UL << (int)kind;
+            _seen[(x, y, z)] = kinds;
             return kinds;
         }
 

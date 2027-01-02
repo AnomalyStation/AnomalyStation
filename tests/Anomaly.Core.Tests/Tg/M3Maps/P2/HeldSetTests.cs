@@ -103,6 +103,20 @@ public class HeldSetTests
     }
 
     [Fact]
+    public void What_an_atom_holds_reads_as_its_set_or_as_nothing()
+    {
+        Assert.Empty(new HeldSet.View(null));
+        var set = new HeldSet();
+        foreach (atom thing in Things(12)) set.Add(thing);
+        set.Remove(set[3]);
+        Assert.Equal(set, new HeldSet.View(set));
+        Assert.Throws<InvalidOperationException>(() =>
+        {
+            foreach (atom thing in new HeldSet.View(set)) set.Remove(thing);
+        });
+    }
+
+    [Fact]
     public void Removing_from_the_front_keeps_positions_exact()
     {
         atom[] pool = Things(5000);
