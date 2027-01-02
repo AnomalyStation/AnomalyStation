@@ -563,6 +563,9 @@ public partial class GameScene
                 bool shadowsApart = ChunkBatch.ShadowsApart;
                 if (ImGui.Checkbox("Draw the shadow of every piece of a model by itself", ref shadowsApart))
                     _map.DrawShadowsApart(shadowsApart);
+                bool glassForAll = ChunkBatch.GlassPassForAll;
+                if (ImGui.Checkbox("Draw things without glass a second time for glass too", ref glassForAll))
+                    _map.DrawGlassForAll(glassForAll);
                 ImGui.SliderFloat("Flashlight idle sway (deg)", ref FlashlightSway.IdleDegrees, 0f, 3f, "%.2f");
                 ImGui.SliderFloat("Flashlight turn sway (s, <0 lags)", ref FlashlightSway.TurnSeconds, -0.15f, 0.15f, "%.3f");
                 ImGui.SliderFloat("Flashlight turn sway max (deg)", ref FlashlightSway.TurnMaxDegrees, 0f, 20f, "%.1f");

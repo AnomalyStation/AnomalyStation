@@ -44,15 +44,20 @@ public sealed class PropAtlas
         Use = new AtlasUse(_builder);
         // the see-through glass pixels are blended in a pass of their own (prop_glass.gdshader), which takes every parameter this one does
         _glass = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/prop_glass.gdshader") };
-        Material = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/prop_atlas.gdshader"), NextPass = _glass };
+        var shader = GD.Load<Shader>("res://shaders/prop_atlas.gdshader");
+        Material = new ShaderMaterial { Shader = shader, NextPass = _glass };
+        Solid = new ShaderMaterial { Shader = shader };
         // The pod door's slab drops by the wall's height plus a hair (D119: the one setting, WorldScale.WallHeight).
         Set("wall_height", WorldScale.WallHeight);
         // D121: the scale items are drawn at (the planner scaled their ground offsets by the same setting).
         Set("item_scale", WorldScale.ItemScale);
     }
 
-    /// <summary>The material of every prop and piece MultiMesh.</summary>
+    /// <summary>The material of the prop and piece MultiMeshes with glass in them: they are drawn a second time for it.</summary>
     public ShaderMaterial Material { get; }
+
+    /// <summary>The same without the glass pass, for the MultiMeshes that hold no glass: the second drawing would show nothing and costs as much as the first.</summary>
+    public ShaderMaterial Solid { get; }
 
     private readonly ShaderMaterial _glass;
 
@@ -60,6 +65,7 @@ public sealed class PropAtlas
     public void Set(string name, Variant value)
     {
         Material.SetShaderParameter(name, value);
+        Solid.SetShaderParameter(name, value);
         _glass.SetShaderParameter(name, value);
     }
 

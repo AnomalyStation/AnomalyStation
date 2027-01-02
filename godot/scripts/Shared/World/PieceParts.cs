@@ -49,6 +49,13 @@ public static class PieceParts
     /// </summary>
     public const int ModeModel = 6;
 
+    /// <summary>
+    /// Whether the prop shader blends a shaped piece's faint pixels as a pane (prop_atlas.gdshaderinc, <c>v_pane</c>): the parts that carry the pane's share in
+    /// their instance colour's alpha, where the others carry how far they stand open.
+    /// </summary>
+    public static bool IsPane(int part, float share)
+        => share > 0f && part is DirectionalWindow or FirelockSouth or FirelockNorth or (>= BlockSouth and <= BlockTop);
+
     /// <summary>A floor decal's height above the floor (metres) travels in the instance colour's green as metres times this (the shader divides it back out).</summary>
     public const float LiftScale = 16f;
 

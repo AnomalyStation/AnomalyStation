@@ -25,6 +25,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Golf carts drive freely off the tile grid, their bed trailing behind them; they need room to turn and back up at half speed.
 - The game runs faster near lamps: a security camera's sweep no longer makes them draw their shadows again, and each machine or piece of furniture casts one shadow instead of one for every material.
 - A security camera is drawn once, not once for every step of its sweep.
+- The game runs faster: things without glass are no longer drawn a second time for it.
 
 ### Fixed
 

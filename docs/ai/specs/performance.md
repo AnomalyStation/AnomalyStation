@@ -408,3 +408,17 @@ five draws there, and each looked its pixels up in the atlas only to find that a
   pictures (section 8) about 5,300, and fewer by the thin glass, of which there are at most 879.
 - **The shadows are the same**, but for one: in the map editor a shuttle shown see-through at its dock casts a whole shadow, not a half one. The
   dev window's View tab draws the shadow of every piece by itself again, to compare.
+
+## 10. The glass pass only where there is glass (2026-12-30)
+
+The see-through pixels of the panes and of the models' glass are blended in a pass of their own, the next pass of the one material all
+batched props share (`PropAtlas`, `prop_glass.gdshader`). A next pass is drawn for everything that wears the material, so every
+MultiMesh in view was recorded a third time, after the depth pass and the colour pass, and all its vertices ran through the shader once
+more, to collapse there when no face was glass.
+
+- **Counted** on MetaStation Tall from the map and model files: 1,993 of its 10,158 batches of model parts hold glass, 7,930 hold none,
+  235 could not be told.
+- **The change:** a second material without the pass (`PropAtlas.Solid`) for the MultiMeshes without glass. `ChunkBatch.Fill` decides by
+  the shader's own rule: a model by its mesh's marked faces (`ModelMeshData.HasGlass`), the shaped pieces by the parts that carry a
+  pane's share (`PieceParts.IsPane`), the flat pictures never.
+- **The picture is the same:** what is left out drew no pixel. The dev window's View tab draws all of them twice again, to compare.

@@ -862,11 +862,16 @@ public sealed class ModelLibrary
             slideY = Math.Max(slideY, Math.Abs(slide.Y));
         }
         mesh.SetMeta(SlideMeta, new Vector2(slideX, slideY));
+        if (data.HasGlass)
+            mesh.SetMeta(GlassMeta, true);
         return mesh;
     }
 
     /// <summary>A part mesh's metadata: the most its vertices slide across and up (a Vector2, metres).</summary>
     public static readonly StringName SlideMeta = "slide";
+
+    /// <summary>A part mesh's metadata, there when some of its faces are glass: it needs the prop material with the glass pass (<see cref="PropAtlas.Material"/>).</summary>
+    public static readonly StringName GlassMeta = "glass";
 }
 
 /// <summary>
