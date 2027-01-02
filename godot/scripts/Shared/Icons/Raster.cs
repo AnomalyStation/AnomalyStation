@@ -45,6 +45,30 @@ public sealed class Raster
     /// <summary>Four bytes per pixel (R, G, B, A), row after row from the top.</summary>
     public byte[] Pixels { get; }
 
+    /// <summary>The lowest and the highest alpha of the picture; (255, 0) for an empty one.</summary>
+    public (byte Min, byte Max) AlphaRange()
+    {
+        ReadOnlySpan<byte> rgba = Pixels;
+        byte min = 255, max = 0;
+        int at = 0, step = System.Numerics.Vector<byte>.Count;
+        if (rgba.Length >= step) // many pixels at once: a model's texture has up to four million
+        {
+            var low = new System.Numerics.Vector<byte>(255);
+            var high = System.Numerics.Vector<byte>.Zero;
+            for (; at <= rgba.Length - step; at += step)
+            {
+                var next = new System.Numerics.Vector<byte>(rgba.Slice(at, step));
+                low = System.Numerics.Vector.Min(low, next);
+                high = System.Numerics.Vector.Max(high, next);
+            }
+            for (int i = 3; i < step; i += 4)
+                (min, max) = (Math.Min(min, low[i]), Math.Max(max, high[i]));
+        }
+        for (int i = at + 3; i < rgba.Length; i += 4)
+            (min, max) = (Math.Min(min, rgba[i]), Math.Max(max, rgba[i]));
+        return (min, max);
+    }
+
     public Raster(int width, int height)
     {
         if (width < 0 || height < 0 || (long)width * height * 4 > int.MaxValue)

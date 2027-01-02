@@ -343,6 +343,20 @@ drew 139 shadow draw calls and 1.25 million triangles in every frame.
   pairing follows the light's cull mask. So a moving thing that can cast a shadow costs a redraw of every lamp that lights it, also of
   the lamps whose shadows hold the walls alone; only an instance with shadow casting off, or outside the light's cull mask, does not.
 
+- **Sweeping cameras kept nearly every shadow from being kept (found 2026-12-30).** A security camera's model has a body and a light for each of
+  the 7 frames of tg's sweep, 0.3 s each; a frame's step shrinks one pair away and brings the next back, and `ChunkBatch` told the lamps that the
+  parts had moved. Each step makes every lamp that touches the box of the chunk's cameras draw its shadow again in two frames running. Counted on
+  MetaStation Tall: 94 % of its 721 lamps touch such a box, with 6 cameras in the middle, so at 30 FPS a lamp's shadow is drawn again in
+  two to seven frames of ten (from the map, with all of them loaded): two while the cameras step together, as those that are there when the map loads
+  do, seven when each steps at a time of its own. Now a part that only plays in its place
+  (a camera's frames, a blinking light, a spinning part, a lamp's glow) leaves the shadows as they are (`SetModelTransform`'s `plays`).
+  The boxes of a camera's frames differ by one pixel (6 cm), their outlines by up to two (12.5 cm), so a kept shadow can lie that far beside the camera; the
+  bias is 10 cm. An X-ray camera's last two frames reach two pixels out of the first one's box and still tell the lamps. Of a
+  piece's colour only the open fraction tells the lamps. The dev panel's "Sweeping cameras and blinking parts redraw the lamps' shadows" brings
+  the old way back to compare; the capture's plot "prop batches moved" counts what still tells them.
+- **Read in Godot's source, so not a cause:** an instance's custom data or colour set alone (`SetInstanceCustomData`, the animated turfs) never
+  tells the lamps, with or without a `CustomAabb`; a buffer upload does only without one.
+
 **More lamps with shadows, a longer light distance (the same day).** With the shadows kept, the same fixed view under the ceiling at 48
 tiles of light distance (272 sources in reach) and no bots: 0, 16, 32, 64 and 128 shadowed lamps are 4.8, 5.0, 5.0, 4.9 and 5.0 ms a
 frame at the median (GPU 1.9, 2.3, 2.4, 2.45, 2.46 ms), the triangle count the same in all. So a kept shadow costs next to nothing and
@@ -365,7 +379,37 @@ the count is bounded by the atlas's slots, not by the frame.
   (p50 7.4 -> 7.8 ms, p95 16.7 -> 18.5, frames over 33 ms 57 -> 80), max with the new numbers 72.5 FPS (p50 12.0 ms). So three to
   four times the lamps with shadows and a longer distance cost 5 to 8 % on that tour, most of it the shadows drawn after each teleport.
 
-## 8. The glass pass only where there is glass (2026-12-30)
+## 8. One mesh for all pictures of a moving part (2026-12-30)
+
+A security camera's models have a body and a light for each of the seven pictures of its sweep (`animFrame`). Each was a mesh of its own, so a MultiMesh of its
+own, and the six pictures that did not show were scaled to nothing but still drawn: fourteen batches a chunk for cameras alone.
+
+- **Counted** on MetaStation Tall, from the map and model files: 1,428 of its 10,158 batches of model parts are the enabled camera's; one mesh for the bodies and
+  one for the lights make them 204.
+- **The change:** `ModelMeshData.Reel` puts the pictures' meshes into one and marks each face with its picture's number in UV2.x. The instance names the picture
+  that shows in its custom data's z, and the shader leaves the other faces out. `MapRenderer.JoinPictures` joins pieces that are alike in all but the picture.
+- A step now changes the custom data alone, no transform. It tells the lamps only when the old or the new picture stands out from the first one by a shadow's
+  bias or more (`ModelMeshData.StandingOut`, taken from the single pictures' meshes: an X-ray camera's last two).
+- **The picture is the same.** The dev window's View tab draws every picture by itself again, to compare.
+
+## 9. One shadow shape per model (2026-12-30)
+
+A lamp draws its shadow from every batch in its reach, on each of its sides. A model has a mesh for each of its materials, so a machine of five materials was
+five draws there, and each looked its pixels up in the atlas only to find that all of them are solid.
+
+- **The shape:** a thing's pieces that stand still and are solid cast one shadow, from one mesh of all their faces (`ModelMeshData.ShapeOf`, corners at one place
+  joined). It has a shader of its own with nothing to look up (`prop_shadow.gdshader`), and Godot draws it for shadows only.
+- **Solid** means what it does to the prop shader: no glass, and no pixel of the picture under the scissor (`Raster.AlphaRange`, taken when the picture is put into
+  the atlas). What plays, turns, slides, blinks, has holes or shows the thing's own picture casts its own shadow as before; so do firelocks and doors across a
+  window block's glass, which are drawn twice from their pieces.
+- **Left out altogether:** the fittings of lamps, whose shadow the shader dropped after it was drawn, glass too thin to cast one, and the parts the catalog marks
+  `castsShadow: false` (arcs and sparks).
+- **Counted** on MetaStation Tall: 10,158 batches of model parts cast; with one shape per model, without the lamps' 648, 6,495; with the cameras' joined
+  pictures (section 8) about 5,300, and fewer by the thin glass, of which there are at most 879.
+- **The shadows are the same**, but for one: in the map editor a shuttle shown see-through at its dock casts a whole shadow, not a half one. The
+  dev window's View tab draws the shadow of every piece by itself again, to compare.
+
+## 10. The glass pass only where there is glass (2026-12-30)
 
 The see-through pixels of the panes and of the models' glass are blended in a pass of their own, the next pass of the one material all
 batched props share (`PropAtlas`, `prop_glass.gdshader`). A next pass is drawn for everything that wears the material, so every

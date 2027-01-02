@@ -113,7 +113,9 @@ are in `station_props/bathroom/water_effects.glb` (`tools/models/make_water_effe
   makes its own sheet's frames live in every state it draws, not only the frame's state and its variants: one model for states of one shape whose names
   differ (a modular shield part's power states, a marker beacon's colours, a platform's junctions). A part's `animFrame` (with an optional `animState`, else the live picture's state)
   draws it only on that frame of tg's animation, back and forth with a rewinding state: a model made as one mesh per frame of a sweep (the security
-  camera) moves its silhouette with its picture. An entry's `modelOverlays` names overlays of its icons that a part draws as a model of its own (a
+  camera) moves its silhouette with its picture. A part's `castsShadow: false` keeps a flash of light made as a mesh out of the shadows (a shield wall
+  generator's arcs, an EMPed camera's sparks): the lamps keep their shadows while a part blinks or plays, so a part that does so and reaches more than
+  0.1 m out of its model's body needs it (`PlayingPartShadowTests`). An entry's `modelOverlays` names overlays of its icons that a part draws as a model of its own (a
   bonfire's grill): the live picture leaves them out, so they are not painted on the faces under that model as well. A part's `shape` applies one of
   its mesh's shape keys (glTF morph targets) at full weight, and a flick's `flickShown` (true or false) draws the part only while the flick holds it
   past halfway, or only otherwise: a desk bell swaps its dome for the same dome with the `Press` key applied while tg flicks `desk_bell_ring`.

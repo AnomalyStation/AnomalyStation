@@ -554,6 +554,15 @@ public partial class GameScene
                 float fill = _light.FillShare;
                 if (ImGui.SliderFloat("Bounce (share of the light grid)", ref fill, 0f, 1f, "%.2f"))
                     _light.FillShare = fill;
+                bool playing = ChunkBatch.PlayingRedrawsShadows;
+                if (ImGui.Checkbox("Sweeping cameras and blinking parts redraw the lamps' shadows", ref playing))
+                    ChunkBatch.PlayingRedrawsShadows = playing;
+                bool picturesApart = ChunkBatch.PicturesApart;
+                if (ImGui.Checkbox("Draw every picture of a moving part, also those that don't show", ref picturesApart))
+                    _map.DrawPicturesApart(picturesApart);
+                bool shadowsApart = ChunkBatch.ShadowsApart;
+                if (ImGui.Checkbox("Draw the shadow of every piece of a model by itself", ref shadowsApart))
+                    _map.DrawShadowsApart(shadowsApart);
                 bool glassForAll = ChunkBatch.GlassPassForAll;
                 if (ImGui.Checkbox("Draw things without glass a second time for glass too", ref glassForAll))
                     _map.DrawGlassForAll(glassForAll);

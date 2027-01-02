@@ -96,6 +96,7 @@ void vertex() {
 	v_door_y = 0.0;
 	v_modulate = vec4(1.0);
 	v_shade = 1.0;
+	bool other_picture = false;
 	if (mode > 5.5) {
 		// A 3D model part: the mesh is the part's own; it slides open by its UV2.x.
 		vec4 rect = metric(id, 0);
@@ -104,7 +105,10 @@ void vertex() {
 		v_tex = UV;
 		bool glass = UV2.y < -8.0;
 		float steps = glass ? floor((-UV2.y + 8.0) / 16.0) : 0.0;
-		vec2 slide = vec2(UV2.x, UV2.y + 16.0 * steps);
+		// The mesh of a part that plays pictures holds them all, picture f's faces marked in UV2.x (ModelMeshData.FrameMark): z names the one that shows.
+		float reel = UV2.x > 8.0 ? floor((UV2.x + 8.0) / 16.0) : 0.0;
+		other_picture = reel > 0.5 && abs(reel - 1.0 - INSTANCE_CUSTOM.z) > 0.5;
+		vec2 slide = vec2(UV2.x - 16.0 * reel, UV2.y + 16.0 * steps);
 		// A shutter sheet flagged in z (MapRenderer.WrapBlock: the side, top and bottom sheets of a window block) rises by the whole wall and leaves no lip.
 		if (INSTANCE_CUSTOM.z > 0.5 && slide.x == 0.0 && slide.y > 0.0) {
 			slide.y = wall_height;
@@ -126,7 +130,7 @@ void vertex() {
 		if (abs(slide.x) + abs(slide.y) > 0.0001) {
 			// A sliding part is cut at the jamb as the box panels are, and at the floor and the ceiling (an external airlock's leaves, a hatch's sections).
 			// a two-tile door's model (custom w 4 and up: tg's multi_tile airlocks) has its jamb at the far edge of its second tile
-			v_door_x = VERTEX.x / (INSTANCE_CUSTOM.w > 3.5 ? 2.0 : 1.0);
+			v_door_x = VERTEX.x / (mod(INSTANCE_CUSTOM.w, 8.0) > 3.5 ? 2.0 : 1.0);
 			v_door_y = VERTEX.y * 2.0 / wall_height - 1.0;
 		}
 		v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -282,6 +286,9 @@ void vertex() {
 		else if (want == 10.0) { VERTEX.x += open * 1.95; }
 		v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	}
+	if (other_picture) {
+		VERTEX = vec3(0.0);
+	}
 #ifdef GLASS_PASS
 	if (v_glass <= 0.0 && v_pane <= 0.0) {
 		VERTEX = vec3(0.0); // no glass on this face: its triangles collapse and are never drawn
@@ -296,8 +303,8 @@ void vertex() {
 		VERTEX = vec3(0.0);
 	}
 	// No piece of a lamp model (MapRenderer marks them all with the lamp's 2 in blue) casts a shadow: a lamp blocks no light in tg, and its
-	// fitting's shadow ran as a long fan along the wall from every lamp.
-	if (IN_SHADOW_PASS && mode > 5.5 && COLOR.b > 1.5) {
+	// fitting's shadow ran as a long fan along the wall from every lamp. Nor does a flash of light made as a mesh (ModelPart.CastsShadow: 8 more in w).
+	if (IN_SHADOW_PASS && mode > 5.5 && (COLOR.b > 1.5 || INSTANCE_CUSTOM.w > 7.5)) {
 		VERTEX = vec3(0.0);
 	}
 }

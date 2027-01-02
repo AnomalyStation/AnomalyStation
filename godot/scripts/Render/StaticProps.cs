@@ -40,6 +40,12 @@ internal sealed class PropInstance
 
     /// <summary>It casts every lamp's shadow, as a wall does (D288: an airlock or a blast door, which shut is opaque in tg); the other pieces and models are things.</summary>
     public bool Wall;
+
+    /// <summary>It is left out of the shadows: a shape casts them for it (<see cref="ShadowOnly"/>), or it would cast none (a lamp's fitting, thin glass, an arc).</summary>
+    public bool NoShadow;
+
+    /// <summary>It is a shape that casts the shadow of the thing's still, solid pieces (ModelLibrary.ShapeOf) and is not seen itself.</summary>
+    public bool ShadowOnly;
 }
 
 /// <summary>One static entity the renderer draws as part of the world.</summary>
@@ -174,6 +180,9 @@ internal sealed class StaticRecord
     /// </summary>
     public List<FramePart> FrameParts = new();
 
+    /// <summary>The shapes that cast the shadows of its still, solid pieces, each with one of the pieces, where it stands; null when it has none.</summary>
+    public List<(PropInstance Shape, PropInstance Of)> ShadowShapes;
+
     public sealed class FramePart
     {
         public PropInstance Instance;
@@ -181,6 +190,16 @@ internal sealed class StaticRecord
         public Anomaly.Client.Shared.Models.ModelPart Part;
         public Anomaly.Client.Shared.Icons.IIconState State;
         public bool? Shown;
+
+        /// <summary>When its mesh holds all the part's pictures (ModelLibrary.ReelOf): each one's place in the atlas by its number, and the one shown now.</summary>
+        public Dictionary<int, int> Pictures;
+        public int Frame = -1;
+
+        /// <summary>The numbers of those <see cref="Pictures"/> whose outline stands out from the first one's (ModelLibrary.StandingOut); null when none may.</summary>
+        public IReadOnlySet<int> PicturesStandingOut;
+
+        /// <summary>Its outline stands out from the first frame's (<see cref="ModelMesh.StandsOut"/>): the lamps around are told as it comes and goes.</summary>
+        public bool StandsOut;
     }
 
     /// <summary>
@@ -198,6 +217,7 @@ internal sealed class StaticRecord
         Spinning = new();
         Blinking = new();
         FrameParts = new();
+        ShadowShapes = null;
         SunHeads = new();
         ClipParts = new();
         GlowParts = new();
@@ -220,6 +240,7 @@ internal sealed class StaticRecord
         Spinning = before.Spinning;
         Blinking = before.Blinking;
         FrameParts = before.FrameParts;
+        ShadowShapes = before.ShadowShapes;
         SunHeads = before.SunHeads;
         ClipParts = before.ClipParts;
         GlowParts = before.GlowParts;
@@ -254,8 +275,13 @@ internal sealed class ChunkBatch
     private sealed class ModelGroup
     {
         public readonly List<PropInstance> Instances = new();
-        public MultiMeshInstance3D Node, WallNode;
+        public readonly MultiMeshInstance3D[] Nodes = new MultiMeshInstance3D[4]; // by SlotOf
     }
+
+    // The things and the walls are on layers of their own, and what is left out of the shadows has a node of its own: a node casts for all of its instances or for none.
+    private static int SlotOf(PropInstance instance) => (instance.Wall ? 1 : 0) + (instance.NoShadow ? 2 : 0);
+
+    private static readonly string[] SlotNames = { "", "Wall", "NoShadow", "WallNoShadow" };
 
     /// <summary>
     /// The map editor's far view (docs/ai/specs/map-editor.md 5.6): a model part is not drawn from further than this many times its radius, where it is
@@ -317,7 +343,7 @@ internal sealed class ChunkBatch
             return;
         Bounds = Bounds.Merge(more);
         _reached = true;
-        foreach (MultiMeshInstance3D node in new[] { _quads, _pieces, _wallPieces }.Concat(_models.Values.SelectMany(g => new[] { g.Node, g.WallNode })))
+        foreach (MultiMeshInstance3D node in new[] { _quads, _pieces, _wallPieces }.Concat(_models.Values.SelectMany(g => g.Nodes)))
         {
             if (node == null)
                 continue;
@@ -411,8 +437,24 @@ internal sealed class ChunkBatch
         Fill(ref _quads, Quads, _quadMesh, "Props", castShadow: false);
         FillShapes(ref _pieces, ref _wallPieces, Pieces, _pieceMesh, "Pieces");
         foreach ((int mesh, ModelGroup group) in _models)
-            FillShapes(ref group.Node, ref group.WallNode, group.Instances, _modelMesh(mesh), "Model" + mesh, _modelMaterial?.Invoke(mesh)); // a crystal's own shader
+        {
+            Material own = _modelMaterial?.Invoke(mesh); // a crystal's own shader, a shadow shape's
+            for (int slot = 0; slot < group.Nodes.Length; slot++)
+            {
+                _things.Clear();
+                foreach (PropInstance p in group.Instances)
+                    if (SlotOf(p) == slot)
+                        _things.Add(p);
+                Fill(ref group.Nodes[slot], _things, _modelMesh(mesh), "Model" + mesh + SlotNames[slot], castShadow: true, own, wall: (slot & 1) != 0);
+            }
+        }
     }
+
+    /// <summary>Whether every piece of a model casts its own shadow, also one that comes to nothing (the dev comparison, for the batches filled from then on).</summary>
+    public static bool ShadowsApart { get; set; }
+
+    /// <summary>Whether each picture of a part that plays them has a MultiMesh of its own, all drawn though one shows (the dev comparison; false: they share one).</summary>
+    public static bool PicturesApart { get; set; }
 
     /// <summary>Whether every MultiMesh is drawn a second time for glass, also those without any (the dev comparison; false: only those with glass).</summary>
     public static bool GlassPassForAll { get; set; }
@@ -438,14 +480,14 @@ internal sealed class ChunkBatch
     }
 
     // The things' instances and the walls' (PropInstance.Wall) in their own MultiMeshes, on their own layers.
-    private void FillShapes(ref MultiMeshInstance3D things, ref MultiMeshInstance3D walls, List<PropInstance> list, Mesh mesh, string name, Material material = null)
+    private void FillShapes(ref MultiMeshInstance3D things, ref MultiMeshInstance3D walls, List<PropInstance> list, Mesh mesh, string name)
     {
         _things.Clear();
         _walls.Clear();
         foreach (PropInstance p in list)
             (p.Wall ? _walls : _things).Add(p);
-        Fill(ref things, _things, mesh, name, castShadow: true, material);
-        Fill(ref walls, _walls, mesh, name + "Wall", castShadow: true, material, wall: true);
+        Fill(ref things, _things, mesh, name, castShadow: true);
+        Fill(ref walls, _walls, mesh, name + "Wall", castShadow: true, wall: true);
     }
 
     // D288: the 3D shapes (pieces, models) cast the lamps' and the sun's shadows; the flat pictures do not
@@ -469,11 +511,19 @@ internal sealed class ChunkBatch
             };
             Root.AddChild(node);
         }
-        node.Visible = true;
-        bool model = mesh != _quadMesh && mesh != _pieceMesh;
+
+        bool model = mesh != _quadMesh && mesh != _pieceMesh, shape = list[0].ShadowOnly;
+        node.Visible = !shape || !ShadowsApart;
+        if (castShadow)
+        {
+            var cast = shape ? GeometryInstance3D.ShadowCastingSetting.ShadowsOnly
+                : list[0].NoShadow && !ShadowsApart ? GeometryInstance3D.ShadowCastingSetting.Off : GeometryInstance3D.ShadowCastingSetting.On;
+            if (node.CastShadow != cast)
+                node.CastShadow = cast;
+        }
+        Aabb box = model && (material == null || shape) && !_reached ? BoxOf(mesh, list) : Bounds;
         if (material == null)
             SetGlass(node, model ? mesh.HasMeta(ModelLibrary.GlassMeta) : mesh == _pieceMesh && list.Exists(IsPane));
-        Aabb box = model && material == null && !_reached ? BoxOf(mesh, list) : Bounds;
         if (node.CustomAabb != box)
             node.CustomAabb = box;
         if (SmallPartRange > 0f && model)
@@ -551,12 +601,12 @@ internal sealed class ChunkBatch
     }
 
     /// <summary>Updates the custom data of one piece or model instance in place (M4v slice 2: the next picture of a piece's animation).</summary>
-    public void SetPieceCustom(PropInstance instance, Color custom)
+    public void SetPieceCustom(PropInstance instance, Color custom, bool moves = false)
     {
         if (instance.Custom == custom)
             return;
         instance.Custom = custom;
-        WriteColor(NodeOf(instance), instance, 16, custom);
+        WriteColor(NodeOf(instance), instance, 16, custom, moves);
     }
 
     internal MultiMeshInstance3D FocusSource(PropInstance instance) =>
@@ -564,17 +614,26 @@ internal sealed class ChunkBatch
 
     // The MultiMesh a piece or model instance is drawn by.
     private MultiMeshInstance3D NodeOf(PropInstance instance)
-        => instance.Mesh >= 0 ? (_models.TryGetValue(instance.Mesh, out ModelGroup group) ? (instance.Wall ? group.WallNode : group.Node) : null)
+        => instance.Mesh >= 0 ? (_models.TryGetValue(instance.Mesh, out ModelGroup group) ? group.Nodes[SlotOf(instance)] : null)
             : instance.Wall ? _wallPieces : _pieces;
 
-    /// <summary>Updates the transform of one model instance in place (a closet's door on its hinge).</summary>
-    public void SetModelTransform(PropInstance instance, Transform3D transform)
+    /// <summary>
+    /// The parts that only play where they are (<see cref="SetModelTransform"/>) have the lamps around draw their shadows again too, as a part that
+    /// moves away does: on to compare. A station has a sweeping camera within nearly every lamp's reach, so then hardly a shadow is ever kept.
+    /// </summary>
+    public static bool PlayingRedrawsShadows { get; set; }
+
+    /// <summary>
+    /// Updates the transform of one model instance in place (a closet's door on its hinge). <paramref name="plays"/>: the part only plays where it is
+    /// (a camera's sweep, a blinking light, a turning reel), so the lamps around keep the shadows they have, which hold it as it stood when they were drawn.
+    /// </summary>
+    public void SetModelTransform(PropInstance instance, Transform3D transform, bool plays = false)
     {
         if (instance.Transform == transform)
             return;
         instance.Transform = transform;
         MultiMeshInstance3D node = NodeOf(instance);
-        WriteTransform(node, instance, transform);
+        WriteTransform(node, instance, transform, moves: !plays || PlayingRedrawsShadows);
         // a part moved out of its batch's box (a door swung, a carried thing rode on) takes the box with it
         if (!Dirty && !_reached && node != null && _multis.TryGetValue(node, out MultiMesh multi) && _boxes.TryGetValue(multi, out Aabb box) && box != Bounds)
         {
@@ -592,9 +651,11 @@ internal sealed class ChunkBatch
     {
         if (instance.Color == color)
             return;
+        // its mode and its open fraction shape it; the rest is its glow
+        bool moves = instance.Color.R != color.R || instance.Color.A != color.A || PlayingRedrawsShadows;
         instance.Color = color;
         MultiMeshInstance3D node = NodeOf(instance);
-        WriteColor(node, instance, 12, color); // a dirty batch is refilled from Color
+        WriteColor(node, instance, 12, color, moves); // a dirty batch is refilled from Color
         if (node != null && instance.Mesh < 0 && IsPane(instance))
             SetGlass(node, true);
     }
@@ -607,8 +668,17 @@ internal sealed class ChunkBatch
     private readonly Dictionary<MultiMeshInstance3D, MultiMesh> _multis = new();
     private readonly HashSet<MultiMesh> _stale = new();
     // the stale ones whose instances moved or changed shape (a transform, or the colour a door's open fraction rides in): their shadows are
-    // drawn again; a new picture of an animation (the custom data) leaves the lamps' shadows as they were
+    // drawn again; a new picture of an animation (the custom data) and a part that plays in its place leave the lamps' shadows as they were
     private readonly HashSet<MultiMesh> _moved = new();
+    private static int _toldLamps;
+
+    /// <summary>The MultiMeshes that told the lamps around to draw their shadows again since the last call.</summary>
+    public static int TakeToldLamps()
+    {
+        int told = _toldLamps;
+        _toldLamps = 0;
+        return told;
+    }
 
     private float[] BufferOf(MultiMeshInstance3D node, PropInstance instance, bool moves)
     {
@@ -622,18 +692,18 @@ internal sealed class ChunkBatch
         return buffer;
     }
 
-    private void WriteColor(MultiMeshInstance3D node, PropInstance instance, int offset, Color c)
+    private void WriteColor(MultiMeshInstance3D node, PropInstance instance, int offset, Color c, bool moves = false)
     {
-        float[] b = BufferOf(node, instance, moves: offset == 12);
+        float[] b = BufferOf(node, instance, moves);
         if (b == null)
             return;
         int o = instance.Index * MultiMeshBuffer.Stride + offset;
         (b[o], b[o + 1], b[o + 2], b[o + 3]) = (c.R, c.G, c.B, c.A);
     }
 
-    private void WriteTransform(MultiMeshInstance3D node, PropInstance instance, Transform3D t)
+    private void WriteTransform(MultiMeshInstance3D node, PropInstance instance, Transform3D t, bool moves = true)
     {
-        float[] b = BufferOf(node, instance, moves: true);
+        float[] b = BufferOf(node, instance, moves);
         if (b == null)
             return;
         int o = instance.Index * MultiMeshBuffer.Stride;
@@ -655,7 +725,10 @@ internal sealed class ChunkBatch
                     continue;
                 multi.Buffer = buffer;
                 if (batch._moved.Contains(multi))
+                {
                     multi.CustomAabb = batch._boxes.GetValueOrDefault(multi, batch.Bounds); // tells the lamps around
+                    _toldLamps++;
+                }
             }
             batch._stale.Clear();
             batch._moved.Clear();

@@ -305,6 +305,9 @@ public partial class MapRenderer
                     continue;
                 foreach (PropInstance part in record.Instances)
                     feed.Add(record.Batch.FocusSource(part), part);
+                if (record.ShadowShapes != null)
+                    foreach ((PropInstance shape, _) in record.ShadowShapes)
+                        feed.Add(record.Batch.FocusSource(shape), shape);
             }
         }
     }

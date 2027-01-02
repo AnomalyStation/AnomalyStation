@@ -530,7 +530,7 @@ public partial class MapRenderer
                 continue;
             }
             foreach ((PropInstance instance, string node, Vector3 pivot) in record.ClipParts)
-                record.Batch.SetModelTransform(instance, ClipTransform(record, record.Model, node, pivot));
+                record.Batch.SetModelTransform(instance, ClipTransform(record, record.Model, node, pivot), plays: record.ClipLoops); // (a looping one is an overlay's)
             record.ClipDone = !record.ClipLoops && _clock - record.AnimationStart >= record.Clip.Length;
         }
         _clipPlaying.RemoveWhere(static r => r.ClipDone);
@@ -549,7 +549,7 @@ public partial class MapRenderer
         _spinners.RemoveWhere(r => r.Spinning.Count == 0);
         foreach (StaticRecord record in _spinners)
             foreach ((PropInstance instance, Vector3 pivot, Vector3 axis, float speed) in record.Spinning)
-                record.Batch.SetModelTransform(instance, SpinTransform(record, pivot, axis, speed));
+                record.Batch.SetModelTransform(instance, SpinTransform(record, pivot, axis, speed), plays: true);
     }
 
     // Once per frame: the doors that swing move toward open or shut at tg's pace; a door that stops changes its picture (the composed front when shut).
@@ -648,7 +648,7 @@ public partial class MapRenderer
                     placed = HingeTransform(record, h.Pivot, h.Axis, h.Degrees, h.Move, h.Flick, h.FlickMove);
                 }
                 bool lit = part.LitAt(_clock);
-                record.Batch.SetModelTransform(instance, lit || offPicture >= 0 ? placed : placed with { Basis = Basis.FromScale(Vector3.Zero) });
+                record.Batch.SetModelTransform(instance, lit || offPicture >= 0 ? placed : placed with { Basis = Basis.FromScale(Vector3.Zero) }, plays: true);
                 if (offPicture >= 0)
                 {
                     record.Batch.SetPieceColor(instance, lit ? litColor : new Color(litColor.R, 0, 0, litColor.A));
@@ -666,6 +666,25 @@ public partial class MapRenderer
             && i.TryGetState(state, out Anomaly.Client.Shared.Icons.IIconState s) ? s : null;
     }
 
+    // Which bodies among a model's frames do not fit the shadow the lamps keep of the first one (an X-ray camera's last two). A frame's light lies on its body.
+    private void NoteFramesStandingOut(StaticRecord record)
+    {
+        List<StaticRecord.FramePart> bodies = record.FrameParts.FindAll(static f => !f.Part.Name.StartsWith("Light_", StringComparison.Ordinal));
+        foreach (StaticRecord.FramePart body in bodies.FindAll(static f => f.Pictures != null))
+            body.PicturesStandingOut = _models.StandingOut(body.Instance.Mesh);
+        bodies.RemoveAll(static f => f.Pictures != null); // left: the pictures that are pieces of their own (ChunkBatch.PicturesApart)
+        if (bodies.Find(static f => f.Part.AnimFrame == 0) is not { } first)
+            return;
+        foreach (StaticRecord.FramePart body in bodies)
+            body.StandsOut = ModelMesh.StandsOut(BoxOf(body), BoxOf(first), Anomaly.Client.Light.LightLayer.LampShadowBias);
+
+        (System.Numerics.Vector3, System.Numerics.Vector3) BoxOf(StaticRecord.FramePart part)
+        {
+            Aabb box = _models.MeshAt(part.Instance.Mesh).GetAabb();
+            return (new(box.Position.X, box.Position.Y, box.Position.Z), new(box.End.X, box.End.Y, box.End.Z));
+        }
+    }
+
     // Once per frame: a model's frame parts (ModelPart.AnimFrame) show the mesh of the frame its picture's animation is on, by the same clock as its live frames;
     // a still state shows its first. A record rebuilt without them leaves the set.
     private void StepFrameParts()
@@ -678,14 +697,89 @@ public partial class MapRenderer
             foreach (StaticRecord.FramePart framed in record.FrameParts)
             {
                 int frame = framed.State == null || record.Animation == null ? 0 : framed.State.FrameAt(_clock - record.AnimationStart);
+                if (framed.Pictures != null)
+                {
+                    if (framed.Frame == frame)
+                        continue;
+                    // the lamps are told as a picture that stands out comes and as it goes
+                    bool moves = ChunkBatch.PlayingRedrawsShadows
+                        || framed.PicturesStandingOut is { } standing && (standing.Contains(framed.Frame) || standing.Contains(frame));
+                    framed.Frame = frame;
+                    Color custom = framed.Instance.Custom with { B = frame };
+                    if (framed.Pictures.TryGetValue(frame, out int picture) && !record.LiveFrames.Contains(framed.Instance)) // (StepAnimations gives those theirs)
+                        (custom.R, custom.G) = (picture % 2048, picture / 2048);
+                    record.Batch.SetPieceCustom(framed.Instance, custom, moves);
+                    continue;
+                }
                 bool shown = framed.Part.AnimFrame == frame;
                 if (framed.Shown == shown)
                     continue;
                 framed.Shown = shown;
                 Transform3D placed = framed.At with { Origin = framed.At.Origin + record.CarryOffset };
-                record.Batch.SetModelTransform(framed.Instance, shown ? placed : placed with { Basis = Basis.FromScale(Vector3.Zero) });
+                record.Batch.SetModelTransform(framed.Instance, shown ? placed : placed with { Basis = Basis.FromScale(Vector3.Zero) }, plays: !framed.StandsOut);
             }
         }
+    }
+
+    // A part that plays pictures (ModelPart.AnimFrame) comes as a piece for each picture. Those alike in all else become one piece whose mesh holds them all.
+    // Gives, for each such mesh, its pictures' places in the atlas by their numbers; null when there is none.
+    private Dictionary<int, Dictionary<int, int>> JoinPictures(
+        List<(int Mesh, int Picture, float Yaw, bool Live, float Glow, ModelPart Spec, bool Shaded, Vector3 Pivot, AtlasAnimation Animation)> parts)
+    {
+        if (ChunkBatch.PicturesApart || !parts.Exists(p => p.Spec?.AnimFrame >= 0))
+            return null;
+        Dictionary<int, Dictionary<int, int>> joined = null;
+        // a picture may have several pieces of a kind: the first of each picture belong together, the second of each, and so on
+        var kinds = parts.Where(p => p.Spec is { AnimFrame: >= 0, Pivot: false, BlinkOn: <= 0f, Light: null } && p.Animation == null && _models.IsFrame(p.Mesh))
+            .GroupBy(p => (p.Spec.AnimState, p.Spec.CastsShadow, p.Yaw, p.Live, p.Glow, p.Shaded, p.Pivot))
+            .SelectMany(kind => kind.GroupBy(p => p.Spec.AnimFrame).SelectMany(picture => picture.Select((piece, nth) => (piece, nth))).GroupBy(p => p.nth, p => p.piece));
+        foreach (var same in kinds.ToArray())
+        {
+            var pieces = same.OrderBy(p => p.Spec.AnimFrame).ToArray();
+            if (pieces.Length < 2)
+                continue;
+            int mesh = _models.ReelOf(pieces.Select(p => (p.Spec.AnimFrame, p.Mesh)).ToArray());
+            (joined ??= new())[mesh] = pieces.ToDictionary(p => p.Spec.AnimFrame, p => p.Picture);
+            parts[parts.IndexOf(pieces[0])] = pieces[0] with { Mesh = mesh };
+            foreach (var other in pieces.Skip(1))
+                parts.Remove(other);
+        }
+        return joined;
+    }
+
+    // Gives a model's still, solid pieces one shape each place they stand at, which casts their shadows for them: a lamp's shadow drew each piece by itself. A
+    // firelock's model and a door across a window block's glass are drawn twice from their pieces afterwards (MirrorFirelock, SplitAcrossGlass): theirs stay.
+    private void AddShadowShapes(StaticRecord record, List<PropInstance> still)
+    {
+        if (record.Placed.Shape == RenderKind.Firelock || AcrossGlass(record.Placed))
+            return;
+        foreach (var pieces in still.GroupBy(i => i.Transform))
+        {
+            PropInstance first = pieces.First();
+            if (pieces.Count() < 2)
+                continue;
+            var shape = new PropInstance { Transform = first.Transform, Color = first.Color, Mesh = _models.ShapeOf(pieces.Select(p => p.Mesh)), Wall = first.Wall, ShadowOnly = true };
+            foreach (PropInstance piece in pieces)
+                piece.NoShadow = true;
+            (record.ShadowShapes ??= new()).Add((shape, first));
+            record.Batch.AddModel(shape);
+        }
+    }
+
+    // The shapes go where their pieces were carried.
+    private static void CarryShadowShapes(StaticRecord record)
+    {
+        if (record.ShadowShapes != null)
+            foreach ((PropInstance shape, PropInstance of) in record.ShadowShapes)
+                record.Batch.SetModelTransform(shape, of.Transform);
+    }
+
+    /// <summary>The dev comparison of <see cref="ChunkBatch.PicturesApart"/>.</summary>
+    public void DrawPicturesApart(bool apart)
+    {
+        ChunkBatch.PicturesApart = apart;
+        foreach (StaticRecord record in _framers.ToArray())
+            Rebuild(record);
     }
 
     // The things the map renderer draws on a closet's or a table model's tile go on its shelves or top once it is built.

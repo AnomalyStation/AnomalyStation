@@ -95,7 +95,8 @@ public partial class MapRenderer
             {
                 record.Batch.SetPieceColor(instance, settled ? lit : GlowColor(lit, record.GlowLevel));
                 if (node != null)
-                    record.Batch.SetModelTransform(instance, record.GlowLevel < 0.02f ? new Transform3D(Basis.FromScale(Vector3.Zero), instance.Transform.Origin) : GlowRest(record, pivot));
+                    record.Batch.SetModelTransform(instance, record.GlowLevel < 0.02f ? new Transform3D(Basis.FromScale(Vector3.Zero), instance.Transform.Origin) : GlowRest(record, pivot),
+                        plays: true);
             }
             if (settled)
             {

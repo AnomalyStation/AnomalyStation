@@ -1712,7 +1712,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         ClearStandingOverlays(record);
         if (record.Instances.Count == 0)
             return;
-        record.Batch.RemoveAll(new HashSet<PropInstance>(record.Instances));
+        var gone = new HashSet<PropInstance>(record.Instances);
+        if (record.ShadowShapes != null)
+            gone.UnionWith(record.ShadowShapes.Select(s => s.Shape));
+        record.ShadowShapes = null;
+        record.Batch.RemoveAll(gone);
         record.Instances.Clear();
         record.LiveFrames.Clear();
         record.OverlayFrames.Clear();
@@ -1806,6 +1810,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 if (!record.Hinged.Any(h => ReferenceEquals(h.Instance, instance)) && !record.Spinning.Any(h => ReferenceEquals(h.Instance, instance))
                     && !record.ClipParts.Any(h => ReferenceEquals(h.Instance, instance)))
                     MoveCarried(record, instance, instance.Transform);
+            CarryShadowShapes(record);
         }
         AttachToRecord(record);
         AddMaptext(record); // gaps W1: its maptext (MapRenderer.Maptext.cs)
@@ -2118,6 +2123,13 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         _dirty.Add(record.Batch);
     }
 
+    /// <summary>The dev comparison of <see cref="ChunkBatch.ShadowsApart"/>.</summary>
+    public void DrawShadowsApart(bool apart)
+    {
+        ChunkBatch.ShadowsApart = apart;
+        _dirty.UnionWith(_batches.Values);
+    }
+
     /// <summary>The dev comparison of <see cref="ChunkBatch.GlassPassForAll"/>.</summary>
     public void DrawGlassForAll(bool all)
     {
@@ -2383,6 +2395,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         }
         if (parts.Count == 0)
             return false;
+        Dictionary<int, Dictionary<int, int>> pictures = JoinPictures(parts);
         // tg's merged platform: its other tiles are its overlays at their pixel offsets, each drawn by its own model there
         int pendingBefore = _models.PendingTextures;
         List<(int Mesh, int Picture, Transform3D At)> merged = MergedTileModels(entry);
@@ -2451,6 +2464,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         // the 2 alone: no piece of a lamp casts a shadow (prop_atlas.gdshaderinc), as a lamp blocks no light in tg
         float lampMark = record.Placed.Shape == RenderKind.LightFixture ? 2f : 0f;
         float lying = QuarterTurn(entry);
+        List<PropInstance> still = null; // the pieces that stand still and cast the shadow of their whole shape
         foreach ((int mesh, int picture, float yaw, bool live, float glow, ModelPart spec, bool shaded, Vector3 pivot, AtlasAnimation animation) in parts)
         {
             var instance = new PropInstance
@@ -2460,8 +2474,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 Color = new Color(PieceParts.ModeModel / 8f, glow > 0f ? PieceParts.Light / 32f : 0f, glow > 0f ? glow + lampMark : lampMark,
                     record.IsDoor ? record.Door.Open : byState || hinged ? record.ClosetOpen : 0f),
                 // w 2: a flat-colour piece the shader shades by its normals (prop_atlas.gdshader); plus 4: a two-tile door, its sliding parts cut at the
-                // second tile's far edge, not the first's
-                Custom = new Color(picture % 2048, picture / 2048, 0, (shaded ? 2 : 1) + (model.MultiTile ? 4 : 0)),
+                // second tile's far edge, not the first's; plus 8: a part that casts no shadow (ModelPart.CastsShadow)
+                Custom = new Color(picture % 2048, picture / 2048, 0, (shaded ? 2 : 1) + (model.MultiTile ? 4 : 0) + (spec?.CastsShadow == false ? 8 : 0)),
                 Mesh = mesh,
                 Wall = PieceParts.BlocksLight(record.Placed.Shape, record.Entity.TypePath),
             };
@@ -2521,6 +2535,16 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 instance.Color = GlowColor(instance.Color, record.GlowLevel);
                 _glowing.Add(record);
             }
+            Dictionary<int, int> itsPictures = pictures?.GetValueOrDefault(mesh);
+            if (lampMark > 0f || spec?.CastsShadow == false)
+                instance.NoShadow = true; // (the shader leaves them out as well)
+            else if (!live && animation == null && spec is { BlinkOn: <= 0f })
+            {
+                if (_models.IsSolid(mesh, picture) && !spec.Pivot && record.Clip?.Keys(spec.Node) != true)
+                    (still ??= new List<PropInstance>()).Add(instance);
+                else if (_models.CastsNothing(mesh, picture))
+                    instance.NoShadow = true;
+            }
             record.Instances.Add(instance);
             record.Batch.AddModel(instance);
             if (animation != null)
@@ -2532,7 +2556,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 record.LiveFrames.Add(instance);
             if (spec != null && spec.AnimFrame >= 0)
             {
-                record.FrameParts.Add(new StaticRecord.FramePart { Instance = instance, At = instance.Transform, Part = spec });
+                record.FrameParts.Add(new StaticRecord.FramePart { Instance = instance, At = instance.Transform, Part = spec, Pictures = itsPictures });
                 _framers.Add(record);
             }
             if (spec != null && spec.BlinkOn > 0f && spec.BlinkOff > 0f)
@@ -2542,6 +2566,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 _blinkers.Add(record);
             }
         }
+        if (still != null)
+            AddShadowShapes(record, still);
         foreach ((int mesh, int picture, Transform3D at) in merged)
             AddModelInstance(record, mesh, picture, at with { Origin = at.Origin + origin });
         record.PictureId = parts[0].Picture;
@@ -2565,6 +2591,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         }
         foreach (StaticRecord.FramePart framed in record.FrameParts)
             framed.State = FrameStateOf(entry, framed.Part.AnimState ?? liveFrame?.State ?? record.SeenState);
+        NoteFramesStandingOut(record);
         record.Model = model;
         record.ModelOrigin = origin;
         record.ModelYaw = parts[0].Yaw;
@@ -3614,6 +3641,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     continue; // a door on its hinge: HingeTransform adds the offset (as SpinTransform and ClipTransform do)
                 MoveCarried(record, record.Instances[i], record.CarryBase[i]);
             }
+            CarryShadowShapes(record);
             foreach ((PropInstance instance, Vector3 pivot, Vector3 axis, float degrees, Vector3 move, ModelFlick flick, Vector3 flickMove, Vector3 openScale) in record.Hinged)
                 record.Batch.SetModelTransform(instance, HingeTransform(record, pivot, axis, degrees, move, flick, flickMove, openScale));
             foreach ((PropInstance instance, Vector3 pivot, Vector3 axis, float speed) in record.Spinning)

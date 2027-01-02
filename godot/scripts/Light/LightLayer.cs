@@ -77,7 +77,7 @@ public partial class LightLayer : Node3D
     // D288 (the owner's play tests, 2026-10-29): metres a surface may stand behind what shades it from a lamp and still be lit, Godot's 0.1. A 2 cm
     // bias striped a wall a lamp lights at a slant (shadow acne), even close up with the normal bias moving the lookup three shadow texels off a
     // slanted face; the far side of a shut door's 16 cm leaf, which 0.1 lit, is shaded by the door's block, its face this far toward each light
-    private const float LampShadowBias = 0.1f;
+    internal const float LampShadowBias = 0.1f;
     private const float LampShadowNormalBias = 3f;
     private const float DoorBlockSeal = 0.1f;    // metres a shut door's block reaches into the walls beside it, the floor and the ceiling
     // metres a shut door's block stands toward a flashlight: under the spots' shadow bias (Godot's 0.03), so the window insert 2.7 cm before the
@@ -519,6 +519,7 @@ public partial class LightLayer : Node3D
         {
             Anomaly.Client.Dev.Tracy.Plot("shadows switched on", _shadowsOn);
             Anomaly.Client.Dev.Tracy.Plot("shadow casters changed", _castersChanged);
+            Anomaly.Client.Dev.Tracy.Plot("prop batches moved", Anomaly.Client.Render.ChunkBatch.TakeToldLamps());
             _shadowsOn = _castersChanged = 0;
         }
         double us = (System.Diagnostics.Stopwatch.GetTimestamp() - started) * 1e6 / System.Diagnostics.Stopwatch.Frequency;
